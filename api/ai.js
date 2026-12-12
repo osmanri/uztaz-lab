@@ -107,8 +107,9 @@ export async function POST(request) {
   // Free users go to the free Gemini tier when it is configured; Pro users get Claude when it is configured.
   const useClaude = claudeKey && (isPro || !hasFree);
   try {
-    const text = useClaude ? await askClaude(claudeKey, prompt, isPro) : await askFree({ geminiKey, openrouterKey }, prompt, isPro);
-    return json({ status: "success", text, pro: isPro });
+    const ctx = { deadline: Date.now() + 52000, model: "claude" };
+    const text = useClaude ? await askClaude(claudeKey, prompt, isPro) : await askFree({ geminiKey, openrouterKey }, prompt, isPro, ctx);
+    return json({ status: "success", text, pro: isPro, model: ctx.model });
   } catch (error) {
     if (error instanceof AiError) return json({ status: "error", message: error.message }, error.http);
     return json({ status: "error", message: "Не удалось получить ответ. Попробуйте ещё раз." }, 502);
@@ -151,11 +152,12 @@ async function askClaude(apiKey, prompt, isPro) {
 // Change the list with GEMINI_MODELS (comma-separated model ids).
 const GEMINI_CHAIN = "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash-lite";
 
-async function askGemini(apiKey, prompt, isPro) {
+async function askGemini(apiKey, prompt, isPro, ctx) {
   const models = (process.env.GEMINI_MODELS || process.env.GEMINI_MODEL || GEMINI_CHAIN).split(",").map((m) => m.trim()).filter(Boolean);
   let busy = false;
   let misconfigured = false;
   for (const model of models) {
+    if (ctx.deadline - Date.now() < 5000) { busy = true; break; }
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
@@ -164,7 +166,9 @@ async function askGemini(apiKey, prompt, isPro) {
         contents: [{ role: "user", parts: [{ text: prompt }] }],
         generationConfig: { maxOutputTokens: isPro ? 8000 : 6000 },
       }),
+      signal: slot(ctx),
     }).catch(() => null);
+    console.log(`ai gemini ${model} ${res ? res.status : "timeout"}`);
     if (!res) { busy = true; continue; }
     if (res.status === 429 || res.status >= 500) { busy = true; continue; }
     if (!res.ok) { misconfigured = true; continue; }
@@ -175,7 +179,7 @@ async function askGemini(apiKey, prompt, isPro) {
       .map((p) => p.text)
       .join("\n")
       .trim();
-    if (text) return text;
+    if (text) { ctx.model = model; return text; }
     if (!cand) throw new AiError("Не получилось подготовить этот материал. Переформулируйте тему.", 422);
   }
   if (busy) throw new AiError("Бесплатный ИИ сейчас перегружен. Попробуйте через минуту.", 429);
@@ -185,13 +189,13 @@ async function askGemini(apiKey, prompt, isPro) {
 
 // Free providers are tried in the order from FREE_ORDER (default "openrouter,gemini"); a provider without a key is skipped.
 // A provider that fails or is busy hands over to the next one.
-async function askFree(keys, prompt, isPro) {
+async function askFree(keys, prompt, isPro, ctx) {
   const order = (process.env.FREE_ORDER || "openrouter,gemini").split(",").map((s) => s.trim());
   let last = null;
   for (const name of order) {
     try {
-      if (name === "openrouter" && keys.openrouterKey) return await askOpenRouter(keys.openrouterKey, prompt, isPro);
-      if (name === "gemini" && keys.geminiKey) return await askGemini(keys.geminiKey, prompt, isPro);
+      if (name === "openrouter" && keys.openrouterKey) return await askOpenRouter(keys.openrouterKey, prompt, isPro, ctx);
+      if (name === "gemini" && keys.geminiKey) return await askGemini(keys.geminiKey, prompt, isPro, ctx);
     } catch (error) {
       if (!(error instanceof AiError)) throw error;
       last = error;
@@ -204,11 +208,15 @@ async function askFree(keys, prompt, isPro) {
 // OpenRouter free models (ids end with ":free"). Change the list with OPENROUTER_MODELS.
 const OPENROUTER_CHAIN = "google/gemma-4-31b-it:free,nvidia/nemotron-3-ultra-550b-a55b:free,google/gemma-4-26b-a4b-it:free";
 
-async function askOpenRouter(apiKey, prompt, isPro) {
+// Each attempt gets at most 24 s and never runs past the overall deadline, so the function cannot hit Vercel's 60 s limit.
+const slot = (ctx) => AbortSignal.timeout(Math.max(1500, Math.min(24000, ctx.deadline - Date.now() - 2000)));
+
+async function askOpenRouter(apiKey, prompt, isPro, ctx) {
   const models = (process.env.OPENROUTER_MODELS || OPENROUTER_CHAIN).split(",").map((m) => m.trim()).filter(Boolean);
   let busy = false;
   let misconfigured = false;
   for (const model of models) {
+    if (ctx.deadline - Date.now() < 5000) { busy = true; break; }
     const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
@@ -221,13 +229,15 @@ async function askOpenRouter(apiKey, prompt, isPro) {
           { role: "user", content: prompt },
         ],
       }),
+      signal: slot(ctx),
     }).catch(() => null);
+    console.log(`ai openrouter ${model} ${res ? res.status : "timeout"}`);
     if (!res) { busy = true; continue; }
     if (res.status === 429 || res.status >= 500) { busy = true; continue; }
     if (!res.ok) { misconfigured = true; continue; }
     const data = await res.json().catch(() => ({}));
     const text = String(data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || "").trim();
-    if (text) return text;
+    if (text) { ctx.model = model; return text; }
     busy = true;
   }
   if (busy) throw new AiError("Бесплатный ИИ сейчас перегружен. Попробуйте через минуту.", 429);
