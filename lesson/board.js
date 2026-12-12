@@ -2,7 +2,7 @@ import { $, value, t, btn, esc, notify } from './common.js';
 import { shuffle } from './model.js';
 export function board() {
   const panel = $('board');
-  panel.innerHTML = `<article class="chalk">
+  panel.innerHTML = `<article class="lesson-board">
     <div class="row"><h2>${t('Экран урока', 'Сабақ экраны')}</h2>${btn('expand', t('На весь экран', 'Толық экран'))}</div>
     <textarea rows="2" id="instruction" maxlength="500" placeholder="${t('Напишите задание для класса…', 'Сыныпқа тапсырма жазыңыз…')}"></textarea>
     <div class="tiles"><div><div id="clock">05:00</div>

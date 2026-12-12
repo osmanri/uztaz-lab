@@ -5,19 +5,14 @@ import { board } from './board.js';
 import { scanner } from './scan.js';
 
 document.documentElement.lang = lang;
-document.title = t('Мой урок', 'Менің сабағым') + ' · Ұстаз Лаб';
+document.title = t('Мой урок', 'Менің сабағым') + ' | Ұстаз Лаб';
+$('tag').textContent = t('Рабочее место учителя', 'Мұғалімнің жұмыс орны');
 $('heading').textContent = t('Мой урок', 'Менің сабағым');
-$('library').textContent = t('Мои материалы', 'Материалдарым');
-$('language').textContent = t('ҚАЗ', 'РУС');
-$('language').onclick = () => {
-  const url = new URL(location.href);
-  const next = t('kk', 'ru');
-  try {
-    localStorage.setItem('ul_lang', next);
-  } catch {}
-  url.searchParams.set('lang', next);
-  location.assign(url);
-};
+$('lead').textContent = t(
+  'Заметка после урока, комплект к следующему, план на неделю, экран для класса, игры и проверка бланков по фото. Всё хранится на этом устройстве.',
+  'Сабақтан кейінгі жазба, келесі сабаққа жинақ, апталық жоспар, сынып экраны, ойындар және бланкілерді фотомен тексеру. Барлығы осы құрылғыда сақталады.',
+);
+$('library').innerHTML = '<i class="fa fa-folder-open"></i> ' + t('Мои материалы', 'Материалдарым');
 const tabs = {
   memory: ['book-open', t('Память класса', 'Сынып күнделігі')],
   bundle: ['layer-group', t('Комплект урока', 'Сабақ жинағы')],
@@ -71,7 +66,7 @@ $('context').oninput = (e) => {
 games();
 const stopAudio = board();
 scanner();
-function select() {
+function select(fromTab) {
   const key = Object.keys(tabs).find((k) => k === location.hash.slice(1) && k !== 'sor') || 'memory';
   for (const id in tabs) {
     $(id).hidden = id !== key;
@@ -80,7 +75,7 @@ function select() {
   $('context').hidden = key === 'board';
   if (key !== 'board') stopAudio();
   if (key === 'memory') refresh();
-  window.scrollTo(0, 0);
+  if (fromTab === true) $('lesson').scrollIntoView();
 }
-window.addEventListener('hashchange', select);
+window.addEventListener('hashchange', () => select(true));
 select();
