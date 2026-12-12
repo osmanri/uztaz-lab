@@ -237,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (digits.length !== 11) {
                         phoneInput.style.borderColor = '#ef4444';
                         phoneInput.focus();
-                        showLeadToast('Неполный номер телефона', 'Пожалуйста, укажите все 11 цифр номера телефона (например: +7 705 179-98-48)', true);
+                        showLeadToast('Неполный номер телефона', 'Пожалуйста, укажите все 11 цифр номера телефона (например: +7 778 390-74-86)', true);
                         return;
                     } else {
                         phoneInput.style.borderColor = '';
@@ -273,7 +273,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
                         showLeadToast('Заявка не отправлена', local
                             ? 'На локальной копии сайта отправка форм не работает. Проверьте форму на uztaz-lab.vercel.app.'
-                            : 'Сервер не ответил (код ' + res.status + '). Напишите нам в WhatsApp: +7 (705) 179-98-48', true);
+                            : 'Сервер не ответил (код ' + res.status + '). Напишите нам в WhatsApp: +7 (778) 390-74-86', true);
                         if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origBtnHtml; }
                         return;
                     }
@@ -308,7 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 } catch (err) {
                     console.error('Lead submission error:', err);
-                    showLeadToast('Нет связи', 'Похоже, пропал интернет. Попробуйте ещё раз или напишите нам в WhatsApp: +7 (705) 179-98-48', true);
+                    showLeadToast('Нет связи', 'Похоже, пропал интернет. Попробуйте ещё раз или напишите нам в WhatsApp: +7 (778) 390-74-86', true);
                     if (submitBtn) {
                         submitBtn.disabled = false;
                         submitBtn.innerHTML = origBtnHtml;
