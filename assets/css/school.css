@@ -198,3 +198,17 @@ main{overflow-x:clip}
 .board .ai-btn{background:#fffdf6}
 .board .ai-btn:hover{background:#f5c242;color:#16302a;border-color:#f5c242}
 .ai-out ul{list-style:disc}.ai-out li{display:list-item}
+
+/* fixes from review */
+.showcase-card .stamp{top:-16px;right:14px}
+.pin-note{display:block;max-width:560px;margin:34px auto 0;padding:14px 20px;background:#fffdf6 url(/images/tex/paper.jpg);color:#16302a;text-align:center;border-radius:3px;box-shadow:0 12px 20px -12px rgba(0,0,0,.6);transform:rotate(-.6deg)}
+.lead-tag{display:inline-block;margin-bottom:18px}
+.showcase-action{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sticky .btn-primary:not(.btn-sm):hover{background:#16302a!important;color:#fdf6dd!important}
+.sticky .btn-primary:not(.btn-sm):hover::after{background:#f5c242;color:#16302a}
+.sticky .btn-primary:not(.btn-sm){background:#1f5c4d!important;color:#fdf6dd!important}
+.chalk{z-index:0!important;pointer-events:none}
+.lead-card,.lead-info{position:relative;z-index:2}
+.btn-whatsapp{background:linear-gradient(135deg,#17936a,#0e7468)!important}
+.btn-telegram{background:linear-gradient(135deg,#1d8fc7,#12709f)!important}
+.catalog-format-tag{color:#a8481b!important}

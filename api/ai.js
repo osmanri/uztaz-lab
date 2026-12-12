@@ -1,5 +1,6 @@
 // Vercel Function: AI assistant for teachers (lesson plans, tests, attestation texts).
-// Env vars in Vercel: ANTHROPIC_API_KEY (required), AI_PRO_CODES (optional, comma-separated access codes for paid users).
+// Env vars in Vercel: GEMINI_API_KEY (free tier, used for free users), ANTHROPIC_API_KEY (Claude, used for Pro users),
+// AI_PRO_CODES (comma-separated access codes for paid users), GEMINI_MODEL (optional).
 import Anthropic from "@anthropic-ai/sdk";
 
 const MODEL = "claude-opus-5-5";
@@ -48,8 +49,9 @@ function limited(key, max, windowMs) {
 }
 
 export async function POST(request) {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) {
+  const claudeKey = process.env.ANTHROPIC_API_KEY;
+  const geminiKey = process.env.GEMINI_API_KEY;
+  if (!claudeKey && !geminiKey) {
     return json({ status: "error", message: "ИИ-помощник ещё не подключён. Напишите нам в Telegram — подключим." }, 503);
   }
 
@@ -100,6 +102,25 @@ export async function POST(request) {
     .filter(Boolean)
     .join("\n");
 
+  // Free users go to the free Gemini tier when it is configured; Pro users get Claude when it is configured.
+  const useClaude = claudeKey && (isPro || !geminiKey);
+  try {
+    const text = useClaude ? await askClaude(claudeKey, prompt, isPro) : await askGemini(geminiKey, prompt, isPro);
+    return json({ status: "success", text, pro: isPro });
+  } catch (error) {
+    if (error instanceof AiError) return json({ status: "error", message: error.message }, error.http);
+    return json({ status: "error", message: "Не удалось получить ответ. Попробуйте ещё раз." }, 502);
+  }
+}
+
+class AiError extends Error {
+  constructor(message, http = 502) {
+    super(message);
+    this.http = http;
+  }
+}
+
+async function askClaude(apiKey, prompt, isPro) {
   const client = new Anthropic({ apiKey });
   try {
     const response = await client.messages.create({
@@ -109,26 +130,46 @@ export async function POST(request) {
       system: SYSTEM,
       messages: [{ role: "user", content: prompt }],
     });
-
     if (response.stop_reason === "refusal") {
-      return json({ status: "error", message: "Не получилось подготовить этот материал. Переформулируйте тему." }, 422);
+      throw new AiError("Не получилось подготовить этот материал. Переформулируйте тему.", 422);
     }
-    const text = response.content
-      .filter((b) => b.type === "text")
-      .map((b) => b.text)
-      .join("\n")
-      .trim();
-    if (!text) return json({ status: "error", message: "Пустой ответ. Попробуйте ещё раз." }, 502);
-    return json({ status: "success", text, pro: isPro });
+    const text = response.content.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
+    if (!text) throw new AiError("Пустой ответ. Попробуйте ещё раз.");
+    return text;
   } catch (error) {
-    if (error instanceof Anthropic.RateLimitError) {
-      return json({ status: "error", message: "Сейчас много запросов. Попробуйте через минуту." }, 429);
-    }
-    if (error instanceof Anthropic.AuthenticationError) {
-      return json({ status: "error", message: "Ошибка настройки ИИ-помощника. Сообщите нам." }, 500);
-    }
-    return json({ status: "error", message: "Не удалось получить ответ. Попробуйте ещё раз." }, 502);
+    if (error instanceof AiError) throw error;
+    if (error instanceof Anthropic.RateLimitError) throw new AiError("Сейчас много запросов. Попробуйте через минуту.", 429);
+    if (error instanceof Anthropic.AuthenticationError) throw new AiError("Ошибка настройки ИИ-помощника. Сообщите нам.", 500);
+    throw new AiError("Не удалось получить ответ. Попробуйте ещё раз.");
   }
+}
+
+// Free tier of the Google Gemini API (plain REST, no SDK). Model can be changed with GEMINI_MODEL.
+async function askGemini(apiKey, prompt, isPro) {
+  const model = process.env.GEMINI_MODEL || "gemini-4-hydrogen";
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM }] },
+      contents: [{ role: "user", parts: [{ text: prompt }] }],
+      generationConfig: { maxOutputTokens: isPro ? 8000 : 6000 },
+    }),
+  }).catch(() => null);
+  if (!res) throw new AiError("Нет связи с ИИ. Попробуйте ещё раз.");
+  if (res.status === 429) throw new AiError("Бесплатный ИИ сейчас перегружен. Попробуйте через минуту.", 429);
+  if (res.status === 400 || res.status === 403 || res.status === 404) throw new AiError("Ошибка настройки ИИ-помощника. Сообщите нам.", 500);
+  if (!res.ok) throw new AiError("Не удалось получить ответ. Попробуйте ещё раз.");
+  const data = await res.json().catch(() => ({}));
+  const cand = data.candidates && data.candidates[0];
+  if (!cand) throw new AiError("Не получилось подготовить этот материал. Переформулируйте тему.", 422);
+  const text = ((cand.content && cand.content.parts) || [])
+    .filter((p) => p.text && !p.thought)
+    .map((p) => p.text)
+    .join("\n")
+    .trim();
+  if (!text) throw new AiError("Пустой ответ. Попробуйте ещё раз.");
+  return text;
 }
 
 export function GET() {
