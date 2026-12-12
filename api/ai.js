@@ -81,7 +81,7 @@ export async function POST(request) {
   if (code && !isPro) return json({ status: "error", message: "Код доступа не найден. Проверьте код или напишите нам." }, 403);
 
   const ip = (request.headers.get("x-forwarded-for") || "anon").split(",")[0].trim();
-  if (!Array.isArray(body.debugModels) /* TEMP-DEBUG */ && (isPro ? limited("pro:" + code, 60, 3600_000) : limited("free:" + ip, 6, 24 * 3600_000))) {
+  if (isPro ? limited("pro:" + code, 60, 3600_000) : limited("free:" + ip, 6, 24 * 3600_000)) {
     return json(
       {
         status: "limit",
@@ -107,13 +107,12 @@ export async function POST(request) {
   // Free users go to the free Gemini tier when it is configured; Pro users get Claude when it is configured.
   const useClaude = claudeKey && (isPro || !hasFree);
   const ctx = { deadline: Date.now() + 52000, model: "claude", trace: [], t0: Date.now() };
-  // TEMP-DEBUG: test single free models (only ids ending with ":free")
-  if (Array.isArray(body.debugModels) && body.debugModels.every((m) => /^[\w./~-]+:free$/.test(m))) ctx.models = body.debugModels.slice(0, 2);
   try {
     const text = useClaude ? await askClaude(claudeKey, prompt, isPro) : await askFree({ geminiKey, openrouterKey }, prompt, isPro, ctx);
     return json({ status: "success", text, pro: isPro, model: ctx.model });
   } catch (error) {
-    if (error instanceof AiError) return json({ status: "error", message: error.message, trace: ctx.trace }, error.http);
+    console.log("ai failed", JSON.stringify(ctx.trace));
+    if (error instanceof AiError) return json({ status: "error", message: error.message }, error.http);
     return json({ status: "error", message: "Не удалось получить ответ. Попробуйте ещё раз." }, 502);
   }
 }
@@ -215,7 +214,7 @@ const OPENROUTER_CHAIN = "meta/muse-ember-1.1:free,google/gemma-4-31b-it:free,go
 const slot = (ctx) => AbortSignal.timeout(Math.max(1500, Math.min(24000, ctx.deadline - Date.now() - 2000)));
 
 async function askOpenRouter(apiKey, prompt, isPro, ctx) {
-  const models = ctx.models || (process.env.OPENROUTER_MODELS || OPENROUTER_CHAIN).split(",").map((m) => m.trim()).filter(Boolean);
+  const models = (process.env.OPENROUTER_MODELS || OPENROUTER_CHAIN).split(",").map((m) => m.trim()).filter(Boolean);
   let busy = false;
   let misconfigured = false;
   for (const model of models) {
