@@ -194,6 +194,39 @@
  <p class="qz-hint">Текст — черновик. Проверьте выводы и план коррекции перед сдачей.</p>
 </div>
 </div></section>
+<section class="section cork" id="school"><div class="container">
+<div class="section-header"><span class="badge-pill badge-accent section-tag">Для завуча и директора</span><h2>Сводный отчёт по школе</h2><p>Вставьте таблицу из Excel или Google Таблиц: класс, предмет, фамилия (необязательно), балл. Получите сравнение классов и предметов, список учеников с «2» и справку для педсовета. Фамилии остаются в вашем браузере.</p></div>
+<div class="qz-wrap">
+ <div class="qz-main">
+  <div class="an-grid">
+   <label class="ai-l">Вид работы<select id="scKind"><option>СОЧ</option><option>СОР</option></select></label>
+   <label class="ai-l">Период<input id="scPeriod" maxlength="80" placeholder="за 2 четверть 2026-2027"></label>
+   <label class="ai-l">Что вставляете<select id="scMode"><option value="points">Баллы</option><option value="marks">Готовые оценки 2–5</option></select></label>
+   <label class="ai-l" id="scMaxL">Максимальный балл<input id="scMax" type="number" min="1" max="200" value="20"></label>
+  </div>
+  <label class="ai-l">Таблица результатов<textarea id="scData" rows="9" placeholder="7А;Математика;Иванов Айдар;15&#10;7А;Математика;Омарова Дина;9&#10;7Б;Математика;Сериков Нурлан;18&#10;Столбцы: класс, предмет, фамилия (можно без неё), балл. Разделитель: Tab (из Excel), точка с запятой или |."></textarea></label>
+  <details class="an-scale"><summary>Шкала перевода в оценку</summary>
+   <p>Как в анализе одного класса: «3» от 40%, «4» от 65%, «5» от 85%. Для готовых оценок шкала не нужна.</p>
+   <div class="an-grid"><label class="ai-l">«3» от, %<input id="scT3" type="number" value="40"></label><label class="ai-l">«4» от, %<input id="scT4" type="number" value="65"></label><label class="ai-l">«5» от, %<input id="scT5" type="number" value="85"></label></div>
+  </details>
+  <button type="button" class="btn btn-slide" id="scGo"><span>Собрать отчёт</span><i aria-hidden="true">→</i></button>
+  <p class="qz-err" id="scErr" hidden></p>
+ </div>
+ <aside class="qz-ai">
+  <h3>Что вы получите</h3>
+  <ul class="an-help"><li>Таблицу по каждому классу и предмету: успеваемость, качество знаний, СОУ, средняя оценка.</li><li>Выделение тех, кто заметно ниже среднего по школе.</li><li>Список учеников с «2» по классам: для работы с родителями.</li><li>Справку для педсовета с предложениями, на русском или казахском.</li><li>Word и печать одним нажатием.</li></ul>
+  <p class="qz-hint">Если фамилий нет, будут только числа. Любые данные считаются в браузере, на сервер для справки уходят только итоговые цифры без фамилий.</p>
+ </aside>
+</div>
+<div class="qz-main an-res" id="scRes" hidden>
+ <h3>Результаты по школе</h3>
+ <div id="scOut"></div>
+ <div class="qz-actions"><label class="ai-l an-inline">Язык справки<select id="scLang"><option value="ru">Русский</option><option value="kk">Қазақша</option></select></label><label class="ai-l an-inline">Код Pro<input id="scCode" maxlength="60" placeholder="если есть"></label></div>
+ <div class="qz-actions"><button type="button" class="ai-btn" id="scAi">Написать справку для педсовета</button><button type="button" class="ai-btn" id="scWord">Скачать в Word</button><button type="button" class="ai-btn" id="scPrint">Печать</button></div>
+ <div class="ai-out an-text" id="scText" data-noi18n></div>
+ <p class="qz-hint">Справка — черновик. Проверьте выводы и добавьте ответственных и сроки перед педсоветом.</p>
+</div>
+</div></section>
 </main><!-- /#mainContent -->
 
 <!-- Финальный Luxury-футер -->
@@ -315,10 +348,11 @@
 </button>
 
 <!-- Modern Vanilla JS -->
-<script src="/assets/js/i18n.js?v=35"></script>
+<script src="/assets/js/i18n.js?v=36"></script>
 <script src="/assets/js/app.js" defer></script>
 
 <script src="/assets/js/animata.js?v=29" defer></script>
 <script src="/assets/js/analysis.js?v=29" defer></script>
+<script src="/assets/js/school-report.js?v=2" defer></script>
 </body>
 </html>

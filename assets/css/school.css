@@ -384,3 +384,12 @@ main{overflow-x:clip}
 .fav-filter{font:inherit;font-weight:600;cursor:pointer;border:1.5px solid #1f5c4d;background:#fffdf6;color:#1f5c4d;border-radius:20px;padding:8px 16px}
 .fav-filter.on{background:#1f5c4d;color:#fdf6dd}
 @media print{.my-bar,.my-list,.cork,.my-tools,.my-note{display:none!important}}
+/* Сводный отчёт по школе */
+.sc-table{width:100%;min-width:640px;font-size:14px}.sc-table th{text-align:left;padding:7px 8px 7px 0;border-bottom:2px solid #1f5c4d;font-size:13px}
+.sc-table td{padding:6px 8px 6px 0;text-align:left!important;font-weight:400!important}
+.sc-table td:first-child{font-weight:700!important}
+.sc-low td{background:#fdecc8}.sc-high td{background:#dcefdc}.sc-total td{font-weight:700!important;border-top:2px solid #1f5c4d}
+.sc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:8px}.sc-cols ul,.sc-twos{margin:0;padding-left:20px;line-height:1.55}
+.sc-good{color:#1f5c4d;font-weight:600}
+.ai-tablewrap{overflow-x:auto}
+@media print{#school{display:block}.board{display:none!important}}
