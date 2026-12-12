@@ -145,5 +145,5 @@
   if (lang !== 'kk') return;
   document.documentElement.lang = 'kk';
   // Словарь подгружается синхронно, чтобы перевод прошёл до остальных скриптов
-  document.write('<script src="/assets/js/' + (IS_APP ? 'kk-app' : 'kk') + '.js?v=36"><\/script>');
+  document.write('<script src="/assets/js/' + (IS_APP ? 'kk-app' : 'kk') + '.js?v=37"><\/script>');
 })();

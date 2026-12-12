@@ -393,3 +393,7 @@ main{overflow-x:clip}
 .sc-good{color:#1f5c4d;font-weight:600}
 .ai-tablewrap{overflow-x:auto}
 @media print{#school{display:block}.board{display:none!important}}
+
+/* Логотип: колба с карандашом и надпись Ustaz Lab уже в картинке, текстовая подпись не нужна */
+.logo-tagline{display:none!important}
+.brand-logo img{flex:none;max-width:60vw}
