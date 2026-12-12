@@ -174,6 +174,7 @@ function play(qs, mode) {
     $('stage').innerHTML =
       `<div class="row"><b>${score} ✓ · ${n} / ${qs.length}</b><b id="seconds"></b>${btn('end', '×')}</div>${html}`;
     $('end').onclick = () => dialog.close();
+    if (mode === 'sprintMode') $('seconds').textContent = Math.max(0, Math.ceil((end - Date.now()) / 1000)) + ' ' + t('с', 'с');
   }
   function finish() {
     clearInterval(timer);
