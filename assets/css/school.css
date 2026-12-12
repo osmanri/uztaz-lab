@@ -329,3 +329,16 @@ main{overflow-x:clip}
  .nav-link{padding:6px 5px;font-size:13px}
  .header-actions .btn-primary{padding:8px 12px}
 }
+
+/* "new" block on the home page */
+.nw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:8px}
+.nw-card{display:flex;flex-direction:column;background:#fffdf6;border:1.5px solid #d9e2d8;border-radius:10px;padding:22px 22px 20px;color:#16302a;text-decoration:none;box-shadow:0 14px 24px -20px rgba(22,48,42,.6);transition:transform .2s,border-color .2s}
+.nw-card:hover{transform:translateY(-3px);border-color:#1f5c4d;color:#16302a}
+.nw-card h3{font-family:'Source Serif 4',serif;font-size:22px;margin:8px 0 8px}
+.nw-card p{margin:0 0 14px;color:#46584f;font-size:15px;line-height:1.5;flex:1}
+.nw-card b{color:#1f5c4d}
+.nw-tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1f5c4d;background:#e6f0e8;border-radius:99px;padding:4px 10px}
+.nw-hot{background:var(--note-y,#fdf1a6);border-color:#e8d27a;transform:rotate(-.6deg)}
+.nw-hot .nw-tag{background:#c0392b;color:#fff}
+.nw-hot:hover{transform:rotate(-.6deg) translateY(-3px)}
+@media(max-width:860px){.nw-grid{grid-template-columns:1fr}.nw-hot{transform:none}.nw-hot:hover{transform:translateY(-3px)}}
