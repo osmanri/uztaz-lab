@@ -135,7 +135,7 @@
     try{
       sessionStorage.setItem('ul_quizToGame',JSON.stringify(lines.join('\n')));
       location.assign('/lesson#game');
-    }catch{showErr('Storage unavailable')}
+    }catch{showErr(document.documentElement.lang==='kk'?'Браузерде дерек сақтауға рұқсат беріңіз.':'Разрешите хранение данных в браузере.')}
   };
   try {
     const imported=JSON.parse(sessionStorage.getItem('ul_gameToQuiz'));

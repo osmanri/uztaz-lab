@@ -356,7 +356,7 @@ export function planner(transfer) {
     const params = { ...c, task };
     if (task === 'bridge') {
       Object.assign(r, { parallel, note });
-      params.notes = note + '\n' + t('Параллельный класс ', 'Қатарлас сынып ') + parallel;
+      params.notes = note + (parallel ? '\n' + t('Параллельный класс ', 'Қатарлас сынып ') + parallel : '');
     } else if (task === 'bundle') {
       const prior = load().find((p) => p.id === value('previous'));
       params.goals = value('goals');

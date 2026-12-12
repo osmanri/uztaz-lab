@@ -1,6 +1,7 @@
-import { clipboard, evaluate, settingsError, summarize } from './score-model.js';
+import { clipboard, evaluate, settingsError, summarize } from './score-model.js?v=2';
 
 const $ = id => document.getElementById(id);
+const dc = v => String(v).replace('.', ',');
 export const tr = (ru, kk) => document.documentElement.lang === 'kk' ? kk : ru;
 if (document.documentElement.lang === "kk") {
   document.querySelectorAll("[data-kk]").forEach(node => node.textContent = node.dataset.kk);
@@ -98,7 +99,7 @@ export function grid(prefix, onChange) {
         const field = document.createElement('input');
         field.value = v;
         field.maxLength = 80;
-        field.placeholder = tr('Цель №','Мақсат №') + (i+1);
+        field.placeholder = tr('Цель задания №','Тапсырма мақсаты №') + (i+1);
         field.setAttribute('aria-label',field.placeholder);
         field.addEventListener('input',()=>goals[i]=field.value);
         goalPanel.append(field);
@@ -199,8 +200,8 @@ export function grid(prefix, onChange) {
       else if (!isMarks()) {
         output.classList.add('sg-grade-' + item.mark);
         const p = Math.floor(item.percent * 100) / 100;
-        if (isTasks()) row.querySelector('.sg-sum').textContent = item.total;
-        row.querySelector('.sg-percent').textContent = p + '%';
+        if (isTasks()) row.querySelector('.sg-sum').textContent = dc(item.total);
+        row.querySelector('.sg-percent').textContent = dc(p) + '%';
         output.innerHTML = '<b>' + item.mark + '</b>';
       }
     }
@@ -209,7 +210,7 @@ export function grid(prefix, onChange) {
     notice.textContent = message;
     live.innerHTML = state ? [
       [tr('Писали','Жазды'), state.n], [tr('Отсутствовали','Келмеді'), state.absent],
-      [tr('Успеваемость','Үлгерім'), state.usp+'%'], [tr('Качество знаний','Білім сапасы'), state.kach+'%']
+      [tr('Успеваемость','Үлгерім'), dc(state.usp)+'%'], [tr('Качество знаний','Білім сапасы'), dc(state.kach)+'%']
     ].map(([k,v]) => '<div><b>' + v + '</b>' + k + '</div>').join('') :
       mistakes ? tr('Строк с ошибками — ', 'Қате жолдар саны — ') + mistakes :
       rows.length ? errors.empty : tr('Итоги появятся после ввода данных.', 'Нәтижелер деректер енгізілгеннен кейін шығады.');

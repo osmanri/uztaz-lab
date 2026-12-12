@@ -152,6 +152,7 @@ export async function POST(request) {
     subject ? `Предмет: ${subject}` : "",
     grade ? `Класс: ${grade}` : "",
     topic ? `Тема: ${topic}` : "",
+    topic && !isDoc ? "Держись точно этой темы. Не заменяй её более общей или соседней темой." : "",
     goals ? `Цели обучения (коды по программе): ${goals}` : "",
     `Язык материала: ${lang}`,
     notes ? `Пожелания учителя: ${notes}` : "",

@@ -1,4 +1,4 @@
-import { grid, tr } from './score-grid.js?v=2';
+import { grid, tr } from './score-grid.js?v=3';
 import {weakTopics} from '/lesson/model.js';
 /* SOR/SOCh results analysis: all numbers are computed here, the AI only writes the text around them. */
 (function () {
@@ -57,6 +57,7 @@ import {weakTopics} from '/lesson/model.js';
     return t;
   }
 
+  function taskLine(item) { return '№' + item.number + (item.goal ? ' (' + item.goal + ')' : '') + ' — ' + dc(item.percent) + '%'; }
   function err(t) { $('anErr').textContent = t || ''; $('anErr').hidden = !t; }
 
   $('anGo').addEventListener('click', function () {
@@ -70,21 +71,20 @@ import {weakTopics} from '/lesson/model.js';
     $('anNums').innerHTML = table(s) + bars(s);
     $('anText').innerHTML = '';
     const targets=weakTopics(s.tasks,s.goals);
-    $('anFocus').textContent=targets.length ? tr('Начать с ', 'Алдымен ') + targets.slice(0,3).map(item =>
-      '№'+item.number+' '+item.goal+' · '+item.percent+'%').join(' / ') : '';
+    $('anFocus').textContent=targets.length ? tr('Начать с заданий: ', 'Алдымен мына тапсырмалар: ') + targets.slice(0,3).map(taskLine).join('; ') : '';
     $('anRes').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   $('anRemedy').addEventListener('click',()=>{
     if(!stats)return;
     const targets=weakTopics(stats.tasks,stats.goals).slice(0,3);
-    const notes=targets.map(item=>'№'+item.number+' '+item.goal+' · '+item.percent+'%');
+    const notes=targets.map(item=>tr('Слабое задание ','Әлсіз тапсырма ')+taskLine(item));
     const hard=$('anHard').value.trim();
     if(hard) notes.unshift(hard);
     const draft={
       subject:$('anSubj').value,grade:$('anGrade').value,
       topic:targets[0]?.goal||hard.slice(0,200)||$('anPeriod').value,
-      note:[$('anKind').value, ...notes, tr('Качество знаний ','Білім сапасы ')+stats.kach+'%'].join('\n')
+      note:[[$('anKind').value, $('anPeriod').value].filter(Boolean).join(' '), ...notes, tr('Качество знаний ','Білім сапасы ')+dc(stats.kach)+'%'].join('\n')
     };
     try{
       sessionStorage.setItem('ul_remedy',JSON.stringify(draft));

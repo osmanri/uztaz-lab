@@ -222,7 +222,7 @@ function play(qs, mode) {
     timer = setInterval(() => {
       if (!dialog.open) return clearInterval(timer);
       if (Date.now() >= end) return finish();
-      $('seconds').textContent = Math.ceil((end - Date.now()) / 1000) + ' s';
+      $('seconds').textContent = Math.ceil((end - Date.now()) / 1000) + ' ' + t('с', 'с');
     }, 200);
   dialog.onclose = () => clearInterval(timer);
 }
