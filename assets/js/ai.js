@@ -89,8 +89,8 @@
   // Some models still answer with LaTeX: turn simple formulas into plain text
   function plainMath(t) {
     return t.replace(/\$\$?([^$\n]{1,200})\$\$?/g, function (m, f) {
-      return f.replace(/\cdot/g, '·').replace(/\times/g, '×').replace(/\div/g, ':').replace(/\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)')
-        .replace(/\sqrt\{([^}]*)\}/g, '√($1)').replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\[a-z]+/gi, '').replace(/[{}]/g, '').trim();
+      return f.replace(/\\cdot/g, '·').replace(/\\times/g, '×').replace(/\\div/g, ':').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)')
+        .replace(/\\sqrt\{([^}]*)\}/g, '√($1)').replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\\[a-z]+/gi, '').replace(/[{}]/g, '').trim();
     });
   }
 
