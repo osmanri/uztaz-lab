@@ -1,0 +1,411 @@
+import {
+  $,
+  value,
+  attr,
+  esc,
+  t,
+  btn,
+  context,
+  read,
+  write,
+  go,
+  generate,
+  notify,
+  dictate,
+  display,
+  wordDownload,
+  title,
+  render,
+  print,
+} from './common.js';
+import { groups, localDate, matching, norm, parseBlocks } from './model.js';
+import { sample } from './sample.js';
+import { immediate } from './cards.js';
+
+const names = {
+  bridge: t('Память класса', 'Сынып күнделігі'),
+  bundle: t('Комплект урока', 'Сабақ жинағы'),
+  week: t('На неделю', 'Апталық жоспар'),
+  resume: t('Где остановились', 'Тоқтаған жеріміз'),
+  retry: t('На следующем уроке · 5 минут', 'Келесі сабақта · 5 минут'),
+  before: t('До объяснения', 'Түсіндіру алдында'),
+  explain: t('Как объяснить', 'Қалай түсіндіру керек'),
+  home: t('Домашнее задание', 'Үй тапсырмасы'),
+  key: t('Для учителя · ответы', 'Мұғалімге · жауаптар'),
+  hook: t('Начало урока', 'Сабақтың басы'),
+  goals: t('Цели и критерии', 'Мақсаттар мен критерийлер'),
+  plan: 'ҚМЖ',
+  slides: t('Слайды', 'Слайдтар'),
+  sheet: t('Рабочий лист', 'Жұмыс парағы'),
+  levels: t('Уровни A, B, C', 'A, B, C деңгейлері'),
+  quiz: t('Вопросы для игры', 'Ойын сұрақтары'),
+  tests: t('Тесты A и B', 'A және B тесттері'),
+};
+const hint = t(
+  'Проверьте задания и ответы перед уроком.',
+  'Сабақ алдында тапсырмалар мен жауаптарды тексеріңіз.',
+);
+const sendHint = t(
+  'По кнопке «ИИ» поля формы и выбранная заметка отправляются ИИ. Не указывайте личные данные.',
+  '«ЖИ» батырмасы арқылы форма мен таңдалған жазба ЖИ-ге жіберіледі. Жеке дерек енгізбеңіз.',
+);
+const result = (k) => `<p role="alert"></p><div id="result-${k}"></div>`;
+const start = localDate(new Date(), (8 - new Date().getDay()) % 7 || 7);
+const panels = { bridge: 'memory', bundle: 'bundle', week: 'week' };
+const load = () => read('planner', []);
+const recordId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+function update(r) {
+  const history = load().filter((item) => item.id !== r.id);
+  return write('planner', [r, ...history]);
+}
+function label(r, k) {
+  if (k.startsWith('day')) {
+    const date = localDate(r.start + 'T12:00:00', Number(k.slice(3)) - 1);
+    return new Date(date + 'T12:00:00').toLocaleDateString(t('ru-KZ', 'kk-KZ'), {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'short',
+    });
+  }
+  return [k === 'retry' ? r.grade : k === 'before' ? r.parallel : '', names[k]].filter(Boolean).join(' · ');
+}
+function asText(r) {
+  return ['## ' + title(r), ...groups[r.task].map((k) => '## ' + label(r, k) + '\n' + r.parts[k])].join(
+    '\n\n',
+  );
+}
+function validate(c) {
+  for (const k of ['grade', 'subject', 'topic'])
+    if (!c[k]) {
+      $(k).focus();
+      notify(t('Укажите класс, предмет и тему.', 'Сыныпты, пәнді және тақырыпты енгізіңіз.'));
+      return false;
+    }
+  return true;
+}
+export function planner(transfer) {
+  $('memory').innerHTML = `<article>
+    <div class="row"><h2>${t('Как прошёл урок?', 'Сабақ қалай өтті?')}</h2>
+      ${btn('demo', t('Заполнить пример', 'Үлгімен толтыру'), 'small')}</div>
+    <div id="recall"></div><div id="warmup"></div>
+    <label>${t('Заметка после урока', 'Сабақтан кейінгі жазба')}
+    <textarea id="note" rows="4" maxlength="1200" placeholder="${t('Дошли до стр. 56. При сложении дробей складывают знаменатели. Не успели дать домашнее задание.', '56-бетке жеттік. Бөлшектерді қосқанда бөлімдерін де қосады. Үй тапсырмасын беріп үлгермедік.')}"></textarea></label>
+    <div class="row"><label>${t('Параллельный класс · по желанию', 'Қатарлас сынып · міндетті емес')}
+      <input id="parallel" maxlength="20" placeholder="5Б" list="classes"></label>
+      ${btn('voice', '<i class="fas fa-microphone"></i> ' + t('Диктовать', 'Дауыспен енгізу'))}</div>
+    <p>${t('Записи остаются в этом браузере. Диктовку может обрабатывать сервис браузера.', 'Жазбалар осы браузерде қалады. Дыбысты браузер қызметі өңдеуі мүмкін.')} ${sendHint}</p>
+    <div class="actions">${btn('quick', t('Сохранить и получить карточки', 'Сақтап, карточкалар алу'), 'primary')}
+      ${btn('bridgeAI', t('ИИ · разобрать ошибку', 'ЖИ · қатені талдау'))}</div>${result('bridge')}</article>
+    <article><div class="row"><h2>${t('История уроков', 'Сабақтар тарихы')}</h2><input type="search" id="search" placeholder="${t('Класс, тема или дата', 'Сынып, тақырып не күн')}"></div><div id="history"></div></article>`;
+  $('bundle').innerHTML = `<article><h2>${names.bundle}</h2>
+    <p>${t('По одной теме получите ҚМЖ, слайды, рабочий лист, задания трёх уровней, игру, тесты и ключи.', 'Бір тақырыптан ҚМЖ, слайдтар, жұмыс парағы, үш деңгейлі тапсырмалар, ойын, тесттер мен жауаптар алыңыз.')}</p>
+    <label>${names.goals}<textarea id="goals" maxlength="400" rows="2" placeholder="${t('Укажите коды из программы, если они известны', 'Бағдарлама кодтары белгілі болса, енгізіңіз')}"></textarea></label>
+    <label>${t('Особенности урока', 'Сабақ ерекшеліктері')}<textarea id="wishes" maxlength="600" rows="2"></textarea></label>
+    <label>${t('Учесть прошлый урок', 'Өткен сабақты ескеру')}<select id="previous"></select></label>
+    <p>${sendHint}</p><div class="actions">${btn('bundleAI', t('ИИ · собрать комплект', 'ЖИ · жинақ жасау'), 'primary')}${btn('sample-bundle', t('Готовый урок · дроби', 'Дайын сабақ · бөлшектер'))}</div>${result('bundle')}</article>`;
+  $('week').innerHTML = `<article><h2>${t('Пять учебных дней', 'Бес оқу күні')}</h2>
+    <label>${t('Первый день', 'Бірінші күн')}<input type="date" id="start" value="${start}"></label>
+    <label>${t('Подтемы по порядку · необязательно', 'Ретімен бес тақырыпша · міндетті емес')}<textarea id="schedule" rows="5" maxlength="1200"></textarea></label>
+    <p>${sendHint}</p><div class="actions">${btn('weekAI', t('ИИ · подготовить неделю', 'ЖИ · аптаны дайындау'), 'primary')}${btn('sample-week', t('Готовая неделя · дроби', 'Дайын апта · бөлшектер'))}</div>${result('week')}</article>`;
+  const draft = read('notedraft', '');
+  $('note').value = transfer?.note || draft;
+
+  $('note').oninput = () => write('notedraft', $('note').value);
+  if (transfer) {
+    if (draft && draft !== transfer.note) write('previousdraft', draft);
+    $('note').oninput();
+  }
+  if (read('previousdraft', '')) {
+    const recover = document.createElement('button');
+    recover.textContent = t('Восстановить прошлый черновик', 'Алдыңғы жобаны қалпына келтіру');
+    recover.onclick = () => {
+      const saved = read('previousdraft', '');
+      write('previousdraft', value('note'));
+      $('note').value = saved;
+      $('note').oninput();
+      if (!read('previousdraft', '')) recover.remove();
+    };
+    $('note').parentElement.after(recover);
+  }
+  dictate('voice', 'note');
+  $('demo').onclick = () => {
+    if (value('note') && !confirm(t('Заменить черновик примером?', 'Жобаны үлгімен ауыстыру керек пе?')))
+      return;
+    const fields = {
+      grade: '5А',
+      subject: 'Математика',
+      topic: t('Сложение дробей', 'Бөлшектерді қосу'),
+      parallel: '5Б',
+      note: $('note').placeholder,
+    };
+    for (const [k, v] of Object.entries(fields)) $(k).value = v;
+    write('context', context());
+    $('note').oninput();
+    refresh();
+  };
+  function refresh() {
+    const history = load(),
+      c = context();
+    for (const [id, k] of [
+      ['classes', 'grade'],
+      ['subjects', 'subject'],
+      ['topics', 'topic'],
+    ]) {
+      $(id).innerHTML = [...new Set(history.map((r) => r[k]))]
+        .map((v) => `<option value="${attr(v)}"></option>`)
+        .join('');
+    }
+    const matches = matching(
+      history.filter((r) => r.task === 'bridge'),
+      c,
+    );
+    const prev = $('previous').value;
+    $('previous').innerHTML =
+      `<option value="">${t('Без заметок', 'Жазбасыз')}</option>` +
+      matches
+        .map(
+          (r) =>
+            `<option value="${attr(r.id)}">${esc(r.date + ' · ' + r.grade + ' · ' + r.topic + ' — ' + r.note.slice(0, 70))}</option>`,
+        )
+        .join('');
+    if (matches.some((r) => r.id === prev)) $('previous').value = prev;
+    const recap = matches.filter((r) => norm(r.grade) === norm(c.grade)).slice(0, 4);
+    $('warmup').innerHTML = recap.length
+      ? btn(
+          'practice',
+          t('Повторить по прошлым урокам', 'Өткен сабақтарды қайталау') + ' · ' + recap.length,
+          'small',
+        )
+      : '';
+    if (recap.length)
+      $('practice').onclick = () =>
+        display(
+          recap.map((r) => r.parts.retry),
+          c.grade + ' · ' + c.subject,
+        );
+    // A note shared from a parallel class on today's topic takes priority over older, unrelated lessons.
+    const r = matches.find((item) => norm(item.topic) === norm(c.topic)) || matches[0];
+    $('recall').innerHTML = r
+      ? `<div class="tip"><b>${esc(r.grade + ' · ' + r.topic + ' · ' + r.date)}</b>
+      <div>${esc(norm(c.grade) === norm(r.grade) ? r.parts.resume : r.parts.before)}</div>
+      ${btn('recallOpen', t('Открыть карточки', 'Карточкаларды ашу'), 'small')}</div>`
+      : '';
+    if (r) $('recallOpen').onclick = () => show(r);
+    drawHistory();
+  }
+  function drawHistory() {
+    const history = load().filter((r) =>
+      norm(title(r) + ' ' + r.date + ' ' + (r.parallel || '')).includes(norm(value('search'))),
+    );
+    $('history').innerHTML =
+      history
+        .map(
+          (
+            r,
+            i,
+          ) => `<div class="row entry"><button data-open="${i}">${esc(title(r))}<small>${esc(r.date)} · ${names[r.task]}</small></button>
+      <button data-delete="${i}" aria-label="${t('Удалить', 'Жою')}">×</button></div>`,
+        )
+        .join('') ||
+      `<p>${t('Здесь появятся сохранённые карточки, комплекты и планы.', 'Сақталған карточкалар, жинақтар мен жоспарлар осы жерде болады.')}</p>`;
+    $('history').onclick = (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.open) {
+        const r = history[b.dataset.open];
+        for (const k of ['grade', 'subject', 'topic']) $(k).value = r[k];
+        write('context', context());
+        refresh();
+        go(panels[r.task]);
+        show(r);
+      } else if (
+        b.dataset.delete &&
+        confirm(t('Удалить запись из истории?', 'Жазбаны тарихтан жою керек пе?'))
+      ) {
+        const r = history[b.dataset.delete];
+        if (
+          write(
+            'planner',
+            load().filter((v) => v.id !== r.id),
+          )
+        ) {
+          const out = $('result-' + r.task);
+          if (out.dataset.id === r.id) out.replaceChildren();
+          refresh();
+        }
+      }
+    };
+  }
+  $('search').oninput = drawHistory;
+  function show(r) {
+    const out = $('result-' + r.task);
+    out.dataset.id = r.id;
+    out.innerHTML = `<div class="result"><small>${esc(r.date)} · ${names[r.task]}</small><h2>${esc(title(r))}</h2>
+    ${r.task === 'bridge' ? `<details><summary>${t('Заметка', 'Жазба')}</summary>${esc(r.note)}</details>` : ''}
+    <p>${hint}</p><div class="actions">${btn('word-' + r.task, 'Word')}${btn('save-' + r.task, t('В мои материалы', 'Материалдарыма қосу'))}
+    ${r.task === 'bridge' ? btn('use-in-plan', t('Учесть в комплекте', 'Жинақта ескеру')) : ''}
+    ${r.task === 'bridge' ? btn('reuse', t('Взять заметку за основу', 'Жазбаны негізге алу')) : ''}
+    ${r.task === 'week' ? btn('shift', t('Сдвинуть на день', 'Бір күнге жылжыту')) : ''}</div>
+    ${groups[r.task]
+      .map(
+        (k) => `<div class="part">
+      <div class="row"><h3>${esc(label(r, k))}</h3><div class="actions">
+      ${k === 'quiz' ? btn('runquiz', t('В игры', 'Ойындарға')) : k === 'key' || k.startsWith('day') ? '' : btn('show-' + k, t('На экран', 'Экранға'), 'small')}
+      ${k.startsWith('day') ? btn('make-' + k, t('Собрать урок', 'Сабақ жасау')) : ''}
+      ${btn('edit-' + k, t('Изменить', 'Өзгерту'), 'small')}
+      ${btn('print-' + k, t('Печать', 'Басып шығару'), 'small')}</div></div>
+      <div class="content">${render(r.parts[k])}</div></div>`,
+      )
+      .join('')}</div>`;
+    const find = (id) => out.querySelector('#' + id);
+    find('word-' + r.task).onclick = () => wordDownload(title(r), render(asText(r)));
+    find('save-' + r.task).onclick = () => {
+      const id = ULLib.save({ ...r, task: 'other', topic: names[r.task] + ' · ' + r.topic, text: asText(r) });
+      notify(
+        ULLib.get(id)
+          ? t('Сохранено в «Мои материалы»', '«Материалдарыма» сақталды')
+          : t('Нет места', 'Орын жоқ'),
+      );
+    };
+    if (r.task === 'bridge')
+      find('use-in-plan').onclick = () => {
+        const parallel = r.parallel && norm(value('grade')) === norm(r.parallel);
+        $('grade').value = parallel ? r.parallel : r.grade;
+        $('subject').value = r.subject;
+        $('topic').value = r.topic;
+        write('context', context());
+        refresh();
+        $('previous').value = r.id;
+        go('bundle');
+      };
+    if (r.task === 'bridge')
+      find('reuse').onclick = () => {
+        if (value('note') && !confirm(t('Заменить черновик?', 'Жобаны ауыстыру керек пе?'))) return;
+        for (const k of ['subject', 'grade', 'topic', 'parallel', 'note']) $(k).value = r[k];
+        write('context', context());
+        $('note').oninput();
+        refresh();
+        $('note').focus();
+      };
+    if (r.task === 'week')
+      find('shift').onclick = () => {
+        r.start = localDate(r.start + 'T12:00:00', 1);
+        update(r);
+        show(r);
+      };
+    for (const k of groups[r.task]) {
+      const part = find('edit-' + k).closest('.part'),
+        content = part.querySelector('.content');
+      find('edit-' + k).onclick = (e) => {
+        const area = content.querySelector('textarea');
+        if (!area) {
+          content.innerHTML = '<textarea rows="8" maxlength="12000"></textarea>';
+          content.firstChild.value = r.parts[k];
+          content.firstChild.focus();
+          e.target.textContent = t('Применить', 'Қолдану');
+        } else if (area.value.trim()) {
+          r.parts[k] = area.value.trim();
+          content.innerHTML = render(r.parts[k]);
+          update(r);
+          refresh();
+          e.target.textContent = t('Изменить', 'Өзгерту');
+        }
+      };
+      find('print-' + k).onclick = () =>
+        print(`<h2>${esc(title(r))}</h2><h3>${esc(label(r, k))}</h3>` + render(r.parts[k]));
+      if (find('show-' + k))
+        find('show-' + k).onclick = () =>
+          display(k === 'slides' ? r.parts[k].split(/\n+/) : [r.parts[k]], r.topic);
+      if (k.startsWith('day'))
+        find('make-' + k).onclick = () => {
+          $('subject').value = r.subject;
+          $('grade').value = r.grade;
+          $('topic').value = r.parts[k].split('\n')[0].slice(0, 200);
+          $('wishes').value = r.parts[k].slice(0, 600);
+          write('context', context());
+          refresh();
+          go('bundle');
+        };
+    }
+    if (find('runquiz'))
+      find('runquiz').onclick = () => {
+        for (const k of ['subject', 'grade', 'topic']) $(k).value = r[k];
+        write('context', context());
+        refresh();
+        $('questions').value = r.parts.quiz;
+        go('game');
+      };
+    requestAnimationFrame(() => out.scrollIntoView({ block: 'start' }));
+  }
+  function create(task, quick = false) {
+    const c = context();
+    if (!validate(c)) return;
+    const note = value('note'),
+      parallel = value('parallel');
+    if (task === 'bridge' && (!note || norm(parallel) === norm(c.grade))) {
+      notify(
+        t(
+          'Добавьте заметку. Параллельный класс должен отличаться от исходного.',
+          'Жазба қосыңыз. Қатарлас сынып басқа болуы керек.',
+        ),
+      );
+      return;
+    }
+    if (task === 'week' && !value('start')) {
+      $('start').focus();
+      return;
+    }
+    const r = { ...c, id: recordId(), date: localDate(), task };
+    const params = { ...c, task };
+    if (task === 'bridge') {
+      Object.assign(r, { parallel, note });
+      params.notes = note + '\n' + t('Параллельный класс ', 'Қатарлас сынып ') + parallel;
+    } else if (task === 'bundle') {
+      const prior = load().find((p) => p.id === value('previous'));
+      params.goals = value('goals');
+      params.notes = value('wishes');
+      if (prior)
+        params.source =
+          prior.grade +
+          ' · ' +
+          prior.topic +
+          '\n' +
+          prior.note +
+          '\n' +
+          (norm(prior.grade) === norm(c.grade) ? prior.parts.retry : prior.parts.before);
+    } else {
+      r.start = value('start');
+      params.notes = value('schedule');
+    }
+    function finish(parts) {
+      r.parts = parts;
+      if (update(r)) {
+        if (task === 'bridge' && value('note') === note) {
+          $('note').value = '';
+          write('notedraft', '');
+        }
+        refresh();
+      }
+      show(r);
+    }
+    if (quick) return finish(immediate(r));
+    generate(task + 'AI', params, (text) => {
+      const parts = parseBlocks(task, text);
+      if (parts) return finish(parts);
+      const out = $('result-' + task);
+      out.innerHTML = `<p>${t('Ответ неполный. Сохраните черновик и проверьте его.', 'Жауап толық емес. Жобаны сақтап, тексеріңіз.')}</p>${btn('raw-' + task, 'Word')}${render(text)}`;
+      $('raw-' + task).onclick = () => wordDownload(title(r), render(text));
+    });
+  }
+  for (const task of ['bundle', 'week'])
+    $('sample-' + task).onclick = () => {
+      const r = { ...sample(task), date: localDate(), start: value('start') || start, id: recordId() };
+      update(r);
+      refresh();
+      show(r);
+    };
+  $('quick').onclick = () => create('bridge', true);
+  for (const k in panels) $(k + 'AI').onclick = () => create(k);
+  refresh();
+  return refresh;
+}

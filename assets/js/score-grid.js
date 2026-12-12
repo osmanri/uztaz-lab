@@ -37,7 +37,8 @@ export function grid(prefix, onChange) {
   const rowLabel = tr('Строка', 'Жол');
   const absence = tr('Н', 'Ж');
   const limit = school ? 3000 : 200;
-  const taskMax = [5, 5, 10, 5, 5, 5, 5, 5];
+  const taskMax = [5, 5, 10, 5, 5, 5, 5, 5, 5, 5];
+  const goals = Array(taskMax.length).fill('');
   let count = 3;
   let previousMode = mode.value;
   const drafts = {};
@@ -53,7 +54,7 @@ export function grid(prefix, onChange) {
     <div class="sg-top"><h3>${tr('Результаты учеников', 'Оқушылардың нәтижелері')}</h3>
       ${button('demo',tr('Заполнить пример', 'Үлгімен толтыру'))}</div>
     <p class="sg-hint"></p>
-    <div class="sg-config"></div>
+    <div class="sg-config"></div><div class="sg-goals"></div>
     <div class="sg-scroll"><table><thead></thead><tbody></tbody></table></div>
     <div class="sg-actions">
       ${button('add',tr('+ Строка', '+ Жол'))}
@@ -90,7 +91,18 @@ export function grid(prefix, onChange) {
       <span>${tr('Максимум','Ең жоғары бал')}</span>
       ${taskMax.slice(0,count).map((_, i) => '<label>№' + (i+1) + ' <input type="number" min="1" max="200"></label>').join('')}
       <b></b>` : '';
+    const goalPanel = find('.sg-goals');
+    goalPanel.replaceChildren();
     if (isTasks()) {
+      goals.slice(0,count).forEach((v,i)=>{
+        const field = document.createElement('input');
+        field.value = v;
+        field.maxLength = 80;
+        field.placeholder = tr('Цель №','Мақсат №') + (i+1);
+        field.setAttribute('aria-label',field.placeholder);
+        field.addEventListener('input',()=>goals[i]=field.value);
+        goalPanel.append(field);
+      });
       config.querySelector('select').value = count;
       config.querySelectorAll('input').forEach((input, i) => input.value = taskMax[i]);
     }
@@ -309,8 +321,28 @@ export function grid(prefix, onChange) {
   });
   el('Kind').addEventListener('change', check);
   el('Lang').addEventListener('change', () => el('Text').replaceChildren());
+  let imported;
+  if (!school && location.hash==='#scan') {
+    try {
+      const scan=JSON.parse(sessionStorage.getItem('ul_toAnalysis'));
+      const n=scan?.rows?.[0]?.length;
+      if (n>=1 && n<=10 && Array.isArray(scan.rows) && scan.rows.length<=limit &&
+          scan.rows.every(row=>Array.isArray(row) && row.length===n && row.every(x=>x===0||x===1))) {
+        imported=scan.rows.map(r=>['', ...r.map(String)]);
+        if(n>1){
+          count=n;
+          taskMax.fill(1);
+          mode.value=previousMode='tasks';
+        } else el('Max').value='1';
+        el('Subj').value=scan.subject||'';
+        el('Grade').value=scan.grade||'';
+        el('Period').value=(scan.topic||'').slice(0,80);
+        sessionStorage.removeItem('ul_toAnalysis');
+      }
+    } catch {}
+  }
   configure();
-  replace(Array.from({length:5}, () => []));
+  replace(imported || Array.from({length:5}, () => []));
   return () => {
     if (!state) {
       notice.textContent = message || errors.empty;
@@ -318,6 +350,7 @@ export function grid(prefix, onChange) {
       else if (message === errors.scale) el('Scale').open = true;
       notice.scrollIntoView({block:'center'});
     }
+    if (state) state.goals = isTasks() ? goals.slice(0,count) : [];
     return state;
   };
 }

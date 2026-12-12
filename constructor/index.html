@@ -55,6 +55,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/animata.css?v=29">
 <link rel="stylesheet" href="/assets/css/school.css?v=32">
+<style>html:lang(kk) .lesson-ru,html:not(:lang(kk)) .lesson-kk{display:none!important}</style>
 </head>
 <body>
 
@@ -160,10 +161,12 @@
 <main class="site-content" id="mainContent">
 <section class="section board"><div class="container">
 <div class="section-header"><span class="badge-pill badge-accent section-tag">Конструктор</span><h1>Викторина для класса по ссылке</h1><p>Составьте вопросы сами или попросите ИИ. Получите ссылку и отправьте её в чат класса. Ученики проходят на телефоне, регистрация не нужна.</p></div>
+<div style="text-align:center;margin-bottom:22px"><a class="btn btn-primary" href="/lesson#game" data-noi18n><i class="fa fa-book-open"></i><span class="lesson-ru">Создать игру из документа</span><span class="lesson-kk">Құжаттан ойын жасау</span></a></div>
 <div class="qz-wrap">
  <div class="qz-main">
   <label class="ai-l">Название викторины<input id="qzTitle" maxlength="80" placeholder="Например: Скорость химической реакции, 9 класс"></label>
   <div id="qzList"></div>
+  <button type="button" class="ai-btn" id="inGame">Играть на уроке</button>
   <div class="qz-actions"><button type="button" class="ai-btn" id="qzAdd">Добавить вопрос</button><span class="qz-count" id="qzCount"></span></div>
   <button type="button" class="btn btn-slide qz-make" id="qzMake"><span>Создать ссылку</span><i aria-hidden="true">→</i></button>
   <div class="qz-result" id="qzResult" hidden>
@@ -309,6 +312,6 @@
 <script src="/assets/js/app.js" defer></script>
 
 <script src="/assets/js/animata.js?v=29" defer></script>
-<script src="/assets/js/constructor.js?v=29" defer></script>
+<script src="/assets/js/constructor.js?v=30" defer></script>
 </body>
 </html>

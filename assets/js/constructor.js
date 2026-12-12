@@ -126,6 +126,25 @@
     }).catch(function () { showErr('Нет связи с сервером.'); }).then(function () { btn.disabled = false; btn.textContent = old; });
   });
 
-  addQ();
+  const game=document.getElementById('inGame');
+  if(document.documentElement.lang==='kk') game.textContent='Сабақта ойнау';
+  game.onclick=()=>{
+    const qs=collect();
+    if(!qs.length || qs.length!==count())return showErr(document.documentElement.lang==='kk'?'Сұрақтар мен жауаптарды толтырыңыз.':'Заполните вопросы и ответы.');
+    const lines=qs.map(({q,o,c})=>[q,o[c],...o.filter((_,i)=>i!==c)].join(' | '));
+    try{
+      sessionStorage.setItem('ul_quizToGame',JSON.stringify(lines.join('\n')));
+      location.assign('/lesson#game');
+    }catch{showErr('Storage unavailable')}
+  };
+  try {
+    const imported=JSON.parse(sessionStorage.getItem('ul_gameToQuiz'));
+    if(imported?.qs?.length && imported.qs.length<=FREE_MAX){
+      document.getElementById('qzTitle').value=imported.title;
+      imported.qs.forEach(addQ);
+      sessionStorage.removeItem('ul_gameToQuiz');
+    }
+  }catch{}
+  if(!count())addQ();
   checkCode();
 })();

@@ -1,0 +1,143 @@
+import { $, value, t, btn, esc, notify } from './common.js';
+import { shuffle } from './model.js';
+export function board() {
+  const panel = $('board');
+  panel.innerHTML = `<article class="chalk">
+    <div class="row"><h2>${t('Экран урока', 'Сабақ экраны')}</h2>${btn('expand', t('На весь экран', 'Толық экран'))}</div>
+    <textarea rows="2" id="instruction" maxlength="500" placeholder="${t('Напишите задание для класса…', 'Сыныпқа тапсырма жазыңыз…')}"></textarea>
+    <div class="tiles"><div><div id="clock">05:00</div>
+    <div class="actions center">${[1, 3, 5, 10, 15].map((n) => btn('time' + n, n + ' ' + t('мин', 'мин'), 'small')).join('')}</div>
+    <div class="actions center">${btn('timer', t('Старт', 'Бастау'))}${btn('reset', t('Сброс', 'Қайтару'))}</div>
+    <div class="row">${btn('noise', t('Индикатор шума', 'Шу деңгейі'), 'small')}<meter id="meter" min="0" max="1" low="0.3" high="0.7" optimum="0.1" value="0"></meter></div></div>
+    <div><div class="row"><label>${t('Учеников', 'Оқушылар')}<input type="number" id="size" value="24" min="1" max="100"></label>
+    <label>${t('Команд', 'Топтар')}<input type="number" min="2" max="10" value="2" id="groups"></label></div>
+    <details><summary>${t('Имена вместо номеров', 'Нөмір орнына есімдер')}</summary>
+    <textarea id="names" maxlength="2000" placeholder="${t('По одному на строку', 'Әр жолға бір есім')}"></textarea></details>
+    <div class="actions">${btn('pick', t('Вызвать', 'Таңдау'))}${btn('split', t('Разделить на группы', 'Топқа бөлу'))}</div>
+    <h2 id="picked" aria-live="polite"></h2></div></div>
+    <div id="teams"></div>
+    <p>${t('Уровень звука приблизительный. Аудио не сохраняется.', 'Дыбыс деңгейі шамамен көрсетіледі. Дыбыс сақталмайды.')}</p>
+  </article>`;
+  $('expand').onclick = async () => {
+    if (document.fullscreenElement) return document.exitFullscreen();
+    if (panel.classList.contains('wide')) return panel.classList.remove('wide');
+    try {
+      await panel.requestFullscreen();
+    } catch {
+      panel.classList.add('wide');
+    }
+  };
+  let minutes = 5,
+    left = 300000,
+    timer = null,
+    deadline;
+  function draw() {
+    const seconds = Math.ceil(left / 1000);
+    $('clock').textContent = seconds
+      ? String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0')
+      : t('Время!', 'Уақыт!');
+    $('timer').textContent = timer ? t('Пауза', 'Кідірту') : t('Старт', 'Бастау');
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    draw();
+  }
+  $('reset').onclick = () => {
+    left = minutes * 60000;
+    stop();
+  };
+  for (const min of [1, 3, 5, 10, 15])
+    $('time' + min).onclick = () => {
+      minutes = min;
+      $('reset').click();
+    };
+  $('timer').onclick = () => {
+    if (timer) return stop();
+    if (!left) left = minutes * 60000;
+    deadline = Date.now() + left;
+    timer = setInterval(() => {
+      left = Math.max(deadline - Date.now(), 0);
+      if (!left) stop();
+      else draw();
+    }, 150);
+    draw();
+  };
+  function students() {
+    const list = value('names')
+      .split('\n')
+      .map((v) => v.trim())
+      .filter(Boolean);
+    if (list.length) return list.slice(0, 100);
+    if (!$('size').reportValidity()) return [];
+    return Array.from({ length: +value('size') }, (_, i) => '№' + (i + 1));
+  }
+  let queue = [];
+  for (const id of ['size', 'names'])
+    $(id).oninput = () => {
+      queue = [];
+      $('picked').textContent = '';
+    };
+  $('pick').onclick = () => {
+    if (!queue.length) queue = shuffle(students());
+    $('picked').textContent = queue.pop() || '';
+  };
+  $('split').onclick = () => {
+    const count = +value('groups'),
+      list = shuffle(students());
+    if (!count || !$('groups').reportValidity() || count > list.length)
+      return notify(t('Проверьте число групп.', 'Топ санын тексеріңіз.'));
+    $('teams').innerHTML = Array.from(
+      { length: count },
+      (_, i) => `<div>
+      <h3>${t('Команда', 'Топ')} ${i + 1}</h3>${esc(list.filter((_, j) => j % count === i).join(', '))}
+      <div class="actions">${btn('minus' + i, '−')}<b id="points${i}">0</b>${btn('plus' + i, '+')}</div></div>`,
+    ).join('');
+    for (let i = 0; i < count; i++) {
+      const score = $('points' + i);
+      $('plus' + i).onclick = () => score.textContent++;
+      $('minus' + i).onclick = () => (score.textContent = Math.max(0, score.textContent - 1));
+    }
+  };
+  let stream, audio, raf;
+  const name = $('noise').textContent;
+  function stopAudio() {
+    cancelAnimationFrame(raf);
+    stream?.getTracks().forEach((track) => track.stop());
+    audio?.close();
+    audio = null;
+    stream = null;
+    $('meter').value = 0;
+    $('noise').textContent = name;
+    if (panel.hidden) panel.classList.remove('wide');
+  }
+  $('noise').onclick = async () => {
+    if (stream) return stopAudio();
+    $('noise').disabled = true;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (panel.hidden) return stopAudio();
+      audio = new AudioContext();
+      const meter = audio.createAnalyser(),
+        buffer = new Float32Array(512);
+      audio.createMediaStreamSource(stream).connect(meter);
+      $('noise').textContent = t('Выключить микрофон', 'Микрофонды өшіру');
+      function tick() {
+        meter.getFloatTimeDomainData(buffer);
+        $('meter').value = Math.min(1, Math.sqrt(buffer.reduce((s, x) => s + x * x, 0) / buffer.length) * 8);
+        raf = requestAnimationFrame(tick);
+      }
+      tick();
+    } catch {
+      stopAudio();
+      notify(t('Нет доступа к микрофону.', 'Микрофонға рұқсат жоқ.'));
+    } finally {
+      $('noise').disabled = false;
+    }
+  };
+  window.addEventListener('pagehide', stopAudio);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAudio();
+  });
+  return stopAudio;
+}

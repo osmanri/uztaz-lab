@@ -1,4 +1,5 @@
-import { grid, tr } from './score-grid.js';
+import { grid, tr } from './score-grid.js?v=2';
+import {weakTopics} from '/lesson/model.js';
 /* SOR/SOCh results analysis: all numbers are computed here, the AI only writes the text around them. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -38,7 +39,7 @@ import { grid, tr } from './score-grid.js';
     }
     if (s.tasks.length) {
       s.tasks.forEach((task, i) => {
-        r.push([tr('Задание №', 'Тапсырма №') + (i+1) + tr(' · средний результат', ' · орташа нәтиже'),
+        r.push([tr('Задание №', 'Тапсырма №') + (i+1) + (s.goals[i] ? ' · '+esc(s.goals[i]) : '') + tr(' · средний результат', ' · орташа нәтиже'),
           task.percent + '% · ' + tr('нулевых работ — ', 'нөл бал алғандар — ') + task.zero]);
       });
       const lowest = Math.min(...s.tasks.map(t => t.percent));
@@ -51,7 +52,7 @@ import { grid, tr } from './score-grid.js';
     var t = 'Писали: ' + s.n + '. «5» — ' + s.g[5] + ', «4» — ' + s.g[4] + ', «3» — ' + s.g[3] + ', «2» — ' + s.g[2] +
       '. Успеваемость ' + s.usp + '%, качество знаний ' + s.kach + '%, СОУ ' + s.sou + '%, средняя оценка ' + s.avgMark + '.';
     if (s.mode === 'points') t += ' Средний процент выполнения ' + s.avgP + '%. Уровни: высокий ' + s.lv.high + ', средний ' + s.lv.mid + ', низкий ' + s.lv.low + '.';
-    if (s.tasks.length) t += ' Средний процент по заданиям: ' + s.tasks.map((task,i) => '№' + (i+1) + ' — ' + task.percent + '%').join(', ') + '.';
+    if (s.tasks.length) t += ' Средний процент по заданиям: ' + s.tasks.map((task,i) => '№' + (i+1) + ' ' + (s.goals[i]||'') + ' — ' + task.percent + '%').join(', ') + '.';
     return t;
   }
 
@@ -67,8 +68,29 @@ import { grid, tr } from './score-grid.js';
     $('anRes').hidden = false;
     $('anNums').innerHTML = table(s) + bars(s);
     $('anText').innerHTML = '';
+    const targets=weakTopics(s.tasks,s.goals);
+    $('anFocus').textContent=targets.length ? tr('Начать с ', 'Алдымен ') + targets.slice(0,3).map(item =>
+      '№'+item.number+' '+item.goal+' · '+item.percent+'%').join(' / ') : '';
     $('anRes').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+
+  $('anRemedy').addEventListener('click',()=>{
+    if(!stats)return;
+    const targets=weakTopics(stats.tasks,stats.goals).slice(0,3);
+    const notes=targets.map(item=>'№'+item.number+' '+item.goal+' · '+item.percent+'%');
+    const hard=$('anHard').value.trim();
+    if(hard) notes.unshift(hard);
+    const draft={
+      subject:$('anSubj').value,grade:$('anGrade').value,
+      topic:targets[0]?.goal||hard.slice(0,200)||$('anPeriod').value,
+      note:[$('anKind').value, ...notes, tr('Качество знаний ','Білім сапасы ')+stats.kach+'%'].join('\n')
+    };
+    try{
+      sessionStorage.setItem('ul_remedy',JSON.stringify(draft));
+      location.assign('/lesson#memory');
+    }catch{err(tr('Разрешите хранение данных в браузере.','Браузерде дерек сақтауға рұқсат беріңіз.'))}
+  });
+  if(location.hash==='#scan' && document.querySelector('#anSheet .sg-score')?.value) $('anGo').click();
 
   function md(text) {
     var html = '', list = false;

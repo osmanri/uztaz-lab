@@ -1,0 +1,165 @@
+export const $ = (id) => document.getElementById(id);
+export const value = (id) => $(id).value.trim();
+export const { esc, render, wordDownload, copyText } = window.ULLib;
+export const attr = (v) => esc(v).replaceAll('"', '&quot;');
+export function read(key, fallback, store = 'localStorage') {
+  try {
+    return JSON.parse(window[store].getItem('ul_' + key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+export function write(key, data, store = 'localStorage') {
+  try {
+    window[store].setItem('ul_' + key, JSON.stringify(data));
+    return true;
+  } catch {
+    notify(
+      t(
+        'Не удалось сохранить в браузере. Скачайте копию.',
+        'Браузерге сақтау мүмкін болмады. Көшірмесін жүктеңіз.',
+      ),
+    );
+    return false;
+  }
+}
+export const lang = (() => {
+  const preferred = new URLSearchParams(location.search).get('lang');
+  if (['ru', 'kk'].includes(preferred)) {
+    try {
+      localStorage.setItem('ul_lang', preferred);
+    } catch {}
+    return preferred;
+  }
+  try {
+    return localStorage.getItem('ul_lang') === 'kk' ? 'kk' : 'ru';
+  } catch {
+    return 'ru';
+  }
+})();
+export const t = (ru, kk) => (lang === 'kk' ? kk : ru);
+export const btn = (id, label, style = '') =>
+  `<button type="button" id="${id}" class="${style}">${label}</button>`;
+export const context = () => ({ subject: value('subject'), grade: value('grade'), topic: value('topic') });
+export const title = (c) => [c.grade, c.subject, c.topic].filter(Boolean).join(' · ');
+export const go = (key) => {
+  location.hash = key;
+};
+let timeout;
+export function notify(msg) {
+  $('notice').hidden = false;
+  $('notice').textContent = msg;
+  clearTimeout(timeout);
+  timeout = setTimeout(() => ($('notice').hidden = true), 4800);
+}
+export function print(html) {
+  $('print').innerHTML = html;
+  window.print();
+}
+export function display(pages, caption) {
+  let index = 0;
+  const dialog = $('show');
+  function draw() {
+    $('stage').innerHTML = `<div class="row"><b>${esc(caption)}</b>${btn('closeShow', '×')}</div>
+      <div class="screen">${esc(pages[index])}</div><div class="row center">
+      ${btn('prev', '←')} ${index + 1} / ${pages.length} ${btn('next', '→')}</div>`;
+    $('prev').disabled = index === 0;
+    $('next').disabled = index === pages.length - 1;
+    $('prev').onclick = () => {
+      index--;
+      draw();
+    };
+    $('next').onclick = () => {
+      index++;
+      draw();
+    };
+    $('closeShow').onclick = () => dialog.close();
+  }
+  dialog.onkeydown = (e) => {
+    if (e.key === 'ArrowRight') $('next').click();
+    if (e.key === 'ArrowLeft') $('prev').click();
+  };
+  draw();
+  dialog.showModal();
+}
+
+export async function generate(id, params, accept) {
+  const b = $(id),
+    old = b.textContent;
+  if (b.disabled) return;
+  const status = b.parentElement.nextElementSibling;
+  status.textContent = t('Готовим материал… до минуты', 'Материал дайындалуда… бір минутқа дейін');
+  b.disabled = true;
+  b.textContent = t('Готовим…', 'Дайындауда…');
+  try {
+    let resp;
+    try {
+      const response = await fetch('/api/ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...params, lang, code: value('pro') }),
+        signal: AbortSignal.timeout(58000),
+      });
+      resp = await response.json();
+    } catch {
+      throw Error(
+        t(
+          'ИИ недоступен. Проверьте подключение и настройку /api/ai.',
+          'ЖИ қолжетімсіз. Байланысты және /api/ai баптауын тексеріңіз.',
+        ),
+      );
+    }
+    if (resp.status !== 'success' || !resp.text) throw Error(resp.message || t('Нет ответа', 'Жауап жоқ'));
+    status.textContent = '';
+    accept(resp.text);
+  } catch (err) {
+    status.textContent = err.message;
+  } finally {
+    b.disabled = false;
+    b.textContent = old;
+  }
+}
+
+export function dictate(id, target) {
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const b = $(id);
+  if (!Speech) {
+    b.onclick = () =>
+      notify(
+        t(
+          'Используйте микрофон клавиатуры или Chrome с поддержкой диктовки.',
+          'Пернетақта микрофонын немесе дауыспен енгізуді қолдайтын Chrome браузерін қолданыңыз.',
+        ),
+      );
+    return;
+  }
+  let listening = false;
+  const speech = new Speech(),
+    label = b.textContent;
+  speech.lang = t('ru-RU', 'kk-KZ');
+  speech.onresult = (e) => {
+    const area = $(target);
+    area.value = (area.value + ' ' + e.results[0][0].transcript).trim().slice(0, area.maxLength);
+    area.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  speech.onerror = () =>
+    notify(
+      t(
+        'Не удалось распознать речь. Проверьте микрофон и язык.',
+        'Сөйлеуді тану мүмкін болмады. Микрофон мен тілді тексеріңіз.',
+      ),
+    );
+  speech.onend = () => {
+    b.textContent = label;
+    listening = false;
+  };
+  b.onclick = () => {
+    if (listening) {
+      speech.stop();
+      return;
+    }
+    speech.start();
+    listening = true;
+    b.textContent = t('Остановить', 'Тоқтату');
+  };
+}
