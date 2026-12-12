@@ -38,15 +38,17 @@ main{overflow-x:clip}
 .section-tag{font-family:var(--hand)!important;font-size:26px!important;font-weight:700!important;letter-spacing:0!important;background:none!important;border:0!important;animation:none!important;color:var(--margin)!important;padding:0 6px!important;display:inline-block;transform:rotate(-2deg);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 Q30 1 60 5 T118 4' fill='none' stroke='%23d9534f' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:0 100%!important;background-size:100% 8px!important;padding-bottom:6px!important}
 
-/* ---------- 2. Ruler ticker ---------- */
-.az-ticker{position:relative;z-index:3;width:104%;margin:-6px 0 0 -2%;transform:rotate(-1.1deg);padding:30px 0 14px!important;border:0!important;
+/* ---------- 2. Ruler ticker (straight, full width) ---------- */
+.az-ticker{position:relative;z-index:3;width:100%;margin:0;transform:none;padding:26px 0 12px!important;border:0!important;overflow:hidden;
   -webkit-mask-image:none!important;mask-image:none!important;
-  background:repeating-linear-gradient(90deg,rgba(92,60,18,.55) 0 1px,transparent 1px 10px) 0 0/100% 10px no-repeat,
-             repeating-linear-gradient(90deg,rgba(92,60,18,.75) 0 2px,transparent 2px 50px) 0 0/100% 19px no-repeat,
-             linear-gradient(#f7da7f,#e9bd4c)!important;
-  box-shadow:0 12px 22px -12px rgba(80,50,10,.55),inset 0 -2px 0 rgba(120,80,20,.25)}
-.az-ticker span{font-family:var(--hand)!important;font-size:24px!important;font-weight:700;color:#5b3b12!important}
-.az-ticker span::before{content:"✎"!important;color:#a8743f!important}
+  background:
+    repeating-linear-gradient(90deg,rgba(92,60,18,.7) 0 1px,transparent 1px 8px) 0 0/100% 9px no-repeat,
+    repeating-linear-gradient(90deg,rgba(92,60,18,.85) 0 2px,transparent 2px 40px) 0 0/100% 17px no-repeat,
+    linear-gradient(#f6d77a,#e8bc4b)!important;
+  box-shadow:0 8px 14px -10px rgba(80,50,10,.6),inset 0 -2px 0 rgba(120,80,20,.22)}
+.az-ticker-track{gap:0!important}
+.az-ticker span{font-family:var(--hand)!important;font-size:24px!important;font-weight:700;color:#5b3b12!important;padding:0 26px;position:relative}
+.az-ticker span::before{content:""!important;position:absolute;left:0;top:50%;width:5px;height:5px;margin:-2px 0 0 -2px;border-radius:50%;background:rgba(91,59,18,.45)}
 
 /* ---------- 3. Chalkboard sections ---------- */
 .board,.lead-section{background:var(--board) url(/images/tex/chalkboard.jpg)!important;color:var(--chalk);position:relative;isolation:isolate;
@@ -65,27 +67,9 @@ main{overflow-x:clip}
 .lead-card::before{content:"";position:absolute;top:-13px;left:50%;width:110px;height:28px;margin-left:-55px;background:rgba(255,236,170,.8);transform:rotate(-3deg);box-shadow:0 1px 3px rgba(0,0,0,.2);z-index:3}
 .lead-card .lead-card-header h3{color:#16302A}
 
-/* tool cards = paper notes with tape */
-.board .showcase-card{background:#fffdf6 url(/images/tex/paper.jpg)!important;border:0!important;border-radius:3px!important;box-shadow:0 16px 28px -14px rgba(0,0,0,.75)!important;transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
-.board .showcase-card:nth-child(3n+1){--r:-1.6deg}.board .showcase-card:nth-child(3n+2){--r:1.1deg}.board .showcase-card:nth-child(3n){--r:-.6deg}
-.board .showcase-card::after{content:"";position:absolute;top:-12px;left:50%;width:88px;height:24px;margin-left:-44px;background:rgba(255,236,170,.78);transform:rotate(-4deg);box-shadow:0 1px 3px rgba(0,0,0,.2);z-index:3}
-.board .showcase-card:hover{transform:rotate(0) translateY(-8px) scale(1.02)}
-.board .az-glowb{display:none}
 
-/* ---------- 4. Lined paper + sticky notes ---------- */
-.lined{background-color:#fdfbf4!important;background-image:
-  linear-gradient(90deg,transparent 71px,rgba(217,83,79,.5) 71px,rgba(217,83,79,.5) 73px,transparent 73px),
-  repeating-linear-gradient(transparent 0 31px,#bcd2ec 31px 32px),url(/images/tex/paper.jpg)!important;background-size:auto!important}
-.stickies .showcase-card{border:0!important;border-radius:2px!important;padding-top:34px;transform:rotate(var(--r,0deg));
-  background:linear-gradient(to top left,rgba(0,0,0,.13) 0 18px,transparent 18px) bottom right/36px 36px no-repeat,var(--note,var(--note-y))!important;
-  box-shadow:0 18px 26px -16px rgba(60,40,0,.55)!important}
-.stickies .showcase-card:nth-child(4n+1){--note:var(--note-y);--r:-2deg}
-.stickies .showcase-card:nth-child(4n+2){--note:var(--note-p);--r:1.5deg}
-.stickies .showcase-card:nth-child(4n+3){--note:var(--note-b);--r:-1deg}
-.stickies .showcase-card:nth-child(4n+4){--note:var(--note-g);--r:2deg}
-.stickies .showcase-card:hover{transform:rotate(0) translateY(-8px) scale(1.03)}
-.stickies .showcase-icon{background:rgba(255,255,255,.6)!important}
-.stickies .az-glowb,.stickies .az-spot{display:none}
+/* ---------- 4. Lined paper ---------- */
+.lined{background-color:#fdfbf4!important;background-image:linear-gradient(90deg,transparent 71px,rgba(217,83,79,.5) 71px,rgba(217,83,79,.5) 73px,transparent 73px),repeating-linear-gradient(transparent 0 31px,#bcd2ec 31px 32px),url(/images/tex/paper.jpg)!important;background-size:auto!important}
 
 /* ---------- 5. Cork board with pinned cards ---------- */
 .cork{background:#b98a5c url(/images/tex/cork.jpg)!important;border-top:16px solid var(--wood1);border-bottom:16px solid var(--wood2);box-shadow:inset 0 0 70px rgba(60,30,0,.35)}
@@ -104,6 +88,59 @@ main{overflow-x:clip}
 .footer-brand-stripe{height:6px!important;background:repeating-linear-gradient(90deg,#a8743f 0 10px,#c9965a 10px 20px)!important}
 
 /* buttons tuned for the theme */
-.btn-secondary{background:#fffdf6!important}
-.az-sp{color:#fde68a}
 @media (prefers-reduced-motion:reduce){.az-slot>span{transition:none}}
+
+/* ================= new layouts (no uniform card grids) ================= */
+/* TOC on the board: two taped photos + chalk contents list */
+.toc-wrap{display:grid;grid-template-columns:minmax(260px,5fr) 7fr;gap:56px;align-items:center;margin-top:36px}
+.shots{position:relative;height:380px}
+.shot{position:absolute;display:block;background:#fffdf6;padding:12px 12px 40px;box-shadow:0 18px 28px -14px rgba(0,0,0,.75);transition:transform .35s var(--az-ease)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#e6e0cc}
+.shot span{position:absolute;left:14px;right:14px;bottom:10px;font-family:var(--hand);font-size:22px;color:#3a3a3a;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot::after{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(255,236,170,.78);transform:rotate(-3deg);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.shot.s1{width:78%;left:0;top:0;transform:rotate(-3deg)}
+.shot.s2{width:62%;right:0;bottom:0;transform:rotate(4deg);z-index:2}
+.shot:hover{transform:rotate(0) scale(1.03);z-index:3}
+.toc{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;border-bottom:1px dashed rgba(244,241,232,.25)}
+.toc a{display:flex;align-items:baseline;gap:12px;padding:14px 4px;color:var(--chalk);text-decoration:none;transition:padding-left .3s var(--az-ease),color .2s}
+.toc a::before{content:counter(t) ".";font-family:var(--hand);font-size:28px;color:var(--chalk-y);min-width:28px}
+.toc b{font-family:var(--hand);font-size:29px;font-weight:700;line-height:1.1}
+.toc em{margin-left:auto;font-family:var(--font-sans);font-style:normal;font-size:13px;color:rgba(244,241,232,.55);white-space:nowrap}
+.toc a:hover{padding-left:16px;color:var(--chalk-y)}
+.toc-more{margin-top:26px;text-align:left}
+
+/* notebook list ("why") with a sticky note aside */
+.notes{display:grid;grid-template-columns:7fr 4fr;gap:60px;align-items:start;margin-top:34px;padding-left:34px}
+.notebook-list{list-style:none;margin:0;padding:0;counter-reset:n}
+.notebook-list li{counter-increment:n;position:relative;padding:2px 0 14px 54px}
+.notebook-list li::before{content:counter(n);position:absolute;left:0;top:0;font-family:var(--hand);font-size:44px;line-height:1;color:var(--margin)}
+.notebook-list h3{font-family:var(--hand)!important;font-size:31px;font-weight:700;color:var(--ink);margin:0 0 4px;letter-spacing:0}
+.notebook-list p{margin:0;font-size:16px;line-height:32px;color:#35443f}
+.sticky{background:var(--note-y);padding:30px 26px 26px;box-shadow:0 18px 26px -16px rgba(60,40,0,.55);transform:rotate(2deg);position:relative;
+  background-image:linear-gradient(to top left,rgba(0,0,0,.12) 0 22px,transparent 22px);background-size:44px 44px;background-position:bottom right;background-repeat:no-repeat}
+.sticky h3{font-family:var(--hand)!important;font-size:34px;line-height:1.05;margin:0 0 10px;color:#3d3512;letter-spacing:0}
+.sticky p{margin:0 0 18px;font-size:15px;line-height:1.5;color:#4a4218}
+.sticky .btn{padding:0 22px;min-height:46px}
+
+/* price list on lined paper (order page) */
+.pricelist{list-style:none;margin:34px 0 0;padding:0 0 0 34px;max-width:900px}
+.pricelist li{display:flex;align-items:baseline;gap:14px;padding:6px 0 10px}
+.pricelist h3{font-family:var(--hand)!important;font-size:30px;font-weight:700;color:var(--ink);margin:0;letter-spacing:0;white-space:nowrap}
+.pricelist p{margin:2px 0 0;font-size:15px;line-height:1.45;color:#4a5a54;max-width:560px}
+.pricelist .d{flex:1;min-width:30px;border-bottom:2px dotted rgba(47,93,168,.45);transform:translateY(-6px)}
+.pricelist b{font-family:var(--hand);font-size:30px;color:var(--margin);white-space:nowrap}
+.pricelist li>div{flex:0 1 auto}
+
+/* pricing cork: plans differ in size, one gets a stamp */
+.cork .showcase-card .showcase-title{font-size:26px}
+.cork .showcase-card:nth-child(2){transform:rotate(.6deg) scale(1.05);z-index:2}
+.cork .showcase-card:nth-child(2):hover{transform:rotate(0) scale(1.07) translateY(-6px)}
+.stamp{position:absolute;top:18px;right:16px;border:2px solid var(--margin);color:var(--margin);font-family:var(--hand);font-size:24px;font-weight:700;padding:0 12px;border-radius:4px;transform:rotate(8deg);opacity:.85;z-index:5}
+
+@media (max-width:860px){
+  .toc-wrap{grid-template-columns:1fr;gap:34px}.shots{height:300px}
+  .notes{grid-template-columns:1fr;gap:30px;padding-left:18px}
+  .pricelist{padding-left:18px}.pricelist li{flex-wrap:wrap}.pricelist h3{white-space:normal;font-size:27px}.pricelist .d{display:none}
+  .lined{background-image:repeating-linear-gradient(transparent 0 31px,#bcd2ec 31px 32px),url(/images/tex/paper.jpg)!important}
+}
