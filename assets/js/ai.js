@@ -86,6 +86,14 @@
     revise.hidden = !!isError || !lastText;
   }
 
+  // Some models still answer with LaTeX: turn simple formulas into plain text
+  function plainMath(t) {
+    return t.replace(/\$\$?([^$\n]{1,200})\$\$?/g, function (m, f) {
+      return f.replace(/\cdot/g, '·').replace(/\times/g, '×').replace(/\div/g, ':').replace(/\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)')
+        .replace(/\sqrt\{([^}]*)\}/g, '√($1)').replace(/\^2/g, '²').replace(/\^3/g, '³').replace(/\[a-z]+/gi, '').replace(/[{}]/g, '').trim();
+    });
+  }
+
   function setOrderLink(d) {
     var msg = 'Хочу заказать готовый материал: ' + (d.subject || '') + (d.grade ? ', ' + d.grade + ' класс' : '') + ', тема: ' + (d.topic || '');
     document.getElementById('aiOrder').href = 'https://t.me/grossmate?text=' + encodeURIComponent(msg);
@@ -119,6 +127,7 @@
           lastText = res.text + (res.pro ? '' : '\n\nСделано в «Ұстаз Лаб» — ustazlab.kz');
           lastData = data;
           if (!res.pro) bump();
+          lastText = plainMath(lastText);
           show(render(lastText), false);
           setOrderLink(data);
         } else {
