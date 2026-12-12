@@ -17,6 +17,7 @@ import {
   title,
   render,
   print,
+  formatDate,
 } from './common.js';
 import { groups, localDate, matching, norm, parseBlocks } from './model.js';
 import { sample } from './sample.js';
@@ -61,11 +62,7 @@ function update(r) {
 function label(r, k) {
   if (k.startsWith('day')) {
     const date = localDate(r.start + 'T12:00:00', Number(k.slice(3)) - 1);
-    return new Date(date + 'T12:00:00').toLocaleDateString(t('ru-KZ', 'kk-KZ'), {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'short',
-    });
+    return formatDate(new Date(date + 'T12:00:00'), true);
   }
   return [k === 'retry' ? r.grade : k === 'before' ? r.parallel : '', names[k]].filter(Boolean).join(' · ');
 }
@@ -89,12 +86,12 @@ export function planner(transfer) {
       ${btn('demo', t('Заполнить пример', 'Үлгімен толтыру'), 'small')}</div>
     <div id="recall"></div><div id="warmup"></div>
     <label>${t('Заметка после урока', 'Сабақтан кейінгі жазба')}
-    <textarea id="note" rows="4" maxlength="1200" placeholder="${t('Дошли до стр. 56. При сложении дробей складывают знаменатели. Не успели дать домашнее задание.', '56-бетке жеттік. Бөлшектерді қосқанда бөлімдерін де қосады. Үй тапсырмасын беріп үлгермедік.')}"></textarea></label>
+    <textarea id="note" rows="4" maxlength="1200" placeholder="${t('Дошли до стр. 56. Часть класса при сложении дробей складывает и числители, и знаменатели. Не успели дать домашнее задание.', '56-бетке жеттік. Оқушылардың бір бөлігі бөлшектерді қосқанда алымдарын да, бөлімдерін де қосады. Үй тапсырмасын беріп үлгермедік.')}"></textarea></label>
     <div class="row"><label>${t('Параллельный класс · по желанию', 'Қатарлас сынып · міндетті емес')}
       <input id="parallel" maxlength="20" placeholder="5Б" list="classes"></label>
       ${btn('voice', '<i class="fas fa-microphone"></i> ' + t('Диктовать', 'Дауыспен енгізу'))}</div>
     <p>${t('Записи остаются в этом браузере. Диктовку может обрабатывать сервис браузера.', 'Жазбалар осы браузерде қалады. Дыбысты браузер қызметі өңдеуі мүмкін.')} ${sendHint}</p>
-    <div class="actions">${btn('quick', t('Сохранить и получить карточки', 'Сақтап, карточкалар алу'), 'primary')}
+    <div class="actions">${btn('quick', t('Сохранить и получить карточки', 'Сақтап, карточкаларды алу'), 'primary')}
       ${btn('bridgeAI', t('ИИ · разобрать ошибку', 'ЖИ · қатені талдау'))}</div>${result('bridge')}</article>
     <article><div class="row"><h2>${t('История уроков', 'Сабақтар тарихы')}</h2><input type="search" id="search" placeholder="${t('Класс, тема или дата', 'Сынып, тақырып не күн')}"></div><div id="history"></div></article>`;
   $('bundle').innerHTML = `<article><h2>${names.bundle}</h2>

@@ -9,6 +9,7 @@ import {weakTopics} from '/lesson/model.js';
   var stats = null;
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function dc(v) { return String(v).replace('.', ','); }
   function pct(a, b) { return b ? Math.round(a / b * 1000) / 10 : 0; }
 
 
@@ -23,16 +24,16 @@ import {weakTopics} from '/lesson/model.js';
     var rows = [['«5»', s.g[5], '#2e8b57'], ['«4»', s.g[4], '#4a7bd0'], ['«3»', s.g[3], '#e8b73c'], ['«2»', s.g[2], '#c0392b']];
     return '<div class="an-bars">' + rows.map(function (r) {
       var w = s.n ? r[1] / s.n * 100 : 0;
-      return '<div class="an-bar"><span>' + r[0] + '</span><div><i style="width:' + w + '%;background:' + r[2] + '"></i></div><b>' + r[1] + ' (' + pct(r[1], s.n) + '%)</b></div>';
+      return '<div class="an-bar"><span>' + r[0] + '</span><div><i style="width:' + w + '%;background:' + r[2] + '"></i></div><b>' + r[1] + ' (' + dc(pct(r[1], s.n)) + '%)</b></div>';
     }).join('') + '</div>';
   }
 
   function table(s) {
     var r = [['Писали работу', s.n], ['«5»', s.g[5]], ['«4»', s.g[4]], ['«3»', s.g[3]], ['«2»', s.g[2]],
-      ['Успеваемость', s.usp + '%'], ['Качество знаний', s.kach + '%'], ['СОУ', s.sou + '%'], ['Средняя оценка', s.avgMark]];
+      ['Успеваемость', dc(s.usp) + '%'], ['Качество знаний', dc(s.kach) + '%'], ['СОУ', dc(s.sou) + '%'], ['Средняя оценка', dc(s.avgMark)]];
     r.push([tr('Отсутствовали', 'Келмеді'), s.absent]);
     if (s.mode === 'points') {
-      r.push(['Средний процент выполнения', s.avgP + '%'],
+      r.push(['Средний процент выполнения', dc(s.avgP) + '%'],
         [tr('Высокий уровень','Жоғары деңгей') + ' (≥ ' + s.t[2] + '%)', s.lv.high],
         [tr('Средний уровень','Орта деңгей') + ' (' + s.t[0] + '% ≤ x &lt; ' + s.t[2] + '%)', s.lv.mid],
         [tr('Низкий уровень','Төмен деңгей') + ' (&lt; ' + s.t[0] + '%)', s.lv.low]);
@@ -40,7 +41,7 @@ import {weakTopics} from '/lesson/model.js';
     if (s.tasks.length) {
       s.tasks.forEach((task, i) => {
         r.push([tr('Задание №', 'Тапсырма №') + (i+1) + (s.goals[i] ? ' · '+esc(s.goals[i]) : '') + tr(' · средний результат', ' · орташа нәтиже'),
-          task.percent + '% · ' + tr('нулевых работ — ', 'нөл бал алғандар — ') + task.zero]);
+          dc(task.percent) + '% · ' + tr('нулевых работ — ', 'нөл бал алғандар — ') + task.zero]);
       });
       const lowest = Math.min(...s.tasks.map(t => t.percent));
       if (lowest < 100) r.push([tr('Для повторения', 'Қайталауға'), s.tasks.flatMap((task,i) => task.percent === lowest ? ['№'+(i+1)] : []).join(', ')]);

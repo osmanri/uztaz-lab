@@ -7,13 +7,13 @@ export function board() {
     <textarea rows="2" id="instruction" maxlength="500" placeholder="${t('Напишите задание для класса…', 'Сыныпқа тапсырма жазыңыз…')}"></textarea>
     <div class="tiles"><div><div id="clock">05:00</div>
     <div class="actions center">${[1, 3, 5, 10, 15].map((n) => btn('time' + n, n + ' ' + t('мин', 'мин'), 'small')).join('')}</div>
-    <div class="actions center">${btn('timer', t('Старт', 'Бастау'))}${btn('reset', t('Сброс', 'Қайтару'))}</div>
+    <div class="actions center">${btn('timer', t('Старт', 'Бастау'))}${btn('reset', t('Сброс', 'Қайта бастау'))}</div>
     <div class="row">${btn('noise', t('Индикатор шума', 'Шу деңгейі'), 'small')}<meter id="meter" min="0" max="1" low="0.3" high="0.7" optimum="0.1" value="0"></meter></div></div>
     <div><div class="row"><label>${t('Учеников', 'Оқушылар')}<input type="number" id="size" value="24" min="1" max="100"></label>
     <label>${t('Команд', 'Топтар')}<input type="number" min="2" max="10" value="2" id="groups"></label></div>
     <details><summary>${t('Имена вместо номеров', 'Нөмір орнына есімдер')}</summary>
     <textarea id="names" maxlength="2000" placeholder="${t('По одному на строку', 'Әр жолға бір есім')}"></textarea></details>
-    <div class="actions">${btn('pick', t('Вызвать', 'Таңдау'))}${btn('split', t('Разделить на группы', 'Топқа бөлу'))}</div>
+    <div class="actions">${btn('pick', t('Выбрать ученика', 'Оқушыны таңдау'))}${btn('split', t('Разделить на группы', 'Топқа бөлу'))}</div>
     <h2 id="picked" aria-live="polite"></h2></div></div>
     <div id="teams"></div>
     <p>${t('Уровень звука приблизительный. Аудио не сохраняется.', 'Дыбыс деңгейі шамамен көрсетіледі. Дыбыс сақталмайды.')}</p>

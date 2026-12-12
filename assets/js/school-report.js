@@ -6,6 +6,7 @@ import { grid, tr } from './score-grid.js?v=2';
   var $ = function (id) { return document.getElementById(id); };
   if (!$('scGo')) return;
   var T = function (x) { return window.UL_I18N && UL_I18N.t ? UL_I18N.t(x) : x; };
+  function dc(v) { return String(v).replace('.', ','); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function err(t) { $('scErr').textContent = t || ''; $('scErr').hidden = !t; }
   try { $('scCode').value = localStorage.getItem('ai_code') || ''; } catch (e) {}
@@ -50,10 +51,10 @@ import { grid, tr } from './score-grid.js?v=2';
   function tableHtml(r) {
     var h = '<div class="ai-tablewrap"><table class="an-table sc-table"><thead><tr><th>' + T('Класс') + '</th><th>' + T('Предмет') + '</th><th>' + T('Писали') + '</th><th>«5»</th><th>«4»</th><th>«3»</th><th>«2»</th><th>' + T('Успеваемость') + '</th><th>' + T('Качество знаний') + '</th><th>' + T('СОУ') + '</th><th>' + T('Средняя оценка') + '</th></tr></thead><tbody>';
     r.list.forEach(function (g) {
-      h += '<tr class="' + cellClass(g, r.all) + '"><td>' + esc(g.cls) + '</td><td>' + esc(g.subj) + '</td><td>' + g.n + '</td><td>' + g.g[5] + '</td><td>' + g.g[4] + '</td><td>' + g.g[3] + '</td><td>' + g.g[2] + '</td><td>' + g.usp + '%</td><td>' + g.kach + '%</td><td>' + g.sou + '%</td><td>' + g.avg + '</td></tr>';
+      h += '<tr class="' + cellClass(g, r.all) + '"><td>' + esc(g.cls) + '</td><td>' + esc(g.subj) + '</td><td>' + g.n + '</td><td>' + g.g[5] + '</td><td>' + g.g[4] + '</td><td>' + g.g[3] + '</td><td>' + g.g[2] + '</td><td>' + dc(g.usp) + '%</td><td>' + dc(g.kach) + '%</td><td>' + dc(g.sou) + '%</td><td>' + dc(g.avg) + '</td></tr>';
     });
     var a = r.all;
-    h += '<tr class="sc-total"><td colspan="2">' + T('По школе') + '</td><td>' + a.n + '</td><td>' + a.g[5] + '</td><td>' + a.g[4] + '</td><td>' + a.g[3] + '</td><td>' + a.g[2] + '</td><td>' + a.usp + '%</td><td>' + a.kach + '%</td><td>' + a.sou + '%</td><td>' + a.avg + '</td></tr></tbody></table></div>';
+    h += '<tr class="sc-total"><td colspan="2">' + T('По школе') + '</td><td>' + a.n + '</td><td>' + a.g[5] + '</td><td>' + a.g[4] + '</td><td>' + a.g[3] + '</td><td>' + a.g[2] + '</td><td>' + dc(a.usp) + '%</td><td>' + dc(a.kach) + '%</td><td>' + dc(a.sou) + '%</td><td>' + dc(a.avg) + '</td></tr></tbody></table></div>';
     return h;
   }
 
@@ -79,7 +80,7 @@ import { grid, tr } from './score-grid.js?v=2';
     var eligible = r.list.filter(function (g) { return g.n >= 5; });
     if (eligible.length < 2) return '';
     var s = eligible.slice().sort(function (a, b) { return b.kach - a.kach || b.sou - a.sou; });
-    function line(g) { return esc(g.cls) + ' ' + esc(g.subj) + ' (' + T('качество') + ' ' + g.kach + '%, ' + T('СОУ') + ' ' + g.sou + '%)'; }
+    function line(g) { return esc(g.cls) + ' ' + esc(g.subj) + ' (' + T('качество') + ' ' + dc(g.kach) + '%, ' + T('СОУ') + ' ' + dc(g.sou) + '%)'; }
     var k = Math.min(3, Math.floor(s.length / 2)), best = s.slice(0, k), worst = s.slice(-k).reverse();
     return '<div class="sc-cols"><div><h4>' + T('Сильные результаты') + '</h4><ul>' + best.map(function (g) { return '<li>' + line(g) + '</li>'; }).join('') + '</ul></div><div><h4>' + T('Требуют внимания') + '</h4><ul>' + worst.map(function (g) { return '<li>' + line(g) + '</li>'; }).join('') + '</ul></div></div><p class="qz-hint">' + T('В рейтинг берутся группы от 5 учеников. Жёлтым в таблице отмечены группы с качеством знаний ниже среднего по школе более чем на 10 пунктов, зелёным выше.') + '</p>';
   }

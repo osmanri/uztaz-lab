@@ -38,6 +38,16 @@ export const lang = (() => {
   }
 })();
 export const t = (ru, kk) => (lang === 'kk' ? kk : ru);
+const KK_DAYS = ['жексенбі', 'дүйсенбі', 'сейсенбі', 'сәрсенбі', 'бейсенбі', 'жұма', 'сенбі'];
+const KK_MONTHS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+// Some browsers have no Kazakh date data, so Kazakh names come from our own tables.
+export function formatDate(date, shortMonth = false) {
+  if (lang !== 'kk') {
+    return date.toLocaleDateString('ru-KZ', { weekday: 'long', day: 'numeric', month: shortMonth ? 'short' : 'long' });
+  }
+  const month = KK_MONTHS[date.getMonth()];
+  return `${date.getDate()} ${shortMonth ? month.slice(0, 3) + '.' : month}, ${KK_DAYS[date.getDay()]}`;
+}
 export const btn = (id, label, style = '') =>
   `<button type="button" id="${id}" class="${style}">${label}</button>`;
 export const context = () => ({ subject: value('subject'), grade: value('grade'), topic: value('topic') });

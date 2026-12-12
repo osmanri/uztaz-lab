@@ -1,4 +1,4 @@
-import { $, value, lang, t, context, read, write } from './common.js';
+import { $, value, lang, t, context, read, write, formatDate } from './common.js';
 import { planner } from './planner.js';
 import { games } from './games.js';
 import { board } from './board.js';
@@ -39,11 +39,7 @@ $('context').innerHTML =
 <label>${t('Предмет', 'Пән')}<input id="subject" list="subjects" maxlength="80" placeholder="Математика"></label>
 <label>${t('Тема', 'Тақырып')}<input id="topic" list="topics" maxlength="200" placeholder="${t('Сложение дробей', 'Бөлшектерді қосу')}"></label>
 </div><datalist id="classes"></datalist><datalist id="subjects"></datalist><datalist id="topics"></datalist>`;
-$('today').textContent = new Date().toLocaleDateString(t('ru-KZ', 'kk-KZ'), {
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-});
+$('today').textContent = formatDate(new Date());
 try {
   $('pro').value = localStorage.getItem('ai_code') || '';
 } catch {}
