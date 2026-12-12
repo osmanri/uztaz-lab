@@ -342,3 +342,11 @@ main{overflow-x:clip}
 .nw-hot .nw-tag{background:#c0392b;color:#fff}
 .nw-hot:hover{transform:rotate(-.6deg) translateY(-3px)}
 @media(max-width:860px){.nw-grid{grid-template-columns:1fr}.nw-hot{transform:none}.nw-hot:hover{transform:translateY(-3px)}}
+
+/* language switch */
+.lang-switch{font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;min-width:46px;height:36px;padding:0 10px;border-radius:8px;border:1.5px solid #1f5c4d;background:#fffdf6;color:#1f5c4d;cursor:pointer;flex-shrink:0;transition:background .2s,color .2s}
+.lang-switch:hover{background:#1f5c4d;color:#fdf6dd}
+.lang-switch-mob{width:100%;height:44px;font-size:15px;margin-bottom:4px}
+@media(max-width:860px){.lang-switch-top{height:34px;min-width:42px;padding:0 8px}}
+.lang-switch-app{position:fixed;left:10px;bottom:10px;z-index:99999;height:32px;min-width:44px;font-size:12px;opacity:.85;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.lang-switch-app:hover{opacity:1}

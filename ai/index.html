@@ -183,7 +183,7 @@
   <label class="ai-l">Пожелания <span class="ai-o">необязательно</span><textarea name="notes" id="aiNotes" rows="3" maxlength="800" placeholder="Длительность урока, групповая работа, уровень класса, что уже проходили..."></textarea></label>
   <div class="ai-row ai-row-end">
    <label class="ai-l"><span id="aiLangL">Язык</span>
-    <select name="lang"><option value="ru">Русский</option><option value="kk">Қазақша</option></select></label>
+    <select name="lang" id="aiLangSel"><option value="ru">Русский</option><option value="kk">Қазақша</option></select></label>
    <label class="ai-l">Код Pro <span class="ai-o">если есть</span><input name="code" id="aiCode" maxlength="60" placeholder="Код доступа"></label>
   </div>
   <button type="submit" class="btn btn-slide ai-go" id="aiGo"><span>Подготовить материал</span><i aria-hidden="true">→</i></button>
@@ -191,7 +191,7 @@
  </form>
  <div class="ai-result" id="aiResult" aria-live="polite">
   <div class="ai-empty" id="aiEmpty"><b>Здесь появится материал</b><span>Это черновик. Проверьте формулировки целей по учебной программе и добавьте свои примеры.</span></div>
-  <div class="ai-out" id="aiOut" hidden></div>
+  <div class="ai-out" id="aiOut" data-noi18n hidden></div>
   <div class="ai-revise" id="aiRevise" hidden><input id="aiReviseText" maxlength="600" placeholder="Что изменить? Например: предложи другой метод для начала урока"><button type="button" class="ai-btn" id="aiReviseGo">Доработать</button></div>
   <div class="ai-tools" id="aiTools" hidden><button type="button" class="ai-btn" id="aiCopy">Скопировать</button><button type="button" class="ai-btn" id="aiWord">Скачать в Word</button><button type="button" class="ai-btn" id="aiPrint">Печать</button><a class="ai-btn ai-link" id="aiOrder" href="/order">Заказать готовый материал</a></div>
  </div>
@@ -323,6 +323,7 @@
 </button>
 
 <!-- Modern Vanilla JS -->
+<script src="/assets/js/i18n.js?v=30"></script>
 <script src="/assets/js/app.js" defer></script>
 
 <script src="/assets/js/animata.js?v=29" defer></script>

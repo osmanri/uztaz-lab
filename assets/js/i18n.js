@@ -1,0 +1,149 @@
+/* Ұстаз Лаб — переключатель языка RU / KK.
+   Подключается синхронно в начале блока скриптов в конце <body>.
+   Русский текст остаётся в HTML; казахский словарь (/assets/js/kk.js)
+   грузится только если выбран казахский. */
+(function () {
+  var KEY = 'ul_lang';
+  var qs = /[?&]lang=(kk|ru)\b/.exec(location.search);
+  if (qs) { try { localStorage.setItem(KEY, qs[1]); } catch (e) {} }
+  var lang = 'ru';
+  try { lang = localStorage.getItem(KEY) === 'kk' ? 'kk' : 'ru'; } catch (e) {}
+
+  var INLINE = /^(A|B|STRONG|I|EM|SPAN|BR|SMALL|U|MARK|SUP|SUB|S|ABBR|TIME|IMG|LABEL)$/;
+  var SKIP = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|PRE|CODE|TEMPLATE|IFRAME|CANVAS)$/;
+  var CYR = /[А-Яа-яЁё]/;
+  var ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'data-label'];
+  var norm = function (s) { return String(s).replace(/\s+/g, ' ').trim(); };
+
+  function inlineOnly(el) {
+    for (var n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 1) {
+        if (!INLINE.test(n.tagName)) return false;
+        if (!inlineOnly(n)) return false;
+      }
+    }
+    return true;
+  }
+  function skipped(el) {
+    return SKIP.test(el.tagName) || el.isContentEditable || el.hasAttribute('data-noi18n');
+  }
+
+  // Обход: вызывает onUnit(el,key) для цельных строчных блоков,
+  // onText(node,key) для отдельных текстовых узлов, onAttr(el,attr,key).
+  function walk(root, onUnit, onText, onAttr) {
+    if (!root || root.nodeType !== 1 || skipped(root)) return;
+    if (root.closest && root.closest('[data-noi18n]')) return;
+    (function visit(el) {
+      if (el.tagName !== 'TEXTAREA' && skipped(el)) return;
+      for (var i = 0; i < ATTRS.length; i++) {
+        var v = el.getAttribute(ATTRS[i]);
+        if (v && CYR.test(v)) onAttr(el, ATTRS[i], norm(v));
+      }
+      if ((el.tagName === 'INPUT') && /^(button|submit)$/.test(el.type) && CYR.test(el.value)) onAttr(el, 'value', norm(el.value));
+      if (el.tagName === 'TEXTAREA') return;
+      if (el.firstChild && inlineOnly(el) && CYR.test(el.textContent)) {
+        if (onUnit(el, norm(el.innerHTML))) return;
+      }
+      for (var n = el.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 3) { if (CYR.test(n.nodeValue)) onText(n, norm(n.nodeValue)); }
+        else if (n.nodeType === 1) visit(n);
+      }
+    })(root);
+  }
+
+  var IS_APP = location.pathname.indexOf('/app/') === 0;
+  var api = window.UL_I18N = { lang: lang, walk: walk, norm: norm };
+
+  // Перевод по словарю window.UL_KK = {u:{ru:kk}, re:[[regexpSource, replacement]]}
+  function lookup(key) {
+    var D = window.UL_KK; if (!D) return null;
+    if (Object.prototype.hasOwnProperty.call(D.u, key)) return D.u[key];
+    if (!D._re) D._re = (D.re || []).map(function (p) { return [new RegExp('^' + p[0] + '$'), p[1]]; });
+    for (var i = 0; i < D._re.length; i++) if (D._re[i][0].test(key)) return key.replace(D._re[i][0], D._re[i][1]);
+    return null;
+  }
+  api.t = function (s) { var v = lookup(norm(s)); return v == null ? s : v; };
+  var busy = false;
+  function translate(root) {
+    busy = true;
+    walk(root,
+      function (el, key) { var v = lookup(key); if (v == null) return false; if (norm(v) !== key) el.innerHTML = v; return true; },
+      function (node, key) {
+        var v = lookup(key); if (v == null) return;
+        var m = /^(\s*)[\s\S]*?(\s*)$/.exec(node.nodeValue);
+        if (norm(v) !== key) node.nodeValue = m[1] + v + m[2];
+      },
+      function (el, attr, key) {
+        var v = lookup(key); if (v == null) return;
+        if (norm(v) === key) return;
+        if (attr === 'value') el.value = v; else el.setAttribute(attr, v);
+      });
+    busy = false;
+  }
+  api.run = function () {
+    var t = lookup(norm(document.title)); if (t) document.title = t;
+    [].forEach.call(document.querySelectorAll('[data-words]'), function (el) {
+      el.setAttribute('data-words', el.getAttribute('data-words').split('|').map(function (w) { var v = lookup(norm(w)); return v == null ? w : v; }).join('|'));
+    });
+    [].forEach.call(document.querySelectorAll('#aiLangSel, #anLang'), function (s) { s.value = 'kk'; });
+    translate(document.body);
+    var runs = 0, t0 = Date.now();
+    var mo = new MutationObserver(function (list) {
+      if (busy) return;
+      if (Date.now() - t0 > 1000) { t0 = Date.now(); runs = 0; }
+      if (++runs > 400) { mo.disconnect(); return; }
+      var seen = [];
+      var add = function (el) { if (el && el.nodeType === 1 && seen.indexOf(el) < 0) seen.push(el); };
+      list.forEach(function (m) {
+        if (m.type === 'characterData') return add(m.target.parentNode);
+        if (m.type === 'attributes') return add(m.target);
+        var textAdded = false;
+        for (var i = 0; i < m.addedNodes.length; i++) {
+          var n = m.addedNodes[i];
+          if (n.nodeType === 3) textAdded = true; else add(n);
+        }
+        if (textAdded || (m.target.nodeType === 1 && m.target.firstChild && inlineOnly(m.target))) add(m.target);
+      });
+      seen.forEach(function (el) { if (document.contains(el)) translate(el); });
+    });
+    mo.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    document.addEventListener('readystatechange', function () {
+      if (document.readyState === 'interactive') translate(document.body);
+    });
+  };
+
+  api.set = function (l) {
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+    var u = location.href.replace(/([?&])lang=(kk|ru)&?/, '$1').replace(/[?&]$/, '');
+    location.href = u;
+  };
+
+  // Переключатель в шапке и в мобильном меню
+  function addSwitch() {
+    var label = lang === 'kk' ? 'РУС' : 'ҚАЗ';
+    var title = lang === 'kk' ? 'Орыс тіліне ауысу' : 'Перейти на казахский язык';
+    var mk = function (cls) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'lang-switch ' + cls; b.textContent = label;
+      b.setAttribute('title', title); b.setAttribute('data-noi18n', '');
+      b.setAttribute('lang', lang === 'kk' ? 'ru' : 'kk');
+      b.addEventListener('click', function () { api.set(lang === 'kk' ? 'ru' : 'kk'); });
+      return b;
+    };
+    var ha = document.querySelector('.header-actions');
+    if (ha) ha.insertBefore(mk('lang-switch-top'), ha.firstChild);
+    else if (IS_APP) {
+      var ab = mk('lang-switch-app');
+      ab.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:99999;height:32px;min-width:46px;padding:0 10px;font:700 12px/1 system-ui,sans-serif;letter-spacing:.04em;border:1.5px solid #1f5c4d;border-radius:8px;background:#fffdf6;color:#1f5c4d;cursor:pointer;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)';
+      document.body.appendChild(ab);
+    }
+    var df = document.querySelector('.drawer-footer');
+    if (df) df.insertBefore(mk('lang-switch-mob'), df.firstChild);
+  }
+  addSwitch();
+
+  if (lang !== 'kk') return;
+  document.documentElement.lang = 'kk';
+  // Словарь подгружается синхронно, чтобы перевод прошёл до остальных скриптов
+  document.write('<script src="/assets/js/' + (IS_APP ? 'kk-app' : 'kk') + '.js?v=31"><\/script>');
+})();
