@@ -107,6 +107,8 @@ export async function POST(request) {
   // Free users go to the free Gemini tier when it is configured; Pro users get Claude when it is configured.
   const useClaude = claudeKey && (isPro || !hasFree);
   const ctx = { deadline: Date.now() + 52000, model: "claude", trace: [], t0: Date.now() };
+  // TEMP-DEBUG: test single free models (only ids ending with ":free")
+  if (Array.isArray(body.debugModels) && body.debugModels.every((m) => /^[\w./~-]+:free$/.test(m))) ctx.models = body.debugModels.slice(0, 2);
   try {
     const text = useClaude ? await askClaude(claudeKey, prompt, isPro) : await askFree({ geminiKey, openrouterKey }, prompt, isPro, ctx);
     return json({ status: "success", text, pro: isPro, model: ctx.model });
@@ -213,7 +215,7 @@ const OPENROUTER_CHAIN = "google/gemma-4-31b-it:free,nvidia/nemotron-3-ultra-550
 const slot = (ctx) => AbortSignal.timeout(Math.max(1500, Math.min(24000, ctx.deadline - Date.now() - 2000)));
 
 async function askOpenRouter(apiKey, prompt, isPro, ctx) {
-  const models = (process.env.OPENROUTER_MODELS || OPENROUTER_CHAIN).split(",").map((m) => m.trim()).filter(Boolean);
+  const models = ctx.models || (process.env.OPENROUTER_MODELS || OPENROUTER_CHAIN).split(",").map((m) => m.trim()).filter(Boolean);
   let busy = false;
   let misconfigured = false;
   for (const model of models) {
