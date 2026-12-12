@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <!-- 1. Главная страница -->
     <url>
-        <loc>https://ustazlab.kz/</loc>
+        <loc>https://uztaz-lab.vercel.app/</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>daily</changefreq>
         <priority>1.0</priority>
@@ -16,7 +16,7 @@
 
     <!-- 5. Запись на обучение / Консультация -->
     <url>
-        <loc>https://ustazlab.kz/learning/get-course</loc>
+        <loc>https://uztaz-lab.vercel.app/learning/get-course</loc>
         <lastmod>2026-10-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
@@ -24,7 +24,7 @@
 
     <!-- 6. Педагогам: Комплексная помощь и упаковка методик -->
     <url>
-        <loc>https://ustazlab.kz/for-teachers/help</loc>
+        <loc>https://uztaz-lab.vercel.app/for-teachers/help</loc>
         <lastmod>2026-10-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
@@ -32,7 +32,7 @@
 
     <!-- 7. Педагогам: Семинары и вебинары -->
     <url>
-        <loc>https://ustazlab.kz/for-teachers/seminar-webinar</loc>
+        <loc>https://uztaz-lab.vercel.app/for-teachers/seminar-webinar</loc>
         <lastmod>2026-10-22</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
@@ -40,7 +40,7 @@
 
     <!-- 8. Педагогам: Каталог бесплатных мини-сервисов -->
     <url>
-        <loc>https://ustazlab.kz/for-teachers/app</loc>
+        <loc>https://uztaz-lab.vercel.app/for-teachers/app</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
@@ -48,7 +48,7 @@
 
     <!-- 9. Образовательное приложение: Рандомайзер чисел и групп -->
     <url>
-        <loc>https://ustazlab.kz/app/randomizer.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/randomizer.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -56,7 +56,7 @@
 
     <!-- 10. Образовательное приложение: Таймер Pomodoro и обратный отсчет -->
     <url>
-        <loc>https://ustazlab.kz/app/countdown.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/countdown.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -64,7 +64,7 @@
 
     <!-- 11. Образовательное приложение: Интерактивная доска идей -->
     <url>
-        <loc>https://ustazlab.kz/app/idea-board.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/idea-board.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -72,7 +72,7 @@
 
     <!-- 12. Образовательное приложение: Генератор QR-кодов для урока -->
     <url>
-        <loc>https://ustazlab.kz/app/qr-generator.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/qr-generator.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -80,7 +80,7 @@
 
     <!-- 13. Образовательное приложение: Конструктор учебных карточек -->
     <url>
-        <loc>https://ustazlab.kz/app/card-constructor.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/card-constructor.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -88,7 +88,7 @@
 
     <!-- 14. Образовательное приложение: Генератор кроссвордов -->
     <url>
-        <loc>https://ustazlab.kz/app/crossword-generator.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/crossword-generator.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -96,7 +96,7 @@
 
     <!-- 15. Образовательное приложение: Облако слов (Word Cloud) -->
     <url>
-        <loc>https://ustazlab.kz/app/word-cloud.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/word-cloud.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -104,7 +104,7 @@
 
     <!-- 16. Образовательное приложение: Генератор математических примеров -->
     <url>
-        <loc>https://ustazlab.kz/app/math-examples.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/math-examples.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -112,7 +112,7 @@
 
     <!-- 17. Образовательное приложение: Координатный тренажёр -->
     <url>
-        <loc>https://ustazlab.kz/app/coordinate-trainer.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/coordinate-trainer.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -120,7 +120,7 @@
 
     <!-- 18. Образовательное приложение: Теорема Пифагора -->
     <url>
-        <loc>https://ustazlab.kz/app/pythagorean-theorem.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/pythagorean-theorem.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -128,7 +128,7 @@
 
     <!-- 19. Образовательное приложение: Симулятор теории вероятностей -->
     <url>
-        <loc>https://ustazlab.kz/app/probability-simulator.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/probability-simulator.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -136,7 +136,7 @@
 
     <!-- 20. Образовательное приложение: Визуализация обыкновенных дробей -->
     <url>
-        <loc>https://ustazlab.kz/app/fraction-simulator.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/fraction-simulator.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -144,7 +144,7 @@
 
     <!-- 21. Образовательное приложение: Математическое лото -->
     <url>
-        <loc>https://ustazlab.kz/app/math-loto.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/math-loto.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -152,7 +152,7 @@
 
     <!-- 22. Образовательное приложение: Графопостроитель математических функций -->
     <url>
-        <loc>https://ustazlab.kz/app/function-plotter.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/function-plotter.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -160,7 +160,7 @@
 
     <!-- 23. Образовательное приложение: Симулятор движения (Кинематика) -->
     <url>
-        <loc>https://ustazlab.kz/app/motion-simulator.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/motion-simulator.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -168,7 +168,7 @@
 
     <!-- 24. Образовательное приложение: Виртуальные электрические цепи -->
     <url>
-        <loc>https://ustazlab.kz/app/electric-circuits.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/electric-circuits.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -176,7 +176,7 @@
 
     <!-- 25. Образовательное приложение: Симулятор линз и геометрической оптики -->
     <url>
-        <loc>https://ustazlab.kz/app/lens-simulator.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/lens-simulator.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -184,7 +184,7 @@
 
     <!-- 26. Образовательное приложение: Интерактивная таблица Менделеева -->
     <url>
-        <loc>https://ustazlab.kz/app/periodic-table.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/periodic-table.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -192,7 +192,7 @@
 
     <!-- 27. Образовательное приложение: Конструктор молекул и химических связей -->
     <url>
-        <loc>https://ustazlab.kz/app/molecule-constructor.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/molecule-constructor.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -200,7 +200,7 @@
 
     <!-- 28. Образовательное приложение: Симулятор фотосинтеза -->
     <url>
-        <loc>https://ustazlab.kz/app/photosynthesis-simulator.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/photosynthesis-simulator.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -208,7 +208,7 @@
 
     <!-- 29. Образовательное приложение: Строение клетки (Цитология) -->
     <url>
-        <loc>https://ustazlab.kz/app/cell-structure.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/cell-structure.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -216,7 +216,7 @@
 
     <!-- 30. Образовательное приложение: Word Match (Тренажёр парных понятий) -->
     <url>
-        <loc>https://ustazlab.kz/app/word-match.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/word-match.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -224,7 +224,7 @@
 
     <!-- 31. Образовательное приложение: Sentence Builder (Конструктор предложений) -->
     <url>
-        <loc>https://ustazlab.kz/app/sentence-builder.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/sentence-builder.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -232,7 +232,7 @@
 
     <!-- 32. Образовательное приложение: Grammar Trainer (Грамматический спринт) -->
     <url>
-        <loc>https://ustazlab.kz/app/grammar-trainer.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/grammar-trainer.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -240,7 +240,7 @@
 
     <!-- 33. Образовательное приложение: History Timeline (Хронологическая лента) -->
     <url>
-        <loc>https://ustazlab.kz/app/history-timeline.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/history-timeline.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -248,7 +248,7 @@
 
     <!-- 34. Образовательное приложение: Интерактивная карта Казахстана -->
     <url>
-        <loc>https://ustazlab.kz/app/kazakhstan-map.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/kazakhstan-map.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -256,7 +256,7 @@
 
     <!-- 35. Образовательное приложение: Escape Room (Образовательный квест) -->
     <url>
-        <loc>https://ustazlab.kz/app/escape-room.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/escape-room.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -264,7 +264,7 @@
 
     <!-- 36. Образовательное приложение: Конструктор настольных игр -->
     <url>
-        <loc>https://ustazlab.kz/app/board-game.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/board-game.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -272,7 +272,7 @@
 
     <!-- 37. Образовательное приложение: Quiz Battle (Интеллектуальная битва) -->
     <url>
-        <loc>https://ustazlab.kz/app/quiz-battle.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/quiz-battle.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -280,7 +280,7 @@
 
     <!-- 38. Образовательное приложение: Образовательный детектив (Detective Game) -->
     <url>
-        <loc>https://ustazlab.kz/app/detective-game.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/detective-game.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -288,7 +288,7 @@
 
     <!-- 39. Образовательное приложение: Экономический симулятор -->
     <url>
-        <loc>https://ustazlab.kz/app/economic-simulator.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/economic-simulator.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -296,7 +296,7 @@
 
     <!-- 40. Мини-приложение: Колесо фортуны (Спиннер) -->
     <url>
-        <loc>https://ustazlab.kz/app/spinner.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/spinner.html</loc>
         <lastmod>2026-11-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -305,7 +305,7 @@
 
     <!-- 41. Образовательное приложение: Тренажёр Python -->
     <url>
-        <loc>https://ustazlab.kz/app/python-trainer.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/python-trainer.html</loc>
         <lastmod>2026-11-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -313,7 +313,7 @@
 
     <!-- 42. Образовательное приложение: Найди ошибку в коде (Code Debugger) -->
     <url>
-        <loc>https://ustazlab.kz/app/code-debugger.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/code-debugger.html</loc>
         <lastmod>2026-11-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -321,7 +321,7 @@
 
     <!-- 43. Образовательное приложение: Тренажёр уравнений -->
     <url>
-        <loc>https://ustazlab.kz/app/equation-trainer.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/equation-trainer.html</loc>
         <lastmod>2026-11-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -329,7 +329,7 @@
 
     <!-- 44. Образовательное приложение: Генератор математических задач -->
     <url>
-        <loc>https://ustazlab.kz/app/math-task-generator.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/math-task-generator.html</loc>
         <lastmod>2026-11-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -337,7 +337,7 @@
 
     <!-- 45. Образовательное приложение: Состав числа -->
     <url>
-        <loc>https://ustazlab.kz/app/number-composition.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/number-composition.html</loc>
         <lastmod>2026-11-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -345,7 +345,7 @@
 
     <!-- 46. Образовательное приложение: Конструктор слогов и слов -->
     <url>
-        <loc>https://ustazlab.kz/app/syllable-builder.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/syllable-builder.html</loc>
         <lastmod>2026-11-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -353,7 +353,7 @@
 
     <!-- 47. Образовательное приложение: Устный счёт -->
     <url>
-        <loc>https://ustazlab.kz/app/mental-math.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/mental-math.html</loc>
         <lastmod>2026-11-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -361,7 +361,7 @@
 
     <!-- 48. Образовательное приложение: Учимся определять время -->
     <url>
-        <loc>https://ustazlab.kz/app/time-trainer.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/time-trainer.html</loc>
         <lastmod>2026-11-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -369,7 +369,7 @@
 
     <!-- 49. Образовательное приложение: Магазин (считаем деньги в тенге) -->
     <url>
-        <loc>https://ustazlab.kz/app/math-shop.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/math-shop.html</loc>
         <lastmod>2026-11-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -377,7 +377,7 @@
 
     <!-- 50. Образовательное приложение: Читай и понимай -->
     <url>
-        <loc>https://ustazlab.kz/app/reading-comprehension.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/reading-comprehension.html</loc>
         <lastmod>2026-11-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -385,7 +385,7 @@
 
     <!-- 51. Образовательное приложение: Визуальное расписание -->
     <url>
-        <loc>https://ustazlab.kz/app/visual-schedule.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/visual-schedule.html</loc>
         <lastmod>2026-11-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -393,7 +393,7 @@
 
     <!-- 52. Образовательное приложение: Коммуникационная доска AAC -->
     <url>
-        <loc>https://ustazlab.kz/app/aac-board.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/aac-board.html</loc>
         <lastmod>2026-11-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -401,7 +401,7 @@
 
     <!-- 53. Образовательное приложение: Адаптивный читатель -->
     <url>
-        <loc>https://ustazlab.kz/app/adaptive-reader.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/adaptive-reader.html</loc>
         <lastmod>2026-11-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -409,7 +409,7 @@
 
     <!-- 54. Образовательное приложение: Конструктор адаптированных заданий -->
     <url>
-        <loc>https://ustazlab.kz/app/adapted-task-builder.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/adapted-task-builder.html</loc>
         <lastmod>2026-11-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -417,7 +417,7 @@
 
     <!-- 55. Образовательное приложение: Генератор дифференцированных заданий -->
     <url>
-        <loc>https://ustazlab.kz/app/differentiated-tasks.html</loc>
+        <loc>https://uztaz-lab.vercel.app/app/differentiated-tasks.html</loc>
         <lastmod>2026-11-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -425,7 +425,7 @@
 
     <!-- 56. О компании Ұстаз Лаб -->
     <url>
-        <loc>https://ustazlab.kz/home/about</loc>
+        <loc>https://uztaz-lab.vercel.app/home/about</loc>
         <lastmod>2026-10-22</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
@@ -433,7 +433,7 @@
 
     <!-- 57. Контакты и офис в Атырау -->
     <url>
-        <loc>https://ustazlab.kz/contacts</loc>
+        <loc>https://uztaz-lab.vercel.app/contacts</loc>
         <lastmod>2026-10-22</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
@@ -441,7 +441,7 @@
 
     <!-- 58. Онлайн-оплата услуг (Kaspi QR) -->
     <url>
-        <loc>https://ustazlab.kz/home/pay</loc>
+        <loc>https://uztaz-lab.vercel.app/home/pay</loc>
         <lastmod>2026-10-22</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
@@ -449,7 +449,7 @@
 
     <!-- 59. Публичный договор-оферта -->
     <url>
-        <loc>https://ustazlab.kz/home/offer</loc>
+        <loc>https://uztaz-lab.vercel.app/home/offer</loc>
         <lastmod>2026-10-22</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.4</priority>
@@ -457,48 +457,48 @@
 
     <!-- 60. Политика конфиденциальности -->
     <url>
-        <loc>https://ustazlab.kz/home/privacy-policy</loc>
+        <loc>https://uztaz-lab.vercel.app/home/privacy-policy</loc>
         <lastmod>2026-10-22</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.4</priority>
     </url>
   <url>
-    <loc>https://ustazlab.kz/pricing</loc>
+    <loc>https://uztaz-lab.vercel.app/pricing</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ustazlab.kz/order</loc>
+    <loc>https://uztaz-lab.vercel.app/order</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ustazlab.kz/ai</loc>
+    <loc>https://uztaz-lab.vercel.app/ai</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ustazlab.kz/attestation</loc>
+    <loc>https://uztaz-lab.vercel.app/attestation</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ustazlab.kz/schools</loc>
+    <loc>https://uztaz-lab.vercel.app/schools</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ustazlab.kz/packs</loc>
+    <loc>https://uztaz-lab.vercel.app/packs</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ustazlab.kz/constructor</loc>
+    <loc>https://uztaz-lab.vercel.app/constructor</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ustazlab.kz/sor-analysis</loc>
+    <loc>https://uztaz-lab.vercel.app/sor-analysis</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

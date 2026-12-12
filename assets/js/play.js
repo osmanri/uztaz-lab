@@ -18,7 +18,7 @@
   } catch (e) { quiz = null; }
 
   if (!quiz) {
-    card.innerHTML = '<h2>Викторина не найдена</h2><p>Ссылка повреждена или неполная. Попросите учителя отправить её ещё раз.</p><a class="btn btn-secondary" href="/constructor">Составить свою викторину</a>';
+    card.innerHTML = '<h1>Викторина не найдена</h1><p>Ссылка повреждена или неполная. Попросите учителя отправить её ещё раз.</p><a class="btn btn-secondary" href="/constructor">Составить свою викторину</a>';
     return;
   }
 
@@ -31,7 +31,7 @@
   }
 
   function start() {
-    card.innerHTML = '<h2>' + esc(title) + '</h2><p>Вопросов: ' + quiz.q.length + '. Выбирайте ответ, правильный покажем сразу.</p>' +
+    card.innerHTML = '<h1>' + esc(title) + '</h1><p>Вопросов: ' + quiz.q.length + '. Выбирайте ответ, правильный покажем сразу.</p>' +
       '<label class="ai-l">Ваше имя<input id="plName" maxlength="40" placeholder="Например: Айдана"></label>' +
       '<button type="button" class="btn btn-slide" id="plStart"><span>Начать</span><i aria-hidden="true">→</i></button>' + foot();
     document.getElementById('plStart').addEventListener('click', function () {

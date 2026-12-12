@@ -6,8 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Генератор QR-кодов для уроков и школы онлайн | Ұстаз Лаб</title>
   <meta name="description" content="Бесплатный автономный генератор QR-кодов для учителей: ссылки, текст, Wi-Fi, vCard контакты, email и SMS. Настройка цвета, скачивание PNG и векторов SVG без регистрации.">
-  <meta name="keywords" content="генератор qr кодов онлайн, qr код для урока, сделать qr код для школы, генератор qr wifi, qr код на интерактивную доску, скачать qr код svg png">
-  <link rel="canonical" href="https://ustazlab.kz/app/qr-generator.html">
+  <link rel="canonical" href="https://uztaz-lab.vercel.app/app/qr-generator.html">
 
   <!-- Open Graph Tags -->
   <meta property="og:locale" content="ru_RU">
@@ -15,14 +14,14 @@
   <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
   <meta property="og:title" content="Генератор QR-кодов для уроков и школы онлайн | Ұстаз Лаб">
   <meta property="og:description" content="Бесплатный генератор QR-кодов для учителей: ссылки, текст, Wi-Fi, контакты, файлы PNG и SVG без регистрации.">
-  <meta property="og:url" content="https://ustazlab.kz/app/qr-generator.html">
-  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_qr-generator.jpg">
+  <meta property="og:url" content="https://uztaz-lab.vercel.app/app/qr-generator.html">
+  <meta property="og:image" content="https://uztaz-lab.vercel.app/images/screenshot_qr-generator.jpg">
 
   <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Генератор QR-кодов для уроков онлайн | Ұстаз Лаб">
   <meta name="twitter:description" content="Быстрое создание QR-кодов для ссылок, заданий, текстов и Wi-Fi прямо в браузере!">
-  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_qr-generator.jpg">
+  <meta name="twitter:image" content="https://uztaz-lab.vercel.app/images/screenshot_qr-generator.jpg">
 
   <!-- Schema.org WebApplication -->
   <script type="application/ld+json">
@@ -30,7 +29,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Генератор QR-кодов для урока",
-    "url": "https://ustazlab.kz/app/qr-generator.html",
+    "url": "https://uztaz-lab.vercel.app/app/qr-generator.html",
     "description": "Бесплатный интерактивный веб-сервис генерации QR-кодов для учителей: ссылки, учебные материалы, Wi-Fi и карточки контактов.",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "All",
@@ -43,7 +42,7 @@
     "creator": {
       "@type": "EducationalOrganization",
       "name": "Ұстаз Лаб",
-      "url": "https://ustazlab.kz/"
+      "url": "https://uztaz-lab.vercel.app/"
     }
   }
   </script>
@@ -620,11 +619,11 @@
           <div class="qr-type-form" id="formUrl">
             <div class="mb-3">
               <label for="inputUrl" class="form-label">Ссылка на сайт, онлайн-тест или видео:</label>
-              <input type="url" class="form-control" id="inputUrl" placeholder="https://ustazlab.kz/for-teachers/app" value="https://ustazlab.kz/for-teachers/app" oninput="onDataChanged()">
+              <input type="url" class="form-control" id="inputUrl" placeholder="https://uztaz-lab.vercel.app/for-teachers/app" value="https://uztaz-lab.vercel.app/for-teachers/app" oninput="onDataChanged()">
             </div>
             <div class="d-flex gap-2 flex-wrap">
               <span class="small text-muted align-self-center">Примеры:</span>
-              <button type="button" class="btn btn-sm btn-light border py-0 px-2 small" onclick="setUrlExample('https://ustazlab.kz')">ustazlab.kz</button>
+              <button type="button" class="btn btn-sm btn-light border py-0 px-2 small" onclick="setUrlExample('https://uztaz-lab.vercel.app')">uztaz-lab.vercel.app</button>
               <button type="button" class="btn btn-sm btn-light border py-0 px-2 small" onclick="setUrlExample('https://forms.google.com')">Google Forms</button>
               <button type="button" class="btn btn-sm btn-light border py-0 px-2 small" onclick="setUrlExample('https://youtube.com')">YouTube</button>
             </div>
@@ -702,12 +701,12 @@
               </div>
               <div class="col-sm-6">
                 <label for="vcardEmail" class="form-label">Email:</label>
-                <input type="email" class="form-control" id="vcardEmail" placeholder="teacher@ustazlab.kz" oninput="onDataChanged()">
+                <input type="email" class="form-control" id="vcardEmail" placeholder="teacher@uztaz-lab.vercel.app" oninput="onDataChanged()">
               </div>
             </div>
             <div class="mb-1">
               <label for="vcardUrl" class="form-label">Сайт:</label>
-              <input type="url" class="form-control" id="vcardUrl" placeholder="https://ustazlab.kz" oninput="onDataChanged()">
+              <input type="url" class="form-control" id="vcardUrl" placeholder="https://uztaz-lab.vercel.app" oninput="onDataChanged()">
             </div>
           </div>
 
@@ -715,7 +714,7 @@
           <div class="qr-type-form" id="formEmail" style="display: none;">
             <div class="mb-2">
               <label for="emailTo" class="form-label">Кому (Email):</label>
-              <input type="email" class="form-control" id="emailTo" placeholder="teacher@ustazlab.kz" oninput="onDataChanged()">
+              <input type="email" class="form-control" id="emailTo" placeholder="teacher@uztaz-lab.vercel.app" oninput="onDataChanged()">
             </div>
             <div class="mb-2">
               <label for="emailSubject" class="form-label">Тема письма:</label>
@@ -905,7 +904,7 @@
   <!-- ПЕЧАТНЫЙ ЛИСТ (ТОЛЬКО ПРИ ПЕЧАТИ) -->
   <div class="print-only-sheet">
     <h2>Отсканируйте QR-код для урока</h2>
-    <p id="printTitleMeta">Интерактивные материалы Ұстаз Лаб (ustazlab.kz)</p>
+    <p id="printTitleMeta">Интерактивные материалы Ұстаз Лаб (uztaz-lab.vercel.app)</p>
     <img id="printQrImage" alt="QR-код для урока">
     <div class="print-url-info" id="printRawData"></div>
   </div>
@@ -1558,7 +1557,7 @@
 
     // Сохраненные данные форм по типам (чтобы не терялись при переключении)
     const formDataState = {
-      url: 'https://ustazlab.kz/for-teachers/app',
+      url: 'https://uztaz-lab.vercel.app/for-teachers/app',
       text: '',
       wifi: { ssid: '', password: '', encryption: 'WPA', hidden: false },
       vcard: { firstName: '', lastName: '', org: '', phone: '', email: '', url: '' },

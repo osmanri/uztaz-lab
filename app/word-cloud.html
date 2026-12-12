@@ -6,8 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Облако слов онлайн для уроков | Ұстаз Лаб</title>
   <meta name="description" content="Бесплатный генератор облака слов (Word Cloud) для учителей: анализ ответов учеников, мозговой штурм, рефлексия, поддержка казахского, русского и английского языков, экспорт в SVG и PNG.">
-  <meta name="keywords" content="облако слов онлайн, генератор облака слов, word cloud на русском, word cloud қазақша, визуализация текста для урока, анализ ответов учащихся, облако тегов">
-  <link rel="canonical" href="https://ustazlab.kz/app/word-cloud.html">
+  <link rel="canonical" href="https://uztaz-lab.vercel.app/app/word-cloud.html">
 
   <!-- Open Graph Tags -->
   <meta property="og:locale" content="ru_RU">
@@ -15,14 +14,14 @@
   <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
   <meta property="og:title" content="Облако слов онлайн для уроков | Ұстаз Лаб">
   <meta property="og:description" content="Превращайте ответы учеников и учебные тексты в наглядную визуализацию ключевых понятий.">
-  <meta property="og:url" content="https://ustazlab.kz/app/word-cloud.html">
-  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_word-cloud.jpg">
+  <meta property="og:url" content="https://uztaz-lab.vercel.app/app/word-cloud.html">
+  <meta property="og:image" content="https://uztaz-lab.vercel.app/images/screenshot_word-cloud.jpg">
 
   <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Облако слов для уроков | Ұстаз Лаб">
   <meta name="twitter:description" content="Бесплатный интерактивный генератор облака слов с гибкими настройками, фильтрацией стоп-слов и экспортом в векторном качестве.">
-  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_word-cloud.jpg">
+  <meta name="twitter:image" content="https://uztaz-lab.vercel.app/images/screenshot_word-cloud.jpg">
 
   <!-- Schema.org WebApplication -->
   <script type="application/ld+json">
@@ -30,7 +29,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Облако слов для уроков",
-    "url": "https://ustazlab.kz/app/word-cloud.html",
+    "url": "https://uztaz-lab.vercel.app/app/word-cloud.html",
     "description": "Интерактивный генератор облака слов для анализа текстов, рефлексии и мозгового штурма на уроках с поддержкой казахского, русского и английского языков.",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "All",
@@ -43,7 +42,7 @@
     "creator": {
       "@type": "EducationalOrganization",
       "name": "Ұстаз Лаб",
-      "url": "https://ustazlab.kz/"
+      "url": "https://uztaz-lab.vercel.app/"
     }
   }
   </script>
@@ -1196,7 +1195,7 @@
             <tr class="${isHighlighted ? 'table-primary fw-bold' : ''}" style="${isExcluded ? 'opacity: 0.5; text-decoration: line-through;' : ''}">
               <td>${index + 1}</td>
               <td>
-                <span class="fw-bold" style="cursor: pointer;" onclick="window.Ұстаз Лаб_Cloud.clickTableWord('${item.word}')">
+                <span class="fw-bold" style="cursor: pointer;" onclick="window.UstazLab_Cloud.clickTableWord('${item.word}')">
                   ${item.word}
                 </span>
               </td>
@@ -1205,7 +1204,7 @@
               <td class="text-end">
                 <button class="btn btn-sm ${isExcluded ? 'btn-outline-success' : 'btn-outline-danger'} py-0 px-2"
                         title="${isExcluded ? 'Вернуть в облако' : 'Исключить из облака'}"
-                        onclick="window.Ұстаз Лаб_Cloud.toggleExcludeWord('${item.word}')">
+                        onclick="window.UstazLab_Cloud.toggleExcludeWord('${item.word}')">
                   <i class="fa-solid ${isExcluded ? 'fa-rotate-left' : 'fa-ban'}"></i>
                 </button>
               </td>
@@ -1485,7 +1484,7 @@
       }
 
       // Глобальный интерфейс для вызова из встроенных атрибутов таблицы
-      window.Ұстаз Лаб_Cloud = {
+      window.UstazLab_Cloud = {
         clickTableWord: function (word) {
           highlightWord(word);
         },

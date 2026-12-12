@@ -1,5 +1,5 @@
 /**
- * Ұстаз Лаб (ustazlab.kz) - Modern Vanilla JS
+ * Ұстаз Лаб (uztaz-lab.vercel.app) - Modern Vanilla JS
  * Pure JavaScript without jQuery or external libraries
  */
 

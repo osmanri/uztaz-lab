@@ -6,8 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Координатный тренажёр онлайн | Ұстаз Лаб</title>
   <meta name="description" content="Интерактивный координатный тренажёр для уроков математики: координатная плоскость, построение точек, определение координат, симметрия, викторина и печать карточек.">
-  <meta name="keywords" content="координатная плоскость онлайн, тренажёр координат, построение точек на плоскости, четверти координатной плоскости, координаты 6 класс, математика 5-9 класс">
-  <link rel="canonical" href="https://ustazlab.kz/app/coordinate-trainer.html">
+  <link rel="canonical" href="https://uztaz-lab.vercel.app/app/coordinate-trainer.html">
 
   <!-- Open Graph Tags -->
   <meta property="og:locale" content="ru_RU">
@@ -15,14 +14,14 @@
   <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
   <meta property="og:title" content="Координатный тренажёр онлайн | Ұстаз Лаб">
   <meta property="og:description" content="Интерактивная координатная плоскость: построение точек, определение координат, четверти, симметрия и печать на А4.">
-  <meta property="og:url" content="https://ustazlab.kz/app/coordinate-trainer.html">
-  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_coordinate-trainer.jpg">
+  <meta property="og:url" content="https://uztaz-lab.vercel.app/app/coordinate-trainer.html">
+  <meta property="og:image" content="https://uztaz-lab.vercel.app/images/screenshot_coordinate-trainer.jpg">
 
   <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Координатный тренажёр для уроков математики | Ұстаз Лаб">
   <meta name="twitter:description" content="Интерактивная плоскость, задачи на построение, поиск координат и викторина.">
-  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_coordinate-trainer.jpg">
+  <meta name="twitter:image" content="https://uztaz-lab.vercel.app/images/screenshot_coordinate-trainer.jpg">
 
   <!-- Schema.org WebApplication -->
   <script type="application/ld+json">
@@ -30,7 +29,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Координатный тренажёр для уроков математики",
-    "url": "https://ustazlab.kz/app/coordinate-trainer.html",
+    "url": "https://uztaz-lab.vercel.app/app/coordinate-trainer.html",
     "description": "Интерактивный образовательный тренажёр координатной плоскости для 5–9 классов с задачами на построение точек, определение координат и печатью A4.",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "All",
@@ -43,7 +42,7 @@
     "creator": {
       "@type": "EducationalOrganization",
       "name": "Ұстаз Лаб",
-      "url": "https://ustazlab.kz/"
+      "url": "https://uztaz-lab.vercel.app/"
     }
   }
   </script>
@@ -1381,7 +1380,7 @@
               <strong>${p.name}</strong>
               <span class="text-muted">(${p.x}; ${p.y})</span>
             </div>
-            <button class="btn btn-sm btn-outline-danger py-0 px-2" onclick="window.Ұстаз Лаб_Coord.deletePoint(${idx})" title="Удалить">
+            <button class="btn btn-sm btn-outline-danger py-0 px-2" onclick="window.UstazLab_Coord.deletePoint(${idx})" title="Удалить">
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
@@ -1778,7 +1777,7 @@
       }
 
       // Глобальный интерфейс для вызова из встроенных обработчиков
-      window.Ұстаз Лаб_Coord = {
+      window.UstazLab_Coord = {
         deletePoint: function (index) {
           STATE.explorePoints.splice(index, 1);
           renderCoordinatePlane();

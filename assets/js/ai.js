@@ -124,7 +124,7 @@
       .then(function (r) { return r.json().catch(function () { return { status: 'error', message: 'Сервер вернул неожиданный ответ.' }; }); })
       .then(function (res) {
         if (res.status === 'success') {
-          lastText = res.text + (res.pro ? '' : '\n\nСделано в «Ұстаз Лаб» — ustazlab.kz');
+          lastText = res.text + (res.pro ? '' : '\n\nСделано в «Ұстаз Лаб» — uztaz-lab.vercel.app');
           lastData = data;
           if (!res.pro) bump();
           lastText = plainMath(lastText);
@@ -179,7 +179,7 @@
     if (!ask || !lastData || !lastText) return;
     var data = {};
     Object.keys(lastData).forEach(function (k) { data[k] = lastData[k]; });
-    data.previous = lastText.replace(/\n\nСделано в «Ұстаз Лаб» — ustazlab\.kz$/, '');
+    data.previous = lastText.replace(/\n\nСделано в «Ұстаз Лаб» — uztaz-lab.vercel.app$/, '');
     data.revise = ask;
     data.code = codeInput.value;
     reviseText.value = '';

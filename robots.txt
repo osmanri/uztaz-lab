@@ -1,4 +1,4 @@
-# robots.txt for https://ustazlab.kz
+# robots.txt for https://uztaz-lab.vercel.app
 User-agent: *
 Allow: /
 Disallow: /api/
@@ -6,4 +6,4 @@ Disallow: /storage/
 Disallow: /config/
 
 # Direct Sitemap reference
-Sitemap: https://ustazlab.kz/sitemap.xml
+Sitemap: https://uztaz-lab.vercel.app/sitemap.xml
