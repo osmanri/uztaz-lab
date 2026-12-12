@@ -237,7 +237,9 @@ async function askOpenRouter(apiKey, prompt, isPro, ctx) {
     if (!res) { busy = true; continue; }
     if (res.status === 429 || res.status >= 500) { busy = true; continue; }
     if (!res.ok) { misconfigured = true; continue; }
-    const data = await res.json().catch(() => ({}));
+    const raw = await res.text().catch(() => "");
+    let data = {};
+    try { data = JSON.parse(raw); } catch { ctx.trace.push(`nonjson:${raw.slice(0, 200).replace(/\s+/g, " ")}`); }
     const text = String(data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || "").trim();
     if (text) { ctx.model = model; return text; }
     const ch = data.choices && data.choices[0];
