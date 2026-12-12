@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Теорема Пифагора онлайн | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивная лаборатория и тренажёр по теореме Пифагора для 7–9 классов: наглядный геометрический смысл, квадраты площадей, решение задач и викторина.">
+  <meta name="keywords" content="теорема пифагора онлайн, геометрический смысл теоремы пифагора, пифагор теоремасы, прямоугольный треугольник, египетский треугольник, гипотенуза и катеты">
+  <link rel="canonical" href="https://ustazlab.kz/app/pythagorean-theorem.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Теорема Пифагора: Интерактивная лаборатория и тренажёр | Ұстаз Лаб">
+  <meta property="og:description" content="Наглядная геометрия: квадраты на сторонах, динамическое доказательство, калькулятор и задачи.">
+  <meta property="og:url" content="https://ustazlab.kz/app/pythagorean-theorem.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_pythagorean-theorem.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Теорема Пифагора | Ұстаз Лаб">
+  <meta name="twitter:description" content="Визуальное исследование прямоугольного треугольника и решение задач.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_pythagorean-theorem.jpg">
+
+  <!-- Schema.org WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Теорема Пифагора: Интерактивная лаборатория",
+    "url": "https://ustazlab.kz/app/pythagorean-theorem.html",
+    "description": "Интерактивное образовательное веб-приложение для изучения теоремы Пифагора, геометрической визуализации квадратов на сторонах и решения задач.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KZT"
+    },
+    "creator": {
+      "@type": "EducationalOrganization",
+      "name": "Ұстаз Лаб",
+      "url": "https://ustazlab.kz/"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-pythagorean-theorem.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-btn: linear-gradient(44.2deg, #9C00AE 0%, #5800D4 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #870097 0%, #4d00b0 62%, #0e00be 100%);
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --color-text: #0f172a;
+      --color-muted: #64748b;
+      --color-bg: #f8fafc;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(99, 0, 202, 0.08);
+      --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.08);
+
+      /* Цвета сторон и квадратов */
+      --color-side-a: #9C00AE;
+      --color-side-b: #2563eb;
+      --color-side-c: #10b981;
+      --bg-sq-a: rgba(156, 0, 174, 0.15);
+      --bg-sq-b: rgba(37, 99, 235, 0.15);
+      --bg-sq-c: rgba(16, 185, 129, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    main { flex: 1; }
+
+    /* Шапка сайта */
+    .app-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .app-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(156, 0, 174, 0.08);
+      color: var(--brand-purple);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .app-title-gradient {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* Языковой переключатель */
+    .lang-btn-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 10px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #64748b;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Навигация по режимам */
+    .modes-navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-pills-custom {
+      display: flex;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills-custom .nav-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--color-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .nav-pills-custom .nav-link-btn:hover {
+      color: var(--brand-purple);
+    }
+
+    .nav-pills-custom .nav-link-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 6px rgba(99, 0, 202, 0.12);
+    }
+
+    /* Кнопки Ұстаз Лаб */
+    .btn-ustazlab-primary {
+      background: var(--brand-gradient-btn);
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-ustazlab-primary:hover {
+      background: var(--brand-gradient-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(99, 0, 202, 0.25);
+    }
+
+    .btn-ustazlab-outline {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-ustazlab-outline:hover {
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+      background: rgba(156, 0, 174, 0.04);
+    }
+
+    /* Карточки */
+    .lu-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .lu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .lu-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1e293b;
+    }
+
+    /* Контейнер SVG модели */
+    .geom-canvas-wrapper {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      min-height: 480px;
+    }
+
+    .pythagoras-svg {
+      width: 100%;
+      height: auto;
+      max-width: 650px;
+      max-height: 520px;
+      user-select: none;
+    }
+
+    /* Динамическая формула равенства */
+    .equality-banner {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .math-formula-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Варианты викторины */
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 576px) {
+      .quiz-options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quiz-option-btn {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-option-btn:hover {
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+      background: rgba(99, 0, 202, 0.03);
+    }
+
+    .quiz-option-btn.correct {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+      color: #15803d !important;
+    }
+
+    .quiz-option-btn.incorrect {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #b91c1c !important;
+    }
+
+    /* Печать A4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 15mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .app-header,
+      .modes-navbar,
+      .no-print,
+      .btn {
+        display: none !important;
+      }
+
+      .print-page-container {
+        display: block !important;
+      }
+
+      .geom-canvas-wrapper {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .pythagoras-svg {
+        max-width: 460px !important;
+        margin: 0 auto !important;
+      }
+    }
+
+    .d-none {
+      display: none !important;
+    }
+
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка сайта Ұстаз Лаб -->
+  <header class="app-header no-print">
+    <div class="container-fluid px-3 px-md-4">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-3">
+          <a href="/for-teachers/app" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-2" title="Вернуться в каталог приложений">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span class="d-none d-sm-inline" data-i18n="catalog">Каталог</span>
+          </a>
+          <div>
+            <div class="d-flex align-items-center gap-2">
+              <h1 class="h5 mb-0 fw-bold app-title-gradient" data-i18n="appTitle">Теорема Пифагора</h1>
+              <span class="app-brand-badge d-none d-md-inline-flex">Ұстаз Лаб EdTech</span>
+            </div>
+            <p class="small text-muted mb-0" data-i18n="appSubtitle">Интерактивное изучение, визуальная лаборатория и тренажёр решения задач</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <!-- Языковой переключатель -->
+          <div class="lang-btn-group">
+            <button class="lang-btn active" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="kz">KZ</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button id="btnExportPng" class="btn btn-sm btn-ustazlab-outline" title="Скачать модель в PNG">
+              <i class="fa-solid fa-image"></i>
+              <span class="d-none d-md-inline">PNG</span>
+            </button>
+            <button id="btnPrintWorksheet" class="btn btn-sm btn-ustazlab-outline" title="Распечатать лист урока">
+              <i class="fa-solid fa-print"></i>
+              <span class="d-none d-md-inline" data-i18n="print">Печать</span>
+            </button>
+            <button id="btnCopyFormulas" class="btn btn-sm btn-ustazlab-outline" title="Скопировать формулы">
+              <i class="fa-solid fa-copy"></i>
+              <span class="d-none d-md-inline" data-i18n="copy">Копировать</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Навигация по разделам -->
+  <nav class="modes-navbar no-print">
+    <div class="nav-pills-custom">
+      <button class="nav-link-btn" data-mode="theory" id="tabTheory">
+        <i class="fa-solid fa-book-open"></i>
+        <span data-i18n="modeTheory">Изучение теоремы</span>
+      </button>
+      <button class="nav-link-btn active" data-mode="lab" id="tabLab">
+        <i class="fa-solid fa-flask"></i>
+        <span data-i18n="modeLab">Лаборатория</span>
+      </button>
+      <button class="nav-link-btn" data-mode="solver" id="tabSolver">
+        <i class="fa-solid fa-calculator"></i>
+        <span data-i18n="modeSolver">Решение задач</span>
+      </button>
+      <button class="nav-link-btn" data-mode="practice" id="tabPractice">
+        <i class="fa-solid fa-dumbbell"></i>
+        <span data-i18n="modePractice">Тренажёр и тест</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Шапка для печати -->
+  <div class="print-page-container d-none px-4 pt-3">
+    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+      <div>
+        <h2 class="h5 fw-bold mb-1" data-i18n="printHeaderTitle">Учебный лист: Теорема Пифагора</h2>
+        <div class="small text-muted">Ұстаз Лаб Образовательные технологии</div>
+      </div>
+      <div class="d-flex gap-4 small">
+        <div><strong>Ф.И. ученика:</strong> _______________________</div>
+        <div><strong>Класс:</strong> _____</div>
+        <div><strong>Дата:</strong> __________</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container-fluid px-3 px-md-4 py-4">
+
+    <!-- ============================================== -->
+    <!-- РАЗДЕЛ 1: ИЗУЧЕНИЕ ТЕОРЕМЫ                    -->
+    <!-- ============================================== -->
+    <div id="viewTheory" class="mode-view d-none">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="lu-card">
+            <h2 class="lu-card-title mb-3">
+              <i class="fa-solid fa-lightbulb text-primary"></i>
+              <span data-i18n="theoryTitle">Что такое теорема Пифагора?</span>
+            </h2>
+            <p class="lead fs-6" data-i18n="theoryIntro">
+              <strong>Теорема Пифагора</strong> — одно из фундаментальных правил геометрии, связывающее длины сторон любого <em>прямоугольного треугольника</em>.
+            </p>
+
+            <div class="row g-3 my-3">
+              <div class="col-md-6">
+                <div class="p-3 bg-light rounded-3 border h-100">
+                  <h4 class="h6 fw-bold text-primary mb-2" data-i18n="termLegs">Катеты (a и b)</h4>
+                  <p class="small text-muted mb-0" data-i18n="termLegsDesc">Две стороны, образующие прямой угол (90°). Они перпендикулярны друг другу.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 bg-light rounded-3 border h-100">
+                  <h4 class="h6 fw-bold text-success mb-2" data-i18n="termHyp">Гипотенуза (c)</h4>
+                  <p class="small text-muted mb-0" data-i18n="termHypDesc">Самая длинная сторона треугольника. Она всегда лежит строго напротив прямого угла.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-3 mb-3" style="background: rgba(99, 0, 202, 0.06); border-left: 4px solid var(--brand-purple);">
+              <h4 class="h6 fw-bold mb-1" data-i18n="theoremFormulationHeading">Формулировка теоремы:</h4>
+              <p class="mb-0 fs-5 fw-bold" style="font-family: 'JetBrains Mono', monospace;">
+                В прямоугольном треугольнике квадрат длины гипотенузы равен сумме квадратов длин катетов:
+                <span class="d-block text-primary mt-2">a² + b² = c²</span>
+              </p>
+            </div>
+
+            <h3 class="h6 fw-bold mt-4 mb-2" data-i18n="derivedFormulasHeading">Формулы для нахождения неизвестных сторон:</h3>
+            <ul class="list-group mb-3 font-monospace">
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>Гипотенуза:</span> <strong class="text-success">c = √(a² + b²)</strong>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>Катет a:</span> <strong class="text-primary">a = √(c² − b²)</strong>
+              </li>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>Катет b:</span> <strong class="text-primary">b = √(c² − a²)</strong>
+              </li>
+            </ul>
+
+            <div class="alert alert-warning py-2 small mb-0">
+              <i class="fa-solid fa-triangle-exclamation me-1"></i>
+              <strong data-i18n="warningTitle">Внимание:</strong> <span data-i18n="warningDesc">Теорема Пифагора применима исключительно к треугольникам с прямым углом (90°). Для остроугольных и тупоугольных треугольников действует обобщение — теорема косинусов.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="lu-card">
+            <h3 class="lu-card-title mb-3">
+              <i class="fa-solid fa-calculator text-primary"></i>
+              <span data-i18n="exampleTitle">Классический пример (3–4–5)</span>
+            </h3>
+            <p class="small text-muted" data-i18n="exampleDesc">Рассмотрим знаменитый «египетский треугольник» с катетами a = 3 и b = 4:</p>
+
+            <div class="p-3 bg-light rounded-3 font-monospace small mb-3">
+              <div>1) a² = 3² = 9</div>
+              <div>2) b² = 4² = 16</div>
+              <div>3) c² = a² + b² = 9 + 16 = 25</div>
+              <div class="fw-bold text-success fs-6 mt-1">4) c = √25 = 5</div>
+            </div>
+
+            <p class="small text-muted mb-0" data-i18n="exampleMeaning">
+              <strong>Геометрический смысл:</strong> если на каждом катете и на гипотенузе построить квадраты, то площадь квадрата на гипотенузе (25) в точности равна сумме площадей квадратов на катетах (9 + 16 = 25).
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- РАЗДЕЛ 2: ИНТЕРАКТИВНАЯ ЛАБОРАТОРИЯ           -->
+    <!-- ============================================== -->
+    <div id="viewLab" class="mode-view">
+      <div class="row g-4">
+        <!-- Левая панель: настройки сторон треугольника -->
+        <div class="col-lg-4 no-print">
+          <div class="lu-card">
+            <div class="lu-card-header">
+              <h2 class="lu-card-title">
+                <i class="fa-solid fa-sliders text-primary"></i>
+                <span data-i18n="labParamsTitle">Параметры сторон</span>
+              </h2>
+            </div>
+
+            <!-- Катет A -->
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <label class="form-label small fw-bold text-muted mb-0">Катет a (горизонтальный):</label>
+                <span class="badge bg-primary fs-6 font-monospace" id="labelValA">3</span>
+              </div>
+              <input type="range" class="form-range" id="sliderA" min="1" max="20" step="1" value="3">
+            </div>
+
+            <!-- Катет B -->
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <label class="form-label small fw-bold text-muted mb-0">Катет b (вертикальный):</label>
+                <span class="badge bg-primary fs-6 font-monospace" id="labelValB">4</span>
+              </div>
+              <input type="range" class="form-range" id="sliderB" min="1" max="20" step="1" value="4">
+            </div>
+
+            <!-- Режим отображения -->
+            <div class="mb-3">
+              <label class="form-label small fw-bold text-muted mb-1" data-i18n="displayModeLabel">Отображение на чертеже:</label>
+              <select id="selectDisplayMode" class="form-select form-select-sm">
+                <option value="both" selected data-i18n="modeBoth">Треугольник и квадраты площадей</option>
+                <option value="triangle" data-i18n="modeOnlyTri">Только треугольник</option>
+                <option value="areas" data-i18n="modeOnlyAreas">Только площади квадратов</option>
+              </select>
+            </div>
+
+            <!-- Готовые пифагоровы тройки -->
+            <div class="mb-3">
+              <label class="form-label small fw-bold text-muted mb-1" data-i18n="triplesLabel">Пифагоровы тройки:</label>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-sm btn-outline-secondary btn-triple" data-a="3" data-b="4">3 – 4 – 5</button>
+                <button class="btn btn-sm btn-outline-secondary btn-triple" data-a="5" data-b="12">5 – 12 – 13</button>
+                <button class="btn btn-sm btn-outline-secondary btn-triple" data-a="8" data-b="15">8 – 15 – 17</button>
+                <button class="btn btn-sm btn-outline-secondary btn-triple" data-a="6" data-b="8">6 – 8 – 10</button>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2">
+              <button id="btnRandomLab" class="btn btn-sm btn-ustazlab-outline flex-grow-1">
+                <i class="fa-solid fa-dice me-1"></i>
+                <span data-i18n="btnRandom">Случайный</span>
+              </button>
+              <button id="btnResetLab" class="btn btn-sm btn-outline-secondary">
+                <i class="fa-solid fa-rotate-left"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая панель: интерактивный чертёж SVG и динамическое равенство -->
+        <div class="col-lg-8">
+          <!-- Баннер динамического равенства a² + b² = c² -->
+          <div class="equality-banner">
+            <div>
+              <span class="small text-muted d-block" data-i18n="equalityTitle">Проверка равенства площадей:</span>
+              <div class="math-formula-box" id="equalityFormulaText">
+                a² + b² = c² &nbsp;➔&nbsp; <span class="text-primary">9</span> + <span class="text-primary">16</span> = <span class="text-success">25</span>
+              </div>
+            </div>
+            <span class="badge bg-success fs-6 px-3 py-2">
+              <i class="fa-solid fa-check me-1"></i>Верно (Sₐ + Sᵦ = S꜀)
+            </span>
+          </div>
+
+          <div class="geom-canvas-wrapper" id="geomCanvasWrapper">
+            <svg id="pythagorasSvg" class="pythagoras-svg" viewBox="0 0 650 520"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- РАЗДЕЛ 3: РЕШЕНИЕ ОБРАТНЫХ ЗАДАЧ               -->
+    <!-- ============================================== -->
+    <div id="viewSolver" class="mode-view d-none">
+      <div class="row g-4">
+        <div class="col-lg-5 no-print">
+          <div class="lu-card">
+            <h2 class="lu-card-title mb-3">
+              <i class="fa-solid fa-calculator text-primary"></i>
+              <span data-i18n="solverTitle">Калькулятор неизвестной стороны</span>
+            </h2>
+
+            <div class="mb-3">
+              <label class="form-label small fw-bold text-muted mb-1" data-i18n="solverModeLabel">Что требуется найти?</label>
+              <select id="solverTargetSelect" class="form-select">
+                <option value="c" selected data-i18n="solveC">Найти гипотенузу (c) по катетам a и b</option>
+                <option value="a" data-i18n="solveA">Найти катет (a) по гипотенузе c и катету b</option>
+                <option value="b" data-i18n="solveB">Найти катет (b) по гипотенузе c и катету a</option>
+              </select>
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-6" id="inputBox1">
+                <label class="form-label small fw-bold text-muted mb-1" id="labelInput1">Катет a:</label>
+                <input type="number" id="numInput1" class="form-control" value="6" min="0.1" step="any">
+              </div>
+              <div class="col-6" id="inputBox2">
+                <label class="form-label small fw-bold text-muted mb-1" id="labelInput2">Катет b:</label>
+                <input type="number" id="numInput2" class="form-control" value="8" min="0.1" step="any">
+              </div>
+            </div>
+
+            <button id="btnCalculateSolver" class="btn-ustazlab-primary w-100">
+              <i class="fa-solid fa-calculator me-1"></i>
+              <span data-i18n="btnCalc">Рассчитать с разбором</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="lu-card">
+            <h3 class="lu-card-title mb-3">
+              <i class="fa-solid fa-file-invoice text-primary"></i>
+              <span data-i18n="solutionTitle">Пошаговое решение</span>
+            </h3>
+
+            <div id="solverOutputBox" class="p-4 bg-light rounded-3 border">
+              <div class="text-muted small">Введите параметры слева и нажмите «Рассчитать с разбором».</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- РАЗДЕЛ 4: ТРЕНАЖЁР И ВИКТОРИНА                 -->
+    <!-- ============================================== -->
+    <div id="viewPractice" class="mode-view d-none">
+      <div class="row g-4">
+        <!-- Левая часть: Практикум задач -->
+        <div class="col-lg-6">
+          <div class="lu-card">
+            <div class="lu-card-header">
+              <h3 class="lu-card-title">
+                <i class="fa-solid fa-pen-to-square text-primary"></i>
+                <span data-i18n="trainerTitle">Тренажёр решения задач</span>
+              </h3>
+              <button id="btnNewProblem" class="btn btn-sm btn-ustazlab-outline">
+                <i class="fa-solid fa-rotate me-1"></i>
+                <span data-i18n="btnNewTask">Новая задача</span>
+              </button>
+            </div>
+
+            <div class="p-3 bg-light rounded-3 mb-3 border">
+              <div class="small text-muted mb-1" id="problemTypeBadge">Задача на нахождение гипотенузы:</div>
+              <div id="problemQuestionText" class="fw-bold fs-6 mb-3">Загрузка задачи...</div>
+
+              <div class="d-flex align-items-center gap-2">
+                <input type="number" id="inputProblemAnswer" class="form-control form-control-lg font-monospace text-center" placeholder="Ваш ответ" step="any" style="max-width: 180px;">
+                <button id="btnCheckProblem" class="btn-ustazlab-primary">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <span data-i18n="btnCheck">Проверить</span>
+                </button>
+              </div>
+
+              <div id="problemFeedback" class="small fw-bold mt-2 d-none"></div>
+              <div id="problemSolutionReveal" class="small text-muted mt-2 p-2 bg-white rounded border d-none"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая часть: Мини-викторина -->
+        <div class="col-lg-6">
+          <div class="lu-card">
+            <div class="lu-card-header">
+              <h3 class="lu-card-title">
+                <i class="fa-solid fa-circle-question text-primary"></i>
+                <span data-i18n="quizTitle">Теоретическая викторина</span>
+              </h3>
+              <button id="btnNextQuiz" class="btn btn-sm btn-ustazlab-outline">
+                <i class="fa-solid fa-arrow-right me-1"></i>
+                <span data-i18n="btnNextQuestion">Следующий вопрос</span>
+              </button>
+            </div>
+
+            <div class="p-3 bg-light rounded-3 border">
+              <div id="quizQuestionText" class="fw-bold fs-6 mb-3">Вопрос загружается...</div>
+              <div id="quizOptionsContainer" class="quiz-options-grid"></div>
+              <div id="quizExplanation" class="small mt-3 p-2 rounded bg-white border d-none"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Теорема Пифагора»</span>
+      <div class="footer-links d-flex align-items-center gap-3">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // ТРЕХЪЯЗЫЧНЫЙ СЛОВАРЬ (RU, KZ, EN)
+      // ==========================================
+      const I18N = {
+        ru: {
+          catalog: 'Каталог',
+          appTitle: 'Теорема Пифагора',
+          appSubtitle: 'Интерактивное изучение, визуальная лаборатория и тренажёр решения задач',
+          print: 'Печать',
+          copy: 'Копировать',
+          modeTheory: 'Изучение теоремы',
+          modeLab: 'Лаборатория',
+          modeSolver: 'Решение задач',
+          modePractice: 'Тренажёр и тест',
+          theoryTitle: 'Что такое теорема Пифагора?',
+          theoryIntro: 'Теорема Пифагора — одно из фундаментальных правил геометрии, связывающее длины сторон любого прямоугольного треугольника.',
+          termLegs: 'Катеты (a и b)',
+          termLegsDesc: 'Две стороны, образующие прямой угол (90°). Они перпендикулярны друг другу.',
+          termHyp: 'Гипотенуза (c)',
+          termHypDesc: 'Самая длинная сторона треугольника. Она всегда лежит строго напротив прямого угла.',
+          theoremFormulationHeading: 'Формулировка теоремы:',
+          derivedFormulasHeading: 'Формулы для нахождения неизвестных сторон:',
+          warningTitle: 'Внимание:',
+          warningDesc: 'Теорема Пифагора применима исключительно к треугольникам с прямым углом (90°). Для других треугольников действует теорема косинусов.',
+          exampleTitle: 'Классический пример (3–4–5)',
+          exampleDesc: 'Рассмотрим знаменитый «египетский треугольник» с катетами a = 3 и b = 4:',
+          exampleMeaning: 'Геометрический смысл: площадь квадрата на гипотенузе в точности равна сумме площадей квадратов на катетах (9 + 16 = 25).',
+          labParamsTitle: 'Параметры сторон',
+          displayModeLabel: 'Отображение на чертеже:',
+          modeBoth: 'Треугольник и квадраты площадей',
+          modeOnlyTri: 'Только треугольник',
+          modeOnlyAreas: 'Только площади квадратов',
+          triplesLabel: 'Пифагоровы тройки:',
+          btnRandom: 'Случайный',
+          equalityTitle: 'Проверка равенства площадей:',
+          solverTitle: 'Калькулятор неизвестной стороны',
+          solverModeLabel: 'Что требуется найти?',
+          solveC: 'Найти гипотенузу (c) по катетам a и b',
+          solveA: 'Найти катет (a) по гипотенузе c и катету b',
+          solveB: 'Найти катет (b) по гипотенузе c и катету a',
+          btnCalc: 'Рассчитать с разбором',
+          solutionTitle: 'Пошаговое решение',
+          trainerTitle: 'Тренажёр решения задач',
+          btnNewTask: 'Новая задача',
+          btnCheck: 'Проверить',
+          quizTitle: 'Теоретическая викторина',
+          btnNextQuestion: 'Следующий вопрос',
+          printHeaderTitle: 'Учебный лист: Теорема Пифагора',
+          copiedAlert: 'Формулы скопированы в буфер обмена!'
+        },
+        kz: {
+          catalog: 'Каталог',
+          appTitle: 'Пифагор теоремасы',
+          appSubtitle: 'Интерактивті оқыту, визуалды зертхана және есептер шығару тренажеры',
+          print: 'Басып шығару',
+          copy: 'Көшіру',
+          modeTheory: 'Теорияны оқу',
+          modeLab: 'Зертхана',
+          modeSolver: 'Есептер шығару',
+          modePractice: 'Тренажер және тест',
+          theoryTitle: 'Пифагор теоремасы дегеніміз не?',
+          theoryIntro: 'Пифагор теоремасы — тікбұрышты үшбұрыштың қабырғалары арасындағы байланысты көрсететін геометрияның іргелі ережесі.',
+          termLegs: 'Катеттер (a және b)',
+          termLegsDesc: 'Тік бұрыш (90°) жасайтын екі қабырға. Олар өзара перпендикуляр.',
+          termHyp: 'Гипотенуза (c)',
+          termHypDesc: 'Үшбұрыштың ең ұзын қабырғасы. Ол әрқашан тік бұрышқа қарама-қарсы жатады.',
+          theoremFormulationHeading: 'Теорема тұжырымдамасы:',
+          derivedFormulasHeading: 'Белгісіз қабырғаларды табу формулалары:',
+          warningTitle: 'Назар аударыңыз:',
+          warningDesc: 'Пифагор теоремасы тек тік бұрышты (90°) үшбұрыштарға қолданылады.',
+          exampleTitle: 'Классикалық мысал (3–4–5)',
+          exampleDesc: 'Катеттері a = 3 және b = 4 болатын «мысырлық үшбұрышты» қарастырайық:',
+          exampleMeaning: 'Геометриялық мағынасы: гипотенузаға салынған квадраттың ауданы катеттерге салынған квадраттардың аудандарының қосындысына тең (9 + 16 = 25).',
+          labParamsTitle: 'Қабырғалар параметрлері',
+          displayModeLabel: 'Сызбада көрсету:',
+          modeBoth: 'Үшбұрыш және аудан квадраттары',
+          modeOnlyTri: 'Тек үшбұрыш',
+          modeOnlyAreas: 'Тек квадраттардың аудандары',
+          triplesLabel: 'Пифагор үштіктері:',
+          btnRandom: 'Кездейсоқ',
+          equalityTitle: 'Аудандар теңдігін тексеру:',
+          solverTitle: 'Белгісіз қабырға калькуляторы',
+          solverModeLabel: 'Нені табу керек?',
+          solveC: 'Катеттер бойынша гипотенузаны (c) табу',
+          solveA: 'Гипотенуза мен катет бойынша (a) катетін табу',
+          solveB: 'Гипотенуза мен катет бойынша (b) катетін табу',
+          btnCalc: 'Талдаумен есептеу',
+          solutionTitle: 'Қадамдық шешім',
+          trainerTitle: 'Есептер шығару тренажеры',
+          btnNewTask: 'Жаңа есеп',
+          btnCheck: 'Тексеру',
+          quizTitle: 'Теориялық викторина',
+          btnNextQuestion: 'Келесі сұрақ',
+          printHeaderTitle: 'Оқу парағы: Пифагор теоремасы',
+          copiedAlert: 'Формулалар алмасу буферіне көшірілді!'
+        },
+        en: {
+          catalog: 'Catalog',
+          appTitle: 'Pythagorean Theorem',
+          appSubtitle: 'Interactive exploration, visual geometry lab and problem solving trainer',
+          print: 'Print',
+          copy: 'Copy',
+          modeTheory: 'Theory',
+          modeLab: 'Visual Lab',
+          modeSolver: 'Problem Solver',
+          modePractice: 'Trainer & Quiz',
+          theoryTitle: 'What is the Pythagorean Theorem?',
+          theoryIntro: 'The Pythagorean Theorem is a fundamental principle in geometry relating the sides of a right triangle.',
+          termLegs: 'Legs (a and b)',
+          termLegsDesc: 'The two perpendicular sides that form the right angle (90°).',
+          termHyp: 'Hypotenuse (c)',
+          termHypDesc: 'The longest side of the right triangle, always located opposite the right angle.',
+          theoremFormulationHeading: 'Theorem Statement:',
+          derivedFormulasHeading: 'Formulas for finding unknown sides:',
+          warningTitle: 'Important:',
+          warningDesc: 'The Pythagorean theorem strictly applies only to right-angled triangles (90°).',
+          exampleTitle: 'Classic Example (3–4–5)',
+          exampleDesc: 'Consider the classic Egyptian triangle with legs a = 3 and b = 4:',
+          exampleMeaning: 'Geometric meaning: The area of the square built on the hypotenuse equals the sum of the areas of the squares on the legs (9 + 16 = 25).',
+          labParamsTitle: 'Side Dimensions',
+          displayModeLabel: 'Display Mode:',
+          modeBoth: 'Triangle and Side Squares',
+          modeOnlyTri: 'Only Triangle',
+          modeOnlyAreas: 'Only Squares with Areas',
+          triplesLabel: 'Pythagorean Triples:',
+          btnRandom: 'Random',
+          equalityTitle: 'Area Equality Verification:',
+          solverTitle: 'Unknown Side Calculator',
+          solverModeLabel: 'Solve for:',
+          solveC: 'Find Hypotenuse (c) given a and b',
+          solveA: 'Find Leg (a) given c and b',
+          solveB: 'Find Leg (b) given c and a',
+          btnCalc: 'Calculate with Steps',
+          solutionTitle: 'Step-by-step Solution',
+          trainerTitle: 'Problem Trainer',
+          btnNewTask: 'New Problem',
+          btnCheck: 'Check Answer',
+          quizTitle: 'Concept Quiz Drill',
+          btnNextQuestion: 'Next Question',
+          printHeaderTitle: 'Worksheet: Pythagorean Theorem',
+          copiedAlert: 'Formulas copied to clipboard!'
+        }
+      };
+
+      // Состояние приложения
+      const STATE = {
+        lang: 'ru',
+        mode: 'lab', // 'theory', 'lab', 'solver', 'practice'
+        a: 3,
+        b: 4,
+        displayMode: 'both', // 'both', 'triangle', 'areas'
+
+        // Solver
+        solverTarget: 'c', // 'c', 'a', 'b'
+
+        // Тренажер
+        currentProblem: null, // { type, question, answer, solution, hint }
+
+        // Викторина
+        currentQuiz: null // { qText, options, answerIdx, explanation }
+      };
+
+      const STORAGE_KEY = 'ustazlab_pythagorean_v1';
+
+      // ==========================================
+      // ГЕОМЕТРИЧЕСКИЙ РЕНДЕР МОДЕЛИ ПИФАГОРА В SVG
+      // ==========================================
+      function renderPythagorasSvg() {
+        const svg = document.getElementById('pythagorasSvg');
+        if (!svg) return;
+        svg.innerHTML = '';
+
+        const a = STATE.a;
+        const b = STATE.b;
+        const c = Math.sqrt(a * a + b * b);
+
+        // Динамический масштаб, чтобы фигура идеально помещалась в холст 650x520
+        const maxDim = a + b + c;
+        const scale = Math.min(22, 420 / (maxDim * 0.95));
+
+        const scaledA = a * scale;
+        const scaledB = b * scale;
+
+        // Положение вершины прямого угла (центр смещён вниз и влево)
+        const x0 = 190 + Math.max(0, (20 - b) * 4);
+        const y0 = 310 + Math.max(0, (10 - a) * 3);
+
+        const V_right = { x: x0, y: y0 };
+        const V_a = { x: x0 + scaledA, y: y0 };
+        const V_b = { x: x0, y: y0 - scaledB };
+
+        // Квадрат на катете a (вниз)
+        const Sq_a = [
+          V_right,
+          V_a,
+          { x: x0 + scaledA, y: y0 + scaledA },
+          { x: x0, y: y0 + scaledA }
+        ];
+
+        // Квадрат на катете b (влево)
+        const Sq_b = [
+          V_right,
+          { x: x0 - scaledB, y: y0 },
+          { x: x0 - scaledB, y: y0 - scaledB },
+          V_b
+        ];
+
+        // Квадрат на гипотенузе c (наружу)
+        // Вектор гипотенузы: V_b -> V_a = (scaledA, scaledB)
+        // Перпендикуляр наружу: (scaledB, -scaledA)
+        const Sq_c = [
+          V_b,
+          V_a,
+          { x: V_a.x + scaledB, y: V_a.y - scaledA },
+          { x: V_b.x + scaledB, y: V_b.y - scaledA }
+        ];
+
+        // 1. Отрисовка квадратов
+        if (STATE.displayMode === 'both' || STATE.displayMode === 'areas') {
+          // Квадрат A
+          drawPolygonSvg(svg, Sq_a, 'var(--bg-sq-a)', 'var(--color-side-a)', 2);
+          // Квадрат B
+          drawPolygonSvg(svg, Sq_b, 'var(--bg-sq-b)', 'var(--color-side-b)', 2);
+          // Квадрат C
+          drawPolygonSvg(svg, Sq_c, 'var(--bg-sq-c)', 'var(--color-side-c)', 2.5);
+
+          // Подписи площадей в центрах квадратов
+          drawAreaBadge(svg, x0 + scaledA / 2, y0 + scaledA / 2, `Sₐ = ${Math.round(a * a)}`, 'var(--color-side-a)');
+          drawAreaBadge(svg, x0 - scaledB / 2, y0 - scaledB / 2, `Sᵦ = ${Math.round(b * b)}`, 'var(--color-side-b)');
+          const centerC_x = (Sq_c[0].x + Sq_c[2].x) / 2;
+          const centerC_y = (Sq_c[0].y + Sq_c[2].y) / 2;
+          drawAreaBadge(svg, centerC_x, centerC_y, `S꜀ = ${Math.round(c * c)}`, 'var(--color-side-c)');
+        }
+
+        // 2. Отрисовка прямоугольного треугольника
+        if (STATE.displayMode === 'both' || STATE.displayMode === 'triangle') {
+          const triPoly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+          triPoly.setAttribute('points', `${V_right.x},${V_right.y} ${V_a.x},${V_a.y} ${V_b.x},${V_b.y}`);
+          triPoly.setAttribute('fill', 'rgba(15, 23, 42, 0.04)');
+          triPoly.setAttribute('stroke', '#0f172a');
+          triPoly.setAttribute('stroke-width', '2.5');
+          svg.appendChild(triPoly);
+
+          // Квадратик прямого угла
+          const rightAngleSize = Math.min(18, Math.min(scaledA, scaledB) * 0.35);
+          const raPoly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+          raPoly.setAttribute('points', `${x0},${y0} ${x0 + rightAngleSize},${y0} ${x0 + rightAngleSize},${y0 - rightAngleSize} ${x0},${y0 - rightAngleSize}`);
+          raPoly.setAttribute('fill', 'none');
+          raPoly.setAttribute('stroke', '#64748b');
+          raPoly.setAttribute('stroke-width', '1.5');
+          svg.appendChild(raPoly);
+
+          // Точка внутри прямого угла
+          const raDot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          raDot.setAttribute('cx', x0 + rightAngleSize / 2);
+          raDot.setAttribute('cy', y0 - rightAngleSize / 2);
+          raDot.setAttribute('r', '2');
+          raDot.setAttribute('fill', '#64748b');
+          svg.appendChild(raDot);
+
+          // Подписи сторон треугольника
+          drawSideLabel(svg, x0 + scaledA / 2, y0 + 16, `a = ${a}`, 'var(--color-side-a)');
+          drawSideLabel(svg, x0 - 12, y0 - scaledB / 2, `b = ${b}`, 'var(--color-side-b)', 'end');
+          const midHypX = (V_a.x + V_b.x) / 2 + 10;
+          const midHypY = (V_a.y + V_b.y) / 2 - 10;
+          const cFormatted = (c % 1 === 0) ? String(c) : c.toFixed(2);
+          drawSideLabel(svg, midHypX, midHypY, `c = ${cFormatted}`, 'var(--color-side-c)');
+        }
+      }
+
+      function drawPolygonSvg(svg, pts, fill, stroke, strokeWidth) {
+        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        poly.setAttribute('points', pts.map(p => `${p.x},${p.y}`).join(' '));
+        poly.setAttribute('fill', fill);
+        poly.setAttribute('stroke', stroke);
+        poly.setAttribute('stroke-width', strokeWidth);
+        poly.setAttribute('stroke-dasharray', '4 2');
+        svg.appendChild(poly);
+      }
+
+      function drawAreaBadge(svg, x, y, text, color) {
+        const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t.setAttribute('x', x);
+        t.setAttribute('y', y + 5);
+        t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('font-family', 'JetBrains Mono, monospace');
+        t.setAttribute('font-size', '14');
+        t.setAttribute('font-weight', '700');
+        t.setAttribute('fill', color);
+        t.textContent = text;
+        svg.appendChild(t);
+      }
+
+      function drawSideLabel(svg, x, y, text, color, anchor = 'middle') {
+        const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t.setAttribute('x', x);
+        t.setAttribute('y', y);
+        t.setAttribute('text-anchor', anchor);
+        t.setAttribute('font-family', 'JetBrains Mono, monospace');
+        t.setAttribute('font-size', '14');
+        t.setAttribute('font-weight', '800');
+        t.setAttribute('fill', color);
+        t.textContent = text;
+        svg.appendChild(t);
+      }
+
+      function updateLabEqualityBanner() {
+        const a = STATE.a;
+        const b = STATE.b;
+        const a2 = a * a;
+        const b2 = b * b;
+        const c2 = a2 + b2;
+
+        document.getElementById('equalityFormulaText').innerHTML = `
+          a² + b² = c² &nbsp;➔&nbsp; <span style="color: var(--color-side-a);">${a2}</span> + <span style="color: var(--color-side-b);">${b2}</span> = <span style="color: var(--color-side-c);">${c2}</span>
+        `;
+      }
+
+      // ==========================================
+      // РАЗДЕЛ 3: РЕШЕНИЕ ОБРАТНЫХ ЗАДАЧ
+      // ==========================================
+      function updateSolverInputsUI() {
+        const target = STATE.solverTarget;
+        const l1 = document.getElementById('labelInput1');
+        const l2 = document.getElementById('labelInput2');
+
+        if (target === 'c') {
+          l1.textContent = 'Катет a:';
+          l2.textContent = 'Катет b:';
+        } else if (target === 'a') {
+          l1.textContent = 'Гипотенуза c:';
+          l2.textContent = 'Катет b:';
+        } else if (target === 'b') {
+          l1.textContent = 'Гипотенуза c:';
+          l2.textContent = 'Катет a:';
+        }
+      }
+
+      function solvePythagoreanProblem() {
+        const target = STATE.solverTarget;
+        const val1 = parseFloat(document.getElementById('numInput1').value);
+        const val2 = parseFloat(document.getElementById('numInput2').value);
+        const out = document.getElementById('solverOutputBox');
+
+        if (isNaN(val1) || isNaN(val2) || val1 <= 0 || val2 <= 0) {
+          out.innerHTML = '<div class="text-danger fw-bold">Ошибка: Длины сторон должны быть строго положительными числами!</div>';
+          return;
+        }
+
+        if (target === 'c') {
+          const a = val1;
+          const b = val2;
+          const a2 = Math.round(a * a * 100) / 100;
+          const b2 = Math.round(b * b * 100) / 100;
+          const c2 = Math.round((a2 + b2) * 100) / 100;
+          const c = Math.sqrt(c2);
+          const cRound = Math.round(c * 100) / 100;
+
+          out.innerHTML = `
+            <h4 class="h6 fw-bold text-success mb-3"><i class="fa-solid fa-check me-2"></i>Нахождение гипотенузы c:</h4>
+            <div class="font-monospace mb-2">1. Основная формула: c² = a² + b² ➔ c = √(a² + b²)</div>
+            <div class="font-monospace mb-2">2. Подставляем значения: c = √(${a}² + ${b}²) = √(${a2} + ${b2})</div>
+            <div class="font-monospace mb-2">3. Сумма квадратов: c = √(${c2})</div>
+            <div class="fw-bold fs-5 text-success mt-3 font-monospace">Ответ: c = ${cRound} ${c % 1 !== 0 ? `(точное: √${c2})` : ''}</div>
+          `;
+        } else {
+          // Ищем катет a или b
+          const c = val1; // гипотенуза введена первой
+          const otherLeg = val2;
+          const legName = target;
+
+          if (c <= otherLeg) {
+            out.innerHTML = `
+              <div class="text-danger fw-bold">
+                <i class="fa-solid fa-triangle-exclamation me-1"></i> Ошибка геометрии: Гипотенуза c (${c}) обязана быть строго больше катета (${otherLeg})!
+              </div>
+            `;
+            return;
+          }
+
+          const c2 = Math.round(c * c * 100) / 100;
+          const leg2 = Math.round(otherLeg * otherLeg * 100) / 100;
+          const diff2 = Math.round((c2 - leg2) * 100) / 100;
+          const resLeg = Math.sqrt(diff2);
+          const resRound = Math.round(resLeg * 100) / 100;
+
+          out.innerHTML = `
+            <h4 class="h6 fw-bold text-primary mb-3"><i class="fa-solid fa-check me-2"></i>Нахождение катета ${legName}:</h4>
+            <div class="font-monospace mb-2">1. Основная формула: ${legName}² = c² − ${target === 'a' ? 'b' : 'a'}² ➔ ${legName} = √(c² − ${target === 'a' ? 'b' : 'a'}²)</div>
+            <div class="font-monospace mb-2">2. Подставляем значения: ${legName} = √(${c}² − ${otherLeg}²) = √(${c2} − ${leg2})</div>
+            <div class="font-monospace mb-2">3. Разность квадратов: ${legName} = √(${diff2})</div>
+            <div class="fw-bold fs-5 text-primary mt-3 font-monospace">Ответ: ${legName} = ${resRound} ${resLeg % 1 !== 0 ? `(точное: √${diff2})` : ''}</div>
+          `;
+        }
+      }
+
+      // ==========================================
+      // РАЗДЕЛ 4: ТРЕНАЖЁР И ВИКТОРИНА
+      // ==========================================
+      const TRIPLES = [
+        [3, 4, 5],
+        [5, 12, 13],
+        [8, 15, 17],
+        [6, 8, 10],
+        [9, 12, 15],
+        [7, 24, 25],
+        [10, 24, 26]
+      ];
+
+      function generatePracticeProblem() {
+        const types = ['hyp', 'leg', 'area_c', 'is_right', 'applied'];
+        const type = types[Math.floor(Math.random() * types.length)];
+        const triple = TRIPLES[Math.floor(Math.random() * TRIPLES.length)];
+
+        let question = '', answer = 0, solution = '';
+
+        if (type === 'hyp') {
+          const a = triple[0], b = triple[1], c = triple[2];
+          question = `Найдите длину гипотенузы c прямоугольного треугольника, если его катеты равны a = ${a} и b = ${b}.`;
+          answer = c;
+          solution = `c = √(a² + b²) = √(${a}² + ${b}²) = √(${a*a} + ${b*b}) = √${c*c} = ${c}.`;
+        } else if (type === 'leg') {
+          const a = triple[0], b = triple[1], c = triple[2];
+          question = `В прямоугольном треугольнике гипотенуза c = ${c}, а один из катетов равен ${b}. Найдите длину неизвестного катета.`;
+          answer = a;
+          solution = `a = √(c² − b²) = √(${c}² − ${b}²) = √(${c*c} − ${b*b}) = √${a*a} = ${a}.`;
+        } else if (type === 'area_c') {
+          const a = triple[0], b = triple[1], c = triple[2];
+          question = `Какова площадь квадрата, построенного на гипотенузе, если катеты равны ${a} и ${b}?`;
+          answer = c * c;
+          solution = `S꜀ = c² = a² + b² = ${a*a} + ${b*b} = ${c*c}.`;
+        } else if (type === 'is_right') {
+          const a = triple[0], b = triple[1], c = triple[2];
+          question = `Чему равен квадрат наибольшей стороны треугольника со сторонами ${a}, ${b} и ${c}?`;
+          answer = c * c;
+          solution = `Наибольшая сторона — гипотенуза ${c}, её квадрат равен ${c}² = ${c*c}.`;
+        } else {
+          // Текстовая прикладная задача (лестница)
+          const a = triple[0], b = triple[1], c = triple[2];
+          question = `Лестница длиной ${c} м прислонена к стене. Нижний конец лестницы отстоит от стены на ${a} м. На какую высоту поднимается лестница?`;
+          answer = b;
+          solution = `Высота h = √(c² − a²) = √(${c}² − ${a}²) = √(${c*c} − ${a*a}) = √${b*b} = ${b} м.`;
+        }
+
+        STATE.currentProblem = { type, question, answer, solution };
+
+        document.getElementById('problemQuestionText').textContent = question;
+        document.getElementById('inputProblemAnswer').value = '';
+        document.getElementById('problemFeedback').classList.add('d-none');
+        document.getElementById('problemSolutionReveal').classList.add('d-none');
+      }
+
+      function checkPracticeProblem() {
+        if (!STATE.currentProblem) return;
+
+        const userVal = parseFloat(document.getElementById('inputProblemAnswer').value);
+        const fb = document.getElementById('problemFeedback');
+        const sol = document.getElementById('problemSolutionReveal');
+
+        fb.classList.remove('d-none');
+        sol.classList.remove('d-none');
+        sol.innerHTML = `<strong>Разбор решения:</strong> ${STATE.currentProblem.solution}`;
+
+        if (isNaN(userVal)) {
+          fb.className = 'small fw-bold text-warning mt-2';
+          fb.textContent = 'Пожалуйста, введите числовой ответ!';
+          return;
+        }
+
+        // Допустимая погрешность 0.05
+        const isMatch = Math.abs(userVal - STATE.currentProblem.answer) <= 0.05;
+
+        if (isMatch) {
+          fb.className = 'small fw-bold text-success mt-2';
+          fb.innerHTML = '<i class="fa-solid fa-check me-1"></i>Верно! Отличный результат.';
+        } else {
+          fb.className = 'small fw-bold text-danger mt-2';
+          fb.innerHTML = `<i class="fa-solid fa-xmark me-1"></i>Ошибка. Правильный ответ: ${STATE.currentProblem.answer}.`;
+        }
+      }
+
+      // Викторина
+      const QUIZ_QUESTIONS = [
+        {
+          q: 'Как называется сторона прямоугольного треугольника, лежащая напротив прямого угла?',
+          opts: ['Гипотенуза', 'Катет', 'Диагональ', 'Биссектриса'],
+          ans: 0,
+          exp: 'Гипотенуза всегда лежит напротив прямого угла и является самой длинной стороной.'
+        },
+        {
+          q: 'Какая формула выражает теорему Пифагора?',
+          opts: ['a² + b² = c²', 'a + b = c', 'c = a² − b²', 'S = a × b / 2'],
+          ans: 0,
+          exp: 'Основная формула: квадрат гипотенузы равен сумме квадратов катетов (a² + b² = c²).'
+        },
+        {
+          q: 'Какова длина гипотенузы прямоугольного треугольника с катетами 6 и 8?',
+          opts: ['10', '14', '12', '48'],
+          ans: 0,
+          exp: 'c = √(6² + 8²) = √(36 + 64) = √100 = 10.'
+        },
+        {
+          q: 'Какова длина неизвестного катета, если гипотенуза c = 13, а катет b = 12?',
+          opts: ['5', '1', '7', '11'],
+          ans: 0,
+          exp: 'a = √(13² − 12²) = √(169 − 144) = √25 = 5.'
+        },
+        {
+          q: 'В каких треугольниках применима теорема Пифагора?',
+          opts: ['Только в прямоугольных (с углом 90°)', 'В любых треугольниках', 'Только в равносторонних', 'Только в остроугольных'],
+          ans: 0,
+          exp: 'Теорема Пифагора действует строго для треугольников с прямым углом.'
+        }
+      ];
+
+      function generateQuizQuestion() {
+        const q = QUIZ_QUESTIONS[Math.floor(Math.random() * QUIZ_QUESTIONS.length)];
+        STATE.currentQuiz = q;
+
+        document.getElementById('quizQuestionText').textContent = q.q;
+        const container = document.getElementById('quizOptionsContainer');
+        const exp = document.getElementById('quizExplanation');
+        exp.classList.add('d-none');
+
+        container.innerHTML = q.opts.map((opt, idx) => `
+          <button class="quiz-option-btn" data-idx="${idx}">
+            <span class="badge bg-light text-dark border me-1">${String.fromCharCode(65 + idx)}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('');
+
+        container.querySelectorAll('.quiz-option-btn').forEach(btn => {
+          btn.onclick = () => {
+            const chosen = parseInt(btn.dataset.idx);
+            const isCorrect = (chosen === q.ans);
+
+            container.querySelectorAll('.quiz-option-btn').forEach((b, i) => {
+              b.disabled = true;
+              if (i === q.ans) b.classList.add('correct');
+              if (i === chosen && !isCorrect) b.classList.add('incorrect');
+            });
+
+            exp.textContent = q.exp;
+            exp.classList.remove('d-none');
+          };
+        });
+      }
+
+      // ==========================================
+      // ПЕРЕКЛЮЧЕНИЕ РАЗДЕЛОВ И ЯЗЫКОВ
+      // ==========================================
+      function setMode(mode) {
+        STATE.mode = mode;
+        document.querySelectorAll('.nav-link-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.mode === mode);
+        });
+
+        document.querySelectorAll('.mode-view').forEach(v => v.classList.add('d-none'));
+
+        if (mode === 'theory') {
+          document.getElementById('viewTheory').classList.remove('d-none');
+        } else if (mode === 'lab') {
+          document.getElementById('viewLab').classList.remove('d-none');
+          renderPythagorasSvg();
+          updateLabEqualityBanner();
+        } else if (mode === 'solver') {
+          document.getElementById('viewSolver').classList.remove('d-none');
+          updateSolverInputsUI();
+        } else if (mode === 'practice') {
+          document.getElementById('viewPractice').classList.remove('d-none');
+          generatePracticeProblem();
+          generateQuizQuestion();
+        }
+      }
+
+      function setLanguage(lang) {
+        STATE.lang = lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+
+        const dict = I18N[lang] || I18N.ru;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        saveToLocalStorage();
+      }
+
+      // ==========================================
+      // ЭКСПОРТ (PNG, ПЕЧАТЬ, КОПИРОВАНИЕ)
+      // ==========================================
+      function exportPng() {
+        const svg = document.getElementById('pythagorasSvg');
+        const clone = svg.cloneNode(true);
+        clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        const serializer = new XMLSerializer();
+        const svgStr = serializer.serializeToString(clone);
+
+        const img = new Image();
+        const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          canvas.width = 1300;
+          canvas.height = 1040;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, 1300, 1040);
+          ctx.drawImage(img, 0, 0, 1300, 1040);
+          URL.revokeObjectURL(url);
+
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = `pythagorean_triangle_${STATE.a}_${STATE.b}.png`;
+          a.click();
+        };
+        img.src = url;
+      }
+
+      function copyFormulas() {
+        const text = `Теорема Пифагора:\na² + b² = c²\nc = √(a² + b²)\na = √(c² − b²)\nb = √(c² − a²)\nПример: ${STATE.a}² + ${STATE.b}² = ${STATE.a*STATE.a + STATE.b*STATE.b} (c = ${Math.sqrt(STATE.a*STATE.a + STATE.b*STATE.b).toFixed(2)})`;
+        navigator.clipboard.writeText(text).then(() => {
+          alert(I18N[STATE.lang].copiedAlert);
+        });
+      }
+
+      function saveToLocalStorage() {
+        try {
+          const data = {
+            lang: STATE.lang,
+            a: STATE.a,
+            b: STATE.b,
+            displayMode: STATE.displayMode
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+          console.warn('LocalStorage save failed:', e);
+        }
+      }
+
+      function loadFromLocalStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const data = JSON.parse(raw);
+            if (data && typeof data === 'object') {
+              STATE.lang = data.lang || 'ru';
+              if (data.a) STATE.a = data.a;
+              if (data.b) STATE.b = data.b;
+              if (data.displayMode) STATE.displayMode = data.displayMode;
+              return true;
+            }
+          }
+        } catch (e) {
+          console.warn('LocalStorage load failed:', e);
+        }
+        return false;
+      }
+
+      // ==========================================
+      // ИНИЦИАЛИЗАЦИЯ
+      // ==========================================
+      function init() {
+        loadFromLocalStorage();
+
+        document.getElementById('sliderA').value = STATE.a;
+        document.getElementById('sliderB').value = STATE.b;
+        document.getElementById('labelValA').textContent = STATE.a;
+        document.getElementById('labelValB').textContent = STATE.b;
+        document.getElementById('selectDisplayMode').value = STATE.displayMode;
+
+        setLanguage(STATE.lang);
+        renderPythagorasSvg();
+        updateLabEqualityBanner();
+
+        // Слушатели языков
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.onclick = () => setLanguage(btn.dataset.lang);
+        });
+
+        // Слушатели режимов
+        document.querySelectorAll('.nav-link-btn').forEach(btn => {
+          btn.onclick = () => setMode(btn.dataset.mode);
+        });
+
+        // Ползунки
+        document.getElementById('sliderA').oninput = (e) => {
+          STATE.a = parseInt(e.target.value);
+          document.getElementById('labelValA').textContent = STATE.a;
+          renderPythagorasSvg();
+          updateLabEqualityBanner();
+          saveToLocalStorage();
+        };
+
+        document.getElementById('sliderB').oninput = (e) => {
+          STATE.b = parseInt(e.target.value);
+          document.getElementById('labelValB').textContent = STATE.b;
+          renderPythagorasSvg();
+          updateLabEqualityBanner();
+          saveToLocalStorage();
+        };
+
+        // Режим отображения
+        document.getElementById('selectDisplayMode').onchange = (e) => {
+          STATE.displayMode = e.target.value;
+          renderPythagorasSvg();
+          saveToLocalStorage();
+        };
+
+        // Пифагоровы тройки
+        document.querySelectorAll('.btn-triple').forEach(btn => {
+          btn.onclick = () => {
+            STATE.a = parseInt(btn.dataset.a);
+            STATE.b = parseInt(btn.dataset.b);
+            document.getElementById('sliderA').value = STATE.a;
+            document.getElementById('sliderB').value = STATE.b;
+            document.getElementById('labelValA').textContent = STATE.a;
+            document.getElementById('labelValB').textContent = STATE.b;
+            renderPythagorasSvg();
+            updateLabEqualityBanner();
+            saveToLocalStorage();
+          };
+        });
+
+        // Случайный и сброс
+        document.getElementById('btnRandomLab').onclick = () => {
+          STATE.a = Math.floor(Math.random() * 15) + 3;
+          STATE.b = Math.floor(Math.random() * 15) + 3;
+          document.getElementById('sliderA').value = STATE.a;
+          document.getElementById('sliderB').value = STATE.b;
+          document.getElementById('labelValA').textContent = STATE.a;
+          document.getElementById('labelValB').textContent = STATE.b;
+          renderPythagorasSvg();
+          updateLabEqualityBanner();
+          saveToLocalStorage();
+        };
+
+        document.getElementById('btnResetLab').onclick = () => {
+          STATE.a = 3;
+          STATE.b = 4;
+          document.getElementById('sliderA').value = 3;
+          document.getElementById('sliderB').value = 4;
+          document.getElementById('labelValA').textContent = 3;
+          document.getElementById('labelValB').textContent = 4;
+          renderPythagorasSvg();
+          updateLabEqualityBanner();
+          saveToLocalStorage();
+        };
+
+        // Solver
+        document.getElementById('solverTargetSelect').onchange = (e) => {
+          STATE.solverTarget = e.target.value;
+          updateSolverInputsUI();
+        };
+        document.getElementById('btnCalculateSolver').onclick = solvePythagoreanProblem;
+
+        // Тренажер
+        document.getElementById('btnNewProblem').onclick = generatePracticeProblem;
+        document.getElementById('btnCheckProblem').onclick = checkPracticeProblem;
+
+        // Викторина
+        document.getElementById('btnNextQuiz').onclick = generateQuizQuestion;
+
+        // Экспорт и печать
+        document.getElementById('btnExportPng').onclick = exportPng;
+        document.getElementById('btnPrintWorksheet').onclick = () => window.print();
+        document.getElementById('btnCopyFormulas').onclick = copyFormulas;
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>

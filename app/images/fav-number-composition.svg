@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C00AE"/>
+      <stop offset="62%" stop-color="#6300CA"/>
+      <stop offset="100%" stop-color="#1300F6"/>
+    </linearGradient>
+  </defs>
+  <!-- Squircle Base -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#brandGrad)"/>
+  
+  <!-- Number House Icon -->
+  <!-- Roof -->
+  <polygon points="32,10 14,24 50,24" fill="#ffffff" opacity="0.95"/>
+  <circle cx="32" cy="19" r="4" fill="#EA580C"/>
+  <text x="32" y="21.5" font-family="'Inter', sans-serif" font-weight="900" font-size="6" fill="#ffffff" text-anchor="middle">7</text>
+  
+  <!-- House Body -->
+  <rect x="17" y="24" width="30" height="28" rx="3" fill="#ffffff"/>
+  
+  <!-- Left Window -->
+  <rect x="20" y="27" width="10" height="9" rx="2" fill="#FAF5FF" stroke="#9C00AE" stroke-width="1.5"/>
+  <text x="25" y="34" font-family="'Inter', sans-serif" font-weight="800" font-size="7" fill="#6300CA" text-anchor="middle">3</text>
+  
+  <!-- Plus Symbol -->
+  <text x="32" y="34" font-family="'Inter', sans-serif" font-weight="900" font-size="6" fill="#EA580C" text-anchor="middle">+</text>
+  
+  <!-- Right Window -->
+  <rect x="34" y="27" width="10" height="9" rx="2" fill="#FAF5FF" stroke="#9C00AE" stroke-width="1.5"/>
+  <text x="39" y="34" font-family="'Inter', sans-serif" font-weight="800" font-size="7" fill="#6300CA" text-anchor="middle">4</text>
+  
+  <!-- Floor 2 Windows (Dots/Blocks) -->
+  <rect x="20" y="39" width="10" height="9" rx="2" fill="#FAF5FF" stroke="#6300CA" stroke-width="1.5"/>
+  <text x="25" y="46" font-family="'Inter', sans-serif" font-weight="800" font-size="7" fill="#6300CA" text-anchor="middle">2</text>
+  <text x="32" y="46" font-family="'Inter', sans-serif" font-weight="900" font-size="6" fill="#EA580C" text-anchor="middle">+</text>
+  <rect x="34" y="39" width="10" height="9" rx="2" fill="#FAF5FF" stroke="#6300CA" stroke-width="1.5"/>
+  <text x="39" y="46" font-family="'Inter', sans-serif" font-weight="800" font-size="7" fill="#6300CA" text-anchor="middle">5</text>
+</svg>

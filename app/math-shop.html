@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Магазин: учимся считать деньги — Начальная школа | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивная развивающая игра «Магазин» для 1–4 классов: покупки в тенге (₸), расчёт стоимости корзины, выдача сдачи, бюджетные квесты и финансовая математика.">
+  <meta name="keywords" content="магазин учимся считать деньги, математика 1 класс деньги, расчет сдачи тренажер, считать тенге начальная школа, финансовая грамотность для детей, ұстаз лаб магазин">
+  <link rel="canonical" href="https://ustazlab.kz/app/math-shop.html">
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Магазин: учимся считать деньги — Интерактивная игра для детей">
+  <meta property="og:description" content="Учитесь считать сдачу, формировать корзину и планировать бюджет в тенге (₸) на интерактивной доске или компьютере.">
+  <meta property="og:url" content="https://ustazlab.kz/app/math-shop.html">
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-math-shop.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ҰСТАЗ ЛАБ DESIGN SYSTEM: LIGHT THEME MATH SHOP
+       ========================================================================== */
+    :root {
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #B500C9 0%, #7500EE 62%, #2A17FF 100%);
+      --brand-accent: #EA580C;
+      --brand-accent-hover: #F97316;
+
+      --bg-body: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-highlight: #FAF5FF;
+
+      --border-color: #E2E8F0;
+      --border-accent: rgba(99, 0, 202, 0.25);
+      --border-active: #9C00AE;
+
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-brand: #6300CA;
+
+      --color-success: #10B981;
+      --color-success-bg: #ECFDF5;
+      --color-error: #EF4444;
+      --color-error-bg: #FEF2F2;
+      --color-warning: #F59E0B;
+      --color-warning-bg: #FFFBEB;
+
+      --coin-gold: #F59E0B;
+      --coin-silver: #94A3B8;
+      --bill-500: #0284C7;
+      --bill-1000: #D97706;
+      --bill-2000: #059669;
+      --bill-5000: #DC2626;
+
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-heading: 'Oswald', sans-serif;
+      --font-money: 'Fira Code', 'Courier New', monospace;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-tile: 0 6px 18px rgba(99, 0, 202, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* ШАПКА */
+    .app-header {
+      background: var(--brand-gradient);
+      box-shadow: 0 4px 20px rgba(99, 0, 202, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.65rem 1.25rem;
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-catalog-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-catalog-back:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .app-branding {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .app-logo-icon {
+      color: #FFD700;
+      font-size: 1.35rem;
+    }
+
+    .app-title {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .app-subtitle {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 400;
+    }
+
+    /* РЕЖИМЫ (4 ВКЛАДКИ) */
+    .mode-switch-bar {
+      display: flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 0.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      gap: 0.25rem;
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+
+    .mode-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.8);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+    }
+
+    .icon-action-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .icon-action-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* ОСНОВНАЯ РАЗМЕТКА */
+    .app-main {
+      flex: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 1.25rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .app-main {
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
+      }
+      .sidebar-pane, .main-pane, .card {
+        min-width: 0;
+      }
+      .mode-switch-bar {
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .mode-switch-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .header-container {
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+      .header-right {
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+    }
+
+    /* ЛЕВАЯ КОЛОНКА НАСТРОЕК */
+    .sidebar-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-title i {
+      color: var(--brand-purple);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .form-select:focus {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.12);
+    }
+
+    .btn-action-main {
+      width: 100%;
+      background: var(--brand-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 0.8rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      box-shadow: 0 4px 14px rgba(99, 0, 202, 0.3);
+      transition: all 0.2s;
+    }
+
+    .btn-action-main:hover {
+      background: var(--brand-gradient-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(99, 0, 202, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-highlight);
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+    }
+
+    /* ПРАВАЯ ОБЛАСТЬ МАГАЗИНА */
+    .workspace-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* БАННЕР СТАТИСТИКИ */
+    .status-banner {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+      flex-wrap: wrap;
+    }
+
+    .status-metric {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .metric-value {
+      font-family: var(--font-money);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--brand-purple);
+    }
+
+    /* СЕТКА ТОВАРОВ ВИТРИНЫ */
+    .goods-catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .product-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.65rem;
+      transition: all 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: var(--brand-purple);
+      box-shadow: var(--shadow-tile);
+      transform: translateY(-3px);
+    }
+
+    .product-icon-wrap {
+      font-size: 3.2rem;
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+
+    .product-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      min-height: 2.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-price-badge {
+      font-family: var(--font-money);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--brand-purple);
+      background: #FAF5FF;
+      padding: 0.25rem 0.85rem;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(99, 0, 202, 0.2);
+    }
+
+    .btn-add-cart {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.15s;
+    }
+
+    .btn-add-cart:hover {
+      background: var(--brand-purple);
+      color: #ffffff;
+      border-color: var(--brand-purple);
+    }
+
+    /* БЛОК КОРЗИНЫ ПОКУПОК */
+    .cart-checkout-card {
+      background: #FFFFFF;
+      border: 2px solid var(--brand-purple);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .cart-items-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .cart-items-table th {
+      text-align: left;
+      padding: 0.5rem 0.75rem;
+      background: var(--bg-subtle);
+      border-bottom: 2px solid var(--border-color);
+      color: var(--text-muted);
+    }
+
+    .cart-items-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .qty-control-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-control-btn:hover {
+      background: #E2E8F0;
+      color: var(--brand-purple);
+    }
+
+    /* МОНЕТЫ И БАНКНОТЫ */
+    .money-tray-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      border: 2px dashed var(--border-color);
+    }
+
+    .money-chips-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    /* СТИЛИ МОНЕТ */
+    .money-coin-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-full);
+      background: radial-gradient(circle at 30% 30%, #FDE047, #D97706);
+      border: 2px solid #B45309;
+      color: #78350F;
+      font-family: var(--font-money);
+      font-size: 0.95rem;
+      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(180, 83, 9, 0.25);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+
+    .money-coin-btn:hover {
+      transform: translateY(-3px) scale(1.08);
+      box-shadow: 0 6px 14px rgba(180, 83, 9, 0.35);
+    }
+
+    .money-coin-btn.silver {
+      background: radial-gradient(circle at 30% 30%, #F1F5F9, #94A3B8);
+      border-color: #64748B;
+      color: #334155;
+    }
+
+    /* СТИЛИ БАНКНОТ */
+    .money-bill-btn {
+      width: 90px;
+      height: 48px;
+      border-radius: 6px;
+      font-family: var(--font-money);
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      transition: all 0.15s;
+    }
+
+    .money-bill-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    .money-bill-btn.b500 { background: #0284C7; }
+    .money-bill-btn.b1000 { background: #D97706; }
+    .money-bill-btn.b2000 { background: #059669; }
+    .money-bill-btn.b5000 { background: #DC2626; }
+
+    /* КАРТОЧКА ЗАДАНИЙ (РЕЖИМЫ 2, 3, 4) */
+    .quest-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .quest-prompt {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .feedback-banner {
+      padding: 0.85rem 1.4rem;
+      border-radius: var(--radius-sm);
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      text-align: center;
+      justify-content: center;
+      animation: fadeIn 0.3s;
+    }
+
+    .feedback-banner.success {
+      display: flex;
+      background: var(--color-success-bg);
+      color: var(--color-success);
+      border: 1.5px solid var(--color-success);
+    }
+
+    .feedback-banner.error {
+      display: flex;
+      background: var(--color-error-bg);
+      color: var(--color-error);
+      border: 1.5px solid var(--color-error);
+    }
+
+    /* МОДАЛЬНОЕ ОКНО РЕДАКТИРОВАНИЯ ЦЕН */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .modal-price-row {
+      display: grid;
+      grid-template-columns: 40px 1fr 100px;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-price-input {
+      width: 100%;
+      padding: 0.45rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: 6px;
+      font-family: var(--font-money);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* АНИМАЦИИ */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ФУТЕР ПРИЛОЖЕНИЯ */
+    .app-footer {
+      background: #0f172a;
+      color: #94a3b8;
+      border-top: 1px solid #1e293b;
+      padding: 1rem 0;
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+
+    .footer-copy {
+      color: #cbd5e1;
+    }
+
+    .footer-link {
+      color: #c084fc;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <header class="app-header no-print">
+    <div class="header-container">
+      <div class="header-left">
+        <a href="/for-teachers/app" class="btn-catalog-back" title="Вернуться в каталог приложений">
+          <i class="fa fa-chevron-left"></i>
+          <span data-i18n="back_catalog">Каталог</span>
+        </a>
+        <div class="app-branding">
+          <div class="app-title-wrap">
+            <i class="fa fa-store app-logo-icon"></i>
+            <h1 class="app-title" data-i18n="app_title">Магазин: учимся считать деньги</h1>
+          </div>
+          <span class="app-subtitle" data-i18n="app_subtitle">Интерактивная игра-магазин и финансовая грамотность для начальной школы</span>
+        </div>
+      </div>
+
+      <!-- ПЕРЕКЛЮЧАТЕЛЬ 4 РЕЖИМОВ -->
+      <div class="mode-switch-bar">
+        <button class="mode-btn active" data-tab="shop" id="tabBtnShop">
+          <i class="fa fa-cart-shopping"></i>
+          <span data-i18n="tab_shop">Витрина и покупка</span>
+        </button>
+        <button class="mode-btn" data-tab="cashier" id="tabBtnCashier">
+          <i class="fa fa-cash-register"></i>
+          <span data-i18n="tab_cashier">Кассир: сдача</span>
+        </button>
+        <button class="mode-btn" data-tab="tasks" id="tabBtnTasks">
+          <i class="fa fa-list-check"></i>
+          <span data-i18n="tab_tasks">Учебные задания</span>
+        </button>
+        <button class="mode-btn" data-tab="compare" id="tabBtnCompare">
+          <i class="fa fa-scale-balanced"></i>
+          <span data-i18n="tab_compare">Сравнение цен</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <!-- ЯЗЫКОВОЙ ПЕРЕКЛЮЧАТЕЛЬ -->
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kz">KZ</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button class="icon-action-btn" id="btnSoundToggle" title="Звук">
+          <i class="fa fa-volume-high" id="soundIcon"></i>
+        </button>
+
+        <button class="icon-action-btn" id="btnFullscreen" title="Полноэкранный режим">
+          <i class="fa fa-expand"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОСНОВНАЯ ОБЛАСТЬ -->
+  <main class="app-main">
+
+    <!-- ЛЕВАЯ КОЛОНКА НАСТРОЕК -->
+    <aside class="sidebar-pane no-print">
+      <div class="card">
+        <div class="card-title">
+          <i class="fa fa-sliders"></i>
+          <span data-i18n="settings_title">Параметры магазина</span>
+        </div>
+
+        <!-- УРОВЕНЬ СЛОЖНОСТИ -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="grade_label">Уровень сложности:</label>
+          <select class="form-select" id="selectGrade">
+            <option value="1" data-i18n="grade_1">1 класс (до 100 ₸, только монеты)</option>
+            <option value="2" selected data-i18n="grade_2">2 класс (до 500 ₸, монеты и купюры)</option>
+            <option value="3" data-i18n="grade_3_4">3–4 класс (до 5000 ₸, крупные покупки)</option>
+          </select>
+        </div>
+
+        <!-- ОТДЕЛ МАГАЗИНА -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="category_label">Отдел магазина:</label>
+          <select class="form-select" id="selectCategory">
+            <option value="all" selected data-i18n="cat_all">Все товары</option>
+            <option value="school" data-i18n="cat_school">Канцелярия</option>
+            <option value="food" data-i18n="cat_food">Продукты и буфет</option>
+            <option value="toys" data-i18n="cat_toys">Игрушки и книги</option>
+          </select>
+        </div>
+
+        <button class="btn-secondary" id="btnOpenPricesModal" style="width: 100%; margin-bottom: 0.65rem;">
+          <i class="fa fa-tags" style="color:var(--brand-purple);"></i>
+          <span data-i18n="btn_edit_prices">Настроить цены...</span>
+        </button>
+
+        <button class="btn-action-main" id="btnNextQuest" style="display: none;">
+          <i class="fa fa-forward-step"></i>
+          <span data-i18n="btn_next_task">Следующее задание</span>
+        </button>
+      </div>
+
+      <!-- КОРЗИНА (В САЙДБАРЕ ДЛЯ РЕЖИМА ВИТРИНЫ) -->
+      <div class="card" id="sidebarCartCard">
+        <div class="card-title" style="justify-content: space-between;">
+          <span><i class="fa fa-cart-shopping"></i> <span data-i18n="cart_title">Корзина</span></span>
+          <span class="product-price-badge" id="cartTotalSummary">0 ₸</span>
+        </div>
+        <div id="cartItemsList" style="font-size:0.9rem; color:var(--text-muted); min-height: 50px;">
+          Корзина пуста
+        </div>
+        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+          <button class="btn-secondary" id="btnClearCart" style="flex: 1;" data-i18n="btn_clear_cart">Очистить</button>
+          <button class="btn-action-main" id="btnCheckout" style="flex: 1.5;" data-i18n="btn_pay">Оплатить</button>
+        </div>
+      </div>
+
+      <!-- ПОДСКАЗКА -->
+      <div class="card" style="font-size:0.85rem; color:var(--text-muted); background:var(--bg-subtle);">
+        <i class="fa fa-coins" style="color:#D97706; margin-right:4px;"></i>
+        <span>Все расчёты проводятся в казахстанских тенге (₸). В режиме <strong>«Кассир»</strong> ученик выдает сдачу монетами и купюрами!</span>
+      </div>
+    </aside>
+
+    <!-- ПРАВАЯ ОБЛАСТЬ МАГАЗИНА -->
+    <section class="workspace-pane">
+
+      <!-- БАННЕР СТАТИСТИКИ -->
+      <div class="status-banner">
+        <div class="status-metric">
+          <i class="fa fa-wallet" style="color:var(--color-success);"></i>
+          <span data-i18n="budget_label">Ваш бюджет:</span>
+          <span class="metric-value" id="valBudget">1 000 ₸</span>
+        </div>
+        <div class="status-metric">
+          <i class="fa fa-star" style="color:#F59E0B;"></i>
+          <span data-i18n="score_label">Решено:</span>
+          <span class="metric-value" id="valScore">0</span>
+        </div>
+      </div>
+
+      <!-- ВИД 1: ВИТРИНА МАГАЗИНА (SHOP) -->
+      <div id="viewShop">
+        <div class="goods-catalog-grid" id="goodsCatalogGrid"></div>
+      </div>
+
+      <!-- ВИД 2: КАССИР (ВЫДАЙ СДАЧУ) -->
+      <div id="viewCashier" style="display: none;">
+        <div class="quest-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <span style="font-size: 0.9rem; color: var(--text-muted);" data-i18n="cart_total_label">Сумма покупки:</span>
+              <div style="font-size: 2rem; font-weight: 800; color: var(--text-main);" id="cashierDueText">380 ₸</div>
+            </div>
+            <div>
+              <span style="font-size: 0.9rem; color: var(--text-muted);" data-i18n="cashier_paid_label">Покупатель дал:</span>
+              <div style="font-size: 2rem; font-weight: 800; color: var(--brand-purple);" id="cashierPaidText">500 ₸</div>
+            </div>
+            <div>
+              <span style="font-size: 0.9rem; color: var(--text-muted);" data-i18n="cashier_target_change">Нужно сдачи:</span>
+              <div style="font-size: 2rem; font-weight: 800; color: var(--brand-accent);" id="cashierTargetChangeText">120 ₸</div>
+            </div>
+          </div>
+
+          <!-- ЛОТОК ДЛЯ СДАЧИ -->
+          <div class="money-tray-wrap">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-weight: 700;" data-i18n="cashier_current_change">Вы набрали в сдачу:</span>
+              <span style="font-size: 1.5rem; font-weight: 800; color: var(--brand-purple);" id="currentChangeSumText">0 ₸</span>
+            </div>
+            <div class="money-chips-row" id="changeTraySlot">
+              <!-- Сюда добавляются выбранные монеты сдачи -->
+              <span style="color: var(--text-muted); font-size: 0.9rem;">Нажимайте на монеты и купюры ниже, чтобы положить их в сдачу</span>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+              <button class="btn-secondary" id="btnResetChangeTray" style="padding: 0.4rem 0.8rem;">Очистить сдачу</button>
+            </div>
+          </div>
+
+          <!-- КАССОВЫЙ МОНЕТНЫЙ ЯЩИК -->
+          <div>
+            <span class="form-label" data-i18n="coins_label">Касса (нажмите, чтобы взять):</span>
+            <div class="money-chips-row" id="cashierRegisterTray">
+              <button class="money-coin-btn" data-val="5">5 ₸</button>
+              <button class="money-coin-btn" data-val="10">10 ₸</button>
+              <button class="money-coin-btn" data-val="20">20 ₸</button>
+              <button class="money-coin-btn" data-val="50">50 ₸</button>
+              <button class="money-coin-btn silver" data-val="100">100 ₸</button>
+              <button class="money-coin-btn silver" data-val="200">200 ₸</button>
+              <button class="money-bill-btn b500" data-val="500">500 ₸</button>
+              <button class="money-bill-btn b1000" data-val="1000">1000 ₸</button>
+              <button class="money-bill-btn b2000" data-val="2000">2000 ₸</button>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end;">
+            <button class="btn-action-main" id="btnSubmitChange" style="width: auto; padding: 0.8rem 2rem;">
+              <i class="fa fa-hand-holding-dollar"></i> <span data-i18n="btn_give_change">Выдать сдачу</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВИД 3: УЧЕБНЫЕ ЗАДАНИЯ И КВЕСТЫ (TASKS) -->
+      <div id="viewTasks" style="display: none;">
+        <div class="quest-card">
+          <div class="quest-prompt" id="questTaskPrompt"></div>
+          <div id="questInteractiveArea"></div>
+          <div style="display: flex; justify-content: flex-end;">
+            <button class="btn-action-main" id="btnCheckQuest" style="width: auto; padding: 0.8rem 2rem;">
+              <i class="fa fa-check-circle"></i> <span data-i18n="btn_check_task">Проверить ответ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВИД 4: СРАВНЕНИЕ ЦЕН (COMPARE) -->
+      <div id="viewCompare" style="display: none;">
+        <div class="quest-card">
+          <div class="quest-prompt" id="compareTaskPrompt"></div>
+          <div class="goods-catalog-grid" id="compareCardsGrid"></div>
+        </div>
+      </div>
+
+      <!-- БАННЕР ОБРАТНОЙ СВЯЗИ -->
+      <div class="feedback-banner" id="feedbackBanner"></div>
+
+    </section>
+  </main>
+
+  <!-- МОДАЛЬНОЕ ОКНО НАСТРОЙКИ ЦЕН УЧИТЕЛЕМ -->
+  <div class="modal-overlay" id="pricesModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-family:var(--font-heading); font-size:1.35rem; color:var(--text-main);" data-i18n="modal_prices_title">
+          Настройка цен товаров
+        </h3>
+        <button class="btn-secondary" id="btnClosePricesModal" style="padding:0.2rem 0.6rem;">✕</button>
+      </div>
+      <div id="modalPricesList"></div>
+      <div style="display:flex; justify-content:space-between; gap:0.5rem; margin-top:1rem;">
+        <button class="btn-secondary" id="btnResetPricesDefault" data-i18n="btn_reset_prices">По умолчанию</button>
+        <button class="btn-action-main" id="btnSaveCustomPrices" style="width:auto;" data-i18n="btn_save_prices">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ФУТЕР (ЕДИНЫЙ СТАНДАРТ ҰСТАЗ ЛАБ) -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy" data-i18n="footer_copy">© Ұстаз Лаб — Образовательное веб-приложение «Магазин: учимся считать деньги»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> <span data-i18n="footer_catalog">Каталог приложений</span></a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> <span data-i18n="footer_home">Главная</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- СКРИПТ ПРИЛОЖЕНИЯ -->
+  <script>
+    const I18N = {"ru":{"back_catalog":"Каталог","app_title":"Магазин: учимся считать деньги","app_subtitle":"Интерактивная игра-магазин и финансовая грамотность для начальной школы","tab_shop":"Витрина и покупка","tab_cashier":"Кассир: выдай сдачу","tab_tasks":"Учебные задания","tab_compare":"Сравнение цен","settings_title":"Параметры магазина","grade_label":"Уровень сложности:","grade_1":"1 класс (до 100 ₸, только монеты)","grade_2":"2 класс (до 500 ₸, монеты и купюры)","grade_3_4":"3–4 класс (до 5000 ₸, крупные покупки)","category_label":"Отдел магазина:","cat_all":"Все товары","cat_school":"Канцелярия","cat_food":"Продукты и буфет","cat_toys":"Игрушки и книги","btn_edit_prices":"Настроить цены...","btn_clear_cart":"Очистить корзину","btn_pay":"Оплатить на кассе","btn_check_task":"Проверить ответ","btn_next_task":"Следующее задание","cart_title":"Корзина покупок","cart_empty":"Корзина пуста. Нажмите «+ В корзину» на карточке любого товара!","cart_total_label":"Итого к оплате:","cashier_paid_label":"Покупатель дал:","cashier_target_change":"Необходимо выдать сдачи:","cashier_current_change":"Вы набрали в сдачу:","btn_give_change":"Выдать сдачу","coins_label":"Монеты и банкноты:","currency_symbol":"₸","feedback_correct":"Отлично! Сдача и расчёты выполнены абсолютно верно!","feedback_wrong":"Ошибка в расчётах. Проверьте сумму:","budget_label":"Ваш бюджет:","receipt_title":"Кассовый чек","modal_prices_title":"Настройка цен товаров","btn_save_prices":"Сохранить цены","btn_reset_prices":"По умолчанию","btn_close":"Закрыть","footer_copy":"© Ұстаз Лаб — Образовательное веб-приложение «Магазин: учимся считать деньги»","footer_catalog":"Каталог приложений","footer_home":"Главная"},"kz":{"back_catalog":"Каталог","app_title":"Дүкен: ақша санауды үйренеміз","app_subtitle":"Бастауыш сыныптарға арналған интерактивті дүкен ойыны және қаржылық сауаттылық","tab_shop":"Дүкен сөресі","tab_cashier":"Кассир: қайтарым беру","tab_tasks":"Оқу тапсырмалары","tab_compare":"Бағаларды салыстыру","settings_title":"Дүкен баптаулары","grade_label":"Күрделілік деңгейі:","grade_1":"1 сынып (100 ₸ дейін, тек тиындар/монеталар)","grade_2":"2 сынып (500 ₸ дейін, монеталар мен купюралар)","grade_3_4":"3–4 сынып (5000 ₸ дейін, ірі сауда)","category_label":"Дүкен бөлімі:","cat_all":"Барлық тауарлар","cat_school":"Оқу құралдары","cat_food":"Азық-түлік және буфет","cat_toys":"Ойыншықтар мен кітаптар","btn_edit_prices":"Бағаларды өзгерту...","btn_clear_cart":"Себетті тазалау","btn_pay":"Кассада төлеу","btn_check_task":"Жауапты тексеру","btn_next_task":"Келесі тапсырма","cart_title":"Сатып алу себеті","cart_empty":"Себет бос. Тауар картасындағы «+ Себетке» батырмасын басыңыз!","cart_total_label":"Төленетін сома:","cashier_paid_label":"Сатып алушы берді:","cashier_target_change":"Қайтарылуы тиіс ақша:","cashier_current_change":"Қайтаруға жинаған сомаңыз:","btn_give_change":"Қайтарымды беру","coins_label":"Монеталар мен банкноталар:","currency_symbol":"₸","feedback_correct":"Жарайсың! Есептеулер мен қайтарым ақша өте дәл!","feedback_wrong":"Есептеуде қате бар. Соманы тексеріңіз:","budget_label":"Сіздің бюджетіңіз:","receipt_title":"Кассалық чек","modal_prices_title":"Тауар бағаларын орнату","btn_save_prices":"Бағаларды сақтау","btn_reset_prices":"Әдепкі бағалар","btn_close":"Жабу","footer_copy":"© Ұстаз Лаб — Образовательное веб-приложение «Магазин: учимся считать деньги»","footer_catalog":"Каталог приложений","footer_home":"Главная"},"en":{"back_catalog":"Catalog","app_title":"Math Shop: Learning Money","app_subtitle":"Interactive Shopping Game & Financial Math Literacy for Primary School","tab_shop":"Shop & Cart","tab_cashier":"Be the Cashier","tab_tasks":"Math Quests","tab_compare":"Compare Prices","settings_title":"Shop Settings","grade_label":"Difficulty Level:","grade_1":"Grade 1 (up to 100 ₸, Coins Only)","grade_2":"Grade 2 (up to 500 ₸, Coins & Notes)","grade_3_4":"Grades 3–4 (up to 5000 ₸, Full Range)","category_label":"Shop Department:","cat_all":"All Items","cat_school":"School Supplies","cat_food":"Food & Snacks","cat_toys":"Toys & Books","btn_edit_prices":"Customize Prices...","btn_clear_cart":"Clear Cart","btn_pay":"Checkout & Pay","btn_check_task":"Check Answer","btn_next_task":"Next Task","cart_title":"Shopping Cart","cart_empty":"Your cart is empty. Click '+ Add' on any item above!","cart_total_label":"Total Due:","cashier_paid_label":"Customer Paid:","cashier_target_change":"Required Change:","cashier_current_change":"Change Assembled:","btn_give_change":"Give Change","coins_label":"Coins & Banknotes:","currency_symbol":"₸","feedback_correct":"Great job! Total and change calculated accurately!","feedback_wrong":"Calculation mistake. Please check the amounts:","budget_label":"Your Budget:","receipt_title":"Cash Receipt","modal_prices_title":"Customize Item Prices","btn_save_prices":"Save Prices","btn_reset_prices":"Reset Defaults","btn_close":"Close","footer_copy":"© Ұстаз Лаб — Educational Web Application 'Math Shop: Learning Money'","footer_catalog":"Apps Catalog","footer_home":"Home"}};
+    const DEFAULT_GOODS = [{"id":"pen","nameRu":"Ручка шариковая","nameKz":"Қалам","nameEn":"Ballpoint Pen","price":120,"cat":"school","icon":"🖊️"},{"id":"pencil","nameRu":"Простой карандаш","nameKz":"Қарындаш","nameEn":"Pencil","price":60,"cat":"school","icon":"✏️"},{"id":"notebook","nameRu":"Тетрадь 12 листов","nameKz":"Дәптер","nameEn":"Notebook","price":80,"cat":"school","icon":"📓"},{"id":"ruler","nameRu":"Линейка 20 см","nameKz":"Сызғыш","nameEn":"Ruler","price":100,"cat":"school","icon":"📏"},{"id":"eraser","nameRu":"Ластик мягкий","nameKz":"Өшіргіш","nameEn":"Eraser","price":50,"cat":"school","icon":"🧽"},{"id":"pencil_case","nameRu":"Пенал школьный","nameKz":"Пенал","nameEn":"Pencil Case","price":750,"cat":"school","icon":"👝"},{"id":"paints","nameRu":"Акварельные краски","nameKz":"Бояулар","nameEn":"Watercolor Paints","price":450,"cat":"school","icon":"🎨"},{"id":"apple","nameRu":"Свежее яблоко","nameKz":"Алма","nameEn":"Fresh Apple","price":90,"cat":"food","icon":"🍎"},{"id":"banana","nameRu":"Спелый банан","nameKz":"Банан","nameEn":"Banana","price":150,"cat":"food","icon":"🍌"},{"id":"juice","nameRu":"Сок яблочный","nameKz":"Шырын","nameEn":"Apple Juice","price":250,"cat":"food","icon":"🧃"},{"id":"bun","nameRu":"Булочка с маком","nameKz":"Бөлке нан","nameEn":"Sweet Bun","price":180,"cat":"food","icon":"🥐"},{"id":"chocolate","nameRu":"Шоколадка","nameKz":"Шоколад","nameEn":"Chocolate Bar","price":380,"cat":"food","icon":"🍫"},{"id":"milk","nameRu":"Молоко 0.5 л","nameKz":"Сүт","nameEn":"Milk 0.5L","price":320,"cat":"food","icon":"🥛"},{"id":"water","nameRu":"Минеральная вода","nameKz":"Су","nameEn":"Mineral Water","price":140,"cat":"food","icon":"💧"},{"id":"ball","nameRu":"Резиновый мяч","nameKz":"Доп","nameEn":"Rubber Ball","price":500,"cat":"toys","icon":"⚽"},{"id":"puzzle","nameRu":"Пазл 50 деталей","nameKz":"Пазл","nameEn":"Puzzle 50pcs","price":650,"cat":"toys","icon":"🧩"},{"id":"car","nameRu":"Игрушечная машинка","nameKz":"Ойыншық көлік","nameEn":"Toy Car","price":850,"cat":"toys","icon":"🚗"},{"id":"fairy_book","nameRu":"Книга сказок","nameKz":"Ертегілер кітабы","nameEn":"Fairy Tales Book","price":1200,"cat":"toys","icon":"📚"}];
+
+    // Экспортируемый математический движок магазина (точная целочисленная арифметика)
+    const MathShopEngine = (() => {
+      'use strict';
+
+      // Расчет общей суммы корзины
+      function calculateCartTotal(cartItems) {
+        if (!cartItems || cartItems.length === 0) return 0;
+        const total = cartItems.reduce((acc, item) => {
+          const p = parseFloat(item.price) || 0;
+          const q = parseInt(item.qty, 10) || 0;
+          return acc + (p * q);
+        }, 0);
+        return Math.round(total * 100) / 100;
+      }
+
+      // Вычисление сдачи
+      function calculateChange(paidAmount, totalDue) {
+        const paid = parseFloat(paidAmount) || 0;
+        const due = parseFloat(totalDue) || 0;
+        return Math.round((paid - due) * 100) / 100;
+      }
+
+      // Генерация задания для кассира
+      function generateCashierTask(goodsPool, maxBudget) {
+        const count = Math.floor(Math.random() * 2) + 2; // 2-3 товара
+        const selected = [];
+        let total = 0;
+
+        for (let i = 0; i < count; i++) {
+          const item = goodsPool[Math.floor(Math.random() * goodsPool.length)];
+          selected.push(item);
+          total += item.price;
+        }
+
+        // Подбираем купюру, которой оплатил покупатель (больше суммы)
+        const bills = [100, 200, 500, 1000, 2000, 5000].filter(b => b > total);
+        const paid = bills.length > 0 ? bills[0] : (Math.ceil(total / 500) * 500);
+        const change = paid - total;
+
+        return {
+          items: selected,
+          totalDue: total,
+          paidAmount: paid,
+          expectedChange: change
+        };
+      }
+
+      // Генерация учебного квеста
+      function generateQuest(goodsPool, lang) {
+        const types = ['budget', 'exact_change', 'compare'];
+        const type = types[Math.floor(Math.random() * types.length)];
+
+        if (type === 'budget') {
+          const item1 = goodsPool[Math.floor(Math.random() * goodsPool.length)];
+          let item2 = goodsPool[Math.floor(Math.random() * goodsPool.length)];
+          while (item2.id === item1.id) item2 = goodsPool[Math.floor(Math.random() * goodsPool.length)];
+
+          const total = item1.price + item2.price;
+          const budget = (Math.random() > 0.5) ? total + 100 : total - 50;
+
+          let prompt = '';
+          if (lang === 'kz') {
+            prompt = 'Сізде ' + budget + ' ₸ бар. Сіз «' + item1.nameKz + '» (' + item1.price + ' ₸) және «' + item2.nameKz + '» (' + item2.price + ' ₸) сатып алғыңыз келеді. Ақшаңыз жете ме?';
+          } else if (lang === 'en') {
+            prompt = 'You have ' + budget + ' ₸. Can you buy "' + item1.nameEn + '" (' + item1.price + ' ₸) and "' + item2.nameEn + '" (' + item2.price + ' ₸)?';
+          } else {
+            prompt = 'У вас есть ' + budget + ' ₸. Хотите купить «' + item1.nameRu + '» (' + item1.price + ' ₸) и «' + item2.nameRu + '» (' + item2.price + ' ₸). Хватит ли денег?';
+          }
+
+          return {
+            type: 'budget',
+            prompt,
+            correctAnswer: budget >= total ? 'yes' : 'no',
+            explanation: 'Стоимость: ' + item1.price + ' + ' + item2.price + ' = ' + total + ' ₸. Бюджет: ' + budget + ' ₸.'
+          };
+        } else if (type === 'compare') {
+          const item1 = goodsPool[Math.floor(Math.random() * goodsPool.length)];
+          let item2 = goodsPool[Math.floor(Math.random() * goodsPool.length)];
+          while (item2.id === item1.id || item2.price === item1.price) {
+            item2 = goodsPool[Math.floor(Math.random() * goodsPool.length)];
+          }
+
+          const diff = Math.abs(item1.price - item2.price);
+          const isFirstCheaper = item1.price < item2.price;
+
+          let prompt = '';
+          if (lang === 'kz') {
+            prompt = 'Қай тауар арзан: «' + item1.nameKz + '» (' + item1.price + ' ₸) әлде «' + item2.nameKz + '» (' + item2.price + ' ₸)? Және қанша теңгеге арзан?';
+          } else if (lang === 'en') {
+            prompt = 'Which item is cheaper: "' + item1.nameEn + '" (' + item1.price + ' ₸) or "' + item2.nameEn + '" (' + item2.price + ' ₸)? By how much?';
+          } else {
+            prompt = 'Какой товар дешевле: «' + item1.nameRu + '» (' + item1.price + ' ₸) или «' + item2.nameRu + '» (' + item2.price + ' ₸)? И на сколько тенге?';
+          }
+
+          return {
+            type: 'compare',
+            prompt,
+            correctId: isFirstCheaper ? item1.id : item2.id,
+            diff,
+            explanation: 'Разница: ' + Math.max(item1.price, item2.price) + ' − ' + Math.min(item1.price, item2.price) + ' = ' + diff + ' ₸.'
+          };
+        } else {
+          // exact_change
+          const item = goodsPool[Math.floor(Math.random() * goodsPool.length)];
+          const candidateBills = [200, 500, 1000, 2000, 5000].filter(b => b > item.price);
+          const bill = candidateBills.length > 0 ? candidateBills[0] : (Math.ceil((item.price + 100) / 1000) * 1000);
+          const change = bill - item.price;
+
+          let prompt = '';
+          if (lang === 'kz') {
+            prompt = 'Сіз ' + bill + ' ₸ купюрасын беріп, «' + item.nameKz + '» (' + item.price + ' ₸) сатып алдыңыз. Сізге қанша сдачу (қайтарым) қайтару керек?';
+          } else if (lang === 'en') {
+            prompt = 'You paid with a ' + bill + ' ₸ banknote for "' + item.nameEn + '" (' + item.price + ' ₸). What is your change?';
+          } else {
+            prompt = 'Вы дали купюру ' + bill + ' ₸ и купили «' + item.nameRu + '» (' + item.price + ' ₸). Какую сдачу вам должен вернуть кассир?';
+          }
+
+          return {
+            type: 'exact_change',
+            prompt,
+            expectedChange: change,
+            explanation: bill + ' − ' + item.price + ' = ' + change + ' ₸.'
+          };
+        }
+      }
+
+      return {
+        calculateCartTotal,
+        calculateChange,
+        generateCashierTask,
+        generateQuest
+      };
+    })();
+
+    window.MathShopEngine = MathShopEngine;
+    window.DEFAULT_GOODS = DEFAULT_GOODS;
+    window.I18N = I18N;
+
+    // Главный UI-контроллер
+    (() => {
+      'use strict';
+
+      let currentLang = 'ru';
+      let currentTab = 'shop'; // 'shop' | 'cashier' | 'tasks' | 'compare'
+      let goodsList = JSON.parse(JSON.stringify(DEFAULT_GOODS));
+      let cart = []; // [{ id, nameRu, nameKz, nameEn, price, qty }]
+      let changeTrayCoins = []; // [5, 10, 50, ...]
+      let currentCashierTask = null;
+      let currentQuest = null;
+      let scoreCount = 0;
+
+      // Звуковой синтезатор
+      const SoundFX = {
+        ctx: null,
+        enabled: true,
+        init() {
+          if (!this.ctx && typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext)) {
+            try {
+              this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+            } catch (e) {}
+          }
+        },
+        playTone(freq, duration, type = 'sine', gainVal = 0.1) {
+          if (!this.enabled) return;
+          this.init();
+          if (!this.ctx) return;
+          try {
+            if (this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+            }
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+            gain.gain.setValueAtTime(gainVal, this.ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start();
+            osc.stop(this.ctx.currentTime + duration);
+          } catch (e) {}
+        },
+        coin() {
+          this.playTone(987.77, 0.08, 'triangle', 0.12); // B5
+          setTimeout(() => this.playTone(1318.51, 0.14, 'triangle', 0.15), 60); // E6
+        },
+        correct() {
+          this.playTone(523.25, 0.08, 'triangle', 0.12);
+          setTimeout(() => this.playTone(659.25, 0.1, 'triangle', 0.12), 80);
+          setTimeout(() => this.playTone(783.99, 0.18, 'triangle', 0.15), 160);
+        },
+        wrong() {
+          this.playTone(320, 0.1, 'sawtooth', 0.08);
+          setTimeout(() => this.playTone(280, 0.18, 'sawtooth', 0.08), 100);
+        }
+      };
+
+      function getName(item) {
+        if (currentLang === 'kz') return item.nameKz || item.nameRu;
+        if (currentLang === 'en') return item.nameEn || item.nameRu;
+        return item.nameRu;
+      }
+
+      // Рендер каталога витрины
+      function renderCatalog() {
+        const grid = document.getElementById('goodsCatalogGrid');
+        grid.innerHTML = '';
+        const cat = document.getElementById('selectCategory').value;
+
+        const filtered = (cat === 'all') ? goodsList : goodsList.filter(g => g.cat === cat);
+
+        filtered.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'product-card';
+          card.innerHTML = `
+            <div class="product-icon-wrap">${item.icon}</div>
+            <div class="product-title">${getName(item)}</div>
+            <div class="product-price-badge">${item.price} ₸</div>
+            <button class="btn-add-cart" id="btnAdd_${item.id}">
+              <i class="fa fa-cart-plus"></i> + ${I18N[currentLang].tab_shop === 'Себет' ? 'Себетке' : 'В корзину'}
+            </button>
+          `;
+
+          card.querySelector(`#btnAdd_${item.id}`).addEventListener('click', () => {
+            addToCart(item);
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      // Управление корзиной
+      function addToCart(item) {
+        const existing = cart.find(c => c.id === item.id);
+        if (existing) {
+          existing.qty++;
+        } else {
+          cart.push({ ...item, qty: 1 });
+        }
+        SoundFX.coin();
+        updateCartView();
+      }
+
+      function updateCartView() {
+        const list = document.getElementById('cartItemsList');
+        const totalBadge = document.getElementById('cartTotalSummary');
+        const total = MathShopEngine.calculateCartTotal(cart);
+
+        totalBadge.textContent = total + ' ₸';
+
+        if (cart.length === 0) {
+          list.innerHTML = I18N[currentLang].cart_empty;
+          return;
+        }
+
+        let html = '<table class="cart-items-table">';
+        cart.forEach((c, idx) => {
+          html += `
+            <tr>
+              <td>${c.icon} ${getName(c)}</td>
+              <td style="white-space:nowrap;">
+                <button class="qty-control-btn" onclick="window.modifyCartQty(${idx}, -1)">−</button>
+                <span style="font-weight:700; padding:0 4px;">${c.qty}</span>
+                <button class="qty-control-btn" onclick="window.modifyCartQty(${idx}, 1)">+</button>
+              </td>
+              <td style="font-weight:700; text-align:right;">${c.price * c.qty} ₸</td>
+            </tr>
+          `;
+        });
+        html += '</table>';
+        list.innerHTML = html;
+      }
+
+      window.modifyCartQty = function(idx, delta) {
+        if (!cart[idx]) return;
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) {
+          cart.splice(idx, 1);
+        }
+        updateCartView();
+      };
+
+      document.getElementById('btnClearCart').addEventListener('click', () => {
+        cart = [];
+        updateCartView();
+      });
+
+      document.getElementById('btnCheckout').addEventListener('click', () => {
+        if (cart.length === 0) {
+          alert('Сначала добавьте товары в корзину!');
+          return;
+        }
+        const total = MathShopEngine.calculateCartTotal(cart);
+        const bill = Math.ceil(total / 500) * 500 || 500;
+        const change = bill - total;
+
+        alert('Чек оплачен! Сумма: ' + total + ' ₸. Внесено: ' + bill + ' ₸. Ваша сдача: ' + change + ' ₸. Спасибо за покупку!');
+        cart = [];
+        updateCartView();
+      });
+
+      // РЕЖИМ 2: КАССИР
+      function startCashierTask() {
+        currentCashierTask = MathShopEngine.generateCashierTask(goodsList, 2000);
+        changeTrayCoins = [];
+
+        document.getElementById('cashierDueText').textContent = currentCashierTask.totalDue + ' ₸';
+        document.getElementById('cashierPaidText').textContent = currentCashierTask.paidAmount + ' ₸';
+        document.getElementById('cashierTargetChangeText').textContent = currentCashierTask.expectedChange + ' ₸';
+
+        renderChangeTray();
+        hideFeedback();
+      }
+
+      function renderChangeTray() {
+        const slot = document.getElementById('changeTraySlot');
+        const sumText = document.getElementById('currentChangeSumText');
+        const sum = changeTrayCoins.reduce((a, b) => a + b, 0);
+
+        sumText.textContent = sum + ' ₸';
+
+        if (changeTrayCoins.length === 0) {
+          slot.innerHTML = '<span style="color:var(--text-muted); font-size:0.9rem;">Нажимайте на монеты и купюры кассы ниже</span>';
+          return;
+        }
+
+        slot.innerHTML = '';
+        changeTrayCoins.forEach((val, idx) => {
+          const btn = document.createElement('div');
+          if (val <= 200) {
+            btn.className = 'money-coin-btn' + (val >= 100 ? ' silver' : '');
+            btn.style.width = '42px';
+            btn.style.height = '42px';
+            btn.style.fontSize = '0.8rem';
+            btn.textContent = val + ' ₸';
+          } else {
+            btn.className = 'money-bill-btn b' + val;
+            btn.style.width = '70px';
+            btn.style.height = '38px';
+            btn.style.fontSize = '0.85rem';
+            btn.textContent = val + ' ₸';
+          }
+          btn.title = 'Нажмите, чтобы убрать';
+          btn.addEventListener('click', () => {
+            changeTrayCoins.splice(idx, 1);
+            renderChangeTray();
+          });
+          slot.appendChild(btn);
+        });
+      }
+
+      // Клик по монетам кассы
+      document.querySelectorAll('#cashierRegisterTray [data-val]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = parseInt(btn.getAttribute('data-val'), 10);
+          changeTrayCoins.push(val);
+          SoundFX.coin();
+          renderChangeTray();
+        });
+      });
+
+      document.getElementById('btnResetChangeTray').addEventListener('click', () => {
+        changeTrayCoins = [];
+        renderChangeTray();
+      });
+
+      document.getElementById('btnSubmitChange').addEventListener('click', () => {
+        if (!currentCashierTask) return;
+        const userSum = changeTrayCoins.reduce((a, b) => a + b, 0);
+
+        if (Math.round(userSum * 100) === Math.round(currentCashierTask.expectedChange * 100)) {
+          scoreCount++;
+          document.getElementById('valScore').textContent = scoreCount;
+          showFeedback('success', I18N[currentLang].feedback_correct + ' ' + userSum + ' ₸');
+          SoundFX.correct();
+
+          setTimeout(() => {
+            startCashierTask();
+          }, 1200);
+        } else {
+          showFeedback('error', I18N[currentLang].feedback_wrong + ' ' + currentCashierTask.expectedChange + ' ₸');
+          SoundFX.wrong();
+        }
+      });
+
+      // РЕЖИМ 3: УЧЕБНЫЕ ЗАДАНИЯ
+      function startQuestTask() {
+        currentQuest = MathShopEngine.generateQuest(goodsList, currentLang);
+        hideFeedback();
+
+        document.getElementById('questTaskPrompt').textContent = currentQuest.prompt;
+        const area = document.getElementById('questInteractiveArea');
+        area.innerHTML = '';
+
+        if (currentQuest.type === 'budget') {
+          area.innerHTML = `
+            <div style="display:flex; gap:1rem; justify-content:center;">
+              <button class="btn-action-main" id="btnAnsYes" style="width:160px; background:#059669;">Да, хватит</button>
+              <button class="btn-action-main" id="btnAnsNo" style="width:160px; background:#DC2626;">Нет, не хватит</button>
+            </div>
+          `;
+
+          area.querySelector('#btnAnsYes').addEventListener('click', () => verifyQuest('yes'));
+          area.querySelector('#btnAnsNo').addEventListener('click', () => verifyQuest('no'));
+          document.getElementById('btnCheckQuest').style.display = 'none';
+
+        } else if (currentQuest.type === 'exact_change') {
+          area.innerHTML = `
+            <div style="display:flex; align-items:center; justify-content:center; gap:0.75rem;">
+              <span style="font-size:1.2rem; font-weight:700;">Сдача:</span>
+              <input type="number" id="inputQuestChange" style="width:140px; padding:0.6rem; font-family:var(--font-money); font-size:1.6rem; font-weight:700; text-align:center; border:2px solid var(--border-color); border-radius:8px;">
+              <span style="font-size:1.5rem; font-weight:800;">₸</span>
+            </div>
+          `;
+          document.getElementById('btnCheckQuest').style.display = 'inline-flex';
+        }
+      }
+
+      function verifyQuest(userVal) {
+        if (!currentQuest) return;
+
+        let ok = false;
+        if (currentQuest.type === 'budget') {
+          ok = (userVal === currentQuest.correctAnswer);
+        } else if (currentQuest.type === 'exact_change') {
+          const inp = document.getElementById('inputQuestChange');
+          const num = parseInt(inp ? inp.value : '0', 10);
+          ok = (num === currentQuest.expectedChange);
+        }
+
+        if (ok) {
+          scoreCount++;
+          document.getElementById('valScore').textContent = scoreCount;
+          showFeedback('success', I18N[currentLang].feedback_correct + ' ' + currentQuest.explanation);
+          SoundFX.correct();
+
+          setTimeout(() => {
+            startQuestTask();
+          }, 1400);
+        } else {
+          showFeedback('error', I18N[currentLang].feedback_wrong + ' ' + currentQuest.explanation);
+          SoundFX.wrong();
+        }
+      }
+
+      document.getElementById('btnCheckQuest').addEventListener('click', () => {
+        verifyQuest();
+      });
+
+      // РЕЖИМ 4: СРАВНЕНИЕ ЦЕН
+      function startCompareTask() {
+        const item1 = goodsList[Math.floor(Math.random() * goodsList.length)];
+        let item2 = goodsList[Math.floor(Math.random() * goodsList.length)];
+        while (item2.id === item1.id || item2.price === item1.price) {
+          item2 = goodsList[Math.floor(Math.random() * goodsList.length)];
+        }
+
+        const prompt = document.getElementById('compareTaskPrompt');
+        prompt.textContent = 'Нажмите на товар, который СТОИТ ДЕШЕВЛЕ:';
+
+        const grid = document.getElementById('compareCardsGrid');
+        grid.innerHTML = '';
+
+        [item1, item2].forEach(it => {
+          const card = document.createElement('div');
+          card.className = 'product-card';
+          card.style.cursor = 'pointer';
+          card.innerHTML = `
+            <div class="product-icon-wrap">${it.icon}</div>
+            <div class="product-title">${getName(it)}</div>
+            <div class="product-price-badge">${it.price} ₸</div>
+          `;
+
+          card.addEventListener('click', () => {
+            if (it.price < Math.max(item1.price, item2.price)) {
+              card.style.borderColor = '#10B981';
+              card.style.background = '#ECFDF5';
+              scoreCount++;
+              document.getElementById('valScore').textContent = scoreCount;
+              showFeedback('success', I18N[currentLang].feedback_correct + ' ' + getName(it) + ' дешевле на ' + Math.abs(item1.price - item2.price) + ' ₸');
+              SoundFX.correct();
+
+              setTimeout(() => {
+                startCompareTask();
+              }, 1200);
+            } else {
+              card.style.borderColor = '#EF4444';
+              card.style.background = '#FEF2F2';
+              showFeedback('error', 'Этот товар дороже! Попробуйте другой.');
+              SoundFX.wrong();
+            }
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      function showFeedback(type, text) {
+        const b = document.getElementById('feedbackBanner');
+        b.className = 'feedback-banner ' + type;
+        b.innerHTML = (type === 'success' ? '<i class="fa fa-circle-check"></i> ' : '<i class="fa fa-triangle-exclamation"></i> ') + text;
+      }
+
+      function hideFeedback() {
+        const b = document.getElementById('feedbackBanner');
+        b.className = 'feedback-banner';
+        b.style.display = 'none';
+      }
+
+      // Переключение вкладок
+      function switchTab(tab) {
+        currentTab = tab;
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+        });
+
+        const viewShop = document.getElementById('viewShop');
+        const viewCashier = document.getElementById('viewCashier');
+        const viewTasks = document.getElementById('viewTasks');
+        const viewCompare = document.getElementById('viewCompare');
+        const sidebarCart = document.getElementById('sidebarCartCard');
+
+        viewShop.style.display = (tab === 'shop' ? 'block' : 'none');
+        viewCashier.style.display = (tab === 'cashier' ? 'block' : 'none');
+        viewTasks.style.display = (tab === 'tasks' ? 'block' : 'none');
+        viewCompare.style.display = (tab === 'compare' ? 'block' : 'none');
+        sidebarCart.style.display = (tab === 'shop' ? 'block' : 'none');
+
+        hideFeedback();
+
+        if (tab === 'shop') renderCatalog();
+        else if (tab === 'cashier') startCashierTask();
+        else if (tab === 'tasks') startQuestTask();
+        else if (tab === 'compare') startCompareTask();
+      }
+
+      document.querySelectorAll('.mode-btn[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      // Модальное окно настройки цен учителем
+      const modal = document.getElementById('pricesModal');
+      document.getElementById('btnOpenPricesModal').addEventListener('click', () => {
+        const list = document.getElementById('modalPricesList');
+        list.innerHTML = '';
+        goodsList.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'modal-price-row';
+          row.innerHTML = `
+            <span style="font-size:1.5rem;">${item.icon}</span>
+            <span style="font-weight:600;">${getName(item)}</span>
+            <input type="number" class="modal-price-input" id="priceInp_${item.id}" value="${item.price}">
+          `;
+          list.appendChild(row);
+        });
+        modal.style.display = 'flex';
+      });
+
+      document.getElementById('btnClosePricesModal').addEventListener('click', () => {
+        modal.style.display = 'none';
+      });
+
+      document.getElementById('btnSaveCustomPrices').addEventListener('click', () => {
+        goodsList.forEach(item => {
+          const inp = document.getElementById('priceInp_' + item.id);
+          if (inp) {
+            const v = parseFloat(inp.value);
+            if (!isNaN(v) && v > 0) {
+              item.price = Math.round(v * 100) / 100;
+            }
+          }
+        });
+        modal.style.display = 'none';
+        renderCatalog();
+        alert('Цены успешно обновлены!');
+      });
+
+      document.getElementById('btnResetPricesDefault').addEventListener('click', () => {
+        goodsList = JSON.parse(JSON.stringify(DEFAULT_GOODS));
+        modal.style.display = 'none';
+        renderCatalog();
+      });
+
+      // Переключение языков
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[lang] && I18N[lang][key]) {
+            el.textContent = I18N[lang][key];
+          }
+        });
+
+        renderCatalog();
+        updateCartView();
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      document.getElementById('selectCategory').addEventListener('change', renderCatalog);
+
+      // Звук
+      document.getElementById('btnSoundToggle').addEventListener('click', () => {
+        SoundFX.enabled = !SoundFX.enabled;
+        const icon = document.getElementById('soundIcon');
+        icon.className = SoundFX.enabled ? 'fa fa-volume-high' : 'fa fa-volume-xmark';
+      });
+
+      // Полный экран
+      document.getElementById('btnFullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // Старт
+      renderCatalog();
+      updateCartView();
+
+    })();
+  </script>
+</body>
+</html>

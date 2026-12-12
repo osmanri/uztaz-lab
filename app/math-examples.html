@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор математических примеров онлайн | Ұстаз Лаб</title>
+  <meta name="description" content="Бесплатный генератор математических примеров и карточек для учителей: 1–11 классы, сложение, вычитание, умножение, деление, скобки, режим ученика и печать на А4.">
+  <meta name="keywords" content="генератор математических примеров, примеры по математике для начальной школы, карточки с примерами, печать примеров а4, математика 1 класс, математика 2 класс, математика қазақша">
+  <link rel="canonical" href="https://ustazlab.kz/app/math-examples.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Генератор математических примеров онлайн | Ұстаз Лаб">
+  <meta property="og:description" content="Создавайте наборы математических заданий и проверочных карточек в один клик с поддержкой печати на А4 и интерактивной проверкой.">
+  <meta property="og:url" content="https://ustazlab.kz/app/math-examples.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_math-examples.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Генератор математических примеров | Ұстаз Лаб">
+  <meta name="twitter:description" content="Настраиваемые наборы примеров по математике для 1-11 классов с мгновенной печатью.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_math-examples.jpg">
+
+  <!-- Schema.org WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Генератор математических примеров для уроков",
+    "url": "https://ustazlab.kz/app/math-examples.html",
+    "description": "Интерактивный генератор математических примеров, выражений и карточек для учителей математики с поддержкой печати A4.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KZT"
+    },
+    "creator": {
+      "@type": "EducationalOrganization",
+      "name": "Ұстаз Лаб",
+      "url": "https://ustazlab.kz/"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-math-examples.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-btn: linear-gradient(44.2deg, #9C00AE 0%, #5800D4 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #870097 0%, #4d00b0 62%, #0e00be 100%);
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --color-text: #0f172a;
+      --color-muted: #64748b;
+      --color-bg: #f8fafc;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(99, 0, 202, 0.08);
+      --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    main { flex: 1; }
+
+    /* Шапка сайта */
+    .app-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .app-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(156, 0, 174, 0.08);
+      color: var(--brand-purple);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .app-title-gradient {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* Языковой переключатель */
+    .lang-btn-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 10px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #64748b;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Навигация по режимам */
+    .modes-navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-pills-custom {
+      display: flex;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .nav-pills-custom .nav-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--color-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .nav-pills-custom .nav-link-btn:hover {
+      color: var(--brand-purple);
+    }
+
+    .nav-pills-custom .nav-link-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 6px rgba(99, 0, 202, 0.12);
+    }
+
+    /* Кнопки Ұстаз Лаб */
+    .btn-ustazlab-primary {
+      background: var(--brand-gradient-btn);
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-ustazlab-primary:hover {
+      background: var(--brand-gradient-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(99, 0, 202, 0.25);
+    }
+
+    .btn-ustazlab-outline {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-ustazlab-outline:hover {
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+      background: rgba(156, 0, 174, 0.04);
+    }
+
+    /* Карточки */
+    .lu-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .lu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .lu-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1e293b;
+    }
+
+    /* Карточки заданий */
+    .math-problem-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .math-problem-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .math-problem-card.correct {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .math-problem-card.incorrect {
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+
+    .problem-number {
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--brand-purple);
+      min-width: 32px;
+      font-size: 1rem;
+    }
+
+    .problem-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.5px;
+    }
+
+    .problem-answer-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #15803d;
+      background: #dcfce7;
+      padding: 4px 14px;
+      border-radius: 8px;
+    }
+
+    .problem-solution-text {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 4px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .student-answer-input {
+      width: 110px;
+      height: 42px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .student-answer-input:focus {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.12);
+    }
+
+    .problem-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-problem-action {
+      border: none;
+      background: #f1f5f9;
+      color: #64748b;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-problem-action:hover {
+      background: #e2e8f0;
+      color: var(--brand-purple);
+    }
+
+    .btn-problem-action.btn-del:hover {
+      background: #fee2e2;
+      color: #ef4444;
+    }
+
+    /* Печатный рабочий лист */
+    .print-worksheet {
+      background: #ffffff;
+      padding: 30px;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .worksheet-grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .worksheet-grid.cols-1 {
+      grid-template-columns: 1fr;
+    }
+
+    .worksheet-grid.cols-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .print-item {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-bottom: 1px dashed #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* СТИЛИ ПЕЧАТИ A4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 15mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .app-header,
+      .modes-navbar,
+      .no-print,
+      .btn,
+      .problem-actions {
+        display: none !important;
+      }
+
+      .print-page-container {
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .print-header-box {
+        border-bottom: 2px solid #000000;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+      }
+
+      .print-header-title {
+        font-size: 1.5rem !important;
+        font-weight: 800 !important;
+        margin-bottom: 8px !important;
+      }
+
+      .print-fields-line {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.95rem;
+      }
+
+      .print-field-box {
+        border-bottom: 1px solid #000000;
+        display: inline-block;
+      }
+
+      .worksheet-grid {
+        display: grid !important;
+        gap: 20px !important;
+      }
+
+      .print-item {
+        border-bottom: 1px dashed #999999 !important;
+        font-size: 1.15rem !important;
+        padding: 6px 0 !important;
+      }
+
+      .print-answers-page {
+        page-break-before: always;
+      }
+    }
+
+    /* Нижние кнопки навигации */
+    .outside-buttons-wrapper {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+    .outside-buttons-wrapper .btn {
+      min-width: 170px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm, 8px);
+    }
+
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка сайта Ұстаз Лаб -->
+  <header class="app-header no-print">
+    <div class="container-fluid px-3 px-md-4">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-3">
+          <a href="/for-teachers/app" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-2" title="Вернуться в каталог приложений">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span class="d-none d-sm-inline" data-i18n="catalog">Каталог</span>
+          </a>
+          <div>
+            <div class="d-flex align-items-center gap-2">
+              <h1 class="h5 mb-0 fw-bold app-title-gradient" data-i18n="appTitle">Генератор математических примеров</h1>
+              <span class="app-brand-badge d-none d-md-inline-flex">Ұстаз Лаб EdTech</span>
+            </div>
+            <p class="small text-muted mb-0" data-i18n="appSubtitle">Создание наборов математических заданий, выражений и проверочных карточек</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <!-- Языковой переключатель -->
+          <div class="lang-btn-group">
+            <button class="lang-btn active" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="kz">KZ</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button id="btnExportJson" class="btn btn-sm btn-ustazlab-outline" title="Скачать набор в JSON">
+              <i class="fa-solid fa-file-export"></i>
+              <span class="d-none d-md-inline" data-i18n="export">Экспорт</span>
+            </button>
+            <label class="btn btn-sm btn-ustazlab-outline mb-0" title="Загрузить JSON">
+              <i class="fa-solid fa-file-import"></i>
+              <span class="d-none d-md-inline" data-i18n="import">Импорт</span>
+              <input type="file" id="inputImportJson" accept=".json,application/json" style="display: none;">
+            </label>
+            <button id="btnCopyText" class="btn btn-sm btn-ustazlab-outline" title="Скопировать все примеры текстом">
+              <i class="fa-solid fa-copy"></i>
+              <span class="d-none d-md-inline" data-i18n="copy">Копировать</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Навигация по режимам работы -->
+  <nav class="modes-navbar no-print">
+    <div class="nav-pills-custom">
+      <button class="nav-link-btn active" data-mode="teacher" id="tabTeacher">
+        <i class="fa-solid fa-chalkboard-user"></i>
+        <span data-i18n="modeTeacher">Режим учителя</span>
+      </button>
+      <button class="nav-link-btn" data-mode="student" id="tabStudent">
+        <i class="fa-solid fa-user-graduate"></i>
+        <span data-i18n="modeStudent">Режим ученика</span>
+      </button>
+      <button class="nav-link-btn" data-mode="print" id="tabPrint">
+        <i class="fa-solid fa-print"></i>
+        <span data-i18n="modePrint">Печатный лист А4</span>
+      </button>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <button id="btnGenerateSet" class="btn-ustazlab-primary" title="Сгенерировать новый набор примеров">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span data-i18n="btnGenerate">Сгенерировать примеры</span>
+      </button>
+      <button id="btnShuffleProblems" class="btn btn-sm btn-ustazlab-outline" title="Перемешать порядок заданий">
+        <i class="fa-solid fa-shuffle"></i>
+        <span class="d-none d-md-inline" data-i18n="btnShuffle">Перемешать</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Основное содержимое -->
+  <main class="container-fluid px-3 px-md-4 py-4">
+    <div class="row g-4">
+
+      <!-- ============================================== -->
+      <!-- ЛЕВАЯ КОЛОНКА: НАСТРОЙКИ ГЕНЕРАЦИИ            -->
+      <!-- ============================================== -->
+      <div class="col-lg-4 no-print">
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">
+              <i class="fa-solid fa-sliders text-primary"></i>
+              <span data-i18n="settingsTitle">Параметры генерации</span>
+            </h2>
+          </div>
+
+          <!-- Класс и сложность -->
+          <div class="row g-2 mb-3">
+            <div class="col-sm-6">
+              <label class="form-label small fw-bold text-muted mb-1" data-i18n="gradeLabel">Класс:</label>
+              <select id="gradeSelect" class="form-select form-select-sm">
+                <option value="1">1 класс</option>
+                <option value="2">2 класс</option>
+                <option value="3" selected>3 класс</option>
+                <option value="4">4 класс</option>
+                <option value="5">5 класс</option>
+                <option value="6">6 класс</option>
+                <option value="7">7 класс</option>
+                <option value="8">8–11 класс</option>
+              </select>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label small fw-bold text-muted mb-1" data-i18n="difficultyLabel">Сложность:</label>
+              <select id="difficultySelect" class="form-select form-select-sm">
+                <option value="easy" data-i18n="diffEasy">Лёгкий</option>
+                <option value="medium" selected data-i18n="diffMedium">Средний</option>
+                <option value="hard" data-i18n="diffHard">Сложный</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Тип примеров -->
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted mb-1" data-i18n="problemTypeLabel">Тип заданий:</label>
+            <select id="problemTypeSelect" class="form-select form-select-sm">
+              <option value="simple" selected data-i18n="typeSimple">Обычные примеры (25 + 17 = ____)</option>
+              <option value="expressions" data-i18n="typeExpressions">Выражения со скобками ((12 + 8) × 3 = ____)</option>
+              <option value="missing" data-i18n="typeMissing">Найди пропущенное число (15 + ____ = 42)</option>
+            </select>
+          </div>
+
+          <!-- Математические операции -->
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted mb-1" data-i18n="operationsLabel">Операции:</label>
+            <div class="d-flex flex-wrap gap-2">
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="opAdd" value="+" checked>
+                <label class="form-check-label fw-bold" for="opAdd">+</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="opSub" value="-" checked>
+                <label class="form-check-label fw-bold" for="opSub">−</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="opMul" value="×" checked>
+                <label class="form-check-label fw-bold" for="opMul">×</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="opDiv" value="÷" checked>
+                <label class="form-check-label fw-bold" for="opDiv">÷</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Количество примеров -->
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted mb-1" data-i18n="countLabel">Количество примеров:</label>
+            <select id="countSelect" class="form-select form-select-sm">
+              <option value="5">5 примеров</option>
+              <option value="10">10 примеров</option>
+              <option value="15">15 примеров</option>
+              <option value="20" selected>20 примеров</option>
+              <option value="25">25 примеров</option>
+              <option value="30">30 примеров</option>
+              <option value="40">40 примеров</option>
+            </select>
+          </div>
+
+          <!-- Диапазоны чисел -->
+          <div class="border-top pt-3 mb-3">
+            <label class="form-label small fw-bold text-muted mb-2" data-i18n="rangesLabel">Диапазоны чисел:</label>
+            <div class="row g-2 mb-2">
+              <div class="col-6">
+                <span class="small text-muted" data-i18n="rangeA">Число 1 (от / до):</span>
+                <div class="input-group input-group-sm mt-1">
+                  <input type="number" id="minAInput" class="form-control" value="2">
+                  <span class="input-group-text">—</span>
+                  <input type="number" id="maxAInput" class="form-control" value="50">
+                </div>
+              </div>
+              <div class="col-6">
+                <span class="small text-muted" data-i18n="rangeB">Число 2 (от / до):</span>
+                <div class="input-group input-group-sm mt-1">
+                  <input type="number" id="minBInput" class="form-control" value="2">
+                  <span class="input-group-text">—</span>
+                  <input type="number" id="maxBInput" class="form-control" value="20">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ограничения и спец-режимы -->
+          <div class="border-top pt-3">
+            <label class="form-label small fw-bold text-muted mb-2" data-i18n="constraintsLabel">Ограничения:</label>
+            <div class="form-check form-switch mb-2">
+              <input class="form-check-input" type="checkbox" id="checkDisallowNegative" checked>
+              <label class="form-check-label small" for="checkDisallowNegative" data-i18n="noNegative">Запретить отрицательные ответы</label>
+            </div>
+            <div class="form-check form-switch mb-2">
+              <input class="form-check-input" type="checkbox" id="checkExactDivision" checked>
+              <label class="form-check-label small" for="checkExactDivision" data-i18n="exactDivision">Только деление без остатка</label>
+            </div>
+            <div class="form-check form-switch mb-2">
+              <input class="form-check-input" type="checkbox" id="checkAllowDecimals">
+              <label class="form-check-label small" for="checkAllowDecimals" data-i18n="allowDecimals">Разрешить десятичные дроби (0.5)</label>
+            </div>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" id="checkParentheses" checked>
+              <label class="form-check-label small" for="checkParentheses" data-i18n="allowParentheses">Использовать скобки в выражениях</label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- ПРАВАЯ КОЛОНКА: ОТОБРАЖЕНИЕ ЗАДАНИЙ            -->
+      <!-- ============================================== -->
+      <div class="col-lg-8">
+
+        <!-- ============================================== -->
+        <!-- РЕЖИМ 1: РЕЖИМ УЧИТЕЛЯ                         -->
+        <!-- ============================================== -->
+        <div id="viewTeacher" class="mode-view">
+          <div class="lu-card no-print">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div class="d-flex align-items-center gap-3">
+                <h3 class="lu-card-title mb-0">
+                  <i class="fa-solid fa-list-check text-primary"></i>
+                  <span data-i18n="teacherViewTitle">Список заданий</span>
+                </h3>
+                <span id="teacherCountBadge" class="badge bg-secondary rounded-pill">0</span>
+              </div>
+
+              <div class="d-flex align-items-center gap-2">
+                <button id="btnToggleAnswers" class="btn btn-sm btn-outline-secondary">
+                  <i class="fa-solid fa-eye me-1"></i>
+                  <span id="textToggleAnswers" data-i18n="btnShowAnswers">Показать ответы</span>
+                </button>
+                <button id="btnClearAll" class="btn btn-sm btn-outline-danger" title="Очистить весь набор">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Список карточек учителя -->
+          <div id="teacherProblemsList"></div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- РЕЖИМ 2: РЕЖИМ УЧЕНИКА                         -->
+        <!-- ============================================== -->
+        <div id="viewStudent" class="mode-view d-none">
+          <div class="lu-card no-print">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+              <div class="d-flex align-items-center gap-2">
+                <button id="btnCheckStudentAnswers" class="btn-ustazlab-primary">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <span data-i18n="btnCheck">Проверить ответы</span>
+                </button>
+                <button id="btnResetStudent" class="btn btn-ustazlab-outline">
+                  <i class="fa-solid fa-rotate-left"></i>
+                  <span data-i18n="btnRetry">Пройти повторно</span>
+                </button>
+              </div>
+
+              <div id="studentScoreBadge" class="badge bg-primary px-3 py-2 fs-6 d-none">
+                <i class="fa-solid fa-award me-1"></i>
+                <span id="studentScoreText">Верно: 0 из 0 (0%)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Список карточек для ученика -->
+          <div id="studentProblemsList"></div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- РЕЖИМ 3: ПЕЧАТНЫЙ ЛИСТ A4                      -->
+        <!-- ============================================== -->
+        <div id="viewPrint" class="mode-view d-none">
+          <div class="lu-card no-print mb-3">
+            <div class="lu-card-header">
+              <h3 class="lu-card-title">
+                <i class="fa-solid fa-sliders text-primary"></i>
+                <span data-i18n="printSettingsTitle">Настройки рабочего листа</span>
+              </h3>
+              <button id="btnTriggerPrint" class="btn-ustazlab-primary">
+                <i class="fa-solid fa-print"></i>
+                <span data-i18n="btnPrint">Распечатать / Сохранить в PDF</span>
+              </button>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label small fw-bold text-muted mb-1" data-i18n="printColsLabel">Количество колонок:</label>
+                <select id="printColsSelect" class="form-select form-select-sm">
+                  <option value="2" selected data-i18n="printCols2">2 колонки (компактно)</option>
+                  <option value="1" data-i18n="printCols1">1 колонка (крупно)</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-bold text-muted mb-1" data-i18n="printAnswersOption">Ответы:</label>
+                <select id="printAnswersSelect" class="form-select form-select-sm">
+                  <option value="none" selected data-i18n="printAnsNone">Без ответов (для учеников)</option>
+                  <option value="separate" data-i18n="printAnsSeparate">Ответы на отдельной странице</option>
+                  <option value="inline" data-i18n="printAnsInline">С ответами (ключ учителя)</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label small fw-bold text-muted mb-1" data-i18n="printTitleLabel">Заголовок листа:</label>
+                <input type="text" id="printTitleInput" class="form-control form-control-sm" value="Самостоятельная работа по математике">
+              </div>
+            </div>
+          </div>
+
+          <!-- Рабочий лист для печати -->
+          <div id="printSheetContainer" class="print-worksheet print-page-container">
+            <div class="print-header-box">
+              <h2 id="printDocHeading" class="print-header-title">Самостоятельная работа по математике</h2>
+              <div class="print-fields-line">
+                <div><span data-i18n="printName">Ф.И. ученика:</span> <span class="print-field-box" style="width: 220px;">&nbsp;</span></div>
+                <div><span data-i18n="printClass">Класс:</span> <span class="print-field-box" style="width: 70px;">&nbsp;</span></div>
+                <div><span data-i18n="printDate">Дата:</span> <span class="print-field-box" style="width: 100px;">&nbsp;</span></div>
+              </div>
+            </div>
+
+            <div id="printProblemsGrid" class="worksheet-grid cols-2"></div>
+
+            <!-- Страница ответов (при включении) -->
+            <div id="printAnswersSection" class="print-answers-page d-none mt-5 pt-4 border-top">
+              <h3 class="h5 fw-bold mb-3" data-i18n="printAnswerKeyHeading">Ключ правильных ответов (для учителя)</h3>
+              <div id="printAnswersGrid" class="worksheet-grid cols-2"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Генератор примеров»</span>
+      <div class="footer-links d-flex align-items-center gap-3">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // ТРЕХЪЯЗЫЧНЫЙ СЛОВАРЬ (RU, KZ, EN)
+      // ==========================================
+      const I18N = {
+        ru: {
+          catalog: 'Каталог',
+          appTitle: 'Генератор математических примеров',
+          appSubtitle: 'Создание наборов математических заданий, выражений и проверочных карточек',
+          export: 'Экспорт',
+          import: 'Импорт',
+          copy: 'Копировать',
+          modeTeacher: 'Режим учителя',
+          modeStudent: 'Режим ученика',
+          modePrint: 'Печатный лист А4',
+          btnGenerate: 'Сгенерировать примеры',
+          btnShuffle: 'Перемешать',
+          settingsTitle: 'Параметры генерации',
+          gradeLabel: 'Класс:',
+          difficultyLabel: 'Сложность:',
+          diffEasy: 'Лёгкий',
+          diffMedium: 'Средний',
+          diffHard: 'Сложный',
+          problemTypeLabel: 'Тип заданий:',
+          typeSimple: 'Обычные примеры (25 + 17 = ____)',
+          typeExpressions: 'Выражения со скобками ((12 + 8) × 3 = ____)',
+          typeMissing: 'Найди пропущенное число (15 + ____ = 42)',
+          operationsLabel: 'Операции:',
+          countLabel: 'Количество примеров:',
+          rangesLabel: 'Диапазоны чисел:',
+          rangeA: 'Число 1 (от / до):',
+          rangeB: 'Число 2 (от / до):',
+          constraintsLabel: 'Ограничения:',
+          noNegative: 'Запретить отрицательные ответы',
+          exactDivision: 'Только деление без остатка',
+          allowDecimals: 'Разрешить десятичные дроби (0.5)',
+          allowParentheses: 'Использовать скобки в выражениях',
+          teacherViewTitle: 'Список заданий',
+          btnShowAnswers: 'Показать ответы',
+          btnHideAnswers: 'Скрыть ответы',
+          btnCheck: 'Проверить ответы',
+          btnRetry: 'Пройти повторно',
+          printSettingsTitle: 'Настройки рабочего листа',
+          btnPrint: 'Распечатать / Сохранить в PDF',
+          printColsLabel: 'Количество колонок:',
+          printCols1: '1 колонка (крупно)',
+          printCols2: '2 колонки (компактно)',
+          printAnswersOption: 'Ответы:',
+          printAnsNone: 'Без ответов (для учеников)',
+          printAnsSeparate: 'Ответы на отдельной странице',
+          printAnsInline: 'С ответами (ключ учителя)',
+          printTitleLabel: 'Заголовок листа:',
+          printName: 'Ф.И. ученика:',
+          printClass: 'Класс:',
+          printDate: 'Дата:',
+          printAnswerKeyHeading: 'Ключ правильных ответов (для учителя)',
+          scoreResult: 'Верно: {correct} из {total} ({percent}%)',
+          copiedAlert: 'Все примеры скопированы в буфер обмена!',
+          confirmClear: 'Очистить весь список примеров?',
+          invalidRanges: 'Некорректный диапазон чисел (Минимум больше Максимума)!',
+          selectAtLeastOneOp: 'Выберите хотя бы одну математическую операцию!'
+        },
+        kz: {
+          catalog: 'Каталог',
+          appTitle: 'Математикалық мысалдар генераторы',
+          appSubtitle: 'Математикалық тапсырмалар, өрнектер мен тексеру карточкаларын құрастыру',
+          export: 'Экспорт',
+          import: 'Импорт',
+          copy: 'Көшіру',
+          modeTeacher: 'Мұғалім режимі',
+          modeStudent: 'Оқушы режимі',
+          modePrint: 'Басып шығару (А4)',
+          btnGenerate: 'Мысалдар құрастыру',
+          btnShuffle: 'Араластыру',
+          settingsTitle: 'Құрастыру параметрлері',
+          gradeLabel: 'Сынып:',
+          difficultyLabel: 'Күрделілігі:',
+          diffEasy: 'Оңай',
+          diffMedium: 'Орташа',
+          diffHard: 'Күрделі',
+          problemTypeLabel: 'Тапсырма түрі:',
+          typeSimple: 'Қарапайым мысалдар (25 + 17 = ____)',
+          typeExpressions: 'Жақшалы өрнектер ((12 + 8) × 3 = ____)',
+          typeMissing: 'Белгісіз санды тап (15 + ____ = 42)',
+          operationsLabel: 'Амалдар:',
+          countLabel: 'Мысалдар саны:',
+          rangesLabel: 'Сандар ауқымы:',
+          rangeA: '1-сан (дейін / кейін):',
+          rangeB: '2-сан (дейін / кейін):',
+          constraintsLabel: 'Шектеулер:',
+          noNegative: 'Теріс жауаптарға тыйым салу',
+          exactDivision: 'Тек қалдықсыз бөлу',
+          allowDecimals: 'Ондық бөлшектерге рұқсат беру (0.5)',
+          allowParentheses: 'Өрнектерде жақшаларды қолдану',
+          teacherViewTitle: 'Тапсырмалар тізімі',
+          btnShowAnswers: 'Жауаптарды көрсету',
+          btnHideAnswers: 'Жауаптарды жасыру',
+          btnCheck: 'Жауаптарды тексеру',
+          btnRetry: 'Қайта орындау',
+          printSettingsTitle: 'Жұмыс парағының баптаулары',
+          btnPrint: 'Басып шығару / PDF сақтау',
+          printColsLabel: 'Бағандар саны:',
+          printCols1: '1 баған (ірі)',
+          printCols2: '2 баған (ықшам)',
+          printAnswersOption: 'Жауаптар:',
+          printAnsNone: 'Жауапсыз (оқушылар үшін)',
+          printAnsSeparate: 'Жауаптар бөлек бетте',
+          printAnsInline: 'Жауаптарымен (мұғалімге кілт)',
+          printTitleLabel: 'Парақ тақырыбы:',
+          printName: 'Оқушының аты-жөні:',
+          printClass: 'Сынып:',
+          printDate: 'Күні:',
+          printAnswerKeyHeading: 'Дұрыс жауаптар кілті (мұғалім үшін)',
+          scoreResult: 'Дұрысы: {correct} / {total} ({percent}%)',
+          copiedAlert: 'Барлық мысалдар алмасу буферіне көшірілді!',
+          confirmClear: 'Барлық мысалдар тізімін өшіруді қалайсыз ба?',
+          invalidRanges: 'Сандар ауқымы дұрыс көрсетілмеген (Минимум Максимумнан үлкен)!',
+          selectAtLeastOneOp: 'Кем дегенде бір математикалық амалды таңдаңыз!'
+        },
+        en: {
+          catalog: 'Catalog',
+          appTitle: 'Math Problem Generator',
+          appSubtitle: 'Generate worksheets, arithmetic expressions and math flashcards',
+          export: 'Export',
+          import: 'Import',
+          copy: 'Copy',
+          modeTeacher: 'Teacher Mode',
+          modeStudent: 'Student Mode',
+          modePrint: 'Print Worksheet A4',
+          btnGenerate: 'Generate Problems',
+          btnShuffle: 'Shuffle',
+          settingsTitle: 'Generation Parameters',
+          gradeLabel: 'Grade:',
+          difficultyLabel: 'Difficulty:',
+          diffEasy: 'Easy',
+          diffMedium: 'Medium',
+          diffHard: 'Hard',
+          problemTypeLabel: 'Problem Type:',
+          typeSimple: 'Simple Problems (25 + 17 = ____)',
+          typeExpressions: 'Expressions with Parentheses ((12 + 8) × 3 = ____)',
+          typeMissing: 'Find Missing Number (15 + ____ = 42)',
+          operationsLabel: 'Operations:',
+          countLabel: 'Problem Count:',
+          rangesLabel: 'Number Ranges:',
+          rangeA: 'Number 1 (min / max):',
+          rangeB: 'Number 2 (min / max):',
+          constraintsLabel: 'Constraints:',
+          noNegative: 'Disallow negative answers',
+          exactDivision: 'Exact division only (no remainder)',
+          allowDecimals: 'Allow decimals (0.5)',
+          allowParentheses: 'Use parentheses in expressions',
+          teacherViewTitle: 'Problem List',
+          btnShowAnswers: 'Show Answers',
+          btnHideAnswers: 'Hide Answers',
+          btnCheck: 'Check Answers',
+          btnRetry: 'Retry Problems',
+          printSettingsTitle: 'Worksheet Settings',
+          btnPrint: 'Print / Save as PDF',
+          printColsLabel: 'Columns:',
+          printCols1: '1 column (large)',
+          printCols2: '2 columns (compact)',
+          printAnswersOption: 'Answers:',
+          printAnsNone: 'No answers (for students)',
+          printAnsSeparate: 'Answers on separate page',
+          printAnsInline: 'With answers (teacher key)',
+          printTitleLabel: 'Worksheet Title:',
+          printName: 'Student Name:',
+          printClass: 'Grade:',
+          printDate: 'Date:',
+          printAnswerKeyHeading: 'Answer Key (For Teacher)',
+          scoreResult: 'Correct: {correct} of {total} ({percent}%)',
+          copiedAlert: 'All problems copied to clipboard!',
+          confirmClear: 'Clear all generated problems?',
+          invalidRanges: 'Invalid number range (Min is greater than Max)!',
+          selectAtLeastOneOp: 'Please select at least one math operation!'
+        }
+      };
+
+      // Состояние приложения
+      const STATE = {
+        lang: 'ru',
+        mode: 'teacher', // 'teacher', 'student', 'print'
+        showAnswersTeacher: false,
+        grade: 3,
+        difficulty: 'medium',
+        problemType: 'simple', // 'simple', 'expressions', 'missing'
+        operations: ['+', '-', '×', '÷'],
+        count: 20,
+        minA: 2,
+        maxA: 50,
+        minB: 2,
+        maxB: 20,
+        noNegative: true,
+        exactDivision: true,
+        allowDecimals: false,
+        allowParentheses: true,
+        problems: [], // { id, displayHtml, textDisplay, answer, solution, type, userAnswer, isCorrect }
+        printCols: 2,
+        printAnswersMode: 'none',
+        printTitle: 'Самостоятельная работа по математике'
+      };
+
+      const STORAGE_KEY = 'ustazlab_math_examples_v1';
+
+      // ==========================================
+      // БЕЗОПАСНЫЙ ВЫЧИСЛИТЕЛЬНЫЙ МЕХАНИЗМ
+      // ==========================================
+      function safeCalc(op, a, b) {
+        a = Number(a);
+        b = Number(b);
+        switch (op) {
+          case '+': return a + b;
+          case '-': return a - b;
+          case '×':
+          case '*': return a * b;
+          case '÷':
+          case '/':
+            if (b === 0) return null;
+            return a / b;
+          default: return null;
+        }
+      }
+
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function roundDec(val) {
+        return Math.round(val * 10) / 10;
+      }
+
+      // ==========================================
+      // ГЕНЕРАТОР ЗАДАНИЙ
+      // ==========================================
+      function generateSingleProblem() {
+        const ops = STATE.operations.length > 0 ? STATE.operations : ['+'];
+        const chosenOp = ops[randInt(0, ops.length - 1)];
+
+        if (STATE.problemType === 'expressions') {
+          return generateExpressionItem(chosenOp);
+        } else if (STATE.problemType === 'missing') {
+          return generateMissingItem(chosenOp);
+        } else {
+          return generateSimpleItem(chosenOp);
+        }
+      }
+
+      function generateSimpleItem(op) {
+        let a, b, answer, solution;
+
+        if (op === '÷') {
+          const minDivisor = Math.max(1, STATE.minB);
+          const maxDivisor = Math.max(minDivisor, STATE.maxB);
+          b = randInt(minDivisor, maxDivisor);
+
+          if (STATE.exactDivision) {
+            const minQ = Math.max(1, Math.floor(STATE.minA / b));
+            const maxQ = Math.max(minQ, Math.floor(STATE.maxA / b));
+            const quotient = randInt(minQ, maxQ);
+            a = b * quotient;
+            answer = String(quotient);
+            solution = `${a} ÷ ${b} = ${answer}`;
+          } else {
+            a = randInt(STATE.minA, STATE.maxA);
+            const q = Math.floor(a / b);
+            const r = a % b;
+            answer = r === 0 ? `${q}` : `${q} (ост. ${r})`;
+            solution = `${a} ÷ ${b} = ${answer}`;
+          }
+        } else if (op === '-') {
+          a = randInt(STATE.minA, STATE.maxA);
+          b = randInt(STATE.minB, STATE.maxB);
+          if (STATE.noNegative && a < b) {
+            const tmp = a; a = b; b = tmp;
+          }
+          if (STATE.allowDecimals && Math.random() < 0.4) {
+            a = roundDec(a + Math.random());
+            b = roundDec(b + Math.random());
+            if (STATE.noNegative && a < b) {
+              const tmp = a; a = b; b = tmp;
+            }
+          }
+          answer = String(roundDec(a - b));
+          solution = `${a} − ${b} = ${answer}`;
+        } else if (op === '+') {
+          a = randInt(STATE.minA, STATE.maxA);
+          b = randInt(STATE.minB, STATE.maxB);
+          if (STATE.allowDecimals && Math.random() < 0.4) {
+            a = roundDec(a + Math.random());
+            b = roundDec(b + Math.random());
+          }
+          answer = String(roundDec(a + b));
+          solution = `${a} + ${b} = ${answer}`;
+        } else if (op === '×') {
+          a = randInt(STATE.minA, STATE.maxA);
+          b = randInt(STATE.minB, STATE.maxB);
+          answer = String(a * b);
+          solution = `${a} × ${b} = ${answer}`;
+        }
+
+        const textDisplay = `${a} ${op === '-' ? '−' : op} ${b} = ____`;
+        const displayHtml = `<span>${a} ${op === '-' ? '−' : op} ${b} = </span>`;
+
+        return {
+          id: 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 6),
+          a, b, op,
+          answer,
+          solution,
+          textDisplay,
+          displayHtml,
+          type: 'simple',
+          userAnswer: '',
+          isCorrect: null
+        };
+      }
+
+      function generateMissingItem(op) {
+        const base = generateSimpleItem(op);
+        const missingPos = randInt(0, 1); // 0 -> missing A, 1 -> missing B
+        let textDisplay = '';
+        let displayHtml = '';
+        let answer = '';
+
+        const mathOp = op === '-' ? '−' : op;
+
+        if (missingPos === 0) {
+          textDisplay = `____ ${mathOp} ${base.b} = ${base.answer}`;
+          displayHtml = `<span>____ ${mathOp} ${base.b} = ${base.answer}</span>`;
+          answer = String(base.a);
+        } else {
+          textDisplay = `${base.a} ${mathOp} ____ = ${base.answer}`;
+          displayHtml = `<span>${base.a} ${mathOp} ____ = ${base.answer}</span>`;
+          answer = String(base.b);
+        }
+
+        return {
+          id: 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 6),
+          a: base.a,
+          b: base.b,
+          op,
+          missingPos,
+          answer,
+          solution: base.solution,
+          textDisplay,
+          displayHtml,
+          type: 'missing',
+          userAnswer: '',
+          isCorrect: null
+        };
+      }
+
+      function generateExpressionItem(mainOp) {
+        const availableOps = ['+', '-', '×'];
+        const op1 = availableOps[randInt(0, availableOps.length - 1)];
+        const op2 = availableOps[randInt(0, availableOps.length - 1)];
+
+        const a = randInt(2, Math.min(25, STATE.maxA));
+        const b = randInt(2, Math.min(15, STATE.maxB));
+        const c = randInt(2, Math.min(10, STATE.maxB));
+
+        const useParentheses = STATE.allowParentheses && Math.random() < 0.6;
+        let textDisplay = '';
+        let answer = '';
+        let solution = '';
+
+        if (useParentheses) {
+          let part1 = safeCalc(op1, a, b);
+          if (STATE.noNegative && part1 < 0) {
+            part1 = Math.abs(part1);
+          }
+          let total = safeCalc(op2, part1, c);
+          if (STATE.noNegative && total < 0) {
+            total = Math.abs(total);
+          }
+
+          const mathOp1 = op1 === '-' ? '−' : op1;
+          const mathOp2 = op2 === '-' ? '−' : op2;
+
+          textDisplay = `(${a} ${mathOp1} ${b}) ${mathOp2} ${c} = ____`;
+          answer = String(total);
+          solution = `1) ${a} ${mathOp1} ${b} = ${part1}; 2) ${part1} ${mathOp2} ${c} = ${total}`;
+        } else {
+          let total;
+          const mathOp1 = op1 === '-' ? '−' : op1;
+          const mathOp2 = op2 === '-' ? '−' : op2;
+
+          if ((op2 === '×') && (op1 === '+' || op1 === '-')) {
+            const part2 = safeCalc(op2, b, c);
+            total = safeCalc(op1, a, part2);
+            if (STATE.noNegative && total < 0) {
+              total = Math.abs(total);
+            }
+            solution = `1) ${b} ${mathOp2} ${c} = ${part2}; 2) ${a} ${mathOp1} ${part2} = ${total}`;
+          } else {
+            const part1 = safeCalc(op1, a, b);
+            total = safeCalc(op2, part1, c);
+            if (STATE.noNegative && total < 0) {
+              total = Math.abs(total);
+            }
+            solution = `1) ${a} ${mathOp1} ${b} = ${part1}; 2) ${part1} ${mathOp2} ${c} = ${total}`;
+          }
+
+          textDisplay = `${a} ${mathOp1} ${b} ${mathOp2} ${c} = ____`;
+          answer = String(total);
+        }
+
+        return {
+          id: 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 6),
+          a, b, op: mainOp,
+          answer,
+          solution,
+          textDisplay,
+          displayHtml: `<span>${textDisplay.replace('____', '')}</span>`,
+          type: 'expressions',
+          userAnswer: '',
+          isCorrect: null
+        };
+      }
+
+      function buildProblemsSet() {
+        if (STATE.minA > STATE.maxA || STATE.minB > STATE.maxB) {
+          alert(I18N[STATE.lang].invalidRanges);
+          return;
+        }
+        if (STATE.operations.length === 0) {
+          alert(I18N[STATE.lang].selectAtLeastOneOp);
+          return;
+        }
+
+        const generated = [];
+        const seenTexts = new Set();
+        let attempts = 0;
+        const maxAttempts = STATE.count * 15;
+
+        while (generated.length < STATE.count && attempts < maxAttempts) {
+          attempts++;
+          const problem = generateSingleProblem();
+          if (!seenTexts.has(problem.textDisplay)) {
+            seenTexts.add(problem.textDisplay);
+            generated.push(problem);
+          }
+        }
+
+        STATE.problems = generated;
+        renderAllViews();
+        saveToLocalStorage();
+      }
+
+      // ==========================================
+      // РЕНДЕР ИНТЕРФЕЙСА ДЛЯ РАЗНЫХ РЕЖИМОВ
+      // ==========================================
+      function renderAllViews() {
+        renderTeacherView();
+        renderStudentView();
+        renderPrintView();
+      }
+
+      function renderTeacherView() {
+        const container = document.getElementById('teacherProblemsList');
+        const badge = document.getElementById('teacherCountBadge');
+        badge.textContent = STATE.problems.length;
+
+        if (STATE.problems.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-5 text-muted bg-white border rounded-3">
+              <i class="fa-solid fa-calculator fa-3x mb-3 text-secondary opacity-50"></i>
+              <h5>Задания ещё не сгенерированы</h5>
+              <p class="small">Настройте параметры слева и нажмите «Сгенерировать примеры»</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = STATE.problems.map((prob, idx) => `
+          <div class="math-problem-card" data-id="${prob.id}">
+            <div class="d-flex align-items-center gap-3 flex-grow-1 overflow-hidden">
+              <span class="problem-number">${idx + 1}.</span>
+              <div>
+                <div class="problem-text">${prob.textDisplay.replace('____', STATE.showAnswersTeacher ? `<span class="text-success fw-bold">${prob.answer}</span>` : '____')}</div>
+                ${STATE.showAnswersTeacher && prob.solution ? `<div class="problem-solution-text"><i class="fa-solid fa-circle-info me-1"></i>${prob.solution}</div>` : ''}
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+              ${STATE.showAnswersTeacher ? `<span class="problem-answer-badge">${prob.answer}</span>` : ''}
+              <div class="problem-actions">
+                <button class="btn-problem-action btn-replace" data-id="${prob.id}" title="Заменить этот пример">
+                  <i class="fa-solid fa-rotate"></i>
+                </button>
+                <button class="btn-problem-action btn-del" data-id="${prob.id}" title="Удалить пример">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        attachProblemCardListeners(container);
+      }
+
+      function attachProblemCardListeners(container) {
+        container.querySelectorAll('.btn-replace').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.id;
+            const idx = STATE.problems.findIndex(p => p.id === id);
+            if (idx !== -1) {
+              STATE.problems[idx] = generateSingleProblem();
+              renderAllViews();
+              saveToLocalStorage();
+            }
+          };
+        });
+
+        container.querySelectorAll('.btn-del').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.id;
+            STATE.problems = STATE.problems.filter(p => p.id !== id);
+            renderAllViews();
+            saveToLocalStorage();
+          };
+        });
+      }
+
+      function renderStudentView() {
+        const container = document.getElementById('studentProblemsList');
+        if (STATE.problems.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-5 text-muted bg-white border rounded-3">
+              <i class="fa-solid fa-pencil fa-3x mb-3 text-secondary opacity-50"></i>
+              <h5>Задания ещё не созданы</h5>
+              <p class="small">Нажмите кнопку «Сгенерировать примеры» вверху страницы</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = STATE.problems.map((prob, idx) => {
+          let cardStatusClass = '';
+          if (prob.isCorrect === true) cardStatusClass = 'correct';
+          if (prob.isCorrect === false) cardStatusClass = 'incorrect';
+
+          return `
+            <div class="math-problem-card ${cardStatusClass}" data-id="${prob.id}">
+              <div class="d-flex align-items-center gap-3">
+                <span class="problem-number">${idx + 1}.</span>
+                <span class="problem-text">${prob.textDisplay.replace('____', '')}</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <input type="text" class="student-answer-input" data-id="${prob.id}" value="${prob.userAnswer || ''}" placeholder="?" autocomplete="off">
+                ${prob.isCorrect === true ? '<i class="fa-solid fa-check text-success fs-5"></i>' : ''}
+                ${prob.isCorrect === false ? '<i class="fa-solid fa-xmark text-danger fs-5"></i>' : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Слушатели ввода ответов
+        container.querySelectorAll('.student-answer-input').forEach(inp => {
+          inp.addEventListener('input', function () {
+            const id = this.dataset.id;
+            const prob = STATE.problems.find(p => p.id === id);
+            if (prob) {
+              prob.userAnswer = this.value.trim();
+              prob.isCorrect = null; // сбрасываем статус при правке
+            }
+          });
+        });
+      }
+
+      function renderPrintView() {
+        const grid = document.getElementById('printProblemsGrid');
+        const answersSection = document.getElementById('printAnswersSection');
+        const answersGrid = document.getElementById('printAnswersGrid');
+
+        grid.className = `worksheet-grid cols-${STATE.printCols}`;
+        answersGrid.className = `worksheet-grid cols-${STATE.printCols}`;
+
+        document.getElementById('printDocHeading').textContent = STATE.printTitle;
+
+        grid.innerHTML = STATE.problems.map((prob, idx) => `
+          <div class="print-item">
+            <span>${idx + 1}.</span>
+            <span>${STATE.printAnswersMode === 'inline' ? prob.textDisplay.replace('____', `<u>&nbsp;${prob.answer}&nbsp;</u>`) : prob.textDisplay}</span>
+          </div>
+        `).join('');
+
+        if (STATE.printAnswersMode === 'separate') {
+          answersSection.classList.remove('d-none');
+          answersGrid.innerHTML = STATE.problems.map((prob, idx) => `
+            <div class="print-item">
+              <span>${idx + 1}.</span>
+              <span>${prob.textDisplay.replace('____', `<b>${prob.answer}</b>`)}</span>
+            </div>
+          `).join('');
+        } else {
+          answersSection.classList.add('d-none');
+        }
+      }
+
+      // ==========================================
+      // ПРОВЕРКА ОТВЕТОВ УЧЕНИКА
+      // ==========================================
+      function checkStudentAnswers() {
+        if (STATE.problems.length === 0) return;
+
+        let correct = 0;
+        STATE.problems.forEach(prob => {
+          const userAns = (prob.userAnswer || '').trim().replace(',', '.');
+          const correctAns = String(prob.answer).trim().replace(',', '.');
+
+          if (userAns === correctAns) {
+            prob.isCorrect = true;
+            correct++;
+          } else {
+            prob.isCorrect = false;
+          }
+        });
+
+        const total = STATE.problems.length;
+        const percent = Math.round((correct / total) * 100);
+
+        const scoreBadge = document.getElementById('studentScoreBadge');
+        const scoreText = document.getElementById('studentScoreText');
+        scoreBadge.classList.remove('d-none');
+
+        const scoreTemplate = I18N[STATE.lang].scoreResult;
+        scoreText.textContent = scoreTemplate
+          .replace('{correct}', correct)
+          .replace('{total}', total)
+          .replace('{percent}', percent);
+
+        if (percent === 100) {
+          scoreBadge.className = 'badge bg-success px-3 py-2 fs-6';
+        } else if (percent >= 60) {
+          scoreBadge.className = 'badge bg-primary px-3 py-2 fs-6';
+        } else {
+          scoreBadge.className = 'badge bg-warning text-dark px-3 py-2 fs-6';
+        }
+
+        renderStudentView();
+      }
+
+      // ==========================================
+      // АВТОМАТИЧЕСКИЕ НАСТРОЙКИ ПО КЛАССАМ
+      // ==========================================
+      function applyGradePresets(grade, diff) {
+        let minA = 1, maxA = 20, minB = 1, maxB = 10;
+        let ops = ['+', '-'];
+        let exactDiv = true;
+        let noNeg = true;
+        let decimals = false;
+
+        switch (parseInt(grade)) {
+          case 1:
+            minA = 1; maxA = diff === 'easy' ? 10 : 20;
+            minB = 1; maxB = diff === 'easy' ? 5 : 10;
+            ops = ['+', '-'];
+            break;
+          case 2:
+            minA = 5; maxA = diff === 'easy' ? 50 : 100;
+            minB = 2; maxB = diff === 'easy' ? 10 : 20;
+            ops = diff === 'hard' ? ['+', '-', '×', '÷'] : ['+', '-', '×'];
+            break;
+          case 3:
+            minA = 10; maxA = diff === 'easy' ? 100 : 500;
+            minB = 2; maxB = diff === 'easy' ? 10 : 50;
+            ops = ['+', '-', '×', '÷'];
+            break;
+          case 4:
+            minA = 20; maxA = diff === 'easy' ? 500 : 1000;
+            minB = 2; maxB = diff === 'easy' ? 25 : 100;
+            ops = ['+', '-', '×', '÷'];
+            break;
+          case 5:
+          case 6:
+            minA = 10; maxA = diff === 'easy' ? 500 : 2000;
+            minB = 2; maxB = diff === 'easy' ? 50 : 200;
+            ops = ['+', '-', '×', '÷'];
+            decimals = diff !== 'easy';
+            break;
+          default:
+            minA = 10; maxA = 2000;
+            minB = 2; maxB = 250;
+            ops = ['+', '-', '×', '÷'];
+            noNeg = false;
+            decimals = true;
+            break;
+        }
+
+        STATE.minA = minA; STATE.maxA = maxA;
+        STATE.minB = minB; STATE.maxB = maxB;
+        STATE.operations = ops;
+        STATE.noNegative = noNeg;
+        STATE.exactDivision = exactDiv;
+        STATE.allowDecimals = decimals;
+
+        document.getElementById('minAInput').value = minA;
+        document.getElementById('maxAInput').value = maxA;
+        document.getElementById('minBInput').value = minB;
+        document.getElementById('maxBInput').value = maxB;
+        document.getElementById('opAdd').checked = ops.includes('+');
+        document.getElementById('opSub').checked = ops.includes('-');
+        document.getElementById('opMul').checked = ops.includes('×');
+        document.getElementById('opDiv').checked = ops.includes('÷');
+        document.getElementById('checkDisallowNegative').checked = noNeg;
+        document.getElementById('checkExactDivision').checked = exactDiv;
+        document.getElementById('checkAllowDecimals').checked = decimals;
+      }
+
+      // ==========================================
+      // ПЕРЕКЛЮЧЕНИЕ ЯЗЫКОВ (РУССКИЙ, КАЗАХСКИЙ, АНГЛИЙСКИЙ)
+      // ==========================================
+      function setLanguage(lang) {
+        STATE.lang = lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+
+        const dict = I18N[lang] || I18N.ru;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        // Обновление состояния кнопки показа ответов
+        const toggleBtnText = document.getElementById('textToggleAnswers');
+        if (toggleBtnText) {
+          toggleBtnText.textContent = STATE.showAnswersTeacher ? dict.btnHideAnswers : dict.btnShowAnswers;
+        }
+
+        saveToLocalStorage();
+      }
+
+      // ==========================================
+      // РЕЖИМЫ РАБОТЫ (УЧИТЕЛЬ, УЧЕНИК, ПЕЧАТЬ)
+      // ==========================================
+      function setMode(mode) {
+        STATE.mode = mode;
+        document.querySelectorAll('.nav-link-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.mode === mode);
+        });
+
+        document.querySelectorAll('.mode-view').forEach(v => v.classList.add('d-none'));
+
+        if (mode === 'teacher') {
+          document.getElementById('viewTeacher').classList.remove('d-none');
+          renderTeacherView();
+        } else if (mode === 'student') {
+          document.getElementById('viewStudent').classList.remove('d-none');
+          renderStudentView();
+        } else if (mode === 'print') {
+          document.getElementById('viewPrint').classList.remove('d-none');
+          renderPrintView();
+        }
+      }
+
+      // ==========================================
+      // ЭКСПОРТ И ИМПОРТ
+      // ==========================================
+      function exportJson() {
+        const payload = {
+          version: '1.0',
+          app: 'Ұстаз Лаб_Math_Examples',
+          created: new Date().toISOString(),
+          settings: {
+            grade: STATE.grade,
+            difficulty: STATE.difficulty,
+            problemType: STATE.problemType,
+            operations: STATE.operations,
+            count: STATE.count,
+            minA: STATE.minA,
+            maxA: STATE.maxA,
+            minB: STATE.minB,
+            maxB: STATE.maxB
+          },
+          problems: STATE.problems
+        };
+
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `math_problems_grade${STATE.grade}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function importJson(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (!data || typeof data !== 'object') throw new Error('Некорректный JSON');
+            if (!Array.isArray(data.problems) || data.problems.length === 0) throw new Error('В файле нет массива заданий');
+
+            STATE.problems = data.problems.map(p => ({
+              id: p.id || 'p_' + Math.random().toString(36).substring(2, 6),
+              a: p.a,
+              b: p.b,
+              op: p.op,
+              answer: String(p.answer),
+              solution: p.solution || '',
+              textDisplay: p.textDisplay,
+              displayHtml: p.displayHtml,
+              type: p.type || 'simple',
+              userAnswer: '',
+              isCorrect: null
+            }));
+
+            renderAllViews();
+            saveToLocalStorage();
+            alert('Набор заданий успешно загружен!');
+          } catch (err) {
+            alert('Ошибка чтения файла: ' + err.message);
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function copyProblemsText() {
+        if (STATE.problems.length === 0) return;
+        const text = STATE.problems.map((p, idx) => `${idx + 1}. ${p.textDisplay}`).join('\n');
+        navigator.clipboard.writeText(text).then(() => {
+          alert(I18N[STATE.lang].copiedAlert);
+        });
+      }
+
+      // ==========================================
+      // ЛОКАЛЬНОЕ ХРАНЕНИЕ (LOCAL STORAGE)
+      // ==========================================
+      function saveToLocalStorage() {
+        try {
+          const data = {
+            lang: STATE.lang,
+            grade: STATE.grade,
+            difficulty: STATE.difficulty,
+            problemType: STATE.problemType,
+            operations: STATE.operations,
+            count: STATE.count,
+            minA: STATE.minA,
+            maxA: STATE.maxA,
+            minB: STATE.minB,
+            maxB: STATE.maxB,
+            noNegative: STATE.noNegative,
+            exactDivision: STATE.exactDivision,
+            allowDecimals: STATE.allowDecimals,
+            allowParentheses: STATE.allowParentheses,
+            problems: STATE.problems
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+          console.warn('LocalStorage save failed:', e);
+        }
+      }
+
+      function loadFromLocalStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const data = JSON.parse(raw);
+            if (data && typeof data === 'object') {
+              STATE.lang = data.lang || 'ru';
+              if (data.grade) STATE.grade = data.grade;
+              if (data.difficulty) STATE.difficulty = data.difficulty;
+              if (data.problemType) STATE.problemType = data.problemType;
+              if (Array.isArray(data.operations)) STATE.operations = data.operations;
+              if (data.count) STATE.count = data.count;
+              if (data.minA) STATE.minA = data.minA;
+              if (data.maxA) STATE.maxA = data.maxA;
+              if (data.minB) STATE.minB = data.minB;
+              if (data.maxB) STATE.maxB = data.maxB;
+              if (data.noNegative !== undefined) STATE.noNegative = data.noNegative;
+              if (data.exactDivision !== undefined) STATE.exactDivision = data.exactDivision;
+              if (data.allowDecimals !== undefined) STATE.allowDecimals = data.allowDecimals;
+              if (data.allowParentheses !== undefined) STATE.allowParentheses = data.allowParentheses;
+              if (Array.isArray(data.problems) && data.problems.length > 0) {
+                STATE.problems = data.problems;
+                return true;
+              }
+            }
+          }
+        } catch (e) {
+          console.warn('LocalStorage load failed:', e);
+        }
+        return false;
+      }
+
+      // ==========================================
+      // ИНИЦИАЛИЗАЦИЯ
+      // ==========================================
+      function init() {
+        const loaded = loadFromLocalStorage();
+
+        // Синхронизация формы
+        document.getElementById('gradeSelect').value = STATE.grade;
+        document.getElementById('difficultySelect').value = STATE.difficulty;
+        document.getElementById('problemTypeSelect').value = STATE.problemType;
+        document.getElementById('countSelect').value = STATE.count;
+        document.getElementById('minAInput').value = STATE.minA;
+        document.getElementById('maxAInput').value = STATE.maxA;
+        document.getElementById('minBInput').value = STATE.minB;
+        document.getElementById('maxBInput').value = STATE.maxB;
+        document.getElementById('checkDisallowNegative').checked = STATE.noNegative;
+        document.getElementById('checkExactDivision').checked = STATE.exactDivision;
+        document.getElementById('checkAllowDecimals').checked = STATE.allowDecimals;
+        document.getElementById('checkParentheses').checked = STATE.allowParentheses;
+
+        document.getElementById('opAdd').checked = STATE.operations.includes('+');
+        document.getElementById('opSub').checked = STATE.operations.includes('-');
+        document.getElementById('opMul').checked = STATE.operations.includes('×');
+        document.getElementById('opDiv').checked = STATE.operations.includes('÷');
+
+        setLanguage(STATE.lang);
+
+        if (!loaded || STATE.problems.length === 0) {
+          buildProblemsSet();
+        } else {
+          renderAllViews();
+        }
+
+        // Слушатели переключения языков
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.onclick = () => setLanguage(btn.dataset.lang);
+        });
+
+        // Слушатели режимов
+        document.querySelectorAll('.nav-link-btn').forEach(btn => {
+          btn.onclick = () => setMode(btn.dataset.mode);
+        });
+
+        // Кнопка «Сгенерировать»
+        document.getElementById('btnGenerateSet').onclick = buildProblemsSet;
+
+        // Перемешать
+        document.getElementById('btnShuffleProblems').onclick = () => {
+          for (let i = STATE.problems.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const temp = STATE.problems[i];
+            STATE.problems[i] = STATE.problems[j];
+            STATE.problems[j] = temp;
+          }
+          renderAllViews();
+          saveToLocalStorage();
+        };
+
+        // Слушатель изменения класса и сложности
+        document.getElementById('gradeSelect').onchange = (e) => {
+          STATE.grade = parseInt(e.target.value);
+          applyGradePresets(STATE.grade, STATE.difficulty);
+          buildProblemsSet();
+        };
+        document.getElementById('difficultySelect').onchange = (e) => {
+          STATE.difficulty = e.target.value;
+          applyGradePresets(STATE.grade, STATE.difficulty);
+          buildProblemsSet();
+        };
+
+        document.getElementById('problemTypeSelect').onchange = (e) => {
+          STATE.problemType = e.target.value;
+          buildProblemsSet();
+        };
+
+        document.getElementById('countSelect').onchange = (e) => {
+          STATE.count = parseInt(e.target.value);
+          buildProblemsSet();
+        };
+
+        // Слушатели диапазонов
+        document.getElementById('minAInput').onchange = (e) => STATE.minA = Number(e.target.value);
+        document.getElementById('maxAInput').onchange = (e) => STATE.maxA = Number(e.target.value);
+        document.getElementById('minBInput').onchange = (e) => STATE.minB = Number(e.target.value);
+        document.getElementById('maxBInput').onchange = (e) => STATE.maxB = Number(e.target.value);
+
+        // Слушатели операций
+        function updateOps() {
+          const ops = [];
+          if (document.getElementById('opAdd').checked) ops.push('+');
+          if (document.getElementById('opSub').checked) ops.push('-');
+          if (document.getElementById('opMul').checked) ops.push('×');
+          if (document.getElementById('opDiv').checked) ops.push('÷');
+          STATE.operations = ops;
+        }
+        document.getElementById('opAdd').onchange = updateOps;
+        document.getElementById('opSub').onchange = updateOps;
+        document.getElementById('opMul').onchange = updateOps;
+        document.getElementById('opDiv').onchange = updateOps;
+
+        // Ограничения
+        document.getElementById('checkDisallowNegative').onchange = (e) => STATE.noNegative = e.target.checked;
+        document.getElementById('checkExactDivision').onchange = (e) => STATE.exactDivision = e.target.checked;
+        document.getElementById('checkAllowDecimals').onchange = (e) => STATE.allowDecimals = e.target.checked;
+        document.getElementById('checkParentheses').onchange = (e) => STATE.allowParentheses = e.target.checked;
+
+        // Учитель: показать/скрыть ответы
+        document.getElementById('btnToggleAnswers').onclick = () => {
+          STATE.showAnswersTeacher = !STATE.showAnswersTeacher;
+          const dict = I18N[STATE.lang] || I18N.ru;
+          document.getElementById('textToggleAnswers').textContent = STATE.showAnswersTeacher ? dict.btnHideAnswers : dict.btnShowAnswers;
+          renderTeacherView();
+        };
+
+        // Очистить все
+        document.getElementById('btnClearAll').onclick = () => {
+          if (confirm(I18N[STATE.lang].confirmClear)) {
+            STATE.problems = [];
+            renderAllViews();
+            saveToLocalStorage();
+          }
+        };
+
+        // Ученик: проверка и повтор
+        document.getElementById('btnCheckStudentAnswers').onclick = checkStudentAnswers;
+        document.getElementById('btnResetStudent').onclick = () => {
+          STATE.problems.forEach(p => {
+            p.userAnswer = '';
+            p.isCorrect = null;
+          });
+          document.getElementById('studentScoreBadge').classList.add('d-none');
+          renderStudentView();
+        };
+
+        // Печать
+        document.getElementById('btnTriggerPrint').onclick = () => window.print();
+        document.getElementById('printColsSelect').onchange = (e) => {
+          STATE.printCols = parseInt(e.target.value);
+          renderPrintView();
+        };
+        document.getElementById('printAnswersSelect').onchange = (e) => {
+          STATE.printAnswersMode = e.target.value;
+          renderPrintView();
+        };
+        document.getElementById('printTitleInput').oninput = (e) => {
+          STATE.printTitle = e.target.value.trim() || 'Математика';
+          document.getElementById('printDocHeading').textContent = STATE.printTitle;
+        };
+
+        // Экспорт и импорт
+        document.getElementById('btnExportJson').onclick = exportJson;
+        document.getElementById('inputImportJson').onchange = importJson;
+        document.getElementById('btnCopyText').onclick = copyProblemsText;
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>

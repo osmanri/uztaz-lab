@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Визуальное расписание — Конструктор для начальной школы | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивный конструктор визуального расписания дня, урока и последовательности действий для начальной школы и инклюзивного образования. Крупные пиктограммы, печать карточек на липучки, режим для интерактивной доски.">
+  <meta name="keywords" content="визуальное расписание, конструктор расписания начальная школа, карточки распорядка дня, инклюзивное образование расписание, печать карточек расписания, ұстаз лаб расписание">
+  <link rel="canonical" href="https://ustazlab.kz/app/visual-schedule.html">
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Визуальное расписание — Интерактивный конструктор для школы">
+  <meta property="og:description" content="Создавайте наглядные расписания дня и уроков с пиктограммами, таймером и печатью для интерактивной доски.">
+  <meta property="og:url" content="https://ustazlab.kz/app/visual-schedule.html">
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-visual-schedule.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ҰСТАЗ ЛАБ DESIGN SYSTEM: LIGHT THEME VISUAL SCHEDULE
+       ========================================================================== */
+    :root {
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #B500C9 0%, #7500EE 62%, #2A17FF 100%);
+      --brand-accent: #EA580C;
+      --brand-accent-hover: #F97316;
+
+      --bg-body: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-highlight: #FAF5FF;
+
+      --border-color: #E2E8F0;
+      --border-accent: rgba(99, 0, 202, 0.25);
+      --border-active: #9C00AE;
+
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-brand: #6300CA;
+
+      --color-success: #10B981;
+      --color-success-bg: #ECFDF5;
+      --color-error: #EF4444;
+      --color-warning: #F59E0B;
+      --color-info: #0284C7;
+
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-heading: 'Oswald', 'Inter', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-card: 0 4px 16px -2px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px -4px rgba(99, 0, 202, 0.12);
+      --shadow-active: 0 0 0 4px rgba(99, 0, 202, 0.2), 0 8px 24px rgba(99, 0, 202, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ШАПКА ПРИЛОЖЕНИЯ */
+    .app-header {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      padding: 0.85rem 1.5rem;
+      box-shadow: 0 4px 20px rgba(99, 0, 202, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-logo-badge {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap h1 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-title-wrap p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      font-weight: 400;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: var(--radius-full);
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .icon-header-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .icon-header-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    /* ОСНОВНОЙ КОНТЕЙНЕР */
+    .app-main {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 1.25rem auto;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ВЕРХНЯЯ ПАНЕЛЬ: ВЫБОР РАСПИСАНИЯ И ДЕЙСТВИЯ */
+    .top-toolbar-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .schedule-selector-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .schedule-select {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.85rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      outline: none;
+      min-width: 220px;
+    }
+
+    .schedule-select:focus {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.15);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #E2E8F0;
+      color: var(--brand-purple);
+    }
+
+    .btn-action-main {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 3px 10px rgba(99, 0, 202, 0.2);
+      transition: all 0.2s;
+    }
+
+    .btn-action-main:hover {
+      background: var(--brand-gradient-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(99, 0, 202, 0.3);
+    }
+
+    /* ОСНОВНАЯ РАБОЧАЯ СЕТКА: РАСПИСАНИЕ И БИБЛИОТЕКА */
+    .schedule-workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .schedule-workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
+      }
+      .schedule-board-card, .schedule-library-card {
+        min-width: 0;
+        padding: 1rem;
+      }
+      .header-inner, .header-controls {
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .visual-card-item {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .card-actions-toolbar {
+        width: 100%;
+        justify-content: flex-end;
+        border-top: 1px solid var(--bg-subtle);
+        padding-top: 0.4rem;
+      }
+    }
+
+    /* ЛЕВАЯ КОЛОНКА: ДОСКА РАСПИСАНИЯ */
+    .schedule-board-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      border: 2px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      min-height: 480px;
+    }
+
+    .board-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--bg-subtle);
+      padding-bottom: 0.85rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .board-title-text {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .board-stats-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.3rem 0.85rem;
+      border-radius: var(--radius-full);
+      background: var(--bg-highlight);
+      color: var(--brand-purple);
+      border: 1px solid var(--border-accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* СПИСОК КАРТОЧЕК В РАСПИСАНИИ */
+    .schedule-items-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      min-height: 200px;
+    }
+
+    /* ПУСТОЕ СОСТОЯНИЕ */
+    .empty-schedule-placeholder {
+      padding: 3rem 1.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+
+    .empty-schedule-placeholder i {
+      font-size: 3rem;
+      color: #CBD5E1;
+      margin-bottom: 0.5rem;
+    }
+
+    /* КАРТОЧКА ДЕЙСТВИЯ (VISUAL SCHEDULE CARD) */
+    .visual-card-item {
+      background: #FFFFFF;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .visual-card-item:hover {
+      border-color: var(--brand-purple);
+      transform: translateX(4px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .visual-card-item.is-dragging {
+      opacity: 0.4;
+      border-style: dashed;
+    }
+
+    /* АКТИВНЫЙ ТЕКУЩИЙ ЭТАП */
+    .visual-card-item.is-current {
+      border-color: var(--brand-purple);
+      background: linear-gradient(90deg, #FAF5FF 0%, #FFFFFF 100%);
+      box-shadow: var(--shadow-active);
+      transform: scale(1.02);
+    }
+
+    .current-pulse-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #EA580C;
+      animation: pulse 1.5s infinite;
+      margin-right: 4px;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.9); opacity: 0.8; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(0.9); opacity: 0.8; }
+    }
+
+    /* ВЫПОЛНЕННЫЙ ЭТАП */
+    .visual-card-item.is-done {
+      background: var(--color-success-bg);
+      border-color: var(--color-success);
+      opacity: 0.85;
+    }
+
+    .visual-card-item.is-done .card-title-text {
+      text-decoration: line-through;
+      color: #065F46;
+    }
+
+    .card-handle {
+      color: #94A3B8;
+      cursor: grab;
+      font-size: 1.1rem;
+      padding: 0.25rem;
+    }
+
+    .card-check-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--border-color);
+      background: #FFFFFF;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .visual-card-item.is-done .card-check-btn {
+      background: var(--color-success);
+      border-color: var(--color-success);
+      color: #FFFFFF;
+    }
+
+    .card-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+
+    .card-info-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .card-title-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .card-actions-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .card-mini-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.78rem;
+      transition: all 0.15s;
+    }
+
+    .card-mini-btn:hover {
+      background: #E2E8F0;
+      color: var(--brand-purple);
+    }
+
+    .card-mini-btn.btn-remove:hover {
+      background: #FEE2E2;
+      color: var(--color-error);
+      border-color: #FCA5A5;
+    }
+
+    /* ПРАВАЯ КОЛОНКА: БИБЛИОТЕКА ПИКТОГРАММ */
+    .library-sidebar-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: sticky;
+      top: 5rem;
+      max-height: calc(100vh - 7rem);
+      overflow-y: auto;
+    }
+
+    .library-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--bg-subtle);
+      padding-bottom: 0.65rem;
+    }
+
+    .library-header h3 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .library-cat-filter {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+    }
+
+    .cat-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .cat-pill.active {
+      background: var(--brand-purple);
+      color: #FFFFFF;
+      border-color: var(--brand-purple);
+    }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+
+    .lib-card-btn {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .lib-card-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--brand-purple);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lib-card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      color: #FFFFFF;
+    }
+
+    .lib-card-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    /* МОДАЛЬНЫЕ ОКНА */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-dialog {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .modal-header {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .form-input, .form-select {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.85rem;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.15);
+    }
+
+    .color-picker-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .color-swatch-btn.active {
+      transform: scale(1.15);
+      border-color: #0F172A;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    /* ФУТЕР (ЕДИНЫЙ СТАНДАРТ ҰСТАЗ ЛАБ) */
+    .app-footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-color);
+      padding: 1rem 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: var(--brand-purple);
+    }
+
+    /* РЕЖИМ ПЕЧАТИ (ПЕЧАТЬ КАРТОЧЕК НА ЛИПУЧКИ ИЛИ БЛАНКА) */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+
+      .no-print,
+      .app-header,
+      .top-toolbar-card,
+      .library-sidebar-card,
+      .card-actions-toolbar,
+      .card-handle,
+      .app-footer {
+        display: none !important;
+      }
+
+      .app-main {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .schedule-workspace-grid {
+        display: block !important;
+      }
+
+      .schedule-board-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .visual-card-item {
+        border: 2px dashed #94A3B8 !important;
+        page-break-inside: avoid;
+        margin-bottom: 0.85rem;
+        box-shadow: none !important;
+        background: #FFFFFF !important;
+      }
+
+      .card-icon-box {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА ПРИЛОЖЕНИЯ -->
+  <header class="app-header no-print">
+    <div class="header-container">
+      <a href="/for-teachers/app" class="brand-section">
+        <div class="brand-logo-badge">
+          <i class="fas fa-calendar-check"></i>
+        </div>
+        <div class="brand-title-wrap">
+          <h1 data-i18n="app_title">Визуальное расписание</h1>
+          <p data-i18n="app_subtitle">Конструктор расписания дня и уроков для начальной школы и инклюзивных классов</p>
+        </div>
+      </a>
+
+      <div class="header-controls">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kz">KZ</button>
+        </div>
+        <button class="icon-header-btn" id="btnPrintSchedule" title="Распечатать расписание" aria-label="Печать">
+          <i class="fas fa-print"></i>
+        </button>
+        <button class="icon-header-btn" id="btnFullscreen" title="На весь экран" aria-label="Полный экран">
+          <i class="fas fa-expand"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="app-main">
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ: ВЫБОР РАСПИСАНИЯ И ДЕЙСТВИЯ -->
+    <section class="top-toolbar-card no-print">
+      <div class="schedule-selector-group">
+        <label for="selectSchedule" style="font-size: 0.88rem; font-weight: 700; color: var(--text-muted);" data-i18n="label_active_schedule">Расписание:</label>
+        <select id="selectSchedule" class="schedule-select"></select>
+        <button class="btn-secondary" id="btnNewSchedule">
+          <i class="fas fa-plus"></i> <span data-i18n="btn_new_schedule">Создать новое</span>
+        </button>
+      </div>
+
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <button class="btn-secondary" id="btnOpenCustomModal">
+          <i class="fas fa-magic"></i> <span data-i18n="btn_custom_card">Своя карточка</span>
+        </button>
+        <button class="btn-secondary" id="btnResetDone">
+          <i class="fas fa-undo"></i> <span data-i18n="btn_reset_done">Сбросить галочки</span>
+        </button>
+        <button class="btn-action-main" id="btnExportJson">
+          <i class="fas fa-download"></i> <span data-i18n="btn_export">Сохранить</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ОСНОВНАЯ СЕТКА: ДОСКА РАСПИСАНИЯ + БИБЛИОТЕКА ПИКТОГРАММ -->
+    <div class="schedule-workspace-grid">
+
+      <!-- ДОСКА РАСПИСАНИЯ -->
+      <section class="schedule-board-card" id="scheduleBoard">
+        <div class="board-header">
+          <div class="board-title-text">
+            <i class="fas fa-clipboard-list" style="color: var(--brand-purple);"></i>
+            <span id="boardScheduleTitle">Учебный день</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span class="board-stats-badge" id="boardStatsBadge">
+              <i class="fas fa-check-circle"></i> <span id="boardStatsText">0 из 0 выполнено</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- КОНТЕЙНЕР КАРТОЧЕК -->
+        <div class="schedule-items-container" id="scheduleItemsContainer">
+          <!-- Карточки генерируются скриптом -->
+        </div>
+      </section>
+
+      <!-- БИБЛИОТЕКА ПИКТОГРАММ (СПРАВА) -->
+      <aside class="library-sidebar-card no-print">
+        <div class="library-header">
+          <h3><i class="fas fa-shapes" style="color: var(--brand-purple);"></i> <span data-i18n="title_library">Библиотека карточек</span></h3>
+        </div>
+
+        <!-- КАТЕГОРИИ КАРТОЧЕК -->
+        <div class="library-cat-filter">
+          <button class="cat-pill active" data-cat="all" data-i18n="cat_all">Все</button>
+          <button class="cat-pill" data-cat="lessons" data-i18n="cat_lessons">Уроки</button>
+          <button class="cat-pill" data-cat="routine" data-i18n="cat_routine">Режим</button>
+          <button class="cat-pill" data-cat="rest" data-i18n="cat_rest">Отдых</button>
+        </div>
+
+        <!-- СЕТКА КАРТОЧЕК БИБЛИОТЕКИ -->
+        <div class="library-grid" id="libraryCardsGrid">
+          <!-- Карточки библиотеки генерируются скриптом -->
+        </div>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- МОДАЛЬНОЕ ОКНО СОЗДАНИЯ СВОЕЙ КАРТОЧКИ -->
+  <div class="modal-overlay" id="customCardModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 data-i18n="modal_custom_title">Добавить свою карточку</h3>
+        <button class="btn-secondary" id="btnCloseModal" style="padding: 0.2rem 0.6rem;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="customTitleRu" data-i18n="label_title_ru">Название на русском:</label>
+          <input type="text" id="customTitleRu" class="form-input" placeholder="Например: Робототехника">
+        </div>
+        <div class="form-group">
+          <label for="customTitleKz" data-i18n="label_title_kz">Название на казахском:</label>
+          <input type="text" id="customTitleKz" class="form-input" placeholder="Мысалы: Робототехника">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+          <div class="form-group">
+            <label for="customTime" data-i18n="label_time">Время (необязательно):</label>
+            <input type="text" id="customTime" class="form-input" placeholder="09:00">
+          </div>
+          <div class="form-group">
+            <label for="customDuration" data-i18n="label_duration">Длительность (мин):</label>
+            <input type="number" id="customDuration" class="form-input" value="40" min="5" max="180">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="customIcon" data-i18n="label_icon">Пиктограмма (Font Awesome):</label>
+          <select id="customIcon" class="form-select">
+            <option value="fa-robot">Робот (fa-robot)</option>
+            <option value="fa-paint-brush">Кисть (fa-paint-brush)</option>
+            <option value="fa-microscope">Микроскоп (fa-microscope)</option>
+            <option value="fa-chess">Шахматы (fa-chess)</option>
+            <option value="fa-leaf">Природа (fa-leaf)</option>
+            <option value="fa-star">Звёздочка (fa-star)</option>
+            <option value="fa-guitar">Музыка (fa-guitar)</option>
+            <option value="fa-puzzle-piece">Пазл (fa-puzzle-piece)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="label_color">Цвет карточки:</label>
+          <div class="color-picker-row" id="colorPickerRow">
+            <button class="color-swatch-btn active" data-color="#6300CA" style="background:#6300CA;"></button>
+            <button class="color-swatch-btn" data-color="#9C00AE" style="background:#9C00AE;"></button>
+            <button class="color-swatch-btn" data-color="#0284C7" style="background:#0284C7;"></button>
+            <button class="color-swatch-btn" data-color="#10B981" style="background:#10B981;"></button>
+            <button class="color-swatch-btn" data-color="#EA580C" style="background:#EA580C;"></button>
+            <button class="color-swatch-btn" data-color="#F59E0B" style="background:#F59E0B;"></button>
+            <button class="color-swatch-btn" data-color="#E11D48" style="background:#E11D48;"></button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="btnCancelCustom" data-i18n="btn_cancel">Отмена</button>
+        <button class="btn-action-main" id="btnSaveCustomCard" data-i18n="btn_add">Добавить карточку</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ФУТЕР (ЕДИНЫЙ СТАНДАРТ ҰСТАЗ ЛАБ) -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy" data-i18n="footer_copy">© Ұстаз Лаб — Образовательное веб-приложение «Визуальное расписание»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> <span data-i18n="footer_catalog">Каталог приложений</span></a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> <span data-i18n="footer_home">Главная</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- СКРИПТ ПРИЛОЖЕНИЯ -->
+  <script>
+    // 1. БАЗОВАЯ БИБЛИОТЕКА ПИКТОГРАММ
+    const CARD_LIBRARY = [
+      // Уроки
+      { id: 'lib_math', cat: 'lessons', titleRu: 'Математика', titleKz: 'Математика', icon: 'fa-calculator', color: '#6300CA', duration: 40 },
+      { id: 'lib_reading', cat: 'lessons', titleRu: 'Чтение', titleKz: 'Ана тілі / Оқу', icon: 'fa-book-open', color: '#0284C7', duration: 40 },
+      { id: 'lib_writing', cat: 'lessons', titleRu: 'Письмо', titleKz: 'Жазу / Сауат ашу', icon: 'fa-pen-fancy', color: '#9C00AE', duration: 40 },
+      { id: 'lib_art', cat: 'lessons', titleRu: 'Рисование', titleKz: 'Бейнелеу өнері', icon: 'fa-palette', color: '#F59E0B', duration: 40 },
+      { id: 'lib_pe', cat: 'lessons', titleRu: 'Физкультура', titleKz: 'Дене шынықтыру', icon: 'fa-running', color: '#10B981', duration: 40 },
+      { id: 'lib_music', cat: 'lessons', titleRu: 'Музыка', titleKz: 'Музыка', icon: 'fa-music', color: '#EC4899', duration: 40 },
+      { id: 'lib_nature', cat: 'lessons', titleRu: 'Окружающий мир', titleKz: 'Дүниетану', icon: 'fa-globe-americas', color: '#059669', duration: 40 },
+      { id: 'lib_english', cat: 'lessons', titleRu: 'Английский язык', titleKz: 'Ағылшын тілі', icon: 'fa-language', color: '#4F46E5', duration: 40 },
+
+      // Режимные моменты
+      { id: 'lib_arrival', cat: 'routine', titleRu: 'Приход в школу', titleKz: 'Мектепке келу', icon: 'fa-school', color: '#EA580C', duration: 15 },
+      { id: 'lib_circle', cat: 'routine', titleRu: 'Круг приветствия', titleKz: 'Сәлемдесу шеңбері', icon: 'fa-users', color: '#6300CA', duration: 15 },
+      { id: 'lib_wash', cat: 'routine', titleRu: 'Мытьё рук', titleKz: 'Қол жуу', icon: 'fa-hands-wash', color: '#0284C7', duration: 10 },
+      { id: 'lib_breakfast', cat: 'routine', titleRu: 'Завтрак', titleKz: 'Таңғы ас', icon: 'fa-utensils', color: '#D97706', duration: 20 },
+      { id: 'lib_lunch', cat: 'routine', titleRu: 'Обед', titleKz: 'Түскі ас', icon: 'fa-bowl-rice', color: '#EA580C', duration: 30 },
+      { id: 'lib_clean', cat: 'routine', titleRu: 'Уборка места', titleKz: 'Орынды жинау', icon: 'fa-broom', color: '#64748B', duration: 10 },
+      { id: 'lib_pack', cat: 'routine', titleRu: 'Сборы домой', titleKz: 'Үйге жиналу', icon: 'fa-briefcase', color: '#9C00AE', duration: 15 },
+
+      // Отдых и паузы
+      { id: 'lib_break', cat: 'rest', titleRu: 'Перемена', titleKz: 'Үзіліс', icon: 'fa-bell', color: '#10B981', duration: 15 },
+      { id: 'lib_games', cat: 'rest', titleRu: 'Игры', titleKz: 'Ойындар', icon: 'fa-shapes', color: '#F59E0B', duration: 25 },
+      { id: 'lib_walk', cat: 'rest', titleRu: 'Прогулка', titleKz: 'Серуен', icon: 'fa-tree', color: '#059669', duration: 30 },
+      { id: 'lib_relaxation', cat: 'rest', titleRu: 'Отдых и релакс', titleKz: 'Тынығу уақыты', icon: 'fa-couch', color: '#6300CA', duration: 15 }
+    ];
+
+    // 2. ДЕФОЛТНЫЕ ШАБЛОНЫ РАСПИСАНИЙ
+    const DEFAULT_SCHEDULES = [
+      {
+        id: 'sched_day',
+        titleRu: 'Учебный день (1 класс)',
+        titleKz: 'Оқу күні (1 сынып)',
+        items: [
+          { id: 'item_1', titleRu: 'Приход в школу', titleKz: 'Мектепке келу', icon: 'fa-school', color: '#EA580C', time: '08:00', duration: 15, isDone: false, isCurrent: true },
+          { id: 'item_2', titleRu: 'Круг приветствия', titleKz: 'Сәлемдесу шеңбері', icon: 'fa-users', color: '#6300CA', time: '08:15', duration: 15, isDone: false, isCurrent: false },
+          { id: 'item_3', titleRu: 'Математика', titleKz: 'Математика', icon: 'fa-calculator', color: '#6300CA', time: '08:30', duration: 40, isDone: false, isCurrent: false },
+          { id: 'item_4', titleRu: 'Мытьё рук и завтрак', titleKz: 'Қол жуу және таңғы ас', icon: 'fa-utensils', color: '#D97706', time: '09:10', duration: 20, isDone: false, isCurrent: false },
+          { id: 'item_5', titleRu: 'Чтение', titleKz: 'Ана тілі / Оқу', icon: 'fa-book-open', color: '#0284C7', time: '09:30', duration: 40, isDone: false, isCurrent: false },
+          { id: 'item_6', titleRu: 'Перемена и прогулка', titleKz: 'Үзіліс пен серуен', icon: 'fa-tree', color: '#10B981', time: '10:10', duration: 20, isDone: false, isCurrent: false },
+          { id: 'item_7', titleRu: 'Рисование', titleKz: 'Бейнелеу өнері', icon: 'fa-palette', color: '#F59E0B', time: '10:30', duration: 40, isDone: false, isCurrent: false },
+          { id: 'item_8', titleRu: 'Сборы домой', titleKz: 'Үйге жиналу', icon: 'fa-briefcase', color: '#9C00AE', time: '11:10', duration: 15, isDone: false, isCurrent: false }
+        ]
+      },
+      {
+        id: 'sched_lesson',
+        titleRu: 'План одного урока',
+        titleKz: 'Бір сабақ жоспары',
+        items: [
+          { id: 'l_1', titleRu: 'Приветствие и готовность', titleKz: 'Сәлемдесу және дайындық', icon: 'fa-bell', color: '#6300CA', time: '00:00', duration: 5, isDone: false, isCurrent: true },
+          { id: 'l_2', titleRu: 'Повторение пройденного', titleKz: 'Өткенді қайталау', icon: 'fa-brain', color: '#0284C7', time: '00:05', duration: 10, isDone: false, isCurrent: false },
+          { id: 'l_3', titleRu: 'Изучение новой темы', titleKz: 'Жаңа тақырыпты меңгеру', icon: 'fa-lightbulb', color: '#EA580C', time: '00:15', duration: 15, isDone: false, isCurrent: false },
+          { id: 'l_4', titleRu: 'Физкультминутка', titleKz: 'Сергіту сәті', icon: 'fa-running', color: '#10B981', time: '00:30', duration: 5, isDone: false, isCurrent: false },
+          { id: 'l_5', titleRu: 'Самостоятельное задание', titleKz: 'Өздік жұмыс', icon: 'fa-pencil-alt', color: '#F59E0B', time: '00:35', duration: 10, isDone: false, isCurrent: false },
+          { id: 'l_6', titleRu: 'Подведение итогов', titleKz: 'Қорытынды және мадақтау', icon: 'fa-star', color: '#9C00AE', time: '00:45', duration: 5, isDone: false, isCurrent: false }
+        ]
+      }
+    ];
+
+    // 3. МАТЕМАТИЧЕСКИЙ И СТРУКТУРНЫЙ ДВИЖОК
+    const VisualScheduleEngine = (() => {
+      'use strict';
+
+      function createSchedule(id, titleRu, titleKz, items = []) {
+        return {
+          id: id || ('sched_' + Date.now()),
+          titleRu: titleRu || 'Новое расписание',
+          titleKz: titleKz || 'Жаңа кесте',
+          items: items.slice()
+        };
+      }
+
+      function addItem(schedule, item) {
+        if (!schedule || !item) return schedule;
+        const newItem = Object.assign({
+          id: 'item_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          isDone: false,
+          isCurrent: schedule.items.length === 0
+        }, item);
+        schedule.items.push(newItem);
+        return schedule;
+      }
+
+      function removeItem(schedule, itemId) {
+        if (!schedule || !schedule.items) return schedule;
+        schedule.items = schedule.items.filter(i => i.id !== itemId);
+        return schedule;
+      }
+
+      function reorderItem(schedule, fromIndex, toIndex) {
+        if (!schedule || !schedule.items) return schedule;
+        if (fromIndex < 0 || fromIndex >= schedule.items.length) return schedule;
+        if (toIndex < 0 || toIndex >= schedule.items.length) return schedule;
+        const [moved] = schedule.items.splice(fromIndex, 1);
+        schedule.items.splice(toIndex, 0, moved);
+        return schedule;
+      }
+
+      function toggleItemDone(schedule, itemId) {
+        if (!schedule || !schedule.items) return false;
+        const item = schedule.items.find(i => i.id === itemId);
+        if (item) {
+          item.isDone = !item.isDone;
+          return item.isDone;
+        }
+        return false;
+      }
+
+      function setCurrentItem(schedule, itemId) {
+        if (!schedule || !schedule.items) return schedule;
+        schedule.items.forEach(i => {
+          i.isCurrent = (i.id === itemId);
+        });
+        return schedule;
+      }
+
+      function calculateScheduleDuration(schedule) {
+        if (!schedule || !schedule.items) return 0;
+        return schedule.items.reduce((acc, item) => acc + (parseInt(item.duration, 10) || 0), 0);
+      }
+
+      function validateSchedule(schedule) {
+        if (!schedule) return { isValid: false, error: 'Расписание не определено' };
+        if (!schedule.id) return { isValid: false, error: 'Отсутствует ID расписания' };
+        if (!schedule.titleRu && !schedule.titleKz) return { isValid: false, error: 'Отсутствует название' };
+        if (!Array.isArray(schedule.items)) return { isValid: false, error: 'Список карточек должен быть массивом' };
+        return { isValid: true };
+      }
+
+      return {
+        createSchedule,
+        addItem,
+        removeItem,
+        reorderItem,
+        toggleItemDone,
+        setCurrentItem,
+        calculateScheduleDuration,
+        validateSchedule
+      };
+    })();
+
+    // Экспорт для тестов
+    window.VisualScheduleEngine = VisualScheduleEngine;
+    window.DEFAULT_SCHEDULES = DEFAULT_SCHEDULES;
+    window.CARD_LIBRARY = CARD_LIBRARY;
+
+    // 4. СЛОВАРИ ЛОКАЛИЗАЦИИ
+    const I18N = {
+      ru: {
+        app_title: 'Визуальное расписание',
+        app_subtitle: 'Конструктор расписания дня и уроков для начальной школы и инклюзивных классов',
+        label_active_schedule: 'Расписание:',
+        btn_new_schedule: 'Создать новое',
+        btn_custom_card: 'Своя карточка',
+        btn_reset_done: 'Сбросить галочки',
+        btn_export: 'Сохранить',
+        title_library: 'Библиотека карточек',
+        cat_all: 'Все',
+        cat_lessons: 'Уроки',
+        cat_routine: 'Режим',
+        cat_rest: 'Отдых',
+        empty_title: 'Расписание пока пусто',
+        empty_desc: 'Нажмите на любую карточку в правой библиотеке, чтобы добавить её в расписание!',
+        modal_custom_title: 'Добавить свою карточку',
+        label_title_ru: 'Название на русском:',
+        label_title_kz: 'Название на казахском:',
+        label_time: 'Время (необязательно):',
+        label_duration: 'Длительность (мин):',
+        label_icon: 'Пиктограмма:',
+        label_color: 'Цвет карточки:',
+        btn_cancel: 'Отмена',
+        btn_add: 'Добавить карточку',
+        done_count: 'выполнено',
+        btn_set_current: 'Сделать текущим',
+        footer_copy: '© Ұстаз Лаб — Образовательное веб-приложение «Визуальное расписание»',
+        footer_catalog: 'Каталог приложений',
+        footer_home: 'Главная'
+      },
+      kz: {
+        app_title: 'Көрнекі кесте',
+        app_subtitle: 'Бастауыш сыныптар мен инклюзивті білім беруге арналған күн және сабақ кестесінің конструкторы',
+        label_active_schedule: 'Кесте:',
+        btn_new_schedule: 'Жаңасын жасау',
+        btn_custom_card: 'Өз карточкам',
+        btn_reset_done: 'Белгілерді тазарту',
+        btn_export: 'Сақтау',
+        title_library: 'Карточкалар жинағы',
+        cat_all: 'Барлығы',
+        cat_lessons: 'Сабақтар',
+        cat_routine: 'Күн тәртібі',
+        cat_rest: 'Тынығу',
+        empty_title: 'Кесте әзірге бос',
+        empty_desc: 'Кестеге қосу үшін оң жақтағы кез келген карточканы басыңыз!',
+        modal_custom_title: 'Өз карточкаңды қосу',
+        label_title_ru: 'Орысша атауы:',
+        label_title_kz: 'Қазақша атауы:',
+        label_time: 'Уақыты (міндетті емес):',
+        label_duration: 'Ұзақтығы (мин):',
+        label_icon: 'Пиктограмма:',
+        label_color: 'Карточка түсі:',
+        btn_cancel: 'Бас тарту',
+        btn_add: 'Карточканы қосу',
+        done_count: 'орындалды',
+        btn_set_current: 'Қазіргі әрекет ету',
+        footer_copy: '© Ұстаз Лаб — «Көрнекі кесте» білім беру веб-қолданбасы',
+        footer_catalog: 'Қолданбалар каталогы',
+        footer_home: 'Басты бет'
+      }
+    };
+    window.I18N = I18N;
+
+    // 5. UI КОНТРОЛЛЕР
+    (() => {
+      'use strict';
+
+      let currentLang = 'ru';
+      let schedules = [];
+      let currentSchedule = null;
+      let selectedCategory = 'all';
+      let customColorSelected = '#6300CA';
+      let draggedItemIndex = null;
+
+      // Аудиоэффект выполнения (Web Audio API)
+      const SoundFX = {
+        ctx: null,
+        playChime() {
+          try {
+            if (!this.ctx && typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext)) {
+              this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume();
+            }
+            if (!this.ctx) return;
+
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(587.33, this.ctx.currentTime); // D5
+            osc.frequency.exponentialRampToValueAtTime(880, this.ctx.currentTime + 0.15); // A5
+
+            gain.gain.setValueAtTime(0.2, this.ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.35);
+
+            osc.start();
+            osc.stop(this.ctx.currentTime + 0.36);
+          } catch(e) {}
+        }
+      };
+
+      // Загрузка расписаний из localStorage или дефолтов
+      function loadSchedules() {
+        try {
+          const saved = localStorage.getItem('ustazlab_visual_schedules');
+          if (saved) {
+            schedules = JSON.parse(saved);
+          }
+        } catch(e) {}
+
+        if (!schedules || schedules.length === 0) {
+          schedules = JSON.parse(JSON.stringify(DEFAULT_SCHEDULES));
+        }
+        currentSchedule = schedules[0];
+      }
+
+      function saveSchedules() {
+        try {
+          localStorage.setItem('ustazlab_visual_schedules', JSON.stringify(schedules));
+        } catch(e) {}
+      }
+
+      // Обновление селектора расписаний
+      function updateScheduleSelect() {
+        const select = document.getElementById('selectSchedule');
+        select.innerHTML = '';
+        schedules.forEach(s => {
+          const opt = document.createElement('option');
+          opt.value = s.id;
+          opt.textContent = currentLang === 'kz' ? (s.titleKz || s.titleRu) : (s.titleRu || s.titleKz);
+          select.appendChild(opt);
+        });
+        if (currentSchedule) {
+          select.value = currentSchedule.id;
+        }
+      }
+
+      // Отрисовка карточек текущего расписания
+      function renderBoard() {
+        const container = document.getElementById('scheduleItemsContainer');
+        const titleEl = document.getElementById('boardScheduleTitle');
+        const statsEl = document.getElementById('boardStatsText');
+
+        if (!currentSchedule) {
+          container.innerHTML = '';
+          return;
+        }
+
+        titleEl.textContent = currentLang === 'kz' ? (currentSchedule.titleKz || currentSchedule.titleRu) : (currentSchedule.titleRu || currentSchedule.titleKz);
+
+        const total = currentSchedule.items.length;
+        const doneCount = currentSchedule.items.filter(i => i.isDone).length;
+        statsEl.textContent = doneCount + ' из ' + total + ' ' + (I18N[currentLang].done_count || 'выполнено');
+
+        container.innerHTML = '';
+
+        if (total === 0) {
+          container.innerHTML = '<div class="empty-schedule-placeholder"><i class="fas fa-calendar-plus"></i><h4 style="font-size:1.15rem;font-weight:700;">' + I18N[currentLang].empty_title + '</h4><p style="font-size:0.9rem;">' + I18N[currentLang].empty_desc + '</p></div>';
+          return;
+        }
+
+        currentSchedule.items.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'visual-card-item' + (item.isDone ? ' is-done' : '') + (item.isCurrent ? ' is-current' : '');
+          card.draggable = true;
+          card.dataset.index = idx;
+
+          // Drag-and-drop слушатели
+          card.addEventListener('dragstart', (e) => {
+            draggedItemIndex = idx;
+            card.classList.add('is-dragging');
+            e.dataTransfer.effectAllowed = 'move';
+          });
+          card.addEventListener('dragend', () => {
+            card.classList.remove('is-dragging');
+            draggedItemIndex = null;
+          });
+          card.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+          });
+          card.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (draggedItemIndex !== null && draggedItemIndex !== idx) {
+              VisualScheduleEngine.reorderItem(currentSchedule, draggedItemIndex, idx);
+              saveSchedules();
+              renderBoard();
+            }
+          });
+
+          // Ручка перетаскивания
+          const handle = document.createElement('div');
+          handle.className = 'card-handle no-print';
+          handle.innerHTML = '<i class="fas fa-grip-vertical"></i>';
+          card.appendChild(handle);
+
+          // Кнопка-галочка выполнения
+          const checkBtn = document.createElement('button');
+          checkBtn.className = 'card-check-btn';
+          checkBtn.innerHTML = '<i class="fas fa-check"></i>';
+          checkBtn.title = 'Отметить выполнение';
+          checkBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isNowDone = VisualScheduleEngine.toggleItemDone(currentSchedule, item.id);
+            if (isNowDone) SoundFX.playChime();
+            saveSchedules();
+            renderBoard();
+          });
+          card.appendChild(checkBtn);
+
+          // Иконка карточки
+          const iconBox = document.createElement('div');
+          iconBox.className = 'card-icon-box';
+          iconBox.style.backgroundColor = item.color || '#6300CA';
+          iconBox.innerHTML = '<i class="fas ' + (item.icon || 'fa-star') + '"></i>';
+          card.appendChild(iconBox);
+
+          // Текстовая информация
+          const infoWrap = document.createElement('div');
+          infoWrap.className = 'card-info-wrap';
+
+          const titleRow = document.createElement('div');
+          titleRow.className = 'card-title-text';
+          if (item.isCurrent) {
+            titleRow.innerHTML = '<span class="current-pulse-dot"></span>' + (currentLang === 'kz' ? (item.titleKz || item.titleRu) : (item.titleRu || item.titleKz));
+          } else {
+            titleRow.textContent = currentLang === 'kz' ? (item.titleKz || item.titleRu) : (item.titleRu || item.titleKz);
+          }
+          infoWrap.appendChild(titleRow);
+
+          const metaRow = document.createElement('div');
+          metaRow.className = 'card-meta-row';
+          if (item.time) {
+            metaRow.innerHTML += '<span><i class="far fa-clock"></i> ' + item.time + '</span>';
+          }
+          if (item.duration) {
+            metaRow.innerHTML += '<span><i class="fas fa-stopwatch"></i> ' + item.duration + ' мин</span>';
+          }
+          infoWrap.appendChild(metaRow);
+          card.appendChild(infoWrap);
+
+          // Панель управления (Вверх, Вниз, Сделать текущим, Удалить)
+          const actions = document.createElement('div');
+          actions.className = 'card-actions-toolbar no-print';
+
+          // Кнопка "Сделать текущим"
+          const curBtn = document.createElement('button');
+          curBtn.className = 'card-mini-btn';
+          curBtn.title = I18N[currentLang].btn_set_current || 'Сделать текущим';
+          curBtn.innerHTML = '<i class="fas fa-play"></i>';
+          curBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            VisualScheduleEngine.setCurrentItem(currentSchedule, item.id);
+            saveSchedules();
+            renderBoard();
+          });
+          actions.appendChild(curBtn);
+
+          // Кнопка Вверх
+          if (idx > 0) {
+            const upBtn = document.createElement('button');
+            upBtn.className = 'card-mini-btn';
+            upBtn.title = 'Поднять выше';
+            upBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+            upBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              VisualScheduleEngine.reorderItem(currentSchedule, idx, idx - 1);
+              saveSchedules();
+              renderBoard();
+            });
+            actions.appendChild(upBtn);
+          }
+
+          // Кнопка Вниз
+          if (idx < total - 1) {
+            const downBtn = document.createElement('button');
+            downBtn.className = 'card-mini-btn';
+            downBtn.title = 'Опустить ниже';
+            downBtn.innerHTML = '<i class="fas fa-arrow-down"></i>';
+            downBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              VisualScheduleEngine.reorderItem(currentSchedule, idx, idx + 1);
+              saveSchedules();
+              renderBoard();
+            });
+            actions.appendChild(downBtn);
+          }
+
+          // Кнопка Удалить
+          const delBtn = document.createElement('button');
+          delBtn.className = 'card-mini-btn btn-remove';
+          delBtn.title = 'Удалить';
+          delBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            VisualScheduleEngine.removeItem(currentSchedule, item.id);
+            saveSchedules();
+            renderBoard();
+          });
+          actions.appendChild(delBtn);
+
+          card.appendChild(actions);
+          container.appendChild(card);
+        });
+      }
+
+      // Отрисовка правой библиотеки карточек
+      function renderLibrary() {
+        const grid = document.getElementById('libraryCardsGrid');
+        grid.innerHTML = '';
+
+        const filtered = CARD_LIBRARY.filter(c => selectedCategory === 'all' || c.cat === selectedCategory);
+
+        filtered.forEach(c => {
+          const btn = document.createElement('div');
+          btn.className = 'lib-card-btn';
+          btn.addEventListener('click', () => {
+            if (!currentSchedule) return;
+            const item = {
+              titleRu: c.titleRu,
+              titleKz: c.titleKz,
+              icon: c.icon,
+              color: c.color,
+              duration: c.duration,
+              time: ''
+            };
+            VisualScheduleEngine.addItem(currentSchedule, item);
+            saveSchedules();
+            renderBoard();
+          });
+
+          const icon = document.createElement('div');
+          icon.className = 'lib-card-icon';
+          icon.style.backgroundColor = c.color;
+          icon.innerHTML = '<i class="fas ' + c.icon + '"></i>';
+          btn.appendChild(icon);
+
+          const title = document.createElement('div');
+          title.className = 'lib-card-title';
+          title.textContent = currentLang === 'kz' ? c.titleKz : c.titleRu;
+          btn.appendChild(title);
+
+          grid.appendChild(btn);
+        });
+      }
+
+      // Переключение языка
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[lang] && I18N[lang][key]) {
+            el.textContent = I18N[lang][key];
+          }
+        });
+
+        updateScheduleSelect();
+        renderBoard();
+        renderLibrary();
+      }
+
+      // Инициализация событий
+      function initEvents() {
+        // Переключатель языка
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+        });
+
+        // Смена расписания
+        document.getElementById('selectSchedule').addEventListener('change', (e) => {
+          currentSchedule = schedules.find(s => s.id === e.target.value) || schedules[0];
+          renderBoard();
+        });
+
+        // Создание нового расписания
+        document.getElementById('btnNewSchedule').addEventListener('click', () => {
+          const title = prompt(currentLang === 'kz' ? 'Жаңа кестенің атауы:' : 'Название нового расписания:', currentLang === 'kz' ? 'Менің кестем' : 'Моё расписание');
+          if (title && title.trim()) {
+            const newSched = VisualScheduleEngine.createSchedule(null, title.trim(), title.trim(), []);
+            schedules.push(newSched);
+            currentSchedule = newSched;
+            saveSchedules();
+            updateScheduleSelect();
+            renderBoard();
+          }
+        });
+
+        // Сбросить выполненные галочки
+        document.getElementById('btnResetDone').addEventListener('click', () => {
+          if (!currentSchedule) return;
+          currentSchedule.items.forEach(i => i.isDone = false);
+          saveSchedules();
+          renderBoard();
+        });
+
+        // Экспорт / Сохранение JSON
+        document.getElementById('btnExportJson').addEventListener('click', () => {
+          const jsonStr = JSON.stringify(schedules, null, 2);
+          const blob = new Blob([jsonStr], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'visual-schedules.json';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        // Печать
+        document.getElementById('btnPrintSchedule').addEventListener('click', () => window.print());
+
+        // Полный экран
+        document.getElementById('btnFullscreen').addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          } else {
+            document.exitFullscreen().catch(() => {});
+          }
+        });
+
+        // Фильтры категорий в библиотеке
+        document.querySelectorAll('.cat-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+            pill.classList.add('active');
+            selectedCategory = pill.getAttribute('data-cat');
+            renderLibrary();
+          });
+        });
+
+        // Модальное окно своей карточки
+        const modal = document.getElementById('customCardModal');
+        document.getElementById('btnOpenCustomModal').addEventListener('click', () => {
+          modal.style.display = 'flex';
+        });
+        document.getElementById('btnCloseModal').addEventListener('click', () => {
+          modal.style.display = 'none';
+        });
+        document.getElementById('btnCancelCustom').addEventListener('click', () => {
+          modal.style.display = 'none';
+        });
+
+        // Выбор цвета в модалке
+        document.querySelectorAll('.color-swatch-btn').forEach(swatch => {
+          swatch.addEventListener('click', () => {
+            document.querySelectorAll('.color-swatch-btn').forEach(s => s.classList.remove('active'));
+            swatch.classList.add('active');
+            customColorSelected = swatch.getAttribute('data-color');
+          });
+        });
+
+        // Сохранение своей карточки
+        document.getElementById('btnSaveCustomCard').addEventListener('click', () => {
+          const ru = document.getElementById('customTitleRu').value.trim();
+          const kz = document.getElementById('customTitleKz').value.trim();
+          const time = document.getElementById('customTime').value.trim();
+          const duration = parseInt(document.getElementById('customDuration').value, 10) || 30;
+          const icon = document.getElementById('customIcon').value;
+
+          if (!ru && !kz) {
+            alert(currentLang === 'kz' ? 'Карточканың атауын жазыңыз!' : 'Укажите название карточки!');
+            return;
+          }
+
+          const item = {
+            titleRu: ru || kz,
+            titleKz: kz || ru,
+            icon: icon,
+            color: customColorSelected,
+            time: time,
+            duration: duration
+          };
+
+          VisualScheduleEngine.addItem(currentSchedule, item);
+          saveSchedules();
+          renderBoard();
+          modal.style.display = 'none';
+
+          document.getElementById('customTitleRu').value = '';
+          document.getElementById('customTitleKz').value = '';
+          document.getElementById('customTime').value = '';
+        });
+      }
+
+      // Старт
+      loadSchedules();
+      initEvents();
+      updateScheduleSelect();
+      renderBoard();
+      renderLibrary();
+
+    })();
+  </script>
+</body>
+</html>

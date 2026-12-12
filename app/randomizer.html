@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор учебных групп и рандомайзер для уроков онлайн | Ұстаз Лаб</title>
+  <meta name="description" content="Бесплатный онлайн генератор групп и рандомайзер для учителей: быстрое деление класса на команды, жеребьевка, случайные числа и перемешивание списков учеников на уроке.">
+  <meta name="keywords" content="генератор групп для школы, деление на команды онлайн, рандомайзер для урока, жеребьевка учеников, случайный выбор, интерактивная доска сервисы, бесплатные инструменты учителя">
+  <link rel="canonical" href="https://ustazlab.kz/app/randomizer.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Генератор учебных групп и рандомайзер для уроков онлайн | Ұстаз Лаб">
+  <meta property="og:description" content="Бесплатный онлайн генератор групп и рандомайзер для учителей: быстрое деление класса на команды за 1 клик на уроке.">
+  <meta property="og:url" content="https://ustazlab.kz/app/randomizer.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_1_random2-1-1.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Генератор учебных групп и рандомайзер для уроков | Ұстаз Лаб">
+  <meta name="twitter:description" content="Бесплатный генератор команд и чисел для школы: списки, группы и жеребьёвка в один клик!">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_1_random2-1-1.jpg">
+
+  <!-- Schema.org WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Генератор учебных групп и рандомайзер для урока",
+    "url": "https://ustazlab.kz/app/randomizer.html",
+    "description": "Бесплатный интерактивный веб-сервис для учителей: деление класса на группы и команды, выбор случайных чисел и жеребьёвка.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KZT"
+    },
+    "creator": {
+      "@type": "EducationalOrganization",
+      "name": "Ұстаз Лаб",
+      "url": "https://ustazlab.kz/"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-randomizer.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-btn: linear-gradient(44.2deg, #9C00AE 0%, #5800D4 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #870097 0%, #4d00b0 62%, #0e00be 100%);
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --color-text: #1e293b;
+      --color-muted: #64748b;
+      --color-bg: #f8fafc;
+      --color-card-bg: #ffffff;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(99, 0, 202, 0.08);
+      --shadow-lg: 0 16px 36px rgba(99, 0, 202, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    /* Верхняя навигационная панель / Хедер приложения */
+    .app-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .app-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(156, 0, 174, 0.08);
+      color: var(--brand-purple);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .app-title-gradient {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* Переключатель вкладок */
+    .nav-pills-custom {
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+      display: inline-flex;
+      gap: 4px;
+      max-width: 100%;
+    }
+
+    .nav-pills-custom .nav-link {
+      border-radius: 9px;
+      padding: 9px 18px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #475569;
+      border: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .nav-pills-custom .nav-link.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Карточки интерфейса */
+    .tool-card {
+      background: var(--color-card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .tool-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .tool-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tool-card-title i {
+      color: var(--brand-purple);
+    }
+
+    /* Поле ввода участников */
+    .participants-textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      resize: vertical;
+      min-height: 220px !important;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .participants-textarea:focus {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.15);
+      outline: none;
+    }
+
+    .input-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .counter-badge {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .counter-badge.has-items {
+      background: rgba(156, 0, 174, 0.08);
+      color: var(--brand-purple);
+      border-color: rgba(156, 0, 174, 0.2);
+    }
+
+    /* Радио-переключатели режимов */
+    .mode-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .mode-radio-label {
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+    }
+
+    .mode-radio-label:hover {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .mode-radio-label input[type="radio"] {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      accent-color: var(--brand-purple);
+    }
+
+    .mode-radio-label.active {
+      border-color: var(--brand-purple);
+      background: rgba(99, 0, 202, 0.03);
+    }
+
+    .mode-radio-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-radio-desc {
+      font-size: 0.8rem;
+      color: var(--color-muted);
+      line-height: 1.35;
+    }
+
+    /* Числовые степперы */
+    .stepper-control {
+      display: inline-flex;
+      align-items: center;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      gap: 4px;
+      width: 100%;
+      max-width: 220px;
+    }
+
+    .stepper-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      border: none;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    .stepper-btn:hover {
+      background: var(--brand-purple);
+      color: #ffffff;
+    }
+
+    .stepper-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      width: 60px;
+    }
+
+    .stepper-input:focus {
+      outline: none;
+    }
+
+    /* Кнопки действий */
+    .btn-brand-gradient {
+      background: var(--brand-gradient-btn);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 12px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(99, 0, 202, 0.3);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-brand-gradient:hover {
+      background: var(--brand-gradient-hover);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(99, 0, 202, 0.4);
+    }
+
+    .btn-brand-gradient:active {
+      transform: translateY(0);
+    }
+
+    .btn-brand-outline {
+      background: #ffffff;
+      color: var(--brand-purple);
+      border: 2px solid var(--brand-purple);
+      border-radius: var(--radius-sm);
+      padding: 9px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-brand-outline:hover {
+      background: rgba(99, 0, 202, 0.06);
+      color: var(--brand-purple);
+      border-color: var(--brand-purple);
+    }
+
+    /* Панель экспорта и управления результатом */
+    .results-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .results-summary-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Сетка команд */
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    /* Карточка отдельной команды */
+    .team-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 2px solid #e2e8f0;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+    }
+
+    .team-card.drag-over {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.2);
+      transform: scale(1.01);
+      background: #faf5ff;
+    }
+
+    /* Цветовые темы команд */
+    .team-card[data-color="0"] { --team-color: #0284c7; --team-bg: #e0f2fe; }
+    .team-card[data-color="1"] { --team-color: #059669; --team-bg: #d1fae5; }
+    .team-card[data-color="2"] { --team-color: #d97706; --team-bg: #fef3c7; }
+    .team-card[data-color="3"] { --team-color: #9333ea; --team-bg: #f3e8ff; }
+    .team-card[data-color="4"] { --team-color: #e11d48; --team-bg: #ffe4e6; }
+    .team-card[data-color="5"] { --team-color: #4f46e5; --team-bg: #e0e7ff; }
+    .team-card[data-color="6"] { --team-color: #0d9488; --team-bg: #ccfbf1; }
+    .team-card[data-color="7"] { --team-color: #c026d3; --team-bg: #fae8ff; }
+
+    .team-card-header {
+      padding: 14px 16px;
+      background: var(--team-bg);
+      border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .team-card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--team-color);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .team-count-badge {
+      background: #ffffff;
+      color: var(--team-color);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .team-members-list {
+      list-style: none;
+      padding: 10px;
+      margin: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 100px;
+    }
+
+    /* Элемент участника */
+    .member-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #1e293b;
+      cursor: grab;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .member-item:hover {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .member-item.dragging {
+      opacity: 0.4;
+      cursor: grabbing;
+      border-style: dashed;
+      border-color: var(--brand-purple);
+    }
+
+    .member-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .member-num {
+      color: #94a3b8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      min-width: 18px;
+    }
+
+    .member-drag-icon {
+      color: #94a3b8;
+      cursor: grab;
+      font-size: 0.85rem;
+    }
+
+    /* Кнопка перемещения участника */
+    .member-move-btn {
+      background: transparent;
+      border: none;
+      color: #64748b;
+      padding: 4px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.15s ease;
+    }
+
+    .member-move-btn:hover {
+      background: #e2e8f0;
+      color: var(--brand-purple);
+    }
+
+    /* Уведомление (Toast) */
+    .custom-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 9999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .custom-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Стили для вкладки одиночного рандомайзера (сохранение функционала) */
+    .single-result-box {
+      background: #ffffff;
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 30px;
+      min-height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--brand-purple);
+      margin-top: 20px;
+      word-break: break-word;
+    }
+
+    /* Нижние кнопки навигации */
+    .outside-buttons-wrapper {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .outside-buttons-wrapper .btn {
+      min-width: 170px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Печатная версия */
+    .print-only-header {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+      }
+
+      .no-print,
+      .app-header,
+      .nav-pills-custom,
+      .tool-card,
+      .results-toolbar,
+      .outside-buttons-wrapper,
+      .member-move-btn,
+      .member-drag-icon {
+        display: none !important;
+      }
+
+      .print-only-header {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 24px;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 12px;
+      }
+
+      .print-only-header h2 {
+        margin: 0 0 6px 0;
+        font-size: 1.5rem;
+      }
+
+      .print-only-header p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: #475569;
+      }
+
+      #groupsContainer {
+        display: block !important;
+      }
+
+      .groups-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 16px !important;
+      }
+
+      .team-card {
+        border: 1px solid #000000 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .team-card-header {
+        background: #f1f5f9 !important;
+        border-bottom: 1px solid #000000 !important;
+        color: #000000 !important;
+        padding: 8px 12px !important;
+      }
+
+      .team-card-title {
+        color: #000000 !important;
+        font-size: 1rem !important;
+      }
+
+      .team-count-badge {
+        border: 1px solid #64748b !important;
+        color: #000000 !important;
+      }
+
+      .member-item {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1px dashed #cbd5e1 !important;
+        padding: 6px 4px !important;
+        border-radius: 0 !important;
+      }
+    }
+
+    /* Адаптивность для мобильных экранов */
+    @media (max-width: 768px) {
+      .mode-selector {
+        grid-template-columns: 1fr;
+      }
+
+      .groups-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .results-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .results-toolbar .d-flex {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .results-toolbar .btn {
+        flex: 1;
+      }
+
+      .outside-buttons-wrapper .btn {
+        width: 100%;
+      }
+    }
+
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ВЕРХНИЙ ХЕДЕР ПРИЛОЖЕНИЯ -->
+  <header class="app-header no-print">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <a href="/for-teachers/app" class="text-decoration-none">
+          <span class="app-brand-badge">
+            <i class="fas fa-graduation-cap"></i> Ұстаз Лаб
+          </span>
+        </a>
+        <h1 class="h5 m-0 fw-bold" id="appMainTitle">
+          <span class="app-title-gradient">Генератор групп</span> & Рандомайзер
+        </h1>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <div class="btn-group btn-group-sm lang-switcher" role="group">
+          <button type="button" class="btn btn-outline-secondary" onclick="setLanguage('kz')">Қаз</button>
+          <button type="button" class="btn btn-outline-secondary active" id="btnLangRu" onclick="setLanguage('ru')">Рус</button>
+          <button type="button" class="btn btn-outline-secondary" onclick="setLanguage('en')">Eng</button>
+        </div>
+
+        <button class="btn btn-sm btn-outline-dark" onclick="toggleFullscreen()" title="На весь экран" id="fsBtn">
+          <i class="fas fa-expand"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="container py-4">
+
+    <!-- ПЕРЕКЛЮЧЕНИЕ РЕЖИМОВ (ВКЛАДКИ) -->
+    <div class="d-flex justify-content-center mb-4 no-print">
+      <nav class="nav nav-pills-custom" role="tablist">
+        <button class="nav-link active" id="tabGroupsBtn" data-bs-toggle="pill" onclick="switchMainTab('groups')">
+          <i class="fas fa-users"></i> <span id="tabGroupsText">Генератор групп</span>
+        </button>
+        <button class="nav-link" id="tabSingleBtn" data-bs-toggle="pill" onclick="switchMainTab('single')">
+          <i class="fas fa-dice"></i> <span id="tabSingleText">Быстрый жребий</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- РЕЖИМ 1: ГЕНЕРАТОР ГРУПП (ОСНОВНОЙ РЕЖИМ)                      -->
+    <!-- ============================================================== -->
+    <div id="groupsSection">
+      
+      <!-- ПАНЕЛЬ НАСТРОЕК И ВВОДА -->
+      <div class="row g-4 mb-4 no-print">
+        <!-- Колонка ввода участников -->
+        <div class="col-lg-6">
+          <div class="tool-card h-100">
+            <div class="tool-card-title">
+              <i class="fas fa-list-ol"></i>
+              <span id="labelParticipantsInput">Список учеников (по одному на строке)</span>
+            </div>
+
+            <textarea 
+              id="groupParticipantsInput" 
+              class="form-control participants-textarea" 
+              placeholder="Алексей Смирнов&#10;Айгерим Бекова&#10;Дамир Сериков&#10;Мария Иванова&#10;Нурлан Касымов&#10;София Ким..."
+              oninput="handleParticipantsInput()"
+            ></textarea>
+
+            <div class="input-meta-bar">
+              <span class="counter-badge" id="participantsCounter">
+                <i class="fas fa-user-check"></i> <span id="counterText">0 участников</span>
+              </span>
+
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="insertDemoStudents()" id="btnDemoStudents" title="Загрузить пример класса">
+                  <i class="fas fa-magic"></i> Демо-класс
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-danger" onclick="clearParticipantsInput()" id="btnClearInput" title="Очистить список">
+                  <i class="fas fa-trash-alt"></i> Очистить
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Колонка настроек распределения -->
+        <div class="col-lg-6">
+          <div class="tool-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="tool-card-title">
+                <i class="fas fa-sliders-h"></i>
+                <span id="labelDistributionSettings">Параметры распределения</span>
+              </div>
+
+              <!-- Выбор типа разделения (Режим А / Режим Б) -->
+              <div class="mode-selector">
+                <label class="mode-radio-label active" id="modeCountLabel">
+                  <input type="radio" name="distributionMode" id="modeByGroups" value="byGroups" checked onchange="handleModeChange()">
+                  <div class="mode-radio-title">
+                    <i class="fas fa-th-large text-primary"></i>
+                    <span id="titleModeA">По числу групп</span>
+                  </div>
+                  <div class="mode-radio-desc" id="descModeA">
+                    Класс делится ровно на N равных команд
+                  </div>
+                </label>
+
+                <label class="mode-radio-label" id="modeSizeLabel">
+                  <input type="radio" name="distributionMode" id="modeBySize" value="bySize" onchange="handleModeChange()">
+                  <div class="mode-radio-title">
+                    <i class="fas fa-user-friends text-primary"></i>
+                    <span id="titleModeB">По числу человек</span>
+                  </div>
+                  <div class="mode-radio-desc" id="descModeB">
+                    В каждой группе ровно N человек (остаток в последней)
+                  </div>
+                </label>
+              </div>
+
+              <!-- Блок управления параметром Режима А (Количество групп) -->
+              <div id="controlByGroupsBlock" class="mb-3">
+                <label class="form-label fw-bold text-dark" id="labelNumGroups">Количество групп:</label>
+                <div class="d-flex align-items-center gap-3">
+                  <div class="stepper-control">
+                    <button type="button" class="stepper-btn" onclick="stepValue('numGroupsInput', -1)" aria-label="Меньше">−</button>
+                    <input type="number" id="numGroupsInput" class="stepper-input" value="4" min="2" max="30" onchange="validateStepper(this, 2, 30)">
+                    <button type="button" class="stepper-btn" onclick="stepValue('numGroupsInput', 1)" aria-label="Больше">+</button>
+                  </div>
+                  <span class="text-muted small" id="hintModeA">~5 человек в группе</span>
+                </div>
+              </div>
+
+              <!-- Блок управления параметром Режима Б (Количество человек в группе) -->
+              <div id="controlBySizeBlock" class="mb-3" style="display: none;">
+                <label class="form-label fw-bold text-dark" id="labelNumSize">Человек в одной группе:</label>
+                <div class="d-flex align-items-center gap-3">
+                  <div class="stepper-control">
+                    <button type="button" class="stepper-btn" onclick="stepValue('numSizeInput', -1)" aria-label="Меньше">−</button>
+                    <input type="number" id="numSizeInput" class="stepper-input" value="5" min="2" max="30" onchange="validateStepper(this, 2, 30)">
+                    <button type="button" class="stepper-btn" onclick="stepValue('numSizeInput', 1)" aria-label="Больше">+</button>
+                  </div>
+                  <span class="text-muted small" id="hintModeB">Будет сформировано ~4-5 групп</span>
+                </div>
+              </div>
+
+              <!-- Стиль названий групп -->
+              <div class="mb-3">
+                <label for="namingStyleSelect" class="form-label fw-semibold small text-muted" id="labelNamingStyle">Стиль названий команд:</label>
+                <select id="namingStyleSelect" class="form-select form-select-sm" style="max-width: 260px;">
+                  <option value="numbers">Номера (Группа 1, Группа 2...)</option>
+                  <option value="colors">Цвета (Синие, Зеленые, Оранжевые...)</option>
+                  <option value="letters">Буквы (Команда А, Команда Б...)</option>
+                  <option value="animals">Эмблемы (Барсы, Соколы, Тулпары...)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Главная кнопка генерации -->
+            <div class="pt-3 border-top">
+              <button type="button" class="btn btn-brand-gradient w-100" onclick="generateGroups()">
+                <i class="fas fa-random fa-lg"></i> <span id="btnGenerateGroupsText">Сформировать группы</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ПЕЧАТНЫЙ ЗАГОЛОВОК (ТОЛЬКО ДЛЯ ПРИНТЕРА) -->
+      <div class="print-only-header">
+        <h2 id="printDocumentTitle">Учебные группы Ұстаз Лаб</h2>
+        <p id="printDocumentMeta"></p>
+      </div>
+
+      <!-- РЕЗУЛЬТАТЫ РАСПРЕДЕЛЕНИЯ (ГРУППЫ) -->
+      <div id="groupsContainer" style="display: none;">
+        
+        <!-- Тулбар действий над результатом -->
+        <div class="results-toolbar no-print">
+          <div class="results-summary-text">
+            <i class="fas fa-check-circle text-success"></i>
+            <span id="resultsSummary">Сформировано 4 группы (20 участников)</span>
+          </div>
+
+          <div class="d-flex align-items-center flex-wrap gap-2">
+            <button type="button" class="btn btn-brand-outline" onclick="generateGroups()" id="btnShuffleAgain">
+              <i class="fas fa-sync-alt"></i> Перемешать ещё раз
+            </button>
+            <button type="button" class="btn btn-outline-secondary" onclick="copyGroupsToClipboard()" id="btnCopyGroups">
+              <i class="fas fa-copy"></i> Скопировать список
+            </button>
+            <button type="button" class="btn btn-outline-dark" onclick="window.print()" id="btnPrintGroups">
+              <i class="fas fa-print"></i> Печать
+            </button>
+          </div>
+        </div>
+
+        <!-- Сетка карточек групп -->
+        <div id="groupsGrid" class="groups-grid"></div>
+      </div>
+
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- РЕЖИМ 2: БЫСТРЫЙ ЖРЕБИЙ / ЧИСЛА (СОХРАНЁННЫЙ ФУНКЦИОНАЛ)        -->
+    <!-- ============================================================== -->
+    <div id="singleSection" style="display: none;">
+      <div class="tool-card max-w-700 mx-auto" style="max-width: 680px;">
+        <div class="tool-card-title justify-content-center">
+          <i class="fas fa-dice"></i>
+          <span id="singleModeHeader">Быстрый случайный выбор на уроке</span>
+        </div>
+
+        <div class="mb-3">
+          <label for="singleTypeSelect" class="form-label fw-bold" id="singleTypeLabel">Что выбираем:</label>
+          <select class="form-select mx-auto" id="singleTypeSelect" style="max-width: 260px;" onchange="toggleSingleFields()">
+            <option value="names">Имя / Ученик из списка</option>
+            <option value="numbers">Случайное число из диапазона</option>
+          </select>
+        </div>
+
+        <div id="singleNamesBlock" class="mb-3 text-start">
+          <label for="singleNamesInput" class="form-label fw-semibold" id="singleNamesLabel">Список участников (каждый с новой строки или через запятую):</label>
+          <textarea id="singleNamesInput" class="form-control" rows="4" placeholder="Введите имена учеников..."></textarea>
+          <div class="form-check mt-2 d-flex justify-content-center gap-2">
+            <input class="form-check-input" type="checkbox" id="singleNoRepeat">
+            <label class="form-check-label" for="singleNoRepeat" id="singleNoRepeatLabel">Без повторов (исключать выбранных)</label>
+          </div>
+        </div>
+
+        <div id="singleNumbersBlock" class="row mb-3 g-2 justify-content-center" style="display: none;">
+          <div class="col-auto">
+            <label for="singleNumFrom" class="form-label fw-semibold" id="singleFromLabel">От:</label>
+            <input type="number" id="singleNumFrom" class="form-control" value="1" style="width: 100px;">
+          </div>
+          <div class="col-auto">
+            <label for="singleNumTo" class="form-label fw-semibold" id="singleToLabel">До:</label>
+            <input type="number" id="singleNumTo" class="form-control" value="30" style="width: 100px;">
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-center gap-2 mb-3">
+          <button class="btn btn-brand-gradient" onclick="generateSingleChoice()">
+            <i class="fas fa-bullseye"></i> <span id="singleGenBtn">Выбрать</span>
+          </button>
+          <button class="btn btn-outline-secondary" onclick="resetSingleChoice()">
+            <i class="fas fa-undo"></i> <span id="singleResetBtn">Сброс</span>
+          </button>
+        </div>
+
+        <div id="singleResultBox" class="single-result-box">
+          <span class="text-muted fs-5 fw-normal" id="singleResultPlaceholder">Нажмите «Выбрать»</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Рандомайзер»</span>
+      <div class="footer-links d-flex align-items-center gap-3">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ЗВУКОВОЙ ЭФФЕКТ -->
+  <audio id="genSound" src="sounds/button.mp3" preload="auto"></audio>
+
+  <!-- УВЕДОМЛЕНИЕ (TOAST) -->
+  <div id="appToast" class="custom-toast">
+    <i class="fas fa-check-circle text-success fs-5"></i>
+    <span id="toastMessage">Успешно!</span>
+  </div>
+
+  <!-- JAVASCRIPT ЛОГИКА ПРИЛОЖЕНИЯ -->
+  <script>
+    // --- СОСТОЯНИЕ ПРИЛОЖЕНИЯ ---
+    let currentLang = 'ru';
+    let currentMainTab = 'groups'; // 'groups' | 'single'
+    let currentGroupsState = []; // Массив групп: [ { id: 1, name: 'Группа 1', colorIdx: 0, members: [ {id, name} ] } ]
+    let singleUsedNames = new Set();
+    let draggedMemberId = null;
+    let dragSourceGroupId = null;
+
+    // Демо-класс для быстрого тестирования учителем
+    const DEMO_STUDENTS = [
+      "Айгерим Бекова",
+      "Алексей Смирнов",
+      "Арман Жолдасов",
+      "Аружан Сейдалиева",
+      "Дамир Сериков",
+      "Диана Алиева",
+      "Ерасыл Кадыров",
+      "Жандос Мусин",
+      "Индира Тулегенова",
+      "Ильяс Ахметов",
+      "Камила Сабитова",
+      "Максим Кузнецов",
+      "Мария Иванова",
+      "Мадина Искакова",
+      "Нурлан Касымов",
+      "Ольга Попова",
+      "Руслан Бакиров",
+      "Санжар Омаров",
+      "София Ким",
+      "Тимур Нургалиев",
+      "Юлия Федорова",
+      "Ясмина Каримова"
+    ];
+
+    // Наборы названий для групп
+    const TEAM_NAMING_PRESETS = {
+      numbers: (i, lang) => {
+        const word = lang === 'kz' ? 'Топ' : (lang === 'en' ? 'Group' : 'Группа');
+        return `${word} ${i + 1}`;
+      },
+      colors: (i, lang) => {
+        const ruColors = ["Синие", "Изумрудные", "Оранжевые", "Фиолетовые", "Красные", "Индиго", "Бирюзовые", "Малиновые"];
+        const kzColors = ["Көктер", "Жасылдар", "Қызғылт сарылар", "Күлгіндер", "Қызылдар", "Индиго", "Көгілдірлер", "Таңқурайлар"];
+        const enColors = ["Blue Team", "Emerald Team", "Orange Team", "Purple Team", "Red Team", "Indigo Team", "Teal Team", "Magenta Team"];
+        const list = lang === 'kz' ? kzColors : (lang === 'en' ? enColors : ruColors);
+        return list[i % list.length] + (i >= list.length ? ` ${Math.floor(i / list.length) + 1}` : '');
+      },
+      letters: (i, lang) => {
+        const ruLetters = ["А", "Б", "В", "Г", "Д", "Е", "Ж", "З", "И", "К"];
+        const enLetters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
+        const list = lang === 'en' ? enLetters : ruLetters;
+        const word = lang === 'kz' ? 'Команда' : (lang === 'en' ? 'Team' : 'Команда');
+        return `${word} ${list[i % list.length] || (i + 1)}`;
+      },
+      animals: (i, lang) => {
+        const ruAnimals = ["Барсы", "Соколы", "Тулпары", "Беркуты", "Орлы", "Пантеры", "Рыси", "Львы"];
+        const kzAnimals = ["Барыстар", "Сұңқарлар", "Тұлпарлар", "Бүркіттер", "Қырандар", "Пантералар", "СілFamily", "Арыстандар"];
+        const enAnimals = ["Leopards", "Falcons", "Tulpary", "Golden Eagles", "Eagles", "Panthers", "Lynxes", "Lions"];
+        const list = lang === 'kz' ? kzAnimals : (lang === 'en' ? enAnimals : ruAnimals);
+        return list[i % list.length] + (i >= list.length ? ` ${Math.floor(i / list.length) + 1}` : '');
+      }
+    };
+
+    // СЛОВАРЬ ПЕРЕВОДОВ (RU / KZ / EN)
+    const translations = {
+      ru: {
+        appTitle: "<span class='app-title-gradient'>Генератор групп</span> & Рандомайзер",
+        tabGroups: "Генератор групп",
+        tabSingle: "Быстрый жребий",
+        participantsInputLabel: "Список учеников (по одному на строке)",
+        demoBtn: "Демо-класс",
+        clearBtn: "Очистить",
+        settingsTitle: "Параметры распределения",
+        titleModeA: "По числу групп",
+        descModeA: "Класс делится ровно на N равных команд",
+        titleModeB: "По числу человек",
+        descModeB: "В каждой группе ровно N человек (остаток в последней)",
+        labelNumGroups: "Количество групп:",
+        labelNumSize: "Человек в одной группе:",
+        namingStyle: "Стиль названий команд:",
+        btnGenGroups: "Сформировать группы",
+        btnShuffleAgain: "Перемешать ещё раз",
+        btnCopy: "Скопировать список",
+        btnPrint: "Печать",
+        emptyInputAlert: "Пожалуйста, введите список учеников (минимум 2 участника).",
+        participantsCount: (n) => `${n} ${pluralize(n, 'участник', 'участника', 'участников')}`,
+        resultsSummary: (g, p) => `Сформировано ${g} ${pluralize(g, 'группа', 'группы', 'групп')} (${p} ${pluralize(p, 'участник', 'участника', 'участников')})`,
+        copiedToast: "✓ Список групп скопирован в буфер обмена!",
+        movedToast: (name, group) => `${name} перемещен(а) в «${group}»`,
+        navBack: "Назад",
+        navMenu: "В основное меню",
+        navHome: "Главная страница",
+        singleHeader: "Быстрый случайный выбор на уроке",
+        singleTypeLabel: "Что выбираем:",
+        singleOptNames: "Имя / Ученик из списка",
+        singleOptNumbers: "Случайное число из диапазона",
+        singleInputLabel: "Список участников (каждый с новой строки или через запятую):",
+        singleNoRepeat: "Без повторов (исключать выбранных)",
+        singleFrom: "От:",
+        singleTo: "До:",
+        singleBtn: "Выбрать",
+        singleReset: "Сброс",
+        singlePlaceholder: "Нажмите «Выбрать»",
+        singleAllUsed: "Все элементы уже использованы. Сбросьте список.",
+        moveModalTitle: "Переместить в группу:",
+        printTitle: "Учебные команды класса — Ұстаз Лаб",
+        teamMembersCount: (n) => `${n} ${pluralize(n, 'ученик', 'ученика', 'учеников')}`
+      },
+      kz: {
+        appTitle: "<span class='app-title-gradient'>Топқа бөлу</span> және Рандомайзер",
+        tabGroups: "Топтар генераторы",
+        tabSingle: "Жедел таңдау",
+        participantsInputLabel: "Оқушылар тізімі (әрқайсысы жаңа жолда)",
+        demoBtn: "Демо-сынып",
+        clearBtn: "Тазалау",
+        settingsTitle: "Бөлу параметрлері",
+        titleModeA: "Топ саны бойынша",
+        descModeA: "Сынып дәл N тең топқа бөлінеді",
+        titleModeB: "Адам саны бойынша",
+        descModeB: "Әр топта дәл N адамнан (қалдық соңғысында)",
+        labelNumGroups: "Топ саны:",
+        labelNumSize: "Әр топтағы оқушы саны:",
+        namingStyle: "Топ атауларының стилі:",
+        btnGenGroups: "Топтарды құру",
+        btnShuffleAgain: "Қайта араластыру",
+        btnCopy: "Тізімді көшіру",
+        btnPrint: "Басып шығару",
+        emptyInputAlert: "Оқушылар тізімін енгізіңіз (кемінде 2 қатысушы).",
+        participantsCount: (n) => `${n} қатысушы`,
+        resultsSummary: (g, p) => `${g} топ құрылды (${p} қатысушы)`,
+        copiedToast: "✓ Топтар тізімі алмасу буферіне көшірілді!",
+        movedToast: (name, group) => `${name} «${group}» тобына ауыстырылды`,
+        navBack: "Артқа",
+        navMenu: "Басты мәзірге",
+        navHome: "Басты бет",
+        singleHeader: "Сабақтағы кездейсоқ таңдау",
+        singleTypeLabel: "Таңдау түрі:",
+        singleOptNames: "Тізімнен аты-жөні / Оқушы",
+        singleOptNumbers: "Диапазоннан кездейсоқ сан",
+        singleInputLabel: "Қатысушылар тізімі (жаңа жолдан немесе үтірмен):",
+        singleNoRepeat: "Қайталанбайтын (таңдалғандар алынып тасталады)",
+        singleFrom: "Бастап:",
+        singleTo: "Дейін:",
+        singleBtn: "Таңдау",
+        singleReset: "Тазалау",
+        singlePlaceholder: "«Таңдау» түймесін басыңыз",
+        singleAllUsed: "Барлық элементтер таңдалды. Сброс жасаңыз.",
+        moveModalTitle: "Қай топқа ауыстыру:",
+        printTitle: "Сыныптың оқу топтары — Ұстаз Лаб",
+        teamMembersCount: (n) => `${n} оқушы`
+      },
+      en: {
+        appTitle: "<span class='app-title-gradient'>Group Generator</span> & Randomizer",
+        tabGroups: "Group Generator",
+        tabSingle: "Quick Draw",
+        participantsInputLabel: "Student list (one per line)",
+        demoBtn: "Demo Class",
+        clearBtn: "Clear",
+        settingsTitle: "Distribution Settings",
+        titleModeA: "By number of groups",
+        descModeA: "Split class evenly into N teams",
+        titleModeB: "By group size",
+        descModeB: "N students per group (remainder in the last)",
+        labelNumGroups: "Number of groups:",
+        labelNumSize: "Students per group:",
+        namingStyle: "Team naming style:",
+        btnGenGroups: "Generate Groups",
+        btnShuffleAgain: "Shuffle Again",
+        btnCopy: "Copy Groups",
+        btnPrint: "Print",
+        emptyInputAlert: "Please enter a student list (minimum 2 participants).",
+        participantsCount: (n) => `${n} ${n === 1 ? 'participant' : 'participants'}`,
+        resultsSummary: (g, p) => `Created ${g} groups (${p} participants)`,
+        copiedToast: "✓ Groups copied to clipboard!",
+        movedToast: (name, group) => `${name} moved to "${group}"`,
+        navBack: "Back",
+        navMenu: "Catalog Menu",
+        navHome: "Home Page",
+        singleHeader: "Quick In-Class Random Choice",
+        singleTypeLabel: "Selection mode:",
+        singleOptNames: "Student / Word from list",
+        singleOptNumbers: "Random number from range",
+        singleInputLabel: "Participants list (new line or comma-separated):",
+        singleNoRepeat: "No repeats (exclude selected)",
+        singleFrom: "From:",
+        singleTo: "To:",
+        singleBtn: "Pick",
+        singleReset: "Reset",
+        singlePlaceholder: "Click «Pick» to start",
+        singleAllUsed: "All items have been used. Please reset.",
+        moveModalTitle: "Move to group:",
+        printTitle: "Class Study Teams — Ұстаз Лаб",
+        teamMembersCount: (n) => `${n} ${n === 1 ? 'student' : 'students'}`
+      }
+    };
+
+    // Вспомогательная функция русской плюрализации
+    function pluralize(n, one, two, five) {
+      n = Math.abs(n) % 100;
+      const n1 = n % 10;
+      if (n > 10 && n < 20) return five;
+      if (n1 > 1 && n1 < 5) return two;
+      if (n1 === 1) return one;
+      return five;
+    }
+
+    // --- ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА ---
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang] || translations.ru;
+
+      document.querySelectorAll('.lang-switcher button').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = Array.from(document.querySelectorAll('.lang-switcher button')).find(b => b.innerText.toLowerCase().includes(lang.toLowerCase()) || (lang === 'kz' && b.innerText.includes('Қаз')));
+      if (activeBtn) activeBtn.classList.add('active');
+
+      document.getElementById('appMainTitle').innerHTML = t.appTitle;
+      document.getElementById('tabGroupsText').innerText = t.tabGroups;
+      document.getElementById('tabSingleText').innerText = t.tabSingle;
+      document.getElementById('labelParticipantsInput').innerText = t.participantsInputLabel;
+      document.getElementById('btnDemoStudents').innerHTML = `<i class="fas fa-magic"></i> ${t.demoBtn}`;
+      document.getElementById('btnClearInput').innerHTML = `<i class="fas fa-trash-alt"></i> ${t.clearBtn}`;
+      document.getElementById('labelDistributionSettings').innerText = t.settingsTitle;
+      document.getElementById('titleModeA').innerText = t.titleModeA;
+      document.getElementById('descModeA').innerText = t.descModeA;
+      document.getElementById('titleModeB').innerText = t.titleModeB;
+      document.getElementById('descModeB').innerText = t.descModeB;
+      document.getElementById('labelNumGroups').innerText = t.labelNumGroups;
+      document.getElementById('labelNumSize').innerText = t.labelNumSize;
+      document.getElementById('labelNamingStyle').innerText = t.namingStyle;
+      document.getElementById('btnGenerateGroupsText').innerText = t.btnGenGroups;
+      document.getElementById('btnShuffleAgain').innerHTML = `<i class="fas fa-sync-alt"></i> ${t.btnShuffleAgain}`;
+      document.getElementById('btnCopyGroups').innerHTML = `<i class="fas fa-copy"></i> ${t.btnCopy}`;
+      document.getElementById('btnPrintGroups').innerHTML = `<i class="fas fa-print"></i> ${t.btnPrint}`;
+
+      // Быстрый выбор
+      document.getElementById('singleModeHeader').innerText = t.singleHeader;
+      document.getElementById('singleTypeLabel').innerText = t.singleTypeLabel;
+      document.getElementById('singleNamesLabel').innerText = t.singleInputLabel;
+      document.getElementById('singleNoRepeatLabel').innerText = t.singleNoRepeat;
+      document.getElementById('singleFromLabel').innerText = t.singleFrom;
+      document.getElementById('singleToLabel').innerText = t.singleTo;
+      document.getElementById('singleGenBtn').innerText = t.singleBtn;
+      document.getElementById('singleResetBtn').innerText = t.singleReset;
+
+      handleParticipantsInput();
+      if (currentGroupsState.length > 0) {
+        renderGroups();
+      }
+    }
+
+    // --- ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ---
+    function switchMainTab(tab) {
+      currentMainTab = tab;
+      document.getElementById('tabGroupsBtn').classList.toggle('active', tab === 'groups');
+      document.getElementById('tabSingleBtn').classList.toggle('active', tab === 'single');
+      document.getElementById('groupsSection').style.display = tab === 'groups' ? 'block' : 'none';
+      document.getElementById('singleSection').style.display = tab === 'single' ? 'block' : 'none';
+    }
+
+    // --- ОБРАБОТКА ВВОДА УЧАСТНИКОВ ---
+    function getCleanParticipantsList() {
+      const raw = document.getElementById('groupParticipantsInput').value;
+      return raw
+        .split('\n')
+        .map(line => line.trim())
+        .filter(line => line.length > 0);
+    }
+
+    function handleParticipantsInput() {
+      const list = getCleanParticipantsList();
+      const count = list.length;
+      const t = translations[currentLang];
+      const counterEl = document.getElementById('participantsCounter');
+      const counterTextEl = document.getElementById('counterText');
+
+      counterTextEl.innerText = t.participantsCount(count);
+      counterEl.classList.toggle('has-items', count > 0);
+
+      // Обновляем подсказки для режимов
+      updateDistributionHints(count);
+    }
+
+    function updateDistributionHints(totalCount) {
+      const numGroups = parseInt(document.getElementById('numGroupsInput').value) || 4;
+      const numSize = parseInt(document.getElementById('numSizeInput').value) || 5;
+
+      const hintA = document.getElementById('hintModeA');
+      const hintB = document.getElementById('hintModeB');
+
+      if (totalCount > 0) {
+        const avg = Math.round((totalCount / numGroups) * 10) / 10;
+        hintA.innerText = `~${avg} чел. в группе`;
+
+        const groupsCountEst = Math.ceil(totalCount / numSize);
+        const rem = totalCount % numSize;
+        if (rem === 0) {
+          hintB.innerText = `Будет ровно ${groupsCountEst} групп по ${numSize} чел.`;
+        } else {
+          hintB.innerText = `Будет ${groupsCountEst} групп (${groupsCountEst - 1} по ${numSize} чел. + 1 по ${rem} чел.)`;
+        }
+      } else {
+        hintA.innerText = `~5 человек в группе`;
+        hintB.innerText = `Будет сформировано ~4-5 групп`;
+      }
+    }
+
+    function insertDemoStudents() {
+      document.getElementById('groupParticipantsInput').value = DEMO_STUDENTS.join('\n');
+      handleParticipantsInput();
+      showToast("Загружен демонстрационный класс (22 ученика)");
+    }
+
+    function clearParticipantsInput() {
+      document.getElementById('groupParticipantsInput').value = '';
+      handleParticipantsInput();
+      document.getElementById('groupsContainer').style.display = 'none';
+      currentGroupsState = [];
+    }
+
+    // --- УПРАВЛЕНИЕ РЕЖИМАМИ РАСПРЕДЕЛЕНИЯ ---
+    function handleModeChange() {
+      const isByGroups = document.getElementById('modeByGroups').checked;
+      document.getElementById('modeCountLabel').classList.toggle('active', isByGroups);
+      document.getElementById('modeSizeLabel').classList.toggle('active', !isByGroups);
+      document.getElementById('controlByGroupsBlock').style.display = isByGroups ? 'block' : 'none';
+      document.getElementById('controlBySizeBlock').style.display = isByGroups ? 'none' : 'block';
+
+      handleParticipantsInput();
+    }
+
+    function stepValue(inputId, delta) {
+      const input = document.getElementById(inputId);
+      let val = parseInt(input.value) || 2;
+      val = Math.max(2, Math.min(30, val + delta));
+      input.value = val;
+      handleParticipantsInput();
+    }
+
+    function validateStepper(input, min, max) {
+      let val = parseInt(input.value);
+      if (isNaN(val) || val < min) val = min;
+      if (val > max) val = max;
+      input.value = val;
+      handleParticipantsInput();
+    }
+
+    // --- АЛГОРИТМ ПЕРЕМЕШИВАНИЯ И РАСПРЕДЕЛЕНИЯ ---
+    // Случайное перемешивание Fisher-Yates
+    function shuffleArray(arr) {
+      const result = [...arr];
+      for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+      }
+      return result;
+    }
+
+    function playSound() {
+      try {
+        const sound = document.getElementById('genSound');
+        if (sound) {
+          sound.currentTime = 0;
+          const promise = sound.play();
+          if (promise !== undefined) {
+            promise.catch(() => { /* игнорируем ограничения политик автоплея */ });
+          }
+        }
+      } catch (e) {}
+    }
+
+    function generateGroups() {
+      const namesList = getCleanParticipantsList();
+      const t = translations[currentLang];
+
+      if (namesList.length < 2) {
+        alert(t.emptyInputAlert);
+        return;
+      }
+
+      playSound();
+
+      // Оборачиваем каждого участника в уникальный объект с уникальным id
+      // Это гарантирует, что даже полные тезки будут различимы и не потеряются при перемещении
+      const participants = namesList.map((name, index) => ({
+        id: `p_${Date.now()}_${index}_${Math.random().toString(36).substr(2, 6)}`,
+        name: name
+      }));
+
+      // Перемешиваем список
+      const shuffled = shuffleArray(participants);
+
+      const isByGroups = document.getElementById('modeByGroups').checked;
+      const namingStyle = document.getElementById('namingStyleSelect').value;
+      const namingFn = TEAM_NAMING_PRESETS[namingStyle] || TEAM_NAMING_PRESETS.numbers;
+
+      let groups = [];
+
+      if (isByGroups) {
+        // РЕЖИМ А: По количеству групп
+        let numGroups = parseInt(document.getElementById('numGroupsInput').value) || 4;
+        // Ограничиваем количество групп количеством участников
+        numGroups = Math.max(2, Math.min(numGroups, shuffled.length));
+
+        groups = Array.from({ length: numGroups }, (_, i) => ({
+          id: i + 1,
+          name: namingFn(i, currentLang),
+          colorIdx: i % 8,
+          members: []
+        }));
+
+        // Равномерное распределение методом карусели
+        shuffled.forEach((p, idx) => {
+          groups[idx % numGroups].members.push(p);
+        });
+
+      } else {
+        // РЕЖИМ Б: По числу участников в одной группе
+        let perGroup = parseInt(document.getElementById('numSizeInput').value) || 5;
+        perGroup = Math.max(2, perGroup);
+
+        const totalGroups = Math.ceil(shuffled.length / perGroup);
+
+        for (let i = 0; i < totalGroups; i++) {
+          const slice = shuffled.slice(i * perGroup, (i + 1) * perGroup);
+          groups.push({
+            id: i + 1,
+            name: namingFn(i, currentLang),
+            colorIdx: i % 8,
+            members: slice
+          });
+        }
+      }
+
+      currentGroupsState = groups;
+      renderGroups();
+
+      // Прокрутка к результатам на мобильных
+      const container = document.getElementById('groupsContainer');
+      container.style.display = 'block';
+      if (window.innerWidth < 768) {
+        container.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // --- ОТРИСОВКА КАРТОЧЕК ГРУПП ---
+    function renderGroups() {
+      const container = document.getElementById('groupsContainer');
+      const grid = document.getElementById('groupsGrid');
+      const summaryEl = document.getElementById('resultsSummary');
+      const t = translations[currentLang];
+
+      if (!currentGroupsState || currentGroupsState.length === 0) {
+        container.style.display = 'none';
+        return;
+      }
+
+      container.style.display = 'block';
+
+      // Подсчет общего количества участников
+      let totalMembers = 0;
+      currentGroupsState.forEach(g => { totalMembers += g.members.length; });
+
+      summaryEl.innerText = t.resultsSummary(currentGroupsState.length, totalMembers);
+
+      // Печатные метаданные
+      const now = new Date();
+      const dateStr = now.toLocaleDateString(currentLang === 'kz' ? 'kk-KZ' : (currentLang === 'en' ? 'en-US' : 'ru-RU'), {
+        year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+      document.getElementById('printDocumentTitle').innerText = t.printTitle;
+      document.getElementById('printDocumentMeta').innerText = `${t.resultsSummary(currentGroupsState.length, totalMembers)} | ${dateStr}`;
+
+      grid.innerHTML = '';
+
+      currentGroupsState.forEach((group) => {
+        const card = document.createElement('div');
+        card.className = 'team-card';
+        card.setAttribute('data-color', group.colorIdx);
+        card.setAttribute('data-group-id', group.id);
+
+        // Drag & Drop зоны над группой
+        card.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          card.classList.add('drag-over');
+        });
+
+        card.addEventListener('dragleave', () => {
+          card.classList.remove('drag-over');
+        });
+
+        card.addEventListener('drop', (e) => {
+          e.preventDefault();
+          card.classList.remove('drag-over');
+          if (draggedMemberId && dragSourceGroupId !== null) {
+            moveMemberToGroup(draggedMemberId, dragSourceGroupId, group.id);
+          }
+        });
+
+        // Заголовок карточки
+        const header = document.createElement('div');
+        header.className = 'team-card-header';
+        header.innerHTML = `
+          <h3 class="team-card-title">
+            <i class="fas fa-users"></i> ${escapeHtml(group.name)}
+          </h3>
+          <span class="team-count-badge">
+            ${t.teamMembersCount(group.members.length)}
+          </span>
+        `;
+        card.appendChild(header);
+
+        // Список участников
+        const list = document.createElement('ul');
+        list.className = 'team-members-list';
+
+        group.members.forEach((member, mIdx) => {
+          const item = document.createElement('li');
+          item.className = 'member-item';
+          item.setAttribute('draggable', 'true');
+          item.setAttribute('data-member-id', member.id);
+
+          // Drag события для участника
+          item.addEventListener('dragstart', (e) => {
+            draggedMemberId = member.id;
+            dragSourceGroupId = group.id;
+            item.classList.add('dragging');
+            e.dataTransfer.setData('text/plain', member.id);
+            e.dataTransfer.effectAllowed = 'move';
+          });
+
+          item.addEventListener('dragend', () => {
+            item.classList.remove('dragging');
+            document.querySelectorAll('.team-card').forEach(c => c.classList.remove('drag-over'));
+            draggedMemberId = null;
+            dragSourceGroupId = null;
+          });
+
+          // Информация об участнике
+          const info = document.createElement('div');
+          info.className = 'member-info';
+          info.innerHTML = `
+            <i class="fas fa-grip-vertical member-drag-icon" title="Перетащите мышью"></i>
+            <span class="member-num">${mIdx + 1}.</span>
+            <span class="member-name">${escapeHtml(member.name)}</span>
+          `;
+          item.appendChild(info);
+
+          // Кнопка быстрого перемещения (для планшетов/смартфонов/интерактивных досок)
+          const moveBtn = document.createElement('button');
+          moveBtn.className = 'member-move-btn no-print';
+          moveBtn.type = 'button';
+          moveBtn.title = 'Переместить в другую группу';
+          moveBtn.innerHTML = '<i class="fas fa-exchange-alt"></i>';
+          moveBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showMoveGroupSelector(member, group.id, moveBtn);
+          });
+          item.appendChild(moveBtn);
+
+          list.appendChild(item);
+        });
+
+        card.appendChild(list);
+        grid.appendChild(card);
+      });
+    }
+
+    // --- ПЕРЕМЕЩЕНИЕ УЧАСТНИКА МЕЖДУ ГРУППАМИ ---
+    function moveMemberToGroup(memberId, fromGroupId, toGroupId) {
+      if (fromGroupId === toGroupId) return;
+
+      const fromGroup = currentGroupsState.find(g => g.id === fromGroupId);
+      const toGroup = currentGroupsState.find(g => g.id === toGroupId);
+
+      if (!fromGroup || !toGroup) return;
+
+      const memberIdx = fromGroup.members.findIndex(m => m.id === memberId);
+      if (memberIdx === -1) return;
+
+      // Извлекаем участника ровно один раз
+      const [member] = fromGroup.members.splice(memberIdx, 1);
+      toGroup.members.push(member);
+
+      // Перерисовываем
+      renderGroups();
+
+      const t = translations[currentLang];
+      showToast(t.movedToast(member.name, toGroup.name));
+    }
+
+    // Всплывающее меню перемещения для сенсорных экранов и интерактивных досок
+    function showMoveGroupSelector(member, currentGroupId, triggerBtn) {
+      // Закрываем уже открытые меню
+      const existingMenu = document.getElementById('activeMoveMenu');
+      if (existingMenu) existingMenu.remove();
+
+      const menu = document.createElement('div');
+      menu.id = 'activeMoveMenu';
+      menu.style.cssText = `
+        position: absolute;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        padding: 8px;
+        z-index: 1050;
+        min-width: 180px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      `;
+
+      const t = translations[currentLang];
+      const title = document.createElement('div');
+      title.className = 'small fw-bold text-muted px-2 py-1 border-bottom mb-1';
+      title.innerText = t.moveModalTitle;
+      menu.appendChild(title);
+
+      currentGroupsState.forEach(g => {
+        if (g.id !== currentGroupId) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-sm btn-light text-start py-1 px-2 fw-semibold';
+          btn.innerHTML = `<i class="fas fa-arrow-right text-primary me-1"></i> ${escapeHtml(g.name)}`;
+          btn.addEventListener('click', () => {
+            menu.remove();
+            moveMemberToGroup(member.id, currentGroupId, g.id);
+          });
+          menu.appendChild(btn);
+        }
+      });
+
+      document.body.appendChild(menu);
+
+      // Позиционирование меню возле кнопки
+      const rect = triggerBtn.getBoundingClientRect();
+      const top = window.scrollY + rect.bottom + 5;
+      let left = window.scrollX + rect.left - 120;
+      if (left < 10) left = 10;
+      if (left + 200 > window.innerWidth) left = window.innerWidth - 210;
+
+      menu.style.top = `${top}px`;
+      menu.style.left = `${left}px`;
+
+      // Закрытие по клику вне меню
+      const closeHandler = (e) => {
+        if (!menu.contains(e.target) && e.target !== triggerBtn) {
+          menu.remove();
+          document.removeEventListener('click', closeHandler);
+        }
+      };
+      setTimeout(() => document.addEventListener('click', closeHandler), 10);
+    }
+
+    // --- КОПИРОВАНИЕ В БУФЕР ОБМЕНА ---
+    function copyGroupsToClipboard() {
+      if (!currentGroupsState || currentGroupsState.length === 0) return;
+
+      const lines = [];
+      const t = translations[currentLang];
+
+      currentGroupsState.forEach((g) => {
+        lines.push(`--- ${g.name} (${g.members.length} уч.) ---`);
+        g.members.forEach((m, idx) => {
+          lines.push(`${idx + 1}. ${m.name}`);
+        });
+        lines.push('');
+      });
+
+      const text = lines.join('\n').trim();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(t.copiedToast);
+        }).catch(() => {
+          fallbackCopyText(text);
+        });
+      } else {
+        fallbackCopyText(text);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const t = translations[currentLang];
+        showToast(t.copiedToast);
+      } catch (e) {
+        alert("Не удалось скопировать автоматически. Пожалуйста, выделите и скопируйте текст вручную.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // --- ВСПЛЫВАЮЩИЙ TOAST ---
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('appToast');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.innerText = message;
+      toast.classList.add('show');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // --- БЫСТРЫЙ ЖРЕБИЙ (ОДИНОЧНЫЙ ВЫБОР) ---
+    function toggleSingleFields() {
+      const type = document.getElementById('singleTypeSelect').value;
+      document.getElementById('singleNamesBlock').style.display = type === 'names' ? 'block' : 'none';
+      document.getElementById('singleNumbersBlock').style.display = type === 'numbers' ? 'flex' : 'none';
+    }
+
+    function generateSingleChoice() {
+      playSound();
+      const type = document.getElementById('singleTypeSelect').value;
+      const resultBox = document.getElementById('singleResultBox');
+      const t = translations[currentLang];
+
+      if (type === 'names') {
+        const raw = document.getElementById('singleNamesInput').value;
+        let items = raw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+
+        if (items.length === 0) {
+          // Если список пуст, берем список из вкладки генератора групп, если там есть имена
+          items = getCleanParticipantsList();
+        }
+
+        if (items.length === 0) {
+          alert(t.emptyInputAlert);
+          return;
+        }
+
+        const noRepeat = document.getElementById('singleNoRepeat').checked;
+        if (noRepeat) {
+          const available = items.filter(it => !singleUsedNames.has(it));
+          if (available.length === 0) {
+            alert(t.singleAllUsed);
+            return;
+          }
+          const chosen = available[Math.floor(Math.random() * available.length)];
+          singleUsedNames.add(chosen);
+          resultBox.innerHTML = `<span class="animate__animated animate__zoomIn">${escapeHtml(chosen)}</span>`;
+        } else {
+          const chosen = items[Math.floor(Math.random() * items.length)];
+          resultBox.innerHTML = `<span class="animate__animated animate__zoomIn">${escapeHtml(chosen)}</span>`;
+        }
+
+      } else {
+        let from = parseInt(document.getElementById('singleNumFrom').value);
+        let to = parseInt(document.getElementById('singleNumTo').value);
+        if (isNaN(from)) from = 1;
+        if (isNaN(to)) to = 30;
+        if (from > to) [from, to] = [to, from];
+
+        const chosenNum = Math.floor(Math.random() * (to - from + 1)) + from;
+        resultBox.innerHTML = `<span class="animate__animated animate__zoomIn">${chosenNum}</span>`;
+      }
+    }
+
+    function resetSingleChoice() {
+      document.getElementById('singleNamesInput').value = '';
+      document.getElementById('singleNumFrom').value = 1;
+      document.getElementById('singleNumTo').value = 30;
+      document.getElementById('singleResultBox').innerHTML = `<span class="text-muted fs-5 fw-normal">${translations[currentLang].singlePlaceholder}</span>`;
+      singleUsedNames.clear();
+    }
+
+    // --- ПОЛНОЭКРАННЫЙ РЕЖИМ ---
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // --- ПЕРВОНАЧАЛЬНАЯ ИНИЦИАЛИЗАЦИЯ ---
+    document.addEventListener('DOMContentLoaded', () => {
+      setLanguage('ru');
+      handleParticipantsInput();
+    });
+  </script>
+</body>
+</html>

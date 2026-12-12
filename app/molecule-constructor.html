@@ -1,0 +1,2668 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конструктор молекул онлайн — Интерактивная химия | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивный конструктор молекул для 7-11 классов: сборка веществ из атомов, химические связи, проверка валентности, структуры Льюиса, ионные соединения и тренажёр.">
+  <link rel="canonical" href="https://ustazlab.kz/app/molecule-constructor.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Конструктор молекул онлайн — Интерактивная химия | Ұстаз Лаб">
+  <meta property="og:description" content="Интерактивный конструктор молекул для 7-11 классов: сборка веществ из атомов, химические связи, проверка валентности, структуры Льюиса, ионные соединения и тренажёр.">
+  <meta property="og:url" content="https://ustazlab.kz/app/molecule-constructor.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_molecule-constructor.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Конструктор молекул онлайн — Интерактивная химия | Ұстаз Лаб">
+  <meta name="twitter:description" content="Интерактивный конструктор молекул для 7-11 классов: сборка веществ из атомов, химические связи, проверка валентности и тренажёр.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_molecule-constructor.jpg">
+    <link rel="icon" type="image/svg+xml" href="images/fav-molecule-constructor.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-hover: #3a56d4;
+      --secondary: #3f37c9;
+      --accent: #f72585;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 25px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+      color: white;
+      padding: 1.15rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .badge {
+      background: linear-gradient(135deg, #f72585, #7209b7);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .header-title h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+    .header-title p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+    .lang-switcher {
+      display: flex;
+      background: rgba(255,255,255,0.15);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      backdrop-filter: blur(8px);
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: white;
+      color: #1e1b4b;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+
+    /* Tabs Navigation */
+    .tabs-nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 68px;
+      z-index: 40;
+    }
+    .tabs-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 1rem;
+    }
+    .tabs-container::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 0.85rem 1.15rem;
+      border: none;
+      background: transparent;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      color: var(--primary);
+      background: #f1f5f9;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1rem;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active {
+      display: block;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Constructor Workspace Layout */
+    .constructor-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr 300px;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    /* Common Card */
+    .panel-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 1.15rem;
+    }
+
+    /* Left: Atoms Palette */
+    .atoms-palette h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .elements-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .element-btn {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      user-select: none;
+      position: relative;
+    }
+    .element-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+      z-index: 5;
+    }
+    .element-btn.active {
+      outline: 2px solid var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.3);
+    }
+    .element-btn .el-sym {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .element-btn .el-name {
+      font-size: 0.65rem;
+      font-weight: 600;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 60px;
+    }
+    .element-btn .el-val {
+      font-size: 0.6rem;
+      opacity: 0.75;
+    }
+
+    /* Center: Workspace Area */
+    .workspace-area {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .toolbar-bar {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .tool-btn {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s;
+    }
+    .tool-btn:hover {
+      background: #e2e8f0;
+    }
+    .tool-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 2px 4px rgba(67, 97, 238, 0.3);
+    }
+    .tool-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* SVG Canvas */
+    .svg-canvas-wrapper {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      height: 540px;
+    }
+    #moleculeCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      user-select: none;
+      touch-action: none;
+    }
+
+    /* Canvas hint overlay */
+    .canvas-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.75);
+      color: white;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Right: Info Panel */
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .formula-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+      color: white;
+      border-radius: var(--radius);
+      padding: 1.25rem 1rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .formula-banner .lbl {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .formula-banner .formula-text {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 4px 0;
+      letter-spacing: 1px;
+    }
+    .formula-banner .mol-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .formula-banner .mol-type {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.85rem;
+    }
+    .metric-row:last-child { border-bottom: none; }
+    .metric-row .m-label { color: var(--text-muted); font-weight: 500; }
+    .metric-row .m-val { font-weight: 700; color: var(--text); }
+
+    /* Valence Health List */
+    .valence-list {
+      max-height: 200px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .valence-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.4rem 0.6rem;
+      background: #f8fafc;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+    }
+    .v-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+    .v-badge.valid { background: #dcfce7; color: #166534; }
+    .v-badge.underfilled { background: #fef3c7; color: #92400e; }
+    .v-badge.exceeded { background: #fee2e2; color: #991b1b; }
+    .v-badge.unbonded { background: #f1f5f9; color: #64748b; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #e2e8f0; color: #334155; }
+    .btn-secondary:hover { background: #cbd5e1; }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .molecule-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .molecule-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .card-formula {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    /* Theory Cards */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+    .theory-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .theory-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Interactive Trainer & Quiz Cards */
+    .interactive-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+    .quiz-option {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+    .quiz-option:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+    .quiz-option.correct {
+      background: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #14532d;
+    }
+    .quiz-option.wrong {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d;
+    }
+    .feedback-box {
+      border-radius: 8px;
+      padding: 1rem;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      display: none;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.correct { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .feedback-box.wrong { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* Footer */
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+    /* Print Styles */
+    @media print {
+      header, .tabs-nav, .toolbar-bar, .atoms-palette, .modal-actions, footer, .btn { display: none !important; }
+      body { background: white; color: black; }
+      .constructor-layout { grid-template-columns: 1fr !important; }
+      .svg-canvas-wrapper { border: 1px solid #000; box-shadow: none; height: 500px; }
+      .formula-banner { color: black !important; background: white !important; border: 2px solid #000; }
+    }
+
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container,
+      .app-footer > div {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo-area">
+        <span class="badge">Ұстаз Лаб</span>
+        <div class="header-title">
+          <h1 id="txt-app-title">Конструктор молекул</h1>
+          <p id="txt-app-subtitle">Интерактивное моделирование химических связей и формул</p>
+        </div>
+      </div>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="kz">KZ</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs-nav">
+    <div class="tabs-container">
+      <button class="tab-btn active" data-tab="tab-constructor">
+        <span>🔬</span> <span id="tab-t-constructor">Конструктор</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-gallery">
+        <span>🧪</span> <span id="tab-t-gallery">Галерея молекул</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-ionic">
+        <span>⚡</span> <span id="tab-t-ionic">Ионные соединения</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-lewis">
+        <span>✨</span> <span id="tab-t-lewis">Структуры Льюиса</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-geometry">
+        <span>📐</span> <span id="tab-t-geometry">Геометрия VSEPR</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-theory">
+        <span>📚</span> <span id="tab-t-theory">Теория</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-trainer">
+        <span>🎯</span> <span id="tab-t-trainer">Тренажёр</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-quiz">
+        <span>🏆</span> <span id="tab-t-quiz">Викторина</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- Tab 1: Interactive Constructor -->
+    <div id="tab-constructor" class="tab-pane active">
+      <div class="constructor-layout">
+        
+        <!-- Left: Atoms Palette -->
+        <aside class="panel-card atoms-palette">
+          <h3 id="txt-palette-title">Библиотека атомов</h3>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.5rem;" id="txt-palette-hint">
+            Выберите атом и кликните на поле:
+          </p>
+          <div class="elements-grid" id="elementsPalette">
+            <!-- Rendered by JS -->
+          </div>
+        </aside>
+
+        <!-- Center: Canvas & Toolbars -->
+        <section class="workspace-area">
+          <div class="toolbar-bar">
+            <!-- Mode selection -->
+            <div class="tool-group">
+              <button id="toolSelect" class="tool-btn active" title="Выбор и перемещение атомов">
+                <span>👆</span> <span id="txt-tool-select">Выбор</span>
+              </button>
+              <button id="toolBond1" class="tool-btn" title="Одинарная ковалентная связь (порядок 1)">
+                <span>➖</span> <span id="txt-tool-bond1">Одинарная</span>
+              </button>
+              <button id="toolBond2" class="tool-btn" title="Двойная ковалентная связь (порядок 2)">
+                <span>═</span> <span id="txt-tool-bond2">Двойная</span>
+              </button>
+              <button id="toolBond3" class="tool-btn" title="Тройная ковалентная связь (порядок 3)">
+                <span>≡</span> <span id="txt-tool-bond3">Тройная</span>
+              </button>
+              <button id="toolDelete" class="tool-btn" title="Удалить выбранный атом или связь">
+                <span>🗑️</span> <span id="txt-tool-del">Удалить</span>
+              </button>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="tool-group">
+              <button id="btnUndo" class="tool-btn" title="Отменить последнее действие">↶</button>
+              <button id="btnRedo" class="tool-btn" title="Повторить действие">↷</button>
+              <button id="btnClear" class="tool-btn" title="Очистить рабочее поле">🔄 <span id="txt-tool-clear">Очистить</span></button>
+              <button id="btnExportPng" class="tool-btn" title="Экспорт схемы молекулы в PNG">🖼️ PNG</button>
+              <button id="btnExportJson" class="tool-btn" title="Сохранить структуру в JSON">💾 JSON</button>
+              <label class="tool-btn" style="cursor: pointer;" title="Загрузить молекулу из JSON">
+                📂 <span id="txt-tool-import">Импорт</span>
+                <input type="file" id="importJsonInput" accept=".json" style="display: none;">
+              </label>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Canvas -->
+          <div class="svg-canvas-wrapper">
+            <svg id="moleculeCanvas" viewBox="0 0 900 550">
+              <defs>
+                <pattern id="gridPattern" width="30" height="30" patternUnits="userSpaceOnUse">
+                  <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#f1f5f9" stroke-width="1.5"/>
+                  <circle cx="0" cy="0" r="1.5" fill="#e2e8f0" />
+                </pattern>
+                <filter id="atomShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity="0.18" />
+                </filter>
+              </defs>
+
+              <!-- Grid Background -->
+              <rect width="100%" height="100%" fill="url(#gridPattern)" />
+
+              <!-- Container for Bonds -->
+              <g id="bondsGroup"></g>
+
+              <!-- Active Drawing Bond Line (ghost line while connecting) -->
+              <line id="ghostBondLine" x1="0" y1="0" x2="0" y2="0" stroke="#4361ee" stroke-width="2.5" stroke-dasharray="5,4" style="display: none;" />
+
+              <!-- Container for Atoms -->
+              <g id="atomsGroup"></g>
+            </svg>
+            <div class="canvas-hint" id="canvasHint">
+              Кликните на поле для добавления атома. Соединяйте атомы связями.
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Molecule Live Analytics -->
+        <aside class="panel-card info-panel">
+          <div class="formula-banner">
+            <div class="lbl" id="lbl-formula-title">Химическая формула</div>
+            <div class="formula-text" id="formulaDisplay">—</div>
+            <div class="mol-name" id="substanceName">Молекула пуста</div>
+            <div class="mol-type" id="substanceType">Добавьте атомы на поле</div>
+          </div>
+
+          <div>
+            <h4 style="font-size: 0.9rem; font-weight: 700; margin-bottom: 0.5rem;" id="lbl-metrics-title">Параметры структуры</h4>
+            <div class="metric-row">
+              <span class="m-label" id="lbl-total-atoms">Всего атомов:</span>
+              <span class="m-val" id="metricTotalAtoms">0</span>
+            </div>
+            <div class="metric-row">
+              <span class="m-label" id="lbl-total-bonds">Число связей:</span>
+              <span class="m-val" id="metricTotalBonds">0</span>
+            </div>
+            <div class="metric-row">
+              <span class="m-label" id="lbl-bond-order-sum">Суммарный порядок связей:</span>
+              <span class="m-val" id="metricBondOrderSum">0</span>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="font-size: 0.9rem; font-weight: 700; display: flex; justify-content: space-between;" id="lbl-valence-title">
+              <span>Проверка валентности</span>
+              <span id="valenceOverallStatus" style="font-size: 0.75rem; font-weight: 700; color: var(--success);">OK</span>
+            </h4>
+            <div class="valence-list" id="valenceList">
+              <div style="font-size: 0.8rem; color: var(--text-muted); text-align: center; padding: 1rem 0;" id="txt-no-atoms">
+                Нет добавленных атомов
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: auto;">
+            <button id="btnCopyFormula" class="btn btn-secondary" style="width: 100%;">
+              📋 <span id="txt-copy-formula">Копировать формулу</span>
+            </button>
+            <button id="btnPrintWorksheet" class="btn btn-secondary" style="width: 100%;">
+              🖨️ <span id="txt-print-sheet">Печать листа A4</span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+    <!-- Tab 2: Ready Templates Gallery (15 molecules) -->
+    <div id="tab-gallery" class="tab-pane">
+      <div style="margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 0.35rem;" id="txt-gallery-title">Галерея химических молекул</h2>
+        <p style="color: var(--text-muted);" id="txt-gallery-subtitle">
+          Выберите готовую молекулу для изучения её структуры и мгновенной загрузки в конструктор.
+        </p>
+      </div>
+      <div class="gallery-grid" id="galleryContainer">
+        <!-- 15 templates rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Tab 3: Ionic Compounds Mode -->
+    <div id="tab-ionic" class="tab-pane">
+      <div class="panel-card" style="margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--primary);" id="txt-ionic-head">
+          Ионная связь и кристаллические решётки
+        </h2>
+        <p style="color: var(--text-muted); line-height: 1.6;" id="txt-ionic-desc">
+          В отличие от ковалентных веществ, ионные соединения не образуют отдельных молекул. Они построены из взаимно притягивающихся катионов (+) и анионов (-), формирующих бесконечные кристаллические решётки. Формула ионного вещества — это простейшая формульная единица, подчиняющаяся правилу электронейтральности: суммарный положительный заряд катионов равен суммарному отрицательному заряду анионов.
+        </p>
+      </div>
+
+      <div class="gallery-grid" id="ionicGalleryContainer">
+        <!-- Ionic cards rendered here -->
+      </div>
+    </div>
+
+    <!-- Tab 4: Lewis Structures Mode -->
+    <div id="tab-lewis" class="tab-pane">
+      <div class="panel-card" style="margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--primary);" id="txt-lewis-head">
+          Электронные формулы и структуры Льюиса
+        </h2>
+        <p style="color: var(--text-muted); line-height: 1.6;" id="txt-lewis-desc">
+          Структуры Льюиса отображают валентные электроны элементов в виде точек, общие электронные пары (ковалентные связи) — в виде чёрточек или пар точек, а также неподелённые электронные пары, завершающие устойчивый 8-электронный октет (или 2-электронный дуэт у водорода).
+        </p>
+      </div>
+
+      <div class="gallery-grid" id="lewisGalleryContainer">
+        <!-- Lewis diagrams rendered here -->
+      </div>
+    </div>
+
+    <!-- Tab 5: VSEPR Molecular Geometry -->
+    <div id="tab-geometry" class="tab-pane">
+      <div class="panel-card" style="margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--primary);" id="txt-geom-head">
+          Пространственная геометрия молекул (Модель ОЭПВО / VSEPR)
+        </h2>
+        <p style="color: var(--text-muted); line-height: 1.6;" id="txt-geom-desc">
+          Геометрия молекул определяется отталкиванием связывающих и неподелённых электронных пар вокруг центрального атома. Электронные пары стремятся расположиться в пространстве на максимальном удалении друг от друга.
+        </p>
+      </div>
+
+      <div class="gallery-grid" id="geometryContainer">
+        <!-- VSEPR geometry cards rendered here -->
+      </div>
+    </div>
+
+    <!-- Tab 6: Theory -->
+    <div id="tab-theory" class="tab-pane">
+      <div class="theory-grid">
+        <div class="theory-card">
+          <h3><span>🔗</span> <span id="th-1-title">Ковалентная неполярная связь</span></h3>
+          <p id="th-1-desc">
+            Образуется между атомами одного и того же неметалла с одинаковой электроотрицательностью (H₂, O₂, N₂, Cl₂). Общая электронная пара находится строго посередине между ядрами атомов.
+          </p>
+        </div>
+        <div class="theory-card">
+          <h3><span>🧲</span> <span id="th-2-title">Ковалентная полярная связь</span></h3>
+          <p id="th-2-desc">
+            Образуется между атомами разных неметаллов (H₂O, HCl, NH₃, CO₂). Общая электронная пара смещена к более электроотрицательному атому, вызывая появление частичных зарядов (диполя).
+          </p>
+        </div>
+        <div class="theory-card">
+          <h3><span>⚡</span> <span id="th-3-title">Ионная химическая связь</span></h3>
+          <p id="th-3-desc">
+            Возникает между типичным металлом и неметаллом при большой разности электроотрицательностей (NaCl, MgO, CaCl₂). Электрон практически полностью переходит от металла к неметаллу, образуя разноимённо заряженные ионы.
+          </p>
+        </div>
+        <div class="theory-card">
+          <h3><span>✨</span> <span id="th-4-title">Порядок связи и кратность</span></h3>
+          <p id="th-4-desc">
+            Связи бывают одинарными (1 пара e⁻), двойными (2 пары e⁻, как в O₂ и CO₂) и тройными (3 пары e⁻, как в N₂ и C₂H₂). С ростом кратности связь становится прочнее и короче.
+          </p>
+        </div>
+        <div class="theory-card">
+          <h3><span>🎯</span> <span id="th-5-title">Валентность атомов</span></h3>
+          <p id="th-5-desc">
+            Способность атома образовывать определённое число химических связей. Водород всегда одновалентен (I), кислород в подавляющем большинстве соединений двухвалентен (II), углерод в органических молекулах четырёхвалентен (IV).
+          </p>
+        </div>
+        <div class="theory-card">
+          <h3><span>🌐</span> <span id="th-6-title">Правило октета</span></h3>
+          <p id="th-6-desc">
+            Атомы стремятся приобрести устойчивую электронную конфигурацию ближайшего благородного газа, имеющую 8 внешних электронов (s²p⁶). Водород стремится к 2 электронам (дуэт, как у гелия).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 7: Trainer -->
+    <div id="tab-trainer" class="tab-pane">
+      <div class="interactive-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem;">
+          <div>
+            <h2 style="font-size: 1.35rem; font-weight: 800;" id="txt-trainer-head">Химический молекулярный тренажёр</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);" id="txt-trainer-sub">
+              Практические задания на конструирование молекул, проверку валентности и геометрии
+            </p>
+          </div>
+          <select id="trainerLevel" class="tool-btn" style="padding: 0.5rem 0.85rem;">
+            <option value="basic">Уровень: Базовый</option>
+            <option value="standard" selected>Уровень: Стандартный</option>
+            <option value="advanced">Уровень: Углублённый</option>
+          </select>
+        </div>
+
+        <!-- Scores -->
+        <div style="background: #f8fafc; border-radius: 8px; padding: 0.75rem 1rem; border: 1px solid var(--border); display: flex; justify-content: space-around; font-weight: 700; font-size: 0.9rem; margin-bottom: 1.5rem;">
+          <div><span id="txt-tr-correct">Верно:</span> <span id="trainerScore" style="color: var(--success);">0</span></div>
+          <div><span id="txt-tr-total">Всего:</span> <span id="trainerTotal">0</span></div>
+          <div><span id="txt-tr-acc">Точность:</span> <span id="trainerAccuracy">0%</span></div>
+        </div>
+
+        <!-- Task Question -->
+        <div id="trainerTaskBox">
+          <h3 id="trainerTaskText" style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1.25rem; line-height: 1.4;">
+            Загрузка задания...
+          </h3>
+
+          <div id="trainerOptions" class="quiz-options"></div>
+
+          <!-- If task requires checking the constructor -->
+          <div id="trainerConstructorCheckArea" style="display: none; margin: 1.5rem 0; text-align: center;">
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;" id="txt-build-in-canvas-hint">
+              Соберите молекулу на вкладке «Конструктор» и нажмите «Проверить собранную молекулу»:
+            </p>
+            <div style="display: flex; gap: 0.75rem; justify-content: center;">
+              <button id="btnGoToConstructor" class="btn btn-secondary">
+                🔬 <span id="txt-btn-switch-canvas">Перейти в конструктор</span>
+              </button>
+              <button id="btnCheckCanvasTask" class="btn btn-primary">
+                ✅ <span id="txt-btn-check-canvas">Проверить мою молекулу</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="trainerFeedback" class="feedback-box"></div>
+
+          <div style="display: flex; justify-content: flex-end; margin-top: 1.25rem;">
+            <button id="btnNextTrainer" class="btn btn-primary" style="display: none;">
+              <span id="txt-next-tr">Следующее задание ➔</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 8: Quiz -->
+    <div id="tab-quiz" class="tab-pane">
+      <div class="interactive-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <div>
+            <h2 style="font-size: 1.35rem; font-weight: 800;" id="txt-quiz-head">Викторина по молекулярному строению</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);" id="txt-quiz-sub">15 вопросов на закрепление теории химической связи и формул</p>
+          </div>
+          <div style="font-weight: 700; font-size: 0.95rem; color: var(--primary);" id="quizProgress">
+            Вопрос 1 / 15
+          </div>
+        </div>
+
+        <div id="quizContainer">
+          <h3 id="quizQuestionText" style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1.25rem; line-height: 1.4;">
+            ...
+          </h3>
+          <div id="quizOptions" class="quiz-options"></div>
+          <div id="quizFeedback" class="feedback-box"></div>
+
+          <div style="display: flex; justify-content: flex-end; margin-top: 1.25rem;">
+            <button id="btnNextQuiz" class="btn btn-primary" style="display: none;">
+              <span id="txt-next-q">Следующий вопрос ➔</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Result Screen -->
+        <div id="quizResultScreen" style="display: none; text-align: center; padding: 2rem 0;">
+          <div style="font-size: 3.5rem; margin-bottom: 0.5rem;" id="quizResultEmoji">🎉</div>
+          <h3 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem;" id="quizResultTitle">Отличный результат!</h3>
+          <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1.5rem;" id="quizResultScore">
+            Вы ответили правильно на 15 из 15 вопросов (100%)
+          </p>
+          <button id="btnRestartQuiz" class="btn btn-primary" style="padding: 0.75rem 1.5rem; font-size: 1rem;">
+            🔄 <span id="txt-restart-quiz">Пройти викторину заново</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Конструктор молекул»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script>
+    (function() {
+      // 1. Elements DB
+      const ELEMENTS_DB = {
+        H:  { num: 1,  sym: 'H',  nameRu: 'Водород',  nameKz: 'Сутек',    nameEn: 'Hydrogen',   color: '#ffffff', textColor: '#0f172a', stroke: '#94a3b8', r: 18, valences: [1], valElec: 1 },
+        C:  { num: 6,  sym: 'C',  nameRu: 'Углерод',  nameKz: 'Көміртек',  nameEn: 'Carbon',     color: '#334155', textColor: '#ffffff', stroke: '#1e293b', r: 24, valences: [4, 2], valElec: 4 },
+        N:  { num: 7,  sym: 'N',  nameRu: 'Азот',     nameKz: 'Азот',      nameEn: 'Nitrogen',   color: '#2563eb', textColor: '#ffffff', stroke: '#1d4ed8', r: 23, valences: [3, 4, 5], valElec: 5 },
+        O:  { num: 8,  sym: 'O',  nameRu: 'Кислород', nameKz: 'Оттек',    nameEn: 'Oxygen',     color: '#ef4444', textColor: '#ffffff', stroke: '#b91c1c', r: 22, valences: [2], valElec: 6 },
+        F:  { num: 9,  sym: 'F',  nameRu: 'Фтор',     nameKz: 'Фтор',      nameEn: 'Fluorine',   color: '#10b981', textColor: '#ffffff', stroke: '#047857', r: 20, valences: [1], valElec: 7 },
+        P:  { num: 15, sym: 'P',  nameRu: 'Фосфор',   nameKz: 'Фосфор',    nameEn: 'Phosphorus', color: '#f97316', textColor: '#ffffff', stroke: '#c2410c', r: 25, valences: [3, 5], valElec: 5 },
+        S:  { num: 16, sym: 'S',  nameRu: 'Сера',     nameKz: 'Күкірт',    nameEn: 'Sulfur',     color: '#eab308', textColor: '#0f172a', stroke: '#a16207', r: 25, valences: [2, 4, 6], valElec: 6 },
+        Cl: { num: 17, sym: 'Cl', nameRu: 'Хлор',     nameKz: 'Хлор',      nameEn: 'Chlorine',   color: '#22c55e', textColor: '#ffffff', stroke: '#15803d', r: 24, valences: [1, 3, 5, 7], valElec: 7 },
+        Br: { num: 35, sym: 'Br', nameRu: 'Бром',     nameKz: 'Бром',      nameEn: 'Bromine',    color: '#991b1b', textColor: '#ffffff', stroke: '#7f1d1d', r: 26, valences: [1, 3, 5], valElec: 7 },
+        I:  { num: 53, sym: 'I',  nameRu: 'Иод',      nameKz: 'Иод',       nameEn: 'Iodine',     color: '#7e22ce', textColor: '#ffffff', stroke: '#581c87', r: 28, valences: [1, 3, 5, 7], valElec: 7 },
+        Na: { num: 11, sym: 'Na', nameRu: 'Натрий',   nameKz: 'Натрий',    nameEn: 'Sodium',     color: '#8b5cf6', textColor: '#ffffff', stroke: '#6d28d9', r: 27, valences: [1], valElec: 1 },
+        K:  { num: 19, sym: 'K',  nameRu: 'Калий',    nameKz: 'Калий',     nameEn: 'Potassium',  color: '#a855f7', textColor: '#ffffff', stroke: '#7e22ce', r: 30, valences: [1], valElec: 1 },
+        Mg: { num: 12, sym: 'Mg', nameRu: 'Магний',   nameKz: 'Магний',    nameEn: 'Magnesium',  color: '#06b6d4', textColor: '#ffffff', stroke: '#0891b2', r: 26, valences: [2], valElec: 2 },
+        Ca: { num: 20, sym: 'Ca', nameRu: 'Кальций',  nameKz: 'Кальций',   nameEn: 'Calcium',    color: '#0ea5e9', textColor: '#ffffff', stroke: '#0284c7', r: 29, valences: [2], valElec: 2 },
+        Al: { num: 13, sym: 'Al', nameRu: 'Алюминий', nameKz: 'Алюминий',  nameEn: 'Aluminium',  color: '#94a3b8', textColor: '#0f172a', stroke: '#475569', r: 25, valences: [3], valElec: 3 },
+        Si: { num: 14, sym: 'Si', nameRu: 'Кремний',  nameKz: 'Кремний',   nameEn: 'Silicon',    color: '#ca8a04', textColor: '#ffffff', stroke: '#854d0e', r: 25, valences: [4], valElec: 4 },
+        Fe: { num: 26, sym: 'Fe', nameRu: 'Железо',   nameKz: 'Темір',     nameEn: 'Iron',       color: '#ea580c', textColor: '#ffffff', stroke: '#9a3412', r: 26, valences: [2, 3], valElec: 2 },
+        Cu: { num: 29, sym: 'Cu', nameRu: 'Медь',     nameKz: 'Мыс',       nameEn: 'Copper',     color: '#c2410c', textColor: '#ffffff', stroke: '#7c2d12', r: 25, valences: [1, 2], valElec: 1 },
+        Zn: { num: 30, sym: 'Zn', nameRu: 'Цинк',     nameKz: 'Мырыш',     nameEn: 'Zinc',       color: '#64748b', textColor: '#ffffff', stroke: '#334155', r: 25, valences: [2], valElec: 2 }
+      };
+
+      // 2. Localization Dictionary
+      const I18N = {
+        ru: {
+          appTitle: "Конструктор молекул",
+          appSubtitle: "Интерактивное моделирование химических связей и формул",
+          tConstructor: "Конструктор",
+          tGallery: "Галерея молекул",
+          tIonic: "Ионные соединения",
+          tLewis: "Структуры Льюиса",
+          tGeometry: "Геометрия VSEPR",
+          tTheory: "Теория",
+          tTrainer: "Тренажёр",
+          tQuiz: "Викторина",
+          paletteTitle: "Библиотека атомов",
+          paletteHint: "Выберите элемент и кликните по холсту:",
+          toolSelect: "Выбор",
+          toolBond1: "Одинарная",
+          toolBond2: "Двойная",
+          toolBond3: "Тройная",
+          toolDel: "Удалить",
+          toolClear: "Очистить",
+          toolImport: "Импорт",
+          emptyMolecule: "Молекула пуста",
+          emptyHint: "Добавьте атомы на поле",
+          totalAtoms: "Всего атомов:",
+          totalBonds: "Число связей:",
+          bondOrderSum: "Суммарный порядок связей:",
+          valenceTitle: "Проверка валентности",
+          noAtoms: "Нет добавленных атомов",
+          copyFormula: "Копировать формулу",
+          printSheet: "Печать листа A4",
+          copied: "Скопировано!",
+          loadIntoCanvas: "Загрузить в конструктор",
+          correct: "Верно:",
+          total: "Всего:",
+          accuracy: "Точность:",
+          nextTask: "Следующее задание ➔",
+          nextQ: "Следующий вопрос ➔",
+          restartQuiz: "Пройти викторину заново",
+          validValence: "Соблюдена",
+          underValence: "Не заполнена",
+          exceededValence: "Превышена",
+          unbondedValence: "Без связей",
+          canvasHintSelect: "Кликните для выбора атома или перетащите для перемещения.",
+          canvasHintBond: "Кликните на первый атом, затем на второй для создания связи."
+        },
+        kz: {
+          appTitle: "Молекула құрастырушы",
+          appSubtitle: "Химиялық байланыстар мен формулаларды интерактивті модельдеу",
+          tConstructor: "Құрастырушы",
+          tGallery: "Молекулалар галереясы",
+          tIonic: "Иондық қосылыстар",
+          tLewis: "Льюис құрылымдары",
+          tGeometry: "VSEPR геометриясы",
+          tTheory: "Теория",
+          tTrainer: "Тренажер",
+          tQuiz: "Викторина",
+          paletteTitle: "Атомдар кітапханасы",
+          paletteHint: "Элементті таңдап, алаңға басыңыз:",
+          toolSelect: "Таңдау",
+          toolBond1: "Дара",
+          toolBond2: "Қос",
+          toolBond3: "Үштік",
+          toolDel: "Жою",
+          toolClear: "Тазарту",
+          toolImport: "Импорт",
+          emptyMolecule: "Молекула бос",
+          emptyHint: "Атомдарды алаңға қосыңыз",
+          totalAtoms: "Барлық атомдар:",
+          totalBonds: "Байланыс саны:",
+          bondOrderSum: "Байланыс ретінің қосындысы:",
+          valenceTitle: "Валенттілікті тексеру",
+          noAtoms: "Қосылған атомдар жоқ",
+          copyFormula: "Формуланы көшіру",
+          printSheet: "А4 парағын басу",
+          copied: "Көшірілді!",
+          loadIntoCanvas: "Құрастырушыға жүктеу",
+          correct: "Дұрыс:",
+          total: "Барлығы:",
+          accuracy: "Дәлдік:",
+          nextTask: "Келесі тапсырма ➔",
+          nextQ: "Келесі сұрақ ➔",
+          restartQuiz: "Викторинаны қайта бастау",
+          validValence: "Дұрыс",
+          underValence: "Толмаған",
+          exceededValence: "Артты",
+          unbondedValence: "Байланыссыз",
+          canvasHintSelect: "Атомды таңдау үшін басыңыз немесе сүйреңіз.",
+          canvasHintBond: "Байланыс орнату үшін бірінші, сосын екінші атомды басыңыз."
+        },
+        en: {
+          appTitle: "Molecule Constructor",
+          appSubtitle: "Interactive chemical bonding and molecular structure builder",
+          tConstructor: "Constructor",
+          tGallery: "Molecule Gallery",
+          tIonic: "Ionic Compounds",
+          tLewis: "Lewis Structures",
+          tGeometry: "VSEPR Geometry",
+          tTheory: "Theory",
+          tTrainer: "Trainer",
+          tQuiz: "Quiz",
+          paletteTitle: "Atoms Palette",
+          paletteHint: "Select an element and click on canvas:",
+          toolSelect: "Select",
+          toolBond1: "Single",
+          toolBond2: "Double",
+          toolBond3: "Triple",
+          toolDel: "Delete",
+          toolClear: "Clear",
+          toolImport: "Import",
+          emptyMolecule: "Molecule is empty",
+          emptyHint: "Add atoms to workspace",
+          totalAtoms: "Total atoms:",
+          totalBonds: "Number of bonds:",
+          bondOrderSum: "Total bond order:",
+          valenceTitle: "Valence Check",
+          noAtoms: "No atoms on canvas",
+          copyFormula: "Copy Formula",
+          printSheet: "Print A4 Sheet",
+          copied: "Copied!",
+          loadIntoCanvas: "Load into Constructor",
+          correct: "Correct:",
+          total: "Total:",
+          accuracy: "Accuracy:",
+          nextTask: "Next Task ➔",
+          nextQ: "Next Question ➔",
+          restartQuiz: "Restart Quiz",
+          validValence: "Satisfied",
+          underValence: "Underfilled",
+          exceededValence: "Exceeded",
+          unbondedValence: "Unbonded",
+          canvasHintSelect: "Click to select or drag to move atoms.",
+          canvasHintBond: "Click first atom then second to create a bond."
+        }
+      };
+
+      // 3. Application State
+      const state = {
+        lang: 'ru',
+        tool: 'select', // 'select', 'bond1', 'bond2', 'bond3', 'delete'
+        selectedElement: 'C',
+        selectedAtomId: null,
+        bondStartAtomId: null,
+        atoms: [], // { id, element, x, y }
+        bonds: [], // { id, source, target, order }
+        history: [],
+        historyIndex: -1,
+        trainer: {
+          level: 'standard',
+          score: 0,
+          total: 0,
+          currentTask: null
+        },
+        quiz: {
+          index: 0,
+          score: 0
+        }
+      };
+
+      const STORAGE_KEY = 'ustazlab_molecule_constructor_v1';
+
+      // Load state
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.lang) state.lang = parsed.lang;
+          if (parsed.atoms && Array.isArray(parsed.atoms)) state.atoms = parsed.atoms;
+          if (parsed.bonds && Array.isArray(parsed.bonds)) state.bonds = parsed.bonds;
+        }
+      } catch (e) {}
+
+      function saveStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            lang: state.lang,
+            atoms: state.atoms,
+            bonds: state.bonds
+          }));
+        } catch (e) {}
+      }
+
+      // History stack for Undo / Redo
+      function pushHistory() {
+        // Cut future
+        state.history = state.history.slice(0, state.historyIndex + 1);
+        state.history.push(JSON.stringify({
+          atoms: state.atoms,
+          bonds: state.bonds
+        }));
+        if (state.history.length > 30) state.history.shift();
+        state.historyIndex = state.history.length - 1;
+        updateUndoRedoBtns();
+        saveStorage();
+      }
+
+      function updateUndoRedoBtns() {
+        document.getElementById('btnUndo').disabled = state.historyIndex <= 0;
+        document.getElementById('btnRedo').disabled = state.historyIndex >= state.history.length - 1;
+      }
+
+      // Formula computer
+      function computeFormula(atoms) {
+        if (!atoms || atoms.length === 0) return '';
+        const counts = {};
+        atoms.forEach(a => counts[a.element] = (counts[a.element] || 0) + 1);
+
+        const keys = Object.keys(counts);
+        if (keys.length === 2) {
+          if (counts.H === 2 && counts.O === 1) return 'H2O';
+          if (counts.H === 1 && counts.Cl === 1) return 'HCl';
+          if (counts.N === 1 && counts.H === 3) return 'NH3';
+          if (counts.H === 2 && counts.O === 2) return 'H2O2';
+          if (counts.C === 1 && counts.O === 2) return 'CO2';
+        }
+
+        let parts = [];
+        if (counts.C) {
+          parts.push('C' + (counts.C > 1 ? counts.C : ''));
+          if (counts.H) parts.push('H' + (counts.H > 1 ? counts.H : ''));
+          const others = Object.keys(counts).filter(k => k !== 'C' && k !== 'H').sort();
+          others.forEach(k => parts.push(k + (counts[k] > 1 ? counts[k] : '')));
+        } else {
+          const sorted = Object.keys(counts).sort();
+          sorted.forEach(k => parts.push(k + (counts[k] > 1 ? counts[k] : '')));
+        }
+        return parts.join('');
+      }
+
+      function formatFormulaHtml(f) {
+        if (!f) return '—';
+        return f.replace(/(\d+)/g, '<sub>$1</sub>');
+      }
+
+      // Molecule Recognizer
+      function identifyMolecule(atoms, bonds) {
+        const formula = computeFormula(atoms);
+        const numAtoms = atoms.length;
+        const numBonds = bonds.length;
+
+        if (numAtoms === 0) return null;
+
+        if (formula === 'H2' && numAtoms === 2 && numBonds === 1) {
+          return { id: 'H2', formula: 'H2', nameRu: 'Водород', nameKz: 'Сутек', nameEn: 'Hydrogen', type: 'Простое вещество (газ)' };
+        }
+        if (formula === 'O2' && numAtoms === 2 && numBonds === 1) {
+          return { id: 'O2', formula: 'O2', nameRu: 'Кислород', nameKz: 'Оттек', nameEn: 'Oxygen', type: 'Газ, поддерживающий дыхание и горение' };
+        }
+        if (formula === 'N2' && numAtoms === 2 && numBonds === 1) {
+          return { id: 'N2', formula: 'N2', nameRu: 'Азот', nameKz: 'Азот', nameEn: 'Nitrogen', type: 'Инертный газ с тройной связью' };
+        }
+        if (formula === 'HCl' && numAtoms === 2 && numBonds === 1) {
+          return { id: 'HCl', formula: 'HCl', nameRu: 'Хлороводород', nameKz: 'Хлорсутек', nameEn: 'Hydrogen chloride', type: 'Газ, образует соляную кислоту' };
+        }
+        if (formula === 'H2O' && numAtoms === 3 && numBonds === 2) {
+          return { id: 'H2O', formula: 'H2O', nameRu: 'Вода', nameKz: 'Су', nameEn: 'Water', type: 'Универсальный растворитель, основа жизни' };
+        }
+        if (formula === 'CO2' && numAtoms === 3 && numBonds === 2) {
+          return { id: 'CO2', formula: 'CO2', nameRu: 'Углекислый газ', nameKz: 'Көмірқышқыл газы', nameEn: 'Carbon dioxide', type: 'Линейная молекула O=C=O' };
+        }
+        if (formula === 'NH3' && numAtoms === 4 && numBonds === 3) {
+          return { id: 'NH3', formula: 'NH3', nameRu: 'Аммиак', nameKz: 'Аммиак', nameEn: 'Ammonia', type: 'Газ с резким запахом, пирамидальная форма' };
+        }
+        if (formula === 'CH4' && numAtoms === 5 && numBonds === 4) {
+          return { id: 'CH4', formula: 'CH4', nameRu: 'Метан', nameKz: 'Метан', nameEn: 'Methane', type: 'Простейший углеводород (природный газ)' };
+        }
+        if (formula === 'H2O2' && numAtoms === 4 && numBonds === 3) {
+          return { id: 'H2O2', formula: 'H2O2', nameRu: 'Пероксид водорода', nameKz: 'Сутек пероксиді', nameEn: 'Hydrogen peroxide', type: 'Антисептик и сильный окислитель' };
+        }
+        if (formula === 'C2H6' && numAtoms === 8 && numBonds === 7) {
+          return { id: 'C2H6', formula: 'C2H6', nameRu: 'Этан', nameKz: 'Этан', nameEn: 'Ethane', type: 'Предельный углеводород (алкан)' };
+        }
+        if (formula === 'C2H4' && numAtoms === 6 && numBonds === 5) {
+          return { id: 'C2H4', formula: 'C2H4', nameRu: 'Этилен (этен)', nameKz: 'Этилен (этен)', nameEn: 'Ethylene', type: 'Алкен с двойной связью C=C' };
+        }
+        if (formula === 'C2H2' && numAtoms === 4 && numBonds === 3) {
+          return { id: 'C2H2', formula: 'C2H2', nameRu: 'Ацетилен (этин)', nameKz: 'Ацетилен (этин)', nameEn: 'Acetylene', type: 'Алкин с тройной связью C≡C' };
+        }
+        if (formula === 'CH4O' && numAtoms === 6 && numBonds === 5) {
+          return { id: 'CH3OH', formula: 'CH3OH', nameRu: 'Метанол', nameKz: 'Метанол', nameEn: 'Methanol', type: 'Древесный спирт, растворитель' };
+        }
+        if (formula === 'C2H6O' && numAtoms === 9 && numBonds === 8) {
+          const cAtoms = atoms.filter(a => a.element === 'C');
+          const ccBond = bonds.find(b => (b.source === cAtoms[0].id && b.target === cAtoms[1].id) || (b.source === cAtoms[1].id && b.target === cAtoms[0].id));
+          if (ccBond) {
+            return { id: 'C2H5OH', formula: 'C2H5OH', nameRu: 'Этанол (этиловый спирт)', nameKz: 'Этанол', nameEn: 'Ethanol', type: 'Медицинский спирт, C-C-O скелет' };
+          } else {
+            return { id: 'CH3OCH3', formula: 'C2H6O', nameRu: 'Диметиловый эфир', nameKz: 'Диметил эфирі', nameEn: 'Dimethyl ether', type: 'Изомер этанола, C-O-C структура' };
+          }
+        }
+        if (formula === 'C6H6' && numAtoms === 12 && numBonds === 12) {
+          return { id: 'C6H6', formula: 'C6H6', nameRu: 'Бензол', nameKz: 'Бензол', nameEn: 'Benzene', type: 'Ароматический углеводород, кольцо' };
+        }
+
+        return { id: 'custom', formula, nameRu: 'Пользовательская молекула', nameKz: 'Құрастырылған молекула', nameEn: 'Custom molecule', type: 'Структура: ' + formula };
+      }
+
+      // Check Valence
+      function checkValence(atoms, bonds) {
+        const result = {};
+        atoms.forEach(a => {
+          let orderSum = 0;
+          bonds.forEach(b => {
+            if (b.source === a.id || b.target === a.id) {
+              orderSum += (b.order || 1);
+            }
+          });
+
+          const elDef = ELEMENTS_DB[a.element] || { valences: [1] };
+          const allowed = elDef.valences;
+          const maxVal = Math.max(...allowed);
+          const minVal = Math.min(...allowed);
+
+          let status = 'valid';
+          if (orderSum === 0) status = 'unbonded';
+          else if (orderSum > maxVal) status = 'exceeded';
+          else if (!allowed.includes(orderSum)) {
+            status = orderSum < minVal ? 'underfilled' : 'check';
+          }
+
+          result[a.id] = { orderSum, status, allowed, maxVal };
+        });
+        return result;
+      }
+
+      // SVG Elements rendering
+      const svgCanvas = document.getElementById('moleculeCanvas');
+      const atomsGroup = document.getElementById('atomsGroup');
+      const bondsGroup = document.getElementById('bondsGroup');
+      const ghostBondLine = document.getElementById('ghostBondLine');
+
+      function renderCanvas() {
+        atomsGroup.innerHTML = '';
+        bondsGroup.innerHTML = '';
+
+        const valenceData = checkValence(state.atoms, state.bonds);
+
+        // 1. Render Bonds
+        state.bonds.forEach(b => {
+          const a1 = state.atoms.find(a => a.id === b.source);
+          const a2 = state.atoms.find(a => a.id === b.target);
+          if (!a1 || !a2) return;
+
+          const dx = a2.x - a1.x;
+          const dy = a2.y - a1.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          const ux = dx / dist;
+          const uy = dy / dist;
+          // Perpendicular unit vector
+          const px = -uy;
+          const py = ux;
+
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('class', 'bond-line');
+          g.setAttribute('data-id', b.id);
+          g.style.cursor = 'pointer';
+
+          g.onclick = (e) => {
+            e.stopPropagation();
+            if (state.tool === 'delete') {
+              state.bonds = state.bonds.filter(item => item.id !== b.id);
+              pushHistory();
+              renderCanvas();
+              updateInfo();
+            } else if (state.tool.startsWith('bond')) {
+              // Cycle order
+              const newOrder = state.tool === 'bond1' ? 1 : state.tool === 'bond2' ? 2 : 3;
+              b.order = newOrder;
+              pushHistory();
+              renderCanvas();
+              updateInfo();
+            }
+          };
+
+          const order = b.order || 1;
+          const strokeColor = '#334155';
+          const strokeWidth = 2.5;
+
+          if (order === 1) {
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', a1.x);
+            line.setAttribute('y1', a1.y);
+            line.setAttribute('x2', a2.x);
+            line.setAttribute('y2', a2.y);
+            line.setAttribute('stroke', strokeColor);
+            line.setAttribute('stroke-width', strokeWidth);
+            g.appendChild(line);
+          } else if (order === 2) {
+            const off = 3.5;
+            [-off, off].forEach(o => {
+              const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+              line.setAttribute('x1', a1.x + px * o);
+              line.setAttribute('y1', a1.y + py * o);
+              line.setAttribute('x2', a2.x + px * o);
+              line.setAttribute('y2', a2.y + py * o);
+              line.setAttribute('stroke', strokeColor);
+              line.setAttribute('stroke-width', strokeWidth);
+              g.appendChild(line);
+            });
+          } else if (order === 3) {
+            const off = 5.5;
+            [-off, 0, off].forEach(o => {
+              const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+              line.setAttribute('x1', a1.x + px * o);
+              line.setAttribute('y1', a1.y + py * o);
+              line.setAttribute('x2', a2.x + px * o);
+              line.setAttribute('y2', a2.y + py * o);
+              line.setAttribute('stroke', strokeColor);
+              line.setAttribute('stroke-width', strokeWidth);
+              g.appendChild(line);
+            });
+          }
+
+          // Invisible wider hit area for easy clicking
+          const hit = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          hit.setAttribute('x1', a1.x);
+          hit.setAttribute('y1', a1.y);
+          hit.setAttribute('x2', a2.x);
+          hit.setAttribute('y2', a2.y);
+          hit.setAttribute('stroke', 'transparent');
+          hit.setAttribute('stroke-width', 16);
+          g.appendChild(hit);
+
+          bondsGroup.appendChild(g);
+        });
+
+        // 2. Render Atoms
+        state.atoms.forEach(a => {
+          const elDef = ELEMENTS_DB[a.element] || ELEMENTS_DB.C;
+          const r = elDef.r || 24;
+          const vInfo = valenceData[a.id] || { status: 'valid' };
+
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('class', 'atom-node' + (state.selectedAtomId === a.id ? ' selected' : ''));
+          g.setAttribute('data-id', a.id);
+          g.setAttribute('transform', `translate(${a.x}, ${a.y})`);
+          g.style.cursor = state.tool === 'delete' ? 'no-drop' : 'grab';
+
+          // Circle
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('r', r);
+          circle.setAttribute('fill', elDef.color);
+          circle.setAttribute('stroke', state.selectedAtomId === a.id ? '#4361ee' : elDef.stroke);
+          circle.setAttribute('stroke-width', state.selectedAtomId === a.id ? 3.5 : 1.8);
+          circle.setAttribute('filter', 'url(#atomShadow)');
+          g.appendChild(circle);
+
+          // Element Symbol Text
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.setAttribute('text-anchor', 'middle');
+          text.setAttribute('dominant-baseline', 'central');
+          text.setAttribute('fill', elDef.textColor);
+          text.setAttribute('font-size', r > 22 ? 14 : 12);
+          text.setAttribute('font-weight', 'bold');
+          text.setAttribute('pointer-events', 'none');
+          text.textContent = a.element;
+          g.appendChild(text);
+
+          // Valence health dot badge
+          const statusColors = {
+            valid: '#10b981',
+            underfilled: '#f59e0b',
+            exceeded: '#ef4444',
+            unbonded: '#94a3b8'
+          };
+          const badgeColor = statusColors[vInfo.status] || '#10b981';
+          const badge = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          badge.setAttribute('cx', r * 0.72);
+          badge.setAttribute('cy', -r * 0.72);
+          badge.setAttribute('r', 5);
+          badge.setAttribute('fill', badgeColor);
+          badge.setAttribute('stroke', '#ffffff');
+          badge.setAttribute('stroke-width', 1.2);
+          badge.setAttribute('pointer-events', 'none');
+          g.appendChild(badge);
+
+          // Drag and Interaction Handlers
+          setupAtomInteraction(g, a);
+
+          atomsGroup.appendChild(g);
+        });
+      }
+
+      // Atom interaction: drag & bond connection
+      let isDragging = false;
+      let dragAtom = null;
+      let dragOffset = { x: 0, y: 0 };
+      let dragMoved = false;
+
+      function getSvgPoint(evt) {
+        const pt = svgCanvas.createSVGPoint();
+        if (evt.touches && evt.touches.length > 0) {
+          pt.x = evt.touches[0].clientX;
+          pt.y = evt.touches[0].clientY;
+        } else {
+          pt.x = evt.clientX;
+          pt.y = evt.clientY;
+        }
+        return pt.matrixTransform(svgCanvas.getScreenCTM().inverse());
+      }
+
+      function setupAtomInteraction(groupEl, atom) {
+        const onDown = (e) => {
+          e.stopPropagation();
+          const p = getSvgPoint(e);
+
+          if (state.tool === 'delete') {
+            // Delete atom and connected bonds
+            state.atoms = state.atoms.filter(a => a.id !== atom.id);
+            state.bonds = state.bonds.filter(b => b.source !== atom.id && b.target !== atom.id);
+            if (state.selectedAtomId === atom.id) state.selectedAtomId = null;
+            pushHistory();
+            renderCanvas();
+            updateInfo();
+            return;
+          }
+
+          if (state.tool.startsWith('bond')) {
+            // Connecting mode
+            if (!state.bondStartAtomId) {
+              state.bondStartAtomId = atom.id;
+              ghostBondLine.setAttribute('x1', atom.x);
+              ghostBondLine.setAttribute('y1', atom.y);
+              ghostBondLine.setAttribute('x2', p.x);
+              ghostBondLine.setAttribute('y2', p.y);
+              ghostBondLine.style.display = 'block';
+            } else if (state.bondStartAtomId !== atom.id) {
+              createBond(state.bondStartAtomId, atom.id);
+              state.bondStartAtomId = null;
+              ghostBondLine.style.display = 'none';
+            }
+            return;
+          }
+
+          // Select & Drag mode
+          isDragging = true;
+          dragAtom = atom;
+          dragMoved = false;
+          dragOffset.x = p.x - atom.x;
+          dragOffset.y = p.y - atom.y;
+          state.selectedAtomId = atom.id;
+          groupEl.style.cursor = 'grabbing';
+        };
+
+        groupEl.addEventListener('mousedown', onDown);
+        groupEl.addEventListener('touchstart', onDown, { passive: false });
+      }
+
+      function createBond(sourceId, targetId) {
+        if (sourceId === targetId) return; // Prevent self-bond
+        // Check if bond already exists
+        const existing = state.bonds.find(b => 
+          (b.source === sourceId && b.target === targetId) ||
+          (b.source === targetId && b.target === sourceId)
+        );
+        const order = state.tool === 'bond2' ? 2 : state.tool === 'bond3' ? 3 : 1;
+        if (existing) {
+          // Update order if bond exists
+          existing.order = order;
+        } else {
+          state.bonds.push({
+            id: 'b_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
+            source: sourceId,
+            target: targetId,
+            order: order
+          });
+        }
+        pushHistory();
+        renderCanvas();
+        updateInfo();
+      }
+
+      // Canvas general pointer events
+      svgCanvas.addEventListener('mousedown', (e) => {
+        if (e.target === svgCanvas || e.target.tagName === 'rect') {
+          const p = getSvgPoint(e);
+          if (state.tool === 'select') {
+            // Add selected element atom at point
+            const newAtom = {
+              id: 'a_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
+              element: state.selectedElement,
+              x: Math.round(p.x),
+              y: Math.round(p.y)
+            };
+            state.atoms.push(newAtom);
+            state.selectedAtomId = newAtom.id;
+            pushHistory();
+            renderCanvas();
+            updateInfo();
+          } else if (state.bondStartAtomId) {
+            state.bondStartAtomId = null;
+            ghostBondLine.style.display = 'none';
+          }
+        }
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        const p = getSvgPoint(e);
+        if (isDragging && dragAtom) {
+          dragMoved = true;
+          dragAtom.x = Math.max(30, Math.min(870, p.x - dragOffset.x));
+          dragAtom.y = Math.max(30, Math.min(520, p.y - dragOffset.y));
+          renderCanvas();
+        } else if (state.bondStartAtomId) {
+          ghostBondLine.setAttribute('x2', p.x);
+          ghostBondLine.setAttribute('y2', p.y);
+        }
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDragging) {
+          isDragging = false;
+          dragAtom = null;
+          if (dragMoved) {
+            pushHistory();
+            updateInfo();
+          }
+        }
+      });
+
+      // Touch handlers for mobile
+      svgCanvas.addEventListener('touchmove', (e) => {
+        if (isDragging && dragAtom) {
+          e.preventDefault();
+          const p = getSvgPoint(e);
+          dragAtom.x = Math.max(30, Math.min(870, p.x - dragOffset.x));
+          dragAtom.y = Math.max(30, Math.min(520, p.y - dragOffset.y));
+          renderCanvas();
+        }
+      }, { passive: false });
+
+      svgCanvas.addEventListener('touchend', () => {
+        if (isDragging) {
+          isDragging = false;
+          dragAtom = null;
+          pushHistory();
+          updateInfo();
+        }
+      });
+
+      // Update Analytics Info
+      function updateInfo() {
+        const formula = computeFormula(state.atoms);
+        const formulaDisplay = document.getElementById('formulaDisplay');
+        formulaDisplay.innerHTML = formatFormulaHtml(formula);
+
+        const mol = identifyMolecule(state.atoms, state.bonds);
+        const substanceName = document.getElementById('substanceName');
+        const substanceType = document.getElementById('substanceType');
+
+        if (state.atoms.length === 0) {
+          substanceName.textContent = I18N[state.lang].emptyMolecule;
+          substanceType.textContent = I18N[state.lang].emptyHint;
+        } else if (mol) {
+          substanceName.textContent = state.lang === 'kz' ? mol.nameKz : state.lang === 'en' ? mol.nameEn : mol.nameRu;
+          substanceType.textContent = mol.type;
+        }
+
+        document.getElementById('metricTotalAtoms').textContent = state.atoms.length;
+        document.getElementById('metricTotalBonds').textContent = state.bonds.length;
+        const totalOrder = state.bonds.reduce((acc, b) => acc + (b.order || 1), 0);
+        document.getElementById('metricBondOrderSum').textContent = totalOrder;
+
+        // Valence Breakdown
+        const valenceData = checkValence(state.atoms, state.bonds);
+        const vList = document.getElementById('valenceList');
+        const vOverall = document.getElementById('valenceOverallStatus');
+
+        vList.innerHTML = '';
+        if (state.atoms.length === 0) {
+          vList.innerHTML = `<div style="font-size: 0.8rem; color: var(--text-muted); text-align: center; padding: 1rem 0;">${I18N[state.lang].noAtoms}</div>`;
+          vOverall.textContent = 'OK';
+          vOverall.style.color = 'var(--success)';
+          return;
+        }
+
+        let allValid = true;
+        state.atoms.forEach((a, idx) => {
+          const v = valenceData[a.id];
+          if (v.status !== 'valid') allValid = false;
+
+          const item = document.createElement('div');
+          item.className = 'valence-item';
+
+          let statusText = I18N[state.lang].validValence;
+          if (v.status === 'underfilled') statusText = I18N[state.lang].underValence;
+          else if (v.status === 'exceeded') statusText = I18N[state.lang].exceededValence;
+          else if (v.status === 'unbonded') statusText = I18N[state.lang].unbondedValence;
+
+          item.innerHTML = `
+            <span><strong>${a.element}${idx+1}:</strong> вал. ${v.orderSum} (норма: ${v.allowed.join('/')})</span>
+            <span class="v-badge ${v.status}">${statusText}</span>
+          `;
+          vList.appendChild(item);
+        });
+
+        if (allValid && state.bonds.length > 0) {
+          vOverall.textContent = 'Соблюдена';
+          vOverall.style.color = 'var(--success)';
+        } else {
+          vOverall.textContent = 'Проверить';
+          vOverall.style.color = 'var(--warning)';
+        }
+      }
+
+      // Render Atoms Palette
+      const paletteContainer = document.getElementById('elementsPalette');
+      function renderPalette() {
+        paletteContainer.innerHTML = '';
+        Object.keys(ELEMENTS_DB).forEach(sym => {
+          const el = ELEMENTS_DB[sym];
+          const btn = document.createElement('div');
+          btn.className = 'element-btn' + (state.selectedElement === sym ? ' active' : '');
+          btn.style.background = el.color;
+          btn.style.color = el.textColor;
+          btn.style.borderColor = el.stroke;
+
+          const name = state.lang === 'kz' ? el.nameKz : state.lang === 'en' ? el.nameEn : el.nameRu;
+          btn.innerHTML = `
+            <span class="el-sym">${el.sym}</span>
+            <span class="el-name">${name}</span>
+            <span class="el-val">вал. ${el.valences.join(',')}</span>
+          `;
+
+          btn.onclick = () => {
+            document.querySelectorAll('.element-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.selectedElement = sym;
+          };
+          paletteContainer.appendChild(btn);
+        });
+      }
+
+      // Toolbar interactions
+      const tools = ['toolSelect', 'toolBond1', 'toolBond2', 'toolBond3', 'toolDelete'];
+      tools.forEach(tId => {
+        document.getElementById(tId).addEventListener('click', () => {
+          tools.forEach(id => document.getElementById(id).classList.remove('active'));
+          document.getElementById(tId).classList.add('active');
+          if (tId === 'toolSelect') state.tool = 'select';
+          else if (tId === 'toolBond1') state.tool = 'bond1';
+          else if (tId === 'toolBond2') state.tool = 'bond2';
+          else if (tId === 'toolBond3') state.tool = 'bond3';
+          else if (tId === 'toolDelete') state.tool = 'delete';
+
+          state.bondStartAtomId = null;
+          ghostBondLine.style.display = 'none';
+
+          const hint = document.getElementById('canvasHint');
+          if (state.tool === 'select') hint.textContent = I18N[state.lang].canvasHintSelect;
+          else if (state.tool.startsWith('bond')) hint.textContent = I18N[state.lang].canvasHintBond;
+          else if (state.tool === 'delete') hint.textContent = 'Кликните на атом или связь для удаления.';
+        });
+      });
+
+      // Clear all
+      document.getElementById('btnClear').addEventListener('click', () => {
+        state.atoms = [];
+        state.bonds = [];
+        state.selectedAtomId = null;
+        state.bondStartAtomId = null;
+        ghostBondLine.style.display = 'none';
+        pushHistory();
+        renderCanvas();
+        updateInfo();
+      });
+
+      // Undo / Redo
+      document.getElementById('btnUndo').addEventListener('click', () => {
+        if (state.historyIndex > 0) {
+          state.historyIndex--;
+          const snap = JSON.parse(state.history[state.historyIndex]);
+          state.atoms = snap.atoms;
+          state.bonds = snap.bonds;
+          updateUndoRedoBtns();
+          renderCanvas();
+          updateInfo();
+        }
+      });
+
+      document.getElementById('btnRedo').addEventListener('click', () => {
+        if (state.historyIndex < state.history.length - 1) {
+          state.historyIndex++;
+          const snap = JSON.parse(state.history[state.historyIndex]);
+          state.atoms = snap.atoms;
+          state.bonds = snap.bonds;
+          updateUndoRedoBtns();
+          renderCanvas();
+          updateInfo();
+        }
+      });
+
+      // Export JSON
+      document.getElementById('btnExportJson').addEventListener('click', () => {
+        const data = {
+          version: '1.0',
+          generator: 'Ұстаз Лаб Molecule Constructor',
+          formula: computeFormula(state.atoms),
+          atoms: state.atoms,
+          bonds: state.bonds
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = (computeFormula(state.atoms) || 'molecule') + '.json';
+        a.click();
+      });
+
+      // Import JSON with validation
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (!data || !Array.isArray(data.atoms) || !Array.isArray(data.bonds)) {
+              alert('Ошибка: Неверный формат файла JSON.');
+              return;
+            }
+            // Validate atoms
+            const validAtoms = [];
+            const ids = new Set();
+            for (const a of data.atoms) {
+              if (a.id && !ids.has(a.id) && ELEMENTS_DB[a.element]) {
+                validAtoms.push({
+                  id: String(a.id),
+                  element: String(a.element),
+                  x: Number(a.x) || 450,
+                  y: Number(a.y) || 275
+                });
+                ids.add(a.id);
+              }
+            }
+            // Validate bonds
+            const validBonds = [];
+            const bondPairs = new Set();
+            for (const b of data.bonds) {
+              if (ids.has(b.source) && ids.has(b.target) && b.source !== b.target) {
+                const pairKey = [b.source, b.target].sort().join('--');
+                if (!bondPairs.has(pairKey)) {
+                  bondPairs.add(pairKey);
+                  validBonds.push({
+                    id: String(b.id || 'b_' + Math.random()),
+                    source: String(b.source),
+                    target: String(b.target),
+                    order: [1, 2, 3].includes(b.order) ? b.order : 1
+                  });
+                }
+              }
+            }
+
+            state.atoms = validAtoms;
+            state.bonds = validBonds;
+            pushHistory();
+            renderCanvas();
+            updateInfo();
+          } catch (err) {
+            alert('Ошибка при чтении JSON файла.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Export PNG via Canvas
+      document.getElementById('btnExportPng').addEventListener('click', () => {
+        const svgData = new XMLSerializer().serializeToString(svgCanvas);
+        const canvas = document.createElement('canvas');
+        canvas.width = 1800;
+        canvas.height = 1100;
+        const ctx = canvas.getContext('2d');
+
+        // Draw white background
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const img = new Image();
+        const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          // Branding
+          ctx.fillStyle = '#1e1b4b';
+          ctx.font = 'bold 32px sans-serif';
+          ctx.fillText('Ұстаз Лаб · Конструктор молекул', 50, 70);
+          ctx.font = '28px sans-serif';
+          ctx.fillStyle = '#4361ee';
+          ctx.fillText('Формула: ' + computeFormula(state.atoms), 50, 115);
+
+          const pngUrl = canvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.download = (computeFormula(state.atoms) || 'molecule') + '.png';
+          a.href = pngUrl;
+          a.click();
+          URL.revokeObjectURL(url);
+        };
+        img.src = url;
+      });
+
+      // Copy Formula
+      document.getElementById('btnCopyFormula').addEventListener('click', () => {
+        const f = computeFormula(state.atoms);
+        if (!f) return;
+        navigator.clipboard.writeText(f).then(() => {
+          const btn = document.getElementById('btnCopyFormula');
+          const orig = btn.innerHTML;
+          btn.innerHTML = '✅ ' + I18N[state.lang].copied;
+          setTimeout(() => btn.innerHTML = orig, 1500);
+        });
+      });
+
+      // Print Sheet
+      document.getElementById('btnPrintWorksheet').addEventListener('click', () => {
+        window.print();
+      });
+
+      // 4. Predefined 15 Ready Templates
+      const MOLECULE_TEMPLATES = [
+        {
+          id: 'H2', nameRu: 'Водород', nameKz: 'Сутек', nameEn: 'Hydrogen', formula: 'H2',
+          descRu: 'Простейшая двухатомная молекула с одинарной неполярной ковалентной связью H—H.',
+          descKz: 'Дара ковалентті полюссіз H—H байланысы бар ең қарапайым екі атомды молекула.',
+          descEn: 'Simplest diatomic molecule with a single nonpolar covalent H—H bond.',
+          atoms: [{ id: 'h1', element: 'H', x: 400, y: 275 }, { id: 'h2', element: 'H', x: 500, y: 275 }],
+          bonds: [{ id: 'b1', source: 'h1', target: 'h2', order: 1 }]
+        },
+        {
+          id: 'O2', nameRu: 'Кислород', nameKz: 'Оттек', nameEn: 'Oxygen', formula: 'O2',
+          descRu: 'Двухатомная молекула кислорода с прочной двойной связью O=O.',
+          descKz: 'Берік қос O=O байланысы бар оттектің екі атомды молекуласы.',
+          descEn: 'Diatomic oxygen molecule featuring a strong double O=O bond.',
+          atoms: [{ id: 'o1', element: 'O', x: 400, y: 275 }, { id: 'o2', element: 'O', x: 500, y: 275 }],
+          bonds: [{ id: 'b1', source: 'o1', target: 'o2', order: 2 }]
+        },
+        {
+          id: 'N2', nameRu: 'Азот', nameKz: 'Азот', nameEn: 'Nitrogen', formula: 'N2',
+          descRu: 'Высокопрочная молекула с тройной ковалентной связью N≡N, химически инертна при н.у.',
+          descKz: 'Үштік ковалентті N≡N байланысы бар аса берік молекула.',
+          descEn: 'Extremely stable diatomic molecule bound by a triple N≡N bond.',
+          atoms: [{ id: 'n1', element: 'N', x: 400, y: 275 }, { id: 'n2', element: 'N', x: 500, y: 275 }],
+          bonds: [{ id: 'b1', source: 'n1', target: 'n2', order: 3 }]
+        },
+        {
+          id: 'H2O', nameRu: 'Вода', nameKz: 'Су', nameEn: 'Water', formula: 'H2O',
+          descRu: 'Угловая геометрия (угол 104.5°) из-за двух неподелённых электронных пар кислорода.',
+          descKz: 'Оттектің екі байланыссыз электрондық жұбына байланысты бұрыштық геометрия (104.5°).',
+          descEn: 'Bent molecular shape (104.5° angle) driven by oxygen lone pairs.',
+          atoms: [{ id: 'o', element: 'O', x: 450, y: 240 }, { id: 'h1', element: 'H', x: 380, y: 310 }, { id: 'h2', element: 'H', x: 520, y: 310 }],
+          bonds: [{ id: 'b1', source: 'o', target: 'h1', order: 1 }, { id: 'b2', source: 'o', target: 'h2', order: 1 }]
+        },
+        {
+          id: 'CO2', nameRu: 'Углекислый газ', nameKz: 'Көмірқышқыл газы', nameEn: 'Carbon dioxide', formula: 'CO2',
+          descRu: 'Линейная молекула O=C=O (угол 180°), где углерод образует две двойные связи.',
+          descKz: 'Көміртек екі қос байланыс түзетін сызықтық молекула O=C=O (180°).',
+          descEn: 'Linear geometry (180°) where carbon forms two double bonds.',
+          atoms: [{ id: 'c', element: 'C', x: 450, y: 275 }, { id: 'o1', element: 'O', x: 340, y: 275 }, { id: 'o2', element: 'O', x: 560, y: 275 }],
+          bonds: [{ id: 'b1', source: 'c', target: 'o1', order: 2 }, { id: 'b2', source: 'c', target: 'o2', order: 2 }]
+        },
+        {
+          id: 'CH4', nameRu: 'Метан', nameKz: 'Метан', nameEn: 'Methane', formula: 'CH4',
+          descRu: 'Простейший алкан с четырьмя эквивалентными связями C—H, тетраэдрическая форма.',
+          descKz: 'Төрт C—H байланысы бар ең қарапайым алкан, тетраэдр пішінді.',
+          descEn: 'Simplest alkane with tetrahedral geometry and sp³ hybridization.',
+          atoms: [
+            { id: 'c', element: 'C', x: 450, y: 275 },
+            { id: 'h1', element: 'H', x: 450, y: 185 },
+            { id: 'h2', element: 'H', x: 360, y: 325 },
+            { id: 'h3', element: 'H', x: 450, y: 365 },
+            { id: 'h4', element: 'H', x: 540, y: 325 }
+          ],
+          bonds: [
+            { id: 'b1', source: 'c', target: 'h1', order: 1 },
+            { id: 'b2', source: 'c', target: 'h2', order: 1 },
+            { id: 'b3', source: 'c', target: 'h3', order: 1 },
+            { id: 'b4', source: 'c', target: 'h4', order: 1 }
+          ]
+        },
+        {
+          id: 'NH3', nameRu: 'Аммиак', nameKz: 'Аммиак', nameEn: 'Ammonia', formula: 'NH3',
+          descRu: 'Тригонально-пирамидальная молекула с тремя связями N—H и одной неподелённой парой.',
+          descKz: 'Үш N—H байланысы және бір байланыссыз жұбы бар тригональды пирамида.',
+          descEn: 'Trigonal pyramidal geometry with three N—H bonds and one lone pair.',
+          atoms: [
+            { id: 'n', element: 'N', x: 450, y: 235 },
+            { id: 'h1', element: 'H', x: 375, y: 315 },
+            { id: 'h2', element: 'H', x: 450, y: 335 },
+            { id: 'h3', element: 'H', x: 525, y: 315 }
+          ],
+          bonds: [
+            { id: 'b1', source: 'n', target: 'h1', order: 1 },
+            { id: 'b2', source: 'n', target: 'h2', order: 1 },
+            { id: 'b3', source: 'n', target: 'h3', order: 1 }
+          ]
+        },
+        {
+          id: 'HCl', nameRu: 'Хлороводород', nameKz: 'Хлорсутек', nameEn: 'Hydrogen chloride', formula: 'HCl',
+          descRu: 'Полярная двухатомная молекула H—Cl, при растворении в воде диссоциирует на ионы.',
+          descKz: 'Полярлы екі атомды молекула, суда ерігенде тұз қышқылын түзеді.',
+          descEn: 'Polar diatomic gas with a strong dipole moment H—Cl.',
+          atoms: [{ id: 'h', element: 'H', x: 400, y: 275 }, { id: 'cl', element: 'Cl', x: 500, y: 275 }],
+          bonds: [{ id: 'b1', source: 'h', target: 'cl', order: 1 }]
+        },
+        {
+          id: 'H2O2', nameRu: 'Пероксид водорода', nameKz: 'Сутек пероксиді', nameEn: 'Hydrogen peroxide', formula: 'H2O2',
+          descRu: 'Нелинейная цепочка H—O—O—H с кислородным мостиком, степень окисления O равна -1.',
+          descKz: 'Оттек көпіршесі бар сызықты емес H—O—O—H тізбегі.',
+          descEn: 'Non-planar H—O—O—H chain with a single peroxide O—O bond.',
+          atoms: [
+            { id: 'h1', element: 'H', x: 340, y: 230 },
+            { id: 'o1', element: 'O', x: 400, y: 275 },
+            { id: 'o2', element: 'O', x: 500, y: 275 },
+            { id: 'h2', element: 'H', x: 560, y: 320 }
+          ],
+          bonds: [
+            { id: 'b1', source: 'h1', target: 'o1', order: 1 },
+            { id: 'b2', source: 'o1', target: 'o2', order: 1 },
+            { id: 'b3', source: 'o2', target: 'h2', order: 1 }
+          ]
+        },
+        {
+          id: 'C2H6', nameRu: 'Этан', nameKz: 'Этан', nameEn: 'Ethane', formula: 'C2H6',
+          descRu: 'Предельный углеводород: одинарная связь C—C окружена шестью атомами водорода.',
+          descKz: 'Қаныққан көмірсутек: дара C—C байланысы алты сутекпен қоршалған.',
+          descEn: 'Saturated alkane with a single C—C bond surrounded by 6 hydrogens.',
+          atoms: [
+            { id: 'c1', element: 'C', x: 400, y: 275 }, { id: 'c2', element: 'C', x: 500, y: 275 },
+            { id: 'h1', element: 'H', x: 340, y: 220 }, { id: 'h2', element: 'H', x: 330, y: 275 }, { id: 'h3', element: 'H', x: 340, y: 330 },
+            { id: 'h4', element: 'H', x: 560, y: 220 }, { id: 'h5', element: 'H', x: 570, y: 275 }, { id: 'h6', element: 'H', x: 560, y: 330 }
+          ],
+          bonds: [
+            { id: 'b1', source: 'c1', target: 'c2', order: 1 },
+            { id: 'b2', source: 'c1', target: 'h1', order: 1 }, { id: 'b3', source: 'c1', target: 'h2', order: 1 }, { id: 'b4', source: 'c1', target: 'h3', order: 1 },
+            { id: 'b5', source: 'c2', target: 'h4', order: 1 }, { id: 'b6', source: 'c2', target: 'h5', order: 1 }, { id: 'b7', source: 'c2', target: 'h6', order: 1 }
+          ]
+        },
+        {
+          id: 'C2H4', nameRu: 'Этилен', nameKz: 'Этилен', nameEn: 'Ethylene', formula: 'C2H4',
+          descRu: 'Непредельный алкен с плоской геометрией и прочной двойной связью C=C.',
+          descKz: 'Қос C=C байланысы бар қанықпаған алкен, жазық пішінді.',
+          descEn: 'Planar alkene with a central double C=C bond (sp² hybridized).',
+          atoms: [
+            { id: 'c1', element: 'C', x: 400, y: 275 }, { id: 'c2', element: 'C', x: 500, y: 275 },
+            { id: 'h1', element: 'H', x: 335, y: 215 }, { id: 'h2', element: 'H', x: 335, y: 335 },
+            { id: 'h3', element: 'H', x: 565, y: 215 }, { id: 'h4', element: 'H', x: 565, y: 335 }
+          ],
+          bonds: [
+            { id: 'b1', source: 'c1', target: 'c2', order: 2 },
+            { id: 'b2', source: 'c1', target: 'h1', order: 1 }, { id: 'b3', source: 'c1', target: 'h2', order: 1 },
+            { id: 'b4', source: 'c2', target: 'h3', order: 1 }, { id: 'b5', source: 'c2', target: 'h4', order: 1 }
+          ]
+        },
+        {
+          id: 'C2H2', nameRu: 'Ацетилен', nameKz: 'Ацетилен', nameEn: 'Acetylene', formula: 'C2H2',
+          descRu: 'Линейный алкин с высокой реакционной способностью и тройной связью C≡C.',
+          descKz: 'Үштік C≡C байланысы бар сызықтық алкин.',
+          descEn: 'Linear alkyne featuring a high-energy triple C≡C bond (sp hybridized).',
+          atoms: [
+            { id: 'c1', element: 'C', x: 410, y: 275 }, { id: 'c2', element: 'C', x: 490, y: 275 },
+            { id: 'h1', element: 'H', x: 320, y: 275 }, { id: 'h2', element: 'H', x: 580, y: 275 }
+          ],
+          bonds: [
+            { id: 'b1', source: 'c1', target: 'c2', order: 3 },
+            { id: 'b2', source: 'c1', target: 'h1', order: 1 },
+            { id: 'b3', source: 'c2', target: 'h2', order: 1 }
+          ]
+        },
+        {
+          id: 'CH3OH', nameRu: 'Метанол', nameKz: 'Метанол', nameEn: 'Methanol', formula: 'CH3OH',
+          descRu: 'Простейший одноатомный спирт с гидроксильной группой —OH.',
+          descKz: 'Гидроксил тобы —OH бар ең қарапайым бір атомды спирт.',
+          descEn: 'Simplest alcohol with a methyl group bound to a hydroxyl group.',
+          atoms: [
+            { id: 'c', element: 'C', x: 390, y: 275 }, { id: 'o', element: 'O', x: 490, y: 275 },
+            { id: 'h1', element: 'H', x: 330, y: 275 }, { id: 'h2', element: 'H', x: 390, y: 200 },
+            { id: 'h3', element: 'H', x: 390, y: 350 }, { id: 'ho', element: 'H', x: 550, y: 320 }
+          ],
+          bonds: [
+            { id: 'b1', source: 'c', target: 'o', order: 1 },
+            { id: 'b2', source: 'c', target: 'h1', order: 1 }, { id: 'b3', source: 'c', target: 'h2', order: 1 },
+            { id: 'b4', source: 'c', target: 'h3', order: 1 }, { id: 'b5', source: 'o', target: 'ho', order: 1 }
+          ]
+        },
+        {
+          id: 'C2H5OH', nameRu: 'Этанол', nameKz: 'Этанол', nameEn: 'Ethanol', formula: 'C2H5OH',
+          descRu: 'Этиловый спирт: углеродная цепь C—C связана с функциональной спиртовой группой —OH.',
+          descKz: 'Этильді спирт: функционалды —OH тобы бар көміртек тізбегі.',
+          descEn: 'Drinking and medical alcohol with a two-carbon chain and —OH group.',
+          atoms: [
+            { id: 'c1', element: 'C', x: 340, y: 275 }, { id: 'c2', element: 'C', x: 430, y: 275 }, { id: 'o', element: 'O', x: 520, y: 275 },
+            { id: 'h1', element: 'H', x: 280, y: 275 }, { id: 'h2', element: 'H', x: 340, y: 205 }, { id: 'h3', element: 'H', x: 340, y: 345 },
+            { id: 'h4', element: 'H', x: 430, y: 205 }, { id: 'h5', element: 'H', x: 430, y: 345 }, { id: 'ho', element: 'H', x: 580, y: 320 }
+          ],
+          bonds: [
+            { id: 'b1', source: 'c1', target: 'c2', order: 1 }, { id: 'b2', source: 'c2', target: 'o', order: 1 },
+            { id: 'b3', source: 'c1', target: 'h1', order: 1 }, { id: 'b4', source: 'c1', target: 'h2', order: 1 }, { id: 'b5', source: 'c1', target: 'h3', order: 1 },
+            { id: 'b6', source: 'c2', target: 'h4', order: 1 }, { id: 'b7', source: 'c2', target: 'h5', order: 1 },
+            { id: 'b8', source: 'o', target: 'ho', order: 1 }
+          ]
+        },
+        {
+          id: 'C6H6', nameRu: 'Бензол', nameKz: 'Бензол', nameEn: 'Benzene', formula: 'C6H6',
+          descRu: 'Ароматический углеводород: шестичленное углеродное кольцо с делокализованной π-системой.',
+          descKz: 'Ароматты көмірсутек: тұйық алты мүшелі сақиналы құрылым.',
+          descEn: 'Aromatic hydrocarbon ring with conjugated alternating double bonds.',
+          atoms: (function() {
+            const list = [];
+            for (let i = 0; i < 6; i++) {
+              const ang = (i * Math.PI / 3) - Math.PI / 6;
+              list.push({ id: 'c' + i, element: 'C', x: Math.round(450 + 80 * Math.cos(ang)), y: Math.round(275 + 80 * Math.sin(ang)) });
+              list.push({ id: 'h' + i, element: 'H', x: Math.round(450 + 135 * Math.cos(ang)), y: Math.round(275 + 135 * Math.sin(ang)) });
+            }
+            return list;
+          })(),
+          bonds: [
+            { id: 'b0', source: 'c0', target: 'c1', order: 2 },
+            { id: 'b1', source: 'c1', target: 'c2', order: 1 },
+            { id: 'b2', source: 'c2', target: 'c3', order: 2 },
+            { id: 'b3', source: 'c3', target: 'c4', order: 1 },
+            { id: 'b4', source: 'c4', target: 'c5', order: 2 },
+            { id: 'b5', source: 'c5', target: 'c0', order: 1 },
+            { id: 'bh0', source: 'c0', target: 'h0', order: 1 },
+            { id: 'bh1', source: 'c1', target: 'h1', order: 1 },
+            { id: 'bh2', source: 'c2', target: 'h2', order: 1 },
+            { id: 'bh3', source: 'c3', target: 'h3', order: 1 },
+            { id: 'bh4', source: 'c4', target: 'h4', order: 1 },
+            { id: 'bh5', source: 'c5', target: 'h5', order: 1 }
+          ]
+        }
+      ];
+
+      function renderGallery() {
+        const container = document.getElementById('galleryContainer');
+        container.innerHTML = '';
+        MOLECULE_TEMPLATES.forEach(tpl => {
+          const card = document.createElement('div');
+          card.className = 'molecule-card';
+          const name = state.lang === 'kz' ? tpl.nameKz : state.lang === 'en' ? tpl.nameEn : tpl.nameRu;
+          const desc = state.lang === 'kz' ? tpl.descKz : state.lang === 'en' ? tpl.descEn : tpl.descRu;
+
+          card.innerHTML = `
+            <div>
+              <div class="card-formula">${formatFormulaHtml(tpl.formula)}</div>
+              <div class="card-title">${name}</div>
+              <div class="card-desc">${desc}</div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;">
+              📥 ${I18N[state.lang].loadIntoCanvas}
+            </button>
+          `;
+
+          card.querySelector('button').onclick = () => {
+            state.atoms = JSON.parse(JSON.stringify(tpl.atoms));
+            state.bonds = JSON.parse(JSON.stringify(tpl.bonds));
+            pushHistory();
+            renderCanvas();
+            updateInfo();
+            // Switch to constructor tab
+            document.querySelector('[data-tab="tab-constructor"]').click();
+          };
+
+          container.appendChild(card);
+        });
+      }
+
+      // 5. Ionic Compounds
+      const IONIC_COMPOUNDS = [
+        { formula: 'NaCl', nameRu: 'Хлорид натрия (поваренная соль)', nameKz: 'Натрий хлориді (ас тұзы)', nameEn: 'Sodium chloride (table salt)', cation: 'Na⁺', cQ: 1, cCount: 1, anion: 'Cl⁻', aQ: -1, aCount: 1, descRu: 'Катион Na⁺ отдаёт 1 электрон аниону Cl⁻. Ионная кристаллическая решётка типа каменной соли.' },
+        { formula: 'KCl', nameRu: 'Хлорид калия (сильвин)', nameKz: 'Калий хлориді', nameEn: 'Potassium chloride', cation: 'K⁺', cQ: 1, cCount: 1, anion: 'Cl⁻', aQ: -1, aCount: 1, descRu: 'Важнейшее минеральное калийное удобрение. Соотношение ионов 1:1, нулевой суммарный заряд.' },
+        { formula: 'MgO', nameRu: 'Оксид магния (жжёная магнезия)', nameKz: 'Магний оксиді', nameEn: 'Magnesium oxide', cation: 'Mg²⁺', cQ: 2, cCount: 1, anion: 'O²⁻', aQ: -2, aCount: 1, descRu: 'Высокопрочная связь между двухзарядными ионами Mg²⁺ и O²⁻ (t плавления 2825 °C!).' },
+        { formula: 'CaCl2', nameRu: 'Хлорид кальция', nameKz: 'Кальций хлориді', nameEn: 'Calcium chloride', cation: 'Ca²⁺', cQ: 2, cCount: 1, anion: 'Cl⁻', aQ: -1, aCount: 2, descRu: 'На 1 двухзарядный катион Ca²⁺ приходятся 2 однозарядных хлорид-аниона: (+2) + 2×(-1) = 0.' },
+        { formula: 'Na2O', nameRu: 'Оксид натрия', nameKz: 'Натрий оксиді', nameEn: 'Sodium oxide', cation: 'Na⁺', cQ: 1, cCount: 2, anion: 'O²⁻', aQ: -2, aCount: 1, descRu: 'Для компенсации заряда оксид-иона O²⁻ требуются два катиона Na⁺: 2×(+1) + (-2) = 0.' },
+        { formula: 'MgCl2', nameRu: 'Хлорид магния (бишофит)', nameKz: 'Магний хлориді', nameEn: 'Magnesium chloride', cation: 'Mg²⁺', cQ: 2, cCount: 1, anion: 'Cl⁻', aQ: -1, aCount: 2, descRu: 'Ионное вещество, сырьё для получения металлического магния электролизом расплава.' }
+      ];
+
+      function renderIonic() {
+        const container = document.getElementById('ionicGalleryContainer');
+        container.innerHTML = '';
+        IONIC_COMPOUNDS.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'molecule-card';
+          const name = state.lang === 'kz' ? item.nameKz : state.lang === 'en' ? item.nameEn : item.nameRu;
+          card.innerHTML = `
+            <div>
+              <div class="card-formula">${formatFormulaHtml(item.formula)}</div>
+              <div class="card-title">${name}</div>
+              <div style="background: #f8fafc; border-radius: 8px; padding: 0.75rem; border: 1px dashed var(--border); margin: 0.5rem 0;">
+                <div style="font-weight: 700; color: #1e1b4b; font-size: 0.9rem;">
+                  Катион: <span style="color: var(--primary);">${item.cCount > 1 ? item.cCount : ''}${item.cation}</span> &nbsp;|&nbsp; 
+                  Анион: <span style="color: var(--danger);">${item.aCount > 1 ? item.aCount : ''}${item.anion}</span>
+                </div>
+                <div style="font-size: 0.8rem; color: var(--success); font-weight: 600; margin-top: 4px;">
+                  Электронейтральность: ${item.cCount}×(${item.cQ > 0 ? '+'+item.cQ : item.cQ}) + ${item.aCount}×(${item.aQ}) = 0
+                </div>
+              </div>
+              <div class="card-desc">${item.descRu}</div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      // 6. Lewis Structures
+      const LEWIS_DATA = [
+        { formula: 'H2', name: 'Водород', pairs: '1 общая пара e⁻ (H:H), 0 неподелённых пар', duet: 'Выполняется правило дуэта (2 электрона у каждого H).' },
+        { formula: 'HCl', name: 'Хлороводород', pairs: '1 общая пара e⁻ (H:Cl), 3 неподелённые пары у хлора', duet: 'У хлора завершён 8-электронный окнет.' },
+        { formula: 'H2O', name: 'Вода', pairs: '2 общие пары e⁻ (2 связи O—H), 2 неподелённые пары у кислорода', duet: 'У кислорода 8 электронов: 4 связывающих + 4 неподелённых.' },
+        { formula: 'NH3', name: 'Аммиак', pairs: '3 общие пары e⁻ (3 связи N—H), 1 неподелённая пара у азота', duet: 'Неподелённая пара обуславливает свойства основания Льюиса.' },
+        { formula: 'CH4', name: 'Метан', pairs: '4 общие пары e⁻ (4 связи C—H), 0 неподелённых пар', duet: 'Идеальный завершённый октет углерода.' },
+        { formula: 'CO2', name: 'Углекислый газ', pairs: '4 общие пары (две двойные связи O::C::O), по 2 неподелённые пары у каждого O', duet: 'Все три атома имеют завершённый октет.' },
+        { formula: 'O2', name: 'Кислород', pairs: 'Двойная связь (O::O), по 2 неподелённые пары у каждого атома', duet: 'В упрощённой структуре Льюиса у каждого O по 8 e⁻.' },
+        { formula: 'N2', name: 'Азот', pairs: 'Тройная связь (:N:::N:), по 1 неподелённой паре на каждом атоме азота', duet: 'Исключительно прочная структура.' }
+      ];
+
+      function renderLewis() {
+        const container = document.getElementById('lewisGalleryContainer');
+        container.innerHTML = '';
+        LEWIS_DATA.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'molecule-card';
+          card.innerHTML = `
+            <div>
+              <div class="card-formula">${formatFormulaHtml(item.formula)}</div>
+              <div class="card-title">${item.name}</div>
+              <div style="font-size: 0.85rem; font-weight: 600; color: #1e1b4b; margin: 0.5rem 0;">
+                ${item.pairs}
+              </div>
+              <div class="card-desc">${item.duet}</div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      // 7. VSEPR Geometries
+      const GEOMETRY_DATA = [
+        { type: 'Линейная (Linear)', angle: '180°', ex: 'CO₂, BeCl₂, C₂H₂', desc: 'Центральный атом окружён 2 электронными областями, расположенными строго противоположно.' },
+        { type: 'Угловая (Bent)', angle: '104.5° (H₂O) / 120° (SO₂)', ex: 'H₂O, H₂S, SO₂', desc: 'Наличие неподелённых электронных пар отталкивает связывающие пары и уменьшает валентный угол.' },
+        { type: 'Тригональная плоская (Trigonal planar)', angle: '120°', ex: 'BF₃, SO₃, C₂H₄ (углерод)', desc: '3 электронные пары направлены к вершинам правильного треугольника в одной плоскости.' },
+        { type: 'Тетраэдрическая (Tetrahedral)', angle: '109.5°', ex: 'CH₄, CCl₄, SiH₄', desc: '4 одинарные связи направлены к вершинам правильного тетраэдра в трёхмерном пространстве.' },
+        { type: 'Тригонально-пирамидальная', angle: '107°', ex: 'NH₃, PCl₃', desc: '3 связи и 1 неподелённая пара образуют пирамиду с атомом азота или фосфора на вершине.' }
+      ];
+
+      function renderGeometry() {
+        const container = document.getElementById('geometryContainer');
+        container.innerHTML = '';
+        GEOMETRY_DATA.forEach(g => {
+          const card = document.createElement('div');
+          card.className = 'molecule-card';
+          card.innerHTML = `
+            <div>
+              <div class="card-formula" style="font-size: 1.25rem;">${g.type}</div>
+              <div style="font-size: 1rem; font-weight: 800; color: var(--accent); margin: 0.25rem 0;">
+                Угол связей: ${g.angle}
+              </div>
+              <div style="font-size: 0.85rem; font-weight: 600; color: #1e1b4b; margin: 0.35rem 0;">
+                Примеры: ${g.ex}
+              </div>
+              <div class="card-desc">${g.desc}</div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      // 8. Practice Trainer (12 task types with constructor integration)
+      const TRAINER_TASKS = [
+        { id: 't_h2o', type: 'build', formula: 'H2O', text: 'Соберите молекулу воды (H₂O) на рабочей области конструктора.', exp: 'Вода состоит из 1 атома кислорода и 2 атомов водорода с двумя одинарными связями.' },
+        { id: 't_co2', type: 'build', formula: 'CO2', text: 'Соберите молекулу углекислого газа (CO₂) с двойными связями.', exp: 'Углекислый газ содержит атом C и 2 атома O, соединённых двумя двойными связями O=C=O.' },
+        { id: 't_ch4', type: 'build', formula: 'CH4', text: 'Соберите простейший углеводород метан (CH₄).', exp: 'Метан состоит из 1 атома углерода и 4 атомов водорода, образующих 4 одинарные связи.' },
+        { id: 't_nh3', type: 'build', formula: 'NH3', text: 'Соберите молекулу аммиака (NH₃).', exp: 'Аммиак содержит трёхвалентный азот и три атома водорода.' },
+        { id: 't_o2', type: 'build', formula: 'O2', text: 'Соберите молекулу кислорода (O₂) с двойной связью.', exp: 'Молекула O₂ состоит из двух атомов кислорода с двойной связью O=O.' },
+        { id: 't_choice_c_val', type: 'choice', text: 'Какова валентность атома углерода в подавляющем большинстве органических молекул (метан, этан)?', opts: ['I', 'II', 'IV', 'VI'], correct: 2, exp: 'В органических соединениях углерод всегда четырёхвалентен (образует 4 связи).' },
+        { id: 't_choice_water_angle', type: 'choice', text: 'Какова пространственная форма молекулы воды (H₂O)?', opts: ['Линейная', 'Угловая (104.5°)', 'Тетраэдрическая', 'Тригональная пирамида'], correct: 1, exp: 'Из-за отталкивания двух неподелённых пар кислорода молекула воды имеет угловую форму.' },
+        { id: 't_choice_triple', type: 'choice', text: 'В какой из перечисленных молекул между атомами существует тройная ковалентная связь?', opts: ['H₂O', 'CO₂', 'N₂ (азот)', 'CH₄'], correct: 2, exp: 'В молекуле азота N₂ атомы соединены сверхпрочной тройной связью N≡N.' },
+        { id: 't_choice_ionic', type: 'choice', text: 'Какое из веществ является соединением с ионной химической связью?', opts: ['H₂O', 'NaCl (хлорид натрия)', 'CH₄', 'O₂'], correct: 1, exp: 'NaCl образован типичным металлом натрием (Na⁺) и неметаллом хлором (Cl⁻).' },
+        { id: 't_choice_electroneg', type: 'choice', text: 'К какому атому смещена общая электронная пара в молекуле хлороводорода HCl?', opts: ['К атому водорода H', 'К атому хлора Cl', 'Находится строго посередине', 'Не образуется'], correct: 1, exp: 'Хлор обладает значительно более высокой электроотрицательностью (3.16 против 2.20 у H).' },
+        { id: 't_choice_duet', type: 'choice', text: 'Сколько электронов необходимо атому водорода для завершения устойчивой внешней оболочки?', opts: ['1', '2 (правило дуэта)', '8 (правило октета)', '4'], correct: 1, exp: 'Водороду требуется 2 электрона (1s²), завершающих оболочку как у гелия.' },
+        { id: 't_choice_c2h4', type: 'choice', text: 'Сколько связей и какого типа существует между атомами углерода в этилене (C₂H₄)?', opts: ['Одна одинарная', 'Одна двойная', 'Одна тройная', 'Связи нет'], correct: 1, exp: 'В молекуле этилена H₂C=CH₂ углероды соединены двойной связью.' }
+      ];
+
+      const trainerTaskText = document.getElementById('trainerTaskText');
+      const trainerOptions = document.getElementById('trainerOptions');
+      const trainerCheckArea = document.getElementById('trainerConstructorCheckArea');
+      const trainerFeedback = document.getElementById('trainerFeedback');
+      const btnNextTrainer = document.getElementById('btnNextTrainer');
+
+      function generateTrainerTask() {
+        btnNextTrainer.style.display = 'none';
+        trainerFeedback.className = 'feedback-box';
+        trainerFeedback.textContent = '';
+        trainerOptions.innerHTML = '';
+
+        const task = TRAINER_TASKS[Math.floor(Math.random() * TRAINER_TASKS.length)];
+        state.trainer.currentTask = task;
+        trainerTaskText.textContent = task.text;
+
+        if (task.type === 'build') {
+          trainerCheckArea.style.display = 'block';
+          trainerOptions.style.display = 'none';
+        } else {
+          trainerCheckArea.style.display = 'none';
+          trainerOptions.style.display = 'grid';
+
+          task.opts.forEach((optText, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-option';
+            btn.textContent = optText;
+            btn.onclick = () => {
+              const isCorrect = idx === task.correct;
+              state.trainer.total++;
+              if (isCorrect) state.trainer.score++;
+              updateTrainerStats();
+
+              document.querySelectorAll('#trainerOptions .quiz-option').forEach((b, bIdx) => {
+                b.style.pointerEvents = 'none';
+                if (bIdx === task.correct) b.classList.add('correct');
+                else if (bIdx === idx && !isCorrect) b.classList.add('wrong');
+              });
+
+              trainerFeedback.className = 'feedback-box show ' + (isCorrect ? 'correct' : 'wrong');
+              trainerFeedback.innerHTML = (isCorrect ? '✅ <strong>Верно!</strong> ' : '❌ <strong>Неверно!</strong> ') + task.exp;
+              btnNextTrainer.style.display = 'inline-flex';
+            };
+            trainerOptions.appendChild(btn);
+          });
+        }
+      }
+
+      function updateTrainerStats() {
+        document.getElementById('trainerScore').textContent = state.trainer.score;
+        document.getElementById('trainerTotal').textContent = state.trainer.total;
+        document.getElementById('trainerAccuracy').textContent = state.trainer.total > 0 ?
+          Math.round((state.trainer.score / state.trainer.total) * 100) + '%' : '0%';
+      }
+
+      document.getElementById('btnGoToConstructor').addEventListener('click', () => {
+        document.querySelector('[data-tab="tab-constructor"]').click();
+      });
+
+      document.getElementById('btnCheckCanvasTask').addEventListener('click', () => {
+        const task = state.trainer.currentTask;
+        if (!task || task.type !== 'build') return;
+
+        const currentFormula = computeFormula(state.atoms);
+        const currentMol = identifyMolecule(state.atoms, state.bonds);
+        const vData = checkValence(state.atoms, state.bonds);
+        const allValencesOk = state.atoms.length > 0 && state.atoms.every(a => vData[a.id] && vData[a.id].status === 'valid');
+
+        state.trainer.total++;
+        const isCorrect = (currentFormula === task.formula && allValencesOk);
+        if (isCorrect) state.trainer.score++;
+        updateTrainerStats();
+
+        trainerFeedback.className = 'feedback-box show ' + (isCorrect ? 'correct' : 'wrong');
+        if (isCorrect) {
+          trainerFeedback.innerHTML = `✅ <strong>Отлично! Молекула ${task.formula} собрана верно!</strong> ${task.exp}`;
+        } else {
+          trainerFeedback.innerHTML = `❌ <strong>Пока не совпадает.</strong> Сейчас собрана формула: "${currentFormula || 'пусто'}". Требуется: "${task.formula}". Убедитесь, что валентности всех атомов соблюдены.`;
+        }
+        btnNextTrainer.style.display = 'inline-flex';
+      });
+
+      btnNextTrainer.addEventListener('click', generateTrainerTask);
+      document.getElementById('trainerLevel').addEventListener('change', generateTrainerTask);
+
+      // 9. Concept Quiz (15 questions)
+      const QUIZ_QUESTIONS = [
+        {
+          q: "Какая химическая связь называется ковалентной?",
+          opts: ["Связь, образующаяся за счёт перехода электрона с металла на неметалл", "Связь, образующаяся за счёт обобществления электронных пар между атомами", "Связь между свободными электронами в кристаллической решётке металла", "Гравитационное притяжение между атомами"],
+          correct: 1,
+          exp: "Ковалентная связь формируется при перекрывании электронных облаков с образованием общих пар электронов."
+        },
+        {
+          q: "Сколько общих пар электронов образуют двойную ковалентную связь (например, в молекуле O₂)?",
+          opts: ["1 пара", "2 пары электронов", "3 пары электронов", "4 пары электронов"],
+          correct: 1,
+          exp: "Двойная связь образована двумя общими электронными парами (4 связывающих электрона)."
+        },
+        {
+          q: "Какова постоянная валентность атома углерода в органических молекулах (метан, этан, бензол)?",
+          opts: ["I", "II", "IV", "VI"],
+          correct: 2,
+          exp: "В органической химии углерод всегда четырёхвалентен (теория А.М. Бутлерова)."
+        },
+        {
+          q: "Какой валентный угол между связями O—H характерен для молекулы воды H₂O?",
+          opts: ["180° (линейный)", "120° (плоский)", "104.5° (угловой)", "90° (прямой)"],
+          correct: 2,
+          exp: "Две неподелённые электронные пары кислорода сжимают валентный угол тетраэдра от 109.5° до 104.5°."
+        },
+        {
+          q: "В какой из следующих молекул химическая связь является ковалентной неполярной?",
+          opts: ["H₂O", "N₂", "NH₃", "HCl"],
+          correct: 1,
+          exp: "В молекуле N₂ связь образована одинаковыми атомами азота, разность электроотрицательностей равна нулю."
+        },
+        {
+          q: "Что утверждает правило октета в теории химической связи Льюиса?",
+          opts: ["Все молекулы состоят из 8 атомов", "Атомы стремятся приобрести внешнюю оболочку из 8 электронов (как у благородных газов)", "Атомы могут образовывать максимум 8 связей", "В молекуле не может быть больше 8 протонов"],
+          correct: 1,
+          exp: "Правило октета постулирует стремление атомов к устойчивой конфигурации s²p⁶ из 8 электронов."
+        },
+        {
+          q: "Какое строение имеют ионные соединения (например, поваренная соль NaCl) в твёрдом состоянии?",
+          opts: ["Отдельные изолированные молекулы NaCl", "Кристаллическую решётку из притягивающихся катионов Na⁺ и анионов Cl⁻", "Беспорядочный газ", "Полимерные длинные нити"],
+          correct: 1,
+          exp: "Ионные вещества образуют трёхмерную кристаллическую решётку, а не отдельные изолированные молекулы."
+        },
+        {
+          q: "Какая пространственная геометрия характерна для молекулы метана CH₄?",
+          opts: ["Плоский квадрат", "Тетраэдрическая (угол 109.5°)", "Линейная (180°)", "Треугольная пирамида"],
+          correct: 1,
+          exp: "Четыре эквивалентные связывающие пары вокруг углерода отталкиваются к вершинам тетраэдра."
+        },
+        {
+          q: "Сколько одинарных связей C—H содержит молекула этана C₂H₆?",
+          opts: ["2", "4", "6", "8"],
+          correct: 2,
+          exp: "Этан содержит одну связь C—C и шесть одинарных связей C—H."
+        },
+        {
+          q: "Какая молекула содержит тройную ковалентную связь между атомами углерода (—C≡C—)?",
+          opts: ["Метан (CH₄)", "Этилен (C₂H₄)", "Ацетилен (C₂H₂)", "Этан (C₂H₆)"],
+          correct: 2,
+          exp: "Ацетилен (этин, C₂H₂) — простейший алкин с тройной связью H—C≡C—H."
+        },
+        {
+          q: "Какова степень окисления кислорода в пероксиде водорода H₂O₂?",
+          opts: ["-2", "-1", "0", "+2"],
+          correct: 1,
+          exp: "В пероксидах за счёт связи O—O степень окисления каждого атома кислорода равна -1."
+        },
+        {
+          q: "Какая геометрическая форма характерна для молекулы углекислого газа CO₂?",
+          opts: ["Линейная (180°)", "Угловая (104.5°)", "Пирамидальная", "Тетраэдрическая"],
+          correct: 0,
+          exp: "Углекислый газ O=C=O имеет строго линейную структуру, поэтому его дипольный момент равен нулю."
+        },
+        {
+          q: "Какое условие обязательно выполняется для формульной единицы любого ионного соединения?",
+          opts: ["Число катионов всегда равно числу анионов", "Суммарный электрический заряд равен нулю (электронейтральность)", "Должен присутствовать атом водорода", "Связи должны быть тройными"],
+          correct: 1,
+          exp: "Суммарный положительный заряд катионов строго компенсируется отрицательным зарядом анионов: ∑ q_i = 0."
+        },
+        {
+          q: "Сколько неподелённых электронных пар остаётся у атома азота в нейтральной молекуле аммиака NH₃?",
+          opts: ["0", "1 неподелённая пара", "2 пары", "3 пары"],
+          correct: 1,
+          exp: "Азот имеет 5 валентных электронов: 3 образуют связи с водородом, а 2 образуют одну неподелённую пару."
+        },
+        {
+          q: "Сколько атомов углерода и водорода образуют ароматическое кольцо молекулы бензола?",
+          opts: ["4 углерода и 4 водорода", "6 углеродов и 6 водородов (C₆H₆)", "8 углеродов и 8 водородов", "6 углеродов и 12 водородов"],
+          correct: 1,
+          exp: "Бензол имеет формулу C₆H₆ и представляет собой шестичленное углеродное кольцо с делокализованной π-системой."
+        }
+      ];
+
+      function renderQuizQuestion() {
+        const qData = QUIZ_QUESTIONS[state.quiz.index];
+        document.getElementById('quizProgress').textContent = `${state.lang === 'ru' ? 'Вопрос ' : state.lang === 'kz' ? 'Сұрақ ' : 'Question '} ${state.quiz.index + 1} / ${QUIZ_QUESTIONS.length}`;
+        document.getElementById('quizQuestionText').textContent = qData.q;
+
+        const optsContainer = document.getElementById('quizOptions');
+        const feedback = document.getElementById('quizFeedback');
+        const nextBtn = document.getElementById('btnNextQuiz');
+
+        optsContainer.innerHTML = '';
+        feedback.className = 'feedback-box';
+        feedback.textContent = '';
+        nextBtn.style.display = 'none';
+
+        qData.opts.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-option';
+          btn.textContent = optText;
+          btn.onclick = () => {
+            const isCorrect = idx === qData.correct;
+            if (isCorrect) state.quiz.score++;
+
+            document.querySelectorAll('#quizOptions .quiz-option').forEach((b, bIdx) => {
+              b.style.pointerEvents = 'none';
+              if (bIdx === qData.correct) b.classList.add('correct');
+              else if (bIdx === idx && !isCorrect) b.classList.add('wrong');
+            });
+
+            feedback.className = 'feedback-box show ' + (isCorrect ? 'correct' : 'wrong');
+            feedback.innerHTML = (isCorrect ? '✅ <strong>Верно!</strong> ' : '❌ <strong>Неверно!</strong> ') + qData.exp;
+
+            if (state.quiz.index < QUIZ_QUESTIONS.length - 1) {
+              nextBtn.style.display = 'inline-flex';
+            } else {
+              setTimeout(showQuizResults, 1200);
+            }
+          };
+          optsContainer.appendChild(btn);
+        });
+      }
+
+      function showQuizResults() {
+        document.getElementById('quizContainer').style.display = 'none';
+        const resScreen = document.getElementById('quizResultScreen');
+        resScreen.style.display = 'block';
+
+        const total = QUIZ_QUESTIONS.length;
+        const score = state.quiz.score;
+        const pct = Math.round((score / total) * 100);
+
+        const title = document.getElementById('quizResultTitle');
+        const scoreText = document.getElementById('quizResultScore');
+        const emoji = document.getElementById('quizResultEmoji');
+
+        if (pct >= 85) {
+          emoji.textContent = '🏆';
+          title.textContent = 'Великолепное знание химической связи!';
+        } else if (pct >= 60) {
+          emoji.textContent = '👍';
+          title.textContent = 'Хороший результат!';
+        } else {
+          emoji.textContent = '📚';
+          title.textContent = 'Рекомендуется повторить теорию!';
+        }
+
+        scoreText.textContent = `Правильных ответов: ${score} из ${total} (${pct}%)`;
+      }
+
+      document.getElementById('btnNextQuiz').addEventListener('click', () => {
+        state.quiz.index++;
+        renderQuizQuestion();
+      });
+
+      document.getElementById('btnRestartQuiz').addEventListener('click', () => {
+        state.quiz.index = 0;
+        state.quiz.score = 0;
+        document.getElementById('quizContainer').style.display = 'block';
+        document.getElementById('quizResultScreen').style.display = 'none';
+        renderQuizQuestion();
+      });
+
+      // Tab switcher
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          const target = btn.dataset.tab;
+          const pane = document.getElementById(target);
+          if (pane) pane.classList.add('active');
+
+          if (target === 'tab-gallery') renderGallery();
+          else if (target === 'tab-ionic') renderIonic();
+          else if (target === 'tab-lewis') renderLewis();
+          else if (target === 'tab-geometry') renderGeometry();
+          else if (target === 'tab-trainer') generateTrainerTask();
+          else if (target === 'tab-quiz') renderQuizQuestion();
+        });
+      });
+
+      // Language Switcher
+      function updateLanguage(newLang) {
+        state.lang = newLang;
+        saveStorage();
+
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.lang === newLang);
+        });
+
+        const d = I18N[newLang];
+        document.getElementById('txt-app-title').textContent = d.appTitle;
+        document.getElementById('txt-app-subtitle').textContent = d.appSubtitle;
+        document.getElementById('tab-t-constructor').textContent = d.tConstructor;
+        document.getElementById('tab-t-gallery').textContent = d.tGallery;
+        document.getElementById('tab-t-ionic').textContent = d.tIonic;
+        document.getElementById('tab-t-lewis').textContent = d.tLewis;
+        document.getElementById('tab-t-geometry').textContent = d.tGeometry;
+        document.getElementById('tab-t-theory').textContent = d.tTheory;
+        document.getElementById('tab-t-trainer').textContent = d.tTrainer;
+        document.getElementById('tab-t-quiz').textContent = d.tQuiz;
+
+        document.getElementById('txt-palette-title').textContent = d.paletteTitle;
+        document.getElementById('txt-palette-hint').textContent = d.paletteHint;
+        document.getElementById('txt-tool-select').textContent = d.toolSelect;
+        document.getElementById('txt-tool-bond1').textContent = d.toolBond1;
+        document.getElementById('txt-tool-bond2').textContent = d.toolBond2;
+        document.getElementById('txt-tool-bond3').textContent = d.toolBond3;
+        document.getElementById('txt-tool-del').textContent = d.toolDel;
+        document.getElementById('txt-tool-clear').textContent = d.toolClear;
+        document.getElementById('txt-tool-import').textContent = d.toolImport;
+
+        document.getElementById('lbl-total-atoms').textContent = d.totalAtoms;
+        document.getElementById('lbl-total-bonds').textContent = d.totalBonds;
+        document.getElementById('lbl-bond-order-sum').textContent = d.bondOrderSum;
+        document.getElementById('txt-copy-formula').textContent = d.copyFormula;
+        document.getElementById('txt-print-sheet').textContent = d.printSheet;
+
+        renderPalette();
+        updateInfo();
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          updateLanguage(btn.dataset.lang);
+        });
+      });
+
+      // Initial startup
+      if (state.atoms.length === 0) {
+        // Load default Water (H2O) template initially
+        const waterTpl = MOLECULE_TEMPLATES[3];
+        state.atoms = JSON.parse(JSON.stringify(waterTpl.atoms));
+        state.bonds = JSON.parse(JSON.stringify(waterTpl.bonds));
+      }
+
+      pushHistory();
+      renderPalette();
+      renderCanvas();
+      updateInfo();
+      updateLanguage(state.lang);
+
+    })();
+  </script>
+</body>
+</html>

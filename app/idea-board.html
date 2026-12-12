@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Интерактивная доска идей для уроков онлайн | Ұстаз Лаб</title>
+  <meta name="description" content="Бесплатная интерактивная онлайн-доска идей и заметок для школьных уроков: мозговой штурм, групповая работа, канбан-колонки и экспорт стикеров на интерактивной панели.">
+  <meta name="keywords" content="интерактивная доска для школы, онлайн доска идей, стикеры для урока, мозговой штурм на уроке, канбан для класса, интерактивная панель сервисы, бесплатные инструменты учителя">
+  <link rel="canonical" href="https://ustazlab.kz/app/idea-board.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Интерактивная доска идей для уроков онлайн | Ұстаз Лаб">
+  <meta property="og:description" content="Бесплатная интерактивная доска стикеров и заметок для уроков, мозгового штурма и групповой работы на интерактивной доске.">
+  <meta property="og:url" content="https://ustazlab.kz/app/idea-board.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_idea-board.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Интерактивная доска идей для уроков | Ұстаз Лаб">
+  <meta name="twitter:description" content="Бесплатная онлайн-доска для мозгового штурма и сбора идей на уроке в реальном времени.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_idea-board.jpg">
+
+  <!-- Schema.org WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Интерактивная доска идей для уроков",
+    "url": "https://ustazlab.kz/app/idea-board.html",
+    "description": "Интерактивная доска стикеров и колонок для генерации идей, мозгового штурма и коллективной работы на школьных уроках.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KZT"
+    },
+    "creator": {
+      "@type": "EducationalOrganization",
+      "name": "Ұстаз Лаб",
+      "url": "https://ustazlab.kz/"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-idea-board.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-btn: linear-gradient(44.2deg, #9C00AE 0%, #5800D4 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #870097 0%, #4d00b0 62%, #0e00be 100%);
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --color-text: #0f172a;
+      --color-muted: #64748b;
+      --color-bg: #f8fafc;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(99, 0, 202, 0.08);
+      --shadow-note: 0 4px 14px rgba(15, 23, 42, 0.1);
+      --shadow-note-drag: 0 16px 32px rgba(15, 23, 42, 0.2);
+
+      /* Цвета заметок */
+      --note-yellow-bg: #fef08a; --note-yellow-border: #facc15; --note-yellow-text: #713f12;
+      --note-pink-bg: #fbcfe8;   --note-pink-border: #f472b6;   --note-pink-text: #831843;
+      --note-blue-bg: #bae6fd;   --note-blue-border: #38bdf8;   --note-blue-text: #0c4a6e;
+      --note-green-bg: #bbf7d0;  --note-green-border: #4ade80;  --note-green-text: #14532d;
+      --note-purple-bg: #e9d5ff; --note-purple-border: #c084fc; --note-purple-text: #581c87;
+      --note-orange-bg: #fed7aa; --note-orange-border: #fb923c; --note-orange-text: #7c2d12;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Верхняя панель */
+    .app-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      z-index: 100;
+    }
+
+    .app-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(156, 0, 174, 0.08);
+      color: var(--brand-purple);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .app-title-gradient {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* Тулбар управления доской */
+    .board-toolbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Режимы (Свободная / Колонки) */
+    .mode-pill-toggle {
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 10px;
+      display: inline-flex;
+      gap: 3px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .mode-pill-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .mode-pill-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Кнопки действий тулбара */
+    .btn-brand-action {
+      background: var(--brand-gradient-btn);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(99, 0, 202, 0.25);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-brand-action:hover {
+      background: var(--brand-gradient-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-tool {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-tool:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+
+    .btn-tool.btn-tool-danger:hover {
+      background: #fef2f2;
+      border-color: #f87171;
+      color: #dc2626;
+    }
+
+    /* Поиск */
+    .board-search-input {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 12px 6px 32px;
+      font-size: 0.88rem;
+      width: 170px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2364748b' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: 9px center;
+      background-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .board-search-input:focus {
+      outline: none;
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.12);
+      width: 220px;
+    }
+
+    .notes-counter-badge {
+      background: rgba(156, 0, 174, 0.08);
+      color: var(--brand-purple);
+      border: 1px solid rgba(156, 0, 174, 0.2);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Шапка доски: Название и Задание */
+    .board-meta-bar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .board-title-editable {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #0f172a;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 2px 6px;
+      outline: none;
+      display: inline-block;
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    .board-title-editable:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .board-title-editable:focus {
+      background: #ffffff;
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.12);
+    }
+
+    .board-desc-editable {
+      font-size: 0.95rem;
+      color: var(--color-muted);
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 2px 6px;
+      outline: none;
+    }
+
+    .board-desc-editable:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .board-desc-editable:focus {
+      background: #ffffff;
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.12);
+    }
+
+    /* ========================================================= */
+    /* РАБОЧАЯ ОБЛАСТЬ (CANVAS / BOARD WORKSPACE)                */
+    /* ========================================================= */
+    .board-workspace-container {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      min-height: calc(100vh - 280px);
+    }
+
+    /* РЕЖИМ А: СВОБОДНАЯ ДОСКА */
+    .free-canvas {
+      position: relative;
+      width: 100%;
+      min-height: 800px;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      overflow: auto;
+      touch-action: pan-x pan-y;
+      user-select: none;
+      padding: 40px;
+    }
+
+    /* РЕЖИМ Б: ДОСКА ПО КОЛОНКАМ */
+    .columns-workspace {
+      display: none;
+      width: 100%;
+      padding: 24px;
+      overflow-x: auto;
+      background: #f1f5f9;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .columns-workspace.active {
+      display: flex;
+    }
+
+    .board-column {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-sm);
+      width: 320px;
+      min-width: 300px;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 260px);
+      flex-shrink: 0;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .board-column.drag-over {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.15);
+      background: #faf5ff;
+    }
+
+    .column-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      border-top-left-radius: var(--radius-md);
+      border-top-right-radius: var(--radius-md);
+    }
+
+    .column-title-editable {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #0f172a;
+      outline: none;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 2px 4px;
+      flex: 1;
+    }
+
+    .column-title-editable:focus {
+      background: #ffffff;
+      border-color: var(--brand-purple);
+    }
+
+    .column-badge {
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 20px;
+      padding: 2px 8px;
+    }
+
+    .column-notes-list {
+      padding: 12px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 120px;
+    }
+
+    .column-add-btn {
+      margin: 8px 12px 12px;
+      border: 2px dashed #cbd5e1;
+      background: #ffffff;
+      color: #64748b;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .column-add-btn:hover {
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+      background: rgba(99, 0, 202, 0.04);
+    }
+
+    .add-column-card {
+      min-width: 280px;
+      width: 280px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      color: #64748b;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .add-column-card:hover {
+      background: #ffffff;
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+    }
+
+    /* ========================================================= */
+    /* ЗАМЕТКА / СТИКЕР (STICKY NOTE)                            */
+    /* ========================================================= */
+    .sticky-note {
+      position: absolute;
+      width: 220px;
+      min-height: 160px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-note);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid transparent;
+      cursor: default;
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+      z-index: 10;
+      touch-action: none;
+    }
+
+    /* В режиме колонок заметка ведет себя как блочный элемент */
+    .board-column .sticky-note {
+      position: relative !important;
+      top: auto !important;
+      left: auto !important;
+      width: 100% !important;
+      margin: 0 !important;
+      cursor: grab;
+    }
+
+    .sticky-note:hover {
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+      z-index: 20;
+    }
+
+    .sticky-note.dragging {
+      opacity: 0.92;
+      box-shadow: var(--shadow-note-drag);
+      transform: scale(1.03) rotate(2deg);
+      z-index: 999;
+      cursor: grabbing;
+    }
+
+    /* Анимация подсветки случайной идеи */
+    .sticky-note.spotlight-pulse {
+      animation: spotlightPulse 2s ease infinite;
+      z-index: 998;
+    }
+
+    @keyframes spotlightPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(99, 0, 202, 0.7);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 16px rgba(99, 0, 202, 0);
+        transform: scale(1.08);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(99, 0, 202, 0);
+        transform: scale(1);
+      }
+    }
+
+    /* Цвета стикеров */
+    .sticky-note.color-yellow { background: var(--note-yellow-bg); border-color: var(--note-yellow-border); color: var(--note-yellow-text); }
+    .sticky-note.color-pink   { background: var(--note-pink-bg);   border-color: var(--note-pink-border);   color: var(--note-pink-text); }
+    .sticky-note.color-blue   { background: var(--note-blue-bg);   border-color: var(--note-blue-border);   color: var(--note-blue-text); }
+    .sticky-note.color-green  { background: var(--note-green-bg);  border-color: var(--note-green-border);  color: var(--note-green-text); }
+    .sticky-note.color-purple { background: var(--note-purple-bg); border-color: var(--note-purple-border); color: var(--note-purple-text); }
+    .sticky-note.color-orange { background: var(--note-orange-bg); border-color: var(--note-orange-border); color: var(--note-orange-text); }
+
+    /* Шапка заметки (ручка для перетаскивания и кнопки) */
+    .note-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .note-drag-handle {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0.55;
+      font-size: 0.8rem;
+    }
+
+    .note-actions-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .note-action-btn {
+      background: rgba(0, 0, 0, 0.06);
+      border: none;
+      border-radius: 4px;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: inherit;
+      font-size: 0.75rem;
+      transition: all 0.15s ease;
+    }
+
+    .note-action-btn:hover {
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    /* Текст заметки */
+    .note-content-area {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.4;
+      resize: none;
+      outline: none;
+      cursor: text;
+      overflow-y: auto;
+    }
+
+    /* Нижняя панель заметки (палитра цветов и размер) */
+    .note-footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      opacity: 0.35;
+      transition: opacity 0.2s ease;
+    }
+
+    .sticky-note:hover .note-footer-bar,
+    .sticky-note:focus-within .note-footer-bar {
+      opacity: 1;
+    }
+
+    .color-swatch-list {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .color-swatch-item {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      transition: transform 0.15s ease;
+    }
+
+    .color-swatch-item:hover {
+      transform: scale(1.35);
+    }
+
+    .color-swatch-item.c-yellow { background: var(--note-yellow-border); }
+    .color-swatch-item.c-pink   { background: var(--note-pink-border); }
+    .color-swatch-item.c-blue   { background: var(--note-blue-border); }
+    .color-swatch-item.c-green  { background: var(--note-green-border); }
+    .color-swatch-item.c-purple { background: var(--note-purple-border); }
+    .color-swatch-item.c-orange { background: var(--note-orange-border); }
+
+    /* Полноэкранный режим */
+    :fullscreen body {
+      background: #f8fafc;
+    }
+
+    :fullscreen .outside-buttons-wrapper {
+      display: none !important;
+    }
+
+    /* Печать (@media print) */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+
+      .app-header,
+      .board-toolbar,
+      .outside-buttons-wrapper,
+      .note-footer-bar,
+      .note-actions-bar,
+      .column-add-btn,
+      .add-column-card {
+        display: none !important;
+      }
+
+      .board-meta-bar {
+        border-bottom: 2px solid #000000 !important;
+        margin-bottom: 20px !important;
+      }
+
+      .free-canvas {
+        background: none !important;
+        padding: 0 !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 20px !important;
+      }
+
+      .free-canvas .sticky-note {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        border: 1px solid #94a3b8 !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .columns-workspace {
+        display: flex !important;
+        gap: 15px !important;
+        background: none !important;
+        padding: 0 !important;
+      }
+
+      .board-column {
+        box-shadow: none !important;
+        border: 1px solid #000000 !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+
+    /* Мобильная адаптивность */
+    @media (max-width: 768px) {
+      .board-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .board-search-input {
+        width: 100%;
+      }
+
+      .board-search-input:focus {
+        width: 100%;
+      }
+
+      .board-column {
+        width: 270px;
+        min-width: 260px;
+      }
+    }
+
+    /* Нижние кнопки навигации */
+    .outside-buttons-wrapper {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .outside-buttons-wrapper .btn {
+      min-width: 170px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ВЕРХНЯЯ ШАПКА ПРИЛОЖЕНИЯ -->
+  <header class="app-header">
+    <div class="container-fluid px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <a href="/for-teachers/app" class="text-decoration-none">
+          <span class="app-brand-badge">
+            <i class="fas fa-graduation-cap"></i> Ұстаз Лаб
+          </span>
+        </a>
+        <h1 class="h5 m-0 fw-bold">
+          <span class="app-title-gradient">Интерактивная доска идей</span>
+        </h1>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-sm btn-outline-dark" onclick="toggleFullscreen()" title="Полноэкранный режим для проектора / доски" id="fsBtn">
+          <i class="fas fa-expand"></i> <span class="d-none d-sm-inline">На весь экран</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ПАНЕЛЬ ИНСТРУМЕНТОВ ДОСКИ -->
+  <div class="board-toolbar">
+    
+    <!-- Переключатель режима: Свободная доска / Колонки -->
+    <div class="toolbar-group">
+      <div class="mode-pill-toggle">
+        <button class="mode-pill-btn active" id="btnModeFree" onclick="switchBoardMode('free')">
+          <i class="fas fa-th-large"></i> Свободная доска
+        </button>
+        <button class="mode-pill-btn" id="btnModeColumns" onclick="switchBoardMode('columns')">
+          <i class="fas fa-columns"></i> По колонкам
+        </button>
+      </div>
+
+      <button class="btn-brand-action" onclick="addNewNote()">
+        <i class="fas fa-plus"></i> Добавить заметку
+      </button>
+
+      <button class="btn-tool" onclick="pickRandomIdea()" title="Выделить случайную идею для обсуждения">
+        <i class="fas fa-bullseye text-primary"></i> Случайная идея
+      </button>
+    </div>
+
+    <!-- Поиск, Экспорт и Управление -->
+    <div class="toolbar-group">
+      <input type="text" class="board-search-input" id="boardSearchInput" placeholder="Поиск заметок..." oninput="filterNotes()">
+      
+      <span class="notes-counter-badge" id="notesCounterBadge">0 заметок</span>
+
+      <button class="btn-tool" onclick="exportBoardToPng()" title="Экспортировать в PNG">
+        <i class="fas fa-camera"></i> PNG
+      </button>
+
+      <button class="btn-tool" onclick="window.print()" title="Печать доски">
+        <i class="fas fa-print"></i> Печать
+      </button>
+
+      <button class="btn-tool btn-tool-danger" onclick="confirmClearBoard()" title="Очистить доску">
+        <i class="fas fa-trash-alt"></i>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ШАПКА С ТЕМОЙ УРОКА И ЗАДАНИЕМ -->
+  <div class="board-meta-bar">
+    <div class="board-title-editable" id="boardTitle" contenteditable="true" spellcheck="false" title="Нажмите, чтобы изменить название">Мозговой штурм: Новые идеи для урока</div>
+    <div class="board-desc-editable" id="boardDesc" contenteditable="true" spellcheck="false" title="Нажмите, чтобы добавить описание задания">Предложите идеи, запишите возникшие вопросы и сформулируйте выводы.</div>
+  </div>
+
+  <!-- ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ -->
+  <main class="board-workspace-container">
+
+    <!-- РЕЖИМ А: СВОБОДНАЯ ДОСКА -->
+    <div class="free-canvas" id="freeCanvas">
+      <!-- Заметки генерируются динамически через JS -->
+    </div>
+
+    <!-- РЕЖИМ Б: ДОСКА ПО КОЛОНКАМ -->
+    <div class="columns-workspace" id="columnsWorkspace">
+      <!-- Колонки генерируются динамически через JS -->
+    </div>
+
+  </main>
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Интерактивная доска идей»</span>
+      <div class="footer-links d-flex align-items-center gap-3">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- СКРЫТЫЙ CANVAS ДЛЯ ЭКСПОРТА В PNG -->
+  <canvas id="exportCanvas" style="display: none;"></canvas>
+
+  <!-- JAVASCRIPT ЛОГИКА ДОСКИ ИДЕЙ -->
+  <script>
+    // --- СОСТОЯНИЕ ДОСКИ ---
+    let currentMode = 'free'; // 'free' | 'columns'
+    let boardState = {
+      title: "Мозговой штурм: Новые идеи для урока",
+      desc: "Предложите идеи, запишите возникшие вопросы и сформулируйте выводы.",
+      mode: 'free',
+      columns: [
+        { id: 'col_ideas', title: 'Идеи' },
+        { id: 'col_questions', title: 'Вопросы' },
+        { id: 'col_solutions', title: 'Решения' },
+        { id: 'col_conclusions', title: 'Выводы' }
+      ],
+      notes: []
+    };
+
+    const NOTE_COLORS = ['yellow', 'pink', 'blue', 'green', 'purple', 'orange'];
+
+    // Демонстрационные заметки при первом запуске
+    const INITIAL_DEMO_NOTES = [
+      { id: 'n1', text: 'Использовать интерактивную викторину в начале урока', color: 'yellow', x: 60, y: 40, columnId: 'col_ideas' },
+      { id: 'n2', text: 'Разделить класс на 4 соревнующиеся команды', color: 'blue', x: 320, y: 70, columnId: 'col_ideas' },
+      { id: 'n3', text: 'Как вовлечь учеников с последних парт?', color: 'pink', x: 580, y: 50, columnId: 'col_questions' },
+      { id: 'n4', text: 'Давать право выбора темы мини-проекта', color: 'green', x: 140, y: 260, columnId: 'col_solutions' },
+      { id: 'n5', text: 'Совместное обсуждение стимулирует критическое мышление', color: 'purple', x: 420, y: 290, columnId: 'col_conclusions' }
+    ];
+
+    // --- ПЕРЕМЕННЫЕ ПЕРЕТАСКИВАНИЯ (POINTER EVENTS) ---
+    let activeDragNoteId = null;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let noteInitialX = 0;
+    let noteInitialY = 0;
+
+    // --- ИНИЦИАЛИЗАЦИЯ И LOCALSTORAGE ---
+    function initBoard() {
+      loadStateFromStorage();
+
+      // Слушатели изменения заголовка и описания
+      document.getElementById('boardTitle').addEventListener('input', (e) => {
+        boardState.title = e.target.innerText;
+        saveStateToStorage();
+      });
+
+      document.getElementById('boardDesc').addEventListener('input', (e) => {
+        boardState.desc = e.target.innerText;
+        saveStateToStorage();
+      });
+
+      // Двойной клик по свободной доске для создания стикера в точке клика
+      const canvas = document.getElementById('freeCanvas');
+      canvas.addEventListener('dblclick', (e) => {
+        if (e.target === canvas) {
+          const rect = canvas.getBoundingClientRect();
+          const x = Math.max(20, e.clientX - rect.left - 100);
+          const y = Math.max(20, e.clientY - rect.top - 40);
+          addNewNote(x, y);
+        }
+      });
+
+      renderBoard();
+    }
+
+    function loadStateFromStorage() {
+      try {
+        const saved = localStorage.getItem('ustazlab_ideaboard_state');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          boardState = Object.assign(boardState, parsed);
+        } else {
+          boardState.notes = [...INITIAL_DEMO_NOTES];
+        }
+      } catch (e) {
+        boardState.notes = [...INITIAL_DEMO_NOTES];
+      }
+
+      document.getElementById('boardTitle').innerText = boardState.title;
+      document.getElementById('boardDesc').innerText = boardState.desc;
+      currentMode = boardState.mode || 'free';
+      switchBoardMode(currentMode, false);
+    }
+
+    function saveStateToStorage() {
+      try {
+        boardState.mode = currentMode;
+        localStorage.setItem('ustazlab_ideaboard_state', JSON.stringify(boardState));
+      } catch (e) {}
+      updateNotesCounter();
+    }
+
+    function updateNotesCounter() {
+      const badge = document.getElementById('notesCounterBadge');
+      const count = boardState.notes.length;
+      badge.innerText = `${count} ${pluralizeNotes(count)}`;
+    }
+
+    function pluralizeNotes(n) {
+      n = Math.abs(n) % 100;
+      const n1 = n % 10;
+      if (n > 10 && n < 20) return 'заметок';
+      if (n1 > 1 && n1 < 5) return 'заметки';
+      if (n1 === 1) return 'заметка';
+      return 'заметок';
+    }
+
+    // --- ПЕРЕКЛЮЧЕНИЕ РЕЖИМА ДОСКИ ---
+    function switchBoardMode(mode, save = true) {
+      currentMode = mode;
+      document.getElementById('btnModeFree').classList.toggle('active', mode === 'free');
+      document.getElementById('btnModeColumns').classList.toggle('active', mode === 'columns');
+
+      const freeCanvas = document.getElementById('freeCanvas');
+      const colWorkspace = document.getElementById('columnsWorkspace');
+
+      if (mode === 'free') {
+        freeCanvas.style.display = 'block';
+        colWorkspace.classList.remove('active');
+      } else {
+        freeCanvas.style.display = 'none';
+        colWorkspace.classList.add('active');
+      }
+
+      renderBoard();
+      if (save) saveStateToStorage();
+    }
+
+    // --- РЕНДЕРИНГ ВСЕЙ ДОСКИ ---
+    function renderBoard() {
+      if (currentMode === 'free') {
+        renderFreeCanvas();
+      } else {
+        renderColumnsWorkspace();
+      }
+      updateNotesCounter();
+    }
+
+    // 1. Отрисовка свободной доски
+    function renderFreeCanvas() {
+      const canvas = document.getElementById('freeCanvas');
+      canvas.innerHTML = '';
+
+      boardState.notes.forEach(note => {
+        const el = createNoteElement(note, false);
+        canvas.appendChild(el);
+      });
+    }
+
+    // 2. Отрисовка режима колонок
+    function renderColumnsWorkspace() {
+      const workspace = document.getElementById('columnsWorkspace');
+      workspace.innerHTML = '';
+
+      boardState.columns.forEach(col => {
+        const colEl = document.createElement('div');
+        colEl.className = 'board-column';
+        colEl.setAttribute('data-column-id', col.id);
+
+        // Header
+        const header = document.createElement('div');
+        header.className = 'column-header';
+
+        const titleSpan = document.createElement('div');
+        titleSpan.className = 'column-title-editable';
+        titleSpan.contentEditable = 'true';
+        titleSpan.spellcheck = false;
+        titleSpan.innerText = col.title;
+        titleSpan.addEventListener('input', (e) => {
+          col.title = e.target.innerText;
+          saveStateToStorage();
+        });
+
+        const badge = document.createElement('span');
+        badge.className = 'column-badge';
+        const colNotes = boardState.notes.filter(n => n.columnId === col.id);
+        badge.innerText = colNotes.length;
+
+        // Кнопка удаления колонки
+        const delBtn = document.createElement('button');
+        delBtn.className = 'note-action-btn';
+        delBtn.title = 'Удалить колонку';
+        delBtn.innerHTML = '<i class="fas fa-times"></i>';
+        delBtn.addEventListener('click', () => deleteColumn(col.id));
+
+        header.appendChild(titleSpan);
+        header.appendChild(badge);
+        header.appendChild(delBtn);
+        colEl.appendChild(header);
+
+        // Список заметок
+        const listEl = document.createElement('div');
+        listEl.className = 'column-notes-list';
+
+        // Drag & Drop события для переноса заметок между колонками
+        colEl.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          colEl.classList.add('drag-over');
+        });
+
+        colEl.addEventListener('dragleave', () => {
+          colEl.classList.remove('drag-over');
+        });
+
+        colEl.addEventListener('drop', (e) => {
+          e.preventDefault();
+          colEl.classList.remove('drag-over');
+          const noteId = e.dataTransfer.getData('text/plain');
+          if (noteId) {
+            moveNoteToColumn(noteId, col.id);
+          }
+        });
+
+        colNotes.forEach(note => {
+          const noteEl = createNoteElement(note, true);
+          listEl.appendChild(noteEl);
+        });
+
+        colEl.appendChild(listEl);
+
+        // Кнопка быстрого добавления в колонку
+        const addBtn = document.createElement('button');
+        addBtn.className = 'column-add-btn';
+        addBtn.innerHTML = '<i class="fas fa-plus"></i> Добавить заметку';
+        addBtn.addEventListener('click', () => addNewNote(0, 0, col.id));
+        colEl.appendChild(addBtn);
+
+        workspace.appendChild(colEl);
+      });
+
+      // Кнопка добавления новой колонки
+      const addColCard = document.createElement('div');
+      addColCard.className = 'add-column-card';
+      addColCard.innerHTML = '<i class="fas fa-plus-circle fa-2x"></i> Новая колонка';
+      addColCard.addEventListener('click', addNewColumn);
+      workspace.appendChild(addColCard);
+    }
+
+    // --- СОЗДАНИЕ HTML-ЭЛЕМЕНТА ЗАМЕТКИ ---
+    function createNoteElement(note, isColumnMode) {
+      const el = document.createElement('div');
+      el.className = `sticky-note color-${note.color || 'yellow'}`;
+      el.id = `note_${note.id}`;
+      el.setAttribute('data-id', note.id);
+
+      if (!isColumnMode) {
+        el.style.left = `${note.x || 50}px`;
+        el.style.top = `${note.y || 50}px`;
+      }
+
+      // 1. Верхняя полоса (Drag Handle + Actions)
+      const headerBar = document.createElement('div');
+      headerBar.className = 'note-header-bar';
+
+      const dragHandle = document.createElement('div');
+      dragHandle.className = 'note-drag-handle';
+      dragHandle.innerHTML = '<i class="fas fa-grip-lines"></i>';
+
+      const actionsBar = document.createElement('div');
+      actionsBar.className = 'note-actions-bar';
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.className = 'note-action-btn';
+      deleteBtn.title = 'Удалить заметку';
+      deleteBtn.innerHTML = '<i class="fas fa-times"></i>';
+      deleteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        deleteNote(note.id);
+      });
+
+      actionsBar.appendChild(deleteBtn);
+      headerBar.appendChild(dragHandle);
+      headerBar.appendChild(actionsBar);
+      el.appendChild(headerBar);
+
+      // 2. Текстовое поле заметки
+      const textarea = document.createElement('textarea');
+      textarea.className = 'note-content-area';
+      textarea.placeholder = 'Напишите идею...';
+      textarea.value = note.text || '';
+
+      // Авто-высота и сохранение при вводе
+      textarea.addEventListener('input', () => {
+        note.text = textarea.value;
+        saveStateToStorage();
+      });
+
+      // Предотвращаем запуск перетаскивания при фокусе и вводе в текстовое поле
+      textarea.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+      });
+      textarea.addEventListener('mousedown', (e) => {
+        e.stopPropagation();
+      });
+      textarea.addEventListener('touchstart', (e) => {
+        e.stopPropagation();
+      });
+
+      el.appendChild(textarea);
+
+      // 3. Нижняя полоса (Цветовая палитра)
+      const footerBar = document.createElement('div');
+      footerBar.className = 'note-footer-bar';
+
+      const swatchList = document.createElement('ul');
+      swatchList.className = 'color-swatch-list';
+
+      NOTE_COLORS.forEach(c => {
+        const swatch = document.createElement('li');
+        swatch.className = `color-swatch-item c-${c}`;
+        swatch.title = c;
+        swatch.addEventListener('click', (e) => {
+          e.stopPropagation();
+          changeNoteColor(note.id, c);
+        });
+        swatchList.appendChild(swatch);
+      });
+
+      footerBar.appendChild(swatchList);
+      el.appendChild(footerBar);
+
+      // --- ПЕРЕМЕЩЕНИЕ: POINTER EVENTS (ДЛЯ СВОБОДНОЙ ДОСКИ) ---
+      if (!isColumnMode) {
+        headerBar.addEventListener('pointerdown', (e) => {
+          // Игнорируем клик по кнопкам действий
+          if (e.target.closest('.note-action-btn')) return;
+
+          activeDragNoteId = note.id;
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          noteInitialX = note.x || 50;
+          noteInitialY = note.y || 50;
+
+          el.classList.add('dragging');
+          headerBar.setPointerCapture(e.pointerId);
+          e.preventDefault();
+        });
+
+        headerBar.addEventListener('pointermove', (e) => {
+          if (activeDragNoteId !== note.id) return;
+
+          const dx = e.clientX - dragStartX;
+          const dy = e.clientY - dragStartY;
+
+          let newX = Math.max(10, noteInitialX + dx);
+          let newY = Math.max(10, noteInitialY + dy);
+
+          note.x = newX;
+          note.y = newY;
+          el.style.left = `${newX}px`;
+          el.style.top = `${newY}px`;
+        });
+
+        const stopDrag = (e) => {
+          if (activeDragNoteId === note.id) {
+            el.classList.remove('dragging');
+            activeDragNoteId = null;
+            try {
+              headerBar.releasePointerCapture(e.pointerId);
+            } catch(err) {}
+            saveStateToStorage();
+          }
+        };
+
+        headerBar.addEventListener('pointerup', stopDrag);
+        headerBar.addEventListener('pointercancel', stopDrag);
+      } else {
+        // --- ПЕРЕМЕЩЕНИЕ: HTML5 DRAG & DROP (ДЛЯ КОЛОНОК) ---
+        el.setAttribute('draggable', 'true');
+        el.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', note.id);
+          e.dataTransfer.effectAllowed = 'move';
+          el.classList.add('dragging');
+        });
+        el.addEventListener('dragend', () => {
+          el.classList.remove('dragging');
+        });
+      }
+
+      return el;
+    }
+
+    // --- ОПЕРАЦИИ НАД ЗАМЕТКАМИ ---
+    function addNewNote(x, y, targetColumnId) {
+      const id = `note_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
+      const randomColor = NOTE_COLORS[Math.floor(Math.random() * NOTE_COLORS.length)];
+
+      const newNote = {
+        id: id,
+        text: '',
+        color: randomColor,
+        x: x !== undefined && x > 0 ? x : Math.floor(Math.random() * 300) + 40,
+        y: y !== undefined && y > 0 ? y : Math.floor(Math.random() * 200) + 40,
+        columnId: targetColumnId || (boardState.columns[0] ? boardState.columns[0].id : 'col_ideas')
+      };
+
+      boardState.notes.push(newNote);
+      saveStateToStorage();
+      renderBoard();
+
+      // Автофокус в созданную заметку
+      setTimeout(() => {
+        const noteEl = document.getElementById(`note_${id}`);
+        if (noteEl) {
+          const ta = noteEl.querySelector('.note-content-area');
+          if (ta) ta.focus();
+        }
+      }, 50);
+    }
+
+    function deleteNote(id) {
+      boardState.notes = boardState.notes.filter(n => n.id !== id);
+      saveStateToStorage();
+      renderBoard();
+    }
+
+    function changeNoteColor(id, color) {
+      const note = boardState.notes.find(n => n.id === id);
+      if (note) {
+        note.color = color;
+        saveStateToStorage();
+        renderBoard();
+      }
+    }
+
+    function moveNoteToColumn(noteId, targetColId) {
+      const note = boardState.notes.find(n => n.id === noteId);
+      if (note && note.columnId !== targetColId) {
+        note.columnId = targetColId;
+        saveStateToStorage();
+        renderBoard();
+      }
+    }
+
+    // --- ОПЕРАЦИИ НАД КОЛОНКАМИ ---
+    function addNewColumn() {
+      const title = prompt("Введите название новой колонки:", "Новая колонка");
+      if (!title || !title.trim()) return;
+
+      const colId = `col_${Date.now()}`;
+      boardState.columns.push({ id: colId, title: title.trim() });
+      saveStateToStorage();
+      renderBoard();
+    }
+
+    function deleteColumn(colId) {
+      if (boardState.columns.length <= 1) {
+        alert("На доске должна оставаться хотя бы одна колонка.");
+        return;
+      }
+      if (!confirm("Удалить эту колонку? Заметки из неё будут перемещены в первую колонку.")) return;
+
+      const remainingCols = boardState.columns.filter(c => c.id !== colId);
+      const fallbackColId = remainingCols[0].id;
+
+      boardState.notes.forEach(n => {
+        if (n.columnId === colId) {
+          n.columnId = fallbackColId;
+        }
+      });
+
+      boardState.columns = remainingCols;
+      saveStateToStorage();
+      renderBoard();
+    }
+
+    // --- ДОПОЛНИТЕЛЬНЫЕ ИНСТРУМЕНТЫ ---
+    // 1. Случайная идея
+    function pickRandomIdea() {
+      if (boardState.notes.length === 0) {
+        alert("На доске пока нет заметок. Добавьте первую идею!");
+        return;
+      }
+
+      // Снимаем предыдущую подсветку
+      document.querySelectorAll('.sticky-note').forEach(el => el.classList.remove('spotlight-pulse'));
+
+      const randomIndex = Math.floor(Math.random() * boardState.notes.length);
+      const randomNote = boardState.notes[randomIndex];
+      const targetEl = document.getElementById(`note_${randomNote.id}`);
+
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetEl.classList.add('spotlight-pulse');
+
+        setTimeout(() => {
+          targetEl.classList.remove('spotlight-pulse');
+        }, 4000);
+      }
+    }
+
+    // 2. Поиск по заметкам
+    function filterNotes() {
+      const query = document.getElementById('boardSearchInput').value.toLowerCase().trim();
+      const allNotes = document.querySelectorAll('.sticky-note');
+
+      allNotes.forEach(noteEl => {
+        const text = noteEl.querySelector('.note-content-area').value.toLowerCase();
+        if (!query || text.includes(query)) {
+          noteEl.style.display = '';
+          noteEl.style.opacity = '1';
+        } else {
+          noteEl.style.opacity = '0.15';
+        }
+      });
+    }
+
+    // 3. Очистка доски
+    function confirmClearBoard() {
+      if (confirm("Вы уверены, что хотите полностью очистить все заметки на доске?")) {
+        boardState.notes = [];
+        saveStateToStorage();
+        renderBoard();
+      }
+    }
+
+    // 4. Полноэкранный режим
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // --- ЭКСПОРТ В PNG ЧЕРЕЗ АВТОНОМНЫЙ HTML5 CANVAS ---
+    function exportBoardToPng() {
+      const canvas = document.getElementById('exportCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const width = 1280;
+      const height = 800;
+      canvas.width = width;
+      canvas.height = height;
+
+      // 1. Фон
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(0, 0, width, height);
+
+      // Точечная сетка фона
+      ctx.fillStyle = "#cbd5e1";
+      for (let x = 20; x < width; x += 24) {
+        for (let y = 20; y < height; y += 24) {
+          ctx.beginPath();
+          ctx.arc(x, y, 1.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 2. Шапка
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, 90);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillRect(0, 89, width, 1);
+
+      ctx.fillStyle = "#9C00AE";
+      ctx.font = "bold 13px Inter, sans-serif";
+      ctx.fillText("ҰСТАЗ ЛАБ | ИНТЕРАКТИВНАЯ ДОСКА ИДЕЙ", 40, 32);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 22px Inter, sans-serif";
+      ctx.fillText(boardState.title || "Мозговой штурм", 40, 62);
+
+      const colorMap = {
+        yellow: { bg: "#fef08a", border: "#facc15", text: "#713f12" },
+        pink:   { bg: "#fbcfe8", border: "#f472b6", text: "#831843" },
+        blue:   { bg: "#bae6fd", border: "#38bdf8", text: "#0c4a6e" },
+        green:  { bg: "#bbf7d0", border: "#4ade80", text: "#14532d" },
+        purple: { bg: "#e9d5ff", border: "#c084fc", text: "#581c87" },
+        orange: { bg: "#fed7aa", border: "#fb923c", text: "#7c2d12" }
+      };
+
+      if (currentMode === 'free') {
+        // Отрисовка стикеров по координатам
+        boardState.notes.forEach(note => {
+          const c = colorMap[note.color] || colorMap.yellow;
+          const nx = Math.min(width - 240, Math.max(30, (note.x || 50)));
+          const ny = Math.min(height - 180, Math.max(110, (note.y || 50) + 70));
+
+          drawStickyNoteOnCanvas(ctx, nx, ny, 210, 150, c, note.text);
+        });
+      } else {
+        // Отрисовка в виде аккуратных колонок
+        const colWidth = Math.floor((width - 80 - (boardState.columns.length - 1) * 20) / boardState.columns.length);
+        boardState.columns.forEach((col, cIdx) => {
+          const cx = 40 + cIdx * (colWidth + 20);
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#e2e8f0";
+          ctx.lineWidth = 1;
+          roundRect(ctx, cx, 110, colWidth, height - 140, 10, true, true);
+
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "bold 16px Inter, sans-serif";
+          ctx.fillText(col.title, cx + 16, 140);
+
+          const colNotes = boardState.notes.filter(n => n.columnId === col.id);
+          let noteY = 160;
+          colNotes.forEach(note => {
+            if (noteY + 110 < height - 50) {
+              const c = colorMap[note.color] || colorMap.yellow;
+              drawStickyNoteOnCanvas(ctx, cx + 12, noteY, colWidth - 24, 100, c, note.text);
+              noteY += 115;
+            }
+          });
+        });
+      }
+
+      // Скачивание файла PNG
+      const link = document.createElement('a');
+      link.download = `idea-board-${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function drawStickyNoteOnCanvas(ctx, x, y, w, h, colors, text) {
+      // Тень заметки
+      ctx.shadowColor = "rgba(15, 23, 42, 0.12)";
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 4;
+
+      ctx.fillStyle = colors.bg;
+      ctx.strokeStyle = colors.border;
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, x, y, w, h, 10, true, true);
+
+      // Сброс тени для текста
+      ctx.shadowColor = "transparent";
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 0;
+
+      // Текст заметки
+      ctx.fillStyle = colors.text;
+      ctx.font = "500 13px Inter, sans-serif";
+      wrapText(ctx, text || "Пустая заметка", x + 14, y + 26, w - 28, 18);
+    }
+
+    function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(/\s+/);
+      let line = '';
+      let curY = y;
+
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          ctx.fillText(line, x, curY);
+          line = words[n] + ' ';
+          curY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, x, curY);
+    }
+
+    // --- ПЕРВОНАЧАЛЬНЫЙ СТАРТ ---
+    document.addEventListener('DOMContentLoaded', initBoard);
+  </script>
+</body>
+</html>

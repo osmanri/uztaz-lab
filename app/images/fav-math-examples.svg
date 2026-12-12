@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C00AE"/>
+      <stop offset="100%" stop-color="#6300CA"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#brandGrad)"/>
+  <line x1="23" y1="18" x2="23" y2="28" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <line x1="18" y1="23" x2="28" y2="23" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <line x1="36" y1="23" x2="46" y2="23" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <line x1="19" y1="37" x2="27" y2="45" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <line x1="27" y1="37" x2="19" y2="45" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <line x1="36" y1="38" x2="46" y2="38" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <line x1="36" y1="44" x2="46" y2="44" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+</svg>

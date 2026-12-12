@@ -1,0 +1,3158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentence Builder — Конструктор предложений | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивный тренажёр построения предложений на английском языке для школы: порядок слов, времена, отрицания, вопросы, фразовые блоки. 5 игровых режимов, 14 наборов, конструктор упражнений.">
+  <link rel="canonical" href="https://ustazlab.kz/app/sentence-builder.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Sentence Builder — Конструктор предложений | Ұстаз Лаб">
+  <meta property="og:description" content="Интерактивный тренажёр построения предложений на английском языке для школы: порядок слов, времена, вопросы и фразовые блоки.">
+  <meta property="og:url" content="https://ustazlab.kz/app/sentence-builder.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_sentence-builder.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sentence Builder — Конструктор предложений | Ұстаз Лаб">
+  <meta name="twitter:description" content="Интерактивный тренажёр построения предложений на английском языке: 5 игровых режимов и 14 наборов упражнений.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_sentence-builder.jpg">
+    <link rel="icon" type="image/svg+xml" href="images/fav-sentence-builder.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --brand-magenta: #9C00AE;
+      --brand-violet: #6300CA;
+      --brand-blue: #1300F6;
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --accent-orange: #EA580C;
+      --accent-orange-hover: #C2410C;
+      --accent-orange-light: #FFEDD5;
+      
+      --success: #10B981;
+      --success-light: #D1FAE5;
+      --danger: #EF4444;
+      --danger-light: #FEE2E2;
+      --warning: #F59E0B;
+      --warning-light: #FEF3C7;
+      
+      --bg: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --border-hover: #CBD5E1;
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      
+      --shadow: 0 4px 6px -1px rgba(99, 0, 202, 0.08), 0 2px 4px -2px rgba(19, 0, 246, 0.05);
+      --shadow-lg: 0 12px 28px -4px rgba(99, 0, 202, 0.15), 0 6px 12px -3px rgba(156, 0, 174, 0.08);
+      --shadow-brand: 0 8px 20px -2px rgba(99, 0, 202, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: var(--brand-gradient);
+      color: white;
+      padding: 1.15rem 1.5rem;
+      box-shadow: 0 6px 20px rgba(99, 0, 202, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-lg);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      backdrop-filter: blur(8px);
+    }
+    .header-title h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+    .header-title p {
+      font-size: 0.85rem;
+      color: #E0E7FF;
+      margin-top: 2px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.15rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      user-select: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-brand {
+      background: var(--brand-gradient);
+      color: white;
+      box-shadow: var(--shadow-brand);
+    }
+    .btn-brand:hover {
+      box-shadow: 0 10px 24px -2px rgba(99, 0, 202, 0.5);
+      filter: brightness(1.08);
+    }
+    .btn-accent {
+      background: var(--accent-orange);
+      color: white;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+    }
+    .btn-accent:hover { background: var(--accent-orange-hover); }
+    .btn-outline {
+      background: white;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      background: #F1F5F9;
+      border-color: var(--border-hover);
+    }
+    .btn-header {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: white;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+    }
+    .btn-header:hover { background: rgba(255, 255, 255, 0.3); }
+    .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.82rem; border-radius: var(--radius-sm); }
+
+    /* Lang Switcher */
+    .lang-switcher {
+      display: flex;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: white;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: white;
+      color: var(--brand-violet);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Sub-header Navigation Bar */
+    .nav-bar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      position: sticky;
+      top: 72px;
+      z-index: 40;
+    }
+    .nav-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0.4rem 1rem;
+      gap: 0.5rem;
+    }
+    .nav-container::-webkit-scrollbar { display: none; }
+    .nav-tab-btn {
+      padding: 0.65rem 1.1rem;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-radius: var(--radius-md);
+      transition: all 0.2s;
+    }
+    .nav-tab-btn:hover {
+      background: #F1F5F9;
+      color: var(--brand-violet);
+    }
+    .nav-tab-btn.active {
+      background: linear-gradient(135deg, rgba(156, 0, 174, 0.1), rgba(99, 0, 202, 0.15));
+      color: var(--brand-violet);
+      border-color: rgba(99, 0, 202, 0.3);
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1rem;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Layout Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--brand-violet);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Training Session HUD */
+    .session-hud {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .hud-topic-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hud-level-badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+    }
+    .badge-a1 { background: #E0F2FE; color: #0369A1; border: 1px solid #BAE6FD; }
+    .badge-a2 { background: #EDE9FE; color: #6D28D9; border: 1px solid #DDD6FE; }
+    .badge-b1 { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
+
+    .hud-metrics {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .metric-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .metric-val {
+      font-family: "Inter", monospace;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--brand-violet);
+    }
+
+    /* Mode Selector Sub-bar */
+    .mode-pills-bar {
+      display: flex;
+      gap: 0.4rem;
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .mode-pill {
+      padding: 0.45rem 0.85rem;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .mode-pill.active {
+      background: white;
+      color: var(--brand-violet);
+      border-color: rgba(99, 0, 202, 0.2);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Exercise Workbench */
+    .workbench-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    /* Prompt Section */
+    .exercise-prompt {
+      margin-bottom: 1.5rem;
+    }
+    .exercise-instruction {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--brand-violet);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 0.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .exercise-prompt-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .exercise-prompt-sub {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* Target Slot Area (Where assembled sentence is built) */
+    .sentence-target-slot {
+      background: #F8FAFC;
+      border: 2px dashed #CBD5E1;
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1rem;
+      min-height: 90px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .sentence-target-slot.drag-over {
+      border-color: var(--brand-violet);
+      background: #FAF5FF;
+    }
+    .sentence-target-slot.empty::before {
+      content: attr(data-placeholder);
+      color: #94A3B8;
+      font-style: italic;
+      font-size: 0.95rem;
+      user-select: none;
+    }
+
+    /* Available Words / Tokens Pool */
+    .words-pool {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      min-height: 100px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Word Tile Styling */
+    .word-tile {
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 1.15rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+    .word-tile:hover {
+      border-color: var(--brand-violet);
+      background: #FAF5FF;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(99, 0, 202, 0.12);
+    }
+    .word-tile:active { transform: scale(0.96); }
+    .word-tile.placed {
+      background: linear-gradient(135deg, rgba(156, 0, 174, 0.08), rgba(99, 0, 202, 0.12));
+      border-color: rgba(99, 0, 202, 0.4);
+      color: var(--brand-violet);
+    }
+    .word-tile.in-pool-used {
+      opacity: 0.35;
+      pointer-events: none;
+      filter: grayscale(1);
+    }
+    .word-tile.block-tile {
+      background: #F0FDF4;
+      border-color: #86EFAC;
+      color: #166534;
+      padding: 0.75rem 1.35rem;
+    }
+    .word-tile.block-tile:hover {
+      border-color: #22C55E;
+      background: #DCFCE7;
+    }
+
+    /* Feedback & Explanation Box */
+    .feedback-box {
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      display: none;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      animation: fadeIn 0.25s ease;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.success {
+      background: var(--success-light);
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+    }
+    .feedback-box.error {
+      background: var(--danger-light);
+      border: 1px solid #FECACA;
+      color: #991B1B;
+    }
+    .feedback-box.hint-box {
+      background: var(--warning-light);
+      border: 1px solid #FDE68A;
+      color: #92400E;
+    }
+
+    /* Action Buttons Toolbar */
+    .workbench-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .actions-left, .actions-right {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Fill-in & Transform Inputs */
+    .text-answer-input {
+      width: 100%;
+      padding: 0.85rem 1.15rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.25rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .text-answer-input:focus {
+      border-color: var(--brand-violet);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.15);
+    }
+
+    /* Library Tab: Thematic Sets Grid */
+    .level-tabs-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .level-tab {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-lg);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .level-tab.active {
+      background: var(--brand-violet);
+      color: white;
+      border-color: var(--brand-violet);
+    }
+
+    .sets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+    .set-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .set-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(99, 0, 202, 0.4);
+    }
+    .set-card.active-set {
+      border: 2px solid var(--brand-violet);
+      background: #FAF5FF;
+    }
+    .set-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+    }
+    .set-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+    .set-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 1rem;
+    }
+
+    /* Custom Builder Tab */
+    .builder-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+    .builder-table th, .builder-table td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .builder-input {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+    }
+    .builder-input:focus {
+      outline: none;
+      border-color: var(--brand-violet);
+    }
+
+    /* End Screen Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+    .modal-overlay.show { display: flex; animation: fadeIn 0.3s ease; }
+    .modal-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      max-width: 580px;
+      width: 100%;
+      padding: 2.25rem 2rem;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-badge {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: var(--brand-gradient);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      margin: 0 auto 1rem;
+      box-shadow: var(--shadow-brand);
+    }
+    .modal-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+    .modal-metric-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 0.5rem;
+    }
+    .modal-metric-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .modal-metric-val {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--brand-violet);
+      margin-top: 0.2rem;
+    }
+
+    /* Print Styles */
+    @media print {
+      header, .nav-bar, .session-hud, .workbench-actions, .btn, .no-print {
+        display: none !important;
+      }
+      body { background: white; color: black; }
+      main { max-width: 100%; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
+
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container,
+      .app-footer > div {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo-area">
+        <span class="brand-badge">Ұстаз Лаб</span>
+        <div class="header-title">
+          <h1>🧩 Sentence Builder</h1>
+          <p data-i18n="appSubtitle">Собирай слова в правильном порядке, осваивай грамматику и учись строить предложения</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-header no-print" id="btnFullscreen" title="Полноэкранный режим">
+          ⛶ <span data-i18n="fullscreenBtn">На весь экран</span>
+        </button>
+        <button class="btn btn-header no-print" id="btnPrintA4" title="Печать листа заданий A4">
+          🖨️ <span data-i18n="printBtn">Печать A4</span>
+        </button>
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kz">KZ</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="nav-bar no-print">
+    <div class="nav-container">
+      <button class="nav-tab-btn active" data-tab="training">
+        🎯 <span data-i18n="tabTraining">Тренажёр предложений</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="library">
+        📚 <span data-i18n="tabLibrary">Библиотека наборов (14)</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="builder">
+        🛠️ <span data-i18n="tabBuilder">Конструктор упражнений</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="errors">
+        🔄 <span data-i18n="tabErrors">Повторение ошибок</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="stats">
+        📊 <span data-i18n="tabStats">Статистика</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="settings">
+        ⚙️ <span data-i18n="tabSettings">Настройки</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main>
+
+    <!-- TAB 1: TRAINING WORKBENCH -->
+    <div id="tab-training" class="tab-pane active">
+
+      <!-- Training HUD -->
+      <div class="session-hud">
+        <div class="hud-topic-box">
+          <span class="hud-level-badge badge-a1" id="hudLevelBadge">A1</span>
+          <div>
+            <div style="font-weight: 800; font-size: 1.1rem; color: var(--text);" id="hudSetTitle">A1 — Word Order</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);" id="hudExerciseIndex">Задание 1 из 10</div>
+          </div>
+        </div>
+
+        <!-- Mode switcher pills -->
+        <div class="mode-pills-bar no-print">
+          <button class="mode-pill active" data-mode="assemble" title="Режим А: Собери предложение">🔤 Собери слова</button>
+          <button class="mode-pill" data-mode="translate" title="Режим B: Перевод">🌐 По переводу</button>
+          <button class="mode-pill" data-mode="blank" title="Режим C: Заполни пропуск">✏️ Заполни пропуск</button>
+          <button class="mode-pill" data-mode="transform" title="Режим D: Измени форму">⚡ Трансформация</button>
+          <button class="mode-pill" data-mode="blocks" title="Режим E: Смысловые блоки">🧱 Блоки</button>
+        </div>
+
+        <div class="hud-metrics">
+          <div class="metric-pill">
+            <span style="color: var(--success);">✓</span>
+            <span class="metric-val" id="hudCorrectCount" style="color: var(--success);">0</span>
+          </div>
+          <div class="metric-pill">
+            <span style="color: var(--danger);">✗</span>
+            <span class="metric-val" id="hudErrorCount" style="color: var(--danger);">0</span>
+          </div>
+          <div class="metric-pill">
+            <span>⏱️</span>
+            <span class="metric-val" id="hudTimer">00:00</span>
+          </div>
+          <button class="btn btn-sm btn-outline" id="btnRestartSession" title="Перезапустить занятие">↺</button>
+        </div>
+      </div>
+
+      <!-- Workbench Card -->
+      <div class="workbench-card" id="workbenchCard">
+        
+        <!-- Prompt Section -->
+        <div>
+          <div class="exercise-prompt">
+            <div class="exercise-instruction">
+              <span id="promptInstruction">Составьте грамматически правильное предложение из слов:</span>
+              <button class="btn btn-sm btn-outline no-print" id="btnSpeakPrompt" title="Озвучить" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">🔊 Озвучить</button>
+            </div>
+            <div class="exercise-prompt-text" id="promptMainText">I eat an apple every morning.</div>
+            <div class="exercise-prompt-sub" id="promptSubText">Перевод: Я ем яблоко каждое утро.</div>
+          </div>
+
+          <!-- Dynamic Interaction Mode Container -->
+          <div id="modeInteractiveArea">
+            <!-- Mode A & B & E: Target Slot & Words Pool -->
+            <div id="tileInteractionContainer">
+              <div class="sentence-target-slot empty" id="targetSlot" data-placeholder="Нажимайте на слова ниже или перетаскивайте их сюда..."></div>
+              <div class="words-pool" id="wordsPool"></div>
+            </div>
+
+            <!-- Mode C & D: Text input container (when typing is active) -->
+            <div id="textInputContainer" style="display: none;">
+              <input type="text" class="text-answer-input" id="textAnswerInput" placeholder="Введите ваш вариант предложения..." autocomplete="off">
+            </div>
+          </div>
+
+          <!-- Feedback Box -->
+          <div class="feedback-box" id="feedbackBox"></div>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="workbench-actions">
+          <div class="actions-left">
+            <button class="btn btn-brand" id="btnCheckAnswer">✓ <span data-i18n="checkBtn">Проверить</span></button>
+            <button class="btn btn-outline" id="btnResetCurrent">↺ <span data-i18n="resetBtn">Сбросить</span></button>
+            <button class="btn btn-outline" id="btnHint">💡 <span data-i18n="hintBtn">Подсказка</span></button>
+          </div>
+          <div class="actions-right">
+            <button class="btn btn-accent" id="btnNextExercise" style="display: none;">➔ <span data-i18n="nextBtn">Следующее</span></button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- TAB 2: LIBRARY OF 14 PREDEFINED SETS -->
+    <div id="tab-library" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>📚 <span data-i18n="libTitle">Библиотека учебных наборов</span></span>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-sm btn-brand" id="btnExportAllJson">📁 Экспорт JSON</button>
+            <button class="btn btn-sm btn-outline" id="btnImportJson">📥 Импорт JSON</button>
+            <input type="file" id="jsonFileInput" accept=".json" style="display: none;">
+          </div>
+        </div>
+
+        <!-- Level Filter Tabs -->
+        <div class="level-tabs-bar">
+          <button class="level-tab active" data-lvl="all">Все уровни</button>
+          <button class="level-tab" data-lvl="A1">A1 — Beginner (6)</button>
+          <button class="level-tab" data-lvl="A2">A2 — Elementary (5)</button>
+          <button class="level-tab" data-lvl="B1">B1 — Intermediate (3)</button>
+          <button class="level-tab" data-lvl="custom">Мои наборы</button>
+        </div>
+
+        <!-- Grid of sets -->
+        <div class="sets-grid" id="setsGrid"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: CUSTOM EXERCISE BUILDER -->
+    <div id="tab-builder" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>🛠️ <span data-i18n="builderTitle">Конструктор собственных заданий</span></span>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-sm btn-accent" id="btnSaveCustomSet">💾 Сохранить набор</button>
+            <button class="btn btn-sm btn-outline" id="btnNewCustomSet">➕ Новый набор</button>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+          <div>
+            <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">Название набора:</label>
+            <input type="text" id="builderSetTitle" class="builder-input" value="Мой тренировочный набор">
+          </div>
+          <div>
+            <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">Уровень сложности:</label>
+            <select id="builderSetLevel" class="builder-input">
+              <option value="A1">A1 — Beginner</option>
+              <option value="A2">A2 — Elementary</option>
+              <option value="B1">B1 — Intermediate</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Exercises list in builder -->
+        <div style="overflow-x: auto;">
+          <table class="builder-table">
+            <thead>
+              <tr>
+                <th style="width: 40px;">#</th>
+                <th>Правильное предложение (EN)</th>
+                <th>Перевод (RU)</th>
+                <th>Грамматическое пояснение</th>
+                <th style="width: 90px;">Действия</th>
+              </tr>
+            </thead>
+            <tbody id="builderExercisesTbody"></tbody>
+          </table>
+        </div>
+
+        <div style="margin-top: 1rem; display: flex; gap: 0.75rem;">
+          <button class="btn btn-outline" id="btnAddBuilderRow">➕ Добавить предложение</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ERROR REVISION -->
+    <div id="tab-errors" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>🔄 <span data-i18n="tabErrors">Повторение ошибок</span></span>
+          <button class="btn btn-sm btn-brand" id="btnPracticeErrorsOnly">🎯 Тренировать проблемные предложения</button>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;" data-i18n="errorSub">
+          Предложения, в которых вы допускали неточности, накапливаются здесь для дополнительной проработки.
+        </p>
+
+        <div id="errorRevisionContainer"></div>
+      </div>
+    </div>
+
+    <!-- TAB 5: STATS -->
+    <div id="tab-stats" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>📊 <span data-i18n="tabStats">Статистика обучения</span></span>
+          <button class="btn btn-sm btn-outline" id="btnResetStats">Сбросить статистику</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+          <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; text-align: center;">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">ВЫПОЛНЕНО ЗАДАНИЙ</div>
+            <div style="font-size: 2rem; font-weight: 900; color: var(--brand-violet); margin-top: 0.25rem;" id="statTotalCompleted">0</div>
+          </div>
+          <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; text-align: center;">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">ВЕРНЫХ ОТВЕТОВ</div>
+            <div style="font-size: 2rem; font-weight: 900; color: var(--success); margin-top: 0.25rem;" id="statTotalCorrect">0</div>
+          </div>
+          <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; text-align: center;">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">ОШИБОК</div>
+            <div style="font-size: 2rem; font-weight: 900; color: var(--danger); margin-top: 0.25rem;" id="statTotalErrors">0</div>
+          </div>
+          <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; text-align: center;">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">ТОЧНОСТЬ</div>
+            <div style="font-size: 2rem; font-weight: 900; color: var(--accent-orange); margin-top: 0.25rem;" id="statAccuracy">100%</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="btn btn-sm btn-outline" id="btnExportStatsCsv">📁 Экспорт статистики в CSV</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: SETTINGS -->
+    <div id="tab-settings" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>⚙️ <span data-i18n="tabSettings">Настройки приложения</span></span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem;">
+          <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem;">
+            <div style="font-weight: 800; color: var(--brand-violet); margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+              <span>Звуковые эффекты</span>
+              <input type="checkbox" id="settingSound" checked style="width: 20px; height: 20px; cursor: pointer;">
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Синтез аудиосигналов успеха и ошибки через Web Audio API.</p>
+          </div>
+
+          <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem;">
+            <div style="font-weight: 800; color: var(--brand-violet); margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+              <span>Таймер упражнений</span>
+              <input type="checkbox" id="settingTimer" checked style="width: 20px; height: 20px; cursor: pointer;">
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Учёт времени, затраченного на выполнение каждого задания.</p>
+          </div>
+
+          <div style="background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem;">
+            <div style="font-weight: 800; color: var(--brand-violet); margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+              <span>Авто-озвучивание</span>
+              <input type="checkbox" id="settingTTS" style="width: 20px; height: 20px; cursor: pointer;">
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Озвучивать правильный ответ голосом (Web Speech API при наличии поддержки).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Session End Modal -->
+  <div class="modal-overlay" id="sessionEndModal">
+    <div class="modal-card">
+      <div class="modal-badge">🏆</div>
+      <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--text);" id="modalEndTitle">Занятие завершено!</h2>
+      <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 0.25rem;" id="modalEndSubtitle">Все предложения успешно разобраны!</p>
+
+      <div class="modal-metrics-grid">
+        <div class="modal-metric-box">
+          <div class="modal-metric-label">Заданий</div>
+          <div class="modal-metric-val" id="endTotalVal">10</div>
+        </div>
+        <div class="modal-metric-box">
+          <div class="modal-metric-label">Верно</div>
+          <div class="modal-metric-val" id="endCorrectVal" style="color: var(--success);">10</div>
+        </div>
+        <div class="modal-metric-box">
+          <div class="modal-metric-label">Ошибок</div>
+          <div class="modal-metric-val" id="endErrorsVal" style="color: var(--danger);">0</div>
+        </div>
+        <div class="modal-metric-box">
+          <div class="modal-metric-label">Точность</div>
+          <div class="modal-metric-val" id="endAccuracyVal">100%</div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+        <button class="btn btn-brand" id="btnEndRestart">🔄 Повторить тему</button>
+        <button class="btn btn-accent" id="btnEndReviewErrors" style="display:none;">🎯 Повторить ошибки</button>
+        <button class="btn btn-outline" id="btnEndClose">✕ Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Sentence Builder»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    // --- LOCALIZATION DICTIONARY ---
+    const I18N = {
+      ru: {
+        appSubtitle: "Собирай слова в правильном порядке, осваивай грамматику и учись строить предложения",
+        fullscreenBtn: "На весь экран",
+        printBtn: "Печать A4",
+        tabTraining: "Тренажёр предложений",
+        tabLibrary: "Библиотека наборов (14)",
+        tabBuilder: "Конструктор упражнений",
+        tabErrors: "Повторение ошибок",
+        tabStats: "Статистика",
+        tabSettings: "Настройки",
+        checkBtn: "Проверить",
+        resetBtn: "Сбросить",
+        hintBtn: "Подсказка",
+        nextBtn: "Следующее",
+        libTitle: "Библиотека учебных наборов",
+        builderTitle: "Конструктор собственных заданий",
+        errorSub: "Предложения, в которых вы допускали неточности, накапливаются здесь для дополнительной проработки.",
+        footerText: "Автономный образовательный тренажёр английской грамматики и синтаксиса. Работает офлайн на смартфонах, планшетах и интерактивных панелях."
+      },
+      kz: {
+        appSubtitle: "Сөздерді дұрыс ретпен құрастырып, грамматиканы меңгеріңіз және сөйлем құрауды үйреніңіз",
+        fullscreenBtn: "Толық экран",
+        printBtn: "A4 басып шығару",
+        tabTraining: "Сөйлем құрастырғыш",
+        tabLibrary: "Жинақтар кітапханасы (14)",
+        tabBuilder: "Жаттығу конструкторы",
+        tabErrors: "Қателермен жұмыс",
+        tabStats: "Статистика",
+        tabSettings: "Баптаулар",
+        checkBtn: "Тексеру",
+        resetBtn: "Тазалау",
+        hintBtn: "Көмек",
+        nextBtn: "Келесі",
+        libTitle: "Оқу жинақтарының кітапханасы",
+        builderTitle: "Жеке тапсырмалар конструкторы",
+        errorSub: "Жаттығу кезінде қателескен сөйлемдер осында жинақталып, қайталауға беріледі.",
+        footerText: "Ағылшын грамматикасы мен синтаксисінің автономды тренажеры. Смартфондар мен тақталарда интернетсіз жұмыс істейді."
+      },
+      en: {
+        appSubtitle: "Assemble words in the correct order, master grammar, and build natural English sentences",
+        fullscreenBtn: "Fullscreen",
+        printBtn: "Print A4",
+        tabTraining: "Sentence Builder",
+        tabLibrary: "Sets Library (14)",
+        tabBuilder: "Exercise Builder",
+        tabErrors: "Error Review",
+        tabStats: "Statistics",
+        tabSettings: "Settings",
+        checkBtn: "Check",
+        resetBtn: "Reset",
+        hintBtn: "Hint",
+        nextBtn: "Next",
+        libTitle: "Thematic Sets Library",
+        builderTitle: "Custom Exercise Builder",
+        errorSub: "Sentences where mistakes occurred accumulate here for focused revision.",
+        footerText: "Offline educational English grammar and syntax builder. Operates without internet on phones, tablets, and smartboards."
+      }
+    };
+
+    // --- 14 COMPREHENSIVE THEMATIC SETS (A1, A2, B1) ---
+    const DEFAULT_SETS = [
+      // 1. A1 Word Order
+      {
+        id: "a1_word_order",
+        title: "A1 — Word Order in Simple Sentences",
+        level: "A1",
+        desc: "Базовый порядок слов: Subject + Verb + Object + Place + Time.",
+        exercises: [
+          {
+            target: "I play tennis every Sunday.",
+            ru: "Я играю в теннис каждое воскресенье.",
+            kz: "Мен әр жексенбіде теннис ойнаймын.",
+            expl: "Английское утвердительное предложение строго следует порядку: Подлежащее (I) + Сказуемое (play) + Дополнение (tennis) + Обстоятельство времени (every Sunday).",
+            formula: "Subject + Verb + Object + Time",
+            tokens: ["I", "play", "tennis", "every", "Sunday"],
+            blocks: ["I", "play tennis", "every Sunday"],
+            blankWord: "play",
+            transformPrompt: "Поставьте глагол в форму 3-го лица (He):",
+            transformTarget: "He plays tennis every Sunday."
+          },
+          {
+            target: "She reads books in the library.",
+            ru: "Она читает книги в библиотеке.",
+            kz: "Ол кітапханада кітап оқиды.",
+            expl: "Обстоятельство места (in the library) ставится после прямого дополнения (books).",
+            formula: "Subject + Verb + Object + Place",
+            tokens: ["She", "reads", "books", "in", "the", "library"],
+            blocks: ["She", "reads books", "in the library"],
+            blankWord: "reads",
+            transformPrompt: "Сделайте предложение отрицательным:",
+            transformTarget: "She does not read books in the library.",
+            alternatives: ["She doesn't read books in the library."]
+          },
+          {
+            target: "We drink tea in the morning.",
+            ru: "Мы пьем чай по утрам.",
+            kz: "Біз таңертең шай ішеміз.",
+            expl: "Подлежащее (We) + Глагол (drink) + Дополнение (tea) + Время (in the morning).",
+            formula: "Subject + Verb + Object + Time",
+            tokens: ["We", "drink", "tea", "in", "the", "morning"],
+            blocks: ["We", "drink tea", "in the morning"],
+            blankWord: "drink",
+            transformPrompt: "Сделайте предложение вопросительным:",
+            transformTarget: "Do we drink tea in the morning?",
+            alternatives: ["Do you drink tea in the morning?"]
+          },
+          {
+            target: "My brother lives in London.",
+            ru: "Мой брат живет в Лондоне.",
+            kz: "Менің ағам Лондонда тұрады.",
+            expl: "В Present Simple для 3-го лица ед. ч. к глаголу добавляется окончание -s/-es.",
+            formula: "Subject (He) + Verb-s + Place",
+            tokens: ["My", "brother", "lives", "in", "London"],
+            blocks: ["My brother", "lives", "in London"],
+            blankWord: "lives",
+            transformPrompt: "Сделайте отрицание:",
+            transformTarget: "My brother does not live in London.",
+            alternatives: ["My brother doesn't live in London."]
+          },
+          {
+            target: "They watch movies at home.",
+            ru: "Они смотрят фильмы дома.",
+            kz: "Олар үйде фильм көреді.",
+            formula: "Subject + Verb + Object + Place",
+            tokens: ["They", "watch", "movies", "at", "home"],
+            blocks: ["They", "watch movies", "at home"],
+            blankWord: "watch",
+            transformPrompt: "Сделайте вопросительным:",
+            transformTarget: "Do they watch movies at home?"
+          },
+          {
+            target: "The cat sleeps on the sofa.",
+            ru: "Кот спит на диване.",
+            kz: "Мысық диванда ұйықтайды.",
+            formula: "Subject + Verb + Place",
+            tokens: ["The", "cat", "sleeps", "on", "the", "sofa"],
+            blocks: ["The cat", "sleeps", "on the sofa"],
+            blankWord: "sleeps",
+            transformPrompt: "Сделайте множественное число (The cats):",
+            transformTarget: "The cats sleep on the sofa."
+          },
+          {
+            target: "I see a big dog in the park.",
+            ru: "Я вижу большую собаку в парке.",
+            kz: "Мен саябақта үлкен ит көріп тұрмын.",
+            formula: "Subject + Verb + Object + Place",
+            tokens: ["I", "see", "a", "big", "dog", "in", "the", "park"],
+            blocks: ["I see", "a big dog", "in the park"],
+            blankWord: "see",
+            transformPrompt: "Сделайте отрицательным:",
+            transformTarget: "I do not see a big dog in the park.",
+            alternatives: ["I don't see a big dog in the park."]
+          },
+          {
+            target: "Children like sweet ice cream.",
+            ru: "Дети любят сладкое мороженое.",
+            kz: "Балалар тәтті балмұздақты жақсы көреді.",
+            formula: "Subject + Verb + Object",
+            tokens: ["Children", "like", "sweet", "ice", "cream"],
+            blocks: ["Children", "like", "sweet ice cream"],
+            blankWord: "like",
+            transformPrompt: "Замените на ед. число (The child):",
+            transformTarget: "The child likes sweet ice cream."
+          }
+        ]
+      },
+
+      // 2. A1 Verb To Be
+      {
+        id: "a1_to_be",
+        title: "A1 — Verb To Be (am / is / are)",
+        level: "A1",
+        desc: "Формы глагола-связки to be в настоящем времени.",
+        exercises: [
+          {
+            target: "I am a student at school.",
+            ru: "Я ученик в школе.",
+            kz: "Мен мектепте оқушымын.",
+            expl: "С местоимением I используется форма am.",
+            tokens: ["I", "am", "a", "student", "at", "school"],
+            blocks: ["I am", "a student", "at school"],
+            blankWord: "am",
+            transformPrompt: "Сделайте краткую форму:",
+            transformTarget: "I'm a student at school."
+          },
+          {
+            target: "She is very happy today.",
+            ru: "Она очень счастлива сегодня.",
+            kz: "Ол бүгін өте бақытты.",
+            expl: "С местоимениями he/she/it используется форма is.",
+            tokens: ["She", "is", "very", "happy", "today"],
+            blocks: ["She is", "very happy", "today"],
+            blankWord: "is",
+            transformPrompt: "Сделайте вопросительным:",
+            transformTarget: "Is she very happy today?"
+          },
+          {
+            target: "They are my best friends.",
+            ru: "Они мои лучшие друзья.",
+            kz: "Олар менің ең жақсы достарым.",
+            expl: "С местоимениями we/you/they используется форма are.",
+            tokens: ["They", "are", "my", "best", "friends"],
+            blocks: ["They are", "my best friends"],
+            blankWord: "are",
+            transformPrompt: "Сделайте отрицательным:",
+            transformTarget: "They are not my best friends.",
+            alternatives: ["They aren't my best friends."]
+          },
+          {
+            target: "The weather is sunny and warm.",
+            ru: "Погода солнечная и теплая.",
+            kz: "Ауа райы ашық және жылы.",
+            tokens: ["The", "weather", "is", "sunny", "and", "warm"],
+            blocks: ["The weather", "is", "sunny and warm"],
+            blankWord: "is",
+            transformPrompt: "Сделайте вопросительным:",
+            transformTarget: "Is the weather sunny and warm?"
+          },
+          {
+            target: "We are ready for the lesson.",
+            ru: "Мы готовы к уроку.",
+            kz: "Біз сабаққа дайынбыз.",
+            tokens: ["We", "are", "ready", "for", "the", "lesson"],
+            blocks: ["We are ready", "for the lesson"],
+            blankWord: "are",
+            transformPrompt: "Сделайте отрицательным:",
+            transformTarget: "We are not ready for the lesson.",
+            alternatives: ["We aren't ready for the lesson."]
+          },
+          {
+            target: "My father is a kind doctor.",
+            ru: "Мой папа добрый врач.",
+            kz: "Менің әкем мейірімді дәрігер.",
+            tokens: ["My", "father", "is", "a", "kind", "doctor"],
+            blocks: ["My father", "is a kind doctor"],
+            blankWord: "is",
+            transformPrompt: "Сделайте вопросительным:",
+            transformTarget: "Is my father a kind doctor?"
+          },
+          {
+            target: "You are always welcome here.",
+            ru: "Вам всегда здесь рады.",
+            kz: "Сіздерге мұнда әрқашан қуаныштымыз.",
+            tokens: ["You", "are", "always", "welcome", "here"],
+            blocks: ["You are", "always welcome", "here"],
+            blankWord: "are",
+            transformPrompt: "Сделайте отрицательным:",
+            transformTarget: "You are not always welcome here.",
+            alternatives: ["You aren't always welcome here."]
+          },
+          {
+            target: "This book is very interesting.",
+            ru: "Эта книга очень интересная.",
+            kz: "Бұл кітап өте қызықты.",
+            tokens: ["This", "book", "is", "very", "interesting"],
+            blocks: ["This book", "is very interesting"],
+            blankWord: "is",
+            transformPrompt: "Замените на множественное число (These books):",
+            transformTarget: "These books are very interesting."
+          }
+        ]
+      },
+
+      // 3. A1 Present Simple
+      {
+        id: "a1_present_simple",
+        title: "A1 — Present Simple Affirmative",
+        level: "A1",
+        desc: "Регулярные факты, привычки и добавление окончания -s/-es.",
+        exercises: [
+          {
+            target: "He works in a modern office.",
+            ru: "Он работает в современном офисе.",
+            kz: "Ол заманауи кеңседе жұмыс істейді.",
+            tokens: ["He", "works", "in", "a", "modern", "office"],
+            blocks: ["He", "works", "in a modern office"],
+            blankWord: "works",
+            transformPrompt: "Замените подлежащее на They:",
+            transformTarget: "They work in a modern office."
+          },
+          {
+            target: "She speaks English and French.",
+            ru: "Она говорит по-английски и по-французски.",
+            kz: "Ол ағылшын және француз тілдерінде сөйлейді.",
+            tokens: ["She", "speaks", "English", "and", "French"],
+            blocks: ["She speaks", "English and French"],
+            blankWord: "speaks",
+            transformPrompt: "Сделайте отрицательным:",
+            transformTarget: "She does not speak English and French.",
+            alternatives: ["She doesn't speak English and French."]
+          },
+          {
+            target: "We live in a beautiful city.",
+            ru: "Мы живем в красивом городе.",
+            kz: "Біз әдемі қалада тұрамыз.",
+            tokens: ["We", "live", "in", "a", "beautiful", "city"],
+            blocks: ["We live", "in a beautiful city"],
+            blankWord: "live",
+            transformPrompt: "Замените на He:",
+            transformTarget: "He lives in a beautiful city."
+          },
+          {
+            target: "My sister watches news in the evening.",
+            ru: "Моя сестра смотрит новости вечером.",
+            kz: "Менің әпкем кешке жаңалықтар көреді.",
+            tokens: ["My", "sister", "watches", "news", "in", "the", "evening"],
+            blocks: ["My sister", "watches news", "in the evening"],
+            blankWord: "watches",
+            transformPrompt: "Сделайте отрицательным:",
+            transformTarget: "My sister does not watch news in the evening.",
+            alternatives: ["My sister doesn't watch news in the evening."]
+          },
+          {
+            target: "Birds sing sweet songs in spring.",
+            ru: "Птицы поют приятные песни весной.",
+            kz: "Көктемде құстар әдемі ән салады.",
+            tokens: ["Birds", "sing", "sweet", "songs", "in", "spring"],
+            blocks: ["Birds sing", "sweet songs", "in spring"],
+            blankWord: "sing",
+            transformPrompt: "Замените на ед. число (The bird):",
+            transformTarget: "The bird sings sweet songs in spring."
+          },
+          {
+            target: "They play football after classes.",
+            ru: "Они играют в футбол после уроков.",
+            kz: "Олар сабақтан кейін футбол ойнайды.",
+            tokens: ["They", "play", "football", "after", "classes"],
+            blocks: ["They play football", "after classes"],
+            blankWord: "play",
+            transformPrompt: "Сделайте вопросительным:",
+            transformTarget: "Do they play football after classes?"
+          },
+          {
+            target: "He likes green tea with lemon.",
+            ru: "Он любит зеленый чай с лимоном.",
+            kz: "Ол лимон қосылған жасыл шайды жақсы көреді.",
+            tokens: ["He", "likes", "green", "tea", "with", "lemon"],
+            blocks: ["He likes", "green tea with lemon"],
+            blankWord: "likes",
+            transformPrompt: "Сделайте отрицательным:",
+            transformTarget: "He does not like green tea with lemon.",
+            alternatives: ["He doesn't like green tea with lemon."]
+          },
+          {
+            target: "The sun rises in the east.",
+            ru: "Солнце встает на востоке.",
+            kz: "Күн шығыстан шығады.",
+            tokens: ["The", "sun", "rises", "in", "the", "east"],
+            blocks: ["The sun", "rises in the east"],
+            blankWord: "rises",
+            transformPrompt: "Сделайте вопросительным:",
+            transformTarget: "Does the sun rise in the east?"
+          }
+        ]
+      },
+
+      // 4. A1 Questions & Negatives
+      {
+        id: "a1_questions_negatives",
+        title: "A1 — Questions and Negatives (Do / Does)",
+        level: "A1",
+        desc: "Вопросительные и отрицательные структуры с вспомогательными глаголами do/does.",
+        exercises: [
+          {
+            target: "Do you like chocolate ice cream?",
+            ru: "Ты любишь шоколадное мороженое?",
+            kz: "Сен шоколадты балмұздақты ұнатасың ба?",
+            tokens: ["Do", "you", "like", "chocolate", "ice", "cream"],
+            blocks: ["Do you like", "chocolate ice cream?"],
+            blankWord: "Do",
+            transformPrompt: "Сделайте отрицательный ответ:",
+            transformTarget: "I do not like chocolate ice cream.",
+            alternatives: ["I don't like chocolate ice cream."]
+          },
+          {
+            target: "Does he speak English well?",
+            ru: "Он хорошо говорит по-английски?",
+            kz: "Ол ағылшынша жақсы сөйлей ме?",
+            tokens: ["Does", "he", "speak", "English", "well"],
+            blocks: ["Does he speak", "English well?"],
+            blankWord: "Does",
+            transformPrompt: "Сделайте утверждение:",
+            transformTarget: "He speaks English well."
+          },
+          {
+            target: "I do not drink black coffee.",
+            ru: "Я не пью черный кофе.",
+            kz: "Мен қара кофе ішпеймін.",
+            tokens: ["I", "do", "not", "drink", "black", "coffee"],
+            blocks: ["I do not drink", "black coffee"],
+            blankWord: "not",
+            alternatives: ["I don't drink black coffee."]
+          },
+          {
+            target: "Where do you live now?",
+            ru: "Где ты сейчас живешь?",
+            kz: "Сен қазір қайда тұрасың?",
+            tokens: ["Where", "do", "you", "live", "now"],
+            blocks: ["Where do you live", "now?"],
+            blankWord: "Where"
+          },
+          {
+            target: "She does not eat spicy food.",
+            ru: "Она не ест острую пищу.",
+            kz: "Ол ащы тағам жемейді.",
+            tokens: ["She", "does", "not", "eat", "spicy", "food"],
+            blocks: ["She does not eat", "spicy food"],
+            blankWord: "does",
+            alternatives: ["She doesn't eat spicy food."]
+          },
+          {
+            target: "What time do they wake up?",
+            ru: "Во сколько они просыпаются?",
+            kz: "Олар сағат нешеде оянады?",
+            tokens: ["What", "time", "do", "they", "wake", "up"],
+            blocks: ["What time", "do they wake up?"]
+          },
+          {
+            target: "Does she play the piano?",
+            ru: "Она играет на пианино?",
+            kz: "Ол пианинода ойнай ма?",
+            tokens: ["Does", "she", "play", "the", "piano"],
+            blocks: ["Does she play", "the piano?"]
+          },
+          {
+            target: "We do not know his name.",
+            ru: "Мы не знаем его имя.",
+            kz: "Біз оның атын білмейміз.",
+            tokens: ["We", "do", "not", "know", "his", "name"],
+            blocks: ["We do not know", "his name"],
+            alternatives: ["We don't know his name."]
+          }
+        ]
+      },
+
+      // 5. A1 Daily Routines
+      {
+        id: "a1_daily_routines",
+        title: "A1 — Daily Routines & Frequency",
+        level: "A1",
+        desc: "Распорядок дня и наречия частоты (always, usually, often, never).",
+        exercises: [
+          {
+            target: "I usually wake up at seven o'clock.",
+            ru: "Я обычно просыпаюсь в семь часов.",
+            kz: "Мен әдетте сағат жетіде оянамын.",
+            tokens: ["I", "usually", "wake", "up", "at", "seven", "o'clock"],
+            blocks: ["I usually", "wake up", "at seven o'clock"]
+          },
+          {
+            target: "He always brushes his teeth in the morning.",
+            ru: "Он всегда чистит зубы утром.",
+            kz: "Ол таңертең әрқашан тісін тазалайды.",
+            tokens: ["He", "always", "brushes", "his", "teeth", "in", "the", "morning"],
+            blocks: ["He always brushes his teeth", "in the morning"]
+          },
+          {
+            target: "We often have lunch together.",
+            ru: "Мы часто обедаем вместе.",
+            kz: "Біз жиі бірге түскі ас ішеміз.",
+            tokens: ["We", "often", "have", "lunch", "together"],
+            blocks: ["We often", "have lunch together"]
+          },
+          {
+            target: "She never goes to bed late.",
+            ru: "Она никогда не ложится спать поздно.",
+            kz: "Ол ешқашан кеш жатпайды.",
+            tokens: ["She", "never", "goes", "to", "bed", "late"],
+            blocks: ["She never goes to bed", "late"]
+          },
+          {
+            target: "I sometimes drink green tea.",
+            ru: "Я иногда пью зеленый чай.",
+            kz: "Мен кейде жасыл шай ішемін.",
+            tokens: ["I", "sometimes", "drink", "green", "tea"],
+            blocks: ["I sometimes drink", "green tea"]
+          },
+          {
+            target: "They walk in the park every evening.",
+            ru: "Они гуляют в парке каждый вечер.",
+            kz: "Олар әр кеш сайын саябақта серуендейді.",
+            tokens: ["They", "walk", "in", "the", "park", "every", "evening"],
+            blocks: ["They walk in the park", "every evening"]
+          },
+          {
+            target: "My father drives to work by car.",
+            ru: "Мой отец ездит на работу на машине.",
+            kz: "Менің әкем жұмысқа көлікпен барады.",
+            tokens: ["My", "father", "drives", "to", "work", "by", "car"],
+            blocks: ["My father drives to work", "by car"]
+          },
+          {
+            target: "Children do their homework after school.",
+            ru: "Дети делают домашнее задание после школы.",
+            kz: "Балалар сабақтан соң үй тапсырмасын орындайды.",
+            tokens: ["Children", "do", "their", "homework", "after", "school"],
+            blocks: ["Children do their homework", "after school"]
+          }
+        ]
+      },
+
+      // 6. A1 Prepositions
+      {
+        id: "a1_prepositions",
+        title: "A1 — Prepositions of Place and Time",
+        level: "A1",
+        desc: "Предлоги in, on, at, under, behind, between.",
+        exercises: [
+          {
+            target: "The key is on the table.",
+            ru: "Ключ лежит на столе.",
+            kz: "Кілт үстелдің үстінде жатыр.",
+            tokens: ["The", "key", "is", "on", "the", "table"],
+            blocks: ["The key is", "on the table"]
+          },
+          {
+            target: "There are books in the bag.",
+            ru: "В сумке лежат книги.",
+            kz: "Сөмкеде кітаптар бар.",
+            tokens: ["There", "are", "books", "in", "the", "bag"],
+            blocks: ["There are books", "in the bag"]
+          },
+          {
+            target: "The cat is under the chair.",
+            ru: "Кот сидит под стулом.",
+            kz: "Мысық орындықтың астында.",
+            tokens: ["The", "cat", "is", "under", "the", "chair"],
+            blocks: ["The cat is", "under the chair"]
+          },
+          {
+            target: "Our lesson begins at nine o'clock.",
+            ru: "Наш урок начинается в девять часов.",
+            kz: "Біздің сабағымыз сағат тоғызда басталады.",
+            tokens: ["Our", "lesson", "begins", "at", "nine", "o'clock"],
+            blocks: ["Our lesson begins", "at nine o'clock"]
+          },
+          {
+            target: "She was born in October.",
+            ru: "Она родилась в октябре.",
+            kz: "Ол қазан айында дүниеге келген.",
+            tokens: ["She", "was", "born", "in", "October"],
+            blocks: ["She was born", "in October"]
+          },
+          {
+            target: "We meet on Monday morning.",
+            ru: "Мы встречаемся в понедельник утром.",
+            kz: "Біз дүйсенбі күні таңертең кездесеміз.",
+            tokens: ["We", "meet", "on", "Monday", "morning"],
+            blocks: ["We meet", "on Monday morning"]
+          },
+          {
+            target: "The car is behind the house.",
+            ru: "Машина находится за домом.",
+            kz: "Көлік үйдің артында тұр.",
+            tokens: ["The", "car", "is", "behind", "the", "house"],
+            blocks: ["The car is", "behind the house"]
+          },
+          {
+            target: "The bank is between the shop and school.",
+            ru: "Банк находится между магазином и школой.",
+            kz: "Банк дүкен мен мектептің арасында орналасқан.",
+            tokens: ["The", "bank", "is", "between", "the", "shop", "and", "school"],
+            blocks: ["The bank is", "between the shop and school"]
+          }
+        ]
+      },
+
+      // 7. A2 Present Continuous
+      {
+        id: "a2_present_continuous",
+        title: "A2 — Present Continuous (Actions Now)",
+        level: "A2",
+        desc: "Действия в момент речи (am/is/are + V-ing).",
+        exercises: [
+          {
+            target: "I am writing an email right now.",
+            ru: "Я пишу электронное письмо прямо сейчас.",
+            kz: "Мен дәл қазір хат жазып жатырмын.",
+            tokens: ["I", "am", "writing", "an", "email", "right", "now"],
+            blocks: ["I am writing", "an email", "right now"],
+            blankWord: "writing"
+          },
+          {
+            target: "She is listening to music in her room.",
+            ru: "Она слушает музыку в своей комнате.",
+            kz: "Ол бөлмесінде музыка тыңдап отыр.",
+            tokens: ["She", "is", "listening", "to", "music", "in", "her", "room"],
+            blocks: ["She is listening", "to music", "in her room"],
+            blankWord: "listening"
+          },
+          {
+            target: "They are playing football in the yard.",
+            ru: "Они играют в футбол во дворе.",
+            kz: "Олар аулада футбол ойнап жатыр.",
+            tokens: ["They", "are", "playing", "football", "in", "the", "yard"],
+            blocks: ["They are playing football", "in the yard"],
+            blankWord: "playing"
+          },
+          {
+            target: "What are you doing at the moment?",
+            ru: "Что ты делаешь в данный момент?",
+            kz: "Сен қазір не істеп жатырсың?",
+            tokens: ["What", "are", "you", "doing", "at", "the", "moment"],
+            blocks: ["What are you doing", "at the moment?"]
+          },
+          {
+            target: "It is raining heavily outside.",
+            ru: "На улице идет сильный дождь.",
+            kz: "Далада қатты жаңбыр жауып тұр.",
+            tokens: ["It", "is", "raining", "heavily", "outside"],
+            blocks: ["It is raining heavily", "outside"]
+          },
+          {
+            target: "We are preparing for our final exams.",
+            ru: "Мы готовимся к выпускным экзаменам.",
+            kz: "Біз қорытынды емтихандарға дайындалып жатырмыз.",
+            tokens: ["We", "are", "preparing", "for", "our", "final", "exams"],
+            blocks: ["We are preparing", "for our final exams"]
+          },
+          {
+            target: "He is cooking dinner for the family.",
+            ru: "Он готовит ужин для семьи.",
+            kz: "Ол отбасы үшін кешкі ас дайындап жатыр.",
+            tokens: ["He", "is", "cooking", "dinner", "for", "the", "family"],
+            blocks: ["He is cooking dinner", "for the family"]
+          },
+          {
+            target: "The children are not watching television.",
+            ru: "Дети сейчас не смотрят телевизор.",
+            kz: "Балалар теледидар көріп отырған жоқ.",
+            tokens: ["The", "children", "are", "not", "watching", "television"],
+            blocks: ["The children are not watching", "television"],
+            alternatives: ["The children aren't watching television."]
+          }
+        ]
+      },
+
+      // 8. A2 Past Simple
+      {
+        id: "a2_past_simple",
+        title: "A2 — Past Simple (Regular & Irregular)",
+        level: "A2",
+        desc: "Прошедшее простое время: глаголы с -ed и неправильные формы.",
+        exercises: [
+          {
+            target: "I visited my grandparents yesterday.",
+            ru: "Вчера я навестил своих бабушку и дедушку.",
+            kz: "Кеше мен ата-әжеме бардым.",
+            tokens: ["I", "visited", "my", "grandparents", "yesterday"],
+            blocks: ["I visited", "my grandparents", "yesterday"],
+            blankWord: "visited"
+          },
+          {
+            target: "She bought a new dress last week.",
+            ru: "Она купила новое платье на прошлой неделе.",
+            kz: "Ол өткен аптада жаңа көйлек сатып алды.",
+            tokens: ["She", "bought", "a", "new", "dress", "last", "week"],
+            blocks: ["She bought", "a new dress", "last week"],
+            blankWord: "bought"
+          },
+          {
+            target: "We went to the cinema on Sunday.",
+            ru: "Мы ходили в кино в воскресенье.",
+            kz: "Біз жексенбіде киноға бардық.",
+            tokens: ["We", "went", "to", "the", "cinema", "on", "Sunday"],
+            blocks: ["We went", "to the cinema", "on Sunday"],
+            blankWord: "went"
+          },
+          {
+            target: "Did you see that interesting movie?",
+            ru: "Ты видел тот интересный фильм?",
+            kz: "Сен сол қызықты фильмді көрдің бе?",
+            tokens: ["Did", "you", "see", "that", "interesting", "movie"],
+            blocks: ["Did you see", "that interesting movie?"]
+          },
+          {
+            target: "They did not finish their work yesterday.",
+            ru: "Они не закончили свою работу вчера.",
+            kz: "Олар кеше жұмыстарын аяқтаған жоқ.",
+            tokens: ["They", "did", "not", "finish", "their", "work", "yesterday"],
+            blocks: ["They did not finish", "their work", "yesterday"],
+            alternatives: ["They didn't finish their work yesterday."]
+          },
+          {
+            target: "He woke up early in the morning.",
+            ru: "Он проснулся рано утром.",
+            kz: "Ол таңертең ерте оянды.",
+            tokens: ["He", "woke", "up", "early", "in", "the", "morning"],
+            blocks: ["He woke up early", "in the morning"]
+          },
+          {
+            target: "Where did you spend your summer holidays?",
+            ru: "Где ты провел летние каникулы?",
+            kz: "Сен жазғы демалысыңды қайда өткіздің?",
+            tokens: ["Where", "did", "you", "spend", "your", "summer", "holidays"],
+            blocks: ["Where did you spend", "your summer holidays?"]
+          },
+          {
+            target: "She wrote an important letter yesterday.",
+            ru: "Вчера она написала важное письмо.",
+            kz: "Кеше ол маңызды хат жазды.",
+            tokens: ["She", "wrote", "an", "important", "letter", "yesterday"],
+            blocks: ["She wrote", "an important letter", "yesterday"]
+          }
+        ]
+      },
+
+      // 9. A2 Future Simple
+      {
+        id: "a2_future_simple",
+        title: "A2 — Future Simple (will / be going to)",
+        level: "A2",
+        desc: "Будущие действия, планы и предсказания.",
+        exercises: [
+          {
+            target: "I will call you tomorrow morning.",
+            ru: "Я позвоню тебе завтра утром.",
+            kz: "Мен саған ертең таңертең қоңырау шаламын.",
+            tokens: ["I", "will", "call", "you", "tomorrow", "morning"],
+            blocks: ["I will call you", "tomorrow morning"],
+            alternatives: ["I'll call you tomorrow morning."]
+          },
+          {
+            target: "She is going to visit Paris next month.",
+            ru: "Она собирается посетить Париж в следующем месяце.",
+            kz: "Ол келесі айда Парижге баруды жоспарлап отыр.",
+            tokens: ["She", "is", "going", "to", "visit", "Paris", "next", "month"],
+            blocks: ["She is going to visit", "Paris next month"]
+          },
+          {
+            target: "We will help you with your project.",
+            ru: "Мы поможем тебе с твоим проектом.",
+            kz: "Біз саған жобаңа көмектесеміз.",
+            tokens: ["We", "will", "help", "you", "with", "your", "project"],
+            blocks: ["We will help you", "with your project"]
+          },
+          {
+            target: "Will it rain tomorrow in our city?",
+            ru: "Завтра в нашем городе будет дождь?",
+            kz: "Ертең біздің қалада жаңбыр жауа ма?",
+            tokens: ["Will", "it", "rain", "tomorrow", "in", "our", "city"],
+            blocks: ["Will it rain tomorrow", "in our city?"]
+          },
+          {
+            target: "They will not travel this winter.",
+            ru: "Они не поедут путешествовать этой зимой.",
+            kz: "Олар биылғы қыста саяхаттамайды.",
+            tokens: ["They", "will", "not", "travel", "this", "winter"],
+            blocks: ["They will not travel", "this winter"],
+            alternatives: ["They won't travel this winter."]
+          },
+          {
+            target: "What are you going to do tonight?",
+            ru: "Что ты собираешься делать сегодня вечером?",
+            kz: "Сен бүгін кешке не істемекшісің?",
+            tokens: ["What", "are", "you", "going", "to", "do", "tonight"],
+            blocks: ["What are you going to do", "tonight?"]
+          },
+          {
+            target: "Scientists will find new sources of energy.",
+            ru: "Ученые найдут новые источники энергии.",
+            kz: "Ғалымдар жаңа энергия көздерін табады.",
+            tokens: ["Scientists", "will", "find", "new", "sources", "of", "energy"],
+            blocks: ["Scientists will find", "new sources of energy"]
+          },
+          {
+            target: "I promise I will not be late.",
+            ru: "Обещаю, я не опоздаю.",
+            kz: "Уәде беремін, мен кешікпеймін.",
+            tokens: ["I", "promise", "I", "will", "not", "be", "late"],
+            blocks: ["I promise", "I will not be late"],
+            alternatives: ["I promise I won't be late."]
+          }
+        ]
+      },
+
+      // 10. A2 Adjectives & Comparisons
+      {
+        id: "a2_comparisons",
+        title: "A2 — Adjectives and Comparisons",
+        level: "A2",
+        desc: "Сравнительная и превосходная степени прилагательных.",
+        exercises: [
+          {
+            target: "This car is faster than that bicycle.",
+            ru: "Эта машина быстрее того велосипеда.",
+            kz: "Бұл көлік ана велосипедтен жылдамырақ.",
+            tokens: ["This", "car", "is", "faster", "than", "that", "bicycle"],
+            blocks: ["This car is", "faster than", "that bicycle"]
+          },
+          {
+            target: "London is bigger than Oxford.",
+            ru: "Лондон больше Оксфорда.",
+            kz: "Лондон Оксфордтан үлкенірек.",
+            tokens: ["London", "is", "bigger", "than", "Oxford"],
+            blocks: ["London is", "bigger than Oxford"]
+          },
+          {
+            target: "This is the most interesting book in our library.",
+            ru: "Это самая интересная книга в нашей библиотеке.",
+            kz: "Бұл біздің кітапханадағы ең қызықты кітап.",
+            tokens: ["This", "is", "the", "most", "interesting", "book", "in", "our", "library"],
+            blocks: ["This is the most interesting book", "in our library"]
+          },
+          {
+            target: "English is easier than Chinese.",
+            ru: "Английский легче китайского.",
+            kz: "Ағылшын тілі қытай тілінен оңайырақ.",
+            tokens: ["English", "is", "easier", "than", "Chinese"],
+            blocks: ["English is", "easier than Chinese"]
+          },
+          {
+            target: "Mount Everest is the highest mountain in the world.",
+            ru: "Эверест — самая высокая гора в мире.",
+            kz: "Эверест — әлемдегі ең биік тау.",
+            tokens: ["Mount", "Everest", "is", "the", "highest", "mountain", "in", "the", "world"],
+            blocks: ["Mount Everest is", "the highest mountain", "in the world"]
+          },
+          {
+            target: "My brother is taller than me.",
+            ru: "Мой брат выше меня.",
+            kz: "Менің ағам менен ұзынырақ.",
+            tokens: ["My", "brother", "is", "taller", "than", "me"],
+            blocks: ["My brother is", "taller than me"]
+          },
+          {
+            target: "Health is more important than money.",
+            ru: "Здоровье важнее денег.",
+            kz: "Денсаулық ақшадан маңыздырақ.",
+            tokens: ["Health", "is", "more", "important", "than", "money"],
+            blocks: ["Health is", "more important than money"]
+          },
+          {
+            target: "Winter is the coldest season of the year.",
+            ru: "Зима — самое холодное время года.",
+            kz: "Қыс — жылдың ең суық мезгілі.",
+            tokens: ["Winter", "is", "the", "coldest", "season", "of", "the", "year"],
+            blocks: ["Winter is the coldest season", "of the year"]
+          }
+        ]
+      },
+
+      // 11. A2 Wh-Questions
+      {
+        id: "a2_wh_questions",
+        title: "A2 — Wh-Questions & Interrogatives",
+        level: "A2",
+        desc: "Специальные вопросы: What, Where, When, Why, Who, How.",
+        exercises: [
+          {
+            target: "What is your favorite school subject?",
+            ru: "Какой твой любимый школьный предмет?",
+            kz: "Сенің сүйікті мектеп пәнің қайсы?",
+            tokens: ["What", "is", "your", "favorite", "school", "subject"],
+            blocks: ["What is", "your favorite school subject?"]
+          },
+          {
+            target: "Where do you usually spend your weekend?",
+            ru: "Где ты обычно проводишь выходные?",
+            kz: "Сен әдетте демалыс күндеріңді қайда өткізесің?",
+            tokens: ["Where", "do", "you", "usually", "spend", "your", "weekend"],
+            blocks: ["Where do you usually spend", "your weekend?"]
+          },
+          {
+            target: "When does the train arrive at the station?",
+            ru: "Когда поезд прибывает на станцию?",
+            kz: "Пойыз станцияға қашан келеді?",
+            tokens: ["When", "does", "the", "train", "arrive", "at", "the", "station"],
+            blocks: ["When does the train arrive", "at the station?"]
+          },
+          {
+            target: "Why are you late for the lesson today?",
+            ru: "Почему ты опоздал на урок сегодня?",
+            kz: "Неге бүгін сабаққа кешіктің?",
+            tokens: ["Why", "are", "you", "late", "for", "the", "lesson", "today"],
+            blocks: ["Why are you late", "for the lesson today?"]
+          },
+          {
+            target: "How often do you visit your grandparents?",
+            ru: "Как часто ты навещаешь бабушку и дедушку?",
+            kz: "Ата-әжеңе қаншалықты жиі барасың?",
+            tokens: ["How", "often", "do", "you", "visit", "your", "grandparents"],
+            blocks: ["How often do you visit", "your grandparents?"]
+          },
+          {
+            target: "Who is that tall girl over there?",
+            ru: "Кто та высокая девушка вон там?",
+            kz: "Анау тұрған ұзын бойлы қыз кім?",
+            tokens: ["Who", "is", "that", "tall", "girl", "over", "there"],
+            blocks: ["Who is that tall girl", "over there?"]
+          },
+          {
+            target: "How many books did you read this month?",
+            ru: "Сколько книг ты прочитал в этом месяце?",
+            kz: "Осы айда неше кітап оқыдың?",
+            tokens: ["How", "many", "books", "did", "you", "read", "this", "month"],
+            blocks: ["How many books", "did you read this month?"]
+          },
+          {
+            target: "Which bus goes to the city center?",
+            ru: "Какой автобус едет в центр города?",
+            kz: "Қай автобус қала орталығына барады?",
+            tokens: ["Which", "bus", "goes", "to", "the", "city", "center"],
+            blocks: ["Which bus goes", "to the city center?"]
+          }
+        ]
+      },
+
+      // 12. B1 Present Perfect
+      {
+        id: "b1_present_perfect",
+        title: "B1 — Present Perfect (Experience & Result)",
+        level: "B1",
+        desc: "Связь прошлого с настоящим: have/has + V3.",
+        exercises: [
+          {
+            target: "I have already finished my homework.",
+            ru: "Я уже закончил домашнюю работу.",
+            kz: "Мен үй тапсырмамды орындап қойдым.",
+            tokens: ["I", "have", "already", "finished", "my", "homework"],
+            blocks: ["I have already finished", "my homework"],
+            alternatives: ["I've already finished my homework."]
+          },
+          {
+            target: "Have you ever been to Great Britain?",
+            ru: "Ты когда-нибудь был в Великобритании?",
+            kz: "Сен Ұлыбританияда болып көрдің бе?",
+            tokens: ["Have", "you", "ever", "been", "to", "Great", "Britain"],
+            blocks: ["Have you ever been", "to Great Britain?"]
+          },
+          {
+            target: "She has lived in this city since childhood.",
+            ru: "Она живет в этом городе с детства.",
+            kz: "Ол бала кезінен бері осы қалада тұрады.",
+            tokens: ["She", "has", "lived", "in", "this", "city", "since", "childhood"],
+            blocks: ["She has lived in this city", "since childhood"]
+          },
+          {
+            target: "They have not seen each other for years.",
+            ru: "Они не виделись годами.",
+            kz: "Олар бір-бірін көп жылдар бойы көрмеген.",
+            tokens: ["They", "have", "not", "seen", "each", "other", "for", "years"],
+            blocks: ["They have not seen each other", "for years"],
+            alternatives: ["They haven't seen each other for years."]
+          },
+          {
+            target: "Scientists have discovered a new planet.",
+            ru: "Ученые открыли новую планету.",
+            kz: "Ғалымдар жаңа планета ашты.",
+            tokens: ["Scientists", "have", "discovered", "a", "new", "planet"],
+            blocks: ["Scientists have discovered", "a new planet"]
+          },
+          {
+            target: "He has just lost his house keys.",
+            ru: "Он только что потерял свои ключи от дома.",
+            kz: "Ол жаңа ғана үйінің кілтін жоғалтып алды.",
+            tokens: ["He", "has", "just", "lost", "his", "house", "keys"],
+            blocks: ["He has just lost", "his house keys"]
+          },
+          {
+            target: "We have known each other for five years.",
+            ru: "Мы знаем друг друга уже пять лет.",
+            kz: "Біз бір-бірімізді бес жылдан бері білеміз.",
+            tokens: ["We", "have", "known", "each", "other", "for", "five", "years"],
+            blocks: ["We have known each other", "for five years"]
+          },
+          {
+            target: "How long have you studied English grammar?",
+            ru: "Как долго ты изучаешь английскую грамматику?",
+            kz: "Ағылшын грамматикасын оқып жатқаныңа қанша уақыт болды?",
+            tokens: ["How", "long", "have", "you", "studied", "English", "grammar"],
+            blocks: ["How long have you studied", "English grammar?"]
+          }
+        ]
+      },
+
+      // 13. B1 Modal Verbs
+      {
+        id: "b1_modal_verbs",
+        title: "B1 — Modal Verbs (must, should, can, have to)",
+        level: "B1",
+        desc: "Обязанность, совет, возможность и правила.",
+        exercises: [
+          {
+            target: "You should sleep at least eight hours.",
+            ru: "Тебе следует спать не менее восьми часов.",
+            kz: "Саған кем дегенде сегіз сағат ұйықтау керек.",
+            tokens: ["You", "should", "sleep", "at", "least", "eight", "hours"],
+            blocks: ["You should sleep", "at least eight hours"]
+          },
+          {
+            target: "Students must wear school uniform every day.",
+            ru: "Ученики обязаны носить школьную форму каждый день.",
+            kz: "Оқушылар күн сайын мектеп формасын киюге міндетті.",
+            tokens: ["Students", "must", "wear", "school", "uniform", "every", "day"],
+            blocks: ["Students must wear", "school uniform every day"]
+          },
+          {
+            target: "We have to finish this project today.",
+            ru: "Мы вынуждены закончить этот проект сегодня.",
+            kz: "Біз бұл жобаны бүгін аяқтауымыз керек.",
+            tokens: ["We", "have", "to", "finish", "this", "project", "today"],
+            blocks: ["We have to finish", "this project today"]
+          },
+          {
+            target: "You can borrow my dictionary if you need.",
+            ru: "Ты можешь взять мой словарь, если нужно.",
+            kz: "Қажет болса, сөздігімді ала аласың.",
+            tokens: ["You", "can", "borrow", "my", "dictionary", "if", "you", "need"],
+            blocks: ["You can borrow my dictionary", "if you need"]
+          },
+          {
+            target: "You must not use your phone during the exam.",
+            ru: "Нельзя пользоваться телефоном во время экзамена.",
+            kz: "Емтихан кезінде телефонды пайдалануға болмайды.",
+            tokens: ["You", "must", "not", "use", "your", "phone", "during", "the", "exam"],
+            blocks: ["You must not use your phone", "during the exam"],
+            alternatives: ["You mustn't use your phone during the exam."]
+          },
+          {
+            target: "Could you please help me with this task?",
+            ru: "Не могли бы вы помочь мне с этой задачей?",
+            kz: "Маған бұл тапсырма бойынша көмектесе аласыз ба?",
+            tokens: ["Could", "you", "please", "help", "me", "with", "this", "task"],
+            blocks: ["Could you please help me", "with this task?"]
+          },
+          {
+            target: "He might come to our party tonight.",
+            ru: "Возможно, он придет на нашу вечеринку сегодня.",
+            kz: "Ол бүгін кешке кешімізге келуі мүмкін.",
+            tokens: ["He", "might", "come", "to", "our", "party", "tonight"],
+            blocks: ["He might come", "to our party tonight"]
+          },
+          {
+            target: "You do not need to wake up early on Sunday.",
+            ru: "Тебе не нужно просыпаться рано в воскресенье.",
+            kz: "Жексенбі күні ерте оянудың қажеті жоқ.",
+            tokens: ["You", "do", "not", "need", "to", "wake", "up", "early", "on", "Sunday"],
+            blocks: ["You do not need to wake up early", "on Sunday"],
+            alternatives: ["You don't need to wake up early on Sunday."]
+          }
+        ]
+      },
+
+      // 14. B1 Conditionals & Complex
+      {
+        id: "b1_conditionals",
+        title: "B1 — Conditionals & Complex Sentences",
+        level: "B1",
+        desc: "Условные предложения первого типа (First Conditional) и союзы because, although, when, if.",
+        exercises: [
+          {
+            target: "If it rains tomorrow, we will stay at home.",
+            ru: "Если завтра пойдет дождь, мы останемся дома.",
+            kz: "Егер ертең жаңбыр жауса, біз үйде қаламыз.",
+            tokens: ["If", "it", "rains", "tomorrow,", "we", "will", "stay", "at", "home"],
+            blocks: ["If it rains tomorrow,", "we will stay at home"],
+            alternatives: ["We will stay at home if it rains tomorrow.", "We'll stay at home if it rains tomorrow."]
+          },
+          {
+            target: "She will pass the exam if she studies hard.",
+            ru: "Она сдаст экзамен, если будет усердно учиться.",
+            kz: "Егер ол тырысып оқыса, емтиханды тапсырады.",
+            tokens: ["She", "will", "pass", "the", "exam", "if", "she", "studies", "hard"],
+            blocks: ["She will pass the exam", "if she studies hard"],
+            alternatives: ["If she studies hard, she will pass the exam."]
+          },
+          {
+            target: "Although it was cold, we went for a walk.",
+            ru: "Хотя было холодно, мы пошли на прогулку.",
+            kz: "Күн суық болғанына қарамастан, біз серуендеуге шықтық.",
+            tokens: ["Although", "it", "was", "cold,", "we", "went", "for", "a", "walk"],
+            blocks: ["Although it was cold,", "we went for a walk"],
+            alternatives: ["We went for a walk although it was cold."]
+          },
+          {
+            target: "I stayed at home because I felt sick.",
+            ru: "Я остался дома, потому что плохо себя чувствовал.",
+            kz: "Өзімді нашар сезінгендіктен үйде қалдым.",
+            tokens: ["I", "stayed", "at", "home", "because", "I", "felt", "sick"],
+            blocks: ["I stayed at home", "because I felt sick"]
+          },
+          {
+            target: "When the bell rings, the students leave the classroom.",
+            ru: "Когда звенит звонок, ученики выходят из класса.",
+            kz: "Қоңырау соғылғанда оқушылар сыныптан шығады.",
+            tokens: ["When", "the", "bell", "rings,", "the", "students", "leave", "the", "classroom"],
+            blocks: ["When the bell rings,", "the students leave the classroom"]
+          },
+          {
+            target: "Unless you hurry up, you will miss the train.",
+            ru: "Если ты не поторопишься, ты опоздаешь на поезд.",
+            kz: "Егер асықпасаң, пойызға кешігесің.",
+            tokens: ["Unless", "you", "hurry", "up,", "you", "will", "miss", "the", "train"],
+            blocks: ["Unless you hurry up,", "you will miss the train"]
+          },
+          {
+            target: "He bought a new laptop so that he could work online.",
+            ru: "Он купил новый ноутбук, чтобы работать онлайн.",
+            kz: "Ол онлайн жұмыс істеу үшін жаңа ноутбук сатып алды.",
+            tokens: ["He", "bought", "a", "new", "laptop", "so", "that", "he", "could", "work", "online"],
+            blocks: ["He bought a new laptop", "so that he could work online"]
+          },
+          {
+            target: "As soon as I arrive at the airport, I will call you.",
+            ru: "Как только я прибуду в аэропорт, я позвоню тебе.",
+            kz: "Әуежайға жеткен бойда мен саған қоңырау шаламын.",
+            tokens: ["As", "soon", "as", "I", "arrive", "at", "the", "airport,", "I", "will", "call", "you"],
+            blocks: ["As soon as I arrive at the airport,", "I will call you"]
+          }
+        ]
+      }
+    ];
+
+    // --- APPLICATION STATE ---
+    const STATE = {
+      lang: 'ru',
+      activeTab: 'training',
+      activeMode: 'assemble', // assemble, translate, blank, transform, blocks
+      currentSetId: 'a1_word_order',
+      customSets: [],
+      errorRegistry: {}, // key: exercise target, val: { target, errorCount }
+      
+      // Active Exercise Session
+      sessionExercises: [],
+      currentIndex: 0,
+      placedTokens: [], // Array of { id, text }
+      availableTokens: [], // Array of { id, text, used: boolean }
+      correctCount: 0,
+      errorCount: 0,
+      startTime: 0,
+      timerInterval: null,
+      elapsedSeconds: 0,
+      hintStage: 0,
+      isReviewingErrors: false,
+      
+      // User Statistics
+      stats: {
+        totalCompleted: 0,
+        totalCorrect: 0,
+        totalErrors: 0
+      },
+      
+      // Settings
+      settings: {
+        sound: true,
+        timer: true,
+        tts: false
+      }
+    };
+
+    // --- LOCAL STORAGE ---
+    const STORAGE_KEY = 'ustazlab_sentence_builder_v1';
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.lang) STATE.lang = parsed.lang;
+          if (parsed.customSets) STATE.customSets = parsed.customSets;
+          if (parsed.errorRegistry) STATE.errorRegistry = parsed.errorRegistry;
+          if (parsed.stats) Object.assign(STATE.stats, parsed.stats);
+          if (parsed.settings) Object.assign(STATE.settings, parsed.settings);
+        }
+      } catch (e) {
+        console.warn('Storage load error', e);
+      }
+    }
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lang: STATE.lang,
+          customSets: STATE.customSets,
+          errorRegistry: STATE.errorRegistry,
+          stats: STATE.stats,
+          settings: STATE.settings
+        }));
+      } catch (e) {
+        console.warn('Storage save error', e);
+      }
+    }
+
+    // --- AUDIO SYNTHESIS (Web Audio API) ---
+    let audioCtx = null;
+    function playAudioTone(type) {
+      if (!STATE.settings.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now); // D5
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.12); // A5
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(261.63, now); // C4
+          osc.frequency.exponentialRampToValueAtTime(164.81, now + 0.15); // E3
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    // Optional Speech Synthesis
+    function speakEnglishText(text) {
+      if (!window.speechSynthesis) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    // --- NORMALIZATION & ANSWER CHECKING ---
+    function normalizeSentence(str) {
+      if (!str) return '';
+      let s = str.trim();
+      
+      // Normalize apostrophes
+      s = s.replace(/[`’‘]/g, "'");
+
+      // Expand common contractions for flexible matching
+      s = s.replace(/\bdon't\b/gi, "do not");
+      s = s.replace(/\bdoesn't\b/gi, "does not");
+      s = s.replace(/\bdidn't\b/gi, "did not");
+      s = s.replace(/\bisn't\b/gi, "is not");
+      s = s.replace(/\baren't\b/gi, "are not");
+      s = s.replace(/\bwasn't\b/gi, "was not");
+      s = s.replace(/\bweren't\b/gi, "were not");
+      s = s.replace(/\bwon't\b/gi, "will not");
+      s = s.replace(/\bcan't\b/gi, "cannot");
+      s = s.replace(/\bI'm\b/gi, "I am");
+      s = s.replace(/\bhe's\b/gi, "he is");
+      s = s.replace(/\bshe's\b/gi, "she is");
+      s = s.replace(/\bit's\b/gi, "it is");
+      s = s.replace(/\bwe're\b/gi, "we are");
+      s = s.replace(/\bthey're\b/gi, "they are");
+      s = s.replace(/\byou're\b/gi, "you are");
+      s = s.replace(/\bI've\b/gi, "I have");
+      s = s.replace(/\bwe've\b/gi, "we have");
+      s = s.replace(/\bthey've\b/gi, "they have");
+      s = s.replace(/\bI'll\b/gi, "I will");
+      s = s.replace(/\bwe'll\b/gi, "we will");
+      s = s.replace(/\bthey'll\b/gi, "they will");
+
+      // Remove punctuation attached to words for core word sequence check
+      s = s.replace(/[.,!?;:]/g, "");
+      // Collapse multiple spaces
+      s = s.replace(/\s+/g, " ");
+
+      return s.trim().toLowerCase();
+    }
+
+    function checkAnswerAgainstTarget(userStr, currentEx) {
+      const normUser = normalizeSentence(userStr);
+      const normTarget = normalizeSentence(currentEx.target);
+
+      if (normUser === normTarget) return true;
+
+      // Check predefined alternatives
+      if (Array.isArray(currentEx.alternatives)) {
+        for (const alt of currentEx.alternatives) {
+          if (normUser === normalizeSentence(alt)) return true;
+        }
+      }
+
+      // Check transform target if in transform mode
+      if (STATE.activeMode === 'transform' && currentEx.transformTarget) {
+        if (normUser === normalizeSentence(currentEx.transformTarget)) return true;
+      }
+
+      return false;
+    }
+
+    // --- INITIALIZATION ---
+    document.addEventListener('DOMContentLoaded', () => {
+      loadStorage();
+      setupLocalization();
+      setupTabs();
+      setupModePills();
+      setupTrainingActions();
+      setupLibraryView();
+      setupBuilderView();
+      setupErrorRevisionView();
+      setupStatsView();
+      setupSettingsView();
+      setupHeaderActions();
+
+      // Start with first set
+      loadSetAndStartSession(STATE.currentSetId);
+    });
+
+    // --- LOCALIZATION HANDLER ---
+    function setupLocalization() {
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+      setLanguage(STATE.lang);
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      STATE.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
+      });
+
+      renderSetsGrid();
+      updatePromptDisplay();
+      saveStorage();
+    }
+
+    // --- TABS CONTROLLER ---
+    function setupTabs() {
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-tab');
+          switchTab(tab);
+        });
+      });
+    }
+
+    function switchTab(tab) {
+      STATE.activeTab = tab;
+      document.querySelectorAll('.nav-tab-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+      });
+      document.querySelectorAll('.tab-pane').forEach(p => {
+        p.classList.toggle('active', p.id === 'tab-' + tab);
+      });
+
+      if (tab === 'library') renderSetsGrid();
+      if (tab === 'errors') renderErrorRevisionList();
+      if (tab === 'stats') updateStatsDisplay();
+    }
+
+    // --- MODE PILLS ---
+    function setupModePills() {
+      document.querySelectorAll('.mode-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.mode-pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          STATE.activeMode = pill.getAttribute('data-mode');
+          renderCurrentExercise();
+        });
+      });
+    }
+
+    // --- GET ACTIVE SET ---
+    function getActiveSet() {
+      const all = DEFAULT_SETS.concat(STATE.customSets);
+      return all.find(s => s.id === STATE.currentSetId) || DEFAULT_SETS[0];
+    }
+
+    // --- LOAD SET & START SESSION ---
+    function loadSetAndStartSession(setId, customExercisesSubset = null) {
+      STATE.currentSetId = setId;
+      const set = getActiveSet();
+
+      STATE.sessionExercises = customExercisesSubset ? customExercisesSubset : [...set.exercises];
+      STATE.currentIndex = 0;
+      STATE.correctCount = 0;
+      STATE.errorCount = 0;
+      STATE.elapsedSeconds = 0;
+
+      // Update HUD
+      document.getElementById('hudSetTitle').innerText = set.title;
+      const lvlEl = document.getElementById('hudLevelBadge');
+      lvlEl.innerText = set.level || 'A1';
+      lvlEl.className = 'hud-level-badge badge-' + (set.level ? set.level.toLowerCase() : 'a1');
+
+      startTimer();
+      renderCurrentExercise();
+    }
+
+    function startTimer() {
+      if (STATE.timerInterval) clearInterval(STATE.timerInterval);
+      STATE.startTime = Date.now();
+      const timerEl = document.getElementById('hudTimer');
+
+      if (!STATE.settings.timer) {
+        timerEl.innerText = '--:--';
+        return;
+      }
+
+      STATE.timerInterval = setInterval(() => {
+        STATE.elapsedSeconds = Math.floor((Date.now() - STATE.startTime) / 1000);
+        const mins = String(Math.floor(STATE.elapsedSeconds / 60)).padStart(2, '0');
+        const secs = String(STATE.elapsedSeconds % 60).padStart(2, '0');
+        timerEl.innerText = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    function updateHudMetrics() {
+      document.getElementById('hudExerciseIndex').innerText = `Задание ${STATE.currentIndex + 1} из ${STATE.sessionExercises.length}`;
+      document.getElementById('hudCorrectCount').innerText = STATE.correctCount;
+      document.getElementById('hudErrorCount').innerText = STATE.errorCount;
+    }
+
+    // --- RENDER EXERCISE BY MODE ---
+    function renderCurrentExercise() {
+      if (STATE.currentIndex >= STATE.sessionExercises.length) {
+        showSessionEndModal();
+        return;
+      }
+
+      const ex = STATE.sessionExercises[STATE.currentIndex];
+      STATE.hintStage = 0;
+      STATE.placedTokens = [];
+      STATE.availableTokens = [];
+
+      updateHudMetrics();
+      updatePromptDisplay();
+
+      // Reset feedback and action buttons
+      const fb = document.getElementById('feedbackBox');
+      fb.className = 'feedback-box';
+      fb.innerHTML = '';
+      document.getElementById('btnNextExercise').style.display = 'none';
+      document.getElementById('btnCheckAnswer').style.display = 'inline-flex';
+
+      const tileArea = document.getElementById('tileInteractionContainer');
+      const inputArea = document.getElementById('textInputContainer');
+
+      // Select tokens source depending on mode
+      let rawTokens = [];
+      if (STATE.activeMode === 'blocks' && Array.isArray(ex.blocks)) {
+        rawTokens = [...ex.blocks];
+      } else if (Array.isArray(ex.tokens)) {
+        rawTokens = [...ex.tokens];
+      } else {
+        // Fallback: split sentence
+        rawTokens = ex.target.replace(/[.,!?;:]/g, "").split(' ');
+      }
+
+      // Assign UNIQUE IDs to prevent bug with duplicates (e.g. "that that")
+      STATE.availableTokens = rawTokens.map((t, i) => ({
+        id: `tok_${i}_${t}`,
+        text: t,
+        used: false
+      }));
+
+      // Shuffle available tokens
+      STATE.availableTokens.sort(() => Math.random() - 0.5);
+
+      if (STATE.activeMode === 'transform') {
+        // Mode D: allow direct typing or tile building
+        tileArea.style.display = 'none';
+        inputArea.style.display = 'block';
+        const txtInput = document.getElementById('textAnswerInput');
+        txtInput.value = '';
+        txtInput.focus();
+      } else {
+        tileArea.style.display = 'block';
+        inputArea.style.display = 'none';
+        renderTilesSlots();
+      }
+    }
+
+    function updatePromptDisplay() {
+      const ex = STATE.sessionExercises[STATE.currentIndex];
+      if (!ex) return;
+
+      const instEl = document.getElementById('promptInstruction');
+      const mainEl = document.getElementById('promptMainText');
+      const subEl = document.getElementById('promptSubText');
+
+      if (STATE.activeMode === 'assemble') {
+        instEl.innerText = STATE.lang === 'ru' ? 'Соберите предложение из слов:' : (STATE.lang === 'kz' ? 'Сөздерден сөйлем құрастырыңыз:' : 'Assemble the sentence from words:');
+        mainEl.innerText = ex.target.replace(/[.,!?;:]/g, "");
+        subEl.innerText = (STATE.lang === 'kz' && ex.kz) ? `Аудармасы: ${ex.kz}` : (ex.ru ? `Перевод: ${ex.ru}` : '');
+      } else if (STATE.activeMode === 'translate') {
+        instEl.innerText = STATE.lang === 'ru' ? 'Постройте английское предложение по переводу:' : (STATE.lang === 'kz' ? 'Аударма бойынша ағылшын сөйлемін құраңыз:' : 'Translate and build the English sentence:');
+        mainEl.innerText = (STATE.lang === 'kz' && ex.kz) ? ex.kz : (ex.ru || ex.target);
+        subEl.innerText = STATE.lang === 'ru' ? 'Выберите слова в правильном порядке' : 'Дұрыс ретпен таңдаңыз';
+      } else if (STATE.activeMode === 'blank') {
+        instEl.innerText = STATE.lang === 'ru' ? 'Заполните пропущенное слово:' : (STATE.lang === 'kz' ? 'Бос орынды толтырыңыз:' : 'Fill in the blank:');
+        const blank = ex.blankWord || ex.tokens[1] || '___';
+        mainEl.innerText = ex.target.replace(blank, '______');
+        subEl.innerText = (STATE.lang === 'kz' && ex.kz) ? ex.kz : (ex.ru || '');
+      } else if (STATE.activeMode === 'transform') {
+        instEl.innerText = STATE.lang === 'ru' ? (ex.transformPrompt || 'Трансформируйте предложение:') : 'Сөйлемді өзгертіңіз:';
+        mainEl.innerText = ex.target;
+        subEl.innerText = (STATE.lang === 'kz' && ex.kz) ? ex.kz : (ex.ru || '');
+      } else if (STATE.activeMode === 'blocks') {
+        instEl.innerText = STATE.lang === 'ru' ? 'Расположите смысловые блоки в правильном порядке:' : 'Мағыналық блоктарды дұрыс ретпен орналастырыңыз:';
+        mainEl.innerText = (STATE.lang === 'kz' && ex.kz) ? ex.kz : (ex.ru || ex.target);
+        subEl.innerText = ex.formula ? `Схема: ${ex.formula}` : '';
+      }
+    }
+
+    // --- RENDER INTERACTIVE TILES ---
+    function renderTilesSlots() {
+      const targetSlot = document.getElementById('targetSlot');
+      const wordsPool = document.getElementById('wordsPool');
+
+      targetSlot.innerHTML = '';
+      wordsPool.innerHTML = '';
+
+      targetSlot.classList.toggle('empty', STATE.placedTokens.length === 0);
+
+      // Render placed tokens in target slot
+      STATE.placedTokens.forEach((tok, idx) => {
+        const div = document.createElement('div');
+        div.className = 'word-tile placed' + (STATE.activeMode === 'blocks' ? ' block-tile' : '');
+        div.innerText = tok.text;
+        div.draggable = true;
+        div.setAttribute('data-id', tok.id);
+
+        // Click to return to pool
+        div.addEventListener('click', () => {
+          returnTokenToPool(tok);
+        });
+
+        // Reordering Drag Events inside target slot
+        div.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', idx);
+          div.style.opacity = '0.5';
+        });
+        div.addEventListener('dragend', () => div.style.opacity = '1');
+        div.addEventListener('dragover', (e) => e.preventDefault());
+        div.addEventListener('drop', (e) => {
+          e.preventDefault();
+          const fromIdx = parseInt(e.dataTransfer.getData('text/plain'));
+          if (!isNaN(fromIdx) && fromIdx !== idx) {
+            const moved = STATE.placedTokens.splice(fromIdx, 1)[0];
+            STATE.placedTokens.splice(idx, 0, moved);
+            renderTilesSlots();
+          }
+        });
+
+        targetSlot.appendChild(div);
+      });
+
+      // Target slot drop handler for incoming tiles from pool
+      targetSlot.ondragover = (e) => {
+        e.preventDefault();
+        targetSlot.classList.add('drag-over');
+      };
+      targetSlot.ondragleave = () => targetSlot.classList.remove('drag-over');
+      targetSlot.ondrop = (e) => {
+        e.preventDefault();
+        targetSlot.classList.remove('drag-over');
+        const tokId = e.dataTransfer.getData('tokenId');
+        if (tokId) {
+          const tok = STATE.availableTokens.find(t => t.id === tokId && !t.used);
+          if (tok) placeToken(tok);
+        }
+      };
+
+      // Render available tokens in pool
+      STATE.availableTokens.forEach(tok => {
+        const div = document.createElement('div');
+        div.className = 'word-tile' + (tok.used ? ' in-pool-used' : '') + (STATE.activeMode === 'blocks' ? ' block-tile' : '');
+        div.innerText = tok.text;
+        div.draggable = !tok.used;
+        div.setAttribute('data-id', tok.id);
+
+        div.addEventListener('click', () => {
+          if (!tok.used) placeToken(tok);
+        });
+
+        div.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('tokenId', tok.id);
+        });
+
+        wordsPool.appendChild(div);
+      });
+    }
+
+    function placeToken(tok) {
+      tok.used = true;
+      STATE.placedTokens.push(tok);
+      renderTilesSlots();
+    }
+
+    function returnTokenToPool(tok) {
+      const pIdx = STATE.placedTokens.findIndex(t => t.id === tok.id);
+      if (pIdx !== -1) {
+        STATE.placedTokens.splice(pIdx, 1);
+        const avail = STATE.availableTokens.find(t => t.id === tok.id);
+        if (avail) avail.used = false;
+        renderTilesSlots();
+      }
+    }
+
+    // --- CHECK ANSWER ACTION ---
+    function setupTrainingActions() {
+      document.getElementById('btnCheckAnswer').addEventListener('click', handleCheckAnswer);
+      document.getElementById('btnResetCurrent').addEventListener('click', () => {
+        STATE.placedTokens = [];
+        STATE.availableTokens.forEach(t => t.used = false);
+        renderTilesSlots();
+        const fb = document.getElementById('feedbackBox');
+        fb.className = 'feedback-box';
+        fb.innerHTML = '';
+      });
+
+      document.getElementById('btnHint').addEventListener('click', handleHintClick);
+
+      document.getElementById('btnNextExercise').addEventListener('click', () => {
+        STATE.currentIndex++;
+        renderCurrentExercise();
+      });
+
+      document.getElementById('btnRestartSession').addEventListener('click', () => {
+        loadSetAndStartSession(STATE.currentSetId);
+      });
+
+      document.getElementById('btnSpeakPrompt').addEventListener('click', () => {
+        const ex = STATE.sessionExercises[STATE.currentIndex];
+        if (ex) speakEnglishText(ex.target);
+      });
+    }
+
+    function handleCheckAnswer() {
+      const ex = STATE.sessionExercises[STATE.currentIndex];
+      let userSentence = '';
+
+      if (STATE.activeMode === 'transform') {
+        userSentence = document.getElementById('textAnswerInput').value;
+      } else {
+        userSentence = STATE.placedTokens.map(t => t.text).join(' ');
+      }
+
+      if (!userSentence.trim()) {
+        alert(STATE.lang === 'ru' ? 'Пожалуйста, соберите предложение перед проверкой!' : 'Тексеруден бұрын сөйлемді жинаңыз!');
+        return;
+      }
+
+      const isCorrect = checkAnswerAgainstTarget(userSentence, ex);
+      const fb = document.getElementById('feedbackBox');
+
+      if (isCorrect) {
+        playAudioTone('success');
+        STATE.correctCount++;
+        STATE.stats.totalCorrect++;
+        STATE.stats.totalCompleted++;
+
+        fb.className = 'feedback-box show success';
+        fb.innerHTML = `
+          <strong>✓ ${STATE.lang === 'ru' ? 'Правильно! Отличная работа!' : (STATE.lang === 'kz' ? 'Дұрыс! Өте жақсы!' : 'Correct! Well done!')}</strong>
+          <div style="margin-top: 0.35rem; font-weight:700;">${ex.target}</div>
+          ${ex.expl ? `<div style="font-size:0.85rem; margin-top:0.25rem; opacity:0.9;">💡 ${ex.expl}</div>` : ''}
+        `;
+
+        document.getElementById('btnCheckAnswer').style.display = 'none';
+        document.getElementById('btnNextExercise').style.display = 'inline-flex';
+
+        if (STATE.settings.tts) speakEnglishText(ex.target);
+
+      } else {
+        playAudioTone('error');
+        STATE.errorCount++;
+        STATE.stats.totalErrors++;
+        STATE.stats.totalCompleted++;
+
+        // Record into error registry
+        if (!STATE.errorRegistry[ex.target]) {
+          STATE.errorRegistry[ex.target] = { target: ex.target, ru: ex.ru, kz: ex.kz, errors: 0 };
+        }
+        STATE.errorRegistry[ex.target].errors++;
+
+        fb.className = 'feedback-box show error';
+        fb.innerHTML = `
+          <strong>✗ ${STATE.lang === 'ru' ? 'Порядок слов не совсем верен. Попробуйте скорректировать!' : (STATE.lang === 'kz' ? 'Қате бар. Қайта көріңіз!' : 'Not quite right. Try adjusting the order!')}</strong>
+          <div style="font-size:0.85rem; margin-top:0.25rem;">Воспользуйтесь кнопкой «Подсказка», если затрудняетесь.</div>
+        `;
+      }
+
+      updateHudMetrics();
+      saveStorage();
+    }
+
+    // --- HINT CLICK HANDLER (5 LEVELS) ---
+    function handleHintClick() {
+      const ex = STATE.sessionExercises[STATE.currentIndex];
+      const fb = document.getElementById('feedbackBox');
+      STATE.hintStage++;
+
+      fb.className = 'feedback-box show hint-box';
+
+      if (STATE.hintStage === 1) {
+        // First word hint
+        const firstToken = ex.tokens ? ex.tokens[0] : ex.target.split(' ')[0];
+        fb.innerHTML = `💡 <strong>${STATE.lang === 'ru' ? 'Подсказка 1:' : '1-көмек:'}</strong> Первое слово предложения: <strong>«${firstToken}»</strong>`;
+      } else if (STATE.hintStage === 2) {
+        // Word count hint
+        const count = ex.tokens ? ex.tokens.length : ex.target.split(' ').length;
+        fb.innerHTML = `💡 <strong>${STATE.lang === 'ru' ? 'Подсказка 2:' : '2-көмек:'}</strong> Всего слов в предложении: <strong>${count}</strong>`;
+      } else if (STATE.hintStage === 3) {
+        // Grammar formula
+        fb.innerHTML = `💡 <strong>${STATE.lang === 'ru' ? 'Грамматическая схема:' : 'Сұлба:'}</strong> ${ex.formula || 'Subject + Verb + Object + Place + Time'}`;
+      } else if (STATE.hintStage === 4) {
+        // Translation
+        fb.innerHTML = `💡 <strong>${STATE.lang === 'ru' ? 'Перевод:' : 'Аударма:'}</strong> ${(STATE.lang === 'kz' && ex.kz) ? ex.kz : (ex.ru || ex.target)}`;
+      } else {
+        // Reveal full sentence
+        fb.innerHTML = `💡 <strong>${STATE.lang === 'ru' ? 'Правильный ответ:' : 'Дұрыс жауап:'}</strong> <span style="font-weight:800;">${ex.target}</span>`;
+      }
+    }
+
+    // --- SESSION END MODAL ---
+    function showSessionEndModal() {
+      if (STATE.timerInterval) clearInterval(STATE.timerInterval);
+      const modal = document.getElementById('sessionEndModal');
+      modal.classList.add('show');
+
+      const total = STATE.sessionExercises.length;
+      const acc = total > 0 ? Math.round((STATE.correctCount / total) * 100) : 100;
+
+      document.getElementById('endTotalVal').innerText = total;
+      document.getElementById('endCorrectVal').innerText = STATE.correctCount;
+      document.getElementById('endErrorsVal').innerText = STATE.errorCount;
+      document.getElementById('endAccuracyVal').innerText = `${acc}%`;
+
+      const errBtn = document.getElementById('btnEndReviewErrors');
+      errBtn.style.display = STATE.errorCount > 0 ? 'inline-flex' : 'none';
+    }
+
+    function setupHeaderActions() {
+      document.getElementById('btnEndClose').addEventListener('click', () => {
+        document.getElementById('sessionEndModal').classList.remove('show');
+      });
+      document.getElementById('btnEndRestart').addEventListener('click', () => {
+        document.getElementById('sessionEndModal').classList.remove('show');
+        loadSetAndStartSession(STATE.currentSetId);
+      });
+      document.getElementById('btnEndReviewErrors').addEventListener('click', () => {
+        document.getElementById('sessionEndModal').classList.remove('show');
+        startErrorPractice();
+      });
+
+      document.getElementById('btnFullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      });
+
+      document.getElementById('btnPrintA4').addEventListener('click', () => {
+        window.print();
+      });
+    }
+
+    function startErrorPractice() {
+      const errTargets = Object.keys(STATE.errorRegistry);
+      if (errTargets.length === 0) {
+        alert(STATE.lang === 'ru' ? 'Ошибок нет! Отличная память!' : 'Қателер жоқ!');
+        return;
+      }
+
+      // Collect exercises corresponding to error keys
+      const allEx = [];
+      DEFAULT_SETS.concat(STATE.customSets).forEach(s => {
+        s.exercises.forEach(e => {
+          if (errTargets.includes(e.target) && !allEx.some(x => x.target === e.target)) {
+            allEx.push(e);
+          }
+        });
+      });
+
+      if (allEx.length > 0) {
+        loadSetAndStartSession(STATE.currentSetId, allEx);
+        switchTab('training');
+      } else {
+        alert('Не удалось сформировать список ошибочных предложений.');
+      }
+    }
+
+    // --- TAB 2: LIBRARY VIEW ---
+    function setupLibraryView() {
+      document.querySelectorAll('.level-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.level-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          renderSetsGrid(tab.getAttribute('data-lvl'));
+        });
+      });
+
+      // JSON export & import
+      document.getElementById('btnExportAllJson').addEventListener('click', () => {
+        const data = {
+          version: "1.0",
+          exportedAt: new Date().toISOString(),
+          customSets: STATE.customSets
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'sentence_builder_sets.json';
+        a.click();
+      });
+
+      const fileInput = document.getElementById('jsonFileInput');
+      document.getElementById('btnImportJson').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (Array.isArray(parsed.customSets)) {
+              STATE.customSets = STATE.customSets.concat(parsed.customSets);
+              saveStorage();
+              renderSetsGrid();
+              alert(`Успешно импортировано наборов: ${parsed.customSets.length}`);
+            } else {
+              alert('Ошибка формата файла JSON!');
+            }
+          } catch (err) {
+            alert('Не удалось прочитать JSON: ' + err.message);
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    function renderSetsGrid(lvlFilter = 'all') {
+      const grid = document.getElementById('setsGrid');
+      grid.innerHTML = '';
+
+      const all = DEFAULT_SETS.concat(STATE.customSets);
+      const filtered = all.filter(s => {
+        if (lvlFilter === 'all') return true;
+        if (lvlFilter === 'custom') return STATE.customSets.some(cs => cs.id === s.id);
+        return s.level === lvlFilter;
+      });
+
+      filtered.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'set-card' + (s.id === STATE.currentSetId ? ' active-set' : '');
+        card.innerHTML = `
+          <div>
+            <div class="set-header">
+              <span class="hud-level-badge badge-${(s.level || 'a1').toLowerCase()}">${s.level || 'A1'}</span>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">${s.exercises.length} заданий</span>
+            </div>
+            <div class="set-title">${s.title}</div>
+            <div class="set-desc">${s.desc || 'Набор практических предложений.'}</div>
+          </div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button class="btn btn-sm btn-brand">Выбрать ➔</button>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          loadSetAndStartSession(s.id);
+          switchTab('training');
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    // --- TAB 3: CUSTOM EXERCISE BUILDER ---
+    function setupBuilderView() {
+      document.getElementById('btnAddBuilderRow').addEventListener('click', () => {
+        addBuilderRow('', '', '');
+      });
+
+      document.getElementById('btnNewCustomSet').addEventListener('click', () => {
+        document.getElementById('builderSetTitle').value = 'Новый набор';
+        document.getElementById('builderExercisesTbody').innerHTML = '';
+        for (let i = 0; i < 4; i++) addBuilderRow('', '', '');
+      });
+
+      document.getElementById('btnSaveCustomSet').addEventListener('click', saveCustomSet);
+
+      // Initial rows
+      for (let i = 0; i < 4; i++) addBuilderRow('', '', '');
+    }
+
+    function addBuilderRow(target = '', ru = '', expl = '') {
+      const tbody = document.getElementById('builderExercisesTbody');
+      const idx = tbody.children.length + 1;
+      const tr = document.createElement('tr');
+
+      tr.innerHTML = `
+        <td style="font-weight:700; color:var(--text-muted);">${idx}</td>
+        <td><input type="text" class="builder-input in-target" value="${target}" placeholder="We play tennis on Sundays."></td>
+        <td><input type="text" class="builder-input in-ru" value="${ru}" placeholder="Перевод предложения"></td>
+        <td><input type="text" class="builder-input in-expl" value="${expl}" placeholder="Грамматическое пояснение"></td>
+        <td><button class="btn btn-sm btn-outline btn-del-row" style="color:var(--danger);">🗑️</button></td>
+      `;
+
+      tr.querySelector('.btn-del-row').addEventListener('click', () => tr.remove());
+      tbody.appendChild(tr);
+    }
+
+    function saveCustomSet() {
+      const title = document.getElementById('builderSetTitle').value.trim() || 'Пользовательский набор';
+      const level = document.getElementById('builderSetLevel').value;
+
+      const exercises = [];
+      document.querySelectorAll('#builderExercisesTbody tr').forEach(tr => {
+        const target = tr.querySelector('.in-target').value.trim();
+        const ru = tr.querySelector('.in-ru').value.trim();
+        const expl = tr.querySelector('.in-expl').value.trim();
+        if (target) {
+          exercises.push({
+            target,
+            ru,
+            expl,
+            tokens: target.replace(/[.,!?;:]/g, "").split(' ')
+          });
+        }
+      });
+
+      if (exercises.length < 2) {
+        alert('Заполните минимум 2 предложения для набора!');
+        return;
+      }
+
+      const newSet = {
+        id: 'custom_' + Date.now(),
+        title,
+        level,
+        desc: 'Пользовательский набор упражнений.',
+        exercises
+      };
+
+      STATE.customSets.push(newSet);
+      saveStorage();
+      alert('Набор успешно сохранен!');
+      loadSetAndStartSession(newSet.id);
+      switchTab('training');
+    }
+
+    // --- TAB 4: ERROR REVISION VIEW ---
+    function setupErrorRevisionView() {
+      document.getElementById('btnPracticeErrorsOnly').addEventListener('click', startErrorPractice);
+    }
+
+    function renderErrorRevisionList() {
+      const box = document.getElementById('errorRevisionContainer');
+      box.innerHTML = '';
+
+      const keys = Object.keys(STATE.errorRegistry);
+      if (keys.length === 0) {
+        box.innerHTML = `
+          <div style="text-align:center; padding:2.5rem; color:var(--text-muted);">
+            <div style="font-size:3rem; margin-bottom:0.5rem;">🎉</div>
+            <div style="font-size:1.15rem; font-weight:800; color:var(--text);">Ошибок нет!</div>
+            <p>Вы ещё не совершали ошибок или успешно отработали все проблемные предложения.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = `
+        <table class="builder-table">
+          <thead>
+            <tr>
+              <th>Предложение</th>
+              <th>Перевод</th>
+              <th style="width:120px;">Ошибок</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      keys.forEach(k => {
+        const item = STATE.errorRegistry[k];
+        html += `
+          <tr>
+            <td><strong>${item.target}</strong></td>
+            <td>${item.ru || ''}</td>
+            <td><span style="color:var(--danger); font-weight:800;">${item.errors}</span></td>
+          </tr>
+        `;
+      });
+
+      html += '</tbody></table>';
+      box.innerHTML = html;
+    }
+
+    // --- TAB 5: STATS VIEW ---
+    function setupStatsView() {
+      document.getElementById('btnResetStats').addEventListener('click', () => {
+        if (confirm('Сбросить накопленную статистику?')) {
+          STATE.stats = { totalCompleted: 0, totalCorrect: 0, totalErrors: 0 };
+          saveStorage();
+          updateStatsDisplay();
+        }
+      });
+
+      document.getElementById('btnExportStatsCsv').addEventListener('click', () => {
+        let csv = 'Metric,Value\n';
+        csv += `TotalCompleted,${STATE.stats.totalCompleted}\n`;
+        csv += `TotalCorrect,${STATE.stats.totalCorrect}\n`;
+        csv += `TotalErrors,${STATE.stats.totalErrors}\n`;
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'sentence_builder_stats.csv';
+        a.click();
+      });
+    }
+
+    function updateStatsDisplay() {
+      document.getElementById('statTotalCompleted').innerText = STATE.stats.totalCompleted;
+      document.getElementById('statTotalCorrect').innerText = STATE.stats.totalCorrect;
+      document.getElementById('statTotalErrors').innerText = STATE.stats.totalErrors;
+
+      const acc = STATE.stats.totalCompleted > 0
+        ? Math.round((STATE.stats.totalCorrect / STATE.stats.totalCompleted) * 100)
+        : 100;
+      document.getElementById('statAccuracy').innerText = `${acc}%`;
+    }
+
+    // --- TAB 6: SETTINGS VIEW ---
+    function setupSettingsView() {
+      const soundEl = document.getElementById('settingSound');
+      const timerEl = document.getElementById('settingTimer');
+      const ttsEl = document.getElementById('settingTTS');
+
+      soundEl.checked = STATE.settings.sound;
+      timerEl.checked = STATE.settings.timer;
+      ttsEl.checked = STATE.settings.tts;
+
+      soundEl.addEventListener('change', (e) => {
+        STATE.settings.sound = e.target.checked;
+        saveStorage();
+      });
+
+      timerEl.addEventListener('change', (e) => {
+        STATE.settings.timer = e.target.checked;
+        saveStorage();
+        startTimer();
+      });
+
+      ttsEl.addEventListener('change', (e) => {
+        STATE.settings.tts = e.target.checked;
+        saveStorage();
+      });
+    }
+
+  </script>
+</body>
+</html>

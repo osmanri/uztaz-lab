@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>History Timeline — Интерактивная историческая хронология | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивная хронология всемирной истории и истории Казахстана: события, эпохи, личности, сравнение цивилизаций и тренировочные режимы.">
+  <link rel="canonical" href="https://ustazlab.kz/app/history-timeline.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="History Timeline — Интерактивная историческая хронология | Ұстаз Лаб">
+  <meta property="og:description" content="Интерактивная хронология всемирной истории и истории Казахстана: события, эпохи, личности, сравнение цивилизаций и тренировочные режимы.">
+  <meta property="og:url" content="https://ustazlab.kz/app/history-timeline.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_history-timeline.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="History Timeline — Интерактивная историческая хронология | Ұстаз Лаб">
+  <meta name="twitter:description" content="Интерактивная хронология всемирной истории и истории Казахстана: события, эпохи, личности, сравнение цивилизаций и тренировочные режимы.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_history-timeline.jpg">
+    <link rel="icon" type="image/svg+xml" href="images/fav-history-timeline.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ==========================================================================
+       ҰСТАЗ ЛАБ DESIGN SYSTEM & HISTORICAL PALETTES
+       ========================================================================== */
+    :root {
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #B500C9 0%, #7500EE 62%, #2A17FF 100%);
+      --brand-accent: #EA580C;
+      --brand-accent-hover: #F97316;
+
+      /* Epoch Semantic Colors */
+      --epoch-ancient: #D97706;       /* Gold / Amber */
+      --epoch-medieval: #059669;      /* Emerald / Jade */
+      --epoch-modern: #0284C7;        /* Sky Blue */
+      --epoch-contemporary: #7C3AED;  /* Deep Violet */
+      --epoch-kazakhstan: #0EA5E9;    /* Steppe Cyan */
+
+      /* Base Backgrounds */
+      --bg-dark: #0A0918;
+      --bg-card: #13112A;
+      --bg-card-hover: #1A173B;
+      --bg-surface: #1E1B44;
+      --bg-surface-light: #2A265E;
+      --border-color: rgba(156, 0, 174, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --text-gold: #FCD34D;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+      --shadow-glow: 0 0 25px rgba(156, 0, 174, 0.35);
+      --shadow-btn: 0 4px 16px rgba(99, 0, 202, 0.45);
+
+      --transition-fast: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-normal: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 15% 10%, #170E33 0%, var(--bg-dark) 60%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Oswald', 'Inter', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(10, 9, 24, 0.8);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 0, 202, 0.45);
+      border-radius: var(--radius-sm);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(156, 0, 174, 0.7);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    main.container,
+    main {
+      flex: 1;
+      padding-top: 32px;
+      padding-bottom: 40px;
+    }
+
+    /* ==========================================================================
+       HEADER & APP NAVIGATION
+       ========================================================================== */
+    .app-header {
+      background: rgba(19, 17, 42, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-logo-badge {
+      width: 44px;
+      height: 44px;
+      background: var(--brand-gradient);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: #fff;
+      box-shadow: var(--shadow-btn);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 20px;
+      line-height: 1.1;
+      background: linear-gradient(90deg, #FFFFFF, #E0E7FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-text span {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition-fast);
+    }
+    .nav-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .nav-btn.active {
+      color: #fff;
+      background: var(--bg-surface-light);
+      border-color: var(--border-color);
+      box-shadow: inset 0 0 12px rgba(156, 0, 174, 0.2);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .lang-btn.active {
+      background: var(--brand-purple);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(99, 0, 202, 0.4);
+    }
+
+    .icon-ctrl-btn {
+      width: 38px;
+      height: 38px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-fast);
+    }
+    .icon-ctrl-btn:hover {
+      color: #fff;
+      border-color: var(--brand-magenta);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       MAIN VIEWS
+       ========================================================================== */
+    main {
+      flex: 1;
+      padding: 24px 0 40px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition-normal);
+      user-select: none;
+    }
+    .btn-primary {
+      background: var(--brand-gradient);
+      color: #fff;
+      box-shadow: var(--shadow-btn);
+    }
+    .btn-primary:hover {
+      background: var(--brand-gradient-hover);
+      box-shadow: 0 6px 20px rgba(156, 0, 174, 0.6);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: #fff;
+      border-color: var(--border-color);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-surface-light);
+      border-color: var(--brand-magenta);
+      transform: translateY(-2px);
+    }
+    .btn-accent {
+      background: var(--brand-accent);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.4);
+    }
+    .btn-accent:hover {
+      background: var(--brand-accent-hover);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .btn-outline:hover {
+      color: #fff;
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(30, 27, 68, 0.9) 0%, rgba(19, 17, 42, 0.85) 100%),
+                  radial-gradient(circle at 80% 20%, rgba(156, 0, 174, 0.25) 0%, transparent 60%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 32px 36px;
+      margin-bottom: 26px;
+      position: relative;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: rgba(156, 0, 174, 0.2);
+      border: 1px solid rgba(156, 0, 174, 0.4);
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #D8B4FE;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .hero-title {
+      font-size: 34px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    .hero-subtitle {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      max-width: 720px;
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .section-head h2 {
+      font-size: 22px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       TIMELINE CARDS & CATALOG
+       ========================================================================== */
+    .timelines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .tl-set-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition-normal);
+      position: relative;
+      overflow: hidden;
+    }
+    .tl-set-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--brand-gradient);
+      opacity: 0.6;
+    }
+    .tl-set-card:hover {
+      border-color: var(--brand-magenta);
+      background: var(--bg-card-hover);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-glow);
+    }
+    .tl-set-card:hover::before {
+      opacity: 1;
+    }
+
+    .tl-card-epoch {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .badge-ancient { background: rgba(217, 119, 6, 0.2); color: #FBBF24; border: 1px solid rgba(217, 119, 6, 0.4); }
+    .badge-medieval { background: rgba(5, 150, 105, 0.2); color: #6EE7B7; border: 1px solid rgba(5, 150, 105, 0.4); }
+    .badge-modern { background: rgba(2, 132, 199, 0.2); color: #7DD3FC; border: 1px solid rgba(2, 132, 199, 0.4); }
+    .badge-contemporary { background: rgba(124, 58, 237, 0.2); color: #C084FC; border: 1px solid rgba(124, 58, 237, 0.4); }
+    .badge-kazakhstan { background: rgba(14, 165, 233, 0.2); color: #38BDF8; border: 1px solid rgba(14, 165, 233, 0.5); }
+
+    .tl-card-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .tl-card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+    .tl-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       MAIN INTERACTIVE TIMELINE VIEW
+       ========================================================================== */
+    .timeline-view-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 22px 28px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .timeline-meta-title h2 {
+      font-size: 24px;
+      color: #fff;
+    }
+    .timeline-meta-title p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .timeline-controls-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      margin-bottom: 20px;
+    }
+
+    .tl-filter-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      padding: 6px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    /* Timeline Container (Horizontal Axis) */
+    .timeline-canvas-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 30px 20px;
+      margin-bottom: 24px;
+      position: relative;
+      box-shadow: var(--shadow-md);
+      overflow-x: auto;
+      overflow-y: hidden;
+      min-height: 380px;
+    }
+
+    .timeline-axis-track {
+      position: relative;
+      min-width: 1400px;
+      height: 300px;
+      padding-top: 120px;
+    }
+
+    .timeline-main-line {
+      position: absolute;
+      top: 150px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, rgba(156, 0, 174, 0.4), rgba(99, 0, 202, 0.8), rgba(19, 0, 246, 0.8), rgba(14, 165, 233, 0.6));
+      border-radius: 2px;
+    }
+
+    .timeline-event-node {
+      position: absolute;
+      transform: translateX(-50%);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .timeline-event-node:hover {
+      transform: translateX(-50%) scale(1.06);
+      z-index: 10;
+    }
+
+    .node-pin {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--brand-purple);
+      box-shadow: 0 0 12px var(--brand-purple);
+      margin: 4px 0;
+    }
+
+    .node-label-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      min-width: 130px;
+      max-width: 180px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-fast);
+    }
+    .timeline-event-node:hover .node-label-card {
+      border-color: var(--brand-magenta);
+      background: var(--bg-surface-light);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .node-year-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-gold);
+      letter-spacing: 0.04em;
+    }
+    .node-title-snippet {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    /* Event positions above/below line */
+    .timeline-event-node.pos-above {
+      bottom: 154px;
+    }
+    .timeline-event-node.pos-below {
+      top: 154px;
+    }
+
+    /* Vertical Timeline View Option */
+    .vertical-timeline-container {
+      display: none;
+      position: relative;
+      padding: 20px 0;
+      max-width: 800px;
+      margin: 0 auto 30px;
+    }
+    .vertical-timeline-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: var(--brand-gradient);
+      transform: translateX(-50%);
+    }
+
+    .vert-item {
+      position: relative;
+      margin-bottom: 28px;
+      width: 50%;
+      padding: 0 24px;
+    }
+    .vert-item.left {
+      left: 0;
+      text-align: right;
+    }
+    .vert-item.right {
+      left: 50%;
+      text-align: left;
+    }
+    .vert-item::after {
+      content: '';
+      position: absolute;
+      top: 16px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--brand-magenta);
+      box-shadow: 0 0 10px var(--brand-magenta);
+    }
+    .vert-item.left::after {
+      right: -7px;
+    }
+    .vert-item.right::after {
+      left: -7px;
+    }
+
+    /* Comparison Parallel Timelines */
+    .compare-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 28px 24px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+    .compare-track {
+      min-width: 1200px;
+      position: relative;
+      height: 200px;
+      padding-top: 10px;
+      margin-bottom: 28px;
+    }
+    .compare-track:first-child {
+      border-bottom: 1px dashed var(--border-subtle);
+      padding-bottom: 20px;
+    }
+    .compare-track-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #D8B4FE;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .compare-track .timeline-main-line {
+      top: 100px;
+    }
+
+    /* ==========================================================================
+       PERSONALITIES DIRECTORY
+       ========================================================================== */
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .figure-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition-normal);
+    }
+    .figure-card:hover {
+      border-color: var(--brand-magenta);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .figure-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .figure-avatar-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--brand-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .figure-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .figure-years {
+      font-size: 12px;
+      color: var(--text-gold);
+    }
+    .figure-bio {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE TRAINING & QUIZ MODES
+       ========================================================================== */
+    .trainer-container {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .trainer-header-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 18px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .trainer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 32px 36px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .q-instruction {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Mode A: Drag & Order Items */
+    .order-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .order-item-row {
+      background: var(--bg-surface);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: var(--transition-fast);
+      cursor: grab;
+      user-select: none;
+    }
+    .order-item-row:active {
+      cursor: grabbing;
+      background: var(--bg-surface-light);
+    }
+    .order-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+    .order-drag-handle {
+      color: var(--text-muted);
+      font-size: 18px;
+      cursor: grab;
+    }
+    .order-item-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .order-item-btns {
+      display: flex;
+      gap: 4px;
+    }
+    .arrow-move-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .arrow-move-btn:hover {
+      color: #fff;
+      border-color: var(--brand-magenta);
+    }
+
+    /* Mode C: Side-by-Side Comparison */
+    .side-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .side-compare-card {
+      background: var(--bg-surface);
+      border: 2px solid rgba(156, 0, 174, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .side-compare-card:hover {
+      border-color: var(--brand-magenta);
+      background: var(--bg-surface-light);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* ==========================================================================
+       CONSTRUCTOR & TEACHER TOOLS
+       ========================================================================== */
+    .constructor-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 30px;
+      margin-bottom: 28px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .form-control {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+    }
+    .form-control:focus {
+      border-color: var(--brand-magenta);
+      box-shadow: 0 0 10px rgba(156, 0, 174, 0.3);
+    }
+
+    /* ==========================================================================
+       MODALS & DETAIL DRAWER
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(5, 4, 15, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease forwards;
+    }
+
+    .modal-dialog {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      max-width: 620px;
+      width: 100%;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .modal-header h3 {
+      font-size: 22px;
+      color: #fff;
+    }
+    .modal-close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-surface-light);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+      z-index: 2000;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .toast-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .toast-box.toast-success { border-color: #10B981; background: #064E3B; }
+    .toast-box.toast-error { border-color: #EF4444; background: #7F1D1D; }
+
+    /* Print Stylesheet */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .app-header, .btn, .timeline-controls-bar, .modal-backdrop, .toast-box, .header-controls {
+        display: none !important;
+      }
+      .print-area {
+        display: block !important;
+      }
+      .print-header {
+        border-bottom: 2px solid #000;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+      }
+    }
+
+    .app-footer {
+      background: rgba(10, 11, 20, 0.85);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 18px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .app-footer a:hover {
+      color: #e9d5ff !important;
+      text-decoration: underline !important;
+    }
+
+    @media (max-width: 768px) {
+      .header-inner { height: 60px; }
+      .hero-banner { padding: 22px 18px; }
+      .hero-title { font-size: 26px; }
+      .side-compare-grid { grid-template-columns: 1fr; }
+      .trainer-card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       APP HEADER & CONTROLS
+       ========================================================================== -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-group" onclick="App.showView('home')">
+        <div class="brand-logo-badge">HT</div>
+        <div class="brand-text">
+          <h1>History Timeline</h1>
+          <span>Ұстаз Лаб • Хронология</span>
+        </div>
+      </div>
+
+      <nav class="header-nav" id="mainNav">
+        <button class="nav-btn active" data-view="home" onclick="App.showView('home')">
+          <span>🏠</span> <span data-i18n="nav_home">Главная</span>
+        </button>
+        <button class="nav-btn" data-view="timeline" onclick="App.openDefaultTimeline()">
+          <span>⏳</span> <span data-i18n="nav_timeline">Лента времени</span>
+        </button>
+        <button class="nav-btn" data-view="compare" onclick="App.showView('compare')">
+          <span>⚖️</span> <span data-i18n="nav_compare">Сравнение</span>
+        </button>
+        <button class="nav-btn" data-view="figures" onclick="App.showView('figures')">
+          <span>👑</span> <span data-i18n="nav_figures">Личности</span>
+        </button>
+        <button class="nav-btn" data-view="trainer" onclick="App.startTrainingMode('order')">
+          <span>⚡</span> <span data-i18n="nav_trainer">Тренировка</span>
+        </button>
+        <button class="nav-btn" data-view="builder" onclick="App.showView('builder')">
+          <span>🛠️</span> <span data-i18n="nav_builder">Конструктор</span>
+        </button>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru" onclick="App.setLanguage('ru')">RU</button>
+          <button class="lang-btn" data-lang="kz" onclick="App.setLanguage('kz')">KZ</button>
+          <button class="lang-btn" data-lang="en" onclick="App.setLanguage('en')">EN</button>
+        </div>
+        <button class="icon-ctrl-btn" id="soundToggleBtn" onclick="App.toggleSound()" title="Звук">
+          <span id="soundIcon">🔊</span>
+        </button>
+        <button class="icon-ctrl-btn" onclick="App.toggleFullscreen()" title="Полноэкранный режим">
+          <span>⛶</span>
+        </button>
+        <a href="/for-teachers/app" class="icon-ctrl-btn" title="Каталог приложений" style="text-decoration:none;">
+          <span>📋</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================== -->
+  <main class="container">
+
+    <!-- VIEW 1: HOME CATALOG & DASHBOARD -->
+    <section class="view-section active" id="view-home">
+      <div class="hero-banner">
+        <div class="hero-tag">Ұстаз Лаб • Интерактивная историческая лаборатория</div>
+        <h2 class="hero-title">History Timeline</h2>
+        <p class="hero-subtitle">
+          Исследуй историю через события, эпохи и личности. Создавай собственные временные шкалы и проверяй знания на интерактивных тренажёрах.
+        </p>
+        <div class="quick-bar">
+          <button class="btn btn-primary" onclick="App.openTimelineSet('kz_history')">
+            <span>🇰🇿</span> <span data-i18n="btn_kz_history">История Казахстана</span>
+          </button>
+          <button class="btn btn-secondary" onclick="App.openTimelineSet('world_history')">
+            <span>🌍</span> <span data-i18n="btn_world_history">Всемирная история</span>
+          </button>
+          <button class="btn btn-accent" onclick="App.startTrainingMode('order')">
+            <span>⚡</span> <span data-i18n="btn_start_quiz">Хронологический тест</span>
+          </button>
+          <button class="btn btn-outline" onclick="App.printCurrentTimeline()">
+            <span>🖨️</span> <span data-i18n="btn_print">Печать A4</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2><span>📚</span> <span data-i18n="sec_timelines_catalog">Каталог исторических хронологий (14 наборов)</span></h2>
+      </div>
+
+      <div class="timelines-grid" id="timelinesCatalogGrid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- VIEW 2: INTERACTIVE TIMELINE SCREEN -->
+    <section class="view-section" id="view-timeline">
+      <div class="timeline-view-header">
+        <div class="timeline-meta-title">
+          <button class="btn btn-outline btn-sm" onclick="App.showView('home')" style="margin-bottom:6px;">← К каталогу</button>
+          <h2 id="activeTlTitle">История Казахстана</h2>
+          <p id="activeTlDesc">Ключевые вехи становления государственности на территории Казахстана.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-secondary btn-sm" id="btnToggleTimelineOrientation" onclick="App.toggleTimelineViewMode()">
+            <span id="viewModeIcon">↕️</span> <span id="viewModeLabel">Вертикальный вид</span>
+          </button>
+          <button class="btn btn-primary btn-sm" onclick="App.startPracticeForActiveSet()">
+            <span>⚡</span> Тренировать хронологию
+          </button>
+        </div>
+      </div>
+
+      <!-- Controls & Filter Toolbar -->
+      <div class="timeline-controls-bar">
+        <span style="font-size:13px; font-weight:700; color:#D8B4FE;">Фильтр:</span>
+        <select class="tl-filter-select" id="categoryFilterSelect" onchange="App.filterActiveTimeline()">
+          <option value="all">Все категории</option>
+          <option value="politics">Политика и государства</option>
+          <option value="war">Войны и сражения</option>
+          <option value="culture">Культура и наука</option>
+          <option value="society">Общество и реформы</option>
+        </select>
+
+        <span style="font-size:13px; font-weight:700; color:#D8B4FE; margin-left: 10px;">Масштаб:</span>
+        <button class="btn btn-outline btn-sm" onclick="App.zoomTimeline(1.2)">🔍 +</button>
+        <button class="btn btn-outline btn-sm" onclick="App.zoomTimeline(0.8)">🔍 -</button>
+        <button class="btn btn-outline btn-sm" onclick="App.resetZoomTimeline()">Сброс</button>
+
+        <span style="flex:1;"></span>
+        <button class="btn btn-outline btn-sm" onclick="App.printCurrentTimeline()">🖨️ Печать карточек</button>
+      </div>
+
+      <!-- Horizontal Timeline View -->
+      <div class="timeline-canvas-wrapper" id="horizontalTimelineWrapper">
+        <div class="timeline-axis-track" id="timelineTrackAxis">
+          <div class="timeline-main-line"></div>
+          <!-- Event Nodes rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Vertical Timeline View (Alternative) -->
+      <div class="vertical-timeline-container" id="verticalTimelineWrapper">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- VIEW 3: DUAL TIMELINE COMPARISON -->
+    <section class="view-section" id="view-compare">
+      <div class="section-head">
+        <h2><span>⚖️</span> <span data-i18n="sec_compare_title">Параллельное сравнение исторических хронологий</span></h2>
+      </div>
+
+      <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">
+        Синхронизированные временные шкалы позволяют сопоставлять события в Казахстане и мире в одну и ту же историческую эпоху.
+      </p>
+
+      <div class="compare-container">
+        <div class="compare-track">
+          <div class="compare-track-label">Линия 1: История Казахстана (Тюркские каганаты, Казахское ханство, Алаш)</div>
+          <div class="timeline-main-line" style="top:115px;"></div>
+          <div id="compareTrack1Axis"></div>
+        </div>
+        <div class="compare-track">
+          <div class="compare-track-label">Линия 2: Всемирная история (Европа, Азия, мировые цивилизации)</div>
+          <div class="timeline-main-line" style="top:115px;"></div>
+          <div id="compareTrack2Axis"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: HISTORICAL FIGURES DIRECTORY -->
+    <section class="view-section" id="view-figures">
+      <div class="section-head">
+        <h2><span>👑</span> <span data-i18n="sec_figures_title">Исторические личности</span></h2>
+      </div>
+
+      <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">
+        Выдающиеся правители, полководцы, учёные и мыслители, определившие ход истории.
+      </p>
+
+      <div class="figures-grid" id="figuresDirectoryGrid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- VIEW 5: INTERACTIVE TRAINING -->
+    <section class="view-section" id="view-trainer">
+      <div class="trainer-container">
+        <div class="trainer-header-card">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <button class="btn btn-outline btn-sm" onclick="App.showView('home')">✕</button>
+            <div style="font-size:13px; font-weight:800; color:#D8B4FE; text-transform:uppercase;" id="trainerModeBadge">
+              Режим: Хронологический порядок
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:16px;">
+            <div style="color:#FBBF24; font-weight:700;">⭐ <span id="trainerScore">0</span></div>
+            <div style="color:#F97316; font-weight:800;">🔥 <span id="trainerStreak">0</span></div>
+          </div>
+        </div>
+
+        <div class="trainer-card" id="trainerQuestionCard">
+          <div class="q-instruction" id="trainerInstruction">
+            <span>ℹ️</span> Расставьте исторические события в правильном хронологическом порядке:
+          </div>
+
+          <!-- Dynamic interactive game area -->
+          <div id="trainerDynamicArea">
+            <!-- Order list or Comparison choices will render here -->
+          </div>
+
+          <div id="trainerFeedbackBox" style="display:none; padding:16px; border-radius:12px; margin-top:16px;"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-outline btn-sm" onclick="App.requestTrainerHint()">💡 Подсказка</button>
+            <button class="btn btn-primary" id="trainerCheckBtn" onclick="App.checkTrainerAnswer()">Проверить результат</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: CONSTRUCTOR / BUILDER -->
+    <section class="view-section" id="view-builder">
+      <div class="constructor-card">
+        <div class="section-head">
+          <h2><span>🛠️</span> <span data-i18n="sec_builder_title">Конструктор собственной хронологии</span></h2>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="App.exportCustomTimelineJSON()">📥 Экспорт JSON</button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
+              📤 Импорт JSON
+              <input type="file" id="importTimelineInput" accept=".json" style="display:none;" onchange="App.importCustomTimelineJSON(event)">
+            </label>
+          </div>
+        </div>
+
+        <form id="customEventForm" onsubmit="App.saveCustomEvent(event)">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label">Название исторического события:</label>
+              <input type="text" class="form-control" id="ceTitle" placeholder="Например: Образование Казахского ханства" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Год (для до н.э. используйте отрицательное число, например -530):</label>
+              <input type="number" class="form-control" id="ceYear" placeholder="1465" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Отображаемая дата / интервал:</label>
+              <input type="text" class="form-control" id="ceDateStr" placeholder="ок. 1465 г." required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Эпоха:</label>
+              <select class="form-control" id="ceEpoch">
+                <option value="ancient">Древний мир</option>
+                <option value="medieval">Средние века</option>
+                <option value="modern">Новое время</option>
+                <option value="contemporary">Новейшее время</option>
+                <option value="kazakhstan">История Казахстана</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Категория:</label>
+              <select class="form-control" id="ceCategory">
+                <option value="politics">Политика и государства</option>
+                <option value="war">Войны и сражения</option>
+                <option value="culture">Культура и наука</option>
+                <option value="society">Общество и реформы</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Краткое описание события:</label>
+              <textarea class="form-control" id="ceDesc" rows="2" placeholder="Основатели Керей и Жанибек откочевали в Семиречье..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Причины события:</label>
+              <input type="text" class="form-control" id="ceCauses" placeholder="Кризис государства Абулхаира...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Исторические последствия:</label>
+              <input type="text" class="form-control" id="ceEffects" placeholder="Сплочение казахских родов...">
+            </div>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn btn-primary">💾 Добавить событие в хронологию</button>
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('customEventForm').reset()">Очистить</button>
+          </div>
+        </form>
+
+        <h3 style="color:#fff; font-size:18px; margin: 30px 0 16px;">Пользовательские события (<span id="customEventsCount">0</span>)</h3>
+        <div id="customEventsListContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       APP FOOTER
+       ========================================================================== -->
+  <footer class="app-footer no-print">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «History Timeline»</span>
+      <div class="footer-links" style="display:flex; align-items:center; gap:16px;">
+        <a href="/for-teachers/app" style="color:#c084fc; text-decoration:none; font-weight:600;"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" style="color:#c084fc; text-decoration:none; font-weight:600;"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       DETAIL MODAL
+       ========================================================================== -->
+  <div class="modal-backdrop" id="eventDetailModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="mEventTitle">Событие</h3>
+        <button class="modal-close-btn" onclick="App.closeModal()">✕</button>
+      </div>
+      <div style="margin-bottom:12px;">
+        <span class="tl-card-epoch" id="mEventBadge">Эпоха</span>
+        <span style="font-size:15px; font-weight:800; color:var(--text-gold); margin-left:10px;" id="mEventDate">1465 г.</span>
+      </div>
+      <p id="mEventDesc" style="color:#E5E7EB; line-height:1.6; margin-bottom:16px;"></p>
+      
+      <div style="background:var(--bg-surface); border-radius:var(--radius-md); padding:14px; margin-bottom:16px; font-size:13.5px;">
+        <div style="margin-bottom:8px;"><strong>🔍 Причины:</strong> <span id="mEventCauses" style="color:var(--text-muted);">—</span></div>
+        <div style="margin-bottom:8px;"><strong>⚡ Ход события / Последствия:</strong> <span id="mEventEffects" style="color:var(--text-muted);">—</span></div>
+        <div><strong>👑 Связанные личности:</strong> <span id="mEventFigures" style="color:#93C5FD;">—</span></div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn btn-outline btn-sm" onclick="App.closeModal()">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-box" id="toastBox">
+    <span id="toastIcon">✅</span>
+    <span id="toastMsg">Успешно!</span>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT APPLICATION ENGINE
+       ========================================================================== -->
+  <script>
+    /**
+     * Ұстаз Лаб History Timeline
+     * Comprehensive Autonomous Educational Engine
+     */
+
+    // --- Audio Feedback Synth ---
+    const AudioEngine = {
+      ctx: null,
+      enabled: true,
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) this.ctx = new AudioContext();
+        }
+      },
+      beep(freq, duration, type = 'sine') {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          gain.gain.setValueAtTime(0.1, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch(e) {}
+      },
+      playSuccess() {
+        this.beep(523.25, 0.12, 'triangle');
+        setTimeout(() => this.beep(659.25, 0.18, 'triangle'), 100);
+      },
+      playError() {
+        this.beep(220, 0.2, 'sawtooth');
+      },
+      playClick() {
+        this.beep(440, 0.04, 'sine');
+      }
+    };
+
+    // --- Localization ---
+    const I18N = {
+      ru: {
+        nav_home: "Главная",
+        nav_timeline: "Лента времени",
+        nav_compare: "Сравнение",
+        nav_figures: "Личности",
+        nav_trainer: "Тренировка",
+        nav_builder: "Конструктор",
+        btn_kz_history: "История Казахстана",
+        btn_world_history: "Всемирная история",
+        btn_start_quiz: "Хронологический тест",
+        btn_print: "Печать A4",
+        sec_timelines_catalog: "Каталог исторических хронологий (14 наборов)",
+        sec_compare_title: "Параллельное сравнение исторических хронологий",
+        sec_figures_title: "Исторические личности",
+        sec_builder_title: "Конструктор собственной хронологии"
+      },
+      kz: {
+        nav_home: "Басты бет",
+        nav_timeline: "Уақыт таспасы",
+        nav_compare: "Салыстыру",
+        nav_figures: "Тұлғалар",
+        nav_trainer: "Жаттығу",
+        nav_builder: "Конструктор",
+        btn_kz_history: "Қазақстан тарихы",
+        btn_world_history: "Дүниежүзі тарихы",
+        btn_start_quiz: "Хронологиялық тест",
+        btn_print: "A4 басып шығару",
+        sec_timelines_catalog: "Тарихи хронологиялар каталогы (14 жинақ)",
+        sec_compare_title: "Тарихи кезеңдерді қатар салыстыру",
+        sec_figures_title: "Тарихи тұлғалар",
+        sec_builder_title: "Жеке хронология конструкторы"
+      },
+      en: {
+        nav_home: "Home",
+        nav_timeline: "Timeline",
+        nav_compare: "Comparison",
+        nav_figures: "Figures",
+        nav_trainer: "Practice",
+        nav_builder: "Builder",
+        btn_kz_history: "Kazakhstan History",
+        btn_world_history: "World History",
+        btn_start_quiz: "Chronology Quiz",
+        btn_print: "Print A4",
+        sec_timelines_catalog: "Historical Timelines Catalog (14 sets)",
+        sec_compare_title: "Parallel Historical Timelines Comparison",
+        sec_figures_title: "Historical Figures",
+        sec_builder_title: "Custom Timeline Constructor"
+      }
+    };
+
+    // --- Historical Timelines Database (14 Predefined Datasets) ---
+    const TIMELINE_SETS = [
+      {
+        id: "kz_history",
+        title: "История Казахстана",
+        epoch: "kazakhstan",
+        desc: "От сакских племён и Тюркских каганатов до становления независимого государства.",
+        events: [
+          { id: "e1", yearNumeric: -530, dateStr: "530 г. до н. э.", title: "Битва царицы Томирис с Киром II", category: "war", desc: "Победа саков-массагетов над войсками персидского царя Кира II.", causes: "Вторжение персидской армии в степи.", effects: "Сохранение независимости кочевых племен.", figures: "Томирис, Кир II" },
+          { id: "e2", yearNumeric: 552, dateStr: "552 г.", title: "Образование Тюркского каганата", category: "politics", desc: "Бумын каган основал первое великое тюркское государственное объединение.", causes: "Сплочение тюркских племен Алтая.", effects: "Распространение тюркской культуры по всей Евразии.", figures: "Бумын каган, Истеми каган" },
+          { id: "e3", yearNumeric: 751, dateStr: "751 г.", title: "Атлахская (Таласская) битва", category: "war", desc: "Сражение между войсками Арабского халифата и империи Тан при участии карлуков.", causes: "Борьба за контроль над Шелковым путем.", effects: "Остановка китайской экспансии, распространение ислама.", figures: "Зияд ибн Салих, Гао Сяньчжи" },
+          { id: "e4", yearNumeric: 960, dateStr: "960 г.", title: "Принятие ислама государством Караханидов", category: "culture", desc: "Ислам объявлен государственной религией Караханидского каганата.", causes: "Укрепление связей с мусульманским миром.", effects: "Расцвет тюркской письменности и науки (Баласагуни, Кашгари).", figures: "Сутук Богра-хан" },
+          { id: "e5", yearNumeric: 1465, dateStr: "1465 г.", title: "Основание Казахского ханства", category: "politics", desc: "Откочёвка султанов Керея и Жанибека в урочище Козыбасы в Семиречье.", causes: "Кризис и междоусобицы в государстве Абулхаира.", effects: "Формирование единого Казахского государства.", figures: "Керей хан, Жанибек хан" },
+          { id: "e6", yearNumeric: 1511, dateStr: "1511–1521 гг.", title: "Правление Касым хана", category: "politics", desc: "Расцвет ханства, принятие свода законов 'Қасым ханның қасқа жолы'.", causes: "Укрепление центральной власти.", effects: "Численность населения достигла 1 миллиона человек.", figures: "Касым хан" },
+          { id: "e7", yearNumeric: 1680, dateStr: "1680–1715 гг.", title: "Правление Тауке хана и 'Жеті жарғы'", category: "politics", desc: "Создание классического свода казахского обычного права 'Семь установлений'.", causes: "Необходимость объединения трех жузов против джунгар.", effects: "Золотой век правосудия биев (Толе би, Казыбек би, Айтеке би).", figures: "Тауке хан, Толе би, Казыбек би, Айтеке би" },
+          { id: "e8", yearNumeric: 1729, dateStr: "1729 г.", title: "Аныракайская битва", category: "war", desc: "Решающая победа объединённого казахского ополчения над джунгарскими захватчиками.", causes: "Годы великого бедствия ('Ақтабан шұбырынды').", effects: "Перелом в Казахско-джунгарской войне.", figures: "Абулхаир хан, Богенбай батыр, Кабанбай батыр" },
+          { id: "e9", yearNumeric: 1771, dateStr: "1771–1781 гг.", title: "Правление хана Абылая", category: "politics", desc: "Единовластное правление хана трех жузов, дипломатическое лавирование между Россией и Китаем.", causes: "Угроза потери суверенитета.", effects: "Сохранение целостности казахских земель.", figures: "Абылай хан, Бухар жырау" },
+          { id: "e10", yearNumeric: 1837, dateStr: "1837–1847 гг.", title: "Восстание Кенесары Касымова", category: "war", desc: "Крупнейшее национально-освободительное движение казахов XIX века.", causes: "Ликвидация ханской власти царским правительством.", effects: "Символ борьбы за независимость.", figures: "Кенесары хан, Наурызбай батыр" },
+          { id: "e11", yearNumeric: 1917, dateStr: "1917 г.", title: "Создание партии и правительства 'Алаш'", category: "society", desc: "Провозглашение автономии Алаш на Общеказахском съезде в Оренбурге.", causes: "Падение самодержавия в России.", effects: "Закладка основ современной казахской государственности.", figures: "Алихан Букейханов, Ахмет Байтурсынулы, Миржакып Дулатов" },
+          { id: "e12", yearNumeric: 1991, dateStr: "16 декабря 1991 г.", title: "Провозглашение Независимости Республики Казахстан", category: "politics", desc: "Принятие Конституционного закона о государственной независимости Казахстана.", causes: "Распад СССР.", effects: "Появление суверенного Казахстана на мировой арене.", figures: "Народ Казахстана" }
+        ]
+      },
+      {
+        id: "world_history",
+        title: "Всемирная история — Ключевые события",
+        epoch: "contemporary",
+        desc: "Главные поворотные моменты в истории человеческой цивилизации.",
+        events: [
+          { id: "w1", yearNumeric: -2560, dateStr: "ок. 2560 г. до н. э.", title: "Строительство Великой пирамиды в Гизе", category: "culture", desc: "Сооружение пирамиды Хеопса в Древнем Египте.", causes: "Религиозный культ фараона.", effects: "Одно из семи чудес древнего мира.", figures: "Хеопс (Хуфу)" },
+          { id: "w2", yearNumeric: -508, dateStr: "508 г. до н. э.", title: "Зарождение демократии в Афинах", category: "politics", desc: "Реформы Клисфена в Древней Греции.", causes: "Борьба демоса против знати.", effects: "Формирование классической полисной демократии.", figures: "Клисфен" },
+          { id: "w3", yearNumeric: -44, dateStr: "44 г. до н. э.", title: "Гибель Юлия Цезаря", category: "politics", desc: "Убийство диктатора заговорщиками в Римском сенате.", causes: "Страх перед установлением монархии.", effects: "Конец Римской республики и начало Римской империи.", figures: "Юлий Цезарь, Брут" },
+          { id: "w4", yearNumeric: 1453, dateStr: "1453 г.", title: "Падение Константинополя", category: "war", desc: "Взятие столицы Византии войсками османского султана Мехмеда II.", causes: "Экспансия Османской империи.", effects: "Конец Средневековья, перекрытие торговых путей в Азию.", figures: "Мехмед II, Константин XI" },
+          { id: "w5", yearNumeric: 1492, dateStr: "1492 г.", title: "Открытие Америки Христофором Колумбом", category: "culture", desc: "Экспедиция Колумба достигла островов Карибского бассейна.", causes: "Поиск морского пути в Индию.", effects: "Начало эпохи Великих географических открытий и глобализации.", figures: "Христофор Колумб" },
+          { id: "w6", yearNumeric: 1789, dateStr: "1789 г.", title: "Великая французская революция", category: "society", desc: "Взятие Бастилии и принятие Декларации прав человека и гражданина.", causes: "Кризис феодально-абсолютистского строя.", effects: "Утверждение принципов свободы, равенства и братства.", figures: "Людовик XVI, Робеспьер" },
+          { id: "w7", yearNumeric: 1804, dateStr: "1804 г.", title: "Провозглашение Наполеона императором", category: "politics", desc: "Установление Первой Французской империи и Наполеоновские войны.", causes: "Укрепление власти Бонапарта.", effects: "Распространение Гражданского кодекса по всей Европе.", figures: "Наполеон I Бонапарт" },
+          { id: "w8", yearNumeric: 1914, dateStr: "1914–1918 гг.", title: "Первая мировая война", category: "war", desc: "Глобальный вооруженный конфликт двух военно-политических блоков.", causes: "Империалистические противоречия мировых держав.", effects: "Крушение четырёх империй (Российской, Османской, Австро-Венгерской, Германской).", figures: "Франц Фердинанд, Вильгельм II" },
+          { id: "w9", yearNumeric: 1945, dateStr: "1945 г.", title: "Окончание Второй мировой войны и создание ООН", category: "politics", desc: "Разгром фашистской коалиции и создание международной системы безопасности.", causes: "Необходимость предотвращения новых глобальных конфликтов.", effects: "Начало эпохи международного права и биполярного мира.", figures: "Рузвельт, Черчилль" },
+          { id: "w10", yearNumeric: 1961, dateStr: "12 апреля 1961 г.", title: "Первый полет человека в космос", category: "culture", desc: "Юрий Гагарин совершил космический полет на корабле 'Восток-1' с космодрома Байконур.", causes: "Научно-технический прогресс и космическая гонка.", effects: "Открытие эры пилотируемой космонавтики.", figures: "Юрий Гагарин, Сергей Королёв" }
+        ]
+      },
+      {
+        id: "ancient_world",
+        title: "История Древнего мира",
+        epoch: "ancient",
+        desc: "Первые цивилизации Месопотамии, Египта, Эллады и Древнего Рима.",
+        events: [
+          { id: "an1", yearNumeric: -1750, dateStr: "ок. 1750 г. до н. э.", title: "Законы царя Хаммурапи", category: "politics", desc: "Один из древнейших дошедших до нас сводов законов в Вавилоне.", causes: "Укрепление централизованного вавилонского государства.", effects: "Принцип талиона ('око за око').", figures: "Хаммурапи" },
+          { id: "an2", yearNumeric: -490, dateStr: "490 г. до н. э.", title: "Марафонская битва", category: "war", desc: "Победа греков над войсками персидского царя Дария I.", causes: "Греко-персидские войны.", effects: "Подтверждение силы греческой фаланги.", figures: "Мильтиад, Дарий I" },
+          { id: "an3", yearNumeric: -331, dateStr: "331 г. до н. э.", title: "Битва при Гавгамелах", category: "war", desc: "Решающая победа Александра Македонского над Дарием III.", causes: "Поход Александра в Азию.", effects: "Падение державы Ахеменидов и рождение эллинизма.", figures: "Александр Македонский" },
+          { id: "an4", yearNumeric: -221, dateStr: "221 г. до н. э.", title: "Объединение Китая династией Цинь", category: "politics", desc: "Цинь Шихуанди впервые создал единое китайское централизованное государство.", causes: "Завершение эпохи Воюющих царств.", effects: "Строительство Великой Китайской стены и Терракотовой армии.", figures: "Цинь Шихуанди" },
+          { id: "an5", yearNumeric: 476, dateStr: "476 г.", title: "Падение Западной Римской империи", category: "politics", desc: "Германский вождь Одоакр сверг последнего императора Ромула Августула.", causes: "Великое переселение народов и внутренний кризис Рима.", effects: "Окончание эпохи Древнего мира и начало Средневековья.", figures: "Ромул Августул, Одоакр" }
+        ]
+      },
+      {
+        id: "silk_road",
+        title: "Великий шёлковый путь",
+        epoch: "medieval",
+        desc: "Торговые, культурные и дипломатические связи между Востоком и Западом через степи Евразии.",
+        events: [
+          { id: "sr1", yearNumeric: -138, dateStr: "138 г. до н. э.", title: "Дипломатическая миссия Чжан Цяня", category: "culture", desc: "Путешествие китайского посланника в 'Западный край' (Среднюю Азию).", causes: "Поиск союзников против сюнну.", effects: "Начало регулярных контактов по трассам Шелкового пути.", figures: "Чжан Цянь" },
+          { id: "sr2", yearNumeric: 568, dateStr: "568 г.", title: "Тюркско-византийское посольство Маниаха", category: "politics", desc: "Согдийский купец Маниах возглавил посольство Тюркского каганата в Константинополь.", causes: "Поиск прямых рынков сбыта шелка в обход Сасанидского Ирана.", effects: "Военно-торговый союз Тюркского каганата и Византии.", figures: "Истеми каган, Юстин II, Маниах" },
+          { id: "sr3", yearNumeric: 1271, dateStr: "1271–1295 гг.", title: "Путешествие Марко Поло в Азию", category: "culture", desc: "Венецианский купец прошел по Шелковому пути и служил при дворе хана Хубилая.", causes: "Торговые связи с Монгольской империей.", effects: "Книга о разнообразии мира познакомила Европу с Востоком.", figures: "Марко Поло, Хубилай" }
+        ]
+      }
+    ];
+
+    // --- Famous Historical Personalities Database ---
+    const HISTORICAL_FIGURES = [
+      {
+        id: "tomyris",
+        name: "Царица Томирис",
+        years: "ок. VI в. до н. э.",
+        epoch: "Древний мир (Саки)",
+        bio: "Легендарная предводительница саков-массагетов. Отказалась подчиниться основателю Персидской державы Киру II Великому и разгромила его армию в битве 530 г. до н. э.",
+        events: "Битва с Киром II (530 г. до н. э.)"
+      },
+      {
+        id: "kerey_zhanibek",
+        name: "Керей хан и Жанибек хан",
+        years: "XV век",
+        epoch: "Средневековье (Казахское ханство)",
+        bio: "Основатели Казахского ханства. Возглавили откочёвку казахских родов из ханства Абулхаира в Семиречье (Жетысу) в 1465 году, заложив фундамент суверенного государства.",
+        events: "Основание Казахского ханства (1465 г.)"
+      },
+      {
+        id: "kasym_khan",
+        name: "Касым хан",
+        years: "ок. 1445–1521 гг.",
+        epoch: "Казахское ханство",
+        bio: "Сын Жанибек хана. При нём Казахское ханство достигло наивысшего могущества, объединив почти все казахские земли. Автор свода законов 'Қасым ханның қасқа жолы'.",
+        events: "Правление Касым хана (1511–1521 гг.)"
+      },
+      {
+        id: "tauke_khan",
+        name: "Тауке хан",
+        years: "1680–1715 гг.",
+        epoch: "Казахское ханство",
+        bio: "Мудрый реформатор и дипломат. Объединил три жуза для противостояния джунгарам, создал знаменитый кодекс степных законов 'Жеті жарғы' при участии Толе би, Казыбек би и Айтеке би.",
+        events: "Принятие 'Жеті жарғы' (ок. 1690 г.)"
+      },
+      {
+        id: "abylai_khan",
+        name: "Хан Абылай",
+        years: "1711–1781 гг.",
+        epoch: "Казахское ханство",
+        bio: "Выдающийся полководец и государственный деятель, сумевший объединить казахский народ в период джунгарских войн и сохранить суверенитет за счёт гибкой дипломатии.",
+        events: "Аныракайская битва (1729), Правление хана Абылая"
+      },
+      {
+        id: "kenesary_khan",
+        name: "Кенесары Касымов",
+        years: "1802–1847 гг.",
+        epoch: "Новое время",
+        bio: "Последний признанный хан всех трёх жузов. Предводитель масштабного национально-освободительного восстания казахов (1837–1847) против колониальной политики Российской империи.",
+        events: "Восстание Кенесары Касымова (1837–1847)"
+      },
+      {
+        id: "alikhan_bukeikhanov",
+        name: "Алихан Букейханов",
+        years: "1866–1937 гг.",
+        epoch: "Новейшая история",
+        bio: "Лидер национально-освободительного движения, председатель правительства автономии Алаш-Орда (1917–1920), учёный-энциклопедист и общественный деятель.",
+        events: "Провозглашение автономии Алаш (1917 г.)"
+      },
+      {
+        id: "alexander_great",
+        name: "Александр Македонский",
+        years: "356–323 гг. до н. э.",
+        epoch: "Древний мир",
+        bio: "Один из величайших полководцев в истории, создатель мировой державы, охватившей территории от Греции и Египта до Индии и Средней Азии.",
+        events: "Битва при Гавгамелах (331 г. до н. э.)"
+      }
+    ];
+
+    // --- Application State ---
+    const App = {
+      currentLang: 'ru',
+      currentView: 'home',
+      activeTimelineId: 'kz_history',
+      activeTimeline: null,
+      zoomLevel: 1.0,
+      isVerticalView: false,
+      trainerScore: 0,
+      trainerStreak: 0,
+      currentTrainerMode: 'order',
+      trainerActiveItems: [],
+      customEvents: [],
+
+      init() {
+        this.loadState();
+        this.renderCatalog();
+        this.renderFigures();
+        this.renderCustomEventsList();
+        this.applyLanguage();
+      },
+
+      loadState() {
+        try {
+          const raw = localStorage.getItem('ustazlab_history_timeline_v1');
+          if (raw) {
+            const data = JSON.parse(raw);
+            this.trainerScore = data.trainerScore || 0;
+            this.trainerStreak = data.trainerStreak || 0;
+            this.customEvents = Array.isArray(data.customEvents) ? data.customEvents : [];
+            if (data.lang && ['ru', 'kz', 'en'].includes(data.lang)) this.currentLang = data.lang;
+          }
+        } catch(e) {}
+      },
+
+      saveState() {
+        try {
+          const payload = {
+            trainerScore: this.trainerScore,
+            trainerStreak: this.trainerStreak,
+            customEvents: this.customEvents,
+            lang: this.currentLang
+          };
+          localStorage.setItem('ustazlab_history_timeline_v1', JSON.stringify(payload));
+        } catch(e) {}
+      },
+
+      showView(viewName) {
+        this.currentView = viewName;
+        document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+        const target = document.getElementById('view-' + viewName);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('#mainNav .nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.view === viewName);
+        });
+
+        if (viewName === 'compare') this.renderComparisonView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      setLanguage(lang) {
+        if (!I18N[lang]) return;
+        this.currentLang = lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+        this.applyLanguage();
+        this.saveState();
+        this.showToast('Тіл ауыстырылды / Язык изменён / Language switched');
+      },
+
+      applyLanguage() {
+        const dict = I18N[this.currentLang];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+      },
+
+      toggleSound() {
+        AudioEngine.enabled = !AudioEngine.enabled;
+        document.getElementById('soundIcon').textContent = AudioEngine.enabled ? '🔊' : '🔇';
+        this.showToast(AudioEngine.enabled ? 'Звук включен' : 'Звук выключен');
+      },
+
+      toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      },
+
+      showToast(msg, type = 'success') {
+        const toast = document.getElementById('toastBox');
+        document.getElementById('toastIcon').textContent = type === 'error' ? '❌' : '✅';
+        document.getElementById('toastMsg').textContent = msg;
+        toast.className = 'toast-box ' + (type === 'error' ? 'toast-error' : 'toast-success') + ' show';
+        setTimeout(() => toast.classList.remove('show'), 2600);
+      },
+
+      // --- Catalog Rendering ---
+      renderCatalog() {
+        const grid = document.getElementById('timelinesCatalogGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        TIMELINE_SETS.forEach(set => {
+          const card = document.createElement('div');
+          card.className = 'tl-set-card';
+          card.onclick = () => App.openTimelineSet(set.id);
+          card.innerHTML = `
+            <div>
+              <span class="tl-card-epoch badge-${set.epoch}">${set.epoch}</span>
+              <div class="tl-card-title">${set.title}</div>
+              <div class="tl-card-desc">${set.desc}</div>
+            </div>
+            <div class="tl-card-footer">
+              <span>Событий: ${set.events.length}</span>
+              <span style="color:#6EE7B7; font-weight:600;">Исследовать ➔</span>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      },
+
+      openDefaultTimeline() {
+        this.openTimelineSet(this.activeTimelineId || 'kz_history');
+      },
+
+      openTimelineSet(setId) {
+        this.activeTimelineId = setId;
+        const set = TIMELINE_SETS.find(s => s.id === setId);
+        if (!set) return;
+        this.activeTimeline = set;
+
+        document.getElementById('activeTlTitle').textContent = set.title;
+        document.getElementById('activeTlDesc').textContent = set.desc;
+
+        this.renderTimelineNodes();
+        this.showView('timeline');
+      },
+
+      toggleTimelineViewMode() {
+        this.isVerticalView = !this.isVerticalView;
+        const horiz = document.getElementById('horizontalTimelineWrapper');
+        const vert = document.getElementById('verticalTimelineWrapper');
+        const lbl = document.getElementById('viewModeLabel');
+        const icon = document.getElementById('viewModeIcon');
+
+        if (this.isVerticalView) {
+          horiz.style.display = 'none';
+          vert.style.display = 'block';
+          lbl.textContent = 'Горизонтальный вид';
+          icon.textContent = '↔️';
+          this.renderVerticalTimeline();
+        } else {
+          horiz.style.display = 'block';
+          vert.style.display = 'none';
+          lbl.textContent = 'Вертикальный вид';
+          icon.textContent = '↕️';
+          this.renderTimelineNodes();
+        }
+      },
+
+      // --- Horizontal Timeline Nodes Positioning ---
+      renderTimelineNodes() {
+        const track = document.getElementById('timelineTrackAxis');
+        if (!track || !this.activeTimeline) return;
+        track.innerHTML = '<div class="timeline-main-line"></div>';
+
+        const filterEl = document.getElementById('categoryFilterSelect');
+        const catFilter = filterEl ? filterEl.value : 'all';
+        let events = [...this.activeTimeline.events];
+        if (catFilter && catFilter !== 'all') {
+          events = events.filter(e => e.category === catFilter);
+        }
+
+        // Sort chronologically (BC negative numbers first!)
+        events.sort((a, b) => a.yearNumeric - b.yearNumeric);
+
+        if (events.length === 0) {
+          const emptyMsg = document.createElement('div');
+          emptyMsg.style.cssText = 'padding: 40px; text-align: center; color: var(--text-muted); font-size: 15px;';
+          emptyMsg.innerHTML = 'В выбранной категории событий не найдено. Выберите «Все категории».';
+          track.appendChild(emptyMsg);
+          return;
+        }
+
+        const minYear = events[0].yearNumeric;
+        const maxYear = events[events.length - 1].yearNumeric;
+        const yearSpan = Math.max(1, maxYear - minYear);
+
+        const totalWidth = 1400 * this.zoomLevel;
+        track.style.minWidth = totalWidth + 'px';
+
+        events.forEach((ev, idx) => {
+          // Calculate proportional X position
+          const ratio = (ev.yearNumeric - minYear) / yearSpan;
+          const posX = 80 + ratio * (totalWidth - 160);
+          const isAbove = (idx % 2 === 0);
+
+          const node = document.createElement('div');
+          node.className = 'timeline-event-node ' + (isAbove ? 'pos-above' : 'pos-below');
+          node.style.left = posX + 'px';
+          node.onclick = () => App.openEventDetail(ev);
+
+          node.innerHTML = `
+            ${isAbove ? `
+              <div class="node-label-card">
+                <div class="node-year-badge">${ev.dateStr}</div>
+                <div class="node-title-snippet">${ev.title}</div>
+              </div>
+              <div class="node-pin"></div>
+            ` : `
+              <div class="node-pin"></div>
+              <div class="node-label-card">
+                <div class="node-year-badge">${ev.dateStr}</div>
+                <div class="node-title-snippet">${ev.title}</div>
+              </div>
+            `}
+          `;
+
+          track.appendChild(node);
+        });
+      },
+
+      renderVerticalTimeline() {
+        const container = document.getElementById('verticalTimelineWrapper');
+        if (!container || !this.activeTimeline) return;
+        container.innerHTML = '';
+
+        const filterEl = document.getElementById('categoryFilterSelect');
+        const catFilter = filterEl ? filterEl.value : 'all';
+        let events = [...this.activeTimeline.events];
+        if (catFilter && catFilter !== 'all') {
+          events = events.filter(e => e.category === catFilter);
+        }
+        events.sort((a, b) => a.yearNumeric - b.yearNumeric);
+
+        if (events.length === 0) {
+          container.innerHTML = '<div style="padding: 40px; text-align: center; color: var(--text-muted); font-size: 15px;">В выбранной категории событий не найдено.</div>';
+          return;
+        }
+
+        events.forEach((ev, idx) => {
+          const side = idx % 2 === 0 ? 'left' : 'right';
+          const item = document.createElement('div');
+          item.className = 'vert-item ' + side;
+          item.innerHTML = `
+            <div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:16px; cursor:pointer;" onclick="App.openEventDetail(${JSON.stringify(ev).replace(/"/g, '&quot;')})">
+              <span style="font-size:12px; font-weight:800; color:var(--text-gold);">${ev.dateStr}</span>
+              <h4 style="color:#fff; font-size:16px; margin:4px 0;">${ev.title}</h4>
+              <p style="color:var(--text-muted); font-size:13px;">${ev.desc}</p>
+            </div>
+          `;
+          container.appendChild(item);
+        });
+      },
+
+      zoomTimeline(factor) {
+        this.zoomLevel = Math.max(0.6, Math.min(3.0, this.zoomLevel * factor));
+        this.renderTimelineNodes();
+      },
+
+      resetZoomTimeline() {
+        this.zoomLevel = 1.0;
+        this.renderTimelineNodes();
+      },
+
+      filterActiveTimeline() {
+        if (this.isVerticalView) {
+          this.renderVerticalTimeline();
+        } else {
+          this.renderTimelineNodes();
+        }
+      },
+
+      openEventDetail(ev) {
+        AudioEngine.playClick();
+        document.getElementById('mEventTitle').textContent = ev.title;
+        document.getElementById('mEventDate').textContent = ev.dateStr;
+        document.getElementById('mEventBadge').textContent = ev.category || 'История';
+        document.getElementById('mEventDesc').textContent = ev.desc;
+        document.getElementById('mEventCauses').textContent = ev.causes || '—';
+        document.getElementById('mEventEffects').textContent = ev.effects || '—';
+        document.getElementById('mEventFigures').textContent = ev.figures || '—';
+
+        document.getElementById('eventDetailModal').classList.add('open');
+      },
+
+      closeModal() {
+        document.getElementById('eventDetailModal').classList.remove('open');
+      },
+
+      // --- Comparison Mode Rendering ---
+      renderComparisonView() {
+        const t1 = document.getElementById('compareTrack1Axis');
+        const t2 = document.getElementById('compareTrack2Axis');
+        if (!t1 || !t2) return;
+        t1.innerHTML = '';
+        t2.innerHTML = '';
+
+        const kzEvents = TIMELINE_SETS[0].events;
+        const worldEvents = TIMELINE_SETS[1].events;
+
+        const renderTrackNodes = (events, container) => {
+          events.forEach((ev, idx) => {
+            const node = document.createElement('div');
+            node.className = 'timeline-event-node';
+            node.style.left = (90 + idx * 130) + 'px';
+            node.style.top = '50px';
+            node.onclick = () => App.openEventDetail(ev);
+            node.innerHTML = `
+              <div class="node-label-card" style="min-width:110px; max-width:160px;">
+                <div class="node-year-badge">${ev.dateStr}</div>
+                <div class="node-title-snippet">${ev.title}</div>
+              </div>
+              <div class="node-pin" style="margin-top:6px;"></div>
+            `;
+            container.appendChild(node);
+          });
+        };
+
+        renderTrackNodes(kzEvents, t1);
+        renderTrackNodes(worldEvents, t2);
+      },
+
+      // --- Personalities Directory ---
+      renderFigures() {
+        const grid = document.getElementById('figuresDirectoryGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        HISTORICAL_FIGURES.forEach(fig => {
+          const card = document.createElement('div');
+          card.className = 'figure-card';
+          card.innerHTML = `
+            <div>
+              <div class="figure-header">
+                <div class="figure-avatar-icon">👑</div>
+                <div>
+                  <div class="figure-name">${fig.name}</div>
+                  <div class="figure-years">${fig.years}</div>
+                </div>
+              </div>
+              <div style="font-size:11.5px; font-weight:700; color:#93C5FD; margin-bottom:8px;">${fig.epoch}</div>
+              <div class="figure-bio">${fig.bio}</div>
+            </div>
+            <div style="border-top:1px solid var(--border-subtle); padding-top:10px; font-size:12px; color:var(--text-muted);">
+              Связано: ${fig.events}
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      },
+
+      // --- Training & Quiz Mode (Mode A: Order, Mode C: Compare) ---
+      startTrainingMode(mode) {
+        this.currentTrainerMode = mode;
+        const set = this.activeTimeline || TIMELINE_SETS[0];
+        let pool = [...set.events].sort(() => 0.5 - Math.random());
+        this.trainerActiveItems = pool.slice(0, 4);
+
+        document.getElementById('trainerScore').textContent = this.trainerScore;
+        document.getElementById('trainerStreak').textContent = this.trainerStreak;
+        document.getElementById('trainerFeedbackBox').style.display = 'none';
+        document.getElementById('trainerCheckBtn').style.display = 'inline-flex';
+
+        if (mode === 'order') {
+          this.renderOrderExercise();
+        } else {
+          this.renderEarlierExercise();
+        }
+
+        this.showView('trainer');
+      },
+
+      startPracticeForActiveSet() {
+        this.startTrainingMode('order');
+      },
+
+      renderOrderExercise() {
+        document.getElementById('trainerModeBadge').textContent = 'Режим: Хронологический порядок';
+        document.getElementById('trainerInstruction').textContent = 'ℹ️ Расположите исторические события сверху вниз от самого раннего к более позднему:';
+
+        const area = document.getElementById('trainerDynamicArea');
+        area.innerHTML = '';
+
+        const list = document.createElement('div');
+        list.className = 'order-items-list';
+        list.id = 'draggableOrderList';
+
+        this.trainerActiveItems.forEach((ev, idx) => {
+          const row = document.createElement('div');
+          row.className = 'order-item-row';
+          row.dataset.idx = idx;
+          row.innerHTML = `
+            <div class="order-item-left">
+              <span class="order-drag-handle">☰</span>
+              <span class="order-item-title">${ev.title}</span>
+            </div>
+            <div class="order-item-btns">
+              <button class="arrow-move-btn" onclick="App.moveTrainerItem(${idx}, -1)">▲</button>
+              <button class="arrow-move-btn" onclick="App.moveTrainerItem(${idx}, 1)">▼</button>
+            </div>
+          `;
+          list.appendChild(row);
+        });
+
+        area.appendChild(list);
+      },
+
+      moveTrainerItem(index, direction) {
+        const target = index + direction;
+        if (target < 0 || target >= this.trainerActiveItems.length) return;
+        const temp = this.trainerActiveItems[index];
+        this.trainerActiveItems[index] = this.trainerActiveItems[target];
+        this.trainerActiveItems[target] = temp;
+        this.renderOrderExercise();
+        AudioEngine.playClick();
+      },
+
+      checkTrainerAnswer() {
+        let isCorrect = true;
+        for (let i = 0; i < this.trainerActiveItems.length - 1; i++) {
+          if (this.trainerActiveItems[i].yearNumeric > this.trainerActiveItems[i + 1].yearNumeric) {
+            isCorrect = false;
+            break;
+          }
+        }
+
+        const fb = document.getElementById('trainerFeedbackBox');
+        fb.style.display = 'block';
+
+        if (isCorrect) {
+          AudioEngine.playSuccess();
+          this.trainerScore += 10;
+          this.trainerStreak++;
+          fb.style.background = 'rgba(16, 185, 129, 0.15)';
+          fb.style.border = '1px solid rgba(16, 185, 129, 0.4)';
+          fb.style.color = '#6EE7B7';
+          fb.innerHTML = `
+            <strong>✅ Превосходно!</strong> Все события расставлены в безупречном хронологическом порядке.<br>
+            ${this.trainerActiveItems.map(e => '• ' + e.dateStr + ' — ' + e.title).join('<br>')}
+          `;
+        } else {
+          AudioEngine.playError();
+          this.trainerStreak = 0;
+          fb.style.background = 'rgba(239, 68, 68, 0.15)';
+          fb.style.border = '1px solid rgba(239, 68, 68, 0.4)';
+          fb.style.color = '#FCA5A5';
+          const sorted = [...this.trainerActiveItems].sort((a,b) => a.yearNumeric - b.yearNumeric);
+          fb.innerHTML = `
+            <strong>❌ Порядок не совсем верен!</strong><br>
+            Правильная последовательность:<br>
+            ${sorted.map(e => '• <strong>' + e.dateStr + '</strong>: ' + e.title).join('<br>')}
+          `;
+        }
+
+        document.getElementById('trainerScore').textContent = this.trainerScore;
+        document.getElementById('trainerStreak').textContent = this.trainerStreak;
+        document.getElementById('trainerCheckBtn').style.display = 'none';
+        this.saveState();
+      },
+
+      requestTrainerHint() {
+        const sorted = [...this.trainerActiveItems].sort((a,b) => a.yearNumeric - b.yearNumeric);
+        const earliest = sorted[0];
+        this.showToast('💡 Самое раннее событие: ' + earliest.title + ' (' + earliest.dateStr + ')');
+      },
+
+      // --- Constructor & Custom Events ---
+      saveCustomEvent(e) {
+        e.preventDefault();
+        const title = document.getElementById('ceTitle').value.trim();
+        const year = parseInt(document.getElementById('ceYear').value, 10);
+        const dateStr = document.getElementById('ceDateStr').value.trim();
+        const epoch = document.getElementById('ceEpoch').value;
+        const category = document.getElementById('ceCategory').value;
+        const desc = document.getElementById('ceDesc').value.trim();
+        const causes = document.getElementById('ceCauses').value.trim();
+        const effects = document.getElementById('ceEffects').value.trim();
+
+        if (!title || isNaN(year) || !dateStr) {
+          this.showToast('Заполните обязательные поля!', 'error');
+          return;
+        }
+
+        const newEv = {
+          id: 'custom_' + Date.now(),
+          yearNumeric: year,
+          dateStr,
+          title,
+          epoch,
+          category,
+          desc,
+          causes,
+          effects
+        };
+
+        this.customEvents.push(newEv);
+        this.saveState();
+        this.renderCustomEventsList();
+        document.getElementById('customEventForm').reset();
+        this.showToast('Историческое событие сохранено!');
+      },
+
+      renderCustomEventsList() {
+        const container = document.getElementById('customEventsListContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        document.getElementById('customEventsCount').textContent = this.customEvents.length;
+
+        if (this.customEvents.length === 0) {
+          container.innerHTML = '<div style="color:var(--text-muted); font-size:13.5px;">Пока нет созданных событий. Добавьте первое событие выше!</div>';
+          return;
+        }
+
+        this.customEvents.forEach(ev => {
+          const div = document.createElement('div');
+          div.style.background = 'var(--bg-surface)';
+          div.style.padding = '12px 16px';
+          div.style.borderRadius = '8px';
+          div.style.display = 'flex';
+          div.style.justifyContent = 'space-between';
+          div.style.alignItems = 'center';
+          div.innerHTML = `
+            <div>
+              <span style="color:var(--text-gold); font-weight:700;">${ev.dateStr}</span> —
+              <strong style="color:#fff;">${ev.title}</strong>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="App.deleteCustomEvent('${ev.id}')">Удалить</button>
+          `;
+          container.appendChild(div);
+        });
+      },
+
+      deleteCustomEvent(id) {
+        this.customEvents = this.customEvents.filter(e => e.id !== id);
+        this.saveState();
+        this.renderCustomEventsList();
+        this.showToast('Событие удалено.');
+      },
+
+      exportCustomTimelineJSON() {
+        const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(this.customEvents, null, 2));
+        const a = document.createElement('a');
+        a.setAttribute('href', dataStr);
+        a.setAttribute('download', 'custom_history_timeline.json');
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        this.showToast('JSON с хронологией скачан.');
+      },
+
+      importCustomTimelineJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const data = JSON.parse(e.target.result);
+            if (Array.isArray(data)) {
+              this.customEvents.push(...data);
+              this.saveState();
+              this.renderCustomEventsList();
+              this.showToast('Импортировано ' + data.length + ' событий!');
+            }
+          } catch(err) {
+            this.showToast('Ошибка при чтении JSON!', 'error');
+          }
+        };
+        reader.readAsText(file);
+      },
+
+      printCurrentTimeline() {
+        window.print();
+      }
+    };
+
+    // Initialize application on DOM ready
+    window.addEventListener('DOMContentLoaded', () => {
+      App.init();
+    });
+  </script>
+</body>
+</html>

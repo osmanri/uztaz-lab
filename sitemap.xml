@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <!-- 1. Главная страница -->
+    <url>
+        <loc>https://ustazlab.kz/</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>
+
+    <!-- 2. IT-Услуги и ИИ-разработка -->
+
+    <!-- 3. Обучение и курсы -->
+
+    <!-- 4. Курс «Создание сайтов с нуля» -->
+
+    <!-- 5. Запись на обучение / Консультация -->
+    <url>
+        <loc>https://ustazlab.kz/learning/get-course</loc>
+        <lastmod>2026-10-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 6. Педагогам: Комплексная помощь и упаковка методик -->
+    <url>
+        <loc>https://ustazlab.kz/for-teachers/help</loc>
+        <lastmod>2026-10-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 7. Педагогам: Семинары и вебинары -->
+    <url>
+        <loc>https://ustazlab.kz/for-teachers/seminar-webinar</loc>
+        <lastmod>2026-10-22</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 8. Педагогам: Каталог бесплатных мини-сервисов -->
+    <url>
+        <loc>https://ustazlab.kz/for-teachers/app</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+
+    <!-- 9. Образовательное приложение: Рандомайзер чисел и групп -->
+    <url>
+        <loc>https://ustazlab.kz/app/randomizer.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 10. Образовательное приложение: Таймер Pomodoro и обратный отсчет -->
+    <url>
+        <loc>https://ustazlab.kz/app/countdown.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 11. Образовательное приложение: Интерактивная доска идей -->
+    <url>
+        <loc>https://ustazlab.kz/app/idea-board.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 12. Образовательное приложение: Генератор QR-кодов для урока -->
+    <url>
+        <loc>https://ustazlab.kz/app/qr-generator.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 13. Образовательное приложение: Конструктор учебных карточек -->
+    <url>
+        <loc>https://ustazlab.kz/app/card-constructor.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 14. Образовательное приложение: Генератор кроссвордов -->
+    <url>
+        <loc>https://ustazlab.kz/app/crossword-generator.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 15. Образовательное приложение: Облако слов (Word Cloud) -->
+    <url>
+        <loc>https://ustazlab.kz/app/word-cloud.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 16. Образовательное приложение: Генератор математических примеров -->
+    <url>
+        <loc>https://ustazlab.kz/app/math-examples.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 17. Образовательное приложение: Координатный тренажёр -->
+    <url>
+        <loc>https://ustazlab.kz/app/coordinate-trainer.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 18. Образовательное приложение: Теорема Пифагора -->
+    <url>
+        <loc>https://ustazlab.kz/app/pythagorean-theorem.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 19. Образовательное приложение: Симулятор теории вероятностей -->
+    <url>
+        <loc>https://ustazlab.kz/app/probability-simulator.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 20. Образовательное приложение: Визуализация обыкновенных дробей -->
+    <url>
+        <loc>https://ustazlab.kz/app/fraction-simulator.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 21. Образовательное приложение: Математическое лото -->
+    <url>
+        <loc>https://ustazlab.kz/app/math-loto.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 22. Образовательное приложение: Графопостроитель математических функций -->
+    <url>
+        <loc>https://ustazlab.kz/app/function-plotter.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 23. Образовательное приложение: Симулятор движения (Кинематика) -->
+    <url>
+        <loc>https://ustazlab.kz/app/motion-simulator.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 24. Образовательное приложение: Виртуальные электрические цепи -->
+    <url>
+        <loc>https://ustazlab.kz/app/electric-circuits.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 25. Образовательное приложение: Симулятор линз и геометрической оптики -->
+    <url>
+        <loc>https://ustazlab.kz/app/lens-simulator.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 26. Образовательное приложение: Интерактивная таблица Менделеева -->
+    <url>
+        <loc>https://ustazlab.kz/app/periodic-table.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 27. Образовательное приложение: Конструктор молекул и химических связей -->
+    <url>
+        <loc>https://ustazlab.kz/app/molecule-constructor.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 28. Образовательное приложение: Симулятор фотосинтеза -->
+    <url>
+        <loc>https://ustazlab.kz/app/photosynthesis-simulator.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 29. Образовательное приложение: Строение клетки (Цитология) -->
+    <url>
+        <loc>https://ustazlab.kz/app/cell-structure.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 30. Образовательное приложение: Word Match (Тренажёр парных понятий) -->
+    <url>
+        <loc>https://ustazlab.kz/app/word-match.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 31. Образовательное приложение: Sentence Builder (Конструктор предложений) -->
+    <url>
+        <loc>https://ustazlab.kz/app/sentence-builder.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 32. Образовательное приложение: Grammar Trainer (Грамматический спринт) -->
+    <url>
+        <loc>https://ustazlab.kz/app/grammar-trainer.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 33. Образовательное приложение: History Timeline (Хронологическая лента) -->
+    <url>
+        <loc>https://ustazlab.kz/app/history-timeline.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 34. Образовательное приложение: Интерактивная карта Казахстана -->
+    <url>
+        <loc>https://ustazlab.kz/app/kazakhstan-map.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 35. Образовательное приложение: Escape Room (Образовательный квест) -->
+    <url>
+        <loc>https://ustazlab.kz/app/escape-room.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 36. Образовательное приложение: Конструктор настольных игр -->
+    <url>
+        <loc>https://ustazlab.kz/app/board-game.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 37. Образовательное приложение: Quiz Battle (Интеллектуальная битва) -->
+    <url>
+        <loc>https://ustazlab.kz/app/quiz-battle.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 38. Образовательное приложение: Образовательный детектив (Detective Game) -->
+    <url>
+        <loc>https://ustazlab.kz/app/detective-game.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 39. Образовательное приложение: Экономический симулятор -->
+    <url>
+        <loc>https://ustazlab.kz/app/economic-simulator.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 40. Мини-приложение: Колесо фортуны (Спиннер) -->
+    <url>
+        <loc>https://ustazlab.kz/app/spinner.html</loc>
+        <lastmod>2026-11-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+
+    <!-- 41. Образовательное приложение: Тренажёр Python -->
+    <url>
+        <loc>https://ustazlab.kz/app/python-trainer.html</loc>
+        <lastmod>2026-11-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 42. Образовательное приложение: Найди ошибку в коде (Code Debugger) -->
+    <url>
+        <loc>https://ustazlab.kz/app/code-debugger.html</loc>
+        <lastmod>2026-11-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 43. Образовательное приложение: Тренажёр уравнений -->
+    <url>
+        <loc>https://ustazlab.kz/app/equation-trainer.html</loc>
+        <lastmod>2026-11-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 44. Образовательное приложение: Генератор математических задач -->
+    <url>
+        <loc>https://ustazlab.kz/app/math-task-generator.html</loc>
+        <lastmod>2026-11-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 45. Образовательное приложение: Состав числа -->
+    <url>
+        <loc>https://ustazlab.kz/app/number-composition.html</loc>
+        <lastmod>2026-11-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 46. Образовательное приложение: Конструктор слогов и слов -->
+    <url>
+        <loc>https://ustazlab.kz/app/syllable-builder.html</loc>
+        <lastmod>2026-11-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 47. Образовательное приложение: Устный счёт -->
+    <url>
+        <loc>https://ustazlab.kz/app/mental-math.html</loc>
+        <lastmod>2026-11-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 48. Образовательное приложение: Учимся определять время -->
+    <url>
+        <loc>https://ustazlab.kz/app/time-trainer.html</loc>
+        <lastmod>2026-11-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 49. Образовательное приложение: Магазин (считаем деньги в тенге) -->
+    <url>
+        <loc>https://ustazlab.kz/app/math-shop.html</loc>
+        <lastmod>2026-11-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 50. Образовательное приложение: Читай и понимай -->
+    <url>
+        <loc>https://ustazlab.kz/app/reading-comprehension.html</loc>
+        <lastmod>2026-11-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 51. Образовательное приложение: Визуальное расписание -->
+    <url>
+        <loc>https://ustazlab.kz/app/visual-schedule.html</loc>
+        <lastmod>2026-11-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 52. Образовательное приложение: Коммуникационная доска AAC -->
+    <url>
+        <loc>https://ustazlab.kz/app/aac-board.html</loc>
+        <lastmod>2026-11-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 53. Образовательное приложение: Адаптивный читатель -->
+    <url>
+        <loc>https://ustazlab.kz/app/adaptive-reader.html</loc>
+        <lastmod>2026-11-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 54. Образовательное приложение: Конструктор адаптированных заданий -->
+    <url>
+        <loc>https://ustazlab.kz/app/adapted-task-builder.html</loc>
+        <lastmod>2026-11-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 55. Образовательное приложение: Генератор дифференцированных заданий -->
+    <url>
+        <loc>https://ustazlab.kz/app/differentiated-tasks.html</loc>
+        <lastmod>2026-11-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- 56. О компании Ұстаз Лаб -->
+    <url>
+        <loc>https://ustazlab.kz/home/about</loc>
+        <lastmod>2026-10-22</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- 57. Контакты и офис в Атырау -->
+    <url>
+        <loc>https://ustazlab.kz/contacts</loc>
+        <lastmod>2026-10-22</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- 58. Онлайн-оплата услуг (Kaspi QR) -->
+    <url>
+        <loc>https://ustazlab.kz/home/pay</loc>
+        <lastmod>2026-10-22</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+
+    <!-- 59. Публичный договор-оферта -->
+    <url>
+        <loc>https://ustazlab.kz/home/offer</loc>
+        <lastmod>2026-10-22</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.4</priority>
+    </url>
+
+    <!-- 60. Политика конфиденциальности -->
+    <url>
+        <loc>https://ustazlab.kz/home/privacy-policy</loc>
+        <lastmod>2026-10-22</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.4</priority>
+    </url>
+  <url>
+    <loc>https://ustazlab.kz/pricing</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ustazlab.kz/order</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+</urlset>

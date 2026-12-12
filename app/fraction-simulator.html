@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-key="title">Тренажер и визуализатор обыкновенных дробей онлайн | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивный наглядный тренажер дробей для уроков математики: круговые и линейные диаграммы, сравнение и сложение дробей для школьников на интерактивной доске.">
+  <meta name="keywords" content="тренажер дробей онлайн, визуализация дробей математика, обыкновенные дроби интерактивно, наглядные дроби для школы, математический тренажер">
+  <link rel="canonical" href="https://ustazlab.kz/app/fraction-simulator.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Тренажер и визуализатор обыкновенных дробей онлайн | Ұстаз Лаб">
+  <meta property="og:description" content="Интерактивный наглядный тренажер дробей для уроков математики: круговые и линейные диаграммы, сравнение и сложение дробей для школьников на интерактивной доске.">
+  <meta property="og:url" content="https://ustazlab.kz/app/fraction-simulator.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_1_visual.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Тренажер и визуализатор обыкновенных дробей онлайн | Ұстаз Лаб">
+  <meta name="twitter:description" content="Наглядные интерактивные диаграммы дробей для уроков математики. Без регистрации!">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_1_visual.jpg">
+
+  <!-- Schema.org WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Интерактивный визуализатор и тренажер дробей",
+    "url": "https://ustazlab.kz/app/fraction-simulator.html",
+    "description": "Интерактивный наглядный тренажер обыкновенных дробей с поддержкой круговых и линейных диаграмм для интерактивной доски на уроках математики.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KZT"
+    },
+    "creator": {
+      "@type": "EducationalOrganization",
+      "name": "Ұстаз Лаб",
+      "url": "https://ustazlab.kz/"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-fraction-simulator.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    .lang-switcher {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+    svg {
+      width: 360px;
+      height: 360px;
+      margin: 20px auto;
+    }
+    .form-control {
+      max-width: 200px;
+      margin: 10px auto;
+      font-size: 1.3rem;
+      text-align: center;
+    }
+    .outside-buttons-wrapper .btn {
+      min-width: 180px;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+    .mode-toggle {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="mb-4" id="title" data-key="title">Визуализация дробей</h1>
+    <div class="lang-switcher">
+      <button class="btn btn-sm btn-outline-secondary" onclick="setLanguage('kk')">Қаз</button>
+      <button class="btn btn-sm btn-outline-secondary" onclick="setLanguage('ru')">Рус</button>
+      <button class="btn btn-sm btn-outline-secondary" onclick="setLanguage('en')">Eng</button>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-md-3">
+        <input type="number" class="form-control" id="numerator" min="0" placeholder="Числитель" data-key="ph-num">
+        <input type="number" class="form-control" id="denominator" min="1" placeholder="Знаменатель" data-key="ph-den">
+        <div class="form-check form-switch mode-toggle">
+          <input class="form-check-input" type="checkbox" id="modeToggle" onchange="drawFraction()">
+          <label class="form-check-label" for="modeToggle" id="modeLabel" data-key="mode">Круг / Прямоугольник</label>
+        </div>
+        <button class="btn btn-success mt-2" onclick="drawFraction(); playSound()" data-key="draw">Показать дробь</button>
+      </div>
+    </div>
+
+    <div id="svgContainer" class="d-flex flex-wrap justify-content-center my-4 gap-4"></div>
+
+    <!-- <div class="outside-buttons-wrapper py-4">
+      <div class="container text-center">
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+          <a href="/for-teachers/app" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left"></i> <span data-key="back">Назад</span>
+          </a>
+          <a href="/for-teachers/app" class="btn btn-outline-success">
+            <i class="fas fa-bars"></i> <span data-key="menu">В основное меню</span>
+          </a>
+          <a href="/" class="btn btn-outline-primary">
+            <i class="fas fa-house"></i> <span data-key="home">Главная страница</span>
+          </a>
+        </div>
+      </div>
+    </div> -->
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer no-print" style="background:#ffffff; border-top:1px solid #e2e8f0; padding:16px 0; margin-top:20px; font-size:0.85rem; color:#64748b;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Тренажёр дробей»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" style="color: #6300CA; text-decoration: none; font-weight: 600;"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" style="color: #6300CA; text-decoration: none; font-weight: 600;"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <audio id="click-sound" src="sounds/button.mp3" preload="auto"></audio>
+
+  <script>
+    function drawFraction() {
+      const numerator = parseInt(document.getElementById("numerator").value);
+      const denominator = parseInt(document.getElementById("denominator").value);
+      const isRect = document.getElementById("modeToggle").checked;
+      const container = document.getElementById("svgContainer");
+      container.innerHTML = "";
+
+      if (!denominator || denominator < 1 || numerator < 0) return;
+
+      const fullUnits = Math.floor(numerator / denominator);
+      const remainder = numerator % denominator;
+
+      for (let i = 0; i < fullUnits; i++) {
+        container.appendChild(isRect ? createRectSvg(denominator, denominator) : createCircleSvg(denominator, denominator));
+      }
+      if (remainder > 0) {
+        container.appendChild(isRect ? createRectSvg(remainder, denominator) : createCircleSvg(remainder, denominator));
+      }
+    }
+
+    function createCircleSvg(num, den) {
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", "0 0 300 300");
+
+      const cx = 150, cy = 150, r = 120;
+      const anglePer = (2 * Math.PI) / den;
+
+    for (let i = 0; i < den; i++) {
+      const filled = i < num;
+      const start = i * anglePer;
+      const end = (i + 1) * anglePer;
+      const x1 = cx + r * Math.cos(start);
+      const y1 = cy + r * Math.sin(start);
+      const x2 = cx + r * Math.cos(end);
+      const y2 = cy + r * Math.sin(end);
+      const largeArc = (anglePer >= Math.PI) ? 1 : 0;
+
+      const path = document.createElementNS(svgNS, "path");
+      const d = (den === 1)
+        ? `M ${cx},${cy} m -${r},0 a ${r},${r} 0 1,0 ${2 * r},0 a ${r},${r} 0 1,0 -${2 * r},0`
+        : `M ${cx},${cy} L ${x1},${y1} A ${r},${r} 0 ${largeArc} 1 ${x2},${y2} Z`;
+
+      path.setAttribute("d", d);
+      path.setAttribute("fill", filled ? "#0d6efd" : "#dee2e6");
+      svg.appendChild(path);
+    }
+
+      const border = document.createElementNS(svgNS, "circle");
+      border.setAttribute("cx", cx);
+      border.setAttribute("cy", cy);
+      border.setAttribute("r", r);
+      border.setAttribute("fill", "none");
+      border.setAttribute("stroke", "#000");
+      border.setAttribute("stroke-width", "2");
+      svg.appendChild(border);
+      return svg;
+    }
+
+    function createRectSvg(num, den) {
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", "0 0 300 100");
+
+      const width = 280 / den;
+      for (let i = 0; i < den; i++) {
+        const rect = document.createElementNS(svgNS, "rect");
+        rect.setAttribute("x", 10 + i * width);
+        rect.setAttribute("y", 20);
+        rect.setAttribute("width", width - 2);
+        rect.setAttribute("height", 60);
+        rect.setAttribute("fill", i < num ? "#0d6efd" : "#dee2e6");
+        rect.setAttribute("stroke", "#000");
+        svg.appendChild(rect);
+      }
+
+      return svg;
+    }
+
+    function playSound() {
+      const sound = document.getElementById("click-sound");
+      sound.currentTime = 0;
+      sound.play();
+    }
+
+    const translations = {
+      ru: {
+        title: "Визуализация дробей",
+        draw: "Показать дробь",
+        back: "Назад",
+        menu: "В основное меню",
+        home: "Главная страница",
+        "ph-num": "Числитель",
+        "ph-den": "Знаменатель",
+        mode: "Круг / Прямоугольник"
+      },
+      kk: {
+        title: "Бөлшектердің көрнекілігі",
+        draw: "Бөлшекті көрсету",
+        back: "Артқа",
+        menu: "Басты мәзір",
+        home: "Басты бет",
+        "ph-num": "Алымы",
+        "ph-den": "Бөлімі",
+        mode: "Шеңбер / Тіктөртбұрыш"
+      },
+      en: {
+        title: "Fraction Visualization",
+        draw: "Show Fraction",
+        back: "Back",
+        menu: "Main Menu",
+        home: "Home Page",
+        "ph-num": "Numerator",
+        "ph-den": "Denominator",
+        mode: "Circle / Rectangle"
+      }
+    };
+
+    function setLanguage(lang) {
+      localStorage.setItem("lang", lang);
+      const dict = translations[lang];
+      document.querySelectorAll("[data-key]").forEach(el => {
+        const key = el.getAttribute("data-key");
+        if ('placeholder' in el) {
+          el.placeholder = dict[key] || "";
+        } else {
+          el.textContent = dict[key] || "";
+        }
+      });
+    }
+
+    window.onload = () => {
+      const lang = localStorage.getItem("lang") || "ru";
+      setLanguage(lang);
+    };
+  </script>
+</body>
+</html>

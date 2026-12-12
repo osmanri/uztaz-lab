@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Коммуникационная доска AAC — Альтернативная коммуникация | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивная коммуникационная доска AAC для детей и учащихся начальной школы. Крупные контрастные карточки, озвучивание фраз (Speech Synthesis), строка сообщения, поддержка русского и казахского языков, печать.">
+  <meta name="keywords" content="коммуникационная доска aac, альтернативная коммуникация для детей, pecs карточки онлайн, карточки общения начальная школа, aac доска озвучивание, ұстаз лаб aac">
+  <link rel="canonical" href="https://ustazlab.kz/app/aac-board.html">
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Коммуникационная доска AAC — Альтернативная коммуникация">
+  <meta property="og:description" content="Удобная настраиваемая доска для выражения базовых потребностей, эмоций и желаний с озвучиванием на казахском и русском языках.">
+  <meta property="og:url" content="https://ustazlab.kz/app/aac-board.html">
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-aac-board.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ҰСТАЗ ЛАБ DESIGN SYSTEM: LIGHT THEME AAC BOARD
+       ========================================================================== */
+    :root {
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #B500C9 0%, #7500EE 62%, #2A17FF 100%);
+      --brand-accent: #EA580C;
+      --brand-accent-hover: #F97316;
+
+      --bg-body: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-highlight: #FAF5FF;
+
+      --border-color: #E2E8F0;
+      --border-accent: rgba(99, 0, 202, 0.25);
+      --border-active: #9C00AE;
+
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-brand: #6300CA;
+
+      --color-success: #10B981;
+      --color-success-bg: #ECFDF5;
+      --color-error: #EF4444;
+      --color-warning: #F59E0B;
+      --color-info: #0284C7;
+
+      /* Цветовые акценты категорий карточек AAC */
+      --aac-purple: #7C3AED;
+      --aac-emerald: #059669;
+      --aac-blue: #0284C7;
+      --aac-orange: #EA580C;
+      --aac-amber: #D97706;
+      --aac-rose: #E11D48;
+
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-heading: 'Oswald', 'Inter', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-card: 0 4px 16px -2px rgba(15, 23, 42, 0.08);
+      --shadow-hover: 0 8px 24px -4px rgba(99, 0, 202, 0.16);
+      --shadow-focus: 0 0 0 4px rgba(99, 0, 202, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ШАПКА ПРИЛОЖЕНИЯ */
+    .app-header {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      padding: 0.85rem 1.5rem;
+      box-shadow: 0 4px 20px rgba(99, 0, 202, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-logo-badge {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap h1 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-title-wrap p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      font-weight: 400;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: var(--radius-full);
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .icon-header-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .icon-header-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    /* ОСНОВНОЙ КОНТЕЙНЕР */
+    .app-main {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 1.25rem auto;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* СТРОКА СООБЩЕНИЯ (SENTENCE STRIP) */
+    .sentence-strip-card {
+      background: #FFFFFF;
+      border: 3px solid var(--brand-purple);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 100px;
+      position: sticky;
+      top: 4.8rem;
+      z-index: 90;
+      backdrop-filter: blur(8px);
+    }
+
+    .sentence-cards-scroll {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      overflow-x: auto;
+      padding: 0.25rem 0.5rem;
+      min-height: 80px;
+    }
+
+    .sentence-empty-hint {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* МИНИ-КАРТОЧКА В СТРОКЕ СООБЩЕНИЯ */
+    .strip-mini-card {
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.4rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+      min-width: 72px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .strip-mini-card:hover {
+      border-color: var(--brand-purple);
+      transform: translateY(-2px);
+    }
+
+    .strip-mini-card.is-speaking {
+      border-color: #EA580C;
+      background: #FFF7ED;
+      transform: scale(1.08);
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.3);
+    }
+
+    .strip-mini-icon {
+      font-size: 1.6rem;
+    }
+
+    .strip-mini-text {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-main);
+      text-align: center;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    /* КНОПКИ ДЕЙСТВИЙ СО СТРОКОЙ СООБЩЕНИЯ */
+    .strip-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .btn-speak-phrase {
+      background: var(--brand-gradient);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.4rem;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(99, 0, 202, 0.28);
+      transition: all 0.2s ease;
+    }
+
+    .btn-speak-phrase:hover {
+      background: var(--brand-gradient-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(99, 0, 202, 0.38);
+    }
+
+    .btn-strip-tool {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-color);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-strip-tool:hover {
+      background: #E2E8F0;
+      color: var(--brand-purple);
+    }
+
+    .btn-strip-tool.btn-clear:hover {
+      background: #FEE2E2;
+      color: var(--color-error);
+      border-color: #FCA5A5;
+    }
+
+    /* ПАНЕЛЬ ВЫБОРА ДОСКИ И ФИЛЬТРОВ КАТЕГОРИЙ */
+    .controls-panel-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem 1.25rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .board-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .board-select {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.85rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      outline: none;
+      min-width: 220px;
+    }
+
+    .board-select:focus {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.15);
+    }
+
+    .category-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+    }
+
+    .cat-btn {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-full);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .cat-btn:hover {
+      background: #E2E8F0;
+      color: var(--text-main);
+    }
+
+    .cat-btn.active {
+      background: var(--brand-purple);
+      color: #FFFFFF;
+      border-color: var(--brand-purple);
+    }
+
+    /* ОСНОВНАЯ СЕТКА КАРТОЧЕК AAC */
+    .aac-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 1024px) {
+      .aac-cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-container {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .header-controls {
+        flex-wrap: wrap;
+      }
+      .aac-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* БОЛЬШАЯ КАРТОЧКА AAC */
+    .aac-card {
+      background: #FFFFFF;
+      border: 3px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      min-height: 140px;
+    }
+
+    .aac-card:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .aac-card:active {
+      transform: scale(0.96);
+    }
+
+    .aac-card-icon-wrap {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.25rem;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      transition: transform 0.2s ease;
+    }
+
+    .aac-card:hover .aac-card-icon-wrap {
+      transform: scale(1.08);
+    }
+
+    .aac-card-label {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    /* ДИСКЛЕЙМЕР И РЕКОМЕНДАЦИИ */
+    .aac-disclaimer-banner {
+      background: #F8FAFC;
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.25rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* МОДАЛЬНЫЕ ОКНА */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-dialog {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .modal-header {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .form-input, .form-select {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.85rem;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.15);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #E2E8F0;
+      color: var(--brand-purple);
+    }
+
+    .btn-action-main {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 3px 10px rgba(99, 0, 202, 0.2);
+      transition: all 0.2s;
+    }
+
+    .btn-action-main:hover {
+      background: var(--brand-gradient-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ФУТЕР (ЕДИНЫЙ СТАНДАРТ ҰСТАЗ ЛАБ) */
+    .app-footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-color);
+      padding: 1rem 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: var(--brand-purple);
+    }
+
+    /* РЕЖИМ ПЕЧАТИ (ПЕЧАТЬ ЛИСТОВ С КАРТОЧКАМИ AAC) */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+
+      .no-print,
+      .app-header,
+      .sentence-strip-card,
+      .controls-panel-card,
+      .aac-disclaimer-banner,
+      .app-footer {
+        display: none !important;
+      }
+
+      .app-main {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .aac-cards-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 0.5rem !important;
+      }
+
+      .aac-card {
+        border: 2px dashed #94A3B8 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+        padding: 0.75rem 0.5rem !important;
+      }
+
+      .aac-card-icon-wrap {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА ПРИЛОЖЕНИЯ -->
+  <header class="app-header no-print">
+    <div class="header-container">
+      <a href="/for-teachers/app" class="brand-section">
+        <div class="brand-logo-badge">
+          <i class="fas fa-comments"></i>
+        </div>
+        <div class="brand-title-wrap">
+          <h1 data-i18n="app_title">Коммуникационная доска AAC</h1>
+          <p data-i18n="app_subtitle">Настраиваемая доска альтернативной и дополнительной коммуникации</p>
+        </div>
+      </a>
+
+      <div class="header-controls">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kz">KZ</button>
+        </div>
+        <button class="icon-header-btn" id="btnPrintBoard" title="Распечатать карточки" aria-label="Печать">
+          <i class="fas fa-print"></i>
+        </button>
+        <button class="icon-header-btn" id="btnFullscreen" title="На весь экран" aria-label="Полный экран">
+          <i class="fas fa-expand"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="app-main">
+
+    <!-- СТРОКА СООБЩЕНИЯ (SENTENCE STRIP) -->
+    <section class="sentence-strip-card" id="sentenceStrip">
+      <div class="sentence-cards-scroll" id="sentenceCardsScroll">
+        <div class="sentence-empty-hint" id="sentenceEmptyHint">
+          <i class="far fa-hand-pointer" style="color: var(--brand-purple);"></i>
+          <span data-i18n="sentence_empty">Нажмите на карточки ниже, чтобы составить фразу...</span>
+        </div>
+      </div>
+
+      <div class="strip-actions-group no-print">
+        <button class="btn-speak-phrase" id="btnSpeakPhrase">
+          <i class="fas fa-volume-up" id="speakPhraseIcon"></i> <span data-i18n="btn_speak_all">Сказать</span>
+        </button>
+        <button class="btn-strip-tool" id="btnBackspace" title="Удалить последнюю карточку" aria-label="Удалить">
+          <i class="fas fa-backspace"></i>
+        </button>
+        <button class="btn-strip-tool btn-clear" id="btnClearSentence" title="Очистить всю фразу" aria-label="Очистить">
+          <i class="fas fa-trash-alt"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ПАНЕЛЬ УПРАВЛЕНИЯ И ВЫБОРА КАТЕГОРИЙ -->
+    <section class="controls-panel-card no-print">
+      <div class="board-select-wrap">
+        <label for="selectBoard" style="font-size: 0.88rem; font-weight: 700; color: var(--text-muted);" data-i18n="label_board">Доска:</label>
+        <select id="selectBoard" class="board-select"></select>
+        <button class="btn-secondary" id="btnOpenCustomModal">
+          <i class="fas fa-plus"></i> <span data-i18n="btn_custom_card">Своя карточка</span>
+        </button>
+      </div>
+
+      <!-- ФИЛЬТР КАТЕГОРИЙ -->
+      <div class="category-pills-row" id="categoryPillsRow">
+        <button class="cat-btn active" data-cat="all" data-i18n="cat_all">
+          <i class="fas fa-th-large"></i> Все
+        </button>
+        <button class="cat-btn" data-cat="basics" data-i18n="cat_basics">
+          <i class="fas fa-hand-sparkles"></i> Базовые
+        </button>
+        <button class="cat-btn" data-cat="needs" data-i18n="cat_needs">
+          <i class="fas fa-exclamation-circle"></i> Потребности
+        </button>
+        <button class="cat-btn" data-cat="food" data-i18n="cat_food">
+          <i class="fas fa-utensils"></i> Еда и питьё
+        </button>
+        <button class="cat-btn" data-cat="feelings" data-i18n="cat_feelings">
+          <i class="fas fa-smile"></i> Эмоции
+        </button>
+        <button class="cat-btn" data-cat="actions" data-i18n="cat_actions">
+          <i class="fas fa-running"></i> Действия
+        </button>
+        <button class="cat-btn" data-cat="people" data-i18n="cat_people">
+          <i class="fas fa-users"></i> Люди
+        </button>
+      </div>
+    </section>
+
+    <!-- СЕТКА КАРТОЧЕК AAC -->
+    <section class="aac-cards-grid" id="aacCardsGrid">
+      <!-- Карточки генерируются скриптом -->
+    </section>
+
+    <!-- ДИСКЛЕЙМЕР -->
+    <aside class="aac-disclaimer-banner no-print">
+      <i class="fas fa-info-circle" style="color: var(--brand-purple); font-size: 1.1rem;"></i>
+      <span data-i18n="disclaimer_text">
+        Педагогический инструмент для тренировки общения и понимания в классе. Все настройки сохраняются в браузере.
+      </span>
+    </aside>
+
+  </main>
+
+  <!-- МОДАЛЬНОЕ ОКНО СОЗДАНИЯ СВОЕЙ КАРТОЧКИ -->
+  <div class="modal-overlay" id="customCardModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 data-i18n="modal_add_title">Добавить карточку в AAC-доску</h3>
+        <button class="btn-secondary" id="btnCloseModal" style="padding: 0.2rem 0.6rem;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="customTitleRu" data-i18n="label_title_ru">Подпись (RU):</label>
+          <input type="text" id="customTitleRu" class="form-input" placeholder="Например: Планшет">
+        </div>
+        <div class="form-group">
+          <label for="customTitleKz" data-i18n="label_title_kz">Подпись (KZ):</label>
+          <input type="text" id="customTitleKz" class="form-input" placeholder="Мысалы: Планшет">
+        </div>
+        <div class="form-group">
+          <label for="customCategory" data-i18n="label_cat">Категория:</label>
+          <select id="customCategory" class="form-select">
+            <option value="basics">Базовые / Негізгі</option>
+            <option value="needs">Потребности / Қажеттілік</option>
+            <option value="food">Еда и питьё / Тамақ пен сусын</option>
+            <option value="feelings">Эмоции / Көңіл-күй</option>
+            <option value="actions">Действия / Әрекеттер</option>
+            <option value="people">Люди / Адамдар</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="customIcon" data-i18n="label_icon">Пиктограмма (Font Awesome):</label>
+          <select id="customIcon" class="form-select">
+            <option value="fa-tablet-alt">Планшет (fa-tablet-alt)</option>
+            <option value="fa-gamepad">Игрушка (fa-gamepad)</option>
+            <option value="fa-heart">Сердечко (fa-heart)</option>
+            <option value="fa-pencil-alt">Карандаш (fa-pencil-alt)</option>
+            <option value="fa-bell">Звонок (fa-bell)</option>
+            <option value="fa-music">Музыка (fa-music)</option>
+            <option value="fa-camera">Фото (fa-camera)</option>
+            <option value="fa-home">Дом (fa-home)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="btnCancelCustom" data-i18n="btn_cancel">Отмена</button>
+        <button class="btn-action-main" id="btnSaveCustomCard" data-i18n="btn_add">Добавить карточку</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ФУТЕР (ЕДИНЫЙ СТАНДАРТ ҰСТАЗ ЛАБ) -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy" data-i18n="footer_copy">© Ұстаз Лаб — Образовательное веб-приложение «Коммуникационная доска AAC»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> <span data-i18n="footer_catalog">Каталог приложений</span></a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> <span data-i18n="footer_home">Главная</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- СКРИПТ ПРИЛОЖЕНИЯ -->
+  <script>
+    // 1. БАЗОВАЯ БИБЛИОТЕКА КАРТОЧЕК AAC
+    const DEFAULT_AAC_CARDS = [
+      // Базовые
+      { id: 'c_want', cat: 'basics', titleRu: 'Я хочу', titleKz: 'Мен қалаймын', speechRu: 'Я хочу', speechKz: 'Мен қалаймын', icon: 'fa-hand-pointer', color: '#7C3AED' },
+      { id: 'c_need', cat: 'basics', titleRu: 'Мне нужно', titleKz: 'Маған керек', speechRu: 'Мне нужно', speechKz: 'Маған керек', icon: 'fa-exclamation', color: '#6300CA' },
+      { id: 'c_help', cat: 'basics', titleRu: 'Помоги', titleKz: 'Көмектес', speechRu: 'Помогите, пожалуйста', speechKz: 'Маған көмектесіңізші', icon: 'fa-hands-helping', color: '#EA580C' },
+      { id: 'c_yes', cat: 'basics', titleRu: 'Да', titleKz: 'Иә', speechRu: 'Да', speechKz: 'Иә', icon: 'fa-check-circle', color: '#059669' },
+      { id: 'c_no', cat: 'basics', titleRu: 'Нет', titleKz: 'Жоқ', speechRu: 'Нет', speechKz: 'Жоқ', icon: 'fa-times-circle', color: '#E11D48' },
+
+      // Потребности
+      { id: 'c_toilet', cat: 'needs', titleRu: 'В туалет', titleKz: 'Дәретхана', speechRu: 'Я хочу в туалет', speechKz: 'Маған дәретханаға бару керек', icon: 'fa-restroom', color: '#0284C7' },
+      { id: 'c_water', cat: 'needs', titleRu: 'Вода', titleKz: 'Су', speechRu: 'Я хочу пить воду', speechKz: 'Мен су ішкім келеді', icon: 'fa-glass-water', color: '#0284C7' },
+      { id: 'c_eat', cat: 'needs', titleRu: 'Есть / Еда', titleKz: 'Тамақтану', speechRu: 'Я хочу кушать', speechKz: 'Мен тамақ жегім келеді', icon: 'fa-utensils', color: '#D97706' },
+      { id: 'c_rest', cat: 'needs', titleRu: 'Отдых', titleKz: 'Тынығу', speechRu: 'Мне нужен отдых', speechKz: 'Маған тынығу керек', icon: 'fa-couch', color: '#7C3AED' },
+
+      // Еда и питьё
+      { id: 'c_apple', cat: 'food', titleRu: 'Яблоко', titleKz: 'Алма', speechRu: 'Яблоко', speechKz: 'Алма', icon: 'fa-apple-alt', color: '#E11D48' },
+      { id: 'c_juice', cat: 'food', titleRu: 'Сок', titleKz: 'Шырын', speechRu: 'Сок', speechKz: 'Шырын', icon: 'fa-wine-bottle', color: '#EA580C' },
+      { id: 'c_bread', cat: 'food', titleRu: 'Хлеб', titleKz: 'Нан', speechRu: 'Хлеб', speechKz: 'Нан', icon: 'fa-bread-slice', color: '#D97706' },
+      { id: 'c_soup', cat: 'food', titleRu: 'Суп', titleKz: 'Сорпа', speechRu: 'Суп', speechKz: 'Сорпа', icon: 'fa-bowl-rice', color: '#EA580C' },
+
+      // Эмоции
+      { id: 'c_happy', cat: 'feelings', titleRu: 'Радостно', titleKz: 'Қуанышты', speechRu: 'Мне радостно', speechKz: 'Мен қуаныштымын', icon: 'fa-laugh-beam', color: '#059669' },
+      { id: 'c_sad', cat: 'feelings', titleRu: 'Грустно', titleKz: 'Көңілсіз', speechRu: 'Мне грустно', speechKz: 'Мен көңілсізбін', icon: 'fa-frown', color: '#0284C7' },
+      { id: 'c_tired', cat: 'feelings', titleRu: 'Устал', titleKz: 'Шаршадым', speechRu: 'Я устал', speechKz: 'Мен шаршадым', icon: 'fa-bed', color: '#64748B' },
+      { id: 'c_hurt', cat: 'feelings', titleRu: 'Болит', titleKz: 'Ауырып тұр', speechRu: 'Мне больно', speechKz: 'Менің бір жерім ауырып тұр', icon: 'fa-band-aid', color: '#E11D48' },
+
+      // Действия
+      { id: 'c_play', cat: 'actions', titleRu: 'Играть', titleKz: 'Ойнау', speechRu: 'Я хочу играть', speechKz: 'Мен ойнағым келеді', icon: 'fa-shapes', color: '#EA580C' },
+      { id: 'c_draw', cat: 'actions', titleRu: 'Рисовать', titleKz: 'Сурет салу', speechRu: 'Я хочу рисовать', speechKz: 'Мен сурет салғым келеді', icon: 'fa-paint-brush', color: '#F59E0B' },
+      { id: 'c_read', cat: 'actions', titleRu: 'Читать', titleKz: 'Оқу', speechRu: 'Я хочу читать книгу', speechKz: 'Мен кітап оқығым келеді', icon: 'fa-book-open', color: '#0284C7' },
+      { id: 'c_listen', cat: 'actions', titleRu: 'Слушать', titleKz: 'Тыңдау', speechRu: 'Я слушаю', speechKz: 'Мен тыңдаймын', icon: 'fa-headphones', color: '#7C3AED' },
+
+      // Люди
+      { id: 'c_teacher', cat: 'people', titleRu: 'Учитель', titleKz: 'Мұғалім', speechRu: 'Учитель', speechKz: 'Мұғалім', icon: 'fa-chalkboard-teacher', color: '#6300CA' },
+      { id: 'c_mom', cat: 'people', titleRu: 'Мама', titleKz: 'Ана', speechRu: 'Мама', speechKz: 'Анашым', icon: 'fa-female', color: '#EC4899' },
+      { id: 'c_friend', cat: 'people', titleRu: 'Друг', titleKz: 'Дос', speechRu: 'Друг', speechKz: 'Досым', icon: 'fa-user-friends', color: '#059669' }
+    ];
+
+    // 2. ДЕФОЛТНЫЕ ДОСКИ
+    const DEFAULT_BOARDS = [
+      {
+        id: 'board_main',
+        titleRu: 'Основная доска общения',
+        titleKz: 'Негізгі қарым-қатынас тақтасы',
+        cards: DEFAULT_AAC_CARDS
+      },
+      {
+        id: 'board_food',
+        titleRu: 'Столовая и перекус',
+        titleKz: 'Асхана және тамақтану',
+        cards: DEFAULT_AAC_CARDS.filter(c => ['basics', 'needs', 'food'].includes(c.cat))
+      },
+      {
+        id: 'board_emotions',
+        titleRu: 'Эмоции и состояние',
+        titleKz: 'Көңіл-күй және сезімдер',
+        cards: DEFAULT_AAC_CARDS.filter(c => ['basics', 'feelings', 'needs'].includes(c.cat))
+      }
+    ];
+
+    // 3. СТРУКТУРНЫЙ И РЕЧЕВОЙ ДВИЖОК
+    const AACBoardEngine = (() => {
+      'use strict';
+
+      function createBoard(id, titleRu, titleKz, cards = []) {
+        return {
+          id: id || ('board_' + Date.now()),
+          titleRu: titleRu || 'Новая доска',
+          titleKz: titleKz || 'Жаңа тақта',
+          cards: cards.slice()
+        };
+      }
+
+      function addCardToBoard(board, card) {
+        if (!board || !card) return board;
+        const newCard = Object.assign({
+          id: 'card_' + Date.now() + '_' + Math.floor(Math.random() * 1000)
+        }, card);
+        board.cards.push(newCard);
+        return board;
+      }
+
+      function removeCardFromBoard(board, cardId) {
+        if (!board || !board.cards) return board;
+        board.cards = board.cards.filter(c => c.id !== cardId);
+        return board;
+      }
+
+      function assemblePhrase(sentenceCards, lang) {
+        if (!sentenceCards || sentenceCards.length === 0) return '';
+        return sentenceCards.map(c => {
+          if (lang === 'kz') return c.speechKz || c.titleKz || c.titleRu;
+          return c.speechRu || c.titleRu || c.titleKz;
+        }).join(' ');
+      }
+
+      function validateBoard(board) {
+        if (!board) return { isValid: false, error: 'Доска не определена' };
+        if (!board.id) return { isValid: false, error: 'Отсутствует ID' };
+        if (!board.titleRu && !board.titleKz) return { isValid: false, error: 'Отсутствует название' };
+        if (!Array.isArray(board.cards)) return { isValid: false, error: 'Список карточек должен быть массивом' };
+        return { isValid: true };
+      }
+
+      return {
+        createBoard,
+        addCardToBoard,
+        removeCardFromBoard,
+        assemblePhrase,
+        validateBoard
+      };
+    })();
+
+    // Экспорт для тестов
+    window.AACBoardEngine = AACBoardEngine;
+    window.DEFAULT_AAC_CARDS = DEFAULT_AAC_CARDS;
+    window.DEFAULT_BOARDS = DEFAULT_BOARDS;
+
+    // 4. СЛОВАРИ ЛОКАЛИЗАЦИИ
+    const I18N = {
+      ru: {
+        app_title: 'Коммуникационная доска AAC',
+        app_subtitle: 'Настраиваемая доска альтернативной и дополнительной коммуникации',
+        sentence_empty: 'Нажмите на карточки ниже, чтобы составить фразу...',
+        btn_speak_all: 'Сказать',
+        label_board: 'Доска:',
+        btn_custom_card: 'Своя карточка',
+        cat_all: 'Все',
+        cat_basics: 'Базовые',
+        cat_needs: 'Потребности',
+        cat_food: 'Еда и питьё',
+        cat_feelings: 'Эмоции',
+        cat_actions: 'Действия',
+        cat_people: 'Люди',
+        disclaimer_text: 'Педагогический инструмент для тренировки общения и понимания в классе. Все настройки сохраняются в браузере.',
+        modal_add_title: 'Добавить карточку в AAC-доску',
+        label_title_ru: 'Подпись (RU):',
+        label_title_kz: 'Подпись (KZ):',
+        label_cat: 'Категория:',
+        label_icon: 'Пиктограмма:',
+        btn_cancel: 'Отмена',
+        btn_add: 'Добавить карточку',
+        footer_copy: '© Ұстаз Лаб — Образовательное веб-приложение «Коммуникационная доска AAC»',
+        footer_catalog: 'Каталог приложений',
+        footer_home: 'Главная'
+      },
+      kz: {
+        app_title: 'AAC коммуникация тақтасы',
+        app_subtitle: 'Баламалы және қосымша қарым-қатынасқа арналған икемді тақта',
+        sentence_empty: 'Сөйлем құрау үшін төмендегі карточкаларды басыңыз...',
+        btn_speak_all: 'Айту',
+        label_board: 'Тақта:',
+        btn_custom_card: 'Өз карточкам',
+        cat_all: 'Барлығы',
+        cat_basics: 'Негізгі',
+        cat_needs: 'Қажеттілік',
+        cat_food: 'Тамақ пен сусын',
+        cat_feelings: 'Көңіл-күй',
+        cat_actions: 'Әрекеттер',
+        cat_people: 'Адамдар',
+        disclaimer_text: 'Сыныпта қарым-қатынас пен түсінуді жаттықтыруға арналған педагогикалық құрал. Барлық деректер браузерде сақталады.',
+        modal_add_title: 'AAC тақтасына карточка қосу',
+        label_title_ru: 'Жазуы (RU):',
+        label_title_kz: 'Жазуы (KZ):',
+        label_cat: 'Санаты:',
+        label_icon: 'Пиктограмма:',
+        btn_cancel: 'Бас тарту',
+        btn_add: 'Карточканы қосу',
+        footer_copy: '© Ұстаз Лаб — «AAC коммуникация тақтасы» білім беру веб-қолданбасы',
+        footer_catalog: 'Қолданбалар каталогы',
+        footer_home: 'Басты бет'
+      }
+    };
+    window.I18N = I18N;
+
+    // 5. UI КОНТРОЛЛЕР
+    (() => {
+      'use strict';
+
+      let currentLang = 'ru';
+      let boards = [];
+      let currentBoard = null;
+      let sentenceCards = []; // Карточки в верхней полосе
+      let selectedCategory = 'all';
+
+      // Синтезатор речи и звуковой fallback
+      const SpeechHandler = {
+        ctx: null,
+        playChime() {
+          try {
+            if (!this.ctx && typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext)) {
+              this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume();
+            }
+            if (!this.ctx) return;
+
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523.25, this.ctx.currentTime); // C5
+            osc.frequency.exponentialRampToValueAtTime(659.25, this.ctx.currentTime + 0.12); // E5
+
+            gain.gain.setValueAtTime(0.2, this.ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.3);
+
+            osc.start();
+            osc.stop(this.ctx.currentTime + 0.31);
+          } catch(e) {}
+        },
+
+        speak(text, lang) {
+          if ('speechSynthesis' in window && window.speechSynthesis) {
+            try {
+              window.speechSynthesis.cancel();
+              const utterance = new SpeechSynthesisUtterance(text);
+              utterance.lang = lang === 'kz' ? 'kk-KZ' : 'ru-RU';
+              utterance.rate = 0.95;
+              utterance.onerror = () => { this.playChime(); };
+              window.speechSynthesis.speak(utterance);
+            } catch(e) {
+              this.playChime();
+            }
+          } else {
+            this.playChime();
+          }
+        }
+      };
+
+      // Загрузка досок
+      function loadBoards() {
+        try {
+          const saved = localStorage.getItem('ustazlab_aac_boards');
+          if (saved) {
+            boards = JSON.parse(saved);
+          }
+        } catch(e) {}
+
+        if (!boards || boards.length === 0) {
+          boards = JSON.parse(JSON.stringify(DEFAULT_BOARDS));
+        }
+        currentBoard = boards[0];
+      }
+
+      function saveBoards() {
+        try {
+          localStorage.setItem('ustazlab_aac_boards', JSON.stringify(boards));
+        } catch(e) {}
+      }
+
+      // Обновление селектора досок
+      function updateBoardSelect() {
+        const select = document.getElementById('selectBoard');
+        select.innerHTML = '';
+        boards.forEach(b => {
+          const opt = document.createElement('option');
+          opt.value = b.id;
+          opt.textContent = currentLang === 'kz' ? (b.titleKz || b.titleRu) : (b.titleRu || b.titleKz);
+          select.appendChild(opt);
+        });
+        if (currentBoard) {
+          select.value = currentBoard.id;
+        }
+      }
+
+      // Отрисовка строки сообщения
+      function renderSentenceStrip() {
+        const container = document.getElementById('sentenceCardsScroll');
+        if (!container) return;
+
+        if (sentenceCards.length === 0) {
+          const hintText = I18N[currentLang]?.sentence_empty || 'Нажмите на карточки ниже, чтобы составить фразу...';
+          container.innerHTML = `
+            <div class="sentence-empty-hint" id="sentenceEmptyHint" style="display:flex;">
+              <i class="far fa-hand-pointer" style="color: var(--brand-purple);"></i>
+              <span data-i18n="sentence_empty">${hintText}</span>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = '';
+
+        sentenceCards.forEach((card, idx) => {
+          const mini = document.createElement('div');
+          mini.className = 'strip-mini-card';
+          mini.id = 'mini_card_' + idx;
+          mini.title = 'Нажмите, чтобы удалить';
+
+          const icon = document.createElement('div');
+          icon.className = 'strip-mini-icon';
+          icon.style.color = card.color || '#6300CA';
+          icon.innerHTML = '<i class="fas ' + (card.icon || 'fa-star') + '"></i>';
+          mini.appendChild(icon);
+
+          const text = document.createElement('div');
+          text.className = 'strip-mini-text';
+          text.textContent = currentLang === 'kz' ? (card.titleKz || card.titleRu) : (card.titleRu || card.titleKz);
+          mini.appendChild(text);
+
+          mini.addEventListener('click', () => {
+            sentenceCards.splice(idx, 1);
+            renderSentenceStrip();
+          });
+
+          container.appendChild(mini);
+        });
+
+        // Скролл в конец
+        container.scrollLeft = container.scrollWidth;
+      }
+
+      // Отрисовка сетки карточек
+      function renderCardsGrid() {
+        const grid = document.getElementById('aacCardsGrid');
+        grid.innerHTML = '';
+
+        if (!currentBoard || !currentBoard.cards) return;
+
+        const filtered = currentBoard.cards.filter(c => selectedCategory === 'all' || c.cat === selectedCategory);
+
+        filtered.forEach(c => {
+          const card = document.createElement('div');
+          card.className = 'aac-card';
+          card.style.borderColor = c.color || '#E2E8F0';
+
+          const iconWrap = document.createElement('div');
+          iconWrap.className = 'aac-card-icon-wrap';
+          iconWrap.style.backgroundColor = c.color || '#6300CA';
+          iconWrap.innerHTML = '<i class="fas ' + (c.icon || 'fa-star') + '"></i>';
+          card.appendChild(iconWrap);
+
+          const label = document.createElement('div');
+          label.className = 'aac-card-label';
+          label.textContent = currentLang === 'kz' ? (c.titleKz || c.titleRu) : (c.titleRu || c.titleKz);
+          card.appendChild(label);
+
+          card.addEventListener('click', () => {
+            sentenceCards.push(c);
+            renderSentenceStrip();
+
+            // Озвучиваем сразу нажатую карточку
+            const wordToSpeak = currentLang === 'kz' ? (c.speechKz || c.titleKz) : (c.speechRu || c.titleRu);
+            SpeechHandler.speak(wordToSpeak, currentLang);
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      // Озвучивание всей собранной фразы
+      function speakEntirePhrase() {
+        if (sentenceCards.length === 0) return;
+
+        const phrase = AACBoardEngine.assemblePhrase(sentenceCards, currentLang);
+        SpeechHandler.speak(phrase, currentLang);
+
+        // Визуальная подсветка карточек в полосе
+        sentenceCards.forEach((_, idx) => {
+          setTimeout(() => {
+            document.querySelectorAll('.strip-mini-card').forEach(c => c.classList.remove('is-speaking'));
+            const el = document.getElementById('mini_card_' + idx);
+            if (el) el.classList.add('is-speaking');
+          }, idx * 450);
+        });
+
+        setTimeout(() => {
+          document.querySelectorAll('.strip-mini-card').forEach(c => c.classList.remove('is-speaking'));
+        }, sentenceCards.length * 450 + 400);
+      }
+
+      // Переключение языка
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[lang] && I18N[lang][key]) {
+            el.textContent = I18N[lang][key];
+          }
+        });
+
+        updateBoardSelect();
+        renderSentenceStrip();
+        renderCardsGrid();
+      }
+
+      // Инициализация событий
+      function initEvents() {
+        // Переключатель языка
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+        });
+
+        // Смена доски
+        document.getElementById('selectBoard').addEventListener('change', (e) => {
+          currentBoard = boards.find(b => b.id === e.target.value) || boards[0];
+          renderCardsGrid();
+        });
+
+        // Кнопка "Сказать всю фразу"
+        document.getElementById('btnSpeakPhrase').addEventListener('click', speakEntirePhrase);
+
+        // Backspace
+        document.getElementById('btnBackspace').addEventListener('click', () => {
+          if (sentenceCards.length > 0) {
+            sentenceCards.pop();
+            renderSentenceStrip();
+          }
+        });
+
+        // Clear
+        document.getElementById('btnClearSentence').addEventListener('click', () => {
+          sentenceCards = [];
+          renderSentenceStrip();
+        });
+
+        // Печать
+        document.getElementById('btnPrintBoard').addEventListener('click', () => window.print());
+
+        // Полный экран
+        document.getElementById('btnFullscreen').addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          } else {
+            document.exitFullscreen().catch(() => {});
+          }
+        });
+
+        // Фильтры категорий
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedCategory = btn.getAttribute('data-cat');
+            renderCardsGrid();
+          });
+        });
+
+        // Модальное окно создания карточки
+        const modal = document.getElementById('customCardModal');
+        document.getElementById('btnOpenCustomModal').addEventListener('click', () => {
+          modal.style.display = 'flex';
+        });
+        document.getElementById('btnCloseModal').addEventListener('click', () => {
+          modal.style.display = 'none';
+        });
+        document.getElementById('btnCancelCustom').addEventListener('click', () => {
+          modal.style.display = 'none';
+        });
+
+        // Сохранение новой карточки
+        document.getElementById('btnSaveCustomCard').addEventListener('click', () => {
+          const ru = document.getElementById('customTitleRu').value.trim();
+          const kz = document.getElementById('customTitleKz').value.trim();
+          const cat = document.getElementById('customCategory').value;
+          const icon = document.getElementById('customIcon').value;
+
+          if (!ru && !kz) {
+            alert(currentLang === 'kz' ? 'Карточка жазуын толтырыңыз!' : 'Заполните подпись карточки!');
+            return;
+          }
+
+          const newCard = {
+            id: 'c_custom_' + Date.now(),
+            cat: cat,
+            titleRu: ru || kz,
+            titleKz: kz || ru,
+            speechRu: ru || kz,
+            speechKz: kz || ru,
+            icon: icon,
+            color: '#7C3AED'
+          };
+
+          AACBoardEngine.addCardToBoard(currentBoard, newCard);
+          saveBoards();
+          renderCardsGrid();
+
+          modal.style.display = 'none';
+          document.getElementById('customTitleRu').value = '';
+          document.getElementById('customTitleKz').value = '';
+        });
+      }
+
+      // Старт
+      loadBoards();
+      initEvents();
+      updateBoardSelect();
+      renderSentenceStrip();
+      renderCardsGrid();
+
+    })();
+  </script>
+</body>
+</html>

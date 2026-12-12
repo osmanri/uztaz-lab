@@ -1,0 +1,2752 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Таблица Менделеева онлайн — Интерактивная периодическая система | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивная периодическая таблица химических элементов Менделеева для 7-11 классов: 118 элементов, электронные оболочки, сравнение, закономерности, тренажёр и викторина.">
+  <link rel="canonical" href="https://ustazlab.kz/app/periodic-table.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Таблица Менделеева онлайн — Интерактивная периодическая система | Ұстаз Лаб">
+  <meta property="og:description" content="Интерактивная периодическая таблица химических элементов Менделеева для 7-11 классов: 118 элементов, электронные оболочки, сравнение, закономерности, тренажёр и викторина.">
+  <meta property="og:url" content="https://ustazlab.kz/app/periodic-table.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_periodic-table.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Таблица Менделеева онлайн — Интерактивная периодическая система | Ұстаз Лаб">
+  <meta name="twitter:description" content="Интерактивная периодическая таблица химических элементов Менделеева: 118 элементов, электронные оболочки, свойства и викторина.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_periodic-table.jpg">
+    <link rel="icon" type="image/svg+xml" href="images/fav-periodic-table.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-hover: #3a56d4;
+      --secondary: #3f37c9;
+      --accent: #f72585;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 25px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.05);
+
+      /* Category Colors */
+      --cat-alkali: #f97316;
+      --cat-alkaline-earth: #eab308;
+      --cat-transition: #06b6d4;
+      --cat-post-transition: #64748b;
+      --cat-metalloid: #10b981;
+      --cat-nonmetal: #3b82f6;
+      --cat-halogen: #8b5cf6;
+      --cat-noble-gas: #ec4899;
+      --cat-lanthanide: #a855f7;
+      --cat-actinide: #f43f5e;
+
+      /* Block Colors */
+      --blk-s: #ef4444;
+      --blk-p: #10b981;
+      --blk-d: #3b82f6;
+      --blk-f: #8b5cf6;
+
+      /* State Colors */
+      --st-solid: #334155;
+      --st-liquid: #0284c7;
+      --st-gas: #ea580c;
+      --st-unknown: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+      color: white;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .badge {
+      background: linear-gradient(135deg, #f72585, #7209b7);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .header-title h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+    .header-title p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .lang-switcher {
+      display: flex;
+      background: rgba(255,255,255,0.15);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      backdrop-filter: blur(8px);
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: white;
+      color: #1e1b4b;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+
+    /* Tabs Navigation */
+    .tabs-nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 73px;
+      z-index: 30;
+    }
+    .tabs-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 1rem;
+    }
+    .tabs-container::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 0.85rem 1.25rem;
+      border: none;
+      background: transparent;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      color: var(--primary);
+      background: #f1f5f9;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1rem;
+    }
+
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Controls Bar */
+    .controls-panel {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-box {
+      flex: 1 1 260px;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 0.6rem 2rem 0.6rem 2.2rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      background: #f8fafc;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 0.6rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      display: none;
+    }
+    .search-clear.visible { display: block; }
+
+    .filters-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .select-custom {
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      background: #f8fafc;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .select-custom:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Dynamic Legend */
+    .legend-bar {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 0.75rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+    .legend-title {
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-right: 0.25rem;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+    .legend-item:hover {
+      background: #f1f5f9;
+    }
+    .legend-color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Periodic Table Grid Container */
+    .table-viewport {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+    }
+    .table-grid {
+      display: grid;
+      grid-template-columns: 28px repeat(18, minmax(62px, 1fr));
+      grid-auto-rows: minmax(68px, auto);
+      gap: 4px;
+      min-width: 1140px;
+    }
+    .table-grid.compact {
+      grid-template-columns: 24px repeat(18, minmax(52px, 1fr));
+      grid-auto-rows: minmax(56px, auto);
+      gap: 3px;
+      min-width: 960px;
+    }
+    .table-grid.compact .element-name { display: none; }
+    .table-grid.compact .element-symbol { font-size: 1.2rem; }
+    .table-grid.compact .element-num, 
+    .table-grid.compact .element-mass { font-size: 0.65rem; }
+
+    /* Headers for groups and periods */
+    .grid-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      user-select: none;
+    }
+    .group-header {
+      padding-bottom: 4px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .period-header {
+      padding-right: 4px;
+      border-right: 2px solid #e2e8f0;
+    }
+
+    /* Element Cell */
+    .element-cell {
+      background: #ffffff;
+      border-radius: 6px;
+      border: 1px solid rgba(0,0,0,0.08);
+      padding: 3px 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s, border-color 0.15s, opacity 0.2s;
+    }
+    .element-cell:hover {
+      transform: scale(1.16);
+      z-index: 25;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.18);
+      border-color: #0f172a;
+    }
+    .element-cell.selected {
+      outline: 3px solid #0f172a;
+      z-index: 20;
+    }
+    .element-cell.dimmed {
+      opacity: 0.15;
+      filter: grayscale(80%);
+      pointer-events: none;
+    }
+
+    .element-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.7rem;
+      line-height: 1;
+    }
+    .element-num {
+      font-weight: 700;
+      opacity: 0.8;
+    }
+    .element-mass {
+      font-size: 0.65rem;
+      opacity: 0.75;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .element-symbol {
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.1;
+      margin: 1px 0;
+    }
+    .element-name {
+      font-size: 0.68rem;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+    }
+
+    /* Row separator and F-block placeholders */
+    .grid-spacer {
+      grid-column: 1 / -1;
+      height: 12px;
+    }
+    .f-block-placeholder {
+      background: #f1f5f9;
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+      cursor: pointer;
+      padding: 2px;
+    }
+    .f-block-placeholder:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+    }
+
+    /* Tooltip */
+    #tooltip {
+      position: fixed;
+      display: none;
+      pointer-events: none;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.95);
+      color: white;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+      max-width: 250px;
+      line-height: 1.35;
+    }
+    #tooltip .tt-sym { font-size: 1.1rem; font-weight: 800; color: #38bdf8; }
+    #tooltip .tt-num { opacity: 0.7; font-size: 0.75rem; margin-left: 4px; }
+    #tooltip .tt-name { font-weight: 600; }
+    #tooltip .tt-row { margin-top: 4px; color: #cbd5e1; font-size: 0.75rem; }
+
+    /* Modal / Detailed Card */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.open {
+      display: flex;
+      animation: modalFadeIn 0.2s ease-out;
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+      position: relative;
+    }
+    .modal-header {
+      padding: 1.5rem;
+      color: white;
+      position: relative;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .modal-close-btn {
+      background: rgba(0,0,0,0.25);
+      border: none;
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.25rem;
+      transition: background 0.2s;
+    }
+    .modal-close-btn:hover { background: rgba(0,0,0,0.45); }
+    .modal-title-area {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .modal-big-symbol {
+      width: 76px;
+      height: 76px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.3);
+      backdrop-filter: blur(8px);
+    }
+    .modal-big-symbol .sym { font-size: 2.2rem; font-weight: 800; line-height: 1; }
+    .modal-big-symbol .num { font-size: 0.8rem; font-weight: 700; opacity: 0.9; }
+    .modal-names h2 { font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
+    .modal-names .subnames { font-size: 0.9rem; opacity: 0.85; margin-top: 4px; }
+    .modal-nav-btns {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .modal-nav-btn {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .modal-nav-btn:hover { background: rgba(255,255,255,0.35); }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .prop-box {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+    }
+    .prop-box h4 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+      margin-bottom: 0.35rem;
+    }
+    .prop-box .val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Bohr Shells SVG */
+    .bohr-section {
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .bohr-visual {
+      flex: 0 0 220px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bohr-visual svg {
+      width: 100%;
+      height: 100%;
+    }
+    .bohr-info {
+      flex: 1 1 280px;
+    }
+    .bohr-info h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+    .cfg-tag {
+      display: inline-block;
+      background: #ffffff;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-family: monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.75rem;
+    }
+    .shells-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .shell-badge {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Modal actions */
+    .modal-actions {
+      border-top: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: flex-end;
+      background: #f8fafc;
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+    }
+
+    /* Comparison Tab */
+    .compare-container {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .compare-selectors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .compare-table th, .compare-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .compare-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .compare-table tr:hover { background: #f8fafc; }
+    .diff-highlight { background: #fef3c7 !important; font-weight: 600; }
+    .same-highlight { background: #dcfce7 !important; font-weight: 600; }
+
+    /* Trends Tab */
+    .trends-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+    .trend-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .trend-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .trend-arrow-box {
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 1rem;
+      border: 1px dashed var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .trend-arrow-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .arrow-icon {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    /* Trainer & Quiz */
+    .interactive-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+    .quiz-option {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+    .quiz-option:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+    .quiz-option.correct {
+      background: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #14532d;
+    }
+    .quiz-option.wrong {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d;
+    }
+    .feedback-box {
+      border-radius: 8px;
+      padding: 1rem;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      display: none;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.correct { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .feedback-box.wrong { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* Footer */
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+    /* Print Styles */
+    @media print {
+      header, .tabs-nav, .controls-panel, .legend-bar, .modal-actions, .modal-close-btn, footer { display: none !important; }
+      body { background: white; color: black; }
+      .table-viewport { box-shadow: none; border: none; padding: 0; }
+      .element-cell { border: 1px solid #333 !important; }
+      .modal-overlay { position: static; background: transparent; display: block !important; padding: 0; }
+      .modal-card { box-shadow: none; border: 1px solid #000; max-height: none; }
+      .modal-header { color: black !important; background: white !important; border-bottom: 2px solid #000; }
+      .modal-big-symbol { border: 2px solid #000; }
+    }
+
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container,
+      .app-footer > div {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo-area">
+        <span class="badge">Ұстаз Лаб</span>
+        <div class="header-title">
+          <h1 id="txt-app-title">Периодическая таблица Менделеева</h1>
+          <p id="txt-app-subtitle">Интерактивная система 118 химических элементов</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kz">KZ</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs-nav">
+    <div class="tabs-container">
+      <button class="tab-btn active" data-tab="tab-table">
+        <span>🧪</span> <span id="tab-title-table">Таблица</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-compare">
+        <span>⚖️</span> <span id="tab-title-compare">Сравнение</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-trends">
+        <span>📈</span> <span id="tab-title-trends">Закономерности</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-trainer">
+        <span>🎯</span> <span id="tab-title-trainer">Тренажёр</span>
+      </button>
+      <button class="tab-btn" data-tab="tab-quiz">
+        <span>🏆</span> <span id="tab-title-quiz">Викторина</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- Tab 1: Periodic Table -->
+    <div id="tab-table" class="tab-pane active">
+      
+      <!-- Controls -->
+      <div class="controls-panel">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="Поиск (название, символ, номер)...">
+          <button id="searchClear" class="search-clear">✕</button>
+        </div>
+
+        <div class="filters-group">
+          <!-- Color scheme selector -->
+          <select id="colorModeSelect" class="select-custom">
+            <option value="category">Цвет: По категориям</option>
+            <option value="block">Цвет: По блокам (s, p, d, f)</option>
+            <option value="state">Цвет: По агрегатному состоянию</option>
+            <option value="period">Цвет: По периодам (1-7)</option>
+          </select>
+
+          <!-- Category filter -->
+          <select id="filterCategory" class="select-custom">
+            <option value="all">Все категории</option>
+            <option value="alkali">Щелочные металлы</option>
+            <option value="alkaline-earth">Щелочноземельные металлы</option>
+            <option value="transition">Переходные металлы</option>
+            <option value="post-transition">Постпереходные металлы</option>
+            <option value="metalloid">Металлоиды (полуметаллы)</option>
+            <option value="nonmetal">Неметаллы</option>
+            <option value="halogen">Галогены</option>
+            <option value="noble-gas">Благородные газы</option>
+            <option value="lanthanide">Лантаноиды</option>
+            <option value="actinide">Актиноиды</option>
+          </select>
+
+          <!-- State filter -->
+          <select id="filterState" class="select-custom">
+            <option value="all">Все состояния</option>
+            <option value="solid">Твёрдые</option>
+            <option value="liquid">Жидкие</option>
+            <option value="gas">Газообразные</option>
+            <option value="unknown">Неизвестно</option>
+          </select>
+
+          <!-- Block filter -->
+          <select id="filterBlock" class="select-custom">
+            <option value="all">Все блоки</option>
+            <option value="s">s-блок</option>
+            <option value="p">p-блок</option>
+            <option value="d">d-блок</option>
+            <option value="f">f-блок</option>
+          </select>
+
+          <!-- Reset button -->
+          <button id="btnResetFilters" class="btn btn-secondary" title="Сбросить фильтры">
+            🔄 <span id="txt-reset">Сброс</span>
+          </button>
+
+          <!-- Compact view toggle -->
+          <button id="btnToggleCompact" class="btn btn-secondary">
+            <span>📐</span> <span id="txt-compact-toggle">Компактно</span>
+          </button>
+
+          <!-- Print Table button -->
+          <button id="btnPrintTable" class="btn btn-secondary">
+            <span>🖨️</span> <span id="txt-print-table">Печать</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Legend -->
+      <div id="legendBar" class="legend-bar">
+        <!-- Rendered by JS based on active color scheme -->
+      </div>
+
+      <!-- Table Viewport -->
+      <div class="table-viewport">
+        <div id="tableGrid" class="table-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Comparison -->
+    <div id="tab-compare" class="tab-pane">
+      <div class="compare-container">
+        <h2 style="margin-bottom: 1rem; font-size: 1.4rem;" id="txt-compare-head">Сравнение химических элементов</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;" id="txt-compare-sub">
+          Выберите 2 или 3 элемента для детального сравнительного анализа свойств и закономерностей.
+        </p>
+
+        <div class="compare-selectors">
+          <div>
+            <label style="font-weight: 600; font-size: 0.85rem; display: block; margin-bottom: 0.35rem;" id="lbl-el1">Элемент 1:</label>
+            <select id="compareSelect1" class="select-custom" style="width: 100%;"></select>
+          </div>
+          <div>
+            <label style="font-weight: 600; font-size: 0.85rem; display: block; margin-bottom: 0.35rem;" id="lbl-el2">Элемент 2:</label>
+            <select id="compareSelect2" class="select-custom" style="width: 100%;"></select>
+          </div>
+          <div>
+            <label style="font-weight: 600; font-size: 0.85rem; display: block; margin-bottom: 0.35rem;" id="lbl-el3">Элемент 3 (необязательно):</label>
+            <select id="compareSelect3" class="select-custom" style="width: 100%;"></select>
+          </div>
+        </div>
+
+        <div style="overflow-x: auto; margin-bottom: 1.5rem;">
+          <table class="compare-table" id="compareTable">
+            <!-- Rendered by JS -->
+          </table>
+        </div>
+
+        <div id="compareInsights" style="background: #f1f5f9; padding: 1.25rem; border-radius: 10px; border-left: 4px solid var(--primary); margin-bottom: 1.5rem; line-height: 1.6;">
+          <!-- Chemical insights rendered here -->
+        </div>
+
+        <div style="display: flex; gap: 0.75rem;">
+          <button id="btnExportCompareCsv" class="btn btn-primary">
+            📥 <span id="txt-export-csv">Экспорт таблицы в CSV</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Periodic Trends -->
+    <div id="tab-trends" class="tab-pane">
+      <div style="margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.4rem; margin-bottom: 0.5rem;" id="txt-trends-title">Периодические закономерности системы Д.И. Менделеева</h2>
+        <p style="color: var(--text-muted);" id="txt-trends-desc">
+          Свойства химических элементов и образуемых ими простых и сложных веществ находятся в периодической зависимости от заряда атомного ядра.
+        </p>
+      </div>
+
+      <div class="trends-grid">
+        <!-- 1. Atomic Radius -->
+        <div class="trend-card">
+          <h3><span>⚪</span> <span id="trend-1-t">Атомный радиус</span></h3>
+          <p id="trend-1-d">Размер электронной оболочки атома определяется числом энергетических уровней и эффективным зарядом ядра.</p>
+          <div class="trend-arrow-box">
+            <div class="trend-arrow-row">
+              <span class="arrow-icon" style="color: var(--primary);">⬅️</span>
+              <span id="trend-1-row1">По периоду: <strong>увеличивается справа налево</strong> (уменьшается слева направо из-за сжатия зарядом ядра).</span>
+            </div>
+            <div class="trend-arrow-row">
+              <span class="arrow-icon" style="color: var(--primary);">⬇️</span>
+              <span id="trend-1-row2">По группе: <strong>увеличивается сверху вниз</strong> (добавляются новые электронные слои).</span>
+            </div>
+          </div>
+          <small style="color: var(--text-muted);" id="trend-1-sub">Наибольший радиус: Франций (Fr), Цезий (Cs). Наименьший: Гелий (He), Водород (H).</small>
+        </div>
+
+        <!-- 2. Electronegativity -->
+        <div class="trend-card">
+          <h3><span>⚡</span> <span id="trend-2-t">Электроотрицательность (по Полингу)</span></h3>
+          <p id="trend-2-d">Способность атома притягивать к себе общие электронные пары в химической связи.</p>
+          <div class="trend-arrow-box">
+            <div class="trend-arrow-row">
+              <span class="arrow-icon" style="color: var(--accent);">➡️</span>
+              <span id="trend-2-row1">По периоду: <strong>увеличивается слева направо</strong> к галогенам.</span>
+            </div>
+            <div class="trend-arrow-row">
+              <span class="arrow-icon" style="color: var(--accent);">⬆️</span>
+              <span id="trend-2-row2">По группе: <strong>увеличивается снизу вверх</strong>.</span>
+            </div>
+          </div>
+          <small style="color: var(--text-muted);" id="trend-2-sub">Самый электроотрицательный: Фтор (F, 3.98). Наименее: Франций (Fr, 0.70).</small>
+        </div>
+
+        <!-- 3. Metallic vs Non-metallic -->
+        <div class="trend-card">
+          <h3><span>🔩</span> <span id="trend-3-t">Металлические и неметаллические свойства</span></h3>
+          <p id="trend-3-d">Металличность — способность легко отдавать валентные электроны. Неметалличность — способность принимать электроны.</p>
+          <div class="trend-arrow-box">
+            <div class="trend-arrow-row">
+              <span class="arrow-icon" style="color: var(--warning);">↙️</span>
+              <span id="trend-3-row1">Металлические свойства усиливаются: <strong>влево и вниз</strong> (к щелочным металлам).</span>
+            </div>
+            <div class="trend-arrow-row">
+              <span class="arrow-icon" style="color: var(--success);">↗️</span>
+              <span id="trend-3-row2">Неметаллические свойства усиливаются: <strong>вправо и вверх</strong> (к кислороду и фтору).</span>
+            </div>
+          </div>
+          <small style="color: var(--text-muted);" id="trend-3-sub">Граница металлоидов (B, Si, Ge, As, Sb, Te) делит таблицу по диагонали.</small>
+        </div>
+
+        <!-- 4. Ionization Energy -->
+        <div class="trend-card">
+          <h3><span>🔥</span> <span id="trend-4-t">Энергия ионизации</span></h3>
+          <p id="trend-4-d">Минимальная энергия, необходимая для отрыва электрона от изолированного нейтрального атома.</p>
+          <div class="trend-arrow-box">
+            <div class="trend-arrow-row">
+              <span class="arrow-icon" style="color: #6366f1;">➡️</span>
+              <span id="trend-4-row1">По периоду: <strong>увеличивается слева направо</strong>.</span>
+            </div>
+            <div class="trend-arrow-row">
+              <span class="arrow-icon" style="color: #6366f1;">⬆️</span>
+              <span id="trend-4-row2">По группе: <strong>увеличивается снизу вверх</strong> (электроны ближе к ядру).</span>
+            </div>
+          </div>
+          <small style="color: var(--text-muted);" id="trend-4-sub">Наивысшая энергия ионизации: Гелий (He). Самая низкая: Цезий (Cs), Франций (Fr).</small>
+        </div>
+
+        <!-- 5. Valence electrons -->
+        <div class="trend-card">
+          <h3><span>🌐</span> <span id="trend-5-t">Валентные электроны</span></h3>
+          <p id="trend-5-d">Число электронов на внешнем энергетическом уровне, участвующих в образовании химических связей.</p>
+          <div class="trend-arrow-box">
+            <div class="trend-arrow-row">
+              <span class="arrow-icon" style="color: #ec4899;">➡️</span>
+              <span id="trend-5-row1">Для s- и p-элементов: <strong>равно номеру группы</strong> (от 1 до 8 для главных подгрупп).</span>
+            </div>
+            <div class="trend-arrow-row">
+              <span class="arrow-icon" style="color: #ec4899;">↕️</span>
+              <span id="trend-5-row2">Внутри одной группы: <strong>постоянно</strong>, что обуславливает схожесть химических свойств.</span>
+            </div>
+          </div>
+          <small style="color: var(--text-muted);" id="trend-5-sub">У переходных металлов (d-элементов) в реакциях участвуют и электроны d-подуровня.</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 4: Trainer -->
+    <div id="tab-trainer" class="tab-pane">
+      <div class="interactive-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem;">
+          <div>
+            <h2 style="font-size: 1.35rem; font-weight: 800;" id="txt-trainer-head">Химический тренажёр</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);" id="txt-trainer-sub">Закрепление знаний свойств и структуры периодической системы</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <select id="trainerLevel" class="select-custom">
+              <option value="basic">Уровень: Базовый</option>
+              <option value="standard" selected>Уровень: Стандартный</option>
+              <option value="advanced">Уровень: Углублённый</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Score summary -->
+        <div style="background: #f8fafc; border-radius: 8px; padding: 0.75rem 1rem; border: 1px solid var(--border); display: flex; justify-content: space-around; font-weight: 700; font-size: 0.9rem; margin-bottom: 1.5rem;">
+          <div><span id="txt-trainer-correct">Верно:</span> <span id="trainerScore" style="color: var(--success);">0</span></div>
+          <div><span id="txt-trainer-total">Всего:</span> <span id="trainerTotal">0</span></div>
+          <div><span id="txt-trainer-accuracy">Точность:</span> <span id="trainerAccuracy">0%</span></div>
+        </div>
+
+        <!-- Question area -->
+        <div id="trainerQuestionArea">
+          <h3 id="trainerQuestionText" style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem; line-height: 1.4;">
+            Загрузка вопроса...
+          </h3>
+          <div id="trainerOptions" class="quiz-options">
+            <!-- Options rendered here -->
+          </div>
+          <div id="trainerFeedback" class="feedback-box"></div>
+          
+          <div style="display: flex; justify-content: flex-end; margin-top: 1.25rem;">
+            <button id="btnNextTrainer" class="btn btn-primary" style="display: none;">
+              <span id="txt-next-task">Следующее задание ➔</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 5: Quiz -->
+    <div id="tab-quiz" class="tab-pane">
+      <div class="interactive-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <div>
+            <h2 style="font-size: 1.35rem; font-weight: 800;" id="txt-quiz-head">Мини-викторина по химии</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);" id="txt-quiz-sub">Проверь понимание периодического закона и свойств элементов</p>
+          </div>
+          <div style="font-weight: 700; font-size: 0.95rem; color: var(--primary);" id="quizProgress">
+            Вопрос 1 / 15
+          </div>
+        </div>
+
+        <div id="quizContainer">
+          <h3 id="quizQuestionText" style="font-size: 1.15rem; font-weight: 700; margin-bottom: 1.25rem; line-height: 1.4;">
+            ...
+          </h3>
+          <div id="quizOptions" class="quiz-options"></div>
+          <div id="quizFeedback" class="feedback-box"></div>
+
+          <div style="display: flex; justify-content: flex-end; margin-top: 1.25rem;">
+            <button id="btnNextQuiz" class="btn btn-primary" style="display: none;">
+              <span id="txt-next-q">Следующий вопрос ➔</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Result Screen -->
+        <div id="quizResultScreen" style="display: none; text-align: center; padding: 2rem 0;">
+          <div style="font-size: 3.5rem; margin-bottom: 0.5rem;" id="quizResultEmoji">🎉</div>
+          <h3 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem;" id="quizResultTitle">Отличный результат!</h3>
+          <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1.5rem;" id="quizResultScore">
+            Вы ответили правильно на 15 из 15 вопросов (100%)
+          </p>
+          <button id="btnRestartQuiz" class="btn btn-primary" style="padding: 0.75rem 1.5rem; font-size: 1rem;">
+            🔄 <span id="txt-restart-quiz">Пройти викторину заново</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Element Detail Modal -->
+  <div id="elementModal" class="modal-overlay">
+    <div class="modal-card">
+      <div id="modalHeader" class="modal-header">
+        <div class="modal-title-area">
+          <div class="modal-big-symbol" id="modalSymbolBox">
+            <span class="sym" id="modalSymbol">H</span>
+            <span class="num" id="modalNumber">1</span>
+          </div>
+          <div class="modal-names">
+            <h2 id="modalName">Водород</h2>
+            <div class="subnames" id="modalSubnames">Сутек · Hydrogen · 1.008 а.е.м.</div>
+            <div class="modal-nav-btns">
+              <button class="modal-nav-btn" id="modalBtnPrev">← <span id="txt-modal-prev">Пред.</span></button>
+              <button class="modal-nav-btn" id="modalBtnNext"><span id="txt-modal-next">След.</span> →</button>
+            </div>
+          </div>
+        </div>
+        <button class="modal-close-btn" id="modalClose">✕</button>
+      </div>
+
+      <div class="modal-body">
+        
+        <!-- Properties Grid -->
+        <div class="properties-grid">
+          <div class="prop-box">
+            <h4 id="lbl-prop-cat">Категория</h4>
+            <div class="val" id="modalPropCategory">Неметалл</div>
+          </div>
+          <div class="prop-box">
+            <h4 id="lbl-prop-pos">Положение в таблице</h4>
+            <div class="val" id="modalPropPos">Период 1, Группа 1</div>
+          </div>
+          <div class="prop-box">
+            <h4 id="lbl-prop-block">Электронный блок</h4>
+            <div class="val" id="modalPropBlock">s-блок</div>
+          </div>
+          <div class="prop-box">
+            <h4 id="lbl-prop-state">Агрегатное состояние</h4>
+            <div class="val" id="modalPropState">Газ</div>
+          </div>
+          <div class="prop-box">
+            <h4 id="lbl-prop-density">Плотность</h4>
+            <div class="val" id="modalPropDensity">0.0899 г/л</div>
+          </div>
+          <div class="prop-box">
+            <h4 id="lbl-prop-mp">Температура плавления</h4>
+            <div class="val" id="modalPropMp">-259.16 °C</div>
+          </div>
+          <div class="prop-box">
+            <h4 id="lbl-prop-bp">Температура кипения</h4>
+            <div class="val" id="modalPropBp">-252.87 °C</div>
+          </div>
+          <div class="prop-box">
+            <h4 id="lbl-prop-en">Электроотрицательность</h4>
+            <div class="val" id="modalPropEn">2.20 (Полинг)</div>
+          </div>
+        </div>
+
+        <!-- Bohr Shells Visualizer -->
+        <div class="bohr-section">
+          <div class="bohr-visual" id="bohrVisualSvg">
+            <!-- SVG rendered by JS -->
+          </div>
+          <div class="bohr-info">
+            <h4 id="lbl-bohr-head">Электронное строение</h4>
+            <div class="cfg-tag" id="modalElectronCfg">1s¹</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;" id="lbl-shells-desc">
+              Распределение электронов по энергетическим уровням (K, L, M, N, O, P, Q):
+            </p>
+            <div class="shells-list" id="modalShellsList">
+              <!-- Rendered by JS -->
+            </div>
+            <p style="font-size: 0.85rem; font-weight: 600; margin-top: 0.75rem; color: #1e293b;" id="modalValenceInfo">
+              Валентных электронов: 1
+            </p>
+          </div>
+        </div>
+
+        <!-- Description & Practical Applications -->
+        <div style="margin-bottom: 1rem;">
+          <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--primary);" id="lbl-desc-head">
+            Описание
+          </h4>
+          <p id="modalDescription" style="font-size: 0.9rem; line-height: 1.6; color: #334155; margin-bottom: 1rem;">
+            ...
+          </p>
+
+          <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--primary);" id="lbl-app-head">
+            Применение в жизни и промышленности
+          </h4>
+          <p id="modalApplications" style="font-size: 0.9rem; line-height: 1.6; color: #334155;">
+            ...
+          </p>
+
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.75rem;">
+            <span id="lbl-discovery-head">Год открытия:</span> <strong id="modalDiscovery">1766</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-actions">
+        <button id="btnCopyElement" class="btn btn-secondary">
+          📋 <span id="txt-modal-copy">Копировать</span>
+        </button>
+        <button id="btnExportCardPng" class="btn btn-secondary">
+          🖼️ <span id="txt-modal-png">Скачать PNG</span>
+        </button>
+        <button id="btnPrintCard" class="btn btn-secondary">
+          🖨️ <span id="txt-modal-print">Печать</span>
+        </button>
+        <button id="btnAddToCompare" class="btn btn-primary">
+          ⚖️ <span id="txt-modal-compare">В сравнение</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tooltip -->
+  <div id="tooltip"></div>
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Периодическая таблица элементов»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Embedded Elements Database & Application Logic -->
+  <script>
+    const ELEMENTS_DATA = [{"num":1,"sym":"H","nameRu":"Водород","nameKz":"Сутек","nameEn":"Hydrogen","mass":"1.008","grp":1,"per":1,"cat":"nonmetal","blk":"s","st":"gas","cfg":"1s¹","shells":[1],"en":2.2,"d":"0.0899 г/л","mp":-259.16,"bp":-252.87,"yr":"1766","descRu":"Самый лёгкий и распространённый элемент во Вселенной.","descKz":"Ғаламдағы ең жеңіл әрі ең көп таралған химиялық элемент.","descEn":"The lightest and most abundant element in the universe.","appRu":"Синтез аммиака, гидрогенизация, ракетное топливо.","appKz":"Аммиак синтезі, зымыран отыны.","appEn":"Ammonia synthesis, rocket fuel, fuel cells."},{"num":2,"sym":"He","nameRu":"Гелий","nameKz":"Гелий","nameEn":"Helium","mass":"4.0026","grp":18,"per":1,"cat":"noble-gas","blk":"s","st":"gas","cfg":"1s²","shells":[2],"en":null,"d":"0.1785 г/л","mp":-272.2,"bp":-268.93,"yr":"1868","descRu":"Инертный газ, не вступающий в реакции в обычных условиях.","descKz":"Химиялық белсенділігі жоқ инертті асыл газ.","descEn":"Colorless, odorless, inert noble gas.","appRu":"Охлаждение магнитов МРТ, аэростаты.","appKz":"МРТ салқындату, аэростаттар.","appEn":"MRI magnet cooling, party balloons, airships."},{"num":3,"sym":"Li","nameRu":"Литий","nameKz":"Литий","nameEn":"Lithium","mass":"6.94","grp":1,"per":2,"cat":"alkali","blk":"s","st":"solid","cfg":"[He] 2s¹","shells":[2,1],"en":0.98,"d":"0.534 г/см³","mp":180.54,"bp":1342,"yr":"1817","descRu":"Самый лёгкий металл, мягкий и химически очень активный.","descKz":"Ең жеңіл және өте белсенді сілтілік металл.","descEn":"Lightest metal and least dense solid element.","appRu":"Литий-ионные аккумуляторы, лёгкие сплавы.","appKz":"Литий-ионды аккумуляторлар.","appEn":"Rechargeable batteries, lightweight alloys."},{"num":4,"sym":"Be","nameRu":"Бериллий","nameKz":"Бериллий","nameEn":"Beryllium","mass":"9.0122","grp":2,"per":2,"cat":"alkaline-earth","blk":"s","st":"solid","cfg":"[He] 2s²","shells":[2,2],"en":1.57,"d":"1.85 г/см³","mp":1287,"bp":2469,"yr":"1798","descRu":"Лёгкий и прочный металл, токсичен.","descKz":"Жеңіл әрі берік, бірақ улы сілтілік жер металл.","descEn":"Strong, lightweight metal with high melting point.","appRu":"Аэрокосмические сплавы, окна рентгеновских трубок.","appKz":"Аэроғарыш құрылымдары, рентген түтіктері.","appEn":"Aerospace structures, X-ray windows."},{"num":5,"sym":"B","nameRu":"Бор","nameKz":"Бор","nameEn":"Boron","mass":"10.81","grp":13,"per":2,"cat":"metalloid","blk":"p","st":"solid","cfg":"[He] 2s² 2p¹","shells":[2,3],"en":2.04,"d":"2.34 г/см³","mp":2076,"bp":3927,"yr":"1808","descRu":"Твёрдый тёмный полуметалл высокой прочности.","descKz":"Қаттылығы жоғары қара-сұр жартылай металл.","descEn":"Hard, dark metalloid semiconductor.","appRu":"Боросиликатное стекло (Pyrex), поглотители нейтронов в АЭС.","appKz":"Боросиликатты шыны, АЭС нейтрон жұтқыштары.","appEn":"Borosilicate glass, nuclear control rods."},{"num":6,"sym":"C","nameRu":"Углерод","nameKz":"Көміртек","nameEn":"Carbon","mass":"12.011","grp":14,"per":2,"cat":"nonmetal","blk":"p","st":"solid","cfg":"[He] 2s² 2p²","shells":[2,4],"en":2.55,"d":"2.26 г/см³","mp":3550,"bp":4027,"yr":"Древность","descRu":"Основа органической химии и всей жизни на Земле.","descKz":"Органикалық химия мен жердегі тіршіліктің негізі.","descEn":"Chemical basis of all known organic life.","appRu":"Сталь, полимеры, алмазы, наноматериалы (графен).","appKz":"Болат, полимерлер, алмас, графен.","appEn":"Steel, polymers, diamond jewelry, graphene."},{"num":7,"sym":"N","nameRu":"Азот","nameKz":"Азот","nameEn":"Nitrogen","mass":"14.007","grp":15,"per":2,"cat":"nonmetal","blk":"p","st":"gas","cfg":"[He] 2s² 2p³","shells":[2,5],"en":3.04,"d":"1.251 г/л","mp":-210,"bp":-195.79,"yr":"1772","descRu":"Главный компонент земной атмосферы (78%).","descKz":"Жер атмосферасының негізгі бөлігі (78%).","descEn":"Constitutes 78% of Earth's atmosphere.","appRu":"Азотные удобрения, криогеника (жидкий азот).","appKz":"Азотты тыңайтқыштар, сұйық азот.","appEn":"Fertilizers, liquid nitrogen cryogenics."},{"num":8,"sym":"O","nameRu":"Кислород","nameKz":"Оттек","nameEn":"Oxygen","mass":"15.999","grp":16,"per":2,"cat":"nonmetal","blk":"p","st":"gas","cfg":"[He] 2s² 2p⁴","shells":[2,6],"en":3.44,"d":"1.429 г/л","mp":-218.79,"bp":-182.96,"yr":"1774","descRu":"Необходим для дыхания большинства живых организмов и горения.","descKz":"Тыныс алу мен жану процестеріне аса қажет бейметалл.","descEn":"Essential for aerobic respiration and combustion.","appRu":"Металлургия, медицина, ракетный окислитель.","appKz":"Металлургия, медицина, зымыран тотықтырғышы.","appEn":"Steelmaking, medical oxygen, rocket oxidizer."},{"num":9,"sym":"F","nameRu":"Фтор","nameKz":"Фтор","nameEn":"Fluorine","mass":"18.998","grp":17,"per":2,"cat":"halogen","blk":"p","st":"gas","cfg":"[He] 2s² 2p⁵","shells":[2,7],"en":3.98,"d":"1.696 г/л","mp":-219.67,"bp":-188.11,"yr":"1886","descRu":"Самый химически активный и электроотрицательный элемент.","descKz":"Ең белсенді әрі электротеріс химиялық элемент.","descEn":"Most electronegative and reactive element.","appRu":"Тефлон, зубные пасты, обогащение урана.","appKz":"Тефлон қаптамалары, тіс пасталары, уран байыту.","appEn":"Teflon non-stick coatings, toothpaste, uranium enrichment."},{"num":10,"sym":"Ne","nameRu":"Неон","nameKz":"Неон","nameEn":"Neon","mass":"20.180","grp":18,"per":2,"cat":"noble-gas","blk":"p","st":"gas","cfg":"[He] 2s² 2p⁶","shells":[2,8],"en":null,"d":"0.9002 г/л","mp":-248.59,"bp":-246.05,"yr":"1898","descRu":"Инертный газ, дающий красно-оранжевое свечение в лампах.","descKz":"Электр шамдарында қызыл-сары сәуле беретін асыл газ.","descEn":"Noble gas with reddish-orange electrical glow.","appRu":"Неоновые вывески, индикаторы высокого напряжения.","appKz":"Жарнамалық жарық белгілер, индикаторлар.","appEn":"Neon signs, high-voltage indicators."},{"num":11,"sym":"Na","nameRu":"Натрий","nameKz":"Натрий","nameEn":"Sodium","mass":"22.990","grp":1,"per":3,"cat":"alkali","blk":"s","st":"solid","cfg":"[Ne] 3s¹","shells":[2,8,1],"en":0.93,"d":"0.968 г/см³","mp":97.79,"bp":882.85,"yr":"1807","descRu":"Мягкий серебристый металл, бурно реагирует с водой.","descKz":"Сумен белсенді әрекеттесетін жұмсақ сілтілік металл.","descEn":"Soft, highly reactive alkali metal.","appRu":"Поваренная соль, натриевые лампы, синтез соединений.","appKz":"Ас тұзы, көше шамдары, химиялық синтез.","appEn":"Table salt (NaCl), street lamps, chemical reagents."},{"num":12,"sym":"Mg","nameRu":"Магний","nameKz":"Магний","nameEn":"Magnesium","mass":"24.305","grp":2,"per":3,"cat":"alkaline-earth","blk":"s","st":"solid","cfg":"[Ne] 3s²","shells":[2,8,2],"en":1.31,"d":"1.738 г/см³","mp":650,"bp":1090,"yr":"1755","descRu":"Лёгкий металл, горит ярким белым пламенем.","descKz":"Ақ жалынмен жанатын жеңіл металл, хлорофилл негізі.","descEn":"Lightweight metal, burns with intense white flame.","appRu":"Сплавы в авиастроении, пиротехника, хлорофилл растений.","appKz":"Авиациялық қорытпалар, пиротехника.","appEn":"Aerospace alloys, fireworks, essential biology."},{"num":13,"sym":"Al","nameRu":"Алюминий","nameKz":"Алюминий","nameEn":"Aluminium","mass":"26.982","grp":13,"per":3,"cat":"post-transition","blk":"p","st":"solid","cfg":"[Ne] 3s² 3p¹","shells":[2,8,3],"en":1.61,"d":"2.70 г/см³","mp":660.32,"bp":2519,"yr":"1825","descRu":"Самый распространённый металл земной коры, лёгкий и стойкий.","descKz":"Жер қыртысындағы ең көп металл, жеңіл әрі тот баспайды.","descEn":"Most abundant metal in Earth's crust, corrosion-resistant.","appRu":"Самолёты, банки для напитков, оконные профили, кабели.","appKz":"Ұшақтар, сусын құтылары, электр желілері.","appEn":"Aircraft, beverage cans, construction, power lines."},{"num":14,"sym":"Si","nameRu":"Кремний","nameKz":"Кремний","nameEn":"Silicon","mass":"28.085","grp":14,"per":3,"cat":"metalloid","blk":"p","st":"solid","cfg":"[Ne] 3s² 3p²","shells":[2,8,4],"en":1.9,"d":"2.329 г/см³","mp":1414,"bp":3265,"yr":"1824","descRu":"Основа компьютерных микрочипов и полупроводников.","descKz":"Компьютерлік чиптер мен жартылай өткізгіштердің негізі.","descEn":"Basis of modern microelectronics and computing chips.","appRu":"Процессоры, солнечные батареи, силиконы, стекло.","appKz":"Процессорлар, күн панельдері, силикондар.","appEn":"Computer chips, solar panels, silicones, glass."},{"num":15,"sym":"P","nameRu":"Фосфор","nameKz":"Фосфор","nameEn":"Phosphorus","mass":"30.974","grp":15,"per":3,"cat":"nonmetal","blk":"p","st":"solid","cfg":"[Ne] 3s² 3p³","shells":[2,8,5],"en":2.19,"d":"1.823 г/см³","mp":44.15,"bp":280.5,"yr":"1669","descRu":"Жизненно важный элемент, входит в состав ДНК и костей.","descKz":"ДНҚ мен сүйек құрамына кіретін маңызды элемент.","descEn":"Essential for living organisms (DNA, RNA, ATP, bones).","appRu":"Удобрения, спички, синтетические моющие средства.","appKz":"Тыңайтқыштар, сіріңке өндірісі.","appEn":"Agricultural fertilizers, matches, detergents."},{"num":16,"sym":"S","nameRu":"Сера","nameKz":"Күкірт","nameEn":"Sulfur","mass":"32.06","grp":16,"per":3,"cat":"nonmetal","blk":"p","st":"solid","cfg":"[Ne] 3s² 3p⁴","shells":[2,8,6],"en":2.58,"d":"2.07 г/см³","mp":115.21,"bp":444.72,"yr":"Древность","descRu":"Жёлтое кристаллическое вещество, горит синим пламенем.","descKz":"Сары түсті кристалды зат, көк жалынмен жанады.","descEn":"Yellow crystalline nonmetal with a distinctive odor when burned.","appRu":"Серная кислота, вулканизация резины шин, лекарства.","appKz":"Күкірт қышқылы, резеңке өндірісі, дәрілер.","appEn":"Sulfuric acid production, tire rubber vulcanization."},{"num":17,"sym":"Cl","nameRu":"Хлор","nameKz":"Хлор","nameEn":"Chlorine","mass":"35.45","grp":17,"per":3,"cat":"halogen","blk":"p","st":"gas","cfg":"[Ne] 3s² 3p⁵","shells":[2,8,7],"en":3.16,"d":"3.2 г/л","mp":-101.5,"bp":-34.04,"yr":"1774","descRu":"Жёлто-зелёный ядовитый газ, мощный антисептик.","descKz":"Өткір иісті сары-жасыл улы газ, антисептик.","descEn":"Yellow-green toxic halogen gas, powerful disinfectant.","appRu":"Обеззараживание воды, ПВХ пластики, отбеливатели.","appKz":"Ауыз суды тазарту, ПВХ пластигі.","appEn":"Water purification, PVC plastics, bleaching."},{"num":18,"sym":"Ar","nameRu":"Аргон","nameKz":"Аргон","nameEn":"Argon","mass":"39.948","grp":18,"per":3,"cat":"noble-gas","blk":"p","st":"gas","cfg":"[Ne] 3s² 3p⁶","shells":[2,8,8],"en":null,"d":"1.784 г/л","mp":-189.35,"bp":-185.85,"yr":"1894","descRu":"Инертный газ, составляет около 1% атмосферы Земли.","descKz":"Атмосфераның 1%-ын құрайтын химиялық бейтарап газ.","descEn":"Inert noble gas, third most abundant in atmosphere.","appRu":"Дуговая сварка, заполнение ламп накаливания и окон.","appKz":"Дәнекерлеу газы, шамдарды толтыру.","appEn":"Shielding gas for welding, double glazing windows."},{"num":19,"sym":"K","nameRu":"Калий","nameKz":"Калий","nameEn":"Potassium","mass":"39.098","grp":1,"per":4,"cat":"alkali","blk":"s","st":"solid","cfg":"[Ar] 4s¹","shells":[2,8,8,1],"en":0.82,"d":"0.862 г/см³","mp":63.5,"bp":759,"yr":"1807","descRu":"Мягкий металл, легче воды, пламя окрашивает в фиолетовый цвет.","descKz":"Судан жеңіл сілтілік металл, жалынды күлгін түске бояйды.","descEn":"Soft alkali metal; essential electrolyte for nerve impulses.","appRu":"Калийные удобрения, мыловарение, электролиты в организме.","appKz":"Калий тыңайтқыштары, сабын қайнату, жасуша электролиті.","appEn":"Potassium fertilizers, soaps, nerve function physiology."},{"num":20,"sym":"Ca","nameRu":"Кальций","nameKz":"Кальций","nameEn":"Calcium","mass":"40.078","grp":2,"per":4,"cat":"alkaline-earth","blk":"s","st":"solid","cfg":"[Ar] 4s²","shells":[2,8,8,2],"en":1,"d":"1.54 г/см³","mp":842,"bp":1484,"yr":"1808","descRu":"Основа костной ткани, зубов, раковин моллюсков и известняка.","descKz":"Сүйек, тіс және ізбестастың негізгі құрамдас бөлігі.","descEn":"Essential metal for bones, teeth, shells, and limestone.","appRu":"Строительный цемент и гипс, металлургия, костная ткань.","appKz":"Құрылыс цементі, гипс, биологиялық сүйектер.","appEn":"Cement, plaster, metallurgy, dietary bone health."},{"num":21,"sym":"Sc","nameRu":"Скандий","nameKz":"Скандий","nameEn":"Scandium","mass":"44.956","grp":3,"per":4,"cat":"transition","blk":"d","st":"solid","cfg":"[Ar] 3d¹ 4s²","shells":[2,8,9,2],"en":1.36,"d":"2.985 г/см³","mp":1541,"bp":2836,"yr":"1879","descRu":"Лёгкий переходный металл, повышает прочность алюминия.","descKz":"Жеңіл өтпелі металл, алюминийдің беріктігін арттырады.","descEn":"Lightweight transition metal, strengthens aluminum alloys.","appRu":"Алюминий-скандиевые сплавы для авиации и спорттоваров.","appKz":"Авиациялық алюминий-скандий қорытпалары.","appEn":"Aerospace alloys, sports equipment."},{"num":22,"sym":"Ti","nameRu":"Титан","nameKz":"Титан","nameEn":"Titanium","mass":"47.867","grp":4,"per":4,"cat":"transition","blk":"d","st":"solid","cfg":"[Ar] 3d² 4s²","shells":[2,8,10,2],"en":1.54,"d":"4.506 г/см³","mp":1668,"bp":3287,"yr":"1791","descRu":"Сверхпрочный, лёгкий и биосовместимый металл.","descKz":"Өте берік, жеңіл және биологиялық үйлесімді металл.","descEn":"Strong, low-density, corrosion-resistant biocompatible metal.","appRu":"Авиастроение, космические аппараты, медицинские имплантаты.","appKz":"Ұшақ жасау, медициналық импланттар.","appEn":"Aerospace structures, medical implants, white pigment TiO₂."},{"num":23,"sym":"V","nameRu":"Ванадий","nameKz":"Ванадий","nameEn":"Vanadium","mass":"50.942","grp":5,"per":4,"cat":"transition","blk":"d","st":"solid","cfg":"[Ar] 3d³ 4s²","shells":[2,8,11,2],"en":1.63,"d":"6.11 г/см³","mp":1910,"bp":3407,"yr":"1801","descRu":"Твёрдый серебристо-серый металл, придаёт упругость стали.","descKz":"Қатты сұр металл, болатқа беріктік пен серпімділік береді.","descEn":"Hard, ductile transition metal used in alloy steels.","appRu":"Легирование стали (ванадиевая сталь), проточные аккумуляторы.","appKz":"Ванадийлі болат өндірісі, аккумуляторлар.","appEn":"High-strength steel alloys, redox flow batteries."},{"num":24,"sym":"Cr","nameRu":"Хром","nameKz":"Хром","nameEn":"Chromium","mass":"51.996","grp":6,"per":4,"cat":"transition","blk":"d","st":"solid","cfg":"[Ar] 3d⁵ 4s¹","shells":[2,8,13,1],"en":1.66,"d":"7.19 г/см³","mp":1907,"bp":2671,"yr":"1797","descRu":"Твёрдый блестящий металл, основа нержавеющей стали. «Провал» электрона с 4s на 3d.","descKz":"Тот баспайтын болаттың негізі. Электронның 4s-тен 3d-ге көшу ерекшелігі бар.","descEn":"Steely-gray, lustrous, hard metal; essential for stainless steel.","appRu":"Нержавеющая сталь, хромирование деталей, красители.","appKz":"Тот баспайтын болат, хромдау қаптамасы.","appEn":"Stainless steel, chrome plating, pigments."},{"num":25,"sym":"Mn","nameRu":"Марганец","nameKz":"Марганец","nameEn":"Manganese","mass":"54.938","grp":7,"per":4,"cat":"transition","blk":"d","st":"solid","cfg":"[Ar] 3d⁵ 4s²","shells":[2,8,13,2],"en":1.55,"d":"7.21 г/см³","mp":1246,"bp":2061,"yr":"1774","descRu":"Твёрдый хрупкий металл, важнейший раскислитель в производстве стали.","descKz":"Қатты морт металл, болат балқытудағы басты тотықсыздандырғыш.","descEn":"Hard, brittle silvery metal crucial for steelmaking.","appRu":"Выплавка стали, щелочные батарейки, перманганат калия (марганцовка).","appKz":"Болат өндірісі, батареялар, калий перманганаты.","appEn":"Steel production, dry cell batteries, potassium permanganate."},{"num":26,"sym":"Fe","nameRu":"Железо","nameKz":"Темір","nameEn":"Iron","mass":"55.845","grp":8,"per":4,"cat":"transition","blk":"d","st":"solid","cfg":"[Ar] 3d⁶ 4s²","shells":[2,8,14,2],"en":1.83,"d":"7.874 г/см³","mp":1538,"bp":2862,"yr":"Древность","descRu":"Основа современной цивилизации, металлургии и гемоглобина крови.","descKz":"Өркениет пен металлургияның, қан гемоглобинінің негізгі металы.","descEn":"Most widely used of all metals; center of hemoglobin in blood.","appRu":"Чугун и сталь, строительные конструкции, транспорт, магнитные сердечники.","appKz":"Шойын мен болат, көліктер, құрылыс арматурасы.","appEn":"Cast iron and steel, bridges, vehicles, hemoglobin oxygen transport."},{"num":27,"sym":"Co","nameRu":"Кобальт","nameKz":"Кобальт","nameEn":"Cobalt","mass":"58.933","grp":9,"per":4,"cat":"transition","blk":"d","st":"solid","cfg":"[Ar] 3d⁷ 4s²","shells":[2,8,15,2],"en":1.88,"d":"8.90 г/см³","mp":1495,"bp":2927,"yr":"1735","descRu":"Ферромагнитный металл, даёт глубокий синий цвет стеклу и керамике.","descKz":"Ферромагнитті металл, шыны мен керамикаға көк түс береді.","descEn":"Ferromagnetic metal used in superalloys and lithium batteries.","appRu":"Литий-ионные аккумуляторы, жаропрочные турбины, витамин B12.","appKz":"Аккумуляторлар, ыстыққа төзімді турбиналар, В12 дәрумені.","appEn":"Lithium battery cathodes, jet engine superalloys, vitamin B12."},{"num":28,"sym":"Ni","nameRu":"Никель","nameKz":"Никель","nameEn":"Nickel","mass":"58.693","grp":10,"per":4,"cat":"transition","blk":"d","st":"solid","cfg":"[Ar] 3d⁸ 4s²","shells":[2,8,16,2],"en":1.91,"d":"8.908 г/см³","mp":1455,"bp":2730,"yr":"1751","descRu":"Пластичный коррозионностойкий ферромагнитный металл.","descKz":"Тот басуға төзімді созылғыш ферромагнитті металл.","descEn":"Silvery-white lustrous metal with high corrosion resistance.","appRu":"Нержавеющая сталь, никелирование, никель-кадмиевые аккумуляторы, монеты.","appKz":"Тот баспайтын болат, монеталар, аккумуляторлар.","appEn":"Stainless steel, rechargeable batteries, electroplating, coinage."},{"num":29,"sym":"Cu","nameRu":"Медь","nameKz":"Мыс","nameEn":"Copper","mass":"63.546","grp":11,"per":4,"cat":"transition","blk":"d","st":"solid","cfg":"[Ar] 3d¹⁰ 4s¹","shells":[2,8,18,1],"en":1.9,"d":"8.96 г/см³","mp":1084.62,"bp":2562,"yr":"Древность","descRu":"Красноватый металл с непревзойдённой электро- и теплопроводностью. «Провал» электрона.","descKz":"Электр мен жылуды өте жақсы өткізетін қызғылт металл.","descEn":"Soft, malleable metal with extremely high electrical and thermal conductivity.","appRu":"Электрические провода, печатные платы, бронза и латунь, водопровод.","appKz":"Электр сымдары, баспа платалары, қола мен жез.","appEn":"Electrical wiring, electronics, plumbing pipes, bronze and brass alloys."},{"num":30,"sym":"Zn","nameRu":"Цинк","nameKz":"Мырыш","nameEn":"Zinc","mass":"65.38","grp":12,"per":4,"cat":"transition","blk":"d","st":"solid","cfg":"[Ar] 3d¹⁰ 4s²","shells":[2,8,18,2],"en":1.65,"d":"7.14 г/см³","mp":419.53,"bp":907,"yr":"Древность","descRu":"Металл голубовато-белого цвета, защищает железо от коррозии.","descKz":"Темірді тот басудан қорғайтын көгілдір ақ металл.","descEn":"Bluish-white, lustrous diamagnetic metal; widely used in galvanization.","appRu":"Оцинкование стали, латунь, цинковые батарейки, медицинские мази.","appKz":"Болатты мырыштау, жез өндірісі, батареялар.","appEn":"Galvanizing steel, brass production, die-casting, sunscreen ZnO."},{"num":31,"sym":"Ga","nameRu":"Галлий","nameKz":"Галлий","nameEn":"Gallium","mass":"69.723","grp":13,"per":4,"cat":"post-transition","blk":"p","st":"solid","cfg":"[Ar] 3d¹⁰ 4s² 4p¹","shells":[2,8,18,3],"en":1.81,"d":"5.91 г/см³","mp":29.76,"bp":2400,"yr":"1875","descRu":"Плавится в ладони (температура плавления 29.8 °C). Предсказан Менделеевым как экаалюминий.","descKz":"Алақан қызуында балқитын металл (29.8 °C). Менделеев болжаған.","descEn":"Soft, silvery metal that melts in human hands (29.8 °C).","appRu":"Полупроводниковые лазеры, светодиоды (GaAs), термометры.","appKz":"Жартылай өткізгіштер, жарық диодтары (GaAs).","appEn":"Semiconductors (GaAs, GaN), blue LEDs, laser diodes."},{"num":32,"sym":"Ge","nameRu":"Германий","nameKz":"Германий","nameEn":"Germanium","mass":"72.630","grp":14,"per":4,"cat":"metalloid","blk":"p","st":"solid","cfg":"[Ar] 3d¹⁰ 4s² 4p²","shells":[2,8,18,4],"en":2.01,"d":"5.323 г/см³","mp":938.25,"bp":2833,"yr":"1886","descRu":"Твёрдый полуметалл, первый материал транзисторов. Предсказан как экасилиций.","descKz":"Қатты жартылай металл, алғашқы транзисторлар материалы.","descEn":"Lustrous, hard metalloid; historic first transistor semiconductor.","appRu":"Волоконная оптика, инфракрасная оптика приборов ночного видения.","appKz":"Талшықты оптика, инфрақызыл оптика.","appEn":"Fiber-optic systems, infrared night-vision optics, solar cells."},{"num":33,"sym":"As","nameRu":"Мышьяк","nameKz":"Мышьяк","nameEn":"Arsenic","mass":"74.922","grp":15,"per":4,"cat":"metalloid","blk":"p","st":"solid","cfg":"[Ar] 3d¹⁰ 4s² 4p³","shells":[2,8,18,5],"en":2.18,"d":"5.776 г/см³","mp":817,"bp":614,"yr":"Древность","descRu":"Токсичный полуметалл серого цвета, сублимируется при нагревании.","descKz":"Улы сұр жартылай металл, қыздырғанда бірден буланады.","descEn":"Brittle, gray metalloid notorious for high historical toxicity.","appRu":"Арсенид галлия в микроэлектронике, легирование полупроводников.","appKz":"Микроэлектроникадағы галлий арсениді.","appEn":"Gallium arsenide semiconductors, optoelectronics."},{"num":34,"sym":"Se","nameRu":"Селен","nameKz":"Селен","nameEn":"Selenium","mass":"78.971","grp":16,"per":4,"cat":"nonmetal","blk":"p","st":"solid","cfg":"[Ar] 3d¹⁰ 4s² 4p⁴","shells":[2,8,18,6],"en":2.55,"d":"4.819 г/см³","mp":221,"bp":685,"yr":"1817","descRu":"Неметалл с фотоэлектрическими свойствами (проводимость растёт на свету).","descKz":"Жарық түскенде электр өткізгіштігі артатын бейметалл.","descEn":"Nonmetal with photovoltaic and photoconductive properties.","appRu":"Фотобарабаны копировальных аппаратов, красное рубиновое стекло.","appKz":"Көшірме аппараттары, қызыл рубин шынысы.","appEn":"Photocopier photoreceptors, ruby red glass, electronics."},{"num":35,"sym":"Br","nameRu":"Бром","nameKz":"Бром","nameEn":"Bromine","mass":"79.904","grp":17,"per":4,"cat":"halogen","blk":"p","st":"liquid","cfg":"[Ar] 3d¹⁰ 4s² 4p⁵","shells":[2,8,18,7],"en":2.96,"d":"3.1028 г/см³","mp":-7.2,"bp":58.8,"yr":"1826","descRu":"Единственный жидкий неметалл при комнатной температуре, красно-бурая едкая жидкость.","descKz":"Бөлме температурасындағы жалғыз сұйық бейметалл, қызыл-қоңыр сұйықтық.","descEn":"Only liquid nonmetallic element at standard conditions; dense red-brown fuming liquid.","appRu":"Антипирены (замедлители горения), лекарственные успокоительные средства.","appKz":"Өртке қарсы қоспалар, тыныштандыратын дәрілер.","appEn":"Flame retardants, pharmaceuticals, photographic chemicals."},{"num":36,"sym":"Kr","nameRu":"Криптон","nameKz":"Криптон","nameEn":"Krypton","mass":"83.798","grp":18,"per":4,"cat":"noble-gas","blk":"p","st":"gas","cfg":"[Ar] 3d¹⁰ 4s² 4p⁶","shells":[2,8,18,8],"en":3,"d":"3.749 г/л","mp":-157.36,"bp":-153.22,"yr":"1898","descRu":"Тяжёлый инертный газ, даёт яркое зеленовато-белое свечение.","descKz":"Ақшыл-жасыл жарық беретін ауыр асыл газ.","descEn":"Dense noble gas with a whitish electrical discharge glow.","appRu":"Энергосберегающие стеклопакеты, импульсные лампы для фотовспышек и лазеров.","appKz":"Жылу сақтағыш терезелер, импульстік шамдар.","appEn":"Insulated window glazing, high-speed photography flash lamps."},{"num":37,"sym":"Rb","nameRu":"Рубидий","nameKz":"Рубидий","nameEn":"Rubidium","mass":"85.468","grp":1,"per":5,"cat":"alkali","blk":"s","st":"solid","cfg":"[Kr] 5s¹","shells":[2,8,18,8,1],"en":0.82,"d":"1.532 г/см³","mp":39.31,"bp":688,"yr":"1861","descRu":"Очень мягкий и чрезвычайно реакционноспособный щелочной металл.","descKz":"Өте жұмсақ әрі химиялық белсенді сілтілік металл.","descEn":"Very soft, highly reactive silvery-white alkali metal.","appRu":"Атомные квантовые часы, лазерное охлаждение атомов.","appKz":"Атомдық сағаттар, лазерлік салқындату.","appEn":"Rubidium atomic clocks (GPS navigation), laser cooling."},{"num":38,"sym":"Sr","nameRu":"Стронций","nameKz":"Стронций","nameEn":"Strontium","mass":"87.62","grp":2,"per":5,"cat":"alkaline-earth","blk":"s","st":"solid","cfg":"[Kr] 5s²","shells":[2,8,18,8,2],"en":0.95,"d":"2.64 г/см³","mp":777,"bp":1382,"yr":"1790","descRu":"Щелочноземельный металл, окрашивает пламя в ярко-малиновый красный цвет.","descKz":"Жалынды ашық қызыл түске бояйтын сілтілік жер металл.","descEn":"Alkaline earth metal that burns with a brilliant crimson-red flame.","appRu":"Красные фейерверки и сигнальные ракеты, ферритовые магниты.","appKz":"Қызыл түсті отшашулар, магниттер.","appEn":"Red pyrotechnic flares and fireworks, ferrite magnets."},{"num":39,"sym":"Y","nameRu":"Иттрий","nameKz":"Иттрий","nameEn":"Yttrium","mass":"88.906","grp":3,"per":5,"cat":"transition","blk":"d","st":"solid","cfg":"[Kr] 4d¹ 5s²","shells":[2,8,18,9,2],"en":1.22,"d":"4.472 г/см³","mp":1526,"bp":3345,"yr":"1794","descRu":"Редкоземельный переходный металл серебристого цвета.","descKz":"Күміс түсті сирек кездесетін өтпелі металл.","descEn":"Silvery-metallic transition metal chemically similar to lanthanides.","appRu":"Красные люминофоры кинескопов, высокотемпературные сверхпроводники (YBCO), лазеры (YAG).","appKz":"Лазерлер (YAG), жоғары температуралы асқын өткізгіштер.","appEn":"YAG lasers, high-temperature superconductors (YBCO), LED phosphors."},{"num":40,"sym":"Zr","nameRu":"Цирконий","nameKz":"Цирконий","nameEn":"Zirconium","mass":"91.224","grp":4,"per":5,"cat":"transition","blk":"d","st":"solid","cfg":"[Kr] 4d² 5s²","shells":[2,8,18,10,2],"en":1.33,"d":"6.52 г/см³","mp":1855,"bp":4409,"yr":"1789","descRu":"Коррозионностойкий металл, практически не поглощающий тепловые нейтроны.","descKz":"Тот басуға төзімді, нейтрондарды жұтпайтын бағалы металл.","descEn":"Lustrous, corrosion-resistant metal transparent to thermal neutrons.","appRu":"ТВЭЛы (оболочки ядерного топлива) в атомных реакторах, фианиты (кубический цирконий).","appKz":"Атомдық реактор отын қаптамалары, жасанды бриллианттар.","appEn":"Nuclear fuel cladding in reactors, artificial diamond cubic zirconia."},{"num":41,"sym":"Nb","nameRu":"Ниобий","nameKz":"Ниобий","nameEn":"Niobium","mass":"92.906","grp":5,"per":5,"cat":"transition","blk":"d","st":"solid","cfg":"[Kr] 4d⁴ 5s¹","shells":[2,8,18,12,1],"en":1.6,"d":"8.57 г/см³","mp":2477,"bp":4744,"yr":"1801","descRu":"Тугоплавкий металл с высокой сверхпроводимостью. Исключение конфигурации.","descKz":"Қиын балқитын асқын өткізгіш металл.","descEn":"Ductile refractory metal used in superconducting magnets.","appRu":"Сверхпроводящие магниты томографов и коллайдеров, спецстали.","appKz":"Асқын өткізгіш магниттер, арнайы болаттар.","appEn":"MRI superconducting magnets, high-strength low-alloy steel."},{"num":42,"sym":"Mo","nameRu":"Молибден","nameKz":"Молибден","nameEn":"Molybdenum","mass":"95.95","grp":6,"per":5,"cat":"transition","blk":"d","st":"solid","cfg":"[Kr] 4d⁵ 5s¹","shells":[2,8,18,13,1],"en":2.16,"d":"10.28 г/см³","mp":2623,"bp":4639,"yr":"1778","descRu":"Тугоплавкий металл, повышает жаропрочность стали. «Провал» электрона.","descKz":"Қиын балқитын металл, болаттың ыстыққа төзімділігін арттырады.","descEn":"Refractory metal with one of the highest melting points.","appRu":"Жаропрочные сплавы для турбин, смазочные материалы (MoS₂).","appKz":"Ыстыққа төзімді турбина қорытпалары, қатты майлағыштар.","appEn":"High-temperature steel alloys, molybdenum disulfide lubricants."},{"num":43,"sym":"Tc","nameRu":"Технеций","nameKz":"Технеций","nameEn":"Technetium","mass":"[98]","grp":7,"per":5,"cat":"transition","blk":"d","st":"solid","cfg":"[Kr] 4d⁵ 5s²","shells":[2,8,18,13,2],"en":1.9,"d":"11 г/см³","mp":2157,"bp":4265,"yr":"1937","descRu":"Первый искусственно полученный радиоактивный элемент, не имеющий стабильных изотопов.","descKz":"Алғаш рет жасанды жолмен алынған радиоактивті элемент.","descEn":"First artificially synthesized element; all isotopes are radioactive.","appRu":"Изотоп Tc-99m широко применяется в радиоизотопной диагностике рака.","appKz":"Медициналық онкологиялық диагностика (Tc-99m).","appEn":"Nuclear medicine gamma imaging diagnostics (Tc-99m)."},{"num":44,"sym":"Ru","nameRu":"Рутений","nameKz":"Рутений","nameEn":"Ruthenium","mass":"101.07","grp":8,"per":5,"cat":"transition","blk":"d","st":"solid","cfg":"[Kr] 4d⁷ 5s¹","shells":[2,8,18,15,1],"en":2.2,"d":"12.45 г/см³","mp":2334,"bp":4150,"yr":"1844","descRu":"Платиновый благородный металл, назван в честь Руси. Исключение конфигурации.","descKz":"Платина тобындағы асыл металл, Ресей құрметіне аталған.","descEn":"Rare transition metal of the platinum group; exceptional catalytic activity.","appRu":"Катализаторы органического синтеза, износостойкие электрические контакты.","appKz":"Органикалық синтез катализаторлары, электр контактілері.","appEn":"Industrial catalysts, wear-resistant electrical contacts."},{"num":45,"sym":"Rh","nameRu":"Родий","nameKz":"Родий","nameEn":"Rhodium","mass":"102.91","grp":9,"per":5,"cat":"transition","blk":"d","st":"solid","cfg":"[Kr] 4d⁸ 5s¹","shells":[2,8,18,16,1],"en":2.28,"d":"12.41 г/см³","mp":1964,"bp":3695,"yr":"1803","descRu":"Один из самых редких и дорогих благородных металлов в мире.","descKz":"Әлемдегі ең сирек әрі ең қымбат бағалы асыл металдардың бірі.","descEn":"Extremely rare, precious, corrosion-resistant platinum group metal.","appRu":"Автомобильные каталитические нейтрализаторы, родирование ювелирных изделий.","appKz":"Автомобиль катализаторлары, зергерлік родийлеу.","appEn":"Automotive catalytic converters, jewelry rhodium plating."},{"num":46,"sym":"Pd","nameRu":"Палладий","nameKz":"Палладий","nameEn":"Palladium","mass":"106.42","grp":10,"per":5,"cat":"transition","blk":"d","st":"solid","cfg":"[Kr] 4d¹⁰","shells":[2,8,18,18],"en":2.2,"d":"12.02 г/см³","mp":1554.9,"bp":2963,"yr":"1802","descRu":"Поглощает до 900 объёмов водорода! Единственный элемент с полностью заполненной d-оболочкой и пустым s-подуровнем.","descKz":"Сутегін өз көлемінен 900 есе жұта алады. 5s деңгейі бос ерекше элемент.","descEn":"Precious metal able to absorb massive amounts of hydrogen gas.","appRu":"Автокатализаторы, многослойные керамические конденсаторы (MLCC), белое золото.","appKz":"Автокатализаторлар, электроника конденсаторлары, ақ алтын.","appEn":"Catalytic converters, multilayer ceramic capacitors, white gold."},{"num":47,"sym":"Ag","nameRu":"Серебро","nameKz":"Күміс","nameEn":"Silver","mass":"107.87","grp":11,"per":5,"cat":"transition","blk":"d","st":"solid","cfg":"[Kr] 4d¹⁰ 5s¹","shells":[2,8,18,18,1],"en":1.93,"d":"10.49 г/см³","mp":961.78,"bp":2162,"yr":"Древность","descRu":"Имеет наивысшую электрическую и тепловую проводимость и отражающую способность среди всех металлов.","descKz":"Барлық металдардың ішіндегі ең жоғары электр және жылу өткізгішке ие.","descEn":"Lustrous precious metal with highest electrical and thermal conductivity of any metal.","appRu":"Ювелирные изделия, высокоточная электроника, зеркала, антибактериальные покрытия.","appKz":"Зергерлік бұйымдар, электроника, айналар, антисептиктер.","appEn":"Jewelry, electrical contacts, high-reflectivity mirrors, solar cells."},{"num":48,"sym":"Cd","nameRu":"Кадмий","nameKz":"Кадмий","nameEn":"Cadmium","mass":"112.41","grp":12,"per":5,"cat":"transition","blk":"d","st":"solid","cfg":"[Kr] 4d¹⁰ 5s²","shells":[2,8,18,18,2],"en":1.69,"d":"8.65 г/см³","mp":321.07,"bp":767,"yr":"1817","descRu":"Мягкий ковкий токсичный металл, эффективно поглощает тепловые нейтроны.","descKz":"Жұмсақ улы металл, ядролық реакторларда нейтрондарды жұтады.","descEn":"Soft, toxic bluish-white metal with high neutron absorption cross-section.","appRu":"Никель-кадмиевые аккумуляторы (Ni-Cd), регулирующие стержни АЭС, жёлтые пигменты.","appKz":"Ni-Cd аккумуляторлары, ядролық реттегіштер, сары бояулар.","appEn":"Ni-Cd rechargeable batteries, nuclear control rods, pigments."},{"num":49,"sym":"In","nameRu":"Индий","nameKz":"Индий","nameEn":"Indium","mass":"114.82","grp":13,"per":5,"cat":"post-transition","blk":"p","st":"solid","cfg":"[Kr] 4d¹⁰ 5s² 5p¹","shells":[2,8,18,18,3],"en":1.78,"d":"7.31 г/см³","mp":156.6,"bp":2072,"yr":"1863","descRu":"Очень мягкий металл (режется ножом). Основа прозрачных электродов сенсорных экранов.","descKz":"Өте жұмсақ металл, сенсорлы экрандардың мөлдір өткізгіш қабатының негізі.","descEn":"Very soft post-transition metal; key component of touchscreens (ITO).","appRu":"Оксид индия-олова (ITO) для экранов смартфонов, мониторов и телевизоров.","appKz":"Смартфон мен монитордың сенсорлық экрандары (ITO).","appEn":"Indium tin oxide (ITO) transparent conductors for touchscreens and LCDs."},{"num":50,"sym":"Sn","nameRu":"Олово","nameKz":"Қалайы","nameEn":"Tin","mass":"118.71","grp":14,"per":5,"cat":"post-transition","blk":"p","st":"solid","cfg":"[Kr] 4d¹⁰ 5s² 5p²","shells":[2,8,18,18,4],"en":1.96,"d":"7.31 г/см³","mp":231.93,"bp":2602,"yr":"Древность","descRu":"Пластичный металл, издаёт характерный «оловянный крик» при сгибании. Основа бронзы.","descKz":"Иілгіш ақ металл, майыстырғанда сықырлаған дыбыс шығарады. Қола негізі.","descEn":"Silvery malleable metal known since antiquity; component of bronze and solder.","appRu":"Припои для пайки электроники, белая жесть консервных банок, бронза.","appKz":"Электроника дәнекерлері, консерві қалбырлары, қола.","appEn":"Lead-free electronic solder, tin-plated food cans, bronze."},{"num":51,"sym":"Sb","nameRu":"Сурьма","nameKz":"Сүрме","nameEn":"Antimony","mass":"121.76","grp":15,"per":5,"cat":"metalloid","blk":"p","st":"solid","cfg":"[Kr] 4d¹⁰ 5s² 5p³","shells":[2,8,18,18,5],"en":2.05,"d":"6.697 г/см³","mp":630.63,"bp":1587,"yr":"Древность","descRu":"Блестящий серый полуметалл, расширяется при затвердевании из расплава.","descKz":"Жылтыр сұр жартылай металл, қатайған кезде көлемі ұлғаяды.","descEn":"Lustrous gray metalloid expanding upon solidification from liquid.","appRu":"Антипирены, свинцово-кислотные аккумуляторы, типографские сплавы.","appKz":"Жанбайтын қоспалар, аккумуляторлар, баспа шрифтілері.","appEn":"Flame retardants, lead-acid battery plates, type metal."},{"num":52,"sym":"Te","nameRu":"Теллур","nameKz":"Теллур","nameEn":"Tellurium","mass":"127.60","grp":16,"per":5,"cat":"metalloid","blk":"p","st":"solid","cfg":"[Kr] 4d¹⁰ 5s² 5p⁴","shells":[2,8,18,18,6],"en":2.1,"d":"6.24 г/см³","mp":449.51,"bp":988,"yr":"1782","descRu":"Хрупкий серебристый полуметалл, назван в честь Земли (Tellus).","descKz":"Морт күміс түстес жартылай металл, Жер ғаламшары құрметіне аталған.","descEn":"Brittle, mildly toxic, silvery-white metalloid named after Earth.","appRu":"Тонкоплёночные солнечные батареи (CdTe), термоэлектрические охладители Пельтье.","appKz":"Күн батареялары (CdTe), Пельтье салқындатқыштары.","appEn":"Cadmium telluride solar panels, thermoelectric cooling devices."},{"num":53,"sym":"I","nameRu":"Иод","nameKz":"Иод","nameEn":"Iodine","mass":"126.90","grp":17,"per":5,"cat":"halogen","blk":"p","st":"solid","cfg":"[Kr] 4d¹⁰ 5s² 5p⁵","shells":[2,8,18,18,7],"en":2.66,"d":"4.933 г/см³","mp":113.7,"bp":184.3,"yr":"1811","descRu":"Тёмно-фиолетовые кристаллы с металлическим блеском, при нагревании возгоняются в фиолетовый пар.","descKz":"Қыздырғанда күлгін буға айналатын қара-күлгін кристалды галоген.","descEn":"Lustrous purple-black solid halogen sublimating into a violet gas.","appRu":"Медицинский антисептик, синтез гормонов щитовидной железы (йодированная соль).","appKz":"Медициналық антисептик, қалқанша без денсаулығы (йодталған тұз).","appEn":"Antiseptic tincture, thyroid hormone synthesis, contrast agents."},{"num":54,"sym":"Xe","nameRu":"Ксенон","nameKz":"Ксенон","nameEn":"Xenon","mass":"131.29","grp":18,"per":5,"cat":"noble-gas","blk":"p","st":"gas","cfg":"[Kr] 4d¹⁰ 5s² 5p⁶","shells":[2,8,18,18,8],"en":2.6,"d":"5.894 г/л","mp":-111.75,"bp":-108.12,"yr":"1898","descRu":"Тяжёлый благородный газ, первый из инертных газов, для которого получены истинные химические соединения.","descKz":"Ауыр асыл газ, химиялық қосылыстары алғаш рет алынған асыл газ.","descEn":"Heavy noble gas able to form genuine chemical compounds.","appRu":"Ксеноновые автомобильные фары, ионные ракетные двигатели спутников, общий наркоз.","appKz":"Ксенон автомобиль шамдары, ғарыштық ионды қозғалтқыштар, наркоз.","appEn":"Automobile HID headlights, satellite ion thruster propulsion, anesthesia."},{"num":55,"sym":"Cs","nameRu":"Цезий","nameKz":"Цезий","nameEn":"Caesium","mass":"132.91","grp":1,"per":6,"cat":"alkali","blk":"s","st":"solid","cfg":"[Xe] 6s¹","shells":[2,8,18,18,8,1],"en":0.79,"d":"1.93 г/см³","mp":28.44,"bp":671,"yr":"1860","descRu":"Золотисто-серебристый щелочной металл, плавится при 28.4 °C. Эталон секунды СИ.","descKz":"28.4 °C-та балқитын аса белсенді металл. Халықаралық секунд бірлігінің эталоны.","descEn":"Extremely reactive soft alkali metal; defining frequency standard of the SI second.","appRu":"Цезиевые атомные эталоны времени (погрешность 1 сек за миллионы лет), буровые растворы.","appKz":"Дәл уақыттың атомдық эталондары, бұрғылау сұйықтықтары.","appEn":"Cesium atomic clocks defining UTC time, drilling fluids."},{"num":56,"sym":"Ba","nameRu":"Барий","nameKz":"Барий","nameEn":"Barium","mass":"137.33","grp":2,"per":6,"cat":"alkaline-earth","blk":"s","st":"solid","cfg":"[Xe] 6s²","shells":[2,8,18,18,8,2],"en":0.89,"d":"3.51 г/см³","mp":727,"bp":1897,"yr":"1808","descRu":"Тяжёлый щелочноземельный металл, окрашивает пламя в яблочно-зелёный цвет.","descKz":"Жалынды ашық жасыл түске бояйтын ауыр сілтілік жер металл.","descEn":"Soft, silvery alkaline earth metal that burns with an apple-green flame.","appRu":"Рентгеноконтрастная «бариевая каша» в медицине (BaSO₄), зелёные салюты, бурение.","appKz":"Асқазан рентгенографиясы (BaSO₄), жасыл салюттер.","appEn":"Medical X-ray contrast meals (BaSO₄), green fireworks, drilling mud."},{"num":57,"sym":"La","nameRu":"Лантан","nameKz":"Лантан","nameEn":"Lanthanum","mass":"138.91","grp":null,"per":6,"cat":"lanthanide","blk":"f","st":"solid","cfg":"[Xe] 5d¹ 6s²","shells":[2,8,18,18,9,2],"en":1.1,"d":"6.162 г/см³","mp":920,"bp":3464,"yr":"1839","descRu":"Родоначальник семейства лантаноидов, серебристый ковкий металл.","descKz":"Лантаноидтар тобының алғашқы элементі, ақшыл күміс түсті металл.","descEn":"First element of the lanthanide series; soft ductile rare earth metal.","appRu":"Оптическое стекло для объективов камер, сплавы для кремней зажигалок.","appKz":"Камера линзаларының шынысы, оттық тастары.","appEn":"Camera lens optical glass, battery electrodes, lighter flints."},{"num":58,"sym":"Ce","nameRu":"Церий","nameKz":"Церий","nameEn":"Cerium","mass":"140.12","grp":null,"per":6,"cat":"lanthanide","blk":"f","st":"solid","cfg":"[Xe] 4f¹ 5d¹ 6s²","shells":[2,8,18,19,9,2],"en":1.12,"d":"6.77 г/см³","mp":795,"bp":3443,"yr":"1803","descRu":"Самый распространённый редкоземельный металл, пирофорен в виде порошка.","descKz":"Сирек жер элементтерінің ішіндегі ең көп таралғаны.","descEn":"Most abundant of the rare-earth elements; oxidizes readily.","appRu":"Полировка экранов и зеркал (оксид церия), каталитические нейтрализаторы выхлопов.","appKz":"Шыны мен экрандарды жылтырату, автомобиль катализаторлары.","appEn":"Glass polishing powder (CeO₂), automotive emission catalysts."},{"num":59,"sym":"Pr","nameRu":"Празеодим","nameKz":"Празеодим","nameEn":"Praseodymium","mass":"140.91","grp":null,"per":6,"cat":"lanthanide","blk":"f","st":"solid","cfg":"[Xe] 4f³ 6s²","shells":[2,8,18,21,8,2],"en":1.13,"d":"6.77 г/см³","mp":931,"bp":3520,"yr":"1885","descRu":"Мягкий ковкий металл, соли окрашены в яркий зелёный цвет.","descKz":"Тұздары ашық жасыл түске ие жұмсақ лантаноид металл.","descEn":"Soft, silvery, malleable lanthanide developing green salts.","appRu":"Защитные очки для сварщиков (дидимовое стекло), мощные магниты.","appKz":"Дәнекерлеуші көзілдіріктері, күшті тұрақты магниттер.","appEn":"Welder's goggles (didymium glass), aircraft engine alloys."},{"num":60,"sym":"Nd","nameRu":"Неодим","nameKz":"Неодим","nameEn":"Neodymium","mass":"144.24","grp":null,"per":6,"cat":"lanthanide","blk":"f","st":"solid","cfg":"[Xe] 4f⁴ 6s²","shells":[2,8,18,22,8,2],"en":1.14,"d":"7.01 г/см³","mp":1024,"bp":3074,"yr":"1885","descRu":"Основа самых мощных в мире постоянных редкоземельных магнитов (NdFeB).","descKz":"Әлемдегі ең күшті тұрақты магниттердің негізі (NdFeB).","descEn":"Bright silvery rare earth metal used to make the strongest permanent magnets.","appRu":"Неодимовые магниты для электродвигателей Тесла, ветрогенераторов, наушников.","appKz":"Электродвигательдер мен құлаққаптардың неодим магниттері.","appEn":"High-power NdFeB magnets in EV motors, wind turbines, headphones."},{"num":61,"sym":"Pm","nameRu":"Прометий","nameKz":"Прометий","nameEn":"Promethium","mass":"[145]","grp":null,"per":6,"cat":"lanthanide","blk":"f","st":"solid","cfg":"[Xe] 4f⁵ 6s²","shells":[2,8,18,23,8,2],"en":1.13,"d":"7.26 г/см³","mp":1042,"bp":3000,"yr":"1945","descRu":"Единственный радиоактивный редкоземельный элемент, назван в честь титана Прометея.","descKz":"Жалғыз радиоактивті лантаноид, Прометей құрметіне аталған.","descEn":"Only radioactive rare earth element; absent stable isotopes.","appRu":"Атомные ядерные микробатарейки с ресурсом работы в десятки лет.","appKz":"Ұзақ жылдар жұмыс істейтін ядролық микробатареялар.","appEn":"Long-life beta-photovoltaic nuclear batteries, luminescent paint."},{"num":62,"sym":"Sm","nameRu":"Самарий","nameKz":"Самарий","nameEn":"Samarium","mass":"150.36","grp":null,"per":6,"cat":"lanthanide","blk":"f","st":"solid","cfg":"[Xe] 4f⁶ 6s²","shells":[2,8,18,24,8,2],"en":1.17,"d":"7.52 г/см³","mp":1072,"bp":1794,"yr":"1879","descRu":"Редкоземельный металл, образует термостойкие сверхмагниты SmCo.","descKz":"Жоғары температураға төзімді SmCo магниттерін түзетін лантаноид.","descEn":"Moderately hard silvery metal resistant to demagnetization at high temps.","appRu":"Самарий-кобальтовые магниты (SmCo) для военной и космической техники.","appKz":"Аэроғарыштық самарий-кобальт магниттері.","appEn":"SmCo permanent magnets for high-temperature military/aerospace motors."},{"num":63,"sym":"Eu","nameRu":"Европий","nameKz":"Европий","nameEn":"Europium","mass":"151.96","grp":null,"per":6,"cat":"lanthanide","blk":"f","st":"solid","cfg":"[Xe] 4f⁷ 6s²","shells":[2,8,18,25,8,2],"en":1.2,"d":"5.264 г/см³","mp":826,"bp":1529,"yr":"1901","descRu":"Самый химически активный лантаноид, даёт яркую красную люминесценцию.","descKz":"Қызыл люминесценция беретін ең белсенді лантаноид.","descEn":"Most reactive rare-earth element, prized for phosphorescence.","appRu":"Красные люминофоры экранов, люминесцентная защита банкнот евро от подделок.","appKz":"Еуро банкноталарының қорғаныш белгілері, қызыл люминофорлар.","appEn":"Euro banknote anti-counterfeiting phosphors, TV red phosphors."},{"num":64,"sym":"Gd","nameRu":"Гадолиний","nameKz":"Гадолиний","nameEn":"Gadolinium","mass":"157.25","grp":null,"per":6,"cat":"lanthanide","blk":"f","st":"solid","cfg":"[Xe] 4f⁷ 5d¹ 6s²","shells":[2,8,18,25,9,2],"en":1.2,"d":"7.90 г/см³","mp":1313,"bp":3273,"yr":"1880","descRu":"Ферромагнетик при комнатной температуре (точка Кюри 19 °C).","descKz":"Бөлме температурасында ферромагнитті қасиет көрсететін металл.","descEn":"Ferromagnetic rare-earth metal with Curie temperature at 19 °C.","appRu":"Контрастные препараты для томографии МРТ, магнитное охлаждение.","appKz":"МРТ диагностикалық контрастылық дәрілері.","appEn":"MRI contrast enhancement agents, magnetic refrigeration."},{"num":65,"sym":"Tb","nameRu":"Тербий","nameKz":"Тербий","nameEn":"Terbium","mass":"158.93","grp":null,"per":6,"cat":"lanthanide","blk":"f","st":"solid","cfg":"[Xe] 4f⁹ 6s²","shells":[2,8,18,27,8,2],"en":1.2,"d":"8.23 г/см³","mp":1356,"bp":3230,"yr":"1843","descRu":"Серебристый металл, даёт яркое жёлто-зелёное свечение.","descKz":"Ашық жасыл люминесценция беретін күміс түсті лантаноид.","descEn":"Soft, ductile rare earth metal yielding bright green luminescence.","appRu":"Зелёные люминофоры экранов и ламп, магнитострикционные приводы (Terfenol-D).","appKz":"Жасыл түсті люминофорлар, ультрадыбыстық құрылғылар.","appEn":"Green phosphor in displays, magnetostrictive actuators (Terfenol-D)."},{"num":66,"sym":"Dy","nameRu":"Диспрозий","nameKz":"Диспрозий","nameEn":"Dysprosium","mass":"162.50","grp":null,"per":6,"cat":"lanthanide","blk":"f","st":"solid","cfg":"[Xe] 4f¹⁰ 6s²","shells":[2,8,18,28,8,2],"en":1.22,"d":"8.54 г/см³","mp":1407,"bp":2567,"yr":"1886","descRu":"Металл с одним из самых высоких магнитных моментов среди элементов.","descKz":"Ең жоғары магниттік қасиетке ие сирек кездесетін металл.","descEn":"Rare-earth element with exceptionally high magnetic susceptibility.","appRu":"Термостойкие магниты для электромобилей и ветрогенераторов, ядерные стержни.","appKz":"Электромобильдердің ыстыққа төзімді магниттері.","appEn":"Heat-resistant NdFeB magnets in EVs and wind turbines, nuclear control rods."},{"num":67,"sym":"Ho","nameRu":"Гольмий","nameKz":"Гольмий","nameEn":"Holmium","mass":"164.93","grp":null,"per":6,"cat":"lanthanide","blk":"f","st":"solid","cfg":"[Xe] 4f¹¹ 6s²","shells":[2,8,18,29,8,2],"en":1.23,"d":"8.79 г/см³","mp":1474,"bp":2700,"yr":"1878","descRu":"Обладает наивысшей магнитной проницаемостью среди чистых элементов.","descKz":"Барлық таза элементтер ішіндегі ең жоғары магниттік өтімділікке ие.","descEn":"Lanthanide element possessing the highest magnetic moment of any element.","appRu":"Полюсные наконечники сверхмощных магнитов, хирургические гольмиевые лазеры.","appKz":"Қуатты магниттер, хирургиялық лазерлер.","appEn":"Magnetic flux concentrators, medical surgical holmium lasers."},{"num":68,"sym":"Er","nameRu":"Эрбий","nameKz":"Эрбий","nameEn":"Erbium","mass":"167.26","grp":null,"per":6,"cat":"lanthanide","blk":"f","st":"solid","cfg":"[Xe] 4f¹² 6s²","shells":[2,8,18,30,8,2],"en":1.24,"d":"9.066 г/см³","mp":1529,"bp":2868,"yr":"1842","descRu":"Розовые соли эрбия усиливают инфракрасные сигналы в мировом оптоволокне интернета.","descKz":"Қызғылт лантаноид, интернет оптоволокно сигналдарын күшейтеді.","descEn":"Silvery-white lanthanide whose ions amplify fiber optic signals.","appRu":"Оптоволоконные усилители сигналов интернета (EDFA), лазеры для косметологии.","appKz":"Интернет оптоволокно күшейткіштері (EDFA), лазерлер.","appEn":"Erbium-doped fiber amplifiers (EDFA) powering global internet, laser surgery."},{"num":69,"sym":"Tm","nameRu":"Тулий","nameKz":"Тулий","nameEn":"Thulium","mass":"168.93","grp":null,"per":6,"cat":"lanthanide","blk":"f","st":"solid","cfg":"[Xe] 4f¹³ 6s²","shells":[2,8,18,31,8,2],"en":1.25,"d":"9.32 г/см³","mp":1545,"bp":1950,"yr":"1879","descRu":"Второй по редкости среди лантаноидов, серебристо-серый металл.","descKz":"Лантаноидтардың ішіндегі ең сирек кездесетіндердің бірі.","descEn":"Second least abundant of the lanthanides; soft and silvery.","appRu":"Портативные рентгеновские аппараты без подключения к розетке, волоконные лазеры.","appKz":"Портативті автономды рентген аппараттары.","appEn":"Portable X-ray sources, surgical lasers, euro security inks."},{"num":70,"sym":"Yb","nameRu":"Иттербий","nameKz":"Иттербий","nameEn":"Ytterbium","mass":"173.05","grp":null,"per":6,"cat":"lanthanide","blk":"f","st":"solid","cfg":"[Xe] 4f¹⁴ 6s²","shells":[2,8,18,32,8,2],"en":1.1,"d":"6.90 г/см³","mp":824,"bp":1196,"yr":"1878","descRu":"Мягкий ковкий металл с полностью заполненной 4f-оболочкой.","descKz":"4f-деңгейі толық толған жұмсақ лантаноид металл.","descEn":"Soft, malleable rare earth element with a closed 4f shell.","appRu":"Сверхточные оптические квантовые часы на нейтральных атомах, оптоволоконные лазеры.","appKz":"Аса дәл оптикалық атом сағаттары, лазерлер.","appEn":"Ultra-precise optical atomic clocks, fiber-optic amplifiers."},{"num":71,"sym":"Lu","nameRu":"Лютеций","nameKz":"Лютеций","nameEn":"Lutetium","mass":"174.97","grp":null,"per":6,"cat":"lanthanide","blk":"f","st":"solid","cfg":"[Xe] 4f¹⁴ 5d¹ 6s²","shells":[2,8,18,32,9,2],"en":1.27,"d":"9.841 г/см³","mp":1663,"bp":3402,"yr":"1907","descRu":"Последний и самый дорогой элемент ряда лантаноидов, самый твёрдый и плотный.","descKz":"Лантаноидтар қатарының соңғы, ең қатты әрі қымбат элементі.","descEn":"Final element in the lanthanide series; hardest and densest rare earth.","appRu":"Кристаллы детекторов для ПЭТ-томографов (LSO), радиотерапия опухолей (Lu-177).","appKz":"Медициналық ПЭТ-сканер кристалдары, онкологиялық радиотерапия.","appEn":"PET scan detector crystals (LSO), targeted cancer radiotherapy (Lu-177)."},{"num":72,"sym":"Hf","nameRu":"Гафний","nameKz":"Гафний","nameEn":"Hafnium","mass":"178.49","grp":4,"per":6,"cat":"transition","blk":"d","st":"solid","cfg":"[Xe] 4f¹⁴ 5d² 6s²","shells":[2,8,18,32,10,2],"en":1.3,"d":"13.31 г/см³","mp":2233,"bp":4603,"yr":"1923","descRu":"Блестящий металл, жадно поглощающий нейтроны. Открыт в Копенгагене.","descKz":"Нейтрондарды өте күшті жұтатын жылтыр ауыр металл.","descEn":"Lustrous transition metal with exceptional neutron absorption.","appRu":"Регулирующие стержни ядерных реакторов атомных подводных лодок, диэлектрики микрочипов (HfO₂).","appKz":"Атомдық сүңгуір қайық реакторлары, микрочип диэлектриктері.","appEn":"Nuclear submarine reactor control rods, high-k processor gate dielectrics."},{"num":73,"sym":"Ta","nameRu":"Тантал","nameKz":"Тантал","nameEn":"Tantalum","mass":"180.95","grp":5,"per":6,"cat":"transition","blk":"d","st":"solid","cfg":"[Xe] 4f¹⁴ 5d³ 6s²","shells":[2,8,18,32,11,2],"en":1.5,"d":"16.69 г/см³","mp":3017,"bp":5458,"yr":"1802","descRu":"Чрезвычайно химически стойкий тугоплавкий металл, абсолютно биосовместим.","descKz":"Химиялық және коррозияға аса төзімді ауыр металл.","descEn":"Highly corrosion-resistant, bio-inert refractory metal.","appRu":"Миниатюрные танталовые конденсаторы в смартфонах, медицинские протезы и черепные пластины.","appKz":"Смартфон конденсаторлары, медициналық импланттар.","appEn":"Miniature tantalum capacitors in cell phones, surgical bone implants."},{"num":74,"sym":"W","nameRu":"Вольфрам","nameKz":"Вольфрам","nameEn":"Tungsten","mass":"183.84","grp":6,"per":6,"cat":"transition","blk":"d","st":"solid","cfg":"[Xe] 4f¹⁴ 5d⁴ 6s²","shells":[2,8,18,32,12,2],"en":2.36,"d":"19.25 г/см³","mp":3422,"bp":5555,"yr":"1783","descRu":"Самый тугоплавкий металл во Вселенной (температура плавления 3422 °C).","descKz":"Әлемдегі ең қиын балқитын металл (балқу температурасы 3422 °C).","descEn":"Chemical element with the highest melting point of all metals (3422 °C).","appRu":"Нити накаливания электрических ламп, бронебойные сердечники снарядов, победит (WC).","appKz":"Қыздыру шамдарының қылсымы, қатты кескіш құралдар.","appEn":"Incandescent lamp filaments, armor-piercing ammunition, carbide cutting tools."},{"num":75,"sym":"Re","nameRu":"Рений","nameKz":"Рений","nameEn":"Rhenium","mass":"186.21","grp":7,"per":6,"cat":"transition","blk":"d","st":"solid","cfg":"[Xe] 4f¹⁴ 5d⁵ 6s²","shells":[2,8,18,32,13,2],"en":1.9,"d":"21.02 г/см³","mp":3186,"bp":5596,"yr":"1925","descRu":"Один из редчайших металлов земной коры с колоссальной температурой кипения.","descKz":"Жер қыртысындағы ең сирек кездесетін металдардың бірі.","descEn":"One of the rarest elements in Earth's crust; ultra-high boiling point.","appRu":"Жаропрочные лопатки реактивных двигателей современных самолётов (F-22, Boeing).","appKz":"Ұшақтардың реактивті қозғалтқыш қалақшалары.","appEn":"Nickel-based superalloys for jet engine turbine blades, reforming catalysts."},{"num":76,"sym":"Os","nameRu":"Осмий","nameKz":"Осмий","nameEn":"Osmium","mass":"190.23","grp":8,"per":6,"cat":"transition","blk":"d","st":"solid","cfg":"[Xe] 4f¹⁴ 5d⁶ 6s²","shells":[2,8,18,32,14,2],"en":2.2,"d":"22.59 г/см³","mp":3033,"bp":5012,"yr":"1803","descRu":"Самое плотное простое вещество в природе (тяжелее свинца в 2 раза!).","descKz":"Табиғаттағы ең тығыз зат (қорғасыннан 2 есе ауыр, 22.59 г/см³).","descEn":"Densest naturally occurring element; hard, brittle blue-gray metal.","appRu":"Наконечники дорогих перьевых авторучек, сверхнадёжные электрические контакты.","appKz":"Қымбат қалам ұштары, аса төзімді электр контактілері.","appEn":"Fountain pen tips, electrical contacts, wear-resistant pivots."},{"num":77,"sym":"Ir","nameRu":"Иридий","nameKz":"Иридий","nameEn":"Iridium","mass":"192.22","grp":9,"per":6,"cat":"transition","blk":"d","st":"solid","cfg":"[Xe] 4f¹⁴ 5d⁷ 6s²","shells":[2,8,18,32,15,2],"en":2.2,"d":"22.56 г/см³","mp":2446,"bp":4428,"yr":"1803","descRu":"Самый коррозионностойкий металл, его слой в породах доказал падение астероида динозавров.","descKz":"Коррозияға ең төзімді металл, динозаврларды жойған астероид дәлелі.","descEn":"Most corrosion-resistant metal known; hallmark marker of the dinosaur asteroid impact.","appRu":"Свечи зажигания авиации и спорткаров, тигли для выращивания лазерных монокристаллов.","appKz":"Автомобиль оталдыру білтелері (свечи), кристалдар өсіру.","appEn":"High-performance spark plugs, crucibles for laser single crystals."},{"num":78,"sym":"Pt","nameRu":"Платина","nameKz":"Платина","nameEn":"Platinum","mass":"195.08","grp":10,"per":6,"cat":"transition","blk":"d","st":"solid","cfg":"[Xe] 4f¹⁴ 5d⁹ 6s¹","shells":[2,8,18,32,17,1],"en":2.28,"d":"21.45 г/см³","mp":1768.3,"bp":3825,"yr":"1735","descRu":"Благородный драгоценный металл, важнейший промышленный катализатор. «Провал» электрона.","descKz":"Бағалы асыл металл, химия өндірісінің басты катализаторы.","descEn":"Dense, malleable, precious noble metal and powerful chemical catalyst.","appRu":"Катализаторы выхлопных газов авто, ювелирные изделия, противораковые лекарства (цисплатин).","appKz":"Автокөлік катализаторлары, зергерлік бұйымдар, ісікке қарсы дәрілер.","appEn":"Vehicle emission catalysts, jewelry, cisplatin anti-cancer chemotherapy."},{"num":79,"sym":"Au","nameRu":"Золото","nameKz":"Алтын","nameEn":"Gold","mass":"196.97","grp":11,"per":6,"cat":"transition","blk":"d","st":"solid","cfg":"[Xe] 4f¹⁴ 5d¹⁰ 6s¹","shells":[2,8,18,32,18,1],"en":2.54,"d":"19.30 г/см³","mp":1064.18,"bp":2970,"yr":"Древность","descRu":"Самый ковкий металл: из 1 г золота можно вытянуть проволоку длиной 3 км. «Провал» электрона.","descKz":"Ең созылғыш асыл металл: 1 г алтыннан 3 км сым созуға болады.","descEn":"Highly prized malleable yellow noble metal; unaffected by air and moisture.","appRu":"Финансовый резерв, ювелирные украшения, позолота контактов процессоров, космические визоры.","appKz":"Алтын-валюта резервтері, зергерлік өнер, компьютерлік чип контактілері.","appEn":"Monetary reserves, jewelry, gold wire bonding in electronics, astronaut visors."},{"num":80,"sym":"Hg","nameRu":"Ртуть","nameKz":"Сынап","nameEn":"Mercury","mass":"200.59","grp":12,"per":6,"cat":"transition","blk":"d","st":"liquid","cfg":"[Xe] 4f¹⁴ 5d¹⁰ 6s²","shells":[2,8,18,32,18,2],"en":2,"d":"13.534 г/см³","mp":-38.83,"bp":356.73,"yr":"Древность","descRu":"Единственный металл, жидкий при комнатной температуре. Тяжёлая и токсичная жидкость.","descKz":"Бөлме температурасындағы жалғыз сұйық металл. Өте ауыр және улы.","descEn":"Only metallic element that is liquid at standard temperature and pressure.","appRu":"Люминесцентные лампы дневного света, барометры, амальгамы для стоматологии.","appKz":"Люминесценттік шамдар, барометрлер, сынапты аспаптар.","appEn":"Fluorescent lighting tubes, mercury barometers, dental amalgams."},{"num":81,"sym":"Tl","nameRu":"Таллий","nameKz":"Таллий","nameEn":"Thallium","mass":"204.38","grp":13,"per":6,"cat":"post-transition","blk":"p","st":"solid","cfg":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹","shells":[2,8,18,32,18,3],"en":1.62,"d":"11.85 г/см³","mp":304,"bp":1473,"yr":"1861","descRu":"Мягкий серый металл, даёт зелёную линию в спектре. Чрезвычайно ядовит.","descKz":"Спектрде жасыл сызық беретін өте улы жұмсақ ауыр металл.","descEn":"Soft gray post-transition metal; notoriously lethal poison.","appRu":"Особые инфракрасные оптические стёкла, радиоизотопная кардиология (Tl-201).","appKz":"Инфрақызыл оптикалық шыны, кардиологиялық диагностика.","appEn":"Infrared optical glass lenses, nuclear cardiology stress test scans (Tl-201)."},{"num":82,"sym":"Pb","nameRu":"Свинец","nameKz":"Қорғасын","nameEn":"Lead","mass":"207.2","grp":14,"per":6,"cat":"post-transition","blk":"p","st":"solid","cfg":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²","shells":[2,8,18,32,18,4],"en":1.87,"d":"11.34 г/см³","mp":327.46,"bp":1749,"yr":"Древность","descRu":"Тяжёлый мягкий металл, надёжно экранирует рентгеновское и гамма-излучение.","descKz":"Рентген және радиациядан сенімді қорғайтын ауыр жұмсақ металл.","descEn":"Heavy, soft, malleable metal effectively blocking ionizing radiation.","appRu":"Свинцово-кислотные автомобильные аккумуляторы, защита от радиации, пули.","appKz":"Автомобиль аккумуляторлары, радиациядан қорғау экрандары.","appEn":"Lead-acid vehicle batteries, X-ray radiation shielding, ammunition."},{"num":83,"sym":"Bi","nameRu":"Висмут","nameKz":"Висмут","nameEn":"Bismuth","mass":"208.98","grp":15,"per":6,"cat":"post-transition","blk":"p","st":"solid","cfg":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³","shells":[2,8,18,32,18,5],"en":2.02,"d":"9.78 г/см³","mp":271.4,"bp":1564,"yr":"1753","descRu":"Элемент с красивейшими радужными ступенчатыми кристаллами, нетоксичен.","descKz":"Кемпірқосақ түстес әдемі кристалдар түзетін уытсыз ауыр металл.","descEn":"Brittle metal forming stunning iridescent stair-step crystals; non-toxic.","appRu":"Лекарства от язвы желудка (Де-Нол), легкоплавкие противопожарные предохранители.","appKz":"Асқазан жарасын емдейтін дәрілер, өрт қауіпсіздік балқығыштары.","appEn":"Stomach ulcer medication (Pepto-Bismol), low-melting fire safety sprinkler plugs."},{"num":84,"sym":"Po","nameRu":"Полоний","nameKz":"Полоний","nameEn":"Polonium","mass":"[209]","grp":16,"per":6,"cat":"post-transition","blk":"p","st":"solid","cfg":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴","shells":[2,8,18,32,18,6],"en":2,"d":"9.196 г/см³","mp":254,"bp":962,"yr":"1898","descRu":"Редкий радиоактивный металл, открыт Марией Кюри и назван в честь Польши.","descKz":"Мария Кюри ашқан, Польша құрметіне аталған сирек радиоактивті металл.","descEn":"Extremely radioactive and hazardous metal discovered by Marie Curie.","appRu":"Антистатические щётки для точной оптики, радиоизотопные источники тепла спутников.","appKz":"Оптикаға арналған антистатикалық щеткалар, ғарыштық жылу көздері.","appEn":"Static eliminator brushes, satellite radioisotope thermal heaters."},{"num":85,"sym":"At","nameRu":"Астат","nameKz":"Астат","nameEn":"Astatine","mass":"[210]","grp":17,"per":6,"cat":"metalloid","blk":"p","st":"solid","cfg":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵","shells":[2,8,18,32,18,7],"en":2.2,"d":"6.35 г/см³","mp":302,"bp":337,"yr":"1940","descRu":"Самый редкий элемент в земной коре (во всей Земле содержится менее 30 граммов!).","descKz":"Жер қыртысындағы ең аз кездесетін элемент (барлық Жерде 30 граммнан аз).","descEn":"Rarest naturally occurring element; total Earth crust amount under 30 grams.","appRu":"Перспективный альфа-излучатель для адресной таргетной терапии раковых опухолей.","appKz":"Қатерлі ісіктерді таргеттік сәулелік емдеу зерттеулері.","appEn":"Targeted alpha-particle radionuclide cancer therapy research."},{"num":86,"sym":"Rn","nameRu":"Радон","nameKz":"Радон","nameEn":"Radon","mass":"[222]","grp":18,"per":6,"cat":"noble-gas","blk":"p","st":"gas","cfg":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶","shells":[2,8,18,32,18,8],"en":2.2,"d":"9.73 г/л","mp":-71,"bp":-61.7,"yr":"1900","descRu":"Самый тяжёлый и единственный радиоактивный благородный газ, невидим и без запаха.","descKz":"Ең ауыр әрі радиоактивті асыл газ, иіссіз және көрінбейді.","descEn":"Colorless, odorless, radioactive noble gas produced by radium decay.","appRu":"Радоновые лечебные ванны в санаториях, мониторинг тектонических разломов и землетрясений.","appKz":"Санаторлық радон емдік ванналары, сейсмологиялық болжау.","appEn":"Sanatorium radon balneotherapy baths, geological earthquake forecasting."},{"num":87,"sym":"Fr","nameRu":"Франций","nameKz":"Франций","nameEn":"Francium","mass":"[223]","grp":1,"per":7,"cat":"alkali","blk":"s","st":"solid","cfg":"[Rn] 7s¹","shells":[2,8,18,32,18,8,1],"en":0.7,"d":"1.87 г/см³","mp":27,"bp":677,"yr":"1939","descRu":"Второй по редкости природный элемент, крайне нестабильный радиоактивный щелочной металл.","descKz":"Екінші сирек кездесетін аса тұрақсыз радиоактивті сілтілік металл.","descEn":"Extremely radioactive and short-lived alkali metal; second rarest natural element.","appRu":"Фундаментальные исследования атомной структуры и слабых ядерных взаимодействий.","appKz":"Атомдық физика және ядролық өзара әрекеттесуді зерттеу.","appEn":"Fundamental research in atomic physics and weak nuclear forces."},{"num":88,"sym":"Ra","nameRu":"Радий","nameKz":"Радий","nameEn":"Radium","mass":"[226]","grp":2,"per":7,"cat":"alkaline-earth","blk":"s","st":"solid","cfg":"[Rn] 7s²","shells":[2,8,18,32,18,8,2],"en":0.9,"d":"5.5 г/см³","mp":700,"bp":1737,"yr":"1898","descRu":"Знаменитый радиоактивный щелочноземельный металл, открыт Пьером и Марией Кюри.","descKz":"Мария мен Пьер Кюри ашқан танымал радиоактивті сілтілік жер металл.","descEn":"Intensely radioactive alkaline earth metal discovered by Marie and Pierre Curie.","appRu":"Исторические радиолюминесцентные циферблаты часов, лучевая терапия онкологии.","appKz":"Тарихи жарқырауық сағаттар, қатерлі ісікті сәулемен емдеу.","appEn":"Historic radioluminescent watch dials, targeted cancer radiotherapy."},{"num":89,"sym":"Ac","nameRu":"Актиний","nameKz":"Актиний","nameEn":"Actinium","mass":"[227]","grp":null,"per":7,"cat":"actinide","blk":"f","st":"solid","cfg":"[Rn] 6d¹ 7s²","shells":[2,8,18,32,18,9,2],"en":1.1,"d":"10.07 г/см³","mp":1050,"bp":3200,"yr":"1899","descRu":"Родоначальник ряда актиноидов, светится в темноте бледно-голубым светом из-за радиоактивности.","descKz":"Актиноидтар тобының басы, радиациядан қараңғыда көгілдір жарық шығарады.","descEn":"First element of the actinide series; glows with an eerie pale blue light in the dark.","appRu":"Перспективные препараты адресной таргетной альфа-терапии рака простаты (Ac-225).","appKz":"Қатерлі ісікке қарсы таргеттік ядролық альфа-медицина (Ac-225).","appEn":"Targeted alpha therapy (TAT) in oncology (Ac-225)."},{"num":90,"sym":"Th","nameRu":"Торий","nameKz":"Торий","nameEn":"Thorium","mass":"232.04","grp":null,"per":7,"cat":"actinide","blk":"f","st":"solid","cfg":"[Rn] 6d² 7s²","shells":[2,8,18,32,18,10,2],"en":1.3,"d":"11.72 г/см³","mp":1750,"bp":4788,"yr":"1828","descRu":"Слаборадиоактивный металл, назван в честь скандинавского бога грома Тора. Топливо АЭС будущего.","descKz":"Слабо радиоактивті металл, Тор құдайы құрметіне аталған. Болашақ АЭС отыны.","descEn":"Naturally occurring radioactive metal; promising clean nuclear fuel of the future.","appRu":"Ториевые жидкосолевые ядерные реакторы (LFTR), калильные сетки газовых ламп.","appKz":"Болашақтың қауіпсіз торий ядролық реакторлары.","appEn":"Thorium molten-salt nuclear reactors, TIG welding tungsten electrodes."},{"num":91,"sym":"Pa","nameRu":"Протактиний","nameKz":"Протактиний","nameEn":"Protactinium","mass":"231.04","grp":null,"per":7,"cat":"actinide","blk":"f","st":"solid","cfg":"[Rn] 5f² 6d¹ 7s²","shells":[2,8,18,32,20,9,2],"en":1.5,"d":"15.37 г/см³","mp":1568,"bp":4027,"yr":"1913","descRu":"Плотный блестящий радиоактивный металл, промежуточный продукт распада урана.","descKz":"Уранның ыдырау аралық өнімі болып табылатын жылтыр радиоактивті металл.","descEn":"Dense, silvery-gray radioactive actinide forming during uranium decay.","appRu":"Фундаментальные ядерно-физические исследования, радиоизотопная датировка морских осадков.","appKz":"Ғылыми ядролық зерттеулер, мұхит шөгінділерін мерзімдеу.","appEn":"Nuclear physics research, oceanographic radiometric sediment dating."},{"num":92,"sym":"U","nameRu":"Уран","nameKz":"Уран","nameEn":"Uranium","mass":"238.03","grp":null,"per":7,"cat":"actinide","blk":"f","st":"solid","cfg":"[Rn] 5f³ 6d¹ 7s²","shells":[2,8,18,32,21,9,2],"en":1.38,"d":"19.1 г/см³","mp":1132.2,"bp":4131,"yr":"1789","descRu":"Главное ядерное топливо планеты (изотоп U-235). Казахстан — мировой лидер по добыче урана.","descKz":"Атом энергетикасының басты отыны. Қазақстан — уран өндіруден әлемде 1-орында.","descEn":"Heavy radioactive metal; fundamental fuel for nuclear fission reactors (U-235).","appRu":"Топливо для атомных электростанций, обеднённый уран для броневой защиты танков.","appKz":"Атом электр станцияларының отыны (Қазақстанның бай қоры).","appEn":"Nuclear power station fuel, depleted uranium armor, radiation shielding."},{"num":93,"sym":"Np","nameRu":"Нептуний","nameKz":"Нептуний","nameEn":"Neptunium","mass":"[237]","grp":null,"per":7,"cat":"actinide","blk":"f","st":"solid","cfg":"[Rn] 5f⁴ 6d¹ 7s²","shells":[2,8,18,32,22,9,2],"en":1.36,"d":"20.45 г/см³","mp":644,"bp":3902,"yr":"1940","descRu":"Первый синтезированный трансурановый элемент, получен при бомбардировке урана нейтронами.","descKz":"Алғаш рет жасанды алынған трансурандық элемент, Нептун құрметіне аталған.","descEn":"First synthetic transuranic element, named after planet Neptune.","appRu":"Предшественник для наработки изотопа плутония Pu-238 для космических зондов.","appKz":"Ғарыштық плутоний-238 генераторларын өндіруге арналған шикізат.","appEn":"Precursor for producing Pu-238 used in spacecraft radioisotope thermoelectric generators."},{"num":94,"sym":"Pu","nameRu":"Плутоний","nameKz":"Плутоний","nameEn":"Plutonium","mass":"[244]","grp":null,"per":7,"cat":"actinide","blk":"f","st":"solid","cfg":"[Rn] 5f⁶ 7s²","shells":[2,8,18,32,24,8,2],"en":1.28,"d":"19.86 г/см³","mp":639.4,"bp":3228,"yr":"1940","descRu":"Делящийся металл, тепловыделяющий элемент ядерных батарей космических аппаратов NASA.","descKz":"Бөлінетін радиоактивті металл, NASA ғарыш аппараттарының ядролық батареясы.","descEn":"Fissile transuranic element powering deep-space missions (Voyager, Curiosity).","appRu":"МОКС-топливо для АЭС, РИТЭГи космических миссий (Вояджер, Персеверанс на Марсе).","appKz":"АЭС-ке арналған МОКС-отын, ғарыштық РИТЭГ батареялары.","appEn":"MOX nuclear reactor fuel, space RTG power sources (Mars rovers)."},{"num":95,"sym":"Am","nameRu":"Америций","nameKz":"Америций","nameEn":"Americium","mass":"[243]","grp":null,"per":7,"cat":"actinide","blk":"f","st":"solid","cfg":"[Rn] 5f⁷ 7s²","shells":[2,8,18,32,25,8,2],"en":1.3,"d":"12 г/см³","mp":1176,"bp":2011,"yr":"1944","descRu":"Искусственный радиоактивный элемент, спасающий жизни людей в детекторах дыма.","descKz":"Түтінді сезетін өрт дабылдарында адам өмірін сақтайтын радиоактивті элемент.","descEn":"Synthetic radioactive actinide present in millions of household smoke detectors.","appRu":"Бытовые ионизационные датчики дыма и пожарной сигнализации (Am-241).","appKz":"Тұрмыстық өрт дабылы түтін датчиктері (Am-241).","appEn":"Ionization smoke detectors in buildings, industrial thickness gauges."},{"num":96,"sym":"Cm","nameRu":"Кюрий","nameKz":"Кюрий","nameEn":"Curium","mass":"[247]","grp":null,"per":7,"cat":"actinide","blk":"f","st":"solid","cfg":"[Rn] 5f⁷ 6d¹ 7s²","shells":[2,8,18,32,25,9,2],"en":1.3,"d":"13.51 г/см³","mp":1345,"bp":3110,"yr":"1944","descRu":"Синтетический элемент, назван в честь первооткрывателей радиоактивности супругов Кюри.","descKz":"Пьер мен Мария Кюри құрметіне аталған жасанды актиноид элемент.","descEn":"Hard, dense synthetic radioactive element named in honor of the Curies.","appRu":"Рентгеновские спектрометры альфа-частиц (APXS) марсоходов для анализа пород Марса.","appKz":"Марсоходтардың тау жыныстарын талдайтын рентген спектрометрлері.","appEn":"Alpha particle X-ray spectrometers (APXS) on Mars exploration rovers."},{"num":97,"sym":"Bk","nameRu":"Берклий","nameKz":"Берклий","nameEn":"Berkelium","mass":"[247]","grp":null,"per":7,"cat":"actinide","blk":"f","st":"solid","cfg":"[Rn] 5f⁹ 7s²","shells":[2,8,18,32,27,8,2],"en":1.3,"d":"14.78 г/см³","mp":986,"bp":2627,"yr":"1949","descRu":"Синтетический актиноид, синтезирован в Калифорнийском университете в Беркли.","descKz":"Беркли қаласындағы Калифорния университетінде синтезделген элемент.","descEn":"Synthetic actinide synthesized at UC Berkeley, California.","appRu":"Мишень для синтеза ещё более тяжёлых сверхтяжёлых элементов (например, теннессина).","appKz":"Аса ауыр химиялық элементтерді синтездеуге арналған нысана.","appEn":"Target material for synthesizing heavier elements such as tennessine."},{"num":98,"sym":"Cf","nameRu":"Калифорний","nameKz":"Калифорний","nameEn":"Californium","mass":"[251]","grp":null,"per":7,"cat":"actinide","blk":"f","st":"solid","cfg":"[Rn] 5f¹⁰ 7s²","shells":[2,8,18,32,28,8,2],"en":1.3,"d":"15.1 г/см³","mp":900,"bp":1470,"yr":"1950","descRu":"Один из самых дорогих металлов в мире, мощнейший портативный источник нейтронов.","descKz":"Әлемдегі ең қымбат металдардың бірі, қуатты портативті нейтрон көзі.","descEn":"Extremely expensive transuranic metal; powerful portable neutron emitter.","appRu":"Нейтронно-активационный анализ золотых и нефтяных руд, запуск ядерных реакторов.","appKz":"Мұнай және алтын кен орындарын нейтрондық барлау, АЭС іске қосу.","appEn":"Neutron startup source for nuclear reactors, oil well logging, landmine detection."},{"num":99,"sym":"Es","nameRu":"Эйнштейний","nameKz":"Эйнштейний","nameEn":"Einsteinium","mass":"[252]","grp":null,"per":7,"cat":"actinide","blk":"f","st":"solid","cfg":"[Rn] 5f¹¹ 7s²","shells":[2,8,18,32,29,8,2],"en":1.3,"d":"8.84 г/см³","mp":860,"bp":996,"yr":"1952","descRu":"Обнаружен в остатках термоядерного взрыва 'Иви Майкл', назван в честь Альберта Эйнштейна.","descKz":"Алғашқы сутегі бомбасы сынағынан табылған, Альберт Эйнштейн құрметіне аталған.","descEn":"Discovered in debris of the first thermonuclear hydrogen bomb test; named after Einstein.","appRu":"Фундаментальные исследования физики трансурановых элементов и свойств лантаноидов.","appKz":"Трансурандық элементтердің қасиеттерін зерттеу.","appEn":"Purely scientific research on chemical properties of heavy actinides."},{"num":100,"sym":"Fm","nameRu":"Фермий","nameKz":"Фермий","nameEn":"Fermium","mass":"[257]","grp":null,"per":7,"cat":"actinide","blk":"f","st":"solid","cfg":"[Rn] 5f¹² 7s²","shells":[2,8,18,32,30,8,2],"en":1.3,"d":null,"mp":1527,"bp":null,"yr":"1952","descRu":"Самый тяжёлый элемент, который можно получить путём захвата нейтронов. Назван в честь Энрико Ферми.","descKz":"Нейтрон жұту арқылы алынатын ең ауыр элемент, Энрико Ферми құрметіне аталған.","descEn":"Heaviest element that can be formed by neutron bombardment; named after Enrico Fermi.","appRu":"Изучение пределов устойчивости ядер и структуры атомного ядра.","appKz":"Ядро құрылымы мен тұрақтылық шегін зерттеу.","appEn":"Basic scientific research in heavy nuclear chemistry."},{"num":101,"sym":"Md","nameRu":"Менделевий","nameKz":"Менделевий","nameEn":"Mendelevium","mass":"[258]","grp":null,"per":7,"cat":"actinide","blk":"f","st":"solid","cfg":"[Rn] 5f¹³ 7s²","shells":[2,8,18,32,31,8,2],"en":1.3,"d":null,"mp":827,"bp":null,"yr":"1955","descRu":"Синтетический элемент, названный в честь создателя Периодической таблицы Дмитрия Менделеева.","descKz":"Периодтық жүйенің авторы Дмитрий Менделеевтің құрметіне аталған элемент.","descEn":"Synthetic radioactive actinide named after the father of the Periodic Table Dmitri Mendeleev.","appRu":"Научные исследования химических свойств трансактиноидов.","appKz":"Трансактиноидтардың химиялық қасиеттерін ғылыми зерттеу.","appEn":"Scientific chemical studies of divalent and trivalent actinide behavior."},{"num":102,"sym":"No","nameRu":"Нобелий","nameKz":"Нобелий","nameEn":"Nobelium","mass":"[259]","grp":null,"per":7,"cat":"actinide","blk":"f","st":"solid","cfg":"[Rn] 5f¹⁴ 7s²","shells":[2,8,18,32,32,8,2],"en":1.3,"d":null,"mp":827,"bp":null,"yr":"1966","descRu":"Искусственный радиоактивный металл, назван в честь Альфреда Нобеля.","descKz":"Нобель сыйлығының негізін қалаушы Альфред Нобель құрметіне аталған.","descEn":"Synthetic radioactive element named in honor of Alfred Nobel.","appRu":"Экспериментальные исследования релятивистских эффектов в электронных оболочках тяжёлых атомов.","appKz":"Ауыр атомдардың релятивистік электрондық қасиеттерін зерттеу.","appEn":"Basic nuclear research on relativistic electronic properties."},{"num":103,"sym":"Lr","nameRu":"Лоуренсий","nameKz":"Лоуренсий","nameEn":"Lawrencium","mass":"[266]","grp":null,"per":7,"cat":"actinide","blk":"f","st":"solid","cfg":"[Rn] 5f¹⁴ 7s² 7p¹","shells":[2,8,18,32,32,8,3],"en":1.3,"d":null,"mp":1627,"bp":null,"yr":"1961","descRu":"Завершает ряд актиноидов, назван в честь Эрнеста Лоуренса, изобретателя циклотрона.","descKz":"Актиноидтар қатарын аяқтайтын элемент, циклотронды ойлап тапқан Лоуренс құрметіне аталған.","descEn":"Final element in the actinide series; named after cyclotron inventor Ernest Lawrence.","appRu":"Исследование границы между f- и d-элементами периодической системы.","appKz":"Периодтық жүйедегі f- және d-блоктарының шекарасын зерттеу.","appEn":"Fundamental nuclear research exploring the transition from f-block to d-block."},{"num":104,"sym":"Rf","nameRu":"Резерфордий","nameKz":"Резерфордий","nameEn":"Rutherfordium","mass":"[267]","grp":4,"per":7,"cat":"transition","blk":"d","st":"unknown","cfg":"[Rn] 5f¹⁴ 6d² 7s²","shells":[2,8,18,32,32,10,2],"en":null,"d":"23.2 г/см³","mp":2100,"bp":5500,"yr":"1969","descRu":"Первый трансактиноидный элемент, назван в честь создателя ядерной модели атома Эрнеста Резерфорда.","descKz":"Алғашқы трансактиноид, атомның ядролық моделін жасаған Эрнест Резерфорд құрметіне аталған.","descEn":"First transactinide element, named in honor of nuclear physicist Ernest Rutherford.","appRu":"Изучение химии сверхтяжёлых элементов и релятивистских квантовых эффектов.","appKz":"Аса ауыр атомдардың релятивистік кванттық химиясын зерттеу.","appEn":"Fundamental nuclear synthesis experiments."},{"num":105,"sym":"Db","nameRu":"Дубний","nameKz":"Дубний","nameEn":"Dubnium","mass":"[268]","grp":5,"per":7,"cat":"transition","blk":"d","st":"unknown","cfg":"[Rn] 5f¹⁴ 6d³ 7s²","shells":[2,8,18,32,32,11,2],"en":null,"d":"29.3 г/см³","mp":null,"bp":null,"yr":"1970","descRu":"Назван в честь российского наукограда Дубна, всемирного центра синтеза сверхтяжёлых элементов.","descKz":"Аса ауыр элементтер синтезделетін Ресейдің Дубна ғылыми орталығы құрметіне аталған.","descEn":"Superheavy element named after the Russian nuclear research center Dubna.","appRu":"Теоретические исследования стабильности ядер и химических аналогов тантала.","appKz":"Ядролық физиканың теориялық зерттеулері.","appEn":"Investigation of chemical similarities to tantalum and niobium."},{"num":106,"sym":"Sg","nameRu":"Сиборгий","nameKz":"Сиборгий","nameEn":"Seaborgium","mass":"[269]","grp":6,"per":7,"cat":"transition","blk":"d","st":"unknown","cfg":"[Rn] 5f¹⁴ 6d⁴ 7s²","shells":[2,8,18,32,32,12,2],"en":null,"d":"35.0 г/см³","mp":null,"bp":null,"yr":"1974","descRu":"Первый элемент, названный в честь жившего на тот момент учёного — Гленна Сиборга.","descKz":"Тірі кезінде аты химиялық элементке берілген алғашқы ғалым Гленн Сиборг құрметіне аталған.","descEn":"First element named after a living person at the time (Glenn T. Seaborg).","appRu":"Изучение летучих карбонильных комплексов сверхтяжёлых элементов.","appKz":"Аса ауыр өтпелі элементтердің химиялық байланыстарын зерттеу.","appEn":"Synthesis of hexacarbonyl complexes in gas-phase chemistry."},{"num":107,"sym":"Bh","nameRu":"Борий","nameKz":"Борий","nameEn":"Bohrium","mass":"[270]","grp":7,"per":7,"cat":"transition","blk":"d","st":"unknown","cfg":"[Rn] 5f¹⁴ 6d⁵ 7s²","shells":[2,8,18,32,32,13,2],"en":null,"d":"37.1 г/см³","mp":null,"bp":null,"yr":"1981","descRu":"Назван в честь великого датского физика Нильса Бора, создателя квантовой модели атома.","descKz":"Кванттық атом моделін жасаған ұлы дат физигі Нильс Бор құрметіне аталған.","descEn":"Synthetic transactinide named after Danish physicist Niels Bohr.","appRu":"Изучение термодинамических свойств оксихлоридов элементов 7 группы.","appKz":"7-топ элементтерінің термодинамикалық қасиеттерін зерттеу.","appEn":"Gas-chromatographic study of volatile oxychlorides."},{"num":108,"sym":"Hs","nameRu":"Хассий","nameKz":"Хассий","nameEn":"Hassium","mass":"[269]","grp":8,"per":7,"cat":"transition","blk":"d","st":"unknown","cfg":"[Rn] 5f¹⁴ 6d⁶ 7s²","shells":[2,8,18,32,32,14,2],"en":null,"d":"40.7 г/см³","mp":null,"bp":null,"yr":"1984","descRu":"Назван в честь немецкой земли Гессен (Hassia), где расположен институт GSI.","descKz":"Германияның Гессен жері құрметіне аталған аса ауыр өтпелі металл.","descEn":"Synthetic superheavy element named after the German state of Hesse.","appRu":"Получение летучего тетроксида хассия HsO₄, подтвердившего закон Менделеева для сверхтяжелых ядер.","appKz":"Менделеев заңының аса ауыр элементтерге қолданылуын дәлелдеу.","appEn":"Demonstration of periodic law continuation via volatile tetroxide HsO₄."},{"num":109,"sym":"Mt","nameRu":"Мейтнерий","nameKz":"Мейтнерий","nameEn":"Meitnerium","mass":"[278]","grp":9,"per":7,"cat":"transition","blk":"d","st":"unknown","cfg":"[Rn] 5f¹⁴ 6d⁷ 7s²","shells":[2,8,18,32,32,15,2],"en":null,"d":"37.4 г/см³","mp":null,"bp":null,"yr":"1982","descRu":"Назван в честь австрийского физика Лизы Мейтнер, открывшей деление ядер урана.","descKz":"Уран ядросының бөлінуін ашқан австриялық физик Лиза Мейтнер құрметіне аталған.","descEn":"Synthetic element named after Austrian-Swedish physicist Lise Meitner.","appRu":"Фундаментальные ядерные исследования сечений реакций холодного слияния ядер.","appKz":"Ядролық суық бірігу реакцияларын іргелі зерттеу.","appEn":"Fundamental investigations of heavy-ion fusion reactions."},{"num":110,"sym":"Ds","nameRu":"Дармштадтий","nameKz":"Дармштадтий","nameEn":"Darmstadtium","mass":"[281]","grp":10,"per":7,"cat":"transition","blk":"d","st":"unknown","cfg":"[Rn] 5f¹⁴ 6d⁸ 7s²","shells":[2,8,18,32,32,16,2],"en":null,"d":"34.8 г/см³","mp":null,"bp":null,"yr":"1994","descRu":"Назван в честь немецкого города Дармштадт, где был впервые синтезирован в GSI.","descKz":"Германияның Дармштадт қаласының құрметіне аталған.","descEn":"Extremely heavy radioactive element named after Darmstadt, Germany.","appRu":"Поиск «острова стабильности» сверхтяжёлых ядер в ядерной физике.","appKz":"Аса ауыр ядролардың «тұрақтылық аралын» іздестіру.","appEn":"Nuclear research probing the approach to the island of stability."},{"num":111,"sym":"Rg","nameRu":"Рентгений","nameKz":"Рентгений","nameEn":"Roentgenium","mass":"[282]","grp":11,"per":7,"cat":"transition","blk":"d","st":"unknown","cfg":"[Rn] 5f¹⁴ 6d⁹ 7s²","shells":[2,8,18,32,32,17,2],"en":null,"d":"28.7 г/см³","mp":null,"bp":null,"yr":"1994","descRu":"Назван в честь Вильгельма Рентгена, первооткрывателя рентгеновских лучей.","descKz":"Рентген сәулесін ашқан Вильгельм Рентген құрметіне аталған.","descEn":"Synthetic transactinide element named after physicist Wilhelm Röntgen.","appRu":"Исследование влияния релятивистского сжатия 7s-орбитали на химические свойства.","appKz":"7s-орбиталь релятивистік сығылуының химияға әсерін зерттеу.","appEn":"Studies of relativistic effects on chemical bonding in group 11."},{"num":112,"sym":"Cn","nameRu":"Коперниций","nameKz":"Коперниций","nameEn":"Copernicium","mass":"[285]","grp":12,"per":7,"cat":"transition","blk":"d","st":"unknown","cfg":"[Rn] 5f¹⁴ 6d¹⁰ 7s²","shells":[2,8,18,32,32,18,2],"en":null,"d":"23.7 г/см³","mp":null,"bp":67,"yr":"1996","descRu":"Назван в честь Николая Коперника. Обладает аномальной летучестью из-за релятивистских эффектов.","descKz":"Николай Коперник құрметіне аталған аса ұшқыш металл.","descEn":"Superheavy element named after Nicolaus Copernicus; unusually volatile.","appRu":"Сравнение химического поведения одиночных атомов со ртутью и благородными газами.","appKz":"Сынап және асыл газдармен химиялық салыстыру.","appEn":"Gas-phase thermochromatography comparing volatility with mercury."},{"num":113,"sym":"Nh","nameRu":"Нихоний","nameKz":"Нихоний","nameEn":"Nihonium","mass":"[286]","grp":13,"per":7,"cat":"post-transition","blk":"p","st":"unknown","cfg":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹","shells":[2,8,18,32,32,18,3],"en":null,"d":"16 г/см³","mp":430,"bp":1100,"yr":"2004","descRu":"Первый химический элемент, открытый в Азии (Япония, институт RIKEN). 'Нихон' — самоназвание Японии.","descKz":"Азияда (Жапония RIKEN) ашылған алғашқы элемент. 'Нихон' — Жапонияның өз атауы.","descEn":"First chemical element discovered in an Asian country (Japan, RIKEN).","appRu":"Фундаментальные эксперименты по синтезу на пучках тяжёлых ионов висмута и цинка.","appKz":"Ауыр иондар соқтығысуы арқылы жаңа элементтерді зерттеу.","appEn":"Basic research in cold-fusion superheavy ion physics."},{"num":114,"sym":"Fl","nameRu":"Флеровий","nameKz":"Флеровий","nameEn":"Flerovium","mass":"[289]","grp":14,"per":7,"cat":"post-transition","blk":"p","st":"unknown","cfg":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²","shells":[2,8,18,32,32,18,4],"en":null,"d":"14 г/см³","mp":70,"bp":150,"yr":"1998","descRu":"Назван в честь Лаборатории ядерных реакций им. Г.Н. Флёрова в Дубне. Находится у 'острова стабильности'.","descKz":"Дубнадағы Флеров атындағы лаборатория құрметіне аталған.","descEn":"Superheavy element named after the Flerov Laboratory of Nuclear Reactions in Dubna.","appRu":"Изучение квази-благородных свойств сверхтяжелых элементов 14 группы.","appKz":"Аса ауыр ядролардың тұрақтылық аралын зерттеу.","appEn":"Investigations into quasi-noble gas behavior due to closed subshell."},{"num":115,"sym":"Mc","nameRu":"Московий","nameKz":"Московий","nameEn":"Moscovium","mass":"[290]","grp":15,"per":7,"cat":"post-transition","blk":"p","st":"unknown","cfg":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³","shells":[2,8,18,32,32,18,5],"en":null,"d":"13.5 г/см³","mp":400,"bp":1100,"yr":"2003","descRu":"Синтезирован в Дубне коллаборацией учёных Дубны и Ливермора, назван в честь Московской области.","descKz":"Дубнада синтезделген, Мәскеу облысының құрметіне аталған элемент.","descEn":"Superheavy synthetic element named in honor of the Moscow region.","appRu":"Исследование альфа-цепочек распада сверхтяжёлых ядер и ядерной спектроскопии.","appKz":"Аса ауыр ядролардың альфа-ыдырау тізбегін зерттеу.","appEn":"Nuclear spectroscopy of decay chains toward lighter transactinides."},{"num":116,"sym":"Lv","nameRu":"Ливерморий","nameKz":"Ливерморий","nameEn":"Livermorium","mass":"[293]","grp":16,"per":7,"cat":"post-transition","blk":"p","st":"unknown","cfg":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴","shells":[2,8,18,32,32,18,6],"en":null,"d":"12.9 г/см³","mp":435,"bp":800,"yr":"2000","descRu":"Назван в честь Ливерморской национальной лаборатории им. Э. Лоуренса в США.","descKz":"АҚШ-тың Ливермор ұлттық зертханасының құрметіне аталған элемент.","descEn":"Superheavy element named after the Lawrence Livermore National Laboratory.","appRu":"Синтез на циклотронах Дубны с мишенью из кюрия-248 и ионами кальция-48.","appKz":"Кальций-48 және кюрий-248 соқтығысуы арқылы синтезделген.","appEn":"Nuclear fusion reactions involving calcium-48 projectiles on curium targets."},{"num":117,"sym":"Ts","nameRu":"Теннессин","nameKz":"Теннессин","nameEn":"Tennessine","mass":"[294]","grp":17,"per":7,"cat":"halogen","blk":"p","st":"unknown","cfg":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵","shells":[2,8,18,32,32,18,7],"en":null,"d":"7.2 г/см³","mp":450,"bp":610,"yr":"2010","descRu":"Второй по тяжести известный элемент, назван в честь штата Теннесси (Ок-Риджская лаборатория).","descKz":"Танымал элементтердің ішіндегі ауырлығы бойынша екінші, Теннесси штаты құрметіне аталған.","descEn":"Second heaviest known element, named after the state of Tennessee.","appRu":"Синтез из уникальной мишени берклия-249, привезённой из Ок-Риджа в Дубну.","appKz":"Берклий мен кальций иондарының синтезі арқылы алынған.","appEn":"High-intensity actinide target irradiation experiments."},{"num":118,"sym":"Og","nameRu":"Оганесон","nameKz":"Оганесон","nameEn":"Oganesson","mass":"[294]","grp":18,"per":7,"cat":"noble-gas","blk":"p","st":"unknown","cfg":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶","shells":[2,8,18,32,32,18,8],"en":null,"d":"5.0 г/см³","mp":50,"bp":80,"yr":"2002","descRu":"Самый тяжёлый известный элемент во Вселенной (атомный номер 118). Назван в честь академика Юрия Оганесяна.","descKz":"Әлемдегі белгілі ең ауыр химиялық элемент (№118). Юрий Оганесян құрметіне аталған.","descEn":"Heaviest element on the periodic table (atomic number 118), named after Yuri Oganessian.","appRu":"Вершина современной периодической системы Менделеева, завершает 7-й период.","appKz":"Заманауи Менделеев периодтық кестесінің 7-периодын аяқтайтын шыңы.","appEn":"Completes the 7th period of the periodic table; probes the limits of chemical elements."}];
+  </script>
+  <script>
+    /* Complete Application Logic */
+    (function() {
+      // Localization strings
+      const I18N = {
+        ru: {
+          appTitle: "Периодическая таблица Менделеева",
+          appSubtitle: "Интерактивная система 118 химических элементов",
+          table: "Таблица",
+          compare: "Сравнение",
+          trends: "Закономерности",
+          trainer: "Тренажёр",
+          quiz: "Викторина",
+          searchPlaceholder: "Поиск (название, символ, номер)...",
+          colorMode: "Цветовая схема",
+          colorCat: "Цвет: По категориям",
+          colorBlock: "Цвет: По блокам (s, p, d, f)",
+          colorState: "Цвет: По агрегатному состоянию",
+          colorPeriod: "Цвет: По периодам (1-7)",
+          reset: "Сброс",
+          compact: "Компактно",
+          print: "Печать",
+          categories: {
+            "alkali": "Щелочные металлы",
+            "alkaline-earth": "Щелочноземельные металлы",
+            "transition": "Переходные металлы",
+            "post-transition": "Постпереходные металлы",
+            "metalloid": "Металлоиды (полуметаллы)",
+            "nonmetal": "Неметаллы",
+            "halogen": "Галогены",
+            "noble-gas": "Благородные газы",
+            "lanthanide": "Лантаноиды",
+            "actinide": "Актиноиды"
+          },
+          states: {
+            "solid": "Твёрдое",
+            "liquid": "Жидкое",
+            "gas": "Газообразное",
+            "unknown": "Неизвестно"
+          },
+          blocks: {
+            "s": "s-блок",
+            "p": "p-блок",
+            "d": "d-блок",
+            "f": "f-блок"
+          },
+          unknown: "неизвестно",
+          prev: "Пред.",
+          next: "След.",
+          copy: "Копировать",
+          copied: "Скопировано!",
+          exportPng: "Скачать PNG",
+          inCompare: "В сравнение",
+          addedToCompare: "Добавлено!",
+          exportCsv: "Экспорт таблицы в CSV",
+          correct: "Верно:",
+          total: "Всего:",
+          accuracy: "Точность:",
+          nextTask: "Следующее задание ➔",
+          nextQ: "Следующий вопрос ➔",
+          restartQuiz: "Пройти викторину заново",
+          valenceElec: "Валентных электронов:",
+          discovery: "Год открытия:",
+          density: "Плотность:",
+          mp: "t плавления:",
+          bp: "t кипения:",
+          en: "Электроотрицательность:"
+        },
+        kz: {
+          appTitle: "Менделеевтің периодтық кестесі",
+          appSubtitle: "118 химиялық элементтің интерактивті жүйесі",
+          table: "Кесте",
+          compare: "Салыстыру",
+          trends: "Заңдылықтар",
+          trainer: "Тренажер",
+          quiz: "Викторина",
+          searchPlaceholder: "Іздеу (атауы, таңбасы, нөмірі)...",
+          colorMode: "Түс сұлбасы",
+          colorCat: "Түс: Санаттар бойынша",
+          colorBlock: "Түс: Блоктар бойынша (s, p, d, f)",
+          colorState: "Түс: Агрегаттық күй бойынша",
+          colorPeriod: "Түс: Периодтар бойынша (1-7)",
+          reset: "Қайтару",
+          compact: "Шағын",
+          print: "Басып шығару",
+          categories: {
+            "alkali": "Сілтілік металдар",
+            "alkaline-earth": "Сілтілік жер металдар",
+            "transition": "Өтпелі металдар",
+            "post-transition": "Постөтпелі металдар",
+            "metalloid": "Жартылай металдар (металлоидтар)",
+            "nonmetal": "Бейметалдар",
+            "halogen": "Галогендер",
+            "noble-gas": "Асыл газдар",
+            "lanthanide": "Лантаноидтар",
+            "actinide": "Актиноидтар"
+          },
+          states: {
+            "solid": "Қатты",
+            "liquid": "Сұйық",
+            "gas": "Газ тәрізді",
+            "unknown": "Белгісіз"
+          },
+          blocks: {
+            "s": "s-блогы",
+            "p": "p-блогы",
+            "d": "d-блогы",
+            "f": "f-блогы"
+          },
+          unknown: "белгісіз",
+          prev: "Алдыңғы",
+          next: "Келесі",
+          copy: "Көшіру",
+          copied: "Көшірілді!",
+          exportPng: "PNG жүктеу",
+          inCompare: "Салыстыруға",
+          addedToCompare: "Қосылды!",
+          exportCsv: "Кестені CSV жүктеу",
+          correct: "Дұрыс:",
+          total: "Барлығы:",
+          accuracy: "Дәлдік:",
+          nextTask: "Келесі тапсырма ➔",
+          nextQ: "Келесі сұрақ ➔",
+          restartQuiz: "Викторинаны қайта бастау",
+          valenceElec: "Валенттік электрондар:",
+          discovery: "Ашылған жылы:",
+          density: "Тығыздығы:",
+          mp: "Балқу t°:",
+          bp: "Қайнау t°:",
+          en: "Электротерістілік:"
+        },
+        en: {
+          appTitle: "Periodic Table of Elements",
+          appSubtitle: "Interactive system of all 118 chemical elements",
+          table: "Table",
+          compare: "Compare",
+          trends: "Periodic Trends",
+          trainer: "Trainer",
+          quiz: "Quiz",
+          searchPlaceholder: "Search (name, symbol, number)...",
+          colorMode: "Color Mode",
+          colorCat: "Color: By Category",
+          colorBlock: "Color: By Block (s, p, d, f)",
+          colorState: "Color: By State of Matter",
+          colorPeriod: "Color: By Period (1-7)",
+          reset: "Reset",
+          compact: "Compact",
+          print: "Print",
+          categories: {
+            "alkali": "Alkali metals",
+            "alkaline-earth": "Alkaline earth metals",
+            "transition": "Transition metals",
+            "post-transition": "Post-transition metals",
+            "metalloid": "Metalloids",
+            "nonmetal": "Reactive nonmetals",
+            "halogen": "Halogens",
+            "noble-gas": "Noble gases",
+            "lanthanide": "Lanthanides",
+            "actinide": "Actinides"
+          },
+          states: {
+            "solid": "Solid",
+            "liquid": "Liquid",
+            "gas": "Gas",
+            "unknown": "Unknown"
+          },
+          blocks: {
+            "s": "s-block",
+            "p": "p-block",
+            "d": "d-block",
+            "f": "f-block"
+          },
+          unknown: "unknown",
+          prev: "Prev",
+          next: "Next",
+          copy: "Copy",
+          copied: "Copied!",
+          exportPng: "Download PNG",
+          inCompare: "To Compare",
+          addedToCompare: "Added!",
+          exportCsv: "Export Table to CSV",
+          correct: "Correct:",
+          total: "Total:",
+          accuracy: "Accuracy:",
+          nextTask: "Next Task ➔",
+          nextQ: "Next Question ➔",
+          restartQuiz: "Restart Quiz",
+          valenceElec: "Valence electrons:",
+          discovery: "Discovered:",
+          density: "Density:",
+          mp: "Melting point:",
+          bp: "Boiling point:",
+          en: "Electronegativity:"
+        }
+      };
+
+      // App State
+      const state = {
+        lang: 'ru',
+        colorMode: 'category',
+        filterCategory: 'all',
+        filterState: 'all',
+        filterBlock: 'all',
+        searchQuery: '',
+        isCompact: false,
+        selectedElement: null,
+        compareElements: [1, 6, 8],
+        trainer: {
+          level: 'standard',
+          score: 0,
+          total: 0,
+          currentQuestion: null
+        },
+        quiz: {
+          currentIndex: 0,
+          score: 0,
+          answered: false,
+          userAnswers: []
+        }
+      };
+
+      // Storage Key
+      const STORAGE_KEY = 'ustazlab_periodic_table_v1';
+
+      // Load saved state
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.lang) state.lang = parsed.lang;
+          if (parsed.colorMode) state.colorMode = parsed.colorMode;
+          if (parsed.isCompact !== undefined) state.isCompact = parsed.isCompact;
+          if (parsed.trainer) state.trainer = Object.assign(state.trainer, parsed.trainer);
+        }
+      } catch (e) {
+        console.warn('Storage load failed', e);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            lang: state.lang,
+            colorMode: state.colorMode,
+            isCompact: state.isCompact,
+            trainer: { score: state.trainer.score, total: state.trainer.total, level: state.trainer.level }
+          }));
+        } catch (e) {}
+      }
+
+      // Helper to get element by atomic number
+      function getEl(num) {
+        return ELEMENTS_DATA[num - 1] || null;
+      }
+
+      // Helper for localized element name
+      function getName(el) {
+        if (!el) return '';
+        if (state.lang === 'kz') return el.nameKz;
+        if (state.lang === 'en') return el.nameEn;
+        return el.nameRu;
+      }
+
+      function getDesc(el) {
+        if (!el) return '';
+        if (state.lang === 'kz') return el.descKz;
+        if (state.lang === 'en') return el.descEn;
+        return el.descRu;
+      }
+
+      function getApp(el) {
+        if (!el) return '';
+        if (state.lang === 'kz') return el.appKz;
+        if (state.lang === 'en') return el.appEn;
+        return el.appRu;
+      }
+
+      // Color mapping
+      function getElementColor(el) {
+        if (state.colorMode === 'category') {
+          return `var(--cat-${el.cat})`;
+        } else if (state.colorMode === 'block') {
+          return `var(--blk-${el.blk})`;
+        } else if (state.colorMode === 'state') {
+          return `var(--st-${el.st})`;
+        } else if (state.colorMode === 'period') {
+          const periodColors = ['#f43f5e', '#f97316', '#eab308', '#10b981', '#06b6d4', '#6366f1', '#a855f7'];
+          return periodColors[el.per - 1] || '#64748b';
+        }
+        return 'var(--cat-transition)';
+      }
+
+      // Build Periodic Table Grid
+      const tableGrid = document.getElementById('tableGrid');
+      const tooltip = document.getElementById('tooltip');
+
+      function renderTable() {
+        tableGrid.innerHTML = '';
+        tableGrid.className = 'table-grid' + (state.isCompact ? ' compact' : '');
+
+        // 1. Column Headers (Groups 1 to 18)
+        const emptyCorner = document.createElement('div');
+        emptyCorner.className = 'grid-header';
+        tableGrid.appendChild(emptyCorner);
+
+        for (let g = 1; g <= 18; g++) {
+          const gh = document.createElement('div');
+          gh.className = 'grid-header group-header';
+          gh.textContent = g;
+          tableGrid.appendChild(gh);
+        }
+
+        // We map each grid row: Period 1 to 7
+        for (let p = 1; p <= 7; p++) {
+          // Period Header on the left
+          const ph = document.createElement('div');
+          ph.className = 'grid-header period-header';
+          ph.textContent = p;
+          tableGrid.appendChild(ph);
+
+          for (let g = 1; g <= 18; g++) {
+            // Check if there is an element at (p, g)
+            // Special handling for lanthanides & actinides placeholders at (6, 3) and (7, 3)
+            if (p === 6 && g === 3) {
+              const phCell = document.createElement('div');
+              phCell.className = 'f-block-placeholder';
+              phCell.innerHTML = '57-71<br>La-Lu';
+              phCell.title = 'Лантаноиды';
+              phCell.onclick = () => openElementModal(57);
+              tableGrid.appendChild(phCell);
+              continue;
+            }
+            if (p === 7 && g === 3) {
+              const phCell = document.createElement('div');
+              phCell.className = 'f-block-placeholder';
+              phCell.innerHTML = '89-103<br>Ac-Lr';
+              phCell.title = 'Актиноиды';
+              phCell.onclick = () => openElementModal(89);
+              tableGrid.appendChild(phCell);
+              continue;
+            }
+
+            const el = ELEMENTS_DATA.find(e => e.per === p && e.grp === g && e.grp !== null);
+            if (el) {
+              tableGrid.appendChild(createElementCell(el));
+            } else {
+              // Empty space
+              const empty = document.createElement('div');
+              tableGrid.appendChild(empty);
+            }
+          }
+        }
+
+        // Spacer between main table and F-block
+        const spacer = document.createElement('div');
+        spacer.className = 'grid-spacer';
+        tableGrid.appendChild(spacer);
+
+        // Lanthanides row
+        const lH = document.createElement('div');
+        lH.className = 'grid-header period-header';
+        lH.textContent = 'La*';
+        tableGrid.appendChild(lH);
+
+        // First 3 columns empty
+        for (let i = 0; i < 3; i++) {
+          tableGrid.appendChild(document.createElement('div'));
+        }
+        for (let num = 57; num <= 71; num++) {
+          tableGrid.appendChild(createElementCell(getEl(num)));
+        }
+
+        // Actinides row
+        const aH = document.createElement('div');
+        aH.className = 'grid-header period-header';
+        aH.textContent = 'Ac*';
+        tableGrid.appendChild(aH);
+
+        for (let i = 0; i < 3; i++) {
+          tableGrid.appendChild(document.createElement('div'));
+        }
+        for (let num = 89; num <= 103; num++) {
+          tableGrid.appendChild(createElementCell(getEl(num)));
+        }
+
+        applyFilters();
+        renderLegend();
+      }
+
+      // Create an individual element cell
+      function createElementCell(el) {
+        const cell = document.createElement('div');
+        cell.className = 'element-cell';
+        cell.id = 'cell-' + el.num;
+        cell.dataset.num = el.num;
+
+        const color = getElementColor(el);
+        cell.style.borderTop = `3px solid ${color}`;
+        cell.style.background = `linear-gradient(to bottom, #ffffff 50%, #f8fafc 100%)`;
+
+        cell.innerHTML = `
+          <div class="element-top-row">
+            <span class="element-num">${el.num}</span>
+            <span class="element-mass">${el.mass}</span>
+          </div>
+          <div class="element-symbol" style="color: ${color}">${el.sym}</div>
+          <div class="element-name">${getName(el)}</div>
+        `;
+
+        // Tooltip handlers
+        cell.addEventListener('mouseenter', (ev) => showTooltip(el, ev));
+        cell.addEventListener('mousemove', (ev) => moveTooltip(ev));
+        cell.addEventListener('mouseleave', hideTooltip);
+
+        // Click to open modal
+        cell.addEventListener('click', () => {
+          openElementModal(el.num);
+        });
+
+        return cell;
+      }
+
+      // Tooltip functions
+      function showTooltip(el, ev) {
+        const catName = I18N[state.lang].categories[el.cat] || el.cat;
+        const stateName = I18N[state.lang].states[el.st] || el.st;
+        tooltip.innerHTML = `
+          <div><span class="tt-sym">${el.sym}</span> <span class="tt-num">#${el.num}</span></div>
+          <div class="tt-name">${getName(el)} (${el.mass})</div>
+          <div class="tt-row"><strong>${catName}</strong></div>
+          <div class="tt-row">${el.cfg} · ${stateName}</div>
+        `;
+        tooltip.style.display = 'block';
+        moveTooltip(ev);
+      }
+
+      function moveTooltip(ev) {
+        const x = ev.clientX + 14;
+        const y = ev.clientY + 14;
+        tooltip.style.left = Math.min(x, window.innerWidth - 260) + 'px';
+        tooltip.style.top = Math.min(y, window.innerHeight - 100) + 'px';
+      }
+
+      function hideTooltip() {
+        tooltip.style.display = 'none';
+      }
+
+      // Filtering & Search
+      function applyFilters() {
+        const q = state.searchQuery.trim().toLowerCase();
+        const cat = state.filterCategory;
+        const st = state.filterState;
+        const blk = state.filterBlock;
+
+        ELEMENTS_DATA.forEach(el => {
+          const cell = document.getElementById('cell-' + el.num);
+          if (!cell) return;
+
+          let match = true;
+
+          // Search match
+          if (q) {
+            const numMatch = el.num.toString() === q;
+            const symMatch = el.sym.toLowerCase().includes(q);
+            const ruMatch = el.nameRu.toLowerCase().includes(q);
+            const kzMatch = el.nameKz.toLowerCase().includes(q);
+            const enMatch = el.nameEn.toLowerCase().includes(q);
+            if (!numMatch && !symMatch && !ruMatch && !kzMatch && !enMatch) {
+              match = false;
+            }
+          }
+
+          // Category match
+          if (cat !== 'all' && el.cat !== cat) match = false;
+          // State match
+          if (st !== 'all' && el.st !== st) match = false;
+          // Block match
+          if (blk !== 'all' && el.blk !== blk) match = false;
+
+          if (match) {
+            cell.classList.remove('dimmed');
+          } else {
+            cell.classList.add('dimmed');
+          }
+        });
+      }
+
+      // Render Dynamic Legend
+      const legendBar = document.getElementById('legendBar');
+      function renderLegend() {
+        legendBar.innerHTML = '';
+        const title = document.createElement('span');
+        title.className = 'legend-title';
+        title.textContent = I18N[state.lang].colorMode + ':';
+        legendBar.appendChild(title);
+
+        let items = [];
+        if (state.colorMode === 'category') {
+          items = Object.keys(I18N[state.lang].categories).map(k => ({
+            key: k,
+            name: I18N[state.lang].categories[k],
+            color: `var(--cat-${k})`,
+            count: ELEMENTS_DATA.filter(e => e.cat === k).length
+          }));
+        } else if (state.colorMode === 'block') {
+          items = Object.keys(I18N[state.lang].blocks).map(k => ({
+            key: k,
+            name: I18N[state.lang].blocks[k],
+            color: `var(--blk-${k})`,
+            count: ELEMENTS_DATA.filter(e => e.blk === k).length
+          }));
+        } else if (state.colorMode === 'state') {
+          items = Object.keys(I18N[state.lang].states).map(k => ({
+            key: k,
+            name: I18N[state.lang].states[k],
+            color: `var(--st-${k})`,
+            count: ELEMENTS_DATA.filter(e => e.st === k).length
+          }));
+        } else if (state.colorMode === 'period') {
+          const periodColors = ['#f43f5e', '#f97316', '#eab308', '#10b981', '#06b6d4', '#6366f1', '#a855f7'];
+          for (let p = 1; p <= 7; p++) {
+            items.push({
+              key: p,
+              name: (state.lang === 'ru' ? 'Период ' : state.lang === 'kz' ? 'Период ' : 'Period ') + p,
+              color: periodColors[p - 1],
+              count: ELEMENTS_DATA.filter(e => e.per === p).length
+            });
+          }
+        }
+
+        items.forEach(it => {
+          const pill = document.createElement('div');
+          pill.className = 'legend-item';
+          pill.innerHTML = `
+            <span class="legend-color-dot" style="background: ${it.color};"></span>
+            <span>${it.name} (${it.count})</span>
+          `;
+          pill.onclick = () => {
+            if (state.colorMode === 'category') {
+              document.getElementById('filterCategory').value = it.key;
+              state.filterCategory = it.key;
+              applyFilters();
+            } else if (state.colorMode === 'state') {
+              document.getElementById('filterState').value = it.key;
+              state.filterState = it.key;
+              applyFilters();
+            } else if (state.colorMode === 'block') {
+              document.getElementById('filterBlock').value = it.key;
+              state.filterBlock = it.key;
+              applyFilters();
+            }
+          };
+          legendBar.appendChild(pill);
+        });
+      }
+
+      // Modal Details
+      const modal = document.getElementById('elementModal');
+      const modalClose = document.getElementById('modalClose');
+      const modalHeader = document.getElementById('modalHeader');
+      const modalSymbolBox = document.getElementById('modalSymbolBox');
+      const modalSymbol = document.getElementById('modalSymbol');
+      const modalNumber = document.getElementById('modalNumber');
+      const modalName = document.getElementById('modalName');
+      const modalSubnames = document.getElementById('modalSubnames');
+
+      function openElementModal(num) {
+        const el = getEl(num);
+        if (!el) return;
+        state.selectedElement = el;
+
+        // Visual selection on table
+        document.querySelectorAll('.element-cell.selected').forEach(c => c.classList.remove('selected'));
+        const activeCell = document.getElementById('cell-' + el.num);
+        if (activeCell) activeCell.classList.add('selected');
+
+        const catColor = `var(--cat-${el.cat})`;
+        modalHeader.style.background = `linear-gradient(135deg, ${catColor}, #1e1b4b)`;
+        modalSymbol.textContent = el.sym;
+        modalNumber.textContent = '#' + el.num;
+        modalName.textContent = getName(el);
+
+        const subnames = `${el.nameRu} · ${el.nameKz} · ${el.nameEn} | ${el.mass} ${state.lang === 'en' ? 'u' : 'а.е.м.'}`;
+        modalSubnames.textContent = subnames;
+
+        // Properties
+        const catName = I18N[state.lang].categories[el.cat] || el.cat;
+        document.getElementById('modalPropCategory').textContent = catName;
+        
+        const posText = el.grp ? 
+          `${state.lang === 'ru' ? 'Период ' : state.lang === 'kz' ? 'Период ' : 'Period '}${el.per}, ${state.lang === 'ru' ? 'Группа ' : state.lang === 'kz' ? 'Топ ' : 'Group '}${el.grp}` :
+          `${state.lang === 'ru' ? 'Период ' : state.lang === 'kz' ? 'Период ' : 'Period '}${el.per} (${catName})`;
+        document.getElementById('modalPropPos').textContent = posText;
+
+        document.getElementById('modalPropBlock').textContent = (I18N[state.lang].blocks[el.blk] || el.blk) + ' (d-орбитали)';
+        document.getElementById('modalPropState').textContent = I18N[state.lang].states[el.st] || el.st;
+
+        document.getElementById('modalPropDensity').textContent = el.d || I18N[state.lang].unknown;
+        document.getElementById('modalPropMp').textContent = el.mp !== null ? `${el.mp} °C` : I18N[state.lang].unknown;
+        document.getElementById('modalPropBp').textContent = el.bp !== null ? `${el.bp} °C` : I18N[state.lang].unknown;
+        document.getElementById('modalPropEn').textContent = el.en !== null ? `${el.en}` : I18N[state.lang].unknown;
+
+        // Electron structure & Bohr diagram
+        document.getElementById('modalElectronCfg').textContent = el.cfg;
+        const shellsList = document.getElementById('modalShellsList');
+        shellsList.innerHTML = '';
+        const shellNames = ['K (1)', 'L (2)', 'M (3)', 'N (4)', 'O (5)', 'P (6)', 'Q (7)'];
+        el.shells.forEach((count, idx) => {
+          const badge = document.createElement('span');
+          badge.className = 'shell-badge';
+          badge.innerHTML = `<strong>${shellNames[idx] || (idx+1)}:</strong> ${count} e⁻`;
+          shellsList.appendChild(badge);
+        });
+
+        const valenceCount = el.shells[el.shells.length - 1];
+        document.getElementById('modalValenceInfo').textContent = `${I18N[state.lang].valenceElec} ${valenceCount}`;
+
+        renderBohrSvg(el);
+
+        // Descriptions
+        document.getElementById('modalDescription').textContent = getDesc(el);
+        document.getElementById('modalApplications').textContent = getApp(el);
+        document.getElementById('modalDiscovery').textContent = el.yr || I18N[state.lang].unknown;
+
+        modal.classList.add('open');
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+      }
+
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+        if (modal.classList.contains('open')) {
+          if (e.key === 'ArrowLeft' && state.selectedElement && state.selectedElement.num > 1) {
+            openElementModal(state.selectedElement.num - 1);
+          } else if (e.key === 'ArrowRight' && state.selectedElement && state.selectedElement.num < 118) {
+            openElementModal(state.selectedElement.num + 1);
+          }
+        }
+      });
+
+      document.getElementById('modalBtnPrev').addEventListener('click', () => {
+        if (state.selectedElement && state.selectedElement.num > 1) {
+          openElementModal(state.selectedElement.num - 1);
+        }
+      });
+      document.getElementById('modalBtnNext').addEventListener('click', () => {
+        if (state.selectedElement && state.selectedElement.num < 118) {
+          openElementModal(state.selectedElement.num + 1);
+        }
+      });
+
+      // Bohr Concentric Shells SVG Renderer
+      function renderBohrSvg(el) {
+        const container = document.getElementById('bohrVisualSvg');
+        const numShells = el.shells.length;
+        const maxRadius = 95;
+        const center = 110;
+        const step = maxRadius / (numShells + 0.6);
+
+        let svg = `<svg viewBox="0 0 220 220">
+          <defs>
+            <radialGradient id="nucleusGrad" cx="40%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#f43f5e" />
+              <stop offset="100%" stop-color="#881337" />
+            </radialGradient>
+          </defs>
+          <!-- Nucleus -->
+          <circle cx="${center}" cy="${center}" r="16" fill="url(#nucleusGrad)" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.2))" />
+          <text x="${center}" y="${center + 4}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">${el.sym}</text>
+        `;
+
+        // Render orbits and electrons
+        el.shells.forEach((count, sIdx) => {
+          const r = 24 + (sIdx + 1) * step;
+          svg += `<circle cx="${center}" cy="${center}" r="${r}" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2" opacity="0.8" />`;
+
+          // Place electrons evenly on this orbit
+          for (let i = 0; i < count; i++) {
+            const angle = (2 * Math.PI / count) * i - Math.PI / 2;
+            const ex = center + r * Math.cos(angle);
+            const ey = center + r * Math.sin(angle);
+            svg += `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="3" fill="#3b82f6" stroke="#ffffff" stroke-width="1" />`;
+          }
+        });
+
+        svg += `</svg>`;
+        container.innerHTML = svg;
+      }
+
+      // Export Element Card to PNG via HTML5 Canvas
+      document.getElementById('btnExportCardPng').addEventListener('click', () => {
+        const el = state.selectedElement;
+        if (!el) return;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 800;
+        canvas.height = 540;
+        const ctx = canvas.getContext('2d');
+
+        // Background
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Header banner
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, 140);
+        grad.addColorStop(0, '#1e1b4b');
+        grad.addColorStop(1, '#4338ca');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, 140);
+
+        // Logo
+        ctx.fillStyle = '#f72585';
+        ctx.fillRect(40, 30, 80, 26);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 14px sans-serif';
+        ctx.fillText('ҰСТАЗ ЛАБ', 48, 48);
+
+        // Symbol & number
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 44px sans-serif';
+        ctx.fillText(el.sym, 40, 115);
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillStyle = '#93c5fd';
+        ctx.fillText('#' + el.num, 130, 90);
+        ctx.font = '18px sans-serif';
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillText(getName(el) + ' (' + el.mass + ')', 130, 115);
+
+        // Card info
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 18px sans-serif';
+        ctx.fillText('Свойства элемента:', 40, 180);
+
+        ctx.font = '15px sans-serif';
+        ctx.fillStyle = '#334155';
+        const lines = [
+          `Категория: ${I18N[state.lang].categories[el.cat] || el.cat}`,
+          `Положение: Период ${el.per}, Группа ${el.grp || 'f-блок'}`,
+          `Электронная конфигурация: ${el.cfg}`,
+          `Распределение по оболочкам: ${el.shells.join(' - ')}`,
+          `Плотность: ${el.d || 'неизвестно'}`,
+          `Температура плавления: ${el.mp !== null ? el.mp + ' °C' : 'неизвестно'}`,
+          `Температура кипения: ${el.bp !== null ? el.bp + ' °C' : 'неизвестно'}`,
+          `Электроотрицательность: ${el.en !== null ? el.en : 'неизвестно'}`,
+          `Год открытия: ${el.yr || 'неизвестно'}`
+        ];
+
+        let y = 215;
+        lines.forEach(l => {
+          ctx.fillText('• ' + l, 40, y);
+          y += 26;
+        });
+
+        // Practical applications
+        ctx.fillStyle = '#1e1b4b';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.fillText('Применение:', 40, y + 10);
+        ctx.font = '14px sans-serif';
+        ctx.fillStyle = '#475569';
+        ctx.fillText(getApp(el).substring(0, 95) + '...', 40, y + 36);
+
+        // Download
+        const a = document.createElement('a');
+        a.download = `element_${el.num}_${el.sym}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      });
+
+      // Copy Element Info
+      document.getElementById('btnCopyElement').addEventListener('click', () => {
+        const el = state.selectedElement;
+        if (!el) return;
+        const text = `Химический элемент: ${getName(el)} (${el.sym}, #${el.num})
+Атомная масса: ${el.mass}
+Категория: ${I18N[state.lang].categories[el.cat] || el.cat}
+Период: ${el.per}, Группа: ${el.grp || 'f-блок'}
+Конфигурация: ${el.cfg}
+Оболочки: ${el.shells.join(', ')}
+Описание: ${getDesc(el)}
+Применение: ${getApp(el)}
+Ұстаз Лаб: ustazlab.kz`;
+        navigator.clipboard.writeText(text).then(() => {
+          const btn = document.getElementById('btnCopyElement');
+          const original = btn.innerHTML;
+          btn.innerHTML = '✅ ' + I18N[state.lang].copied;
+          setTimeout(() => btn.innerHTML = original, 2000);
+        });
+      });
+
+      // Print card
+      document.getElementById('btnPrintCard').addEventListener('click', () => {
+        window.print();
+      });
+
+      // Add to comparison from modal
+      document.getElementById('btnAddToCompare').addEventListener('click', () => {
+        const el = state.selectedElement;
+        if (!el) return;
+        if (!state.compareElements.includes(el.num)) {
+          if (state.compareElements.length >= 3) {
+            state.compareElements[2] = el.num;
+          } else {
+            state.compareElements.push(el.num);
+          }
+        }
+        updateCompareSelectors();
+        renderCompareTable();
+        const btn = document.getElementById('btnAddToCompare');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '✅ ' + I18N[state.lang].addedToCompare;
+        setTimeout(() => btn.innerHTML = orig, 1500);
+      });
+
+      // Comparison Tab Logic
+      const compareSelect1 = document.getElementById('compareSelect1');
+      const compareSelect2 = document.getElementById('compareSelect2');
+      const compareSelect3 = document.getElementById('compareSelect3');
+
+      function updateCompareSelectors() {
+        [compareSelect1, compareSelect2, compareSelect3].forEach((sel, idx) => {
+          sel.innerHTML = idx === 2 ? '<option value="0">-- Выберите 3-й элемент --</option>' : '';
+          ELEMENTS_DATA.forEach(el => {
+            const opt = document.createElement('option');
+            opt.value = el.num;
+            opt.textContent = `${el.num}. ${el.sym} — ${getName(el)}`;
+            if (state.compareElements[idx] === el.num) opt.selected = true;
+            sel.appendChild(opt);
+          });
+        });
+      }
+
+      function renderCompareTable() {
+        const nums = [
+          parseInt(compareSelect1.value, 10),
+          parseInt(compareSelect2.value, 10),
+          parseInt(compareSelect3.value, 10) || null
+        ].filter(n => n && n > 0);
+
+        const items = nums.map(n => getEl(n));
+        const table = document.getElementById('compareTable');
+        
+        let html = `<thead><tr><th>Свойство</th>`;
+        items.forEach(el => {
+          const color = getElementColor(el);
+          html += `<th style="border-top: 4px solid ${color};"><span style="font-size: 1.2rem; font-weight: 800; color:${color}">${el.sym}</span><br>${getName(el)} (#${el.num})</th>`;
+        });
+        html += `</tr></thead><tbody>`;
+
+        const rows = [
+          { label: 'Атомная масса', get: el => el.mass + ' а.е.м.' },
+          { label: 'Период', get: el => el.per },
+          { label: 'Группа', get: el => el.grp || 'f-блок' },
+          { label: 'Категория', get: el => I18N[state.lang].categories[el.cat] || el.cat },
+          { label: 'Электронный блок', get: el => el.blk + '-блок' },
+          { label: 'Агрегатное состояние', get: el => I18N[state.lang].states[el.st] || el.st },
+          { label: 'Электроотрицательность', get: el => el.en !== null ? el.en : I18N[state.lang].unknown },
+          { label: 'Плотность', get: el => el.d || I18N[state.lang].unknown },
+          { label: 'Температура плавления', get: el => el.mp !== null ? el.mp + ' °C' : I18N[state.lang].unknown },
+          { label: 'Температура кипения', get: el => el.bp !== null ? el.bp + ' °C' : I18N[state.lang].unknown },
+          { label: 'Электронная конфигурация', get: el => el.cfg },
+          { label: 'Валентные электроны', get: el => el.shells[el.shells.length - 1] }
+        ];
+
+        rows.forEach(r => {
+          html += `<tr><td><strong>${r.label}</strong></td>`;
+          const vals = items.map(el => r.get(el));
+          const allSame = vals.length > 1 && vals.every(v => v === vals[0] && v !== I18N[state.lang].unknown);
+          vals.forEach(v => {
+            html += `<td class="${allSame ? 'same-highlight' : ''}">${v}</td>`;
+          });
+          html += `</tr>`;
+        });
+
+        html += `</tbody>`;
+        table.innerHTML = html;
+
+        // Generate dynamic insight notes
+        const insights = document.getElementById('compareInsights');
+        let note = '';
+        if (items.length >= 2) {
+          const e1 = items[0], e2 = items[1];
+          if (e1.grp && e1.grp === e2.grp) {
+            note = `💡 <strong>Элементы одной группы (${e1.grp}):</strong> ${e1.sym} и ${e2.sym} обладают сходной конфигурацией внешнего электронного уровня (${e1.shells[e1.shells.length - 1]} валентных e⁻), поэтому проявляют похожие химические свойства. При этом радиус атома ${e2.num > e1.num ? e2.sym : e1.sym} больше, а его металлическая активность выше.`;
+          } else if (e1.per === e2.per) {
+            note = `💡 <strong>Элементы одного периода (${e1.per}):</strong> При переходе от ${e1.sym} к ${e2.sym} заряд ядра растёт, число электронных слоёв остаётся прежним, радиус атома закономерно сжимается, а электроотрицательность возрастает.`;
+          } else {
+            note = `💡 <strong>Сравнение:</strong> ${e1.sym} (${I18N[state.lang].categories[e1.cat]}) и ${e2.sym} (${I18N[state.lang].categories[e2.cat]}) относятся к разным химическим семействам, что определяет контраст в их физических свойствах и температурах фазовых переходов.`;
+          }
+        }
+        insights.innerHTML = note;
+      }
+
+      compareSelect1.addEventListener('change', () => { state.compareElements[0] = parseInt(compareSelect1.value, 10); renderCompareTable(); });
+      compareSelect2.addEventListener('change', () => { state.compareElements[1] = parseInt(compareSelect2.value, 10); renderCompareTable(); });
+      compareSelect3.addEventListener('change', () => { state.compareElements[2] = parseInt(compareSelect3.value, 10); renderCompareTable(); });
+
+      // Export CSV
+      document.getElementById('btnExportCompareCsv').addEventListener('click', () => {
+        const nums = [
+          parseInt(compareSelect1.value, 10),
+          parseInt(compareSelect2.value, 10),
+          parseInt(compareSelect3.value, 10) || null
+        ].filter(n => n && n > 0);
+        const items = nums.map(n => getEl(n));
+
+        let csv = 'Свойство,' + items.map(e => `"${getName(e)} (${e.sym})"`).join(',') + '\n';
+        const rows = [
+          { label: 'Номер', get: e => e.num },
+          { label: 'Масса', get: e => e.mass },
+          { label: 'Группа', get: e => e.grp || 'f-блок' },
+          { label: 'Период', get: e => e.per },
+          { label: 'Категория', get: e => I18N[state.lang].categories[e.cat] || e.cat },
+          { label: 'Конфигурация', get: e => e.cfg },
+          { label: 'Электроотрицательность', get: e => e.en || '' },
+          { label: 'Плотность', get: e => e.d || '' }
+        ];
+
+        rows.forEach(r => {
+          csv += `"${r.label}",` + items.map(e => `"${r.get(e)}"`).join(',') + '\n';
+        });
+
+        const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'elements_comparison.csv';
+        a.click();
+      });
+
+      // Trainer Generator
+      const trainerQuestionText = document.getElementById('trainerQuestionText');
+      const trainerOptions = document.getElementById('trainerOptions');
+      const trainerFeedback = document.getElementById('trainerFeedback');
+      const btnNextTrainer = document.getElementById('btnNextTrainer');
+
+      function generateTrainerTask() {
+        btnNextTrainer.style.display = 'none';
+        trainerFeedback.className = 'feedback-box';
+        trainerFeedback.textContent = '';
+        trainerOptions.innerHTML = '';
+
+        const level = document.getElementById('trainerLevel').value;
+        const targetEl = ELEMENTS_DATA[Math.floor(Math.random() * (level === 'basic' ? 20 : level === 'standard' ? 54 : 118))];
+
+        // 10 task types
+        const taskTypes = [
+          'num_to_sym', 'sym_to_name', 'name_to_sym', 'find_group', 'find_period',
+          'find_cat', 'cfg_to_sym', 'valence_count', 'highest_en', 'find_neighbor'
+        ];
+        const taskType = taskTypes[Math.floor(Math.random() * taskTypes.length)];
+
+        let qText = '';
+        let correctVal = '';
+        let distractors = [];
+        let explanation = '';
+
+        if (taskType === 'num_to_sym') {
+          qText = `Какой химический символ соответствует элементу с атомным номером ${targetEl.num}?`;
+          correctVal = targetEl.sym;
+          explanation = `Атомный номер ${targetEl.num} имеет ${getName(targetEl)} (${targetEl.sym}).`;
+          while (distractors.length < 3) {
+            const rand = ELEMENTS_DATA[Math.floor(Math.random() * 118)].sym;
+            if (rand !== correctVal && !distractors.includes(rand)) distractors.push(rand);
+          }
+        } else if (taskType === 'sym_to_name') {
+          qText = `Как называется элемент с химическим символом «${targetEl.sym}»?`;
+          correctVal = getName(targetEl);
+          explanation = `Символ «${targetEl.sym}» принадлежит элементу ${getName(targetEl)} (#${targetEl.num}).`;
+          while (distractors.length < 3) {
+            const rand = getName(ELEMENTS_DATA[Math.floor(Math.random() * 118)]);
+            if (rand !== correctVal && !distractors.includes(rand)) distractors.push(rand);
+          }
+        } else if (taskType === 'find_group') {
+          const elWithGrp = ELEMENTS_DATA.filter(e => e.grp !== null)[Math.floor(Math.random() * 80)];
+          qText = `В какой группе периодической системы находится ${getName(elWithGrp)} (${elWithGrp.sym})?`;
+          correctVal = `Группа ${elWithGrp.grp}`;
+          explanation = `${getName(elWithGrp)} находится в ${elWithGrp.grp}-й группе, ${elWithGrp.per}-м периоде.`;
+          const groups = [1, 2, 6, 7, 11, 14, 16, 17, 18].map(g => `Группа ${g}`);
+          distractors = groups.filter(g => g !== correctVal).slice(0, 3);
+        } else if (taskType === 'find_period') {
+          qText = `В каком периоде расположен элемент ${getName(targetEl)} (${targetEl.sym})?`;
+          correctVal = `Период ${targetEl.per}`;
+          explanation = `${getName(targetEl)} имеет ${targetEl.shells.length} заполняемых электронных слоёв, поэтому находится в ${targetEl.per}-м периоде.`;
+          const pers = [1, 2, 3, 4, 5, 6, 7].map(p => `Период ${p}`);
+          distractors = pers.filter(p => p !== correctVal).slice(0, 3);
+        } else if (taskType === 'find_cat') {
+          qText = `К какой категории веществ относится ${getName(targetEl)} (${targetEl.sym})?`;
+          correctVal = I18N[state.lang].categories[targetEl.cat] || targetEl.cat;
+          explanation = `${getName(targetEl)} относится к категории: ${correctVal}.`;
+          const cats = Object.values(I18N[state.lang].categories);
+          distractors = cats.filter(c => c !== correctVal).slice(0, 3);
+        } else if (taskType === 'cfg_to_sym') {
+          qText = `Какому элементу принадлежит электронная конфигурация ${targetEl.cfg}?`;
+          correctVal = targetEl.sym;
+          explanation = `Конфигурация ${targetEl.cfg} принадлежит элементу ${getName(targetEl)} (${targetEl.sym}, Z=${targetEl.num}).`;
+          while (distractors.length < 3) {
+            const rand = ELEMENTS_DATA[Math.floor(Math.random() * 118)].sym;
+            if (rand !== correctVal && !distractors.includes(rand)) distractors.push(rand);
+          }
+        } else if (taskType === 'valence_count') {
+          const valCount = targetEl.shells[targetEl.shells.length - 1];
+          qText = `Сколько электронов находится на внешнем электронном уровне атома ${getName(targetEl)} (${targetEl.sym})?`;
+          correctVal = valCount + ' e⁻';
+          explanation = `У атома ${getName(targetEl)} на внешнем уровне находится ${valCount} электронов (оболочки: ${targetEl.shells.join(', ')}).`;
+          const counts = [1, 2, 3, 4, 5, 6, 7, 8].map(c => c + ' e⁻');
+          distractors = counts.filter(c => c !== correctVal).slice(0, 3);
+        } else {
+          qText = `Какой символ имеет элемент с атомной массой около ${targetEl.mass} а.е.м.?`;
+          correctVal = targetEl.sym;
+          explanation = `Атомная масса ${targetEl.mass} соответствует элементу ${getName(targetEl)} (${targetEl.sym}).`;
+          while (distractors.length < 3) {
+            const rand = ELEMENTS_DATA[Math.floor(Math.random() * 118)].sym;
+            if (rand !== correctVal && !distractors.includes(rand)) distractors.push(rand);
+          }
+        }
+
+        trainerQuestionText.textContent = qText;
+        const allOpts = [correctVal, ...distractors].sort(() => Math.random() - 0.5);
+
+        allOpts.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-option';
+          btn.textContent = opt;
+          btn.onclick = () => {
+            const isCorrect = opt === correctVal;
+            state.trainer.total++;
+            if (isCorrect) state.trainer.score++;
+
+            document.getElementById('trainerScore').textContent = state.trainer.score;
+            document.getElementById('trainerTotal').textContent = state.trainer.total;
+            document.getElementById('trainerAccuracy').textContent = Math.round((state.trainer.score / state.trainer.total) * 100) + '%';
+            saveState();
+
+            // Disable options & reveal
+            document.querySelectorAll('#trainerOptions .quiz-option').forEach(b => {
+              b.style.pointerEvents = 'none';
+              if (b.textContent === correctVal) b.classList.add('correct');
+              else if (b.textContent === opt && !isCorrect) b.classList.add('wrong');
+            });
+
+            trainerFeedback.className = 'feedback-box show ' + (isCorrect ? 'correct' : 'wrong');
+            trainerFeedback.innerHTML = (isCorrect ? '✅ <strong>Верно!</strong> ' : '❌ <strong>Неверно!</strong> ') + explanation;
+            btnNextTrainer.style.display = 'inline-flex';
+          };
+          trainerOptions.appendChild(btn);
+        });
+      }
+
+      btnNextTrainer.addEventListener('click', generateTrainerTask);
+      document.getElementById('trainerLevel').addEventListener('change', generateTrainerTask);
+
+      // Quiz Questions (15 concept questions)
+      const QUIZ_QUESTIONS = [
+        {
+          q: "Какой химический элемент является самым лёгким и самым распространённым во Вселенной?",
+          opts: ["Гелий (He)", "Водород (H)", "Кислород (O)", "Углерод (C)"],
+          correct: 1,
+          exp: "Водород составляет около 75% массы всей видимой материи Вселенной."
+        },
+        {
+          q: "Сколько периодов и сколько групп содержит современная периодическая таблица Менделеева?",
+          opts: ["7 периодов и 18 групп", "8 периодов и 16 групп", "6 периодов и 8 групп", "7 периодов и 10 групп"],
+          correct: 0,
+          exp: "По стандарту IUPAC таблица содержит 7 периодов и 18 пронумерованных групп."
+        },
+        {
+          q: "Какой химический элемент обладает наибольшей электроотрицательностью по шкале Полинга?",
+          opts: ["Хлор (Cl)", "Кислород (O)", "Фтор (F)", "Азот (N)"],
+          correct: 2,
+          exp: "Фтор обладает максимальной электроотрицательностью 3.98."
+        },
+        {
+          q: "В каком металле при комнатной температуре наблюдается жидкое агрегатное состояние?",
+          opts: ["Галлий (Ga)", "Ртуть (Hg)", "Цезий (Cs)", "Франций (Fr)"],
+          correct: 1,
+          exp: "Ртуть (Hg) — единственный чистый металл, находящийся в жидком состоянии при комнатной температуре (температура плавления -38.8 °C)."
+        },
+        {
+          q: "Какое явление объясняет нестандартную электронную конфигурацию хрома [Ar] 3d⁵ 4s¹ и меди [Ar] 3d¹⁰ 4s¹?",
+          opts: ["Релятивистское сжатие", "«Провал» (проскок) электрона", "Изотопный сдвиг", "Эффект Зеемана"],
+          correct: 1,
+          exp: "Переход электрона с 4s- на 3d-подуровень энергетически выгоден, так как наполовину (d⁵) или полностью (d¹⁰) заполненный d-подуровень обладает повышенной устойчивостью."
+        },
+        {
+          q: "Как изменяется атомный радиус элементов в периоде слева направо?",
+          opts: ["Увеличивается", "Уменьшается", "Не изменяется", "Сначала растёт, затем падает"],
+          correct: 1,
+          exp: "В пределах периода растёт положительный заряд ядра при том же числе энергетических слоёв, что приводит к большему притяжению электронов и сжатию радиуса."
+        },
+        {
+          q: "Какой благородный газ завершает седьмой период таблицы Менделеева под номером 118?",
+          opts: ["Радон (Rn)", "Оганесон (Og)", "Теннессин (Ts)", "Ливерморий (Lv)"],
+          correct: 1,
+          exp: "Элемент №118 Оганесон (Og) назван в честь академика Юрия Оганесяна и завершает 7-й период."
+        },
+        {
+          q: "В каком блоке периодической системы расположены лантаноиды и актиноиды?",
+          opts: ["s-блок", "p-блок", "d-блок", "f-блок"],
+          correct: 3,
+          exp: "Семейства лантаноидов и актиноидов относятся к f-элементам, у которых заполняются глубокие 4f- и 5f-подуровни."
+        },
+        {
+          q: "Какой химический элемент образует простые вещества алмаз, графит и графен?",
+          opts: ["Кремний", "Углерод", "Бор", "Сера"],
+          correct: 1,
+          exp: "Алмаз, графит, фуллерены и графен являются аллотропными модификациями углерода (C)."
+        },
+        {
+          q: "Какой неметалл является единственной жидкостью при стандартных условиях (красно-бурая жидкость)?",
+          opts: ["Ртуть", "Бром", "Фосфор", "Йод"],
+          correct: 1,
+          exp: "Бром (Br) — единственный неметалл, находящийся в жидком агрегатном состоянии при н.у."
+        },
+        {
+          q: "Какая группа элементов традиционно называется «галогенами»?",
+          opts: ["1 группа", "2 группа", "17 группа", "18 группа"],
+          correct: 2,
+          exp: "Элементы 17 группы (F, Cl, Br, I, At, Ts) называются галогенами («рождающими соли»)."
+        },
+        {
+          q: "Что показывает порядковый (атомный) номер химического элемента в периодической системе?",
+          opts: ["Число нейтронов в ядре", "Число протонов в ядре атома", "Относительную атомную массу", "Число изотопов"],
+          correct: 1,
+          exp: "Закон Мозли доказал, что атомный номер элемента строго равен числу протонов в его ядре (и числу электронов нейтрального атома)."
+        },
+        {
+          q: "Какой металл обладает наивысшей температурой плавления среди всех металлов (3422 °C)?",
+          opts: ["Титан", "Осмий", "Вольфрам", "Тантал"],
+          correct: 2,
+          exp: "Вольфрам (W) имеет самую высокую температуру плавления (3422 °C), поэтому применяется в нитях накаливания ламп."
+        },
+        {
+          q: "Какое простое вещество обладает наибольшей плотностью в природе (22.59 г/см³)?",
+          opts: ["Свинец", "Золото", "Платина", "Осмий"],
+          correct: 3,
+          exp: "Осмий (Os) имеет плотность 22.59 г/см³, являясь самым плотным веществом в природе (чуть опережая иридий 22.56 г/см³)."
+        },
+        {
+          q: "В честь какой страны назван элемент германий (Ge)?",
+          opts: ["Греция", "Германия", "Грузия", "Гвинея"],
+          correct: 1,
+          exp: "Элемент германий (Ge) открыт Клеменсом Винклером в 1886 году и назван в честь его родины — Германии."
+        }
+      ];
+
+      function renderQuizQuestion() {
+        const qData = QUIZ_QUESTIONS[state.quiz.currentIndex];
+        document.getElementById('quizProgress').textContent = `${state.lang === 'ru' ? 'Вопрос ' : state.lang === 'kz' ? 'Сұрақ ' : 'Question '} ${state.quiz.currentIndex + 1} / ${QUIZ_QUESTIONS.length}`;
+        document.getElementById('quizQuestionText').textContent = qData.q;
+        
+        const optsContainer = document.getElementById('quizOptions');
+        const feedback = document.getElementById('quizFeedback');
+        const nextBtn = document.getElementById('btnNextQuiz');
+
+        optsContainer.innerHTML = '';
+        feedback.className = 'feedback-box';
+        feedback.textContent = '';
+        nextBtn.style.display = 'none';
+
+        qData.opts.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-option';
+          btn.textContent = optText;
+          btn.onclick = () => {
+            const isCorrect = idx === qData.correct;
+            if (isCorrect) state.quiz.score++;
+
+            document.querySelectorAll('#quizOptions .quiz-option').forEach((b, bIdx) => {
+              b.style.pointerEvents = 'none';
+              if (bIdx === qData.correct) b.classList.add('correct');
+              else if (bIdx === idx && !isCorrect) b.classList.add('wrong');
+            });
+
+            feedback.className = 'feedback-box show ' + (isCorrect ? 'correct' : 'wrong');
+            feedback.innerHTML = (isCorrect ? '✅ <strong>Верно!</strong> ' : '❌ <strong>Неверно!</strong> ') + qData.exp;
+
+            if (state.quiz.currentIndex < QUIZ_QUESTIONS.length - 1) {
+              nextBtn.style.display = 'inline-flex';
+            } else {
+              // Finish quiz
+              setTimeout(showQuizResults, 1200);
+            }
+          };
+          optsContainer.appendChild(btn);
+        });
+      }
+
+      function showQuizResults() {
+        document.getElementById('quizContainer').style.display = 'none';
+        const resScreen = document.getElementById('quizResultScreen');
+        resScreen.style.display = 'block';
+
+        const total = QUIZ_QUESTIONS.length;
+        const score = state.quiz.score;
+        const pct = Math.round((score / total) * 100);
+
+        const title = document.getElementById('quizResultTitle');
+        const scoreText = document.getElementById('quizResultScore');
+        const emoji = document.getElementById('quizResultEmoji');
+
+        if (pct >= 85) {
+          emoji.textContent = '🏆';
+          title.textContent = 'Превосходное знание химии!';
+        } else if (pct >= 60) {
+          emoji.textContent = '👍';
+          title.textContent = 'Хороший результат!';
+        } else {
+          emoji.textContent = '📚';
+          title.textContent = 'Рекомендуем повторить материал!';
+        }
+
+        scoreText.textContent = `Правильных ответов: ${score} из ${total} (${pct}%)`;
+      }
+
+      document.getElementById('btnNextQuiz').addEventListener('click', () => {
+        state.quiz.currentIndex++;
+        renderQuizQuestion();
+      });
+
+      document.getElementById('btnRestartQuiz').addEventListener('click', () => {
+        state.quiz.currentIndex = 0;
+        state.quiz.score = 0;
+        document.getElementById('quizContainer').style.display = 'block';
+        document.getElementById('quizResultScreen').style.display = 'none';
+        renderQuizQuestion();
+      });
+
+      // Tab switching
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          const target = btn.dataset.tab;
+          const pane = document.getElementById(target);
+          if (pane) pane.classList.add('active');
+
+          if (target === 'tab-compare') {
+            updateCompareSelectors();
+            renderCompareTable();
+          } else if (target === 'tab-trainer') {
+            generateTrainerTask();
+          } else if (target === 'tab-quiz') {
+            renderQuizQuestion();
+          }
+        });
+      });
+
+      // Filter & Control event listeners
+      const searchInput = document.getElementById('searchInput');
+      const searchClear = document.getElementById('searchClear');
+
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        searchClear.classList.toggle('visible', !!state.searchQuery);
+        applyFilters();
+      });
+
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        state.searchQuery = '';
+        searchClear.classList.remove('visible');
+        applyFilters();
+        searchInput.focus();
+      });
+
+      document.getElementById('colorModeSelect').addEventListener('change', (e) => {
+        state.colorMode = e.target.value;
+        saveState();
+        renderTable();
+      });
+
+      document.getElementById('filterCategory').addEventListener('change', (e) => {
+        state.filterCategory = e.target.value;
+        applyFilters();
+      });
+
+      document.getElementById('filterState').addEventListener('change', (e) => {
+        state.filterState = e.target.value;
+        applyFilters();
+      });
+
+      document.getElementById('filterBlock').addEventListener('change', (e) => {
+        state.filterBlock = e.target.value;
+        applyFilters();
+      });
+
+      document.getElementById('btnResetFilters').addEventListener('click', () => {
+        searchInput.value = '';
+        searchClear.classList.remove('visible');
+        state.searchQuery = '';
+        state.filterCategory = 'all';
+        state.filterState = 'all';
+        state.filterBlock = 'all';
+        document.getElementById('filterCategory').value = 'all';
+        document.getElementById('filterState').value = 'all';
+        document.getElementById('filterBlock').value = 'all';
+        applyFilters();
+      });
+
+      document.getElementById('btnToggleCompact').addEventListener('click', () => {
+        state.isCompact = !state.isCompact;
+        saveState();
+        renderTable();
+      });
+
+      document.getElementById('btnPrintTable').addEventListener('click', () => {
+        window.print();
+      });
+
+      // Language switcher
+      function updateLanguage(newLang) {
+        state.lang = newLang;
+        saveState();
+
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.lang === newLang);
+        });
+
+        // Update header & tabs
+        document.getElementById('txt-app-title').textContent = I18N[newLang].appTitle;
+        document.getElementById('txt-app-subtitle').textContent = I18N[newLang].appSubtitle;
+        document.getElementById('tab-title-table').textContent = I18N[newLang].table;
+        document.getElementById('tab-title-compare').textContent = I18N[newLang].compare;
+        document.getElementById('tab-title-trends').textContent = I18N[newLang].trends;
+        document.getElementById('tab-title-trainer').textContent = I18N[newLang].trainer;
+        document.getElementById('tab-title-quiz').textContent = I18N[newLang].quiz;
+
+        document.getElementById('searchInput').placeholder = I18N[newLang].searchPlaceholder;
+        document.getElementById('txt-reset').textContent = I18N[newLang].reset;
+        document.getElementById('txt-compact-toggle').textContent = I18N[newLang].compact;
+        document.getElementById('txt-print-table').textContent = I18N[newLang].print;
+
+        renderTable();
+        if (state.selectedElement) {
+          openElementModal(state.selectedElement.num);
+        }
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          updateLanguage(btn.dataset.lang);
+        });
+      });
+
+      // Initial Render
+      updateLanguage(state.lang);
+
+    })();
+  </script>
+</body>
+</html>

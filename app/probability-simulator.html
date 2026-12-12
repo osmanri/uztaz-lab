@@ -1,0 +1,2987 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Симулятор вероятности онлайн | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивный симулятор теории вероятностей для 7–11 классов: наглядные случайные эксперименты, монета, кости, шары, колесо, закон больших чисел и тренажёр.">
+  <meta name="keywords" content="симулятор вероятности онлайн, теория вероятностей, закон больших чисел, бросок монеты, игральные кости, цветные шары, колесо вероятностей, ықтималдық симуляторы">
+  <link rel="canonical" href="https://ustazlab.kz/app/probability-simulator.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Симулятор вероятности: Интерактивная лаборатория | Ұстаз Лаб">
+  <meta property="og:description" content="Наглядные эксперименты по теории вероятностей: монета, кубики, шары, закон больших чисел и тренажёр задач.">
+  <meta property="og:url" content="https://ustazlab.kz/app/probability-simulator.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_probability-simulator.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Симулятор вероятности | Ұстаз Лаб">
+  <meta name="twitter:description" content="Интерактивные эксперименты, закон больших чисел и практический тренажёр.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_probability-simulator.jpg">
+
+  <!-- Schema.org WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Симулятор вероятности: Интерактивная лаборатория",
+    "url": "https://ustazlab.kz/app/probability-simulator.html",
+    "description": "Интерактивное образовательное веб-приложение для изучения теории вероятностей на основе наглядных случайных экспериментов и закона больших чисел.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KZT"
+    },
+    "creator": {
+      "@type": "EducationalOrganization",
+      "name": "Ұстаз Лаб",
+      "url": "https://ustazlab.kz/"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-probability-simulator.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-btn: linear-gradient(44.2deg, #9C00AE 0%, #5800D4 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #870097 0%, #4d00b0 62%, #0e00be 100%);
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --color-text: #0f172a;
+      --color-muted: #64748b;
+      --color-bg: #f8fafc;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(99, 0, 202, 0.08);
+      --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.08);
+
+      --color-red: #ef4444;
+      --color-blue: #3b82f6;
+      --color-green: #10b981;
+      --color-yellow: #f59e0b;
+      --color-purple: #8b5cf6;
+      --color-orange: #f97316;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    main { flex: 1; }
+
+    /* Шапка сайта */
+    .app-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .header-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .app-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(156, 0, 174, 0.08);
+      color: var(--brand-purple);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .app-title-gradient {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* Языковой переключатель */
+    .lang-btn-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      border-radius: 20px;
+      padding: 3px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Навигация по разделам */
+    .modes-navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .modes-nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nav-pills-custom {
+      display: flex;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills-custom .nav-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--color-muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .nav-pills-custom .nav-link-btn:hover {
+      color: var(--brand-purple);
+    }
+
+    .nav-pills-custom .nav-link-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 6px rgba(99, 0, 202, 0.12);
+    }
+
+    .action-tools-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Кнопки */
+    .btn-lu-primary {
+      background: var(--brand-gradient-btn);
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-lu-primary:hover {
+      background: var(--brand-gradient-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(99, 0, 202, 0.25);
+    }
+
+    .btn-lu-outline {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .btn-lu-outline:hover {
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+      background: rgba(156, 0, 174, 0.04);
+    }
+
+    .btn-lu-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .btn-lu-danger {
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+
+    .btn-lu-danger:hover {
+      background: #fef2f2;
+      border-color: #dc2626;
+      color: #b91c1c;
+    }
+
+    /* Контейнер контента */
+    .content-container {
+      max-width: 1240px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Карточки Ұстаз Лаб */
+    .lu-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-sm);
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .lu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lu-card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Статистические плашки */
+    .stat-badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-pill {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .stat-pill:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .stat-pill-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .stat-pill-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .stat-pill-sub {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    /* Блок управления бросками */
+    .trials-control-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .trials-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .trial-count-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .trial-count-btn:hover, .trial-count-btn.active {
+      background: rgba(156, 0, 174, 0.08);
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+    }
+
+    /* Интерактивная монета */
+    .coin-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      background: radial-gradient(circle, #f1f5f9 0%, #e2e8f0 100%);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      position: relative;
+      perspective: 1000px;
+      overflow: hidden;
+    }
+
+    .coin-3d {
+      width: 130px;
+      height: 130px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+    }
+
+    .coin-3d.flipping {
+      animation: coinFlipAnim 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes coinFlipAnim {
+      0% { transform: translateY(0) rotateY(0deg) scale(1); }
+      50% { transform: translateY(-70px) rotateY(900deg) scale(1.15); }
+      100% { transform: translateY(0) rotateY(1800deg) scale(1); }
+    }
+
+    .coin-side {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      backface-visibility: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2), inset 0 2px 4px rgba(255, 255, 255, 0.6), inset 0 -4px 8px rgba(0, 0, 0, 0.3);
+      border: 4px solid #fef08a;
+      user-select: none;
+    }
+
+    .coin-heads {
+      background: linear-gradient(135deg, #facc15 0%, #eab308 50%, #ca8a04 100%);
+      color: #713f12;
+    }
+
+    .coin-tails {
+      background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 50%, #94a3b8 100%);
+      border-color: #f1f5f9;
+      color: #334155;
+      transform: rotateY(180deg);
+    }
+
+    .coin-symbol {
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .coin-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+
+    /* История бросков */
+    .history-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 80px;
+      overflow-y: auto;
+      padding: 4px 0;
+    }
+
+    .history-chip {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chip-heads { background: #fef08a; color: #854d0e; border: 1px solid #facc15; }
+    .chip-tails { background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
+
+    /* Игральные кости */
+    .dice-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      min-height: 180px;
+      background: radial-gradient(circle, #f8fafc 0%, #e2e8f0 100%);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .die-face {
+      width: 80px;
+      height: 80px;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1), inset 0 -3px 0 #cbd5e1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 10px;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .die-face.rolling {
+      animation: dieShake 0.4s ease-in-out;
+    }
+
+    @keyframes dieShake {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-15deg) scale(1.1); }
+      50% { transform: rotate(15deg) scale(0.9); }
+      75% { transform: rotate(-8deg) scale(1.05); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .die-pip {
+      width: 12px;
+      height: 12px;
+      background: #0f172a;
+      border-radius: 50%;
+      margin: auto;
+      visibility: hidden;
+    }
+
+    .die-pip.active {
+      visibility: visible;
+    }
+
+    /* Таблица сравнения результатов */
+    .prob-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .prob-table th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .prob-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1e293b;
+    }
+
+    .prob-table tr:hover td {
+      background: #f8fafc;
+    }
+
+    /* Полоса прогресса вероятности */
+    .prob-bar-container {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .prob-bar-track {
+      background: #e2e8f0;
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .prob-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    /* Виртуальный мешок с шарами */
+    .urn-container {
+      background: radial-gradient(circle, #f8fafc 0%, #e2e8f0 100%);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      min-height: 240px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .urn-sack {
+      width: 220px;
+      height: 170px;
+      background: #e0e7ff;
+      border: 3px solid #818cf8;
+      border-radius: 20px 20px 60px 60px;
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.2);
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 8px;
+      overflow-y: auto;
+      max-height: 170px;
+      position: relative;
+    }
+
+    .ball-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+      transition: all 0.2s ease;
+    }
+
+    .drawn-ball-display {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .drawn-ball-large {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2), inset 0 3px 6px rgba(255,255,255,0.7);
+      animation: popBall 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popBall {
+      0% { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Колесо вероятностей */
+    .wheel-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 20px 0;
+    }
+
+    .wheel-pointer {
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 26px solid #dc2626;
+      position: absolute;
+      top: 10px;
+      z-index: 10;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    canvas.wheel-canvas {
+      border-radius: 50%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    /* График закона больших чисел */
+    .canvas-chart-container {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .canvas-chart {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Стили тестов и викторины */
+    .quiz-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-question-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quiz-option-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      border-color: var(--brand-purple);
+      background: rgba(156, 0, 174, 0.04);
+    }
+
+    .quiz-option-btn.correct {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+      color: #15803d !important;
+    }
+
+    .quiz-option-btn.wrong {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #b91c1c !important;
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.success {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    .quiz-feedback.error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container,
+      .app-footer > div {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 8px !important;
+      }
+    }
+
+    /* Печать */
+    @media print {
+      .modes-navbar, .action-tools-group, .trials-control-box, .btn-lu-primary, .btn-lu-outline, .lang-btn-group {
+        display: none !important;
+      }
+      body { background: #ffffff; font-size: 11pt; }
+      .lu-card { box-shadow: none; border: 1px solid #999; page-break-inside: avoid; }
+      .tab-section { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="app-header">
+    <div class="header-container">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span class="app-brand-badge">Ұстаз Лаб • ustazlab.kz</span>
+        <h1 style="font-size: 1.35rem; margin: 0;" class="app-title-gradient" id="uiAppTitle">Симулятор вероятности</h1>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="lang-btn-group">
+          <button class="lang-btn active" data-lang="ru" onclick="app.setLanguage('ru')">RU</button>
+          <button class="lang-btn" data-lang="kz" onclick="app.setLanguage('kz')">KZ</button>
+          <button class="lang-btn" data-lang="en" onclick="app.setLanguage('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Навигация по вкладкам -->
+  <nav class="modes-navbar">
+    <div class="modes-nav-container">
+      <div class="nav-pills-custom">
+        <button class="nav-link-btn active" data-tab="theory" onclick="app.switchTab('theory')">
+          <span>📖</span> <span id="tabTheoryTitle">Изучение</span>
+        </button>
+        <button class="nav-link-btn" data-tab="coin" onclick="app.switchTab('coin')">
+          <i class="fas fa-coins" style="color: #ca8a04;"></i> <span id="tabCoinTitle">Монета</span>
+        </button>
+        <button class="nav-link-btn" data-tab="dice" onclick="app.switchTab('dice')">
+          <span>🎲</span> <span id="tabDiceTitle">Кости</span>
+        </button>
+        <button class="nav-link-btn" data-tab="urn" onclick="app.switchTab('urn')">
+          <span>🎱</span> <span id="tabUrnTitle">Цветные шары</span>
+        </button>
+        <button class="nav-link-btn" data-tab="wheel" onclick="app.switchTab('wheel')">
+          <span>🎡</span> <span id="tabWheelTitle">Колесо</span>
+        </button>
+        <button class="nav-link-btn" data-tab="custom" onclick="app.switchTab('custom')">
+          <span>⚙️</span> <span id="tabCustomTitle">Конструктор</span>
+        </button>
+        <button class="nav-link-btn" data-tab="lln" onclick="app.switchTab('lln')">
+          <span>📈</span> <span id="tabLlnTitle">Закон больших чисел</span>
+        </button>
+        <button class="nav-link-btn" data-tab="quiz" onclick="app.switchTab('quiz')">
+          <span>🎯</span> <span id="tabQuizTitle">Тренажёр и тест</span>
+        </button>
+      </div>
+
+      <div class="action-tools-group">
+        <button class="btn-lu-outline" onclick="app.copySummaryToClipboard()" title="Копировать сводку">
+          📋 <span id="btnCopyLabel">Копировать</span>
+        </button>
+        <button class="btn-lu-outline" onclick="app.exportCSV()" title="Экспорт в CSV">
+          📊 <span>CSV</span>
+        </button>
+        <button class="btn-lu-outline" onclick="app.exportPNG()" title="Экспорт графиков в PNG">
+          🖼️ <span>PNG</span>
+        </button>
+        <button class="btn-lu-outline" onclick="window.print()" title="Печать листа А4">
+          🖨️ <span id="btnPrintLabel">Печать</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Основное содержимое -->
+  <main class="content-container">
+
+    <!-- 1. ИЗУЧЕНИЕ ТЕОРИИ -->
+    <section id="tab-theory" class="tab-section active">
+      <div class="lu-card">
+        <div class="lu-card-header">
+          <h2 class="lu-card-title">📚 <span id="theoryHeading">Основы теории вероятностей</span></h2>
+        </div>
+        <div class="theory-body" style="line-height: 1.6; color: #334155;">
+          <p id="theoryP1">
+            <strong>Случайный эксперимент (опыт)</strong> — это действие или наблюдение, результат которого невозможно предсказать заранее с абсолютной точностью, но которое можно повторять многократно в одинаковых условиях.
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0;">
+            <div style="background: #f1f5f9; padding: 14px; border-radius: 12px; border-left: 4px solid #10b981;">
+              <h4 style="margin: 0 0 6px; color: #0f172a;" id="eventCertainTitle">Достоверное событие</h4>
+              <p style="margin: 0; font-size: 0.9rem;" id="eventCertainDesc">Обязательно произойдёт в опыте (P = 1 или 100%). Пример: выпадение числа от 1 до 6 на стандартном кубике.</p>
+            </div>
+            <div style="background: #f1f5f9; padding: 14px; border-radius: 12px; border-left: 4px solid #ef4444;">
+              <h4 style="margin: 0 0 6px; color: #0f172a;" id="eventImpossibleTitle">Невозможное событие</h4>
+              <p style="margin: 0; font-size: 0.9rem;" id="eventImpossibleDesc">Не может произойти ни при каких условиях (P = 0). Пример: выпадение числа 7 на обычном кубике.</p>
+            </div>
+            <div style="background: #f1f5f9; padding: 14px; border-radius: 12px; border-left: 4px solid #6300CA;">
+              <h4 style="margin: 0 0 6px; color: #0f172a;" id="eventRandomTitle">Случайное событие</h4>
+              <p style="margin: 0; font-size: 0.9rem;" id="eventRandomDesc">Может произойти, а может и не произойти (0 &lt; P &lt; 1). Пример: выпадение орла при броске монеты.</p>
+            </div>
+          </div>
+
+          <div style="background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 14px; padding: 18px; margin: 20px 0;">
+            <h3 style="margin-top: 0; color: var(--brand-purple);" id="classicDefTitle">Классическое определение вероятности</h3>
+            <div style="font-size: 1.4rem; font-weight: 800; text-align: center; margin: 12px 0; color: #581c87;">
+              P(A) = m / n
+            </div>
+            <p style="margin-bottom: 0; font-size: 0.95rem;" id="classicDefDesc">
+              Где <strong>m</strong> — число благоприятных исходов для события A, а <strong>n</strong> — общее число всех равновозможных элементарных исходов испытания.
+            </p>
+          </div>
+
+          <h3 id="theoVsExpTitle" style="color: #0f172a; margin-top: 24px;">Теоретическая вероятность против экспериментальной частоты</h3>
+          <p id="theoVsExpP1">
+            <strong>Теоретическая вероятность</strong> рассчитывается строго математически до проведения испытания (например, у правильной монеты P(орёл) = 1/2 = 50%).<br>
+            <strong>Экспериментальная относительная частота</strong> рассчитывается по факту завершённых испытаний: <code>W(A) = m_фактич / N_всего</code>.
+          </p>
+          <div style="background: #fefce8; border-left: 4px solid #facc15; padding: 12px 16px; border-radius: 8px; font-size: 0.9rem; color: #713f12;" id="theoryWarning">
+            ⚠️ <em>Важно:</em> В единичных экспериментах частота может значительно отклоняться от теории (например, из 4 бросков орёл может выпасть 4 раза, давая 100%). Однако по <strong>Закону больших чисел</strong> при увеличении числа испытаний (N &rarr; &infin;) относительная частота стабилизируется около теоретической вероятности!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ЭКСПЕРИМЕНТ: МОНЕТА -->
+    <section id="tab-coin" class="tab-section">
+      <div class="grid-2col">
+        <!-- Левая колонка: Интерактивная монета и кнопки -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title"><i class="fas fa-coins" style="color: #ca8a04; margin-right: 6px;"></i><span id="coinCardTitle">Подбрасывание монеты</span></h2>
+            <button class="btn-lu-outline btn-lu-sm btn-lu-danger" onclick="app.resetCoin()">Сбросить</button>
+          </div>
+
+          <div class="coin-stage">
+            <div id="coinElement" class="coin-3d" onclick="app.flipCoinSingle()">
+              <div class="coin-side coin-heads">
+                <div class="coin-symbol">🦅</div>
+                <div class="coin-label" id="coinHeadsLabel">Орёл</div>
+              </div>
+              <div class="coin-side coin-tails">
+                <div class="coin-symbol">1</div>
+                <div class="coin-label" id="coinTailsLabel">Решка</div>
+              </div>
+            </div>
+            <div style="margin-top: 18px; font-weight: 600; color: #64748b; font-size: 0.85rem;" id="coinClickHint">Нажмите на монету для одиночного броска</div>
+          </div>
+
+          <div class="trials-control-box" style="margin-top: 20px;">
+            <div style="font-weight: 700; font-size: 0.9rem; color: #1e293b;" id="coinSeriesTitle">Массовая серия испытаний:</div>
+            <div class="trials-btn-row">
+              <button class="btn-lu-primary" onclick="app.flipCoinSingle()">Бросить 1 раз</button>
+              <button class="trial-count-btn" onclick="app.flipCoinBatch(10)">+10</button>
+              <button class="trial-count-btn" onclick="app.flipCoinBatch(50)">+50</button>
+              <button class="trial-count-btn" onclick="app.flipCoinBatch(100)">+100</button>
+              <button class="trial-count-btn" onclick="app.flipCoinBatch(500)">+500</button>
+              <button class="trial-count-btn" onclick="app.flipCoinBatch(1000)">+1 000</button>
+              <button class="trial-count-btn" onclick="app.flipCoinBatch(10000)">+10 000</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-weight: 700; font-size: 0.85rem; color: #475569; margin-bottom: 6px;" id="coinHistoryTitle">История последних 20 бросков:</div>
+            <div id="coinHistoryContainer" class="history-chips"></div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Статистика и диаграмма -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">📊 <span id="coinStatsTitle">Статистика распределения</span></h2>
+            <span style="font-size: 0.85rem; color: #64748b;" id="coinTotalTrialsLabel">Испытаний: <strong>0</strong></span>
+          </div>
+
+          <div class="stat-badge-grid">
+            <div class="stat-pill">
+              <div class="stat-pill-label" id="coinStatHeadsTitle">Орёл (Heads)</div>
+              <div class="stat-pill-value" id="coinStatHeadsCount" style="color: #ca8a04;">0</div>
+              <div class="stat-pill-sub" id="coinStatHeadsPct">0.0% (теор. 50%)</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label" id="coinStatTailsTitle">Решка (Tails)</div>
+              <div class="stat-pill-value" id="coinStatTailsCount" style="color: #475569;">0</div>
+              <div class="stat-pill-sub" id="coinStatTailsPct">0.0% (теор. 50%)</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label" id="coinStatDiffTitle">Абс. отклонение</div>
+              <div class="stat-pill-value" id="coinStatDiffValue" style="color: var(--brand-purple);">0.0 п.п.</div>
+              <div class="stat-pill-sub">|Частота − 50%|</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <h4 style="font-size: 0.95rem; margin-bottom: 12px; color: #1e293b;" id="coinChartTitle">Сравнение: Теория vs Эксперимент</h4>
+            <div class="canvas-chart-container" style="height: 220px;">
+              <canvas id="coinChartCanvas" class="canvas-chart"></canvas>
+            </div>
+          </div>
+
+          <table class="prob-table" style="margin-top: 14px;">
+            <thead>
+              <tr>
+                <th id="thOutcome">Исход</th>
+                <th id="thCount">Выпало</th>
+                <th id="thExpProb">Эксперимент %</th>
+                <th id="thTheoProb">Теория %</th>
+                <th id="thDiff">Отклонение</th>
+              </tr>
+            </thead>
+            <tbody id="coinTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ЭКСПЕРИМЕНТ: ИГРАЛЬНЫЕ КОСТИ -->
+    <section id="tab-dice" class="tab-section">
+      <div class="grid-2col">
+        <!-- Левая колонка: Кубики и управление -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">🎲 <span id="diceCardTitle">Игральные кости</span></h2>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-lu-outline btn-lu-sm" id="btnToggleDiceCount" onclick="app.toggleDiceCount()">Режим: 1 кубик</button>
+              <button class="btn-lu-outline btn-lu-sm btn-lu-danger" onclick="app.resetDice()">Сбросить</button>
+            </div>
+          </div>
+
+          <div class="dice-stage">
+            <div id="dieElement1" class="die-face">
+              <div class="die-pip" id="pip1_1"></div><div class="die-pip" id="pip1_2"></div><div class="die-pip" id="pip1_3"></div>
+              <div class="die-pip" id="pip1_4"></div><div class="die-pip" id="pip1_5"></div><div class="die-pip" id="pip1_6"></div>
+              <div class="die-pip" id="pip1_7"></div><div class="die-pip" id="pip1_8"></div><div class="die-pip" id="pip1_9"></div>
+            </div>
+            <div id="dieElement2" class="die-face" style="display: none;">
+              <div class="die-pip" id="pip2_1"></div><div class="die-pip" id="pip2_2"></div><div class="die-pip" id="pip2_3"></div>
+              <div class="die-pip" id="pip2_4"></div><div class="die-pip" id="pip2_5"></div><div class="die-pip" id="pip2_6"></div>
+              <div class="die-pip" id="pip2_7"></div><div class="die-pip" id="pip2_8"></div><div class="die-pip" id="pip2_9"></div>
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: 10px; font-weight: 700; color: #1e293b;" id="diceCurrentSumLabel">Выпало: 1</div>
+
+          <div class="trials-control-box" style="margin-top: 20px;">
+            <div style="font-weight: 700; font-size: 0.9rem; color: #1e293b;" id="diceSeriesTitle">Массовая серия бросков:</div>
+            <div class="trials-btn-row">
+              <button class="btn-lu-primary" onclick="app.rollDiceSingle()">Бросить 1 раз</button>
+              <button class="trial-count-btn" onclick="app.rollDiceBatch(10)">+10</button>
+              <button class="trial-count-btn" onclick="app.rollDiceBatch(50)">+50</button>
+              <button class="trial-count-btn" onclick="app.rollDiceBatch(100)">+100</button>
+              <button class="trial-count-btn" onclick="app.rollDiceBatch(500)">+500</button>
+              <button class="trial-count-btn" onclick="app.rollDiceBatch(1000)">+1 000</button>
+              <button class="trial-count-btn" onclick="app.rollDiceBatch(10000)">+10 000</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Гистограмма распределения -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">📊 <span id="diceStatsTitle">Распределение результатов</span></h2>
+            <span style="font-size: 0.85rem; color: #64748b;" id="diceTotalTrialsLabel">Испытаний: <strong>0</strong></span>
+          </div>
+
+          <div class="canvas-chart-container" style="height: 240px;">
+            <canvas id="diceChartCanvas" class="canvas-chart"></canvas>
+          </div>
+
+          <div style="max-height: 250px; overflow-y: auto; margin-top: 14px;">
+            <table class="prob-table">
+              <thead>
+                <tr>
+                  <th>Значение</th>
+                  <th>Выпало</th>
+                  <th>Эксперимент %</th>
+                  <th>Теория %</th>
+                  <th>Отклонение</th>
+                </tr>
+              </thead>
+              <tbody id="diceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ЭКСПЕРИМЕНТ: ЦВЕТНЫЕ ШАРЫ -->
+    <section id="tab-urn" class="tab-section">
+      <div class="grid-2col">
+        <!-- Левая колонка: Мешок с шарами и настройки -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">🎱 <span id="urnCardTitle">Мешок с цветными шарами</span></h2>
+            <button class="btn-lu-outline btn-lu-sm btn-lu-danger" onclick="app.resetUrn()">Сбросить</button>
+          </div>
+
+          <div class="urn-container">
+            <div id="urnSack" class="urn-sack"></div>
+            <div class="drawn-ball-display">
+              <span id="drawnBallText">Вытянутый шар:</span>
+              <div id="drawnBallLarge" class="drawn-ball-large" style="display: none;"></div>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: var(--radius-md); padding: 16px;">
+            <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 12px; color: #0f172a;" id="urnConfigTitle">Состав мешка:</div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px;">
+              <div>
+                <label style="font-size: 0.8rem; font-weight: 600; color: #ef4444;" id="ballRedLabel">🔴 Красные:</label>
+                <input type="number" id="urnRedCount" min="0" max="50" value="4" onchange="app.updateUrnConfig()" style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 6px;">
+              </div>
+              <div>
+                <label style="font-size: 0.8rem; font-weight: 600; color: #3b82f6;" id="ballBlueLabel">🔵 Синие:</label>
+                <input type="number" id="urnBlueCount" min="0" max="50" value="6" onchange="app.updateUrnConfig()" style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 6px;">
+              </div>
+              <div>
+                <label style="font-size: 0.8rem; font-weight: 600; color: #10b981;" id="ballGreenLabel">🟢 Зелёные:</label>
+                <input type="number" id="urnGreenCount" min="0" max="50" value="2" onchange="app.updateUrnConfig()" style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 6px;">
+              </div>
+              <div>
+                <label style="font-size: 0.8rem; font-weight: 600; color: #f59e0b;" id="ballYellowLabel">🟡 Жёлтые:</label>
+                <input type="number" id="urnYellowCount" min="0" max="50" value="3" onchange="app.updateUrnConfig()" style="width: 100%; padding: 6px; border: 1px solid #cbd5e1; border-radius: 6px;">
+              </div>
+            </div>
+
+            <div style="margin-top: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+              <div style="font-size: 0.85rem; font-weight: 600; color: #475569;" id="urnTotalBallsInBagLabel">Всего в мешке: <strong>15</strong></div>
+              <div>
+                <label style="font-size: 0.85rem; font-weight: 600; cursor: pointer; color: #334155;">
+                  <input type="checkbox" id="urnWithReplacement" checked onchange="app.toggleUrnReplacement()"> <span id="urnReplacementLabel">С возвращением</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="trials-control-box" style="margin-top: 16px;">
+            <div style="font-weight: 700; font-size: 0.9rem; color: #1e293b;" id="urnTrialsTitle">Серия вытягиваний:</div>
+            <div class="trials-btn-row">
+              <button class="btn-lu-primary" onclick="app.drawBallSingle()">Вытянуть 1 шар</button>
+              <button class="trial-count-btn" onclick="app.drawBallBatch(10)">+10</button>
+              <button class="trial-count-btn" onclick="app.drawBallBatch(50)">+50</button>
+              <button class="trial-count-btn" onclick="app.drawBallBatch(100)">+100</button>
+              <button class="trial-count-btn" onclick="app.drawBallBatch(500)">+500</button>
+              <button class="trial-count-btn" onclick="app.drawBallBatch(1000)">+1 000</button>
+              <button class="trial-count-btn" onclick="app.drawBallBatch(10000)">+10 000</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Статистика шаров -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">📊 <span id="urnStatsTitle">Статистика вытягивания</span></h2>
+            <span style="font-size: 0.85rem; color: #64748b;" id="urnTotalTrialsLabel">Испытаний: <strong>0</strong></span>
+          </div>
+
+          <div class="canvas-chart-container" style="height: 240px;">
+            <canvas id="urnChartCanvas" class="canvas-chart"></canvas>
+          </div>
+
+          <table class="prob-table" style="margin-top: 16px;">
+            <thead>
+              <tr>
+                <th>Цвет</th>
+                <th>В мешке</th>
+                <th>Вытянуто</th>
+                <th>Эксперимент %</th>
+                <th>Теория %</th>
+              </tr>
+            </thead>
+            <tbody id="urnTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ЭКСПЕРИМЕНТ: КОЛЕСО ВЕРОЯТНОСТЕЙ -->
+    <section id="tab-wheel" class="tab-section">
+      <div class="grid-2col">
+        <!-- Левая колонка: Колесо -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">🎡 <span id="wheelCardTitle">Колесо вероятностей</span></h2>
+            <button class="btn-lu-outline btn-lu-sm btn-lu-danger" onclick="app.resetWheel()">Сбросить</button>
+          </div>
+
+          <div class="wheel-container">
+            <div class="wheel-pointer"></div>
+            <canvas id="wheelCanvas" width="280" height="280" class="wheel-canvas" onclick="app.spinWheelSingle()"></canvas>
+            <div style="margin-top: 12px; font-weight: 700; font-size: 1.1rem; color: #0f172a;" id="wheelResultLabel">Нажмите на колесо для вращения</div>
+          </div>
+
+          <div class="trials-control-box">
+            <div style="font-weight: 700; font-size: 0.9rem; color: #1e293b;" id="wheelSeriesTitle">Серия вращений колеса:</div>
+            <div class="trials-btn-row">
+              <button class="btn-lu-primary" onclick="app.spinWheelSingle()">Вращать 1 раз</button>
+              <button class="trial-count-btn" onclick="app.spinWheelBatch(10)">+10</button>
+              <button class="trial-count-btn" onclick="app.spinWheelBatch(50)">+50</button>
+              <button class="trial-count-btn" onclick="app.spinWheelBatch(100)">+100</button>
+              <button class="trial-count-btn" onclick="app.spinWheelBatch(500)">+500</button>
+              <button class="trial-count-btn" onclick="app.spinWheelBatch(1000)">+1 000</button>
+              <button class="trial-count-btn" onclick="app.spinWheelBatch(10000)">+10 000</button>
+            </div>
+          </div>
+
+          <div style="margin-top: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span style="font-weight: 700; font-size: 0.9rem;" id="wheelSectorsConfigTitle">Настройка секторов колеса:</span>
+              <button class="btn-lu-outline btn-lu-sm" onclick="app.addWheelSector()">+ Сектор</button>
+            </div>
+            <div id="wheelSectorsContainer" style="max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;"></div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Статистика колеса -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">📊 <span id="wheelStatsTitle">Статистика выпадения секторов</span></h2>
+            <span style="font-size: 0.85rem; color: #64748b;" id="wheelTotalTrialsLabel">Испытаний: <strong>0</strong></span>
+          </div>
+
+          <div class="canvas-chart-container" style="height: 240px;">
+            <canvas id="wheelChartCanvas" class="canvas-chart"></canvas>
+          </div>
+
+          <table class="prob-table" style="margin-top: 14px;">
+            <thead>
+              <tr>
+                <th>Сектор</th>
+                <th>Вес</th>
+                <th>Выпало</th>
+                <th>Эксперимент %</th>
+                <th>Теория %</th>
+              </tr>
+            </thead>
+            <tbody id="wheelTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ЭКСПЕРИМЕНТ: СВОБОДНЫЙ КОНСТРУКТОР -->
+    <section id="tab-custom" class="tab-section">
+      <div class="grid-2col">
+        <!-- Левая колонка: Настройка исходов -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">⚙️ <span id="customCardTitle">Конструктор произвольного опыта</span></h2>
+            <button class="btn-lu-outline btn-lu-sm btn-lu-danger" onclick="app.resetCustom()">Сбросить</button>
+          </div>
+
+          <p style="font-size: 0.9rem; color: #64748b;" id="customDesc">
+            Задайте от 2 до 10 исходов с произвольными весами (вероятностями). Вес определяет пропорциональную вероятность исхода.
+          </p>
+
+          <div id="customOutcomesContainer" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;"></div>
+
+          <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <button class="btn-lu-outline btn-lu-sm" onclick="app.addCustomOutcome()">+ Добавить исход</button>
+            <button class="btn-lu-outline btn-lu-sm" onclick="app.loadCustomPresetRPS()">Пресет: Камень-Ножницы-Бумага</button>
+          </div>
+
+          <div class="trials-control-box">
+            <div style="font-weight: 700; font-size: 0.9rem; color: #1e293b;" id="customSeriesTitle">Серия испытаний:</div>
+            <div class="trials-btn-row">
+              <button class="btn-lu-primary" onclick="app.runCustomSingle()">Испытать 1 раз</button>
+              <button class="trial-count-btn" onclick="app.runCustomBatch(10)">+10</button>
+              <button class="trial-count-btn" onclick="app.runCustomBatch(50)">+50</button>
+              <button class="trial-count-btn" onclick="app.runCustomBatch(100)">+100</button>
+              <button class="trial-count-btn" onclick="app.runCustomBatch(500)">+500</button>
+              <button class="trial-count-btn" onclick="app.runCustomBatch(1000)">+1 000</button>
+              <button class="trial-count-btn" onclick="app.runCustomBatch(10000)">+10 000</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Результаты -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">📊 <span id="customStatsTitle">Результаты конструктора</span></h2>
+            <span style="font-size: 0.85rem; color: #64748b;" id="customTotalTrialsLabel">Испытаний: <strong>0</strong></span>
+          </div>
+
+          <div class="canvas-chart-container" style="height: 240px;">
+            <canvas id="customChartCanvas" class="canvas-chart"></canvas>
+          </div>
+
+          <table class="prob-table" style="margin-top: 14px;">
+            <thead>
+              <tr>
+                <th>Исход</th>
+                <th>Вес</th>
+                <th>Выпало</th>
+                <th>Эксперимент %</th>
+                <th>Теория %</th>
+              </tr>
+            </thead>
+            <tbody id="customTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. РАЗДЕЛ: ЗАКОН БОЛЬШИХ ЧИСЕЛ -->
+    <section id="tab-lln" class="tab-section">
+      <div class="lu-card">
+        <div class="lu-card-header">
+          <h2 class="lu-card-title">📈 <span id="llnCardTitle">Закон больших чисел (Сходимость частоты)</span></h2>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn-lu-outline btn-lu-sm btn-lu-danger" onclick="app.resetLLN()">Начать заново</button>
+          </div>
+        </div>
+
+        <p style="font-size: 0.95rem; line-height: 1.5; color: #475569;" id="llnExplanation">
+          График наглядно демонстрирует, как относительная частота выпадения орла $W(\text{орёл}) = m / N$ стабилизируется около теоретической вероятности 50% по мере увеличения общего числа испытаний $N$.
+        </p>
+
+        <div class="stat-badge-grid" style="grid-template-columns: repeat(4, 1fr);">
+          <div class="stat-pill">
+            <div class="stat-pill-label">Всего испытаний (N)</div>
+            <div class="stat-pill-value" id="llnTrialsCount">0</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">Выпало орлов (m)</div>
+            <div class="stat-pill-value" id="llnHeadsCount" style="color: #ca8a04;">0</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">Текущая частота W</div>
+            <div class="stat-pill-value" id="llnCurrentFreq" style="color: var(--brand-purple);">—</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">Теория P</div>
+            <div class="stat-pill-value" style="color: #10b981;">50.0%</div>
+          </div>
+        </div>
+
+        <div class="canvas-chart-container" style="height: 340px;">
+          <canvas id="llnChartCanvas" class="canvas-chart"></canvas>
+        </div>
+
+        <div class="trials-control-box" style="margin-top: 14px;">
+          <div style="font-weight: 700; font-size: 0.9rem; color: #1e293b;" id="llnAddTrialsTitle">Добавить испытания к графику:</div>
+          <div class="trials-btn-row">
+            <button class="trial-count-btn" onclick="app.stepLLN(10)">+10</button>
+            <button class="trial-count-btn" onclick="app.stepLLN(50)">+50</button>
+            <button class="trial-count-btn" onclick="app.stepLLN(100)">+100</button>
+            <button class="trial-count-btn" onclick="app.stepLLN(500)">+500</button>
+            <button class="trial-count-btn" onclick="app.stepLLN(1000)">+1 000</button>
+            <button class="trial-count-btn" onclick="app.stepLLN(10000)">+10 000</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ТРЕНАЖЁР И ТЕСТ -->
+    <section id="tab-quiz" class="tab-section">
+      <div class="lu-card">
+        <div class="lu-card-header">
+          <h2 class="lu-card-title">🎯 <span id="quizCardTitle">Тренажёр и проверка знаний</span></h2>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <select id="quizDifficulty" onchange="app.generateQuizQuestion()" style="padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 600; font-size: 0.85rem;">
+              <option value="easy">Лёгкий (Базовый)</option>
+              <option value="medium" selected>Средний (Стандарт)</option>
+              <option value="hard">Сложный (Углублённый)</option>
+            </select>
+            <button class="btn-lu-outline btn-lu-sm" onclick="app.generateQuizQuestion()">Новый вопрос</button>
+          </div>
+        </div>
+
+        <div class="stat-badge-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 20px;">
+          <div class="stat-pill">
+            <div class="stat-pill-label">Решено задач</div>
+            <div class="stat-pill-value" id="quizTotalSolved">0</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">Верно</div>
+            <div class="stat-pill-value" id="quizTotalCorrect" style="color: #10b981;">0</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">Точность</div>
+            <div class="stat-pill-value" id="quizAccuracy" style="color: var(--brand-purple);">0%</div>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-question-title" id="quizQuestionText">Загрузка задания...</div>
+          <div class="quiz-options-grid" id="quizOptionsContainer"></div>
+          <div class="quiz-feedback" id="quizFeedbackBox"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Симулятор вероятности»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Скрипт логики и симуляций -->
+  <script>
+  /**
+   * ҰСТАЗ ЛАБ — Симулятор вероятности
+   * 100% автономный Vanilla JS код.
+   */
+  const app = {
+    lang: 'ru',
+    activeTab: 'theory',
+
+    // 1. Монета
+    coinData: {
+      heads: 0,
+      tails: 0,
+      history: []
+    },
+
+    // 2. Кости
+    diceData: {
+      diceCount: 1, // 1 или 2
+      counts: {}, // для 1 кости: {1:0..6:0}, для 2 костей: {2:0..12:0}
+      total: 0
+    },
+
+    // 3. Шары
+    urnData: {
+      counts: { red: 4, blue: 6, green: 2, yellow: 3 },
+      withReplacement: true,
+      currentBag: [],
+      drawnCounts: { red: 0, blue: 0, green: 0, yellow: 0 },
+      totalDrawn: 0
+    },
+
+    // 4. Колесо
+    wheelData: {
+      sectors: [
+        { label: 'Красный', weight: 4, color: '#ef4444', count: 0 },
+        { label: 'Синий', weight: 3, color: '#3b82f6', count: 0 },
+        { label: 'Зелёный', weight: 2, color: '#10b981', count: 0 },
+        { label: 'Жёлтый', weight: 1, color: '#f59e0b', count: 0 }
+      ],
+      totalSpins: 0,
+      currentAngle: 0,
+      isSpinning: false
+    },
+
+    // 5. Конструктор
+    customData: {
+      outcomes: [
+        { label: 'Исход А', weight: 5, color: '#8b5cf6', count: 0 },
+        { label: 'Исход Б', weight: 3, color: '#3b82f6', count: 0 },
+        { label: 'Исход В', weight: 2, color: '#10b981', count: 0 }
+      ],
+      total: 0
+    },
+
+    // 6. Закон больших чисел
+    llnData: {
+      trials: 0,
+      heads: 0,
+      points: [] // [{ n: 1, freq: 1.0 }, ...]
+    },
+
+    // 7. Тренажёр
+    quizData: {
+      totalSolved: 0,
+      correctCount: 0,
+      currentQuestion: null
+    },
+
+    // Локализация
+    i18n: {
+      ru: {
+        appTitle: "Симулятор вероятности",
+        tabTheory: "Изучение",
+        tabCoin: "Монета",
+        tabDice: "Кости",
+        tabUrn: "Цветные шары",
+        tabWheel: "Колесо",
+        tabCustom: "Конструктор",
+        tabLln: "Закон больших чисел",
+        tabQuiz: "Тренажёр и тест",
+        heads: "Орёл",
+        tails: "Решка",
+        flipCoin: "Бросить 1 раз",
+        singleHint: "Нажмите на монету для одиночного броска",
+        series: "Серия испытаний:",
+        history: "История последних 20 бросков:",
+        stats: "Статистика распределения",
+        diff: "Абс. отклонение",
+        trials: "Испытаний:",
+        expProb: "Эксперимент %",
+        theoProb: "Теория %",
+        outcome: "Исход",
+        count: "Выпало",
+        oneDie: "Режим: 1 кубик",
+        twoDice: "Режим: 2 кубика",
+        rollDice: "Бросить 1 раз",
+        ballRed: "Красный",
+        ballBlue: "Синий",
+        ballGreen: "Зелёный",
+        ballYellow: "Жёлтый",
+        withRep: "С возвращением",
+        withoutRep: "Без возвращения",
+        drawBall: "Вытянуть 1 шар",
+        spinWheel: "Вращать 1 раз",
+        clickToSpin: "Нажмите на колесо для вращения",
+        btnCopy: "Копировать",
+        btnPrint: "Печать"
+      },
+      kz: {
+        appTitle: "Ықтималдық симуляторы",
+        tabTheory: "Теория",
+        tabCoin: "Тиын",
+        tabDice: "Ойын сүйегі",
+        tabUrn: "Түрлі-түсті шарлар",
+        tabWheel: "Ықтималдық дөңгелегі",
+        tabCustom: "Конструктор",
+        tabLln: "Үлкен сандар заңы",
+        tabQuiz: "Жаттығу және тест",
+        heads: "Елтаңба",
+        tails: "Сан",
+        flipCoin: "1 рет тастау",
+        singleHint: "Тиынды тастау үшін үстінен басыңыз",
+        series: "Сынақтар сериясы:",
+        history: "Соңғы 20 тастау тарихы:",
+        stats: "Нәтижелер статистикасы",
+        diff: "Абс. ауытқу",
+        trials: "Сынақтар саны:",
+        expProb: "Тәжірибе %",
+        theoProb: "Теория %",
+        outcome: "Нәтиже",
+        count: "Шықты",
+        oneDie: "Режим: 1 сүйек",
+        twoDice: "Режим: 2 сүйек",
+        rollDice: "1 рет лақтыру",
+        ballRed: "Қызыл",
+        ballBlue: "Көк",
+        ballGreen: "Жасыл",
+        ballYellow: "Сары",
+        withRep: "Қайтарумен",
+        withoutRep: "Қайтарусыз",
+        drawBall: "1 шар алу",
+        spinWheel: "1 рет айналдыру",
+        clickToSpin: "Айналдыру үшін дөңгелекті басыңыз",
+        btnCopy: "Көшіру",
+        btnPrint: "Басып шығару"
+      },
+      en: {
+        appTitle: "Probability Simulator",
+        tabTheory: "Theory",
+        tabCoin: "Coin Toss",
+        tabDice: "Dice Roll",
+        tabUrn: "Colored Urn",
+        tabWheel: "Spin Wheel",
+        tabCustom: "Custom Trials",
+        tabLln: "Law of Large Numbers",
+        tabQuiz: "Practice & Quiz",
+        heads: "Heads",
+        tails: "Tails",
+        flipCoin: "Flip 1 Time",
+        singleHint: "Click the coin to flip once",
+        series: "Batch Series of Trials:",
+        history: "Last 20 flips history:",
+        stats: "Distribution Statistics",
+        diff: "Abs. Deviation",
+        trials: "Trials:",
+        expProb: "Experiment %",
+        theoProb: "Theory %",
+        outcome: "Outcome",
+        count: "Hits",
+        oneDie: "Mode: 1 Die",
+        twoDice: "Mode: 2 Dice",
+        rollDice: "Roll 1 Time",
+        ballRed: "Red",
+        ballBlue: "Blue",
+        ballGreen: "Green",
+        ballYellow: "Yellow",
+        withRep: "With Replacement",
+        withoutRep: "Without Replacement",
+        drawBall: "Draw 1 Ball",
+        spinWheel: "Spin 1 Time",
+        clickToSpin: "Click wheel to spin",
+        btnCopy: "Copy",
+        btnPrint: "Print"
+      }
+    },
+
+    init() {
+      this.loadSettings();
+      this.initDiceCounts();
+      this.initUrnBag();
+      this.renderWheelSectorsUI();
+      this.drawWheel();
+      this.renderCustomOutcomesUI();
+      this.updateCoinUI();
+      this.updateDiceUI();
+      this.updateUrnUI();
+      this.updateWheelUI();
+      this.updateCustomUI();
+      this.drawLLNChart();
+      this.generateQuizQuestion();
+      this.applyLanguage();
+    },
+
+    setLanguage(lang) {
+      this.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      this.applyLanguage();
+      this.saveSettings();
+    },
+
+    applyLanguage() {
+      const t = this.i18n[this.lang];
+      document.getElementById('uiAppTitle').textContent = t.appTitle;
+      document.getElementById('tabTheoryTitle').textContent = t.tabTheory;
+      document.getElementById('tabCoinTitle').textContent = t.tabCoin;
+      document.getElementById('tabDiceTitle').textContent = t.tabDice;
+      document.getElementById('tabUrnTitle').textContent = t.tabUrn;
+      document.getElementById('tabWheelTitle').textContent = t.tabWheel;
+      document.getElementById('tabCustomTitle').textContent = t.tabCustom;
+      document.getElementById('tabLlnTitle').textContent = t.tabLln;
+      document.getElementById('tabQuizTitle').textContent = t.tabQuiz;
+
+      document.getElementById('coinHeadsLabel').textContent = t.heads;
+      document.getElementById('coinTailsLabel').textContent = t.tails;
+      document.getElementById('coinClickHint').textContent = t.singleHint;
+      document.getElementById('btnCopyLabel').textContent = t.btnCopy;
+      document.getElementById('btnPrintLabel').textContent = t.btnPrint;
+
+      this.updateCoinUI();
+      this.updateDiceUI();
+      this.updateUrnUI();
+      this.updateWheelUI();
+      this.updateCustomUI();
+      this.drawWheel();
+    },
+
+    switchTab(tabId) {
+      this.activeTab = tabId;
+      document.querySelectorAll('.nav-link-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === 'tab-' + tabId);
+      });
+
+      // Перерисовка графиков при переключении
+      if (tabId === 'coin') this.drawCoinChart();
+      if (tabId === 'dice') this.drawDiceChart();
+      if (tabId === 'urn') this.drawUrnChart();
+      if (tabId === 'wheel') { this.drawWheel(); this.drawWheelChart(); }
+      if (tabId === 'custom') this.drawCustomChart();
+      if (tabId === 'lln') this.drawLLNChart();
+    },
+
+    /* ========================================================================
+       1. МОНЕТА (COIN)
+    ======================================================================== */
+    flipCoinSingle() {
+      const coinEl = document.getElementById('coinElement');
+      coinEl.classList.remove('flipping');
+      void coinEl.offsetWidth; // Trigger reflow
+      coinEl.classList.add('flipping');
+
+      // Честное случайное выпадение: Math.random() < 0.5
+      const isHeads = Math.random() < 0.5;
+
+      setTimeout(() => {
+        coinEl.style.transform = isHeads ? 'rotateY(0deg)' : 'rotateY(180deg)';
+        if (isHeads) this.coinData.heads++;
+        else this.coinData.tails++;
+
+        this.coinData.history.unshift(isHeads ? 'H' : 'T');
+        if (this.coinData.history.length > 20) this.coinData.history.pop();
+
+        this.updateCoinUI();
+        this.saveSettings();
+      }, 700);
+    },
+
+    flipCoinBatch(n) {
+      let headsDelta = 0;
+      for (let i = 0; i < n; i++) {
+        if (Math.random() < 0.5) {
+          headsDelta++;
+          if (i < 20) this.coinData.history.unshift('H');
+        } else {
+          if (i < 20) this.coinData.history.unshift('T');
+        }
+      }
+      this.coinData.heads += headsDelta;
+      this.coinData.tails += (n - headsDelta);
+      if (this.coinData.history.length > 20) {
+        this.coinData.history = this.coinData.history.slice(0, 20);
+      }
+
+      const isLastHeads = this.coinData.history[0] === 'H';
+      document.getElementById('coinElement').style.transform = isLastHeads ? 'rotateY(0deg)' : 'rotateY(180deg)';
+
+      this.updateCoinUI();
+      this.saveSettings();
+    },
+
+    resetCoin() {
+      this.coinData.heads = 0;
+      this.coinData.tails = 0;
+      this.coinData.history = [];
+      document.getElementById('coinElement').style.transform = 'rotateY(0deg)';
+      this.updateCoinUI();
+      this.saveSettings();
+    },
+
+    updateCoinUI() {
+      const t = this.i18n[this.lang];
+      const total = this.coinData.heads + this.coinData.tails;
+      const hPct = total > 0 ? (this.coinData.heads / total) * 100 : 0;
+      const tPct = total > 0 ? (this.coinData.tails / total) * 100 : 0;
+      const diff = Math.abs(hPct - 50.0);
+
+      document.getElementById('coinTotalTrialsLabel').innerHTML = `${t.trials} <strong>${total}</strong>`;
+      document.getElementById('coinStatHeadsCount').textContent = this.coinData.heads;
+      document.getElementById('coinStatTailsCount').textContent = this.coinData.tails;
+      document.getElementById('coinStatHeadsPct').textContent = `${hPct.toFixed(1)}% (теор. 50%)`;
+      document.getElementById('coinStatTailsPct').textContent = `${tPct.toFixed(1)}% (теор. 50%)`;
+      document.getElementById('coinStatDiffValue').textContent = `${diff.toFixed(2)} п.п.`;
+
+      // История фишек
+      const histEl = document.getElementById('coinHistoryContainer');
+      histEl.innerHTML = this.coinData.history.map(item => {
+        const isH = item === 'H';
+        return `<span class="history-chip ${isH ? 'chip-heads' : 'chip-tails'}">${isH ? 'О' : 'Р'}</span>`;
+      }).join('');
+
+      // Таблица
+      const tableBody = document.getElementById('coinTableBody');
+      tableBody.innerHTML = `
+        <tr>
+          <td>🦅 <strong>${t.heads}</strong></td>
+          <td>${this.coinData.heads}</td>
+          <td><strong style="color: #ca8a04;">${hPct.toFixed(1)}%</strong></td>
+          <td>50.0%</td>
+          <td>${(hPct - 50.0 > 0 ? '+' : '')}${(hPct - 50.0).toFixed(2)} п.п.</td>
+        </tr>
+        <tr>
+          <td><i class="fas fa-coins" style="color: #64748b; margin-right: 6px;"></i><strong>${t.tails}</strong></td>
+          <td>${this.coinData.tails}</td>
+          <td><strong style="color: #475569;">${tPct.toFixed(1)}%</strong></td>
+          <td>50.0%</td>
+          <td>${(tPct - 50.0 > 0 ? '+' : '')}${(tPct - 50.0).toFixed(2)} п.п.</td>
+        </tr>
+      `;
+
+      this.drawCoinChart();
+    },
+
+    drawCoinChart() {
+      const canvas = document.getElementById('coinChartCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.clientWidth * window.devicePixelRatio || 500;
+      const h = canvas.height = canvas.clientHeight * window.devicePixelRatio || 220;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const total = this.coinData.heads + this.coinData.tails;
+      const hPct = total > 0 ? (this.coinData.heads / total) * 100 : 0;
+      const tPct = total > 0 ? (this.coinData.tails / total) * 100 : 0;
+
+      const barWidth = 60 * window.devicePixelRatio;
+      const spacing = 90 * window.devicePixelRatio;
+      const startX = w / 2 - spacing;
+      const maxH = h - 60 * window.devicePixelRatio;
+      const baseY = h - 30 * window.devicePixelRatio;
+
+      // Горизонтальная линия теории 50%
+      const theoY = baseY - (50 / 100) * maxH;
+      ctx.strokeStyle = '#ef4444';
+      ctx.setLineDash([5, 5]);
+      ctx.lineWidth = 2 * window.devicePixelRatio;
+      ctx.beginPath();
+      ctx.moveTo(30 * window.devicePixelRatio, theoY);
+      ctx.lineTo(w - 30 * window.devicePixelRatio, theoY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#ef4444';
+      ctx.font = `${11 * window.devicePixelRatio}px Inter, sans-serif`;
+      ctx.fillText('Теория 50%', 35 * window.devicePixelRatio, theoY - 6 * window.devicePixelRatio);
+
+      // Столбец Орёл
+      const hBarH = (hPct / 100) * maxH;
+      ctx.fillStyle = '#eab308';
+      ctx.fillRect(startX, baseY - hBarH, barWidth, hBarH);
+
+      // Столбец Решка
+      const tBarH = (tPct / 100) * maxH;
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(startX + spacing * 1.3, baseY - tBarH, barWidth, tBarH);
+
+      // Подписи
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `bold ${12 * window.devicePixelRatio}px Inter, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText(`Орёл: ${hPct.toFixed(1)}%`, startX + barWidth / 2, baseY + 18 * window.devicePixelRatio);
+      ctx.fillText(`Решка: ${tPct.toFixed(1)}%`, startX + spacing * 1.3 + barWidth / 2, baseY + 18 * window.devicePixelRatio);
+    },
+
+    /* ========================================================================
+       2. ИГРАЛЬНЫЕ КОСТИ (DICE)
+    ======================================================================== */
+    initDiceCounts() {
+      this.diceData.counts = {};
+      this.diceData.total = 0;
+      if (this.diceData.diceCount === 1) {
+        for (let i = 1; i <= 6; i++) this.diceData.counts[i] = 0;
+      } else {
+        for (let i = 2; i <= 12; i++) this.diceData.counts[i] = 0;
+      }
+    },
+
+    toggleDiceCount() {
+      this.diceData.diceCount = this.diceData.diceCount === 1 ? 2 : 1;
+      document.getElementById('btnToggleDiceCount').textContent =
+        this.diceData.diceCount === 1 ? 'Режим: 1 кубик' : 'Режим: 2 кубика';
+      document.getElementById('dieElement2').style.display =
+        this.diceData.diceCount === 2 ? 'grid' : 'none';
+      this.initDiceCounts();
+      this.updateDiceUI();
+    },
+
+    rollDiceSingle() {
+      const d1 = document.getElementById('dieElement1');
+      const d2 = document.getElementById('dieElement2');
+      d1.classList.remove('rolling');
+      d2.classList.remove('rolling');
+      void d1.offsetWidth;
+      d1.classList.add('rolling');
+      if (this.diceData.diceCount === 2) d2.classList.add('rolling');
+
+      // Равномерная генерация 1..6
+      const val1 = Math.floor(Math.random() * 6) + 1;
+      const val2 = Math.floor(Math.random() * 6) + 1;
+
+      setTimeout(() => {
+        this.renderDieFace('pip1_', val1);
+        if (this.diceData.diceCount === 2) {
+          this.renderDieFace('pip2_', val2);
+          const sum = val1 + val2;
+          this.diceData.counts[sum]++;
+          this.diceData.total++;
+          document.getElementById('diceCurrentSumLabel').textContent = `Выпало: ${val1} + ${val2} = ${sum}`;
+        } else {
+          this.diceData.counts[val1]++;
+          this.diceData.total++;
+          document.getElementById('diceCurrentSumLabel').textContent = `Выпало: ${val1}`;
+        }
+        this.updateDiceUI();
+        this.saveSettings();
+      }, 400);
+    },
+
+    rollDiceBatch(n) {
+      if (this.diceData.diceCount === 1) {
+        for (let i = 0; i < n; i++) {
+          const val = Math.floor(Math.random() * 6) + 1;
+          this.diceData.counts[val]++;
+        }
+      } else {
+        for (let i = 0; i < n; i++) {
+          const v1 = Math.floor(Math.random() * 6) + 1;
+          const v2 = Math.floor(Math.random() * 6) + 1;
+          this.diceData.counts[v1 + v2]++;
+        }
+      }
+      this.diceData.total += n;
+      this.updateDiceUI();
+      this.saveSettings();
+    },
+
+    renderDieFace(pipPrefix, value) {
+      // 9 позиций для пипсов: 1, 2, 3 / 4, 5, 6 / 7, 8, 9
+      const patterns = {
+        1: [5],
+        2: [3, 7],
+        3: [3, 5, 7],
+        4: [1, 3, 7, 9],
+        5: [1, 3, 5, 7, 9],
+        6: [1, 3, 4, 6, 7, 9]
+      };
+      const activePips = patterns[value] || [];
+      for (let i = 1; i <= 9; i++) {
+        const el = document.getElementById(pipPrefix + i);
+        if (el) el.classList.toggle('active', activePips.includes(i));
+      }
+    },
+
+    resetDice() {
+      this.initDiceCounts();
+      document.getElementById('diceCurrentSumLabel').textContent = 'Выпало: —';
+      this.updateDiceUI();
+      this.saveSettings();
+    },
+
+    getDiceTheoreticalProb(val) {
+      if (this.diceData.diceCount === 1) {
+        return (1 / 6) * 100; // ~16.67%
+      } else {
+        const combos = { 2:1, 3:2, 4:3, 5:4, 6:5, 7:6, 8:5, 9:4, 10:3, 11:2, 12:1 };
+        return ((combos[val] || 0) / 36) * 100;
+      }
+    },
+
+    updateDiceUI() {
+      const t = this.i18n[this.lang];
+      document.getElementById('diceTotalTrialsLabel').innerHTML = `${t.trials} <strong>${this.diceData.total}</strong>`;
+
+      const tbody = document.getElementById('diceTableBody');
+      const rows = [];
+
+      const keys = Object.keys(this.diceData.counts).map(Number).sort((a,b) => a-b);
+      for (const val of keys) {
+        const count = this.diceData.counts[val];
+        const expPct = this.diceData.total > 0 ? (count / this.diceData.total) * 100 : 0;
+        const theoPct = this.getDiceTheoreticalProb(val);
+        const diff = expPct - theoPct;
+
+        rows.push(`
+          <tr>
+            <td><strong>${val}</strong></td>
+            <td>${count}</td>
+            <td><strong style="color: var(--brand-purple);">${expPct.toFixed(1)}%</strong></td>
+            <td>${theoPct.toFixed(2)}%</td>
+            <td style="color: ${Math.abs(diff) > 3 ? '#ef4444' : '#10b981'};">${diff > 0 ? '+' : ''}${diff.toFixed(2)} п.п.</td>
+          </tr>
+        `);
+      }
+      tbody.innerHTML = rows.join('');
+      this.drawDiceChart();
+    },
+
+    drawDiceChart() {
+      const canvas = document.getElementById('diceChartCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.clientWidth * window.devicePixelRatio || 500;
+      const h = canvas.height = canvas.clientHeight * window.devicePixelRatio || 240;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const keys = Object.keys(this.diceData.counts).map(Number).sort((a,b) => a-b);
+      const nBars = keys.length;
+      const padding = 35 * window.devicePixelRatio;
+      const bottom = h - 25 * window.devicePixelRatio;
+      const availableW = w - padding * 2;
+      const slotW = availableW / nBars;
+      const barW = slotW * 0.42;
+      const maxH = h - 60 * window.devicePixelRatio;
+
+      // Максимальный теоретический или практический процент
+      const maxPct = this.diceData.diceCount === 1 ? 25 : 20;
+
+      keys.forEach((val, i) => {
+        const count = this.diceData.counts[val];
+        const expPct = this.diceData.total > 0 ? (count / this.diceData.total) * 100 : 0;
+        const theoPct = this.getDiceTheoreticalProb(val);
+
+        const x = padding + i * slotW + slotW / 2;
+
+        // Столбец эксперимента
+        const expH = (expPct / maxPct) * maxH;
+        ctx.fillStyle = '#6300CA';
+        ctx.fillRect(x - barW, bottom - expH, barW, expH);
+
+        // Столбец теории
+        const theoH = (theoPct / maxPct) * maxH;
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(x, bottom - theoH, barW, theoH);
+
+        // Подпись оси X
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `bold ${10 * window.devicePixelRatio}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(val, x, bottom + 16 * window.devicePixelRatio);
+      });
+
+      // Легенда
+      ctx.fillStyle = '#6300CA';
+      ctx.fillRect(padding, 10 * window.devicePixelRatio, 12 * window.devicePixelRatio, 12 * window.devicePixelRatio);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `${11 * window.devicePixelRatio}px Inter, sans-serif`;
+      ctx.textAlign = 'left';
+      ctx.fillText('Эксперимент', padding + 16 * window.devicePixelRatio, 20 * window.devicePixelRatio);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(padding + 110 * window.devicePixelRatio, 10 * window.devicePixelRatio, 12 * window.devicePixelRatio, 12 * window.devicePixelRatio);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText('Теория', padding + 126 * window.devicePixelRatio, 20 * window.devicePixelRatio);
+    },
+
+    /* ========================================================================
+       3. ЦВЕТНЫЕ ШАРЫ (URN)
+    ======================================================================== */
+    initUrnBag() {
+      this.urnData.currentBag = [];
+      const colors = ['red', 'blue', 'green', 'yellow'];
+      for (const c of colors) {
+        const count = this.urnData.counts[c] || 0;
+        for (let i = 0; i < count; i++) this.urnData.currentBag.push(c);
+      }
+      this.renderUrnSackBalls();
+    },
+
+    updateUrnConfig() {
+      this.urnData.counts.red = Math.max(0, parseInt(document.getElementById('urnRedCount').value) || 0);
+      this.urnData.counts.blue = Math.max(0, parseInt(document.getElementById('urnBlueCount').value) || 0);
+      this.urnData.counts.green = Math.max(0, parseInt(document.getElementById('urnGreenCount').value) || 0);
+      this.urnData.counts.yellow = Math.max(0, parseInt(document.getElementById('urnYellowCount').value) || 0);
+
+      this.initUrnBag();
+      this.updateUrnUI();
+    },
+
+    toggleUrnReplacement() {
+      this.urnData.withReplacement = document.getElementById('urnWithReplacement').checked;
+      this.initUrnBag();
+      this.updateUrnUI();
+    },
+
+    renderUrnSackBalls() {
+      const sack = document.getElementById('urnSack');
+      const colorMap = { red: '#ef4444', blue: '#3b82f6', green: '#10b981', yellow: '#f59e0b' };
+      sack.innerHTML = this.urnData.currentBag.map(color => {
+        return `<div class="ball-dot" style="background: ${colorMap[color]};"></div>`;
+      }).join('');
+      document.getElementById('urnTotalBallsInBagLabel').innerHTML =
+        `Всего в мешке: <strong>${this.urnData.currentBag.length}</strong>`;
+    },
+
+    drawBallSingle() {
+      if (this.urnData.currentBag.length === 0) {
+        alert('В мешке не осталось шаров! Сбросьте или пополните мешок.');
+        return;
+      }
+
+      const idx = Math.floor(Math.random() * this.urnData.currentBag.length);
+      const drawnColor = this.urnData.currentBag[idx];
+
+      if (!this.urnData.withReplacement) {
+        this.urnData.currentBag.splice(idx, 1);
+      }
+
+      this.urnData.drawnCounts[drawnColor]++;
+      this.urnData.totalDrawn++;
+
+      // Анимация показа шара
+      const colorMap = { red: '#ef4444', blue: '#3b82f6', green: '#10b981', yellow: '#f59e0b' };
+      const largeBall = document.getElementById('drawnBallLarge');
+      largeBall.style.display = 'block';
+      largeBall.style.background = colorMap[drawnColor];
+      largeBall.style.boxShadow = `0 6px 16px ${colorMap[drawnColor]}66`;
+
+      this.renderUrnSackBalls();
+      this.updateUrnUI();
+      this.saveSettings();
+    },
+
+    drawBallBatch(n) {
+      if (this.urnData.withReplacement) {
+        // С возвращением: независимый выбор с постоянными вероятностями
+        const bag = this.urnData.currentBag;
+        if (bag.length === 0) return;
+        for (let i = 0; i < n; i++) {
+          const idx = Math.floor(Math.random() * bag.length);
+          this.urnData.drawnCounts[bag[idx]]++;
+        }
+        this.urnData.totalDrawn += n;
+      } else {
+        // Без возвращения в массовой серии: каждое испытание моделирует полное вытягивание
+        const initial = [...this.urnData.currentBag];
+        if (initial.length === 0) return;
+
+        for (let i = 0; i < n; i++) {
+          let tempBag = [...initial];
+          const idx = Math.floor(Math.random() * tempBag.length);
+          this.urnData.drawnCounts[tempBag[idx]]++;
+        }
+        this.urnData.totalDrawn += n;
+      }
+
+      this.renderUrnSackBalls();
+      this.updateUrnUI();
+      this.saveSettings();
+    },
+
+    resetUrn() {
+      this.urnData.drawnCounts = { red: 0, blue: 0, green: 0, yellow: 0 };
+      this.urnData.totalDrawn = 0;
+      document.getElementById('drawnBallLarge').style.display = 'none';
+      this.initUrnBag();
+      this.updateUrnUI();
+      this.saveSettings();
+    },
+
+    updateUrnUI() {
+      const t = this.i18n[this.lang];
+      document.getElementById('urnTotalTrialsLabel').innerHTML = `${t.trials} <strong>${this.urnData.totalDrawn}</strong>`;
+
+      const colorNames = {
+        red: t.ballRed || 'Красный',
+        blue: t.ballBlue || 'Синий',
+        green: t.ballGreen || 'Зелёный',
+        yellow: t.ballYellow || 'Жёлтый'
+      };
+
+      const initialTotal = this.urnData.counts.red + this.urnData.counts.blue +
+                           this.urnData.counts.green + this.urnData.counts.yellow;
+
+      const tbody = document.getElementById('urnTableBody');
+      const colors = ['red', 'blue', 'green', 'yellow'];
+
+      tbody.innerHTML = colors.map(c => {
+        const inBag = this.urnData.counts[c];
+        const drawn = this.urnData.drawnCounts[c];
+        const expPct = this.urnData.totalDrawn > 0 ? (drawn / this.urnData.totalDrawn) * 100 : 0;
+        const theoPct = initialTotal > 0 ? (inBag / initialTotal) * 100 : 0;
+
+        return `
+          <tr>
+            <td><strong>${colorNames[c]}</strong></td>
+            <td>${inBag}</td>
+            <td>${drawn}</td>
+            <td><strong style="color: var(--brand-purple);">${expPct.toFixed(1)}%</strong></td>
+            <td>${theoPct.toFixed(1)}%</td>
+          </tr>
+        `;
+      }).join('');
+
+      this.drawUrnChart();
+    },
+
+    drawUrnChart() {
+      const canvas = document.getElementById('urnChartCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.clientWidth * window.devicePixelRatio || 500;
+      const h = canvas.height = canvas.clientHeight * window.devicePixelRatio || 240;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const colors = ['red', 'blue', 'green', 'yellow'];
+      const colorMap = { red: '#ef4444', blue: '#3b82f6', green: '#10b981', yellow: '#f59e0b' };
+      const initialTotal = this.urnData.counts.red + this.urnData.counts.blue +
+                           this.urnData.counts.green + this.urnData.counts.yellow;
+
+      const padding = 35 * window.devicePixelRatio;
+      const bottom = h - 25 * window.devicePixelRatio;
+      const availableW = w - padding * 2;
+      const slotW = availableW / 4;
+      const barW = slotW * 0.38;
+      const maxH = h - 60 * window.devicePixelRatio;
+
+      colors.forEach((c, i) => {
+        const drawn = this.urnData.drawnCounts[c];
+        const expPct = this.urnData.totalDrawn > 0 ? (drawn / this.urnData.totalDrawn) * 100 : 0;
+        const theoPct = initialTotal > 0 ? (this.urnData.counts[c] / initialTotal) * 100 : 0;
+
+        const x = padding + i * slotW + slotW / 2;
+
+        // Эксперимент
+        const expH = (expPct / 100) * maxH;
+        ctx.fillStyle = colorMap[c];
+        ctx.fillRect(x - barW, bottom - expH, barW, expH);
+
+        // Теория
+        const theoH = (theoPct / 100) * maxH;
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(x, bottom - theoH, barW, theoH);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `bold ${11 * window.devicePixelRatio}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(expPct.toFixed(0) + '%', x - barW/2, bottom - expH - 4 * window.devicePixelRatio);
+      });
+    },
+
+    /* ========================================================================
+       4. КОЛЕСО ВЕРОЯТНОСТЕЙ (WHEEL)
+    ======================================================================== */
+    renderWheelSectorsUI() {
+      const container = document.getElementById('wheelSectorsContainer');
+      container.innerHTML = this.wheelData.sectors.map((sec, idx) => `
+        <div style="display: flex; gap: 8px; align-items: center; background: #f8fafc; padding: 6px 10px; border-radius: 8px;">
+          <input type="color" value="${sec.color}" onchange="app.updateSectorColor(${idx}, this.value)" style="width: 28px; height: 28px; border: none; border-radius: 6px; cursor: pointer;">
+          <input type="text" value="${sec.label}" onchange="app.updateSectorLabel(${idx}, this.value)" style="flex: 1; padding: 4px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Вес:</label>
+          <input type="number" min="1" max="100" value="${sec.weight}" onchange="app.updateSectorWeight(${idx}, this.value)" style="width: 60px; padding: 4px; border: 1px solid #cbd5e1; border-radius: 6px;">
+          ${this.wheelData.sectors.length > 2 ? `<button onclick="app.removeWheelSector(${idx})" class="btn-lu-outline btn-lu-sm btn-lu-danger" style="padding: 2px 6px;">✕</button>` : ''}
+        </div>
+      `).join('');
+    },
+
+    updateSectorColor(idx, color) { this.wheelData.sectors[idx].color = color; this.drawWheel(); },
+    updateSectorLabel(idx, label) { this.wheelData.sectors[idx].label = label; this.updateWheelUI(); },
+    updateSectorWeight(idx, val) {
+      this.wheelData.sectors[idx].weight = Math.max(1, parseInt(val) || 1);
+      this.drawWheel();
+      this.updateWheelUI();
+    },
+
+    addWheelSector() {
+      if (this.wheelData.sectors.length >= 12) {
+        alert('Максимальное количество секторов — 12.');
+        return;
+      }
+      const palette = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#f97316'];
+      const color = palette[this.wheelData.sectors.length % palette.length];
+      this.wheelData.sectors.push({
+        label: `Сектор ${this.wheelData.sectors.length + 1}`,
+        weight: 1,
+        color: color,
+        count: 0
+      });
+      this.renderWheelSectorsUI();
+      this.drawWheel();
+      this.updateWheelUI();
+    },
+
+    removeWheelSector(idx) {
+      if (this.wheelData.sectors.length <= 2) return;
+      this.wheelData.sectors.splice(idx, 1);
+      this.renderWheelSectorsUI();
+      this.drawWheel();
+      this.updateWheelUI();
+    },
+
+    pickWeightedSector() {
+      const totalWeight = this.wheelData.sectors.reduce((acc, s) => acc + s.weight, 0);
+      let rand = Math.random() * totalWeight;
+      for (let i = 0; i < this.wheelData.sectors.length; i++) {
+        if (rand < this.wheelData.sectors[i].weight) return i;
+        rand -= this.wheelData.sectors[i].weight;
+      }
+      return 0;
+    },
+
+    drawWheel() {
+      const canvas = document.getElementById('wheelCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = 280;
+      const h = canvas.height = 280;
+      const cx = w / 2;
+      const cy = h / 2;
+      const radius = w / 2 - 10;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const totalWeight = this.wheelData.sectors.reduce((acc, s) => acc + s.weight, 0);
+      let startAngle = this.wheelData.currentAngle;
+
+      this.wheelData.sectors.forEach(sec => {
+        const sliceAngle = (sec.weight / totalWeight) * 2 * Math.PI;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, startAngle, startAngle + sliceAngle);
+        ctx.closePath();
+        ctx.fillStyle = sec.color;
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Подпись сектора
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(startAngle + sliceAngle / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.shadowColor = 'rgba(0,0,0,0.5)';
+        ctx.shadowBlur = 3;
+        ctx.fillText(sec.label, radius - 15, 4);
+        ctx.restore();
+
+        startAngle += sliceAngle;
+      });
+
+      // Центр колеса
+      ctx.beginPath();
+      ctx.arc(cx, cy, 18, 0, 2 * Math.PI);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.stroke();
+    },
+
+    spinWheelSingle() {
+      if (this.wheelData.isSpinning) return;
+      this.wheelData.isSpinning = true;
+
+      const chosenIdx = this.pickWeightedSector();
+      const totalWeight = this.wheelData.sectors.reduce((acc, s) => acc + s.weight, 0);
+
+      // Рассчитываем угол для посадки стрелки вверху (угол 3*PI/2)
+      let cumAngle = 0;
+      for (let i = 0; i < chosenIdx; i++) {
+        cumAngle += (this.wheelData.sectors[i].weight / totalWeight) * 2 * Math.PI;
+      }
+      const sliceSize = (this.wheelData.sectors[chosenIdx].weight / totalWeight) * 2 * Math.PI;
+      const targetSectorAngle = cumAngle + sliceSize / 2;
+
+      // Стрелка вверху: угол 1.5 * PI (270 градусов)
+      const targetRotation = (1.5 * Math.PI - targetSectorAngle) + (Math.PI * 2 * 5); // 5 полных оборотов
+
+      const startAngle = this.wheelData.currentAngle;
+      const startTime = performance.now();
+      const duration = 2500; // 2.5 сек
+
+      const animate = (currentTime) => {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Ease-out кубический
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        this.wheelData.currentAngle = startAngle + (targetRotation - startAngle) * easeOut;
+
+        this.drawWheel();
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          this.wheelData.isSpinning = false;
+          this.wheelData.sectors[chosenIdx].count++;
+          this.wheelData.totalSpins++;
+          document.getElementById('wheelResultLabel').innerHTML =
+            `Выпало: <strong style="color: ${this.wheelData.sectors[chosenIdx].color};">${this.wheelData.sectors[chosenIdx].label}</strong>`;
+          this.updateWheelUI();
+          this.saveSettings();
+        }
+      };
+
+      requestAnimationFrame(animate);
+    },
+
+    spinWheelBatch(n) {
+      for (let i = 0; i < n; i++) {
+        const idx = this.pickWeightedSector();
+        this.wheelData.sectors[idx].count++;
+      }
+      this.wheelData.totalSpins += n;
+      this.updateWheelUI();
+      this.saveSettings();
+    },
+
+    resetWheel() {
+      this.wheelData.sectors.forEach(s => s.count = 0);
+      this.wheelData.totalSpins = 0;
+      document.getElementById('wheelResultLabel').textContent = 'Нажмите на колесо для вращения';
+      this.updateWheelUI();
+      this.saveSettings();
+    },
+
+    updateWheelUI() {
+      const t = this.i18n[this.lang];
+      document.getElementById('wheelTotalTrialsLabel').innerHTML = `${t.trials} <strong>${this.wheelData.totalSpins}</strong>`;
+
+      const totalWeight = this.wheelData.sectors.reduce((acc, s) => acc + s.weight, 0);
+      const tbody = document.getElementById('wheelTableBody');
+
+      tbody.innerHTML = this.wheelData.sectors.map(sec => {
+        const expPct = this.wheelData.totalSpins > 0 ? (sec.count / this.wheelData.totalSpins) * 100 : 0;
+        const theoPct = (sec.weight / totalWeight) * 100;
+
+        return `
+          <tr>
+            <td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${sec.color};margin-right:6px;"></span><strong>${sec.label}</strong></td>
+            <td>${sec.weight}</td>
+            <td>${sec.count}</td>
+            <td><strong style="color: var(--brand-purple);">${expPct.toFixed(1)}%</strong></td>
+            <td>${theoPct.toFixed(1)}%</td>
+          </tr>
+        `;
+      }).join('');
+
+      this.drawWheelChart();
+    },
+
+    drawWheelChart() {
+      const canvas = document.getElementById('wheelChartCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.clientWidth * window.devicePixelRatio || 500;
+      const h = canvas.height = canvas.clientHeight * window.devicePixelRatio || 240;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const totalWeight = this.wheelData.sectors.reduce((acc, s) => acc + s.weight, 0);
+      const padding = 30 * window.devicePixelRatio;
+      const bottom = h - 25 * window.devicePixelRatio;
+      const availableW = w - padding * 2;
+      const slotW = availableW / this.wheelData.sectors.length;
+      const barW = slotW * 0.4;
+      const maxH = h - 60 * window.devicePixelRatio;
+
+      this.wheelData.sectors.forEach((sec, i) => {
+        const expPct = this.wheelData.totalSpins > 0 ? (sec.count / this.wheelData.totalSpins) * 100 : 0;
+        const theoPct = (sec.weight / totalWeight) * 100;
+
+        const x = padding + i * slotW + slotW / 2;
+
+        // Эксперимент
+        const expH = (expPct / 100) * maxH;
+        ctx.fillStyle = sec.color;
+        ctx.fillRect(x - barW, bottom - expH, barW, expH);
+
+        // Теория
+        const theoH = (theoPct / 100) * maxH;
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(x, bottom - theoH, barW, theoH);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `bold ${10 * window.devicePixelRatio}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(expPct.toFixed(0) + '%', x - barW/2, bottom - expH - 4 * window.devicePixelRatio);
+      });
+    },
+
+    /* ========================================================================
+       5. СВОБОДНЫЙ КОНСТРУКТОР (CUSTOM)
+    ======================================================================== */
+    renderCustomOutcomesUI() {
+      const container = document.getElementById('customOutcomesContainer');
+      container.innerHTML = this.customData.outcomes.map((item, idx) => `
+        <div style="display: flex; gap: 8px; align-items: center; background: #f8fafc; padding: 6px 10px; border-radius: 8px;">
+          <input type="color" value="${item.color}" onchange="app.updateCustomColor(${idx}, this.value)" style="width: 28px; height: 28px; border: none; border-radius: 6px; cursor: pointer;">
+          <input type="text" value="${item.label}" onchange="app.updateCustomLabel(${idx}, this.value)" style="flex: 1; padding: 4px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Вес:</label>
+          <input type="number" min="1" max="1000" value="${item.weight}" onchange="app.updateCustomWeight(${idx}, this.value)" style="width: 60px; padding: 4px; border: 1px solid #cbd5e1; border-radius: 6px;">
+          ${this.customData.outcomes.length > 2 ? `<button onclick="app.removeCustomOutcome(${idx})" class="btn-lu-outline btn-lu-sm btn-lu-danger" style="padding: 2px 6px;">✕</button>` : ''}
+        </div>
+      `).join('');
+    },
+
+    updateCustomColor(idx, col) { this.customData.outcomes[idx].color = col; this.updateCustomUI(); },
+    updateCustomLabel(idx, lab) { this.customData.outcomes[idx].label = lab; this.updateCustomUI(); },
+    updateCustomWeight(idx, val) {
+      this.customData.outcomes[idx].weight = Math.max(1, parseInt(val) || 1);
+      this.updateCustomUI();
+    },
+
+    addCustomOutcome() {
+      if (this.customData.outcomes.length >= 10) {
+        alert('Максимальное количество исходов — 10.');
+        return;
+      }
+      this.customData.outcomes.push({
+        label: `Исход ${this.customData.outcomes.length + 1}`,
+        weight: 1,
+        color: '#6300CA',
+        count: 0
+      });
+      this.renderCustomOutcomesUI();
+      this.updateCustomUI();
+    },
+
+    removeCustomOutcome(idx) {
+      if (this.customData.outcomes.length <= 2) return;
+      this.customData.outcomes.splice(idx, 1);
+      this.renderCustomOutcomesUI();
+      this.updateCustomUI();
+    },
+
+    loadCustomPresetRPS() {
+      this.customData.outcomes = [
+        { label: 'Камень 🪨', weight: 1, color: '#64748b', count: 0 },
+        { label: 'Ножницы ✂️', weight: 1, color: '#f59e0b', count: 0 },
+        { label: 'Бумага 📄', weight: 1, color: '#3b82f6', count: 0 }
+      ];
+      this.customData.total = 0;
+      this.renderCustomOutcomesUI();
+      this.updateCustomUI();
+    },
+
+    runCustomSingle() {
+      const totalWeight = this.customData.outcomes.reduce((acc, o) => acc + o.weight, 0);
+      let rand = Math.random() * totalWeight;
+      let chosenIdx = 0;
+      for (let i = 0; i < this.customData.outcomes.length; i++) {
+        if (rand < this.customData.outcomes[i].weight) {
+          chosenIdx = i;
+          break;
+        }
+        rand -= this.customData.outcomes[i].weight;
+      }
+      this.customData.outcomes[chosenIdx].count++;
+      this.customData.total++;
+      this.updateCustomUI();
+      this.saveSettings();
+    },
+
+    runCustomBatch(n) {
+      const totalWeight = this.customData.outcomes.reduce((acc, o) => acc + o.weight, 0);
+      for (let k = 0; k < n; k++) {
+        let rand = Math.random() * totalWeight;
+        for (let i = 0; i < this.customData.outcomes.length; i++) {
+          if (rand < this.customData.outcomes[i].weight) {
+            this.customData.outcomes[i].count++;
+            break;
+          }
+          rand -= this.customData.outcomes[i].weight;
+        }
+      }
+      this.customData.total += n;
+      this.updateCustomUI();
+      this.saveSettings();
+    },
+
+    resetCustom() {
+      this.customData.outcomes.forEach(o => o.count = 0);
+      this.customData.total = 0;
+      this.updateCustomUI();
+      this.saveSettings();
+    },
+
+    updateCustomUI() {
+      const t = this.i18n[this.lang];
+      document.getElementById('customTotalTrialsLabel').innerHTML = `${t.trials} <strong>${this.customData.total}</strong>`;
+
+      const totalWeight = this.customData.outcomes.reduce((acc, o) => acc + o.weight, 0);
+      const tbody = document.getElementById('customTableBody');
+
+      tbody.innerHTML = this.customData.outcomes.map(item => {
+        const expPct = this.customData.total > 0 ? (item.count / this.customData.total) * 100 : 0;
+        const theoPct = (item.weight / totalWeight) * 100;
+
+        return `
+          <tr>
+            <td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${item.color};margin-right:6px;"></span><strong>${item.label}</strong></td>
+            <td>${item.weight}</td>
+            <td>${item.count}</td>
+            <td><strong style="color: var(--brand-purple);">${expPct.toFixed(1)}%</strong></td>
+            <td>${theoPct.toFixed(1)}%</td>
+          </tr>
+        `;
+      }).join('');
+
+      this.drawCustomChart();
+    },
+
+    drawCustomChart() {
+      const canvas = document.getElementById('customChartCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.clientWidth * window.devicePixelRatio || 500;
+      const h = canvas.height = canvas.clientHeight * window.devicePixelRatio || 240;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const totalWeight = this.customData.outcomes.reduce((acc, o) => acc + o.weight, 0);
+      const padding = 30 * window.devicePixelRatio;
+      const bottom = h - 25 * window.devicePixelRatio;
+      const availableW = w - padding * 2;
+      const slotW = availableW / this.customData.outcomes.length;
+      const barW = slotW * 0.4;
+      const maxH = h - 60 * window.devicePixelRatio;
+
+      this.customData.outcomes.forEach((item, i) => {
+        const expPct = this.customData.total > 0 ? (item.count / this.customData.total) * 100 : 0;
+        const theoPct = (item.weight / totalWeight) * 100;
+
+        const x = padding + i * slotW + slotW / 2;
+
+        const expH = (expPct / 100) * maxH;
+        ctx.fillStyle = item.color;
+        ctx.fillRect(x - barW, bottom - expH, barW, expH);
+
+        const theoH = (theoPct / 100) * maxH;
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(x, bottom - theoH, barW, theoH);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `bold ${10 * window.devicePixelRatio}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(expPct.toFixed(0) + '%', x - barW/2, bottom - expH - 4 * window.devicePixelRatio);
+      });
+    },
+
+    /* ========================================================================
+       6. ЗАКОН БОЛЬШИХ ЧИСЕЛ (LLN)
+    ======================================================================== */
+    stepLLN(n) {
+      let headsDelta = 0;
+      for (let i = 0; i < n; i++) {
+        if (Math.random() < 0.5) headsDelta++;
+      }
+      this.llnData.trials += n;
+      this.llnData.heads += headsDelta;
+
+      const freq = (this.llnData.heads / this.llnData.trials) * 100;
+      this.llnData.points.push({ n: this.llnData.trials, freq: freq });
+
+      // Ограничиваем количество точек в памяти до 800 для гладкости
+      if (this.llnData.points.length > 800) {
+        this.llnData.points = this.llnData.points.filter((_, idx) => idx % 2 === 0);
+      }
+
+      document.getElementById('llnTrialsCount').textContent = this.llnData.trials;
+      document.getElementById('llnHeadsCount').textContent = this.llnData.heads;
+      document.getElementById('llnCurrentFreq').textContent = `${freq.toFixed(2)}%`;
+
+      this.drawLLNChart();
+      this.saveSettings();
+    },
+
+    resetLLN() {
+      this.llnData.trials = 0;
+      this.llnData.heads = 0;
+      this.llnData.points = [];
+      document.getElementById('llnTrialsCount').textContent = '0';
+      document.getElementById('llnHeadsCount').textContent = '0';
+      document.getElementById('llnCurrentFreq').textContent = '—';
+      this.drawLLNChart();
+      this.saveSettings();
+    },
+
+    drawLLNChart() {
+      const canvas = document.getElementById('llnChartCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.clientWidth * window.devicePixelRatio || 600;
+      const h = canvas.height = canvas.clientHeight * window.devicePixelRatio || 340;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const padLeft = 50 * window.devicePixelRatio;
+      const padRight = 30 * window.devicePixelRatio;
+      const padTop = 30 * window.devicePixelRatio;
+      const padBottom = 40 * window.devicePixelRatio;
+
+      const graphW = w - padLeft - padRight;
+      const graphH = h - padTop - padBottom;
+
+      // Сетка и оси
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1 * window.devicePixelRatio;
+
+      // Линии Y: 0%, 25%, 50%, 75%, 100%
+      [0, 25, 50, 75, 100].forEach(pct => {
+        const y = padTop + graphH - (pct / 100) * graphH;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(w - padRight, y);
+        ctx.stroke();
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = `${10 * window.devicePixelRatio}px Inter, sans-serif`;
+        ctx.textAlign = 'right';
+        ctx.fillText(pct + '%', padLeft - 8 * window.devicePixelRatio, y + 4 * window.devicePixelRatio);
+      });
+
+      // Линия теории 50%
+      const theoY = padTop + graphH - 0.5 * graphH;
+      ctx.strokeStyle = '#10b981';
+      ctx.setLineDash([6, 6]);
+      ctx.lineWidth = 2 * window.devicePixelRatio;
+      ctx.beginPath();
+      ctx.moveTo(padLeft, theoY);
+      ctx.lineTo(w - padRight, theoY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#10b981';
+      ctx.font = `bold ${11 * window.devicePixelRatio}px Inter, sans-serif`;
+      ctx.textAlign = 'left';
+      ctx.fillText('Теория P = 50%', padLeft + 10 * window.devicePixelRatio, theoY - 6 * window.devicePixelRatio);
+
+      // Отрисовка кривой сходимости частоты W
+      if (this.llnData.points.length > 0) {
+        const maxN = this.llnData.trials;
+        ctx.strokeStyle = '#6300CA';
+        ctx.lineWidth = 2.5 * window.devicePixelRatio;
+        ctx.beginPath();
+
+        this.llnData.points.forEach((pt, idx) => {
+          const x = padLeft + (pt.n / maxN) * graphW;
+          const y = padTop + graphH - (pt.freq / 100) * graphH;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Подпись оси X
+        ctx.fillStyle = '#64748b';
+        ctx.font = `${10 * window.devicePixelRatio}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(`N = ${maxN} испытаний`, w / 2, h - 10 * window.devicePixelRatio);
+      } else {
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = `italic ${13 * window.devicePixelRatio}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText('Нажмите кнопку "+10", "+100" или "+1 000" для запуска симуляции', w / 2, h / 2);
+      }
+    },
+
+    /* ========================================================================
+       7. ТРЕНАЖЁР И ТЕСТ (QUIZ)
+    ======================================================================== */
+    generateQuizQuestion() {
+      const diff = document.getElementById('quizDifficulty').value;
+      const type = Math.floor(Math.random() * 7) + 1; // 7 типов вопросов
+      let q = {};
+
+      if (type === 1) {
+        // Монета
+        q.text = "Какова теоретическая вероятность выпадения «орла» при одном броске правильной монеты?";
+        q.options = ["1/2 (50%)", "1/4 (25%)", "1/6 (~16.7%)", "1 (100%)"];
+        q.correct = 0;
+        q.explanation = "У правильной монеты 2 равновозможных исхода (орёл и решка). Благоприятный исход 1, поэтому P = 1/2 = 50%.";
+      } else if (type === 2) {
+        // Кубик
+        const target = Math.floor(Math.random() * 6) + 1;
+        q.text = `Какова вероятность выпадения числа ${target} при броске стандартного шестигранного кубика?`;
+        q.options = ["1/6 (~16.67%)", "1/2 (50%)", "1/12 (~8.33%)", "5/6 (~83.3%)"];
+        q.correct = 0;
+        q.explanation = "Кубик имеет 6 равновероятных граней от 1 до 6. Число благоприятных исходов m = 1, всего n = 6. P = 1/6.";
+      } else if (type === 3) {
+        // Сумма двух кубиков: 7
+        q.text = "Какая сумма очков при броске двух кубиков выпадает с наибольшей вероятностью?";
+        q.options = ["7 (вероятность 6/36 = 1/6)", "6 (вероятность 5/36)", "8 (вероятность 5/36)", "12 (вероятность 1/36)"];
+        q.correct = 0;
+        q.explanation = "Сумма 7 имеет максимальное число благоприятных комбинаций (6 из 36): (1+6, 2+5, 3+4, 4+3, 5+2, 6+1). P = 6/36 = 1/6.";
+      } else if (type === 4) {
+        // Цветные шары
+        const red = Math.floor(Math.random() * 4) + 2; // 2..5
+        const blue = Math.floor(Math.random() * 4) + 3; // 3..6
+        const total = red + blue;
+        const probPct = ((red / total) * 100).toFixed(1);
+        q.text = `В мешке ${red} красных и ${blue} синих шаров. Какова вероятность вытянуть наугад красный шар?`;
+        q.options = [
+          `${red}/${total} (${probPct}%)`,
+          `${blue}/${total}`,
+          `1/${total}`,
+          `1/2 (50%)`
+        ];
+        q.correct = 0;
+        q.explanation = `Благоприятных исходов m = ${red} (красные шары), всего исходов n = ${total}. Вероятность P = ${red}/${total} = ${probPct}%.`;
+      } else if (type === 5) {
+        // Количество исходов
+        q.text = "Сколько существует благоприятных комбинаций для выпадения суммы 8 при броске двух кубиков?";
+        q.options = ["5 комбинаций: (2,6), (3,5), (4,4), (5,3), (6,2)", "4 комбинации", "6 комбинаций", "3 комбинации"];
+        q.correct = 0;
+        q.explanation = "Сумму 8 дают 5 пар чисел: 2+6, 3+5, 4+4, 5+3 и 6+2.";
+      } else if (type === 6) {
+        // Сравнение вероятностей
+        q.text = "Что более вероятно: выпадение чётного числа на кубике или выпадение орла на монете?";
+        q.options = [
+          "Их вероятности одинаковы и равны 50%",
+          "Выпадение орла более вероятно",
+          "Выпадение чётного числа более вероятно",
+          "Зависит от времени года"
+        ];
+        q.correct = 0;
+        q.explanation = "Чётные на кубике: 2, 4, 6 (3 из 6 = 50%). Орёл на монете: 1 из 2 = 50%. Вероятности строго равны!";
+      } else {
+        // Классификация событий
+        q.text = "К какому типу событий относится: «При броске обычного кубика выпадет число от 1 до 6»?";
+        q.options = [
+          "Достоверное событие (P = 1)",
+          "Невозможное событие (P = 0)",
+          "Случайное событие",
+          "Противоположное событие"
+        ];
+        q.correct = 0;
+        q.explanation = "Грани кубика содержат числа 1, 2, 3, 4, 5, 6. Выпадение одного из них гарантировано при любом броске, значит оно достоверное.";
+      }
+
+      this.quizData.currentQuestion = q;
+
+      document.getElementById('quizQuestionText').textContent = q.text;
+      const optContainer = document.getElementById('quizOptionsContainer');
+      const feedbackBox = document.getElementById('quizFeedbackBox');
+      feedbackBox.className = 'quiz-feedback';
+      feedbackBox.style.display = 'none';
+
+      optContainer.innerHTML = q.options.map((opt, idx) => `
+        <button class="quiz-option-btn" onclick="app.checkQuizAnswer(${idx})">
+          <span style="display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: #f1f5f9; text-align: center; line-height: 22px; font-size: 0.8rem;">${['A','B','C','D'][idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+    },
+
+    checkQuizAnswer(selectedIdx) {
+      const q = this.quizData.currentQuestion;
+      if (!q) return;
+
+      const buttons = document.querySelectorAll('.quiz-option-btn');
+      buttons.forEach(b => b.disabled = true);
+
+      const isCorrect = selectedIdx === q.correct;
+      buttons[selectedIdx].classList.add(isCorrect ? 'correct' : 'wrong');
+      if (!isCorrect) buttons[q.correct].classList.add('correct');
+
+      this.quizData.totalSolved++;
+      if (isCorrect) this.quizData.correctCount++;
+
+      document.getElementById('quizTotalSolved').textContent = this.quizData.totalSolved;
+      document.getElementById('quizTotalCorrect').textContent = this.quizData.correctCount;
+      const acc = Math.round((this.quizData.correctCount / this.quizData.totalSolved) * 100);
+      document.getElementById('quizAccuracy').textContent = `${acc}%`;
+
+      const fb = document.getElementById('quizFeedbackBox');
+      fb.style.display = 'block';
+      fb.className = `quiz-feedback ${isCorrect ? 'success' : 'error'}`;
+      fb.innerHTML = `
+        <strong>${isCorrect ? '✅ Верно!' : '❌ Неверно.'}</strong> ${q.explanation}
+      `;
+    },
+
+    /* ========================================================================
+       8. СЕРВИСНЫЕ ФУНКЦИИ (ЭКСПОРТ, СОХРАНЕНИЕ)
+    ======================================================================== */
+    copySummaryToClipboard() {
+      const summary = `Ұстаз Лаб — Симулятор вероятности
+Испытания монеты: Всего ${this.coinData.heads + this.coinData.tails} (Орёл: ${this.coinData.heads}, Решка: ${this.coinData.tails})
+Игральные кости: Всего бросков ${this.diceData.total}
+Мешок с шарами: Вытянуто ${this.urnData.totalDrawn} шаров
+Колесо: Сделано ${this.wheelData.totalSpins} вращений
+Закон больших чисел: N = ${this.llnData.trials}, частота орла = ${(this.llnData.trials > 0 ? (this.llnData.heads / this.llnData.trials * 100).toFixed(2) : 0)}%`;
+
+      navigator.clipboard.writeText(summary).then(() => {
+        alert('Сводка результатов успешно скопирована в буфер обмена!');
+      }).catch(() => {
+        prompt('Скопируйте текст вручную:', summary);
+      });
+    },
+
+    exportCSV() {
+      let csv = 'Раздел,Исход,Выпало,Эксперимент_%,Теория_%\n';
+
+      // Монета
+      const coinTotal = this.coinData.heads + this.coinData.tails;
+      csv += `Монета,Орёл,${this.coinData.heads},${coinTotal > 0 ? (this.coinData.heads/coinTotal*100).toFixed(2) : 0},50.00\n`;
+      csv += `Монета,Решка,${this.coinData.tails},${coinTotal > 0 ? (this.coinData.tails/coinTotal*100).toFixed(2) : 0},50.00\n`;
+
+      // Кости
+      const diceKeys = Object.keys(this.diceData.counts).sort((a,b)=>a-b);
+      for (const k of diceKeys) {
+        const c = this.diceData.counts[k];
+        const exp = this.diceData.total > 0 ? (c / this.diceData.total * 100).toFixed(2) : 0;
+        const theo = this.getDiceTheoreticalProb(Number(k)).toFixed(2);
+        csv += `Кости,${k},${c},${exp},${theo}\n`;
+      }
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `probability_simulator_${Date.now()}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    },
+
+    exportPNG() {
+      // Экспорт активного канваса
+      let canvasId = 'coinChartCanvas';
+      if (this.activeTab === 'dice') canvasId = 'diceChartCanvas';
+      else if (this.activeTab === 'urn') canvasId = 'urnChartCanvas';
+      else if (this.activeTab === 'wheel') canvasId = 'wheelCanvas';
+      else if (this.activeTab === 'custom') canvasId = 'customChartCanvas';
+      else if (this.activeTab === 'lln') canvasId = 'llnChartCanvas';
+
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) {
+        alert('График для экспорта не найден на текущей вкладке.');
+        return;
+      }
+      const link = document.createElement('a');
+      link.download = `probability_chart_${this.activeTab}_${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    },
+
+    saveSettings() {
+      try {
+        const payload = {
+          lang: this.lang,
+          coin: { heads: this.coinData.heads, tails: this.coinData.tails },
+          dice: { diceCount: this.diceData.diceCount, total: this.diceData.total },
+          urn: { counts: this.urnData.counts, withReplacement: this.urnData.withReplacement },
+          wheel: { totalSpins: this.wheelData.totalSpins },
+          quiz: { totalSolved: this.quizData.totalSolved, correctCount: this.quizData.correctCount }
+        };
+        localStorage.setItem('ustazlab_probability_simulator_v1', JSON.stringify(payload));
+      } catch (e) {
+        // Обработка возможного QuotaExceeded
+      }
+    },
+
+    loadSettings() {
+      try {
+        const saved = localStorage.getItem('ustazlab_probability_simulator_v1');
+        if (!saved) return;
+        const data = JSON.parse(saved);
+        if (data.lang) this.lang = data.lang;
+        if (data.coin) {
+          this.coinData.heads = data.coin.heads || 0;
+          this.coinData.tails = data.coin.tails || 0;
+        }
+        if (data.urn && data.urn.counts) {
+          this.urnData.counts = data.urn.counts;
+          this.urnData.withReplacement = data.urn.withReplacement !== false;
+        }
+        if (data.quiz) {
+          this.quizData.totalSolved = data.quiz.totalSolved || 0;
+          this.quizData.correctCount = data.quiz.correctCount || 0;
+        }
+      } catch (e) {
+        console.warn('LocalStorage load failed', e);
+      }
+    }
+  };
+
+  // Инициализация после загрузки DOM
+  window.addEventListener('DOMContentLoaded', () => {
+    app.init();
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор кроссвордов для уроков онлайн | Ұстаз Лаб</title>
+  <meta name="description" content="Бесплатный генератор интерактивных и печатных кроссвордов для учителей: автоматическое пересечение слов, русский, казахский и английский языки, интерактивное решение и печать на А4.">
+  <meta name="keywords" content="генератор кроссвордов онлайн, создать кроссворд для урока, кроссворд по информатике, печать кроссворда а4, кроссворды на казахском языке, составление кроссвордов">
+  <link rel="canonical" href="https://ustazlab.kz/app/crossword-generator.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Генератор кроссвордов онлайн для уроков | Ұстаз Лаб">
+  <meta property="og:description" content="Создавайте учебные кроссворды в один клик: умный алгоритм пересечений, интерактивный режим ученика и печать на листах А4.">
+  <meta property="og:url" content="https://ustazlab.kz/app/crossword-generator.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_crossword-generator.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Генератор кроссвордов для уроков | Ұстаз Лаб">
+  <meta name="twitter:description" content="Автоматическое построение кроссвордов с вопросами, интерактивным решением и печатью.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_crossword-generator.jpg">
+
+  <!-- Schema.org WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Генератор кроссвордов для уроков",
+    "url": "https://ustazlab.kz/app/crossword-generator.html",
+    "description": "Интерактивный генератор учебных кроссвордов для учителей с поддержкой русского, казахского и английского языков, интерактивным решением и печатью A4.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KZT"
+    },
+    "creator": {
+      "@type": "EducationalOrganization",
+      "name": "Ұстаз Лаб",
+      "url": "https://ustazlab.kz/"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-crossword-generator.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-btn: linear-gradient(44.2deg, #9C00AE 0%, #5800D4 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #870097 0%, #4d00b0 62%, #0e00be 100%);
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --color-text: #0f172a;
+      --color-muted: #64748b;
+      --color-bg: #f8fafc;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(99, 0, 202, 0.08);
+      --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.08);
+
+      /* Цвета ячеек кроссворда */
+      --cw-cell-border: #94a3b8;
+      --cw-cell-active-bg: #ffffff;
+      --cw-cell-highlight-bg: #f3e8ff;
+      --cw-cell-focus-bg: #e0e7ff;
+      --cw-cell-correct-bg: #dcfce7;
+      --cw-cell-error-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    main { flex: 1; }
+
+    /* Шапка сайта */
+    .app-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .app-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(156, 0, 174, 0.08);
+      color: var(--brand-purple);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .app-title-gradient {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* Навигация по режимам */
+    .modes-navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-pills-custom {
+      display: flex;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .nav-pills-custom .nav-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--color-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .nav-pills-custom .nav-link-btn:hover {
+      color: var(--brand-purple);
+    }
+
+    .nav-pills-custom .nav-link-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 6px rgba(99, 0, 202, 0.12);
+    }
+
+    /* Кнопки в стиле Ұстаз Лаб */
+    .btn-ustazlab-primary {
+      background: var(--brand-gradient-btn);
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-ustazlab-primary:hover {
+      background: var(--brand-gradient-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(99, 0, 202, 0.25);
+    }
+
+    .btn-ustazlab-outline {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-ustazlab-outline:hover {
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+      background: rgba(156, 0, 174, 0.04);
+    }
+
+    /* Карточки контента */
+    .lu-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .lu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .lu-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1e293b;
+    }
+
+    /* Список слов в редакторе */
+    .word-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      transition: all 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .word-item:hover {
+      border-color: #cbd5e1;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .word-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      color: var(--brand-purple);
+      background: rgba(99, 0, 202, 0.08);
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .word-clue-text {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .word-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn-icon-action {
+      border: none;
+      background: #f1f5f9;
+      color: #64748b;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-icon-action:hover {
+      background: #e2e8f0;
+      color: var(--brand-purple);
+    }
+
+    .btn-icon-action.btn-delete:hover {
+      background: #fee2e2;
+      color: #ef4444;
+    }
+
+    /* Сетка кроссворда */
+    .crossword-board-wrapper {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow-x: auto;
+      min-height: 360px;
+    }
+
+    .crossword-table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      user-select: none;
+    }
+
+    .cw-cell {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      position: relative;
+      text-align: center;
+      vertical-align: middle;
+      background: transparent;
+      border: 1px solid transparent;
+    }
+
+    .cw-cell.active-cell {
+      background: var(--cw-cell-active-bg);
+      border: 1.5px solid var(--cw-cell-border);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.03);
+    }
+
+    .cw-cell.cell-highlight {
+      background: var(--cw-cell-highlight-bg) !important;
+    }
+
+    .cw-cell.cell-focus {
+      background: var(--cw-cell-focus-bg) !important;
+      outline: 2px solid var(--brand-purple);
+      z-index: 2;
+    }
+
+    .cw-cell.cell-correct {
+      background: var(--cw-cell-correct-bg) !important;
+    }
+
+    .cw-cell.cell-error {
+      background: var(--cw-cell-error-bg) !important;
+      outline: 1.5px solid #ef4444;
+    }
+
+    .cw-number {
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    .cw-input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      text-transform: uppercase;
+      outline: none;
+      padding: 0;
+      margin: 0;
+      caret-color: transparent;
+      cursor: pointer;
+    }
+
+    .cw-input:focus {
+      outline: none;
+    }
+
+    .cw-letter-static {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Вопросы кроссворда */
+    .clues-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .clues-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .clues-block {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .clues-block-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .clue-item {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .clue-item:hover {
+      background: #f1f5f9;
+      color: var(--brand-purple);
+    }
+
+    .clue-item.active-clue {
+      background: rgba(99, 0, 202, 0.08);
+      color: var(--brand-purple);
+      font-weight: 600;
+    }
+
+    .clue-number {
+      font-weight: 700;
+      color: var(--brand-purple);
+      font-family: 'JetBrains Mono', monospace;
+      min-width: 22px;
+    }
+
+    .clue-answer-badge {
+      margin-left: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: rgba(15, 23, 42, 0.06);
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: #334155;
+    }
+
+    /* Статистика и бейджи */
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .stat-pill.success {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .stat-pill.warning {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    /* Панель неразмещенных слов */
+    .unplaced-alert {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      color: #92400e;
+      font-size: 0.92rem;
+    }
+
+    .unplaced-words-list {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .unplaced-word-tag {
+      background: #ffffff;
+      border: 1px solid #fcd34d;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Полноэкранный режим */
+    .crossword-board-wrapper:fullscreen {
+      background: #f8fafc;
+      padding: 30px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ПЕЧАТЬ A4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .app-header,
+      .modes-navbar,
+      .btn,
+      .editor-toolbar,
+      .no-print,
+      .unplaced-alert,
+      .student-controls {
+        display: none !important;
+      }
+
+      .print-page-container {
+        display: block !important;
+        width: 100% !important;
+      }
+
+      .print-header {
+        border-bottom: 2px solid #000000;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+      }
+
+      .print-title {
+        font-size: 1.5rem !important;
+        font-weight: 800 !important;
+        margin: 0 0 4px 0 !important;
+        color: #000000 !important;
+      }
+
+      .print-meta {
+        font-size: 0.85rem;
+        color: #333333;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .print-student-line {
+        margin-top: 10px;
+        display: flex;
+        gap: 30px;
+        font-size: 0.9rem;
+      }
+
+      .student-name-box {
+        border-bottom: 1px solid #000000;
+        flex: 1;
+        display: inline-block;
+      }
+
+      .crossword-board-wrapper {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 10px auto !important;
+      }
+
+      .crossword-table {
+        border: 2px solid #000000 !important;
+      }
+
+      .cw-cell.active-cell {
+        background: #ffffff !important;
+        border: 1px solid #000000 !important;
+      }
+
+      .cw-number {
+        color: #000000 !important;
+        font-size: 8px !important;
+      }
+
+      .cw-letter-static {
+        color: #000000 !important;
+        font-size: 1.1rem !important;
+      }
+
+      .cw-input {
+        display: none !important;
+      }
+
+      .clues-container {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 16px !important;
+        margin-top: 14px !important;
+        page-break-inside: avoid;
+      }
+
+      .clues-block {
+        border: 1px solid #000000 !important;
+        padding: 10px 12px !important;
+      }
+
+      .clues-block-title {
+        font-size: 0.95rem !important;
+        font-weight: 700 !important;
+        border-bottom: 1px solid #000000 !important;
+        margin-bottom: 8px !important;
+        padding-bottom: 4px !important;
+      }
+
+      .clue-item {
+        font-size: 0.82rem !important;
+        padding: 2px 0 !important;
+        margin-bottom: 4px !important;
+      }
+
+      .clue-number {
+        color: #000000 !important;
+      }
+    }
+
+    /* Нижние кнопки навигации */
+    .outside-buttons-wrapper {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+    .outside-buttons-wrapper .btn {
+      min-width: 170px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm, 8px);
+    }
+
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка сайта Ұстаз Лаб -->
+  <header class="app-header no-print">
+    <div class="container-fluid px-3 px-md-4">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-3">
+          <a href="/for-teachers/app" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-2" title="Вернуться в каталог приложений">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span class="d-none d-sm-inline">Каталог</span>
+          </a>
+          <div>
+            <div class="d-flex align-items-center gap-2">
+              <h1 class="h5 mb-0 fw-bold app-title-gradient">Генератор кроссвордов</h1>
+              <span class="app-brand-badge d-none d-md-inline-flex">Ұстаз Лаб EdTech</span>
+            </div>
+            <p class="small text-muted mb-0">Создание интерактивных и печатных кроссвордов с автоматическим поиском пересечений</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <button id="btnExportJson" class="btn btn-sm btn-ustazlab-outline" title="Скачать кроссворд в JSON">
+            <i class="fa-solid fa-file-export"></i>
+            <span class="d-none d-sm-inline">Экспорт JSON</span>
+          </button>
+          <label class="btn btn-sm btn-ustazlab-outline mb-0" title="Загрузить ранее сохранённый JSON">
+            <i class="fa-solid fa-file-import"></i>
+            <span class="d-none d-sm-inline">Импорт JSON</span>
+            <input type="file" id="inputImportJson" accept=".json,application/json" style="display: none;">
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Навигация режимов работы -->
+  <nav class="modes-navbar no-print">
+    <div class="nav-pills-custom">
+      <button class="nav-link-btn active" data-mode="editor" id="tabEditor">
+        <i class="fa-solid fa-pen-to-square"></i>
+        <span>Редактор слов</span>
+      </button>
+      <button class="nav-link-btn" data-mode="student" id="tabStudent">
+        <i class="fa-solid fa-user-graduate"></i>
+        <span>Для ученика</span>
+      </button>
+      <button class="nav-link-btn" data-mode="teacher" id="tabTeacher">
+        <i class="fa-solid fa-key"></i>
+        <span>Ответы учителя</span>
+      </button>
+      <button class="nav-link-btn" data-mode="print" id="tabPrint">
+        <i class="fa-solid fa-print"></i>
+        <span>Печать А4</span>
+      </button>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <button id="btnBuildCrossword" class="btn-ustazlab-primary" title="Построить кроссворд из текущих слов">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span>Построить кроссворд</span>
+      </button>
+      <button id="btnRebuildCrossword" class="btn btn-sm btn-ustazlab-outline" title="Попробовать альтернативную сетку">
+        <i class="fa-solid fa-shuffle"></i>
+        <span class="d-none d-md-inline">Перестроить</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Основное содержимое -->
+  <main class="container-fluid px-3 px-md-4 py-4">
+
+    <!-- Метаданные кроссворда (Название, предмет, тема) -->
+    <div class="lu-card no-print mb-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-5">
+          <label class="form-label small fw-bold text-muted mb-1">Название кроссворда</label>
+          <input type="text" id="cwTitleInput" class="form-control" placeholder="Например: Информатика: Основные понятия" value="Информатика: Основные понятия">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small fw-bold text-muted mb-1">Предмет</label>
+          <input type="text" id="cwSubjectInput" class="form-control" placeholder="Информатика" value="Информатика">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small fw-bold text-muted mb-1">Тема урока</label>
+          <input type="text" id="cwTopicInput" class="form-control" placeholder="Устройство компьютера и алгоритмы" value="Устройство компьютера и алгоритмы">
+        </div>
+      </div>
+    </div>
+
+    <!-- Информационная плашка неразмещённых слов (если есть) -->
+    <div id="unplacedAlertBox" class="unplaced-alert d-none no-print">
+      <div class="d-flex align-items-start gap-2">
+        <i class="fa-solid fa-circle-exclamation mt-1"></i>
+        <div>
+          <strong>Часть слов не удалось разместить в единую сетку</strong>
+          <p class="mb-1 small">Для них не найдено подходящих буквенных пересечений с остальными словами без нарушения структуры кроссворда. Попробуйте нажать кнопку «Перестроить» или дополните список новыми терминами.</p>
+          <div id="unplacedWordsTags" class="unplaced-words-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- РЕЖИМ 1: РЕДАКТОР СЛОВ И НАСТРОЙКА            -->
+    <!-- ============================================== -->
+    <div id="viewEditor" class="mode-view">
+      <div class="row g-4">
+        <!-- Левая колонка: добавление и список слов -->
+        <div class="col-lg-5">
+          <!-- Форма одиночного добавления -->
+          <div class="lu-card">
+            <div class="lu-card-header">
+              <h2 class="lu-card-title">
+                <i class="fa-solid fa-plus-circle text-primary"></i>
+                <span id="editorFormTitle">Добавить слово</span>
+              </h2>
+              <button id="btnToggleBulk" class="btn btn-sm btn-outline-secondary" type="button">
+                <i class="fa-solid fa-list-check me-1"></i>Массовый ввод
+              </button>
+            </div>
+
+            <!-- Блок одиночного ввода -->
+            <form id="singleWordForm" class="mb-3">
+              <input type="hidden" id="editWordId" value="">
+              <div class="mb-3">
+                <label class="form-label fw-bold small text-muted">Слово (ответ ученика) <span class="text-danger">*</span></label>
+                <input type="text" id="wordInput" class="form-control form-control-lg" placeholder="Например: АЛГОРИТМ" required autocomplete="off">
+                <div class="form-text small">Поддерживаются русский, казахский (Ә, Ғ, Қ, Ң, Ө, Ұ, Ү, Һ, І) и английский языки. Пробелы и дефисы удаляются автоматически.</div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-bold small text-muted">Вопрос / Определение <span class="text-danger">*</span></label>
+                <textarea id="clueInput" class="form-control" rows="3" placeholder="Например: Чёткая последовательность действий для исполнителя" required></textarea>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button type="submit" id="btnSaveWord" class="btn-ustazlab-primary flex-grow-1">
+                  <i class="fa-solid fa-check"></i>
+                  <span id="btnSaveWordText">Добавить в список</span>
+                </button>
+                <button type="button" id="btnCancelEdit" class="btn btn-outline-secondary d-none">
+                  Отмена
+                </button>
+              </div>
+            </form>
+
+            <!-- Блок массового ввода (скрыт по умолчанию) -->
+            <div id="bulkAddBlock" class="d-none border-top pt-3">
+              <label class="form-label fw-bold small text-muted">Массовый ввод (по одной строке на слово):</label>
+              <textarea id="bulkTextarea" class="form-control font-monospace small mb-2" rows="6" placeholder="АЛГОРИТМ — Чёткая последовательность действий&#10;КОМПЬЮТЕР — Электронное устройство обработки данных&#10;ИНТЕРНЕТ — Глобальная компьютерная сеть"></textarea>
+              <div class="form-text small mb-2">Формат строки: <code>СЛОВО — Определение</code> (разделитель: тире, дефис или двоеточие).</div>
+              <div id="bulkErrorFeedback" class="alert alert-danger py-2 small d-none mb-2"></div>
+              <button id="btnApplyBulk" class="btn btn-sm btn-ustazlab-primary w-100">
+                <i class="fa-solid fa-file-import me-1"></i>Загрузить слова из текста
+              </button>
+            </div>
+          </div>
+
+          <!-- Список слов -->
+          <div class="lu-card">
+            <div class="lu-card-header">
+              <div class="d-flex align-items-center gap-2">
+                <h3 class="lu-card-title mb-0">Список слов</h3>
+                <span id="wordsCountBadge" class="badge bg-secondary rounded-pill">0</span>
+              </div>
+              <div class="d-flex gap-2">
+                <button id="btnLoadDemoSet" class="btn btn-sm btn-outline-primary" title="Загрузить пример по информатике">
+                  <i class="fa-solid fa-lightbulb me-1"></i>Демо-набор
+                </button>
+                <button id="btnClearAllWords" class="btn btn-sm btn-outline-danger" title="Очистить весь список">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="wordsListContainer" style="max-height: 480px; overflow-y: auto;">
+              <!-- Список генерируется через JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: предпросмотр кроссворда в редакторе -->
+        <div class="col-lg-7">
+          <div class="lu-card">
+            <div class="lu-card-header">
+              <div>
+                <h3 class="lu-card-title">Предпросмотр сетки</h3>
+                <div class="d-flex gap-2 mt-1">
+                  <span id="statPlacedWords" class="stat-pill success">Размещено: 0</span>
+                  <span id="statGridDimensions" class="stat-pill">Сетка: 0 × 0</span>
+                </div>
+              </div>
+              <div class="d-flex gap-2">
+                <button id="btnFullscreenPreview" class="btn btn-sm btn-ustazlab-outline" title="На весь экран">
+                  <i class="fa-solid fa-expand"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="editorBoardWrapper" class="crossword-board-wrapper">
+              <div id="editorGridPlaceholder" class="text-center py-5 text-muted">
+                <i class="fa-solid fa-border-all fa-3x mb-3 text-secondary opacity-50"></i>
+                <h5>Кроссворд ещё не построен</h5>
+                <p class="small">Добавьте слова и нажмите сиреневую кнопку «Построить кроссворд»</p>
+              </div>
+              <div id="editorGridContainer" class="d-none w-100 overflow-auto text-center"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- РЕЖИМ 2: ДЛЯ УЧЕНИКА (ИНТЕРАКТИВНОЕ РЕШЕНИЕ)   -->
+    <!-- ============================================== -->
+    <div id="viewStudent" class="mode-view d-none">
+      <div class="lu-card no-print">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <button id="btnCheckStudentAnswers" class="btn-ustazlab-primary">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Проверить ответы</span>
+            </button>
+            <button id="btnClearStudentInputs" class="btn btn-ustazlab-outline">
+              <i class="fa-solid fa-eraser"></i>
+              <span>Очистить мои ответы</span>
+            </button>
+          </div>
+
+          <div id="studentScoreBadge" class="stat-pill d-none">
+            <i class="fa-solid fa-award me-1"></i>
+            <span id="studentScoreText">Результат: 0%</span>
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+            <button id="btnFullscreenStudent" class="btn btn-sm btn-ustazlab-outline" title="Полноэкранный режим для доски">
+              <i class="fa-solid fa-expand"></i>
+              <span class="d-none d-sm-inline">На весь экран</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Поле сетки для ученика -->
+      <div id="studentBoardWrapper" class="crossword-board-wrapper mb-4">
+        <div id="studentGridContainer" class="w-100 overflow-auto text-center"></div>
+      </div>
+
+      <!-- Блоки вопросов: По горизонтали и По вертикали -->
+      <div class="clues-container">
+        <div class="clues-block">
+          <h4 class="clues-block-title">
+            <i class="fa-solid fa-arrows-left-right text-primary"></i>
+            <span>По горизонтали</span>
+          </h4>
+          <div id="studentAcrossClues"></div>
+        </div>
+        <div class="clues-block">
+          <h4 class="clues-block-title">
+            <i class="fa-solid fa-arrows-up-down text-purple"></i>
+            <span>По вертикали</span>
+          </h4>
+          <div id="studentDownClues"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- РЕЖИМ 3: ОТВЕТЫ УЧИТЕЛЯ                        -->
+    <!-- ============================================== -->
+    <div id="viewTeacher" class="mode-view d-none">
+      <div class="lu-card no-print mb-3">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-primary px-3 py-2 fs-6">
+              <i class="fa-solid fa-key me-2"></i>Режим учителя (ключ к кроссворду)
+            </span>
+            <span class="text-muted small">Все буквы открыты. Используйте этот экран для быстрой проверки работ или демонстрации разбора.</span>
+          </div>
+          <button id="btnPrintTeacherKey" class="btn btn-sm btn-ustazlab-outline">
+            <i class="fa-solid fa-print me-1"></i>Печать ответов
+          </button>
+        </div>
+      </div>
+
+      <!-- Сетка с заполненными буквами -->
+      <div id="teacherBoardWrapper" class="crossword-board-wrapper mb-4">
+        <div id="teacherGridContainer" class="w-100 overflow-auto text-center"></div>
+      </div>
+
+      <!-- Вопросы с ответами -->
+      <div class="clues-container">
+        <div class="clues-block">
+          <h4 class="clues-block-title">
+            <i class="fa-solid fa-arrows-left-right text-primary"></i>
+            <span>По горизонтали (с ответами)</span>
+          </h4>
+          <div id="teacherAcrossClues"></div>
+        </div>
+        <div class="clues-block">
+          <h4 class="clues-block-title">
+            <i class="fa-solid fa-arrows-up-down text-purple"></i>
+            <span>По вертикали (с ответами)</span>
+          </h4>
+          <div id="teacherDownClues"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- РЕЖИМ 4: ПЕЧАТЬ А4                             -->
+    <!-- ============================================== -->
+    <div id="viewPrint" class="mode-view d-none">
+      <div class="lu-card no-print mb-4">
+        <div class="lu-card-header">
+          <h3 class="lu-card-title">
+            <i class="fa-solid fa-sliders text-primary"></i>
+            <span>Настройки печатного листа А4</span>
+          </h3>
+          <button id="btnTriggerPrint" class="btn-ustazlab-primary">
+            <i class="fa-solid fa-print"></i>
+            <span>Распечатать / Сохранить в PDF</span>
+          </button>
+        </div>
+
+        <div class="row g-3 align-items-center">
+          <div class="col-md-4">
+            <label class="form-label small fw-bold text-muted mb-1">Вариант листа:</label>
+            <select id="printTypeSelect" class="form-select">
+              <option value="student">Задание для ученика (пустая сетка)</option>
+              <option value="teacher">Ключ с ответами для учителя</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold text-muted mb-1">Стиль оформления:</label>
+            <select id="printColorSelect" class="form-select">
+              <option value="bw">Чёрно-белый (экономный для тонера)</option>
+              <option value="color">Цветной (фирменный стиль)</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold text-muted mb-1">Размер клеток:</label>
+            <select id="printCellSizeSelect" class="form-select">
+              <option value="32">Стандартный (32 px)</option>
+              <option value="38" selected>Крупный (38 px)</option>
+              <option value="26">Компактный (26 px)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Печатный контейнер (виден при предпросмотре и печати) -->
+      <div id="printSheetArea" class="print-page-container bg-white p-4 border rounded shadow-sm">
+        <div class="print-header">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <h2 id="printDocTitle" class="print-title">Кроссворд: Информатика</h2>
+              <div class="print-meta">
+                <span id="printDocSubject">Предмет: Информатика</span>
+                <span id="printDocTopic" class="ms-3">Тема: Устройство компьютера</span>
+              </div>
+            </div>
+            <div class="text-end">
+              <span id="printDocBadge" class="badge bg-secondary fs-6">Задание для ученика</span>
+            </div>
+          </div>
+
+          <div id="printStudentFields" class="print-student-line mt-3">
+            <div><strong>Ф.И. ученика:</strong> <span class="student-name-box" style="width: 250px;">&nbsp;</span></div>
+            <div><strong>Класс:</strong> <span class="student-name-box" style="width: 80px;">&nbsp;</span></div>
+            <div><strong>Дата:</strong> <span class="student-name-box" style="width: 110px;">&nbsp;</span></div>
+          </div>
+        </div>
+
+        <div id="printGridContainer" class="crossword-board-wrapper py-3"></div>
+
+        <div class="clues-container mt-3">
+          <div class="clues-block">
+            <h4 class="clues-block-title">По горизонтали</h4>
+            <div id="printAcrossClues"></div>
+          </div>
+          <div class="clues-block">
+            <h4 class="clues-block-title">По вертикали</h4>
+            <div id="printDownClues"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Генератор кроссвордов»</span>
+      <div class="footer-links d-flex align-items-center gap-3">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // ДЕМОНСТРАЦИОННЫЙ НАБОР СЛОВ (ИНФОРМАТИКА)
+      // ==========================================
+      const DEMO_WORDS = [
+        { id: 'w_1', word: 'АЛГОРИТМ', clue: 'Чёткая последовательность действий для исполнителя' },
+        { id: 'w_2', word: 'КОМПЬЮТЕР', clue: 'Универсальное электронное устройство обработки информации' },
+        { id: 'w_3', word: 'ПРОГРАММА', clue: 'Набор инструкций для компьютера на языке программирования' },
+        { id: 'w_4', word: 'КЛАВИАТУРА', clue: 'Устройство ручного ввода текста и команд' },
+        { id: 'w_5', word: 'МОНИТОР', clue: 'Устройство визуального отображения информации' },
+        { id: 'w_6', word: 'БРАУЗЕР', clue: 'Программа для просмотра веб-страниц в интернете' },
+        { id: 'w_7', word: 'ИНТЕРНЕТ', clue: 'Глобальная всемирная компьютерная сеть' },
+        { id: 'w_8', word: 'ПИКСЕЛЬ', clue: 'Наименьший неделимый элемент цифрового изображения' },
+        { id: 'w_9', word: 'ДАННЫЕ', clue: 'Информация, представленная в пригодном для обработки виде' },
+        { id: 'w_10', word: 'ФАЙЛ', clue: 'Поименованная область данных на носителе информации' }
+      ];
+
+      // Состояние приложения
+      const STATE = {
+        title: 'Информатика: Основные понятия',
+        subject: 'Информатика',
+        topic: 'Устройство компьютера и алгоритмы',
+        words: [],
+        activeMode: 'editor',
+        currentCrossword: null, // { width, height, grid, placed, unplaced, across, down }
+        studentAnswers: {}, // key "r,c" => char
+        activeWordId: null,
+        activeDir: 'H', // 'H' or 'V'
+        activeCell: null // { r, c }
+      };
+
+      const STORAGE_KEY = 'ustazlab_crossword_v1';
+
+      // ==========================================
+      // УТИЛИТЫ И НОРМАЛИЗАЦИЯ СТРОК
+      // ==========================================
+      function sanitizeText(str) {
+        if (!str) return '';
+        const temp = document.createElement('div');
+        temp.textContent = str;
+        return temp.innerHTML;
+      }
+
+      function cleanWordAnswer(raw) {
+        if (!raw) return '';
+        // Переводим в верхний регистр с учетом казахского языка
+        const upper = raw.trim().toLocaleUpperCase('ru');
+        // Извлекаем только Unicode буквы (поддерживает русский, казахский, английский)
+        const letters = Array.from(upper).filter(ch => /\p{L}/u.test(ch));
+        return letters.join('');
+      }
+
+      function generateUniqueId() {
+        return 'w_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 6);
+      }
+
+      // ==========================================
+      // АЛГОРИТМ ПОСТРОЕНИЯ КРОССВОРДА
+      // ==========================================
+      function buildCrosswordAlgorithm(wordList, maxAttempts = 35) {
+        // Подготовка и фильтрация
+        const candidates = wordList.map((item, idx) => {
+          const raw = (item.word || '').trim();
+          const clean = cleanWordAnswer(raw);
+          return {
+            id: item.id || `w_${idx}`,
+            rawWord: raw,
+            cleanWord: clean,
+            chars: Array.from(clean),
+            clue: (item.clue || '').trim(),
+            length: Array.from(clean).length
+          };
+        }).filter(w => w.length >= 2);
+
+        if (candidates.length === 0) {
+          return { success: false, placed: [], unplaced: [] };
+        }
+
+        let bestResult = null;
+
+        for (let attempt = 0; attempt < maxAttempts; attempt++) {
+          const pool = [...candidates];
+          // Сортировка: на первой попытке длинные первыми. На остальных — с вариативностью.
+          if (attempt === 0) {
+            pool.sort((a, b) => b.length - a.length);
+          } else {
+            pool.sort((a, b) => {
+              const diff = b.length - a.length;
+              if (Math.abs(diff) <= 2) return Math.random() - 0.5;
+              return diff;
+            });
+            // Случайный стартовый элемент из тройки самых длинных
+            const topSlice = Math.min(3, pool.length);
+            const pick = Math.floor(Math.random() * topSlice);
+            const chosen = pool.splice(pick, 1)[0];
+            pool.unshift(chosen);
+          }
+
+          const grid = new Map(); // key "r,c" => { r, c, char, hWordId, vWordId }
+          const placed = [];
+          const unplaced = [];
+
+          const getCell = (r, c) => grid.get(`${r},${c}`);
+          const setCell = (r, c, char, dir, wordId) => {
+            const key = `${r},${c}`;
+            let cell = grid.get(key);
+            if (!cell) {
+              cell = { r, c, char, hWordId: null, vWordId: null };
+              grid.set(key, cell);
+            }
+            if (dir === 'H') cell.hWordId = wordId;
+            if (dir === 'V') cell.vWordId = wordId;
+          };
+
+          // Проверка допустимости размещения
+          function checkPlacement(w, r0, c0, dir) {
+            const L = w.chars.length;
+            const dr = dir === 'V' ? 1 : 0;
+            const dc = dir === 'H' ? 1 : 0;
+
+            // Клетка перед началом слова должна быть пустой
+            if (getCell(r0 - dr, c0 - dc)) return false;
+            // Клетка после конца слова должна быть пустой
+            if (getCell(r0 + L * dr, c0 + L * dc)) return false;
+
+            let intersections = 0;
+
+            for (let i = 0; i < L; i++) {
+              const r = r0 + i * dr;
+              const c = c0 + i * dc;
+              const cell = getCell(r, c);
+              const char = w.chars[i];
+
+              if (cell) {
+                // Если клетка занята: буква обязана совпадать
+                if (cell.char !== char) return false;
+                // Нельзя накладывать два параллельных слова в одном направлении
+                if (dir === 'H' && cell.hWordId) return false;
+                if (dir === 'V' && cell.vWordId) return false;
+                intersections++;
+              } else {
+                // Если клетка свободна: боковые перпендикулярные клетки обязаны быть пустыми
+                if (dir === 'H') {
+                  if (getCell(r - 1, c) || getCell(r + 1, c)) return false;
+                } else {
+                  if (getCell(r, c - 1) || getCell(r, c + 1)) return false;
+                }
+              }
+            }
+
+            // Каждое последующее слово обязано иметь минимум одно пересечение
+            if (placed.length > 0 && intersections === 0) return false;
+
+            return { valid: true, intersections };
+          }
+
+          // Размещаем первое слово в центре координат (0, 0)
+          const first = pool[0];
+          const firstDir = (attempt % 2 === 0) ? 'H' : 'V';
+          const fL = first.chars.length;
+          for (let i = 0; i < fL; i++) {
+            const r = firstDir === 'V' ? i : 0;
+            const c = firstDir === 'H' ? i : 0;
+            setCell(r, c, first.chars[i], firstDir, first.id);
+          }
+          placed.push({
+            ...first,
+            row: 0,
+            col: 0,
+            dir: firstDir,
+            intersections: 0
+          });
+
+          // Пытаемся разместить остальные слова
+          let remaining = pool.slice(1);
+          let progress = true;
+
+          while (remaining.length > 0 && progress) {
+            progress = false;
+            const nextRemaining = [];
+
+            for (const w of remaining) {
+              let bestCandidate = null;
+              let bestScore = -Infinity;
+
+              // Ищем точки пересечения с уже размещенными клетками
+              for (const [key, cell] of grid.entries()) {
+                for (let i = 0; i < w.chars.length; i++) {
+                  if (w.chars[i] === cell.char) {
+                    const dirs = [];
+                    if (cell.hWordId && !cell.vWordId) dirs.push('V');
+                    if (cell.vWordId && !cell.hWordId) dirs.push('H');
+                    if (!cell.hWordId && !cell.vWordId) dirs.push('H', 'V');
+
+                    for (const dir of dirs) {
+                      const dr = dir === 'V' ? 1 : 0;
+                      const dc = dir === 'H' ? 1 : 0;
+                      const r0 = cell.r - i * dr;
+                      const c0 = cell.c - i * dc;
+
+                      const check = checkPlacement(w, r0, c0, dir);
+                      if (check && check.valid) {
+                        // Оцениваем компактность
+                        let minR = 0, maxR = 0, minC = 0, maxC = 0;
+                        for (const [, c] of grid.entries()) {
+                          if (c.r < minR) minR = c.r;
+                          if (c.r > maxR) maxR = c.r;
+                          if (c.c < minC) minC = c.c;
+                          if (c.c > maxC) maxC = c.c;
+                        }
+                        const endR = r0 + (w.chars.length - 1) * dr;
+                        const endC = c0 + (w.chars.length - 1) * dc;
+                        minR = Math.min(minR, r0, endR);
+                        maxR = Math.max(maxR, r0, endR);
+                        minC = Math.min(minC, c0, endC);
+                        maxC = Math.max(maxC, c0, endC);
+
+                        const h = maxR - minR + 1;
+                        const wBox = maxC - minC + 1;
+                        const area = h * wBox;
+                        const aspect = Math.abs(h - wBox);
+
+                        const score = (check.intersections * 50) - (area * 0.4) - (aspect * 1.5);
+
+                        if (score > bestScore) {
+                          bestScore = score;
+                          bestCandidate = {
+                            word: w,
+                            row: r0,
+                            col: c0,
+                            dir,
+                            intersections: check.intersections
+                          };
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+
+              if (bestCandidate) {
+                const { word: pw, row, col, dir, intersections } = bestCandidate;
+                const dr = dir === 'V' ? 1 : 0;
+                const dc = dir === 'H' ? 1 : 0;
+                for (let i = 0; i < pw.chars.length; i++) {
+                  const r = row + i * dr;
+                  const c = col + i * dc;
+                  setCell(r, c, pw.chars[i], dir, pw.id);
+                }
+                placed.push({
+                  ...pw,
+                  row,
+                  col,
+                  dir,
+                  intersections
+                });
+                progress = true;
+              } else {
+                nextRemaining.push(w);
+              }
+            }
+            remaining = nextRemaining;
+          }
+
+          for (const w of remaining) {
+            unplaced.push(w);
+          }
+
+          // Оценка результата попытки
+          let minR = Infinity, maxR = -Infinity, minC = Infinity, maxC = -Infinity;
+          for (const [, cell] of grid.entries()) {
+            if (cell.r < minR) minR = cell.r;
+            if (cell.r > maxR) maxR = cell.r;
+            if (cell.c < minC) minC = cell.c;
+            if (cell.c > maxC) maxC = cell.c;
+          }
+
+          const gridWidth = maxC - minC + 1;
+          const gridHeight = maxR - minR + 1;
+          const totalIntersections = placed.reduce((sum, p) => sum + p.intersections, 0);
+
+          const overallScore = (placed.length * 1000) + (totalIntersections * 80) - (gridWidth * gridHeight);
+
+          if (!bestResult || overallScore > bestResult.overallScore) {
+            bestResult = {
+              attempt,
+              overallScore,
+              placed,
+              unplaced,
+              gridWidth,
+              gridHeight,
+              minR,
+              minC,
+              maxR,
+              maxC,
+              gridMap: grid
+            };
+            if (unplaced.length === 0 && attempt >= 12) {
+              break;
+            }
+          }
+        }
+
+        // Нормализация координат: сдвиг к (0, 0)
+        const normalizedPlaced = bestResult.placed.map(p => ({
+          ...p,
+          row: p.row - bestResult.minR,
+          col: p.col - bestResult.minC
+        }));
+
+        const H = bestResult.gridHeight;
+        const W = bestResult.gridWidth;
+        const finalGrid = Array.from({ length: H }, () => Array.from({ length: W }, () => null));
+
+        for (const [, cell] of bestResult.gridMap.entries()) {
+          const r = cell.r - bestResult.minR;
+          const c = cell.c - bestResult.minC;
+          finalGrid[r][c] = {
+            char: cell.char,
+            hWordId: cell.hWordId,
+            vWordId: cell.vWordId,
+            number: null
+          };
+        }
+
+        // Присвоение номеров клеткам и словам
+        let currentNum = 1;
+        for (let r = 0; r < H; r++) {
+          for (let c = 0; c < W; c++) {
+            const cell = finalGrid[r][c];
+            if (!cell) continue;
+
+            let isStart = false;
+            const hWord = normalizedPlaced.find(p => p.dir === 'H' && p.row === r && p.col === c);
+            if (hWord) {
+              isStart = true;
+              hWord.number = currentNum;
+            }
+            const vWord = normalizedPlaced.find(p => p.dir === 'V' && p.row === r && p.col === c);
+            if (vWord) {
+              isStart = true;
+              vWord.number = currentNum;
+            }
+
+            if (isStart) {
+              cell.number = currentNum;
+              currentNum++;
+            }
+          }
+        }
+
+        const across = normalizedPlaced.filter(p => p.dir === 'H').sort((a, b) => a.number - b.number);
+        const down = normalizedPlaced.filter(p => p.dir === 'V').sort((a, b) => a.number - b.number);
+
+        return {
+          success: true,
+          width: W,
+          height: H,
+          grid: finalGrid,
+          placed: normalizedPlaced,
+          unplaced: bestResult.unplaced,
+          across,
+          down
+        };
+      }
+
+      // ==========================================
+      // ЛОКАЛЬНОЕ ХРАНЕНИЕ (LOCAL STORAGE)
+      // ==========================================
+      function saveToLocalStorage() {
+        try {
+          const data = {
+            title: STATE.title,
+            subject: STATE.subject,
+            topic: STATE.topic,
+            words: STATE.words
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+          console.warn('LocalStorage save failed:', e);
+        }
+      }
+
+      function loadFromLocalStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const data = JSON.parse(raw);
+            if (data && Array.isArray(data.words) && data.words.length > 0) {
+              STATE.title = data.title || STATE.title;
+              STATE.subject = data.subject || STATE.subject;
+              STATE.topic = data.topic || STATE.topic;
+              STATE.words = data.words;
+              return true;
+            }
+          }
+        } catch (e) {
+          console.warn('LocalStorage load failed:', e);
+        }
+        return false;
+      }
+
+      // ==========================================
+      // РЕНДЕР СПИСКА СЛОВ В РЕДАКТОРЕ
+      // ==========================================
+      function renderWordsList() {
+        const container = document.getElementById('wordsListContainer');
+        const badge = document.getElementById('wordsCountBadge');
+        badge.textContent = STATE.words.length;
+
+        if (STATE.words.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-4 text-muted">
+              <i class="fa-solid fa-list-ol fa-2x mb-2 text-secondary opacity-50"></i>
+              <p class="small mb-0">В списке пока нет слов.<br>Добавьте первое слово или загрузите демо-набор.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = '';
+        STATE.words.forEach((item, index) => {
+          const div = document.createElement('div');
+          div.className = 'word-item';
+          div.innerHTML = `
+            <div class="flex-grow-1 overflow-hidden">
+              <div class="d-flex align-items-center gap-2">
+                <span class="word-badge">${sanitizeText(cleanWordAnswer(item.word))}</span>
+                <span class="small text-muted">(${item.word.length} букв)</span>
+              </div>
+              <div class="word-clue-text text-truncate" title="${sanitizeText(item.clue)}">
+                ${sanitizeText(item.clue)}
+              </div>
+            </div>
+            <div class="word-actions">
+              <button class="btn-icon-action btn-move-up" data-id="${item.id}" title="Переместить выше" ${index === 0 ? 'disabled' : ''}>
+                <i class="fa-solid fa-arrow-up"></i>
+              </button>
+              <button class="btn-icon-action btn-move-down" data-id="${item.id}" title="Переместить ниже" ${index === STATE.words.length - 1 ? 'disabled' : ''}>
+                <i class="fa-solid fa-arrow-down"></i>
+              </button>
+              <button class="btn-icon-action btn-edit" data-id="${item.id}" title="Редактировать">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button class="btn-icon-action btn-duplicate" data-id="${item.id}" title="Дублировать">
+                <i class="fa-solid fa-copy"></i>
+              </button>
+              <button class="btn-icon-action btn-delete" data-id="${item.id}" title="Удалить">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          `;
+          container.appendChild(div);
+        });
+
+        attachWordActionListeners();
+      }
+
+      function attachWordActionListeners() {
+        const container = document.getElementById('wordsListContainer');
+
+        container.querySelectorAll('.btn-edit').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.id;
+            const item = STATE.words.find(w => w.id === id);
+            if (item) {
+              document.getElementById('editWordId').value = item.id;
+              document.getElementById('wordInput').value = item.word;
+              document.getElementById('clueInput').value = item.clue;
+              document.getElementById('editorFormTitle').textContent = 'Редактировать слово';
+              document.getElementById('btnSaveWordText').textContent = 'Сохранить изменения';
+              document.getElementById('btnCancelEdit').classList.remove('d-none');
+              document.getElementById('wordInput').focus();
+            }
+          };
+        });
+
+        container.querySelectorAll('.btn-duplicate').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.id;
+            const item = STATE.words.find(w => w.id === id);
+            if (item) {
+              const copy = {
+                id: generateUniqueId(),
+                word: item.word,
+                clue: item.clue + ' (копия)'
+              };
+              STATE.words.push(copy);
+              saveToLocalStorage();
+              renderWordsList();
+            }
+          };
+        });
+
+        container.querySelectorAll('.btn-delete').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.id;
+            STATE.words = STATE.words.filter(w => w.id !== id);
+            saveToLocalStorage();
+            renderWordsList();
+          };
+        });
+
+        container.querySelectorAll('.btn-move-up').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.id;
+            const idx = STATE.words.findIndex(w => w.id === id);
+            if (idx > 0) {
+              const temp = STATE.words[idx];
+              STATE.words[idx] = STATE.words[idx - 1];
+              STATE.words[idx - 1] = temp;
+              saveToLocalStorage();
+              renderWordsList();
+            }
+          };
+        });
+
+        container.querySelectorAll('.btn-move-down').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.dataset.id;
+            const idx = STATE.words.findIndex(w => w.id === id);
+            if (idx >= 0 && idx < STATE.words.length - 1) {
+              const temp = STATE.words[idx];
+              STATE.words[idx] = STATE.words[idx + 1];
+              STATE.words[idx + 1] = temp;
+              saveToLocalStorage();
+              renderWordsList();
+            }
+          };
+        });
+      }
+
+      // ==========================================
+      // РЕНДЕР СЕТОК КРОССВОРДА ВО ВСЕХ РЕЖИМАХ
+      // ==========================================
+      function renderAllGrids() {
+        const cw = STATE.currentCrossword;
+        if (!cw || !cw.success) return;
+
+        // Обновляем статистику
+        document.getElementById('statPlacedWords').textContent = `Размещено: ${cw.placed.length} из ${cw.placed.length + cw.unplaced.length}`;
+        document.getElementById('statGridDimensions').textContent = `Сетка: ${cw.width} × ${cw.height}`;
+
+        // Плашка неразмещенных слов
+        const unplacedAlert = document.getElementById('unplacedAlertBox');
+        const unplacedTags = document.getElementById('unplacedWordsTags');
+        if (cw.unplaced.length > 0) {
+          unplacedAlert.classList.remove('d-none');
+          unplacedTags.innerHTML = cw.unplaced.map(u => `
+            <span class="unplaced-word-tag">${sanitizeText(u.cleanWord)}</span>
+          `).join('');
+        } else {
+          unplacedAlert.classList.add('d-none');
+        }
+
+        // 1. Предпросмотр в редакторе
+        renderGridToContainer(
+          document.getElementById('editorGridContainer'),
+          'preview',
+          document.getElementById('editorGridPlaceholder')
+        );
+
+        // 2. Сетка ученика
+        renderGridToContainer(
+          document.getElementById('studentGridContainer'),
+          'student'
+        );
+        renderCluesLists('student');
+
+        // 3. Сетка учителя
+        renderGridToContainer(
+          document.getElementById('teacherGridContainer'),
+          'teacher'
+        );
+        renderCluesLists('teacher');
+
+        // 4. Печатный лист
+        renderGridToContainer(
+          document.getElementById('printGridContainer'),
+          document.getElementById('printTypeSelect').value
+        );
+        renderCluesLists('print');
+      }
+
+      function renderGridToContainer(container, mode, placeholder = null) {
+        const cw = STATE.currentCrossword;
+        if (!cw) return;
+
+        if (placeholder) placeholder.classList.add('d-none');
+        container.classList.remove('d-none');
+        container.innerHTML = '';
+
+        const table = document.createElement('table');
+        table.className = 'crossword-table';
+
+        const cellSize = (mode === 'print') ? document.getElementById('printCellSizeSelect').value + 'px' : '40px';
+
+        for (let r = 0; r < cw.height; r++) {
+          const tr = document.createElement('tr');
+          for (let c = 0; c < cw.width; c++) {
+            const td = document.createElement('td');
+            td.className = 'cw-cell';
+            td.style.width = cellSize;
+            td.style.height = cellSize;
+
+            const cell = cw.grid[r][c];
+            if (cell) {
+              td.classList.add('active-cell');
+              td.dataset.row = r;
+              td.dataset.col = c;
+              if (cell.hWordId) td.dataset.hWord = cell.hWordId;
+              if (cell.vWordId) td.dataset.vWord = cell.vWordId;
+
+              // Номер в левом верхнем углу
+              if (cell.number) {
+                const numSpan = document.createElement('span');
+                numSpan.className = 'cw-number';
+                numSpan.textContent = cell.number;
+                td.appendChild(numSpan);
+              }
+
+              // Буква или инпут
+              if (mode === 'student') {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'cw-input';
+                input.maxLength = 1;
+                input.dataset.row = r;
+                input.dataset.col = c;
+                input.value = STATE.studentAnswers[`${r},${c}`] || '';
+                td.appendChild(input);
+              } else {
+                // Статическая буква (учитель или предпросмотр)
+                const span = document.createElement('span');
+                span.className = 'cw-letter-static';
+                span.textContent = cell.char;
+                td.appendChild(span);
+              }
+            }
+
+            tr.appendChild(td);
+          }
+          table.appendChild(tr);
+        }
+
+        container.appendChild(table);
+
+        if (mode === 'student') {
+          attachStudentInputHandlers(container);
+        }
+      }
+
+      // ==========================================
+      // РЕНДЕР СПИСКОВ ВОПРОСОВ (ACROSS / DOWN)
+      // ==========================================
+      function renderCluesLists(target) {
+        const cw = STATE.currentCrossword;
+        if (!cw) return;
+
+        let acrossContainer, downContainer;
+        if (target === 'student') {
+          acrossContainer = document.getElementById('studentAcrossClues');
+          downContainer = document.getElementById('studentDownClues');
+        } else if (target === 'teacher') {
+          acrossContainer = document.getElementById('teacherAcrossClues');
+          downContainer = document.getElementById('teacherDownClues');
+        } else if (target === 'print') {
+          acrossContainer = document.getElementById('printAcrossClues');
+          downContainer = document.getElementById('printDownClues');
+        }
+
+        const isTeacher = (target === 'teacher') || (target === 'print' && document.getElementById('printTypeSelect').value === 'teacher');
+
+        const buildItems = (items) => {
+          if (items.length === 0) return '<div class="text-muted small py-2">Нет слов</div>';
+          return items.map(item => `
+            <div class="clue-item" data-word-id="${item.id}" data-dir="${item.dir}">
+              <span class="clue-number">${item.number}.</span>
+              <span class="clue-text flex-grow-1">${sanitizeText(item.clue)}</span>
+              ${isTeacher ? `<span class="clue-answer-badge">${sanitizeText(item.cleanWord)}</span>` : ''}
+            </div>
+          `).join('');
+        };
+
+        if (acrossContainer) acrossContainer.innerHTML = buildItems(cw.across);
+        if (downContainer) downContainer.innerHTML = buildItems(cw.down);
+
+        // Интерактивная подсветка при клике на вопрос в режиме ученика
+        if (target === 'student') {
+          document.querySelectorAll('#viewStudent .clue-item').forEach(el => {
+            el.onclick = () => {
+              const wordId = el.dataset.wordId;
+              const word = cw.placed.find(w => w.id === wordId);
+              if (word) {
+                STATE.activeWordId = word.id;
+                STATE.activeDir = word.dir;
+                highlightWordInGrid(word);
+                // Фокус на первую клетку этого слова
+                const input = document.querySelector(`#studentGridContainer input[data-row="${word.row}"][data-col="${word.col}"]`);
+                if (input) input.focus();
+              }
+            };
+          });
+        }
+      }
+
+      // ==========================================
+      // ИНТЕРАКТИВНОЕ УПРАВЛЕНИЕ В РЕЖИМЕ УЧЕНИКА
+      // ==========================================
+      function attachStudentInputHandlers(container) {
+        const cw = STATE.currentCrossword;
+        if (!cw) return;
+
+        const inputs = container.querySelectorAll('.cw-input');
+
+        inputs.forEach(input => {
+          input.addEventListener('focus', function () {
+            const r = parseInt(this.dataset.row);
+            const c = parseInt(this.dataset.col);
+            STATE.activeCell = { r, c };
+
+            const cell = cw.grid[r][c];
+            if (!cell) return;
+
+            // Определяем активное слово
+            let targetWordId = null;
+            if (STATE.activeDir === 'H' && cell.hWordId) {
+              targetWordId = cell.hWordId;
+            } else if (STATE.activeDir === 'V' && cell.vWordId) {
+              targetWordId = cell.vWordId;
+            } else {
+              targetWordId = cell.hWordId || cell.vWordId;
+              STATE.activeDir = cell.hWordId ? 'H' : 'V';
+            }
+
+            STATE.activeWordId = targetWordId;
+            const word = cw.placed.find(w => w.id === targetWordId);
+            if (word) highlightWordInGrid(word);
+          });
+
+          // Клик по ячейке: если уже активна и на пересечении — переключаем H <-> V
+          input.addEventListener('click', function () {
+            const r = parseInt(this.dataset.row);
+            const c = parseInt(this.dataset.col);
+            const cell = cw.grid[r][c];
+            if (cell && cell.hWordId && cell.vWordId) {
+              STATE.activeDir = (STATE.activeDir === 'H') ? 'V' : 'H';
+              const newWordId = (STATE.activeDir === 'H') ? cell.hWordId : cell.vWordId;
+              STATE.activeWordId = newWordId;
+              const word = cw.placed.find(w => w.id === newWordId);
+              if (word) highlightWordInGrid(word);
+            }
+          });
+
+          // Ввод буквы
+          input.addEventListener('input', function (e) {
+            const val = this.value;
+            if (val) {
+              const char = cleanWordAnswer(val).slice(-1);
+              this.value = char;
+              const r = parseInt(this.dataset.row);
+              const c = parseInt(this.dataset.col);
+              STATE.studentAnswers[`${r},${c}`] = char;
+
+              // Автопереход к следующей клетке активного слова
+              if (char) {
+                moveToNextCell(r, c, 1);
+              }
+            } else {
+              const r = parseInt(this.dataset.row);
+              const c = parseInt(this.dataset.col);
+              delete STATE.studentAnswers[`${r},${c}`];
+            }
+          });
+
+          // Навигация с клавиатуры
+          input.addEventListener('keydown', function (e) {
+            const r = parseInt(this.dataset.row);
+            const c = parseInt(this.dataset.col);
+
+            switch (e.key) {
+              case 'Backspace':
+                if (!this.value) {
+                  e.preventDefault();
+                  moveToNextCell(r, c, -1, true);
+                } else {
+                  this.value = '';
+                  delete STATE.studentAnswers[`${r},${c}`];
+                }
+                break;
+              case 'ArrowRight':
+                e.preventDefault();
+                moveFocusByDelta(r, c, 0, 1);
+                break;
+              case 'ArrowLeft':
+                e.preventDefault();
+                moveFocusByDelta(r, c, 0, -1);
+                break;
+              case 'ArrowDown':
+                e.preventDefault();
+                moveFocusByDelta(r, c, 1, 0);
+                break;
+              case 'ArrowUp':
+                e.preventDefault();
+                moveFocusByDelta(r, c, -1, 0);
+                break;
+              case ' ':
+                e.preventDefault();
+                // Пробел переключает направление
+                const cell = cw.grid[r][c];
+                if (cell && cell.hWordId && cell.vWordId) {
+                  STATE.activeDir = (STATE.activeDir === 'H') ? 'V' : 'H';
+                  const newWordId = (STATE.activeDir === 'H') ? cell.hWordId : cell.vWordId;
+                  STATE.activeWordId = newWordId;
+                  const word = cw.placed.find(w => w.id === newWordId);
+                  if (word) highlightWordInGrid(word);
+                }
+                break;
+            }
+          });
+        });
+      }
+
+      function moveToNextCell(r, c, step, clearTarget = false) {
+        const cw = STATE.currentCrossword;
+        if (!cw) return;
+
+        const dr = STATE.activeDir === 'V' ? step : 0;
+        const dc = STATE.activeDir === 'H' ? step : 0;
+        const nextR = r + dr;
+        const nextC = c + dc;
+
+        const nextInput = document.querySelector(`#studentGridContainer input[data-row="${nextR}"][data-col="${nextC}"]`);
+        if (nextInput) {
+          nextInput.focus();
+          if (clearTarget) {
+            nextInput.value = '';
+            delete STATE.studentAnswers[`${nextR},${nextC}`];
+          }
+        }
+      }
+
+      function moveFocusByDelta(r, c, dr, dc) {
+        const targetR = r + dr;
+        const targetC = c + dc;
+        const targetInput = document.querySelector(`#studentGridContainer input[data-row="${targetR}"][data-col="${targetC}"]`);
+        if (targetInput) {
+          targetInput.focus();
+        }
+      }
+
+      function highlightWordInGrid(word) {
+        document.querySelectorAll('#studentGridContainer .cw-cell').forEach(td => {
+          td.classList.remove('cell-highlight');
+        });
+        document.querySelectorAll('#viewStudent .clue-item').forEach(el => {
+          el.classList.remove('active-clue');
+        });
+
+        if (!word) return;
+
+        // Подсвечиваем клетки
+        const dr = word.dir === 'V' ? 1 : 0;
+        const dc = word.dir === 'H' ? 1 : 0;
+        for (let i = 0; i < word.chars.length; i++) {
+          const r = word.row + i * dr;
+          const c = word.col + i * dc;
+          const cellTd = document.querySelector(`#studentGridContainer td[data-row="${r}"][data-col="${c}"]`);
+          if (cellTd) cellTd.classList.add('cell-highlight');
+        }
+
+        // Подсвечиваем вопрос в списке
+        const clueEl = document.querySelector(`#viewStudent .clue-item[data-word-id="${word.id}"]`);
+        if (clueEl) {
+          clueEl.classList.add('active-clue');
+          clueEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      // ==========================================
+      // ПРОВЕРКА ОТВЕТОВ УЧЕНИКА
+      // ==========================================
+      function checkStudentAnswers() {
+        const cw = STATE.currentCrossword;
+        if (!cw) return;
+
+        let totalWords = cw.placed.length;
+        let correctWords = 0;
+        let totalCells = 0;
+        let correctCells = 0;
+
+        // Проверяем каждую клетку
+        for (let r = 0; r < cw.height; r++) {
+          for (let c = 0; c < cw.width; c++) {
+            const cell = cw.grid[r][c];
+            if (!cell) continue;
+            totalCells++;
+
+            const cellTd = document.querySelector(`#studentGridContainer td[data-row="${r}"][data-col="${c}"]`);
+            const userChar = STATE.studentAnswers[`${r},${c}`] || '';
+
+            cellTd.classList.remove('cell-correct', 'cell-error');
+
+            if (userChar === cell.char) {
+              correctCells++;
+              cellTd.classList.add('cell-correct');
+            } else if (userChar !== '') {
+              cellTd.classList.add('cell-error');
+            }
+          }
+        }
+
+        // Проверяем каждое слово целиком
+        cw.placed.forEach(w => {
+          let wordMatch = true;
+          const dr = w.dir === 'V' ? 1 : 0;
+          const dc = w.dir === 'H' ? 1 : 0;
+          for (let i = 0; i < w.chars.length; i++) {
+            const r = w.row + i * dr;
+            const c = w.col + i * dc;
+            if (STATE.studentAnswers[`${r},${c}`] !== w.chars[i]) {
+              wordMatch = false;
+              break;
+            }
+          }
+          if (wordMatch) correctWords++;
+        });
+
+        const percent = Math.round((correctWords / totalWords) * 100);
+        const scoreBadge = document.getElementById('studentScoreBadge');
+        const scoreText = document.getElementById('studentScoreText');
+
+        scoreBadge.className = 'stat-pill ' + (percent === 100 ? 'success' : (percent >= 60 ? 'warning' : ''));
+        scoreBadge.classList.remove('d-none');
+        scoreText.textContent = `Слов верно: ${correctWords} из ${totalWords} (${percent}%)`;
+      }
+
+      // ==========================================
+      // ПЕРЕКЛЮЧЕНИЕ РЕЖИМОВ
+      // ==========================================
+      function setMode(mode) {
+        STATE.activeMode = mode;
+
+        document.querySelectorAll('.nav-link-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.mode === mode);
+        });
+
+        document.querySelectorAll('.mode-view').forEach(view => {
+          view.classList.add('d-none');
+        });
+
+        if (mode === 'editor') {
+          document.getElementById('viewEditor').classList.remove('d-none');
+        } else if (mode === 'student') {
+          document.getElementById('viewStudent').classList.remove('d-none');
+        } else if (mode === 'teacher') {
+          document.getElementById('viewTeacher').classList.remove('d-none');
+        } else if (mode === 'print') {
+          document.getElementById('viewPrint').classList.remove('d-none');
+          updatePrintView();
+        }
+      }
+
+      function updatePrintView() {
+        document.getElementById('printDocTitle').textContent = `Кроссворд: ${STATE.title}`;
+        document.getElementById('printDocSubject').textContent = `Предмет: ${STATE.subject}`;
+        document.getElementById('printDocTopic').textContent = `Тема: ${STATE.topic}`;
+
+        const isTeacher = document.getElementById('printTypeSelect').value === 'teacher';
+        document.getElementById('printDocBadge').textContent = isTeacher ? 'Ключ с ответами (учитель)' : 'Задание для ученика';
+        document.getElementById('printStudentFields').style.display = isTeacher ? 'none' : 'flex';
+
+        renderGridToContainer(
+          document.getElementById('printGridContainer'),
+          isTeacher ? 'teacher' : 'print'
+        );
+        renderCluesLists('print');
+      }
+
+      // ==========================================
+      // ИНИЦИАЛИЗАЦИЯ И СОБЫТИЯ
+      // ==========================================
+      function init() {
+        // Загрузка сохранённого набора или демонстрационного
+        if (!loadFromLocalStorage()) {
+          STATE.words = JSON.parse(JSON.stringify(DEMO_WORDS));
+        }
+
+        document.getElementById('cwTitleInput').value = STATE.title;
+        document.getElementById('cwSubjectInput').value = STATE.subject;
+        document.getElementById('cwTopicInput').value = STATE.topic;
+
+        renderWordsList();
+
+        // Сборка начального кроссворда
+        triggerBuildCrossword();
+
+        // Переключение режимов
+        document.querySelectorAll('.nav-link-btn').forEach(btn => {
+          btn.onclick = () => setMode(btn.dataset.mode);
+        });
+
+        // Синхронизация заголовков
+        document.getElementById('cwTitleInput').oninput = (e) => {
+          STATE.title = e.target.value.trim() || 'Кроссворд';
+          saveToLocalStorage();
+        };
+        document.getElementById('cwSubjectInput').oninput = (e) => {
+          STATE.subject = e.target.value.trim() || 'Предмет';
+          saveToLocalStorage();
+        };
+        document.getElementById('cwTopicInput').oninput = (e) => {
+          STATE.topic = e.target.value.trim() || 'Тема урока';
+          saveToLocalStorage();
+        };
+
+        // Кнопка «Построить кроссворд»
+        document.getElementById('btnBuildCrossword').onclick = () => {
+          triggerBuildCrossword();
+        };
+
+        // Кнопка «Перестроить кроссворд»
+        document.getElementById('btnRebuildCrossword').onclick = () => {
+          triggerBuildCrossword();
+        };
+
+        // Добавление одиночного слова
+        document.getElementById('singleWordForm').onsubmit = (e) => {
+          e.preventDefault();
+          const wordVal = document.getElementById('wordInput').value.trim();
+          const clueVal = document.getElementById('clueInput').value.trim();
+          const editId = document.getElementById('editWordId').value;
+
+          const clean = cleanWordAnswer(wordVal);
+          if (clean.length < 2) {
+            alert('Слово должно содержать минимум 2 буквы!');
+            return;
+          }
+
+          if (editId) {
+            // Редактирование
+            const item = STATE.words.find(w => w.id === editId);
+            if (item) {
+              item.word = wordVal;
+              item.clue = clueVal;
+            }
+          } else {
+            // Новое слово
+            STATE.words.push({
+              id: generateUniqueId(),
+              word: wordVal,
+              clue: clueVal
+            });
+          }
+
+          saveToLocalStorage();
+          renderWordsList();
+          resetEditorForm();
+          triggerBuildCrossword();
+        };
+
+        // Отмена редактирования
+        document.getElementById('btnCancelEdit').onclick = resetEditorForm;
+
+        // Переключатель массового ввода
+        document.getElementById('btnToggleBulk').onclick = () => {
+          const bulkBox = document.getElementById('bulkAddBlock');
+          bulkBox.classList.toggle('d-none');
+        };
+
+        // Применение массового ввода
+        document.getElementById('btnApplyBulk').onclick = applyBulkWords;
+
+        // Демо-набор
+        document.getElementById('btnLoadDemoSet').onclick = () => {
+          if (confirm('Загрузить демонстрационный набор «Информатика»? Текущие слова будут заменены.')) {
+            STATE.words = JSON.parse(JSON.stringify(DEMO_WORDS));
+            STATE.title = 'Информатика: Основные понятия';
+            STATE.subject = 'Информатика';
+            STATE.topic = 'Устройство компьютера и алгоритмы';
+            document.getElementById('cwTitleInput').value = STATE.title;
+            document.getElementById('cwSubjectInput').value = STATE.subject;
+            document.getElementById('cwTopicInput').value = STATE.topic;
+            saveToLocalStorage();
+            renderWordsList();
+            triggerBuildCrossword();
+          }
+        };
+
+        // Очистить все слова
+        document.getElementById('btnClearAllWords').onclick = () => {
+          if (confirm('Вы уверены, что хотите удалить все слова из набора?')) {
+            STATE.words = [];
+            saveToLocalStorage();
+            renderWordsList();
+            document.getElementById('editorGridPlaceholder').classList.remove('d-none');
+            document.getElementById('editorGridContainer').classList.add('d-none');
+          }
+        };
+
+        // Инструменты ученика
+        document.getElementById('btnCheckStudentAnswers').onclick = checkStudentAnswers;
+        document.getElementById('btnClearStudentInputs').onclick = () => {
+          if (confirm('Очистить все введенные вами ответы?')) {
+            STATE.studentAnswers = {};
+            document.querySelectorAll('#studentGridContainer .cw-input').forEach(inp => inp.value = '');
+            document.querySelectorAll('#studentGridContainer .cw-cell').forEach(td => {
+              td.classList.remove('cell-correct', 'cell-error');
+            });
+            document.getElementById('studentScoreBadge').classList.add('d-none');
+          }
+        };
+
+        // Полноэкранный режим
+        document.getElementById('btnFullscreenPreview').onclick = () => {
+          toggleFullscreen(document.getElementById('editorBoardWrapper'));
+        };
+        document.getElementById('btnFullscreenStudent').onclick = () => {
+          toggleFullscreen(document.getElementById('studentBoardWrapper'));
+        };
+
+        // Печать
+        document.getElementById('btnTriggerPrint').onclick = () => window.print();
+        document.getElementById('btnPrintTeacherKey').onclick = () => {
+          setMode('print');
+          document.getElementById('printTypeSelect').value = 'teacher';
+          updatePrintView();
+          setTimeout(() => window.print(), 200);
+        };
+
+        document.getElementById('printTypeSelect').onchange = updatePrintView;
+        document.getElementById('printColorSelect').onchange = (e) => {
+          const area = document.getElementById('printSheetArea');
+          if (e.target.value === 'bw') {
+            area.style.filter = 'grayscale(100%)';
+          } else {
+            area.style.filter = 'none';
+          }
+        };
+        document.getElementById('printCellSizeSelect').onchange = updatePrintView;
+
+        // JSON экспорт и импорт
+        document.getElementById('btnExportJson').onclick = exportCrosswordJson;
+        document.getElementById('inputImportJson').onchange = importCrosswordJson;
+      }
+
+      function triggerBuildCrossword() {
+        if (STATE.words.length === 0) {
+          alert('Добавьте хотя бы 2 слова для построения кроссворда!');
+          return;
+        }
+
+        const result = buildCrosswordAlgorithm(STATE.words);
+        STATE.currentCrossword = result;
+        STATE.studentAnswers = {};
+        renderAllGrids();
+      }
+
+      function resetEditorForm() {
+        document.getElementById('singleWordForm').reset();
+        document.getElementById('editWordId').value = '';
+        document.getElementById('editorFormTitle').textContent = 'Добавить слово';
+        document.getElementById('btnSaveWordText').textContent = 'Добавить в список';
+        document.getElementById('btnCancelEdit').classList.add('d-none');
+      }
+
+      function applyBulkWords() {
+        const text = document.getElementById('bulkTextarea').value.trim();
+        const feedback = document.getElementById('bulkErrorFeedback');
+        feedback.classList.add('d-none');
+        feedback.textContent = '';
+
+        if (!text) {
+          feedback.textContent = 'Поле ввода пусто! Вставьте строки со словами и вопросами.';
+          feedback.classList.remove('d-none');
+          return;
+        }
+
+        const lines = text.split('\n');
+        const parsedWords = [];
+        const errors = [];
+
+        lines.forEach((line, lineIdx) => {
+          const trimmed = line.trim();
+          if (!trimmed) return; // пустые строки пропускаем
+
+          // Ищем разделители: —, -, :, \t
+          let parts = null;
+          if (trimmed.includes('—')) {
+            parts = trimmed.split('—');
+          } else if (trimmed.includes('–')) {
+            parts = trimmed.split('–');
+          } else if (trimmed.includes('-')) {
+            parts = trimmed.split('-');
+          } else if (trimmed.includes(':')) {
+            parts = trimmed.split(':');
+          } else if (trimmed.includes('\t')) {
+            parts = trimmed.split('\t');
+          }
+
+          if (!parts || parts.length < 2) {
+            errors.push(`Строка ${lineIdx + 1}: не найден разделитель между словом и определением («${trimmed.slice(0, 30)}...»)`);
+            return;
+          }
+
+          const rawWord = parts[0].trim();
+          const clue = parts.slice(1).join('—').trim();
+          const clean = cleanWordAnswer(rawWord);
+
+          if (clean.length < 2) {
+            errors.push(`Строка ${lineIdx + 1}: слово «${rawWord}» слишком короткое (минимум 2 буквы).`);
+            return;
+          }
+          if (!clue) {
+            errors.push(`Строка ${lineIdx + 1}: отсутствует определение к слову «${rawWord}».`);
+            return;
+          }
+
+          parsedWords.push({
+            id: generateUniqueId(),
+            word: rawWord,
+            clue: clue
+          });
+        });
+
+        if (errors.length > 0) {
+          feedback.innerHTML = '<strong>Обнаружены ошибки в формате строк:</strong><br>' + errors.slice(0, 5).join('<br>') + (errors.length > 5 ? `<br>...и ещё ${errors.length - 5} строк.` : '');
+          feedback.classList.remove('d-none');
+          return;
+        }
+
+        if (parsedWords.length === 0) {
+          feedback.textContent = 'Не удалось распознать слова. Проверьте правильность формата строк.';
+          feedback.classList.remove('d-none');
+          return;
+        }
+
+        STATE.words.push(...parsedWords);
+        saveToLocalStorage();
+        renderWordsList();
+        document.getElementById('bulkTextarea').value = '';
+        document.getElementById('bulkAddBlock').classList.add('d-none');
+        triggerBuildCrossword();
+      }
+
+      function toggleFullscreen(element) {
+        if (!document.fullscreenElement) {
+          if (element.requestFullscreen) {
+            element.requestFullscreen();
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        }
+      }
+
+      // ==========================================
+      // ЭКСПОРТ И ИМПОРТ JSON
+      // ==========================================
+      function exportCrosswordJson() {
+        const payload = {
+          version: '1.0',
+          app: 'Ұстаз Лаб_Crossword_Constructor',
+          created: new Date().toISOString(),
+          title: STATE.title,
+          subject: STATE.subject,
+          topic: STATE.topic,
+          words: STATE.words.map(w => ({ word: w.word, clue: w.clue }))
+        };
+
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const filename = (STATE.title || 'crossword').replace(/[^\w\dа-яёА-ЯЁӘҒҚҢӨҰҮҺІәғқңөұүһі]/g, '_').toLowerCase() + '.json';
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function importCrosswordJson(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (!data || typeof data !== 'object') {
+              throw new Error('Файл не содержит корректный JSON объект.');
+            }
+            if (!Array.isArray(data.words) || data.words.length === 0) {
+              throw new Error('В файле отсутствует массив слов (ключ "words").');
+            }
+
+            const validWords = [];
+            data.words.forEach((item, idx) => {
+              if (item && item.word && item.clue) {
+                validWords.push({
+                  id: generateUniqueId(),
+                  word: String(item.word).trim(),
+                  clue: String(item.clue).trim()
+                });
+              }
+            });
+
+            if (validWords.length === 0) {
+              throw new Error('Не найдено ни одного корректного слова с вопросом.');
+            }
+
+            STATE.title = data.title ? String(data.title).trim() : STATE.title;
+            STATE.subject = data.subject ? String(data.subject).trim() : STATE.subject;
+            STATE.topic = data.topic ? String(data.topic).trim() : STATE.topic;
+            STATE.words = validWords;
+
+            document.getElementById('cwTitleInput').value = STATE.title;
+            document.getElementById('cwSubjectInput').value = STATE.subject;
+            document.getElementById('cwTopicInput').value = STATE.topic;
+
+            saveToLocalStorage();
+            renderWordsList();
+            triggerBuildCrossword();
+            alert(`Кроссворд успешно импортирован! Загружено слов: ${validWords.length}`);
+          } catch (err) {
+            alert('Ошибка импорта JSON: ' + err.message);
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      // Запуск
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>

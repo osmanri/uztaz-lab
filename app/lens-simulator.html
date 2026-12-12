@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Симулятор линз онлайн | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивный симулятор геометрической оптики для 8–11 классов: собирающие и рассеивающие линзы, ход лучей, формула тонкой линзы, калькулятор и задачи.">
+  <meta name="keywords" content="симулятор линз онлайн, геометрическая оптика, формула тонкой линзы, собирающая линза, рассеивающая линза, построение лучей в линзе, линзалар симуляторы">
+  <link rel="canonical" href="https://ustazlab.kz/app/lens-simulator.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Симулятор линз: Интерактивная оптика | Ұстаз Лаб">
+  <meta property="og:description" content="Построение изображений в тонких линзах, ход основных лучей, формула тонкой линзы, калькулятор и тренажёр.">
+  <meta property="og:url" content="https://ustazlab.kz/app/lens-simulator.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_lens-simulator.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Симулятор линз | Ұстаз Лаб">
+  <meta name="twitter:description" content="Интерактивная геометрическая оптика: построение изображений и тренажёр.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_lens-simulator.jpg">
+
+  <!-- Schema.org WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Симулятор линз: Интерактивная оптика",
+    "url": "https://ustazlab.kz/app/lens-simulator.html",
+    "description": "Интерактивное образовательное веб-приложение для изучения геометрической оптики, формулы тонкой линзы и построения хода световых лучей.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KZT"
+    },
+    "creator": {
+      "@type": "EducationalOrganization",
+      "name": "Ұстаз Лаб",
+      "url": "https://ustazlab.kz/"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-lens-simulator.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-btn: linear-gradient(44.2deg, #9C00AE 0%, #5800D4 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #870097 0%, #4d00b0 62%, #0e00be 100%);
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --color-text: #0f172a;
+      --color-muted: #64748b;
+      --color-bg: #f8fafc;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(99, 0, 202, 0.08);
+      --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.08);
+
+      --color-object: #2563eb;
+      --color-image-real: #dc2626;
+      --color-image-virt: #f97316;
+      --color-ray1: #e11d48;
+      --color-ray2: #16a34a;
+      --color-ray3: #9333ea;
+      --color-axis: #334155;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    main { flex: 1; }
+
+    /* Шапка сайта */
+    .app-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .header-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .app-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(156, 0, 174, 0.08);
+      color: var(--brand-purple);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .app-title-gradient {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* Языковой переключатель */
+    .lang-btn-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      border-radius: 20px;
+      padding: 3px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Навигация по вкладкам */
+    .modes-navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .modes-nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nav-pills-custom {
+      display: flex;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills-custom .nav-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--color-muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .nav-pills-custom .nav-link-btn:hover {
+      color: var(--brand-purple);
+    }
+
+    .nav-pills-custom .nav-link-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 6px rgba(99, 0, 202, 0.12);
+    }
+
+    .action-tools-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Кнопки */
+    .btn-lu-primary {
+      background: var(--brand-gradient-btn);
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-lu-primary:hover {
+      background: var(--brand-gradient-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(99, 0, 202, 0.25);
+    }
+
+    .btn-lu-outline {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .btn-lu-outline:hover {
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+      background: rgba(156, 0, 174, 0.04);
+    }
+
+    .btn-lu-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .btn-lu-danger {
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+    .btn-lu-danger:hover {
+      background: #fef2f2;
+      border-color: #dc2626;
+      color: #b91c1c;
+    }
+
+    /* Контейнер контента */
+    .content-container {
+      max-width: 1240px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Карточки */
+    .lu-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-sm);
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .lu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lu-card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Слайдеры и элементы управления */
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .control-label-group {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .control-input-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .control-slider {
+      flex: 1;
+      accent-color: var(--brand-purple);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .control-num-input {
+      width: 80px;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Пресеты */
+    .preset-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .preset-chip {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-chip:hover, .preset-chip.active {
+      background: rgba(156, 0, 174, 0.08);
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+    }
+
+    /* Статистические плашки */
+    .stat-badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-pill {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-pill-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .stat-pill-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    /* Оптический SVG холст */
+    .svg-stage-wrapper {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .svg-stage {
+      width: 100%;
+      height: 400px;
+      display: block;
+      user-select: none;
+    }
+
+    /* Легенда лучей */
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 10px;
+      color: #475569;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    /* Тренажёр и тест */
+    .quiz-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-question-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quiz-option-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      border-color: var(--brand-purple);
+      background: rgba(156, 0, 174, 0.04);
+    }
+
+    .quiz-option-btn.correct {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+      color: #15803d !important;
+    }
+
+    .quiz-option-btn.wrong {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #b91c1c !important;
+    }
+
+    .quiz-feedback {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+      line-height: 1.5;
+      margin-top: 14px;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+    .quiz-feedback.error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+    /* Таблицы */
+    .prob-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .prob-table th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .prob-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1e293b;
+    }
+
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container,
+      .app-footer > div {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 8px !important;
+      }
+    }
+
+    /* Печать */
+    @media print {
+      .modes-navbar, .action-tools-group, .btn-lu-primary, .btn-lu-outline, .lang-btn-group, .preset-chips-row {
+        display: none !important;
+      }
+      body { background: #ffffff; font-size: 11pt; }
+      .lu-card { box-shadow: none; border: 1px solid #999; page-break-inside: avoid; }
+      .tab-section { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="app-header">
+    <div class="header-container">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span class="app-brand-badge">Ұстаз Лаб • ustazlab.kz</span>
+        <h1 style="font-size: 1.35rem; margin: 0;" class="app-title-gradient" id="uiAppTitle">Симулятор линз</h1>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="lang-btn-group">
+          <button class="lang-btn active" data-lang="ru" onclick="lensApp.setLanguage('ru')">RU</button>
+          <button class="lang-btn" data-lang="kz" onclick="lensApp.setLanguage('kz')">KZ</button>
+          <button class="lang-btn" data-lang="en" onclick="lensApp.setLanguage('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Навигация по режимам -->
+  <nav class="modes-navbar">
+    <div class="modes-nav-container">
+      <div class="nav-pills-custom">
+        <button class="nav-link-btn active" data-tab="theory" onclick="lensApp.switchTab('theory')">
+          <span>📖</span> <span id="tabTheoryTitle">Теория</span>
+        </button>
+        <button class="nav-link-btn" data-tab="lab" onclick="lensApp.switchTab('lab')">
+          <span>🔍</span> <span id="tabLabTitle">Оптическая лаборатория</span>
+        </button>
+        <button class="nav-link-btn" data-tab="calc" onclick="lensApp.switchTab('calc')">
+          <span>🧮</span> <span id="tabCalcTitle">Калькулятор</span>
+        </button>
+        <button class="nav-link-btn" data-tab="trainer" onclick="lensApp.switchTab('trainer')">
+          <span>🏆</span> <span id="tabTrainerTitle">Тренажёр задач</span>
+        </button>
+        <button class="nav-link-btn" data-tab="quiz" onclick="lensApp.switchTab('quiz')">
+          <span>🎯</span> <span id="tabQuizTitle">Викторина</span>
+        </button>
+      </div>
+
+      <div class="action-tools-group">
+        <button class="btn-lu-outline" onclick="lensApp.copySummary()" title="Копировать результаты">
+          📋 <span id="btnCopyLabel">Копировать</span>
+        </button>
+        <button class="btn-lu-outline" onclick="lensApp.exportPNG()" title="Экспорт схемы в PNG">
+          🖼️ <span>PNG</span>
+        </button>
+        <button class="btn-lu-outline" onclick="window.print()" title="Печать листа А4">
+          🖨️ <span id="btnPrintLabel">Печать</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Основной контент -->
+  <main class="content-container">
+
+    <!-- 1. ТЕОРИЯ: ТОНКИЕ ЛИНЗЫ -->
+    <section id="tab-theory" class="tab-section active">
+      <div class="lu-card">
+        <div class="lu-card-header">
+          <h2 class="lu-card-title">📚 <span id="theoryHeading">Геометрическая оптика: тонкие линзы</span></h2>
+        </div>
+        <div style="line-height: 1.6; color: #334155;">
+          <p id="theoryP1">
+            <strong>Тонкая линза</strong> — прозрачное тело, ограниченное двумя сферическими поверхностями, толщина которого мала по сравнению с радиусами кривизны поверхностей.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0;">
+            <div style="background: #f1f5f9; padding: 14px; border-radius: 12px; border-left: 4px solid #16a34a;">
+              <h4 style="margin: 0 0 6px; color: #0f172a;">Собирающая линза (f &gt; 0)</h4>
+              <p style="margin: 0; font-size: 0.9rem;">В середине толще, чем по краям. Превращает параллельный пучок света в сходящийся в действительном фокусе F'.</p>
+            </div>
+            <div style="background: #f1f5f9; padding: 14px; border-radius: 12px; border-left: 4px solid #ea580c;">
+              <h4 style="margin: 0 0 6px; color: #0f172a;">Рассеивающая линза (f &lt; 0)</h4>
+              <p style="margin: 0; font-size: 0.9rem;">В середине тоньше, чем по краям. Превращает параллельный пучок света в расходящийся. Фокус F' мнимый.</p>
+            </div>
+            <div style="background: #f1f5f9; padding: 14px; border-radius: 12px; border-left: 4px solid var(--brand-purple);">
+              <h4 style="margin: 0 0 6px; color: #0f172a;">Оптическая сила (D)</h4>
+              <p style="margin: 0; font-size: 0.9rem;">Величина, обратная фокусному расстоянию (в метрах): <strong>D = 1 / f</strong>. Единица измерения: <strong>диоптрия (дптр)</strong>.</p>
+            </div>
+          </div>
+
+          <div style="background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 14px; padding: 18px; margin: 20px 0;">
+            <h3 style="margin-top: 0; color: var(--brand-purple);">Формула тонкой линзы и линейное увеличение</h3>
+            <div style="font-size: 1.5rem; font-weight: 800; text-align: center; margin: 10px 0; color: #581c87;">
+              1/f = 1/u + 1/v &emsp;&emsp; m = −v / u &emsp;&emsp; h_изобр = m · h_предм
+            </div>
+            <ul style="margin: 10px 0 0; padding-left: 20px; font-size: 0.95rem;">
+              <li><strong>u</strong> — расстояние от предмета до линзы (для реального предмета u &gt; 0).</li>
+              <li><strong>v</strong> — расстояние от линзы до изображения: v &gt; 0 (действительное), v &lt; 0 (мнимое).</li>
+              <li><strong>m</strong> — линейное увеличение: m &lt; 0 (перевёрнутое), m &gt; 0 (прямое).</li>
+            </ul>
+          </div>
+
+          <h3 style="color: #0f172a; margin-top: 24px;">Три замечательных луча для построения</h3>
+          <ol style="padding-left: 20px; font-size: 0.95rem; line-height: 1.6;">
+            <li><strong>Луч 1 (красный):</strong> идёт параллельно оптической оси $\to$ после линзы проходит через фокус (или его продолжение).</li>
+            <li><strong>Луч 2 (зелёный):</strong> проходит через оптический центр $O$ $\to$ не преломляется.</li>
+            <li><strong>Луч 3 (фиолетовый):</strong> проходит через передний фокус (или направлен к нему) $\to$ после линзы идёт параллельно оси.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ИНТЕРАКТИВНАЯ ОПТИЧЕСКАЯ ЛАБОРАТОРИЯ -->
+    <section id="tab-lab" class="tab-section">
+      <div class="grid-2col">
+        <!-- SVG схема лучей -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">🔍 <span id="labCardTitle">Оптическая схема тонкой линзы</span></h2>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <button class="btn-lu-outline btn-lu-sm" onclick="lensApp.randomizeParams()">Случайно</button>
+              <button class="btn-lu-outline btn-lu-sm btn-lu-danger" onclick="lensApp.resetLab()">Сброс</button>
+            </div>
+          </div>
+
+          <!-- Готовые сценарии -->
+          <div class="preset-chips-row">
+            <span class="preset-chip active" data-preset="far" onclick="lensApp.setPreset('far')">u &gt; 2F (Действ., уменьш.)</span>
+            <span class="preset-chip" data-preset="2f" onclick="lensApp.setPreset('2f')">u = 2F (Равное)</span>
+            <span class="preset-chip" data-preset="mid" onclick="lensApp.setPreset('mid')">F &lt; u &lt; 2F (Увелич.)</span>
+            <span class="preset-chip" data-preset="inf" onclick="lensApp.setPreset('inf')">u = F (Бесконечность)</span>
+            <span class="preset-chip" data-preset="lupa" onclick="lensApp.setPreset('lupa')">u &lt; F (Лупа / Мнимое)</span>
+            <span class="preset-chip" data-preset="diverg" onclick="lensApp.setPreset('diverg')">Рассеивающая линза</span>
+          </div>
+
+          <div class="svg-stage-wrapper">
+            <svg id="opticalSvg" class="svg-stage" viewBox="-400 -200 800 400"></svg>
+          </div>
+
+          <div class="legend-row">
+            <div class="legend-item"><div class="legend-dot" style="background: var(--color-object);"></div><span>Предмет (u, h)</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background: var(--color-image-real);"></div><span>Изображение (v, h')</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background: var(--color-ray1);"></div><span>Луч 1 (Параллельно $\to$ F)</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background: var(--color-ray2);"></div><span>Луч 2 (Через центр O)</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background: var(--color-ray3);"></div><span>Луч 3 (Через F $\to$ Параллельно)</span></div>
+          </div>
+        </div>
+
+        <!-- Панель параметров и результатов -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">⚙️ <span id="labParamsTitle">Параметры линзы и предмета</span></h2>
+          </div>
+
+          <!-- Переключатель типа линзы -->
+          <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+            <button id="btnLensConv" class="btn-lu-primary btn-lu-sm" style="flex: 1;" onclick="lensApp.setLensType('converging')">Собирающая (+)</button>
+            <button id="btnLensDiv" class="btn-lu-outline btn-lu-sm" style="flex: 1;" onclick="lensApp.setLensType('diverging')">Рассеивающая (−)</button>
+          </div>
+
+          <!-- Фокусное расстояние f -->
+          <div class="control-row">
+            <div class="control-label-group">
+              <span>Фокусное расстояние (|f|):</span>
+              <span id="labelFVal">10.0 см</span>
+            </div>
+            <div class="control-input-group">
+              <input type="range" class="control-slider" id="sliderF" min="4" max="30" step="1" value="10" oninput="lensApp.onParamChange('f', this.value)">
+              <input type="number" class="control-num-input" id="numF" min="4" max="30" step="1" value="10" onchange="lensApp.onParamChange('f', this.value)">
+            </div>
+          </div>
+
+          <!-- Расстояние до предмета u -->
+          <div class="control-row">
+            <div class="control-label-group">
+              <span>Расстояние до предмета (u):</span>
+              <span id="labelUVal">30.0 см</span>
+            </div>
+            <div class="control-input-group">
+              <input type="range" class="control-slider" id="sliderU" min="2" max="80" step="1" value="30" oninput="lensApp.onParamChange('u', this.value)">
+              <input type="number" class="control-num-input" id="numU" min="2" max="100" step="1" value="30" onchange="lensApp.onParamChange('u', this.value)">
+            </div>
+          </div>
+
+          <!-- Высота предмета h -->
+          <div class="control-row">
+            <div class="control-label-group">
+              <span>Высота предмета (h):</span>
+              <span id="labelHVal">4.0 см</span>
+            </div>
+            <div class="control-input-group">
+              <input type="range" class="control-slider" id="sliderH" min="1" max="10" step="0.5" value="4" oninput="lensApp.onParamChange('h', this.value)">
+              <input type="number" class="control-num-input" id="numH" min="1" max="10" step="0.5" value="4" onchange="lensApp.onParamChange('h', this.value)">
+            </div>
+          </div>
+
+          <!-- Переключатели отображения -->
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; font-weight: 600; color: #475569; margin: 12px 0 16px;">
+            <label style="cursor: pointer;"><input type="checkbox" id="chkShowRays" checked onchange="lensApp.render()"> Лучи</label>
+            <label style="cursor: pointer;"><input type="checkbox" id="chkShowLabels" checked onchange="lensApp.render()"> Подписи</label>
+            <label style="cursor: pointer;"><input type="checkbox" id="chkShowGrid" checked onchange="lensApp.render()"> Сетка</label>
+          </div>
+
+          <!-- Результаты расчёта -->
+          <h3 style="font-size: 0.95rem; margin: 14px 0 10px; color: #0f172a;">Характеристики изображения:</h3>
+          <div class="stat-badge-grid" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="stat-pill">
+              <div class="stat-pill-label">Расстояние (v)</div>
+              <div class="stat-pill-value" id="resV" style="color: var(--color-image-real);">+15.0 см</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Увеличение (m)</div>
+              <div class="stat-pill-value" id="resM" style="color: var(--brand-purple);">−0.50x</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Высота (h')</div>
+              <div class="stat-pill-value" id="resH">−2.0 см</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Оптич. сила (D)</div>
+              <div class="stat-pill-value" id="resD" style="color: #16a34a;">+10.0 дптр</div>
+            </div>
+          </div>
+
+          <div id="imageExplanationBox" style="background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 12px; padding: 12px 16px; font-size: 0.9rem; color: #581c87; line-height: 1.5;">
+            Изображение <strong>действительное</strong>, <strong>перевёрнутое</strong>, <strong>уменьшенное</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. КАЛЬКУЛЯТОР ЛИНЗ -->
+    <section id="tab-calc" class="tab-section">
+      <div class="lu-card">
+        <div class="lu-card-header">
+          <h2 class="lu-card-title">🧮 <span id="calcCardTitle">Калькулятор формулы тонкой линзы</span></h2>
+          <select id="calcModeSelect" onchange="lensApp.onCalcModeChange()" style="padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 600; font-size: 0.85rem;">
+            <option value="findV">Найти расстояние до изображения (v) по f и u</option>
+            <option value="findU">Найти расстояние до предмета (u) по f и v</option>
+            <option value="findF">Найти фокусное расстояние (f) по u и v</option>
+          </select>
+        </div>
+
+        <div class="grid-2col">
+          <div>
+            <div class="control-row">
+              <div class="control-label-group"><span id="calcInp1Label">Фокусное расстояние (f, см):</span></div>
+              <input type="number" step="0.1" class="control-num-input" id="calcInp1" value="10" style="width: 100%; text-align: left;" oninput="lensApp.calculateManual()">
+            </div>
+            <div class="control-row">
+              <div class="control-label-group"><span id="calcInp2Label">Расстояние до предмета (u, см):</span></div>
+              <input type="number" step="0.1" class="control-num-input" id="calcInp2" value="30" style="width: 100%; text-align: left;" oninput="lensApp.calculateManual()">
+            </div>
+            <div class="control-row">
+              <div class="control-label-group"><span>Высота предмета (h, см):</span></div>
+              <input type="number" step="0.1" class="control-num-input" id="calcInpH" value="5" style="width: 100%; text-align: left;" oninput="lensApp.calculateManual()">
+            </div>
+          </div>
+
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px;">
+            <h3 style="margin-top: 0; font-size: 1.05rem; color: #0f172a;" id="calcResultHeading">Пошаговое решение:</h3>
+            <div id="calcStepByStep" style="font-size: 0.95rem; line-height: 1.6; color: #334155;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ПРАКТИЧЕСКИЙ ТРЕНАЖЁР -->
+    <section id="tab-trainer" class="tab-section">
+      <div class="lu-card">
+        <div class="lu-card-header">
+          <h2 class="lu-card-title">🏆 <span id="trainerCardTitle">Тренажёр физических задач по оптике</span></h2>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <select id="trainerDifficulty" onchange="lensApp.generateProblem()" style="padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 600; font-size: 0.85rem;">
+              <option value="easy">Базовый уровень</option>
+              <option value="medium" selected>Стандартный уровень</option>
+              <option value="hard">Углублённый уровень</option>
+            </select>
+            <button class="btn-lu-outline btn-lu-sm" onclick="lensApp.generateProblem()">Новая задача</button>
+          </div>
+        </div>
+
+        <div class="stat-badge-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 20px;">
+          <div class="stat-pill"><div class="stat-pill-label">Решено задач</div><div class="stat-pill-value" id="trainerSolvedCount">0</div></div>
+          <div class="stat-pill"><div class="stat-pill-label">Верно</div><div class="stat-pill-value" id="trainerCorrectCount" style="color: #10b981;">0</div></div>
+          <div class="stat-pill"><div class="stat-pill-label">Точность</div><div class="stat-pill-value" id="trainerAccuracy" style="color: var(--brand-purple);">0%</div></div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-question-title" id="trainerQuestionText">Загрузка задачи...</div>
+          <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 14px;">
+            <input type="number" step="0.01" class="control-num-input" id="trainerUserAnswer" placeholder="Ваш ответ..." style="width: 160px; text-align: left; padding: 8px 12px;">
+            <span id="trainerUnitLabel" style="font-weight: 700; color: #475569;">см</span>
+            <button class="btn-lu-primary btn-lu-sm" onclick="lensApp.checkAnswer()">Проверить</button>
+          </div>
+          <div class="quiz-feedback" id="trainerFeedbackBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. МИНИ-ВИКТОРИНА -->
+    <section id="tab-quiz" class="tab-section">
+      <div class="lu-card">
+        <div class="lu-card-header">
+          <h2 class="lu-card-title">🎯 <span id="quizCardTitle">Мини-викторина по оптике</span></h2>
+          <button class="btn-lu-outline btn-lu-sm" onclick="lensApp.generateQuizQuestion()">Новый вопрос</button>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-question-title" id="quizQuestionText">Загрузка вопроса...</div>
+          <div class="quiz-options-grid" id="quizOptionsContainer"></div>
+          <div class="quiz-feedback" id="quizFeedbackBox"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Симулятор линз»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Скрипт оптики и геометрического построения -->
+  <script>
+  /**
+   * ҰСТАЗ ЛАБ — Симулятор линз
+   * 100% автономный Vanilla JS, точное векторное построение лучей в SVG.
+   */
+  const lensApp = {
+    lang: 'ru',
+    activeTab: 'theory',
+
+    // Состояние оптической лаборатории
+    lab: {
+      type: 'converging', // 'converging' (f > 0) или 'diverging' (f < 0)
+      f: 10,              // см (|f|)
+      u: 30,              // см (u > 0)
+      h: 4,               // см
+      scale: 6.0          // пикселей на сантиметр для SVG
+    },
+
+    // Тренажёр
+    trainer: {
+      solved: 0,
+      correct: 0,
+      currentProblem: null
+    },
+
+    // Викторина
+    quiz: {
+      currentQuestion: null
+    },
+
+    // Локализация
+    i18n: {
+      ru: {
+        appTitle: "Симулятор линз",
+        tabTheory: "Теория",
+        tabLab: "Оптическая лаборатория",
+        tabCalc: "Калькулятор",
+        tabTrainer: "Тренажёр задач",
+        tabQuiz: "Викторина",
+        btnCopy: "Копировать",
+        btnPrint: "Печать"
+      },
+      kz: {
+        appTitle: "Линзалар симуляторы",
+        tabTheory: "Теория",
+        tabLab: "Оптикалық зертхана",
+        tabCalc: "Калькулятор",
+        tabTrainer: "Есептер тренажёры",
+        tabQuiz: "Викторина",
+        btnCopy: "Көшіру",
+        btnPrint: "Басып шығару"
+      },
+      en: {
+        appTitle: "Lens Simulator",
+        tabTheory: "Theory",
+        tabLab: "Optical Lab",
+        tabCalc: "Calculator",
+        tabTrainer: "Problem Trainer",
+        tabQuiz: "Quiz",
+        btnCopy: "Copy",
+        btnPrint: "Print"
+      }
+    },
+
+    init() {
+      this.loadSettings();
+      this.render();
+      this.onCalcModeChange();
+      this.generateProblem();
+      this.generateQuizQuestion();
+      this.applyLanguage();
+    },
+
+    setLanguage(lang) {
+      this.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      this.applyLanguage();
+      this.saveSettings();
+    },
+
+    applyLanguage() {
+      const t = this.i18n[this.lang];
+      document.getElementById('uiAppTitle').textContent = t.appTitle;
+      document.getElementById('tabTheoryTitle').textContent = t.tabTheory;
+      document.getElementById('tabLabTitle').textContent = t.tabLab;
+      document.getElementById('tabCalcTitle').textContent = t.tabCalc;
+      document.getElementById('tabTrainerTitle').textContent = t.tabTrainer;
+      document.getElementById('tabQuizTitle').textContent = t.tabQuiz;
+      document.getElementById('btnCopyLabel').textContent = t.btnCopy;
+      document.getElementById('btnPrintLabel').textContent = t.btnPrint;
+    },
+
+    switchTab(tabId) {
+      this.activeTab = tabId;
+      document.querySelectorAll('.nav-link-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === 'tab-' + tabId);
+      });
+
+      if (tabId === 'lab') this.render();
+    },
+
+    /* ========================================================================
+       МАТЕМАТИЧЕСКИЙ РАСЧЁТ ТОНКОЙ ЛИНЗЫ
+    ======================================================================== */
+    calculateOptics(signedF, u, h) {
+      // Формула: 1/f = 1/u + 1/v => 1/v = 1/f - 1/u = (u - f)/(u * f)
+      // v = (u * f) / (u - f)
+      const diff = u - signedF;
+      let isInfinity = false;
+      let v = 0;
+      let m = 0;
+      let h_img = 0;
+
+      if (Math.abs(diff) < 1e-7) {
+        isInfinity = true;
+      } else {
+        v = (u * signedF) / diff;
+        m = -v / u;
+        h_img = m * h;
+      }
+
+      // Оптическая сила D = 1 / f(метры) = 100 / f(см)
+      const D = signedF !== 0 ? 100 / signedF : 0;
+
+      // Свойства изображения
+      let isReal = v > 0;
+      let isUpright = m > 0;
+      let sizeType = 'equal';
+      if (Math.abs(Math.abs(m) - 1) > 0.05) {
+        sizeType = Math.abs(m) > 1 ? 'magnified' : 'diminished';
+      }
+
+      return { signedF, u, v, m, h, h_img, D, isInfinity, isReal, isUpright, sizeType };
+    },
+
+    getSignedF() {
+      return this.lab.type === 'converging' ? this.lab.f : -this.lab.f;
+    },
+
+    setLensType(type) {
+      this.lab.type = type;
+      document.getElementById('btnLensConv').className =
+        type === 'converging' ? 'btn-lu-primary btn-lu-sm' : 'btn-lu-outline btn-lu-sm';
+      document.getElementById('btnLensDiv').className =
+        type === 'diverging' ? 'btn-lu-primary btn-lu-sm' : 'btn-lu-outline btn-lu-sm';
+      this.render();
+      this.saveSettings();
+    },
+
+    onParamChange(param, val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+
+      if (param === 'f') {
+        this.lab.f = Math.max(2, num);
+        document.getElementById('sliderF').value = num;
+        document.getElementById('numF').value = num;
+        document.getElementById('labelFVal').textContent = `${num.toFixed(1)} см`;
+      } else if (param === 'u') {
+        this.lab.u = Math.max(1, num);
+        document.getElementById('sliderU').value = num;
+        document.getElementById('numU').value = num;
+        document.getElementById('labelUVal').textContent = `${num.toFixed(1)} см`;
+      } else if (param === 'h') {
+        this.lab.h = Math.max(0.5, num);
+        document.getElementById('sliderH').value = num;
+        document.getElementById('numH').value = num;
+        document.getElementById('labelHVal').textContent = `${num.toFixed(1)} см`;
+      }
+
+      this.render();
+      this.saveSettings();
+    },
+
+    setPreset(preset) {
+      document.querySelectorAll('.preset-chip').forEach(ch => {
+        ch.classList.toggle('active', ch.dataset.preset === preset);
+      });
+
+      if (preset === 'far') {
+        this.setLensType('converging');
+        this.onParamChange('f', 10);
+        this.onParamChange('u', 30);
+      } else if (preset === '2f') {
+        this.setLensType('converging');
+        this.onParamChange('f', 10);
+        this.onParamChange('u', 20);
+      } else if (preset === 'mid') {
+        this.setLensType('converging');
+        this.onParamChange('f', 10);
+        this.onParamChange('u', 15);
+      } else if (preset === 'inf') {
+        this.setLensType('converging');
+        this.onParamChange('f', 10);
+        this.onParamChange('u', 10);
+      } else if (preset === 'lupa') {
+        this.setLensType('converging');
+        this.onParamChange('f', 10);
+        this.onParamChange('u', 6);
+      } else if (preset === 'diverg') {
+        this.setLensType('diverging');
+        this.onParamChange('f', 10);
+        this.onParamChange('u', 25);
+      }
+    },
+
+    randomizeParams() {
+      const type = Math.random() < 0.6 ? 'converging' : 'diverging';
+      const f = Math.floor(Math.random() * 15) + 6;
+      const u = Math.floor(Math.random() * 45) + 5;
+      const h = Math.floor(Math.random() * 5) + 2;
+
+      this.setLensType(type);
+      this.onParamChange('f', f);
+      this.onParamChange('u', u);
+      this.onParamChange('h', h);
+    },
+
+    resetLab() {
+      this.setPreset('far');
+    },
+
+    /* ========================================================================
+       ВЕКТОРНАЯ ОТРИСОВКА В SVG
+    ======================================================================== */
+    render() {
+      const signedF = this.getSignedF();
+      const res = this.calculateOptics(signedF, this.lab.u, this.lab.h);
+
+      // Обновление числовых плашек
+      if (res.isInfinity) {
+        document.getElementById('resV').textContent = '∞ (в бесконечности)';
+        document.getElementById('resM').textContent = '—';
+        document.getElementById('resH').textContent = '—';
+        document.getElementById('imageExplanationBox').innerHTML =
+          'Предмет находится в фокусе (u = F). Преломлённые лучи параллельны друг другу. <strong>Изображение формируется на бесконечности.</strong>';
+      } else {
+        document.getElementById('resV').textContent = `${res.v > 0 ? '+' : ''}${res.v.toFixed(1)} см`;
+        document.getElementById('resM').textContent = `${res.m > 0 ? '+' : ''}${res.m.toFixed(2)}x`;
+        document.getElementById('resH').textContent = `${res.h_img > 0 ? '+' : ''}${res.h_img.toFixed(1)} см`;
+
+        const typeStr = res.isReal ? 'действительное' : 'мнимое';
+        const orientStr = res.isUpright ? 'прямое' : 'перевёрнутое';
+        const sizeStr = res.sizeType === 'magnified' ? 'увеличенное' : res.sizeType === 'diminished' ? 'уменьшенное' : 'равное по размеру';
+
+        document.getElementById('imageExplanationBox').innerHTML =
+          `Изображение <strong>${typeStr}</strong>, <strong>${orientStr}</strong>, <strong>${sizeStr}</strong>. Линейное увеличение: <strong>${Math.abs(res.m).toFixed(2)}</strong>.`;
+      }
+      document.getElementById('resD').textContent = `${res.D > 0 ? '+' : ''}${res.D.toFixed(1)} дптр`;
+
+      // Генерация SVG геометрии
+      this.drawSvgDiagram(res);
+    },
+
+    drawSvgDiagram(res) {
+      const svg = document.getElementById('opticalSvg');
+      if (!svg) return;
+
+      const scale = this.lab.scale; // px per cm
+      const objX = -this.lab.u * scale;
+      const objY = -this.lab.h * scale; // вверх в SVG это отрицательный Y
+      const fDist = this.lab.f * scale;
+
+      const showRays = document.getElementById('chkShowRays').checked;
+      const showLabels = document.getElementById('chkShowLabels').checked;
+      const showGrid = document.getElementById('chkShowGrid').checked;
+
+      let svgHtml = '';
+
+      // Сетка
+      if (showGrid) {
+        svgHtml += `<g stroke="#f1f5f9" stroke-width="1">`;
+        for (let x = -380; x <= 380; x += 30) svgHtml += `<line x1="${x}" y1="-190" x2="${x}" y2="190" />`;
+        for (let y = -180; y <= 180; y += 30) svgHtml += `<line x1="-390" y1="${y}" x2="390" y2="${y}" />`;
+        svgHtml += `</g>`;
+      }
+
+      // Главная оптическая ось
+      svgHtml += `
+        <line x1="-390" y1="0" x2="390" y2="0" stroke="var(--color-axis)" stroke-width="2" />
+        <polygon points="390,0 380,-4 380,4" fill="var(--color-axis)" />
+      `;
+
+      // Линза на X = 0
+      const lensH = 140;
+      if (this.lab.type === 'converging') {
+        // Собирающая: стрелки наружу ^ и v
+        svgHtml += `
+          <line x1="0" y1="${-lensH}" x2="0" y2="${lensH}" stroke="#0284c7" stroke-width="3" />
+          <polygon points="0,${-lensH} -8,${-lensH+14} 8,${-lensH+14}" fill="#0284c7" />
+          <polygon points="0,${lensH} -8,${lensH-14} 8,${lensH-14}" fill="#0284c7" />
+        `;
+      } else {
+        // Рассеивающая: стрелки внутрь
+        svgHtml += `
+          <line x1="0" y1="${-lensH}" x2="0" y2="${lensH}" stroke="#ea580c" stroke-width="3" />
+          <polygon points="0,${-lensH} -8,${-lensH-14} 8,${-lensH-14}" fill="#ea580c" />
+          <polygon points="0,${lensH} -8,${lensH+14} 8,${lensH+14}" fill="#ea580c" />
+        `;
+      }
+
+      // Фокусы F, F', 2F, 2F'
+      const fPoints = [
+        { x: -fDist, label: 'F' },
+        { x: -fDist * 2, label: '2F' },
+        { x: fDist, label: "F'" },
+        { x: fDist * 2, label: "2F'" }
+      ];
+
+      fPoints.forEach(pt => {
+        svgHtml += `
+          <circle cx="${pt.x}" cy="0" r="4" fill="#0f172a" />
+          ${showLabels ? `<text x="${pt.x}" y="18" font-size="12" font-weight="700" fill="#475569" text-anchor="middle">${pt.label}</text>` : ''}
+        `;
+      });
+      svgHtml += `<circle cx="0" cy="0" r="3.5" fill="#0f172a" />`;
+      if (showLabels) svgHtml += `<text x="-8" y="18" font-size="12" font-weight="700" fill="#475569">O</text>`;
+
+      // Предмет: синяя стрелка
+      svgHtml += `
+        <line x1="${objX}" y1="0" x2="${objX}" y2="${objY}" stroke="var(--color-object)" stroke-width="4" stroke-linecap="round" />
+        <polygon points="${objX},${objY - (objY < 0 ? 8 : -8)} ${objX - 6},${objY} ${objX + 6},${objY}" fill="var(--color-object)" />
+        ${showLabels ? `<text x="${objX}" y="${objY - 10}" font-size="12" font-weight="700" fill="var(--color-object)" text-anchor="middle">A</text>` : ''}
+      `;
+
+      // Изображение: стрелка (красная если действительное, оранжевая пунктирная если мнимое)
+      if (!res.isInfinity) {
+        const imgX = res.v * scale;
+        const imgY = -res.h_img * scale;
+        const imgColor = res.isReal ? 'var(--color-image-real)' : 'var(--color-image-virt)';
+        const dashAttr = res.isReal ? '' : 'stroke-dasharray="4,3"';
+
+        if (Math.abs(imgX) < 380) {
+          svgHtml += `
+            <line x1="${imgX}" y1="0" x2="${imgX}" y2="${imgY}" stroke="${imgColor}" stroke-width="4" stroke-linecap="round" ${dashAttr} />
+            <polygon points="${imgX},${imgY + (imgY > 0 ? 8 : -8)} ${imgX - 6},${imgY} ${imgX + 6},${imgY}" fill="${imgColor}" />
+            ${showLabels ? `<text x="${imgX}" y="${imgY + (imgY > 0 ? 20 : -10)}" font-size="12" font-weight="700" fill="${imgColor}" text-anchor="middle">A'</text>` : ''}
+          `;
+        }
+      }
+
+      // 3 Главных Луча
+      if (showRays) {
+        if (this.lab.type === 'converging') {
+          // --- Собирающая линза ---
+          // Луч 1: Параллельно оси -> после линзы через F' (fDist, 0)
+          svgHtml += `<line x1="${objX}" y1="${objY}" x2="0" y2="${objY}" stroke="var(--color-ray1)" stroke-width="2" />`;
+          const slope1 = (0 - objY) / (fDist - 0);
+          svgHtml += `<line x1="0" y1="${objY}" x2="380" y2="${objY + slope1 * 380}" stroke="var(--color-ray1)" stroke-width="2" />`;
+
+          // Если изображение мнимое (u < f), пунктирное продолжение назад
+          if (res.v < 0) {
+            svgHtml += `<line x1="0" y1="${objY}" x2="-380" y2="${objY - slope1 * 380}" stroke="var(--color-ray1)" stroke-width="1.5" stroke-dasharray="5,4" />`;
+          }
+
+          // Луч 2: Через оптический центр O (0, 0)
+          const slope2 = (0 - objY) / (0 - objX);
+          svgHtml += `<line x1="${objX}" y1="${objY}" x2="380" y2="${objY + slope2 * (380 - objX)}" stroke="var(--color-ray2)" stroke-width="2" />`;
+          if (res.v < 0) {
+            svgHtml += `<line x1="0" y1="0" x2="-380" y2="${slope2 * -380}" stroke="var(--color-ray2)" stroke-width="1.5" stroke-dasharray="5,4" />`;
+          }
+
+          // Луч 3: Через передний фокус F (-fDist, 0)
+          if (!res.isInfinity && Math.abs(this.lab.u - this.lab.f) > 0.5) {
+            const slope3 = (0 - objY) / (-fDist - objX);
+            const yAtLens = objY + slope3 * (0 - objX);
+            if (Math.abs(yAtLens) < lensH) {
+              svgHtml += `<line x1="${objX}" y1="${objY}" x2="0" y2="${yAtLens}" stroke="var(--color-ray3)" stroke-width="2" />`;
+              svgHtml += `<line x1="0" y1="${yAtLens}" x2="380" y2="${yAtLens}" stroke="var(--color-ray3)" stroke-width="2" />`;
+              if (res.v < 0) {
+                svgHtml += `<line x1="0" y1="${yAtLens}" x2="-380" y2="${yAtLens}" stroke="var(--color-ray3)" stroke-width="1.5" stroke-dasharray="5,4" />`;
+              }
+            }
+          }
+
+        } else {
+          // --- Рассеивающая линза ---
+          // Луч 1: Параллельно оси -> расходится от переднего фокуса (-fDist, 0)
+          svgHtml += `<line x1="${objX}" y1="${objY}" x2="0" y2="${objY}" stroke="var(--color-ray1)" stroke-width="2" />`;
+          const slope1Div = (objY - 0) / (0 - (-fDist)); // продолжение назад к (-fDist, 0)
+          svgHtml += `<line x1="0" y1="${objY}" x2="380" y2="${objY + slope1Div * 380}" stroke="var(--color-ray1)" stroke-width="2" />`;
+          svgHtml += `<line x1="0" y1="${objY}" x2="${-fDist}" y2="0" stroke="var(--color-ray1)" stroke-width="1.5" stroke-dasharray="5,4" />`;
+
+          // Луч 2: Через оптический центр O (0, 0)
+          const slope2Div = (0 - objY) / (0 - objX);
+          svgHtml += `<line x1="${objX}" y1="${objY}" x2="380" y2="${objY + slope2Div * (380 - objX)}" stroke="var(--color-ray2)" stroke-width="2" />`;
+          svgHtml += `<line x1="0" y1="0" x2="-380" y2="${slope2Div * -380}" stroke="var(--color-ray2)" stroke-width="1.5" stroke-dasharray="5,4" />`;
+        }
+      }
+
+      svg.innerHTML = svgHtml;
+    },
+
+    /* ========================================================================
+       КАЛЬКУЛЯТОР ЛИНЗ
+    ======================================================================== */
+    onCalcModeChange() {
+      const mode = document.getElementById('calcModeSelect').value;
+      const l1 = document.getElementById('calcInp1Label');
+      const l2 = document.getElementById('calcInp2Label');
+
+      if (mode === 'findV') {
+        l1.textContent = 'Фокусное расстояние (f, см, >0 собир., <0 расс.):';
+        l2.textContent = 'Расстояние до предмета (u, см):';
+        document.getElementById('calcInp1').value = 10;
+        document.getElementById('calcInp2').value = 30;
+      } else if (mode === 'findU') {
+        l1.textContent = 'Фокусное расстояние (f, см):';
+        l2.textContent = 'Расстояние до изображения (v, см):';
+        document.getElementById('calcInp1').value = 10;
+        document.getElementById('calcInp2').value = 15;
+      } else if (mode === 'findF') {
+        l1.textContent = 'Расстояние до предмета (u, см):';
+        l2.textContent = 'Расстояние до изображения (v, см):';
+        document.getElementById('calcInp1').value = 30;
+        document.getElementById('calcInp2').value = 15;
+      }
+      this.calculateManual();
+    },
+
+    calculateManual() {
+      const mode = document.getElementById('calcModeSelect').value;
+      const v1 = parseFloat(document.getElementById('calcInp1').value);
+      const v2 = parseFloat(document.getElementById('calcInp2').value);
+      const h = parseFloat(document.getElementById('calcInpH').value) || 5;
+      const resBox = document.getElementById('calcStepByStep');
+
+      if (isNaN(v1) || isNaN(v2)) {
+        resBox.innerHTML = '<span style="color:#ef4444;">Введите корректные числа.</span>';
+        return;
+      }
+
+      if (mode === 'findV') {
+        // v1 = f, v2 = u
+        const f = v1, u = v2;
+        if (Math.abs(u - f) < 1e-6) {
+          resBox.innerHTML = 'u = f: Изображение находится в бесконечности (лучи параллельны).';
+          return;
+        }
+        const v = (u * f) / (u - f);
+        const m = -v / u;
+        const h_img = m * h;
+        const D = 100 / f;
+
+        resBox.innerHTML = `
+          1. Формула: 1/v = 1/f − 1/u = 1/${f} − 1/${u} = ${(1/f - 1/u).toFixed(4)} см⁻¹<br>
+          2. Расстояние до изображения: <strong>v = ${v.toFixed(2)} см</strong> (${v > 0 ? 'действительное' : 'мнимое'})<br>
+          3. Линейное увеличение: <strong>m = −v/u = ${m.toFixed(2)}x</strong> (${m < 0 ? 'перевёрнутое' : 'прямое'}, ${Math.abs(m) > 1 ? 'увеличенное' : 'уменьшенное'})<br>
+          4. Высота изображения: <strong>h' = ${Math.abs(h_img).toFixed(2)} см</strong><br>
+          5. Оптическая сила: <strong>D = ${D.toFixed(2)} дптр</strong>
+        `;
+      } else if (mode === 'findU') {
+        // v1 = f, v2 = v
+        const f = v1, v = v2;
+        if (Math.abs(v - f) < 1e-6) {
+          resBox.innerHTML = 'v = f: предмет на бесконечности.';
+          return;
+        }
+        const u = (v * f) / (v - f);
+        const m = -v / u;
+        resBox.innerHTML = `
+          1. Формула: 1/u = 1/f − 1/v = 1/${f} − 1/${v}<br>
+          2. Расстояние до предмета: <strong>u = ${u.toFixed(2)} см</strong><br>
+          3. Увеличение: <strong>m = ${m.toFixed(2)}x</strong>
+        `;
+      } else if (mode === 'findF') {
+        // v1 = u, v2 = v
+        const u = v1, v = v2;
+        if (Math.abs(u + v) < 1e-6) {
+          resBox.innerHTML = 'u + v = 0: некорректная конфигурация.';
+          return;
+        }
+        const f = (u * v) / (u + v);
+        const D = 100 / f;
+        resBox.innerHTML = `
+          1. Формула: 1/f = 1/u + 1/v = 1/${u} + 1/${v}<br>
+          2. Фокусное расстояние: <strong>f = ${f.toFixed(2)} см</strong> (${f > 0 ? 'собирающая' : 'рассеивающая'} линза)<br>
+          3. Оптическая сила: <strong>D = ${D.toFixed(2)} дптр</strong>
+        `;
+      }
+    },
+
+    /* ========================================================================
+       ПРАКТИЧЕСКИЙ ТРЕНАЖЁР
+    ======================================================================== */
+    generateProblem() {
+      const type = Math.floor(Math.random() * 6) + 1;
+      let prob = {};
+
+      if (type === 1) {
+        // Найти v
+        prob.text = "Предмет находится на расстоянии u = 30 см от собирающей линзы с фокусным расстоянием f = 10 см. Найдите расстояние до изображения v (в см).";
+        prob.answer = 15;
+        prob.unit = "см";
+        prob.sol = "1/v = 1/f − 1/u = 1/10 − 1/30 = 2/30 = 1/15, откуда v = 15 см.";
+      } else if (type === 2) {
+        // Предмет в 2F
+        prob.text = "Предмет расположен в двойном фокусе собирающей линзы (f = 12 см). Чему равно расстояние от линзы до изображения v (в см)?";
+        prob.answer = 24;
+        prob.unit = "см";
+        prob.sol = "При u = 2f = 24 см изображение получается также на расстоянии v = 2f = 24 см.";
+      } else if (type === 3) {
+        // Лупа: u < f
+        prob.text = "Предмет расположен на расстоянии u = 5 см от собирающей линзы с f = 10 см. Чему равно расстояние до изображения v (в см со знаком минус для мнимого)?";
+        prob.answer = -10;
+        prob.unit = "см";
+        prob.sol = "1/v = 1/10 − 1/5 = −1/10 => v = −10 см (мнимое изображение).";
+      } else if (type === 4) {
+        // Оптическая сила D
+        prob.text = "Фокусное расстояние собирающей линзы f = 20 см. Найдите оптическую силу линзы D в диоптриях (дптр).";
+        prob.answer = 5;
+        prob.unit = "дптр";
+        prob.sol = "D = 1 / f(м) = 1 / 0.20 м = +5 дптр.";
+      } else if (type === 5) {
+        // Оптическая сила рассеивающей
+        prob.text = "Фокусное расстояние рассеивающей линзы f = −25 см. Какова её оптическая сила D в диоптриях?";
+        prob.answer = -4;
+        prob.unit = "дптр";
+        prob.sol = "D = 1 / (−0.25 м) = −4 дптр.";
+      } else {
+        // Линейное увеличение
+        prob.text = "Предмет высотой 4 см даёт перевёрнутое изображение высотой 8 см. Чему равен модуль линейного увеличения |m|?";
+        prob.answer = 2;
+        prob.unit = "";
+        prob.sol = "|m| = h_изобр / h_предм = 8 / 4 = 2.";
+      }
+
+      this.trainer.currentProblem = prob;
+      document.getElementById('trainerQuestionText').textContent = prob.text;
+      document.getElementById('trainerUnitLabel').textContent = prob.unit;
+      document.getElementById('trainerUserAnswer').value = '';
+      const fb = document.getElementById('trainerFeedbackBox');
+      fb.className = 'quiz-feedback';
+      fb.style.display = 'none';
+    },
+
+    checkAnswer() {
+      const prob = this.trainer.currentProblem;
+      if (!prob) return;
+
+      const userVal = parseFloat(document.getElementById('trainerUserAnswer').value);
+      if (isNaN(userVal)) {
+        alert('Пожалуйста, введите числовой ответ.');
+        return;
+      }
+
+      const diff = Math.abs(userVal - prob.answer);
+      const isCorrect = diff <= Math.max(0.15, Math.abs(prob.answer) * 0.03);
+
+      this.trainer.solved++;
+      if (isCorrect) this.trainer.correct++;
+
+      document.getElementById('trainerSolvedCount').textContent = this.trainer.solved;
+      document.getElementById('trainerCorrectCount').textContent = this.trainer.correct;
+      const acc = Math.round((this.trainer.correct / this.trainer.solved) * 100);
+      document.getElementById('trainerAccuracy').textContent = `${acc}%`;
+
+      const fb = document.getElementById('trainerFeedbackBox');
+      fb.style.display = 'block';
+      fb.className = `quiz-feedback ${isCorrect ? 'success' : 'error'}`;
+      fb.innerHTML = `
+        <strong>${isCorrect ? '✅ Правильно!' : '❌ Неверно.'}</strong>
+        Точный ответ: <strong>${prob.answer} ${prob.unit}</strong>.<br>
+        <em>Решение:</em> ${prob.sol}
+      `;
+    },
+
+    /* ========================================================================
+       МИНИ-ВИКТОРИНА
+    ======================================================================== */
+    generateQuizQuestion() {
+      const questions = [
+        {
+          text: "Какое изображение даёт собирающая линза, если предмет находится за двойным фокусом (u > 2F)?",
+          options: ["Действительное, перевёрнутое, уменьшенное", "Мнимое, прямое, увеличенное", "Действительное, перевёрнутое, увеличенное", "Изображение не существует"],
+          correct: 0,
+          sol: "При u > 2F изображение формируется между F' и 2F' — оно действительное, перевёрнутое и уменьшенное (принцип фотоаппарата)."
+        },
+        {
+          text: "Где находится изображение, если предмет помещён строго в главный фокус собирающей линзы (u = F)?",
+          options: ["На бесконечности (лучи параллельны)", "В двойном фокусе", "В оптическом центре", "На расстоянии 2F"],
+          correct: 0,
+          sol: "При u = F после преломления лучи идут параллельным пучком и пересекаются на бесконечности."
+        },
+        {
+          text: "Какое изображение всегда даёт рассеивающая линза для реального предмета?",
+          options: ["Мнимое, прямое, уменьшенное", "Действительное, перевёрнутое, увеличенное", "Действительное, прямое, равное", "Мнимое, перевёрнутое, увеличенное"],
+          correct: 0,
+          sol: "Рассеивающая линза для действительного предмета всегда создаёт мнимое, прямое и уменьшенное изображение."
+        },
+        {
+          text: "В каких единицах измеряется оптическая сила линзы?",
+          options: ["Диоптрии (дптр)", "Метры (м)", "Ватты (Вт)", "Люмены (лм)"],
+          correct: 0,
+          sol: "Оптическая сила D измеряется в диоптриях: 1 дптр = 1 м⁻¹."
+        },
+        {
+          text: "Как преломляется луч, проходящий через оптический центр тонкой линзы?",
+          options: ["Проходит без изменения направления", "Преломляется строго в фокус", "Отражается обратно", "Идёт параллельно оптической оси"],
+          correct: 0,
+          sol: "Луч через оптический центр O проходит практически без преломления."
+        }
+      ];
+
+      const q = questions[Math.floor(Math.random() * questions.length)];
+      this.quiz.currentQuestion = q;
+
+      document.getElementById('quizQuestionText').textContent = q.text;
+      const optContainer = document.getElementById('quizOptionsContainer');
+      const fb = document.getElementById('quizFeedbackBox');
+      fb.className = 'quiz-feedback';
+      fb.style.display = 'none';
+
+      optContainer.innerHTML = q.options.map((opt, idx) => `
+        <button class="quiz-option-btn" onclick="lensApp.checkQuizAnswer(${idx})">
+          <span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:#f1f5f9;text-align:center;line-height:22px;font-size:0.8rem;">${['A','B','C','D'][idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+    },
+
+    checkQuizAnswer(selectedIdx) {
+      const q = this.quiz.currentQuestion;
+      if (!q) return;
+
+      const buttons = document.querySelectorAll('.quiz-option-btn');
+      buttons.forEach(b => b.disabled = true);
+
+      const isCorrect = selectedIdx === q.correct;
+      buttons[selectedIdx].classList.add(isCorrect ? 'correct' : 'wrong');
+      if (!isCorrect) buttons[q.correct].classList.add('correct');
+
+      const fb = document.getElementById('quizFeedbackBox');
+      fb.style.display = 'block';
+      fb.className = `quiz-feedback ${isCorrect ? 'success' : 'error'}`;
+      fb.innerHTML = `<strong>${isCorrect ? '✅ Верно!' : '❌ Неверно.'}</strong> ${q.sol}`;
+    },
+
+    /* ========================================================================
+       СЕРВИСНЫЕ ФУНКЦИИ
+    ======================================================================== */
+    copySummary() {
+      const signedF = this.getSignedF();
+      const res = this.calculateOptics(signedF, this.lab.u, this.lab.h);
+      const text = `Ұстаз Лаб — Симулятор линз
+Тип линзы: ${this.lab.type === 'converging' ? 'Собирающая' : 'Рассеивающая'}
+Фокусное расстояние f: ${signedF} см
+Расстояние до предмета u: ${this.lab.u} см
+Расстояние до изображения v: ${res.isInfinity ? '∞' : res.v.toFixed(1) + ' см'}
+Линейное увеличение m: ${res.isInfinity ? '—' : res.m.toFixed(2)}x
+Оптическая сила D: ${res.D.toFixed(1)} дптр
+Характер изображения: ${res.isInfinity ? 'На бесконечности' : (res.isReal ? 'Действительное' : 'Мнимое') + ', ' + (res.isUpright ? 'прямое' : 'перевёрнутое')}`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Результаты скопированы в буфер обмена!');
+      }).catch(() => {
+        prompt('Скопируйте вручную:', text);
+      });
+    },
+
+    exportPNG() {
+      const svg = document.getElementById('opticalSvg');
+      if (!svg) return;
+
+      const svgData = new XMLSerializer().serializeToString(svg);
+      const canvas = document.createElement('canvas');
+      canvas.width = 1600;
+      canvas.height = 800;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const img = new Image();
+      const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      img.onload = () => {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        const link = document.createElement('a');
+        link.download = `lens_diagram_${Date.now()}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+      img.src = url;
+    },
+
+    saveSettings() {
+      try {
+        const payload = {
+          lang: this.lang,
+          type: this.lab.type,
+          f: this.lab.f,
+          u: this.lab.u,
+          h: this.lab.h
+        };
+        localStorage.setItem('ustazlab_lens_simulator_v1', JSON.stringify(payload));
+      } catch (e) {}
+    },
+
+    loadSettings() {
+      try {
+        const saved = localStorage.getItem('ustazlab_lens_simulator_v1');
+        if (!saved) return;
+        const d = JSON.parse(saved);
+        if (d.lang) this.lang = d.lang;
+        if (d.type) this.lab.type = d.type;
+        if (d.f) this.lab.f = d.f;
+        if (d.u) this.lab.u = d.u;
+        if (d.h) this.lab.h = d.h;
+      } catch (e) {}
+    }
+  };
+
+  window.addEventListener('DOMContentLoaded', () => {
+    lensApp.init();
+  });
+  </script>
+</body>
+</html>

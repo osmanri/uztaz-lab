@@ -1,0 +1,109 @@
+/* Ұстаз Лаб — "school" theme: notebook paper, ruler, chalkboard, sticky notes, cork board.
+   Textures in /images/tex are generated for this site (no third-party assets). */
+:root{
+  --paper:#fbf7ec;--ink:#2f5da8;--grid:#c9dbef;--margin:#d9534f;
+  --board:#22423a;--chalk:#f4f1e8;--chalk-y:#f5c242;--wood1:#a8743f;--wood2:#74491f;
+  --note-y:#fff1a1;--note-p:#ffd4de;--note-b:#cfe6ff;--note-g:#d6f3cd;
+  --hand:'Caveat','Segoe Print','Comic Sans MS',cursive;
+}
+body{background:var(--paper) url(/images/tex/paper.jpg)!important}
+main{overflow-x:clip}
+.site-header{background:rgba(251,247,236,.9)!important}
+
+/* ---------- 1. Notebook (squared) first screen ---------- */
+.nb{background-color:var(--paper)!important;background-image:
+  linear-gradient(90deg,transparent 71px,rgba(217,83,79,.55) 71px,rgba(217,83,79,.55) 73px,transparent 73px),
+  linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+  url(/images/tex/paper.jpg)!important;
+  background-size:100% 100%,24px 24px,24px 24px,auto!important;position:relative;isolation:isolate;overflow:hidden}
+.nb>.container{position:relative;z-index:2}
+.nb-holes{position:absolute;top:0;left:0;right:0;height:26px;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 18px 13px,#d8cfb8 0 5px,rgba(0,0,0,.08) 5.5px,transparent 7px) repeat-x;background-size:36px 26px}
+.deco{position:absolute;inset:0;z-index:1;pointer-events:none}
+.deco svg,.deco .chalk{position:absolute}
+.deco svg{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.deco .red{stroke:var(--margin)}
+.deco .hand{font-family:var(--hand);fill:var(--ink);stroke:none;font-size:30px}
+.deco .hand.red{fill:var(--margin)}
+@media (max-width:860px){.deco .hide-m{display:none}.nb{background-size:100% 100%,22px 22px,22px 22px,auto!important}}
+
+/* headline slot (no layout shift) */
+.az-slot{display:block;position:relative;height:1.3em;margin-top:.05em}
+.az-slot>span{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;transition:opacity .4s ease,transform .4s ease;will-change:transform,opacity}
+.az-slot>span.hide{opacity:0;transform:translateY(-45%)}
+.az-slot>span.below{opacity:0;transform:translateY(45%);transition:none}
+.az-slot b{font-weight:inherit;color:#1F5C4D;background:linear-gradient(transparent 58%,rgba(245,194,66,.75) 58%,rgba(245,194,66,.75) 92%,transparent 92%);padding:0 .14em;border-radius:4px}
+
+/* ---------- handwritten section tags ---------- */
+.section-tag{font-family:var(--hand)!important;font-size:26px!important;font-weight:700!important;letter-spacing:0!important;background:none!important;border:0!important;animation:none!important;color:var(--margin)!important;padding:0 6px!important;display:inline-block;transform:rotate(-2deg);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 Q30 1 60 5 T118 4' fill='none' stroke='%23d9534f' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:0 100%!important;background-size:100% 8px!important;padding-bottom:6px!important}
+
+/* ---------- 2. Ruler ticker ---------- */
+.az-ticker{position:relative;z-index:3;width:104%;margin:-6px 0 0 -2%;transform:rotate(-1.1deg);padding:30px 0 14px!important;border:0!important;
+  -webkit-mask-image:none!important;mask-image:none!important;
+  background:repeating-linear-gradient(90deg,rgba(92,60,18,.55) 0 1px,transparent 1px 10px) 0 0/100% 10px no-repeat,
+             repeating-linear-gradient(90deg,rgba(92,60,18,.75) 0 2px,transparent 2px 50px) 0 0/100% 19px no-repeat,
+             linear-gradient(#f7da7f,#e9bd4c)!important;
+  box-shadow:0 12px 22px -12px rgba(80,50,10,.55),inset 0 -2px 0 rgba(120,80,20,.25)}
+.az-ticker span{font-family:var(--hand)!important;font-size:24px!important;font-weight:700;color:#5b3b12!important}
+.az-ticker span::before{content:"✎"!important;color:#a8743f!important}
+
+/* ---------- 3. Chalkboard sections ---------- */
+.board,.lead-section{background:var(--board) url(/images/tex/chalkboard.jpg)!important;color:var(--chalk);position:relative;isolation:isolate;
+  border-top:16px solid var(--wood1);border-bottom:16px solid var(--wood2);
+  box-shadow:inset 0 0 90px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.08)}
+.board>.container,.lead-section>.container{position:relative;z-index:2}
+.board .section-header h2,.lead-info h2{color:var(--chalk)!important;text-shadow:0 0 1px rgba(255,255,255,.55),0 0 10px rgba(255,255,255,.12)}
+.board .section-header p,.lead-info p{color:rgba(244,241,232,.78)!important}
+.board .section-tag,.lead-section .section-tag{color:var(--chalk-y)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 Q30 1 60 5 T118 4' fill='none' stroke='%23f5c242' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E")!important}
+.chalk{font-family:var(--hand);color:rgba(244,241,232,.28);font-size:34px;white-space:nowrap;text-shadow:0 0 1px rgba(255,255,255,.4)}
+.lead-section .badge-pill{background:rgba(245,194,66,.14)!important;border:1.5px dashed rgba(245,194,66,.6)!important;color:var(--chalk-y)!important;animation:none!important}
+.lead-perk-item span{color:rgba(244,241,232,.9)}
+.lead-perk-item i{color:var(--chalk-y)!important}
+/* the form = a sheet of paper taped to the board */
+.lead-card{background:#fffdf6 url(/images/tex/paper.jpg)!important;border:0!important;border-radius:3px!important;transform:rotate(1deg);box-shadow:0 22px 40px -18px rgba(0,0,0,.7)!important;position:relative}
+.lead-card::before{content:"";position:absolute;top:-13px;left:50%;width:110px;height:28px;margin-left:-55px;background:rgba(255,236,170,.8);transform:rotate(-3deg);box-shadow:0 1px 3px rgba(0,0,0,.2);z-index:3}
+.lead-card .lead-card-header h3{color:#16302A}
+
+/* tool cards = paper notes with tape */
+.board .showcase-card{background:#fffdf6 url(/images/tex/paper.jpg)!important;border:0!important;border-radius:3px!important;box-shadow:0 16px 28px -14px rgba(0,0,0,.75)!important;transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.board .showcase-card:nth-child(3n+1){--r:-1.6deg}.board .showcase-card:nth-child(3n+2){--r:1.1deg}.board .showcase-card:nth-child(3n){--r:-.6deg}
+.board .showcase-card::after{content:"";position:absolute;top:-12px;left:50%;width:88px;height:24px;margin-left:-44px;background:rgba(255,236,170,.78);transform:rotate(-4deg);box-shadow:0 1px 3px rgba(0,0,0,.2);z-index:3}
+.board .showcase-card:hover{transform:rotate(0) translateY(-8px) scale(1.02)}
+.board .az-glowb{display:none}
+
+/* ---------- 4. Lined paper + sticky notes ---------- */
+.lined{background-color:#fdfbf4!important;background-image:
+  linear-gradient(90deg,transparent 71px,rgba(217,83,79,.5) 71px,rgba(217,83,79,.5) 73px,transparent 73px),
+  repeating-linear-gradient(transparent 0 31px,#bcd2ec 31px 32px),url(/images/tex/paper.jpg)!important;background-size:auto!important}
+.stickies .showcase-card{border:0!important;border-radius:2px!important;padding-top:34px;transform:rotate(var(--r,0deg));
+  background:linear-gradient(to top left,rgba(0,0,0,.13) 0 18px,transparent 18px) bottom right/36px 36px no-repeat,var(--note,var(--note-y))!important;
+  box-shadow:0 18px 26px -16px rgba(60,40,0,.55)!important}
+.stickies .showcase-card:nth-child(4n+1){--note:var(--note-y);--r:-2deg}
+.stickies .showcase-card:nth-child(4n+2){--note:var(--note-p);--r:1.5deg}
+.stickies .showcase-card:nth-child(4n+3){--note:var(--note-b);--r:-1deg}
+.stickies .showcase-card:nth-child(4n+4){--note:var(--note-g);--r:2deg}
+.stickies .showcase-card:hover{transform:rotate(0) translateY(-8px) scale(1.03)}
+.stickies .showcase-icon{background:rgba(255,255,255,.6)!important}
+.stickies .az-glowb,.stickies .az-spot{display:none}
+
+/* ---------- 5. Cork board with pinned cards ---------- */
+.cork{background:#b98a5c url(/images/tex/cork.jpg)!important;border-top:16px solid var(--wood1);border-bottom:16px solid var(--wood2);box-shadow:inset 0 0 70px rgba(60,30,0,.35)}
+.cork .section-header{background:#fffdf6 url(/images/tex/paper.jpg);padding:28px 30px 24px;max-width:780px;margin-left:auto;margin-right:auto;border-radius:3px;transform:rotate(-.8deg);box-shadow:0 18px 30px -18px rgba(40,20,0,.7);position:relative}
+.cork .section-header::before,.cork .showcase-card::after{content:"";position:absolute;top:-9px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#ff9b8f,#d9534f 55%,#8f2a26);box-shadow:0 4px 4px rgba(0,0,0,.35);z-index:4}
+.cork .showcase-card{background:#fffdf6 url(/images/tex/paper.jpg)!important;border:0!important;border-radius:3px!important;transform:rotate(var(--r,0deg));box-shadow:0 18px 28px -16px rgba(40,20,0,.75)!important}
+.cork .showcase-card:nth-child(3n+1){--r:-1.4deg}.cork .showcase-card:nth-child(3n+2){--r:.9deg}.cork .showcase-card:nth-child(3n){--r:-.5deg}
+.cork .showcase-card:nth-child(2)::after{background:radial-gradient(circle at 35% 35%,#9cc3ff,#2f5da8 55%,#1b3b70)}
+.cork .showcase-card:nth-child(3)::after{background:radial-gradient(circle at 35% 35%,#ffe9a0,#e0a91f 55%,#8d6608)}
+.cork .showcase-card:hover{transform:rotate(0) translateY(-8px)}
+.cork .az-glowb{display:none}
+
+/* footer = notebook back cover */
+.site-footer.luxury-footer{background:#f3eedd url(/images/tex/paper.jpg)!important}
+.footer-brand-stripe{height:6px!important;background:repeating-linear-gradient(90deg,#a8743f 0 10px,#c9965a 10px 20px)!important}
+
+/* buttons tuned for the theme */
+.btn-secondary{background:#fffdf6!important}
+.az-sp{color:#fde68a}
+@media (prefers-reduced-motion:reduce){.az-slot>span{transition:none}}

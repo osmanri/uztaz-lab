@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Адаптивный читатель — Инструмент доступного чтения текста | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивный адаптивный читатель для комфортного восприятия текста. Настройка шрифтов, межстрочного интервала, контрастных тем, линейка чтения, построчная подсветка для начальной школы и инклюзивных классов.">
+  <meta name="keywords" content="адаптивный читатель, комфортное чтение дислексия, линейка чтения онлайн, настройка шрифта для чтения, инклюзивное чтение, bionic reading кириллица, ұстаз лаб чтение">
+  <link rel="canonical" href="https://ustazlab.kz/app/adaptive-reader.html">
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Адаптивный читатель — Комфортное восприятие текста для всех">
+  <meta property="og:description" content="Индивидуальная адаптация размера, интервалов, тем и фокуса чтения для учеников.">
+  <meta property="og:url" content="https://ustazlab.kz/app/adaptive-reader.html">
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-adaptive-reader.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fira+Code:wght@500;600&family=Inter:wght@400;500;600;700;800;900&family=Lexend:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ҰСТАЗ ЛАБ DESIGN SYSTEM: LIGHT THEME ADAPTIVE READER
+       ========================================================================== */
+    :root {
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #B500C9 0%, #7500EE 62%, #2A17FF 100%);
+      --brand-accent: #EA580C;
+      --brand-accent-hover: #F97316;
+
+      --bg-body: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-highlight: #FAF5FF;
+
+      --border-color: #E2E8F0;
+      --border-accent: rgba(99, 0, 202, 0.25);
+      --border-active: #9C00AE;
+
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-brand: #6300CA;
+
+      --color-success: #10B981;
+      --color-warning: #F59E0B;
+      --color-info: #0284C7;
+
+      --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-heading: 'Oswald', 'Inter', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-card: 0 4px 16px -2px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px -4px rgba(99, 0, 202, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* ШАПКА ПРИЛОЖЕНИЯ */
+    .app-header {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      padding: 0.85rem 1.5rem;
+      box-shadow: 0 4px 20px rgba(99, 0, 202, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: transform 0.25s ease;
+    }
+
+    .header-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-logo-badge {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap h1 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-title-wrap p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      font-weight: 400;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: var(--radius-full);
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .icon-header-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .icon-header-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    /* ОСНОВНОЙ КОНТЕЙНЕР */
+    .app-main {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 1.25rem auto;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ПАНЕЛЬ ИНСТРУМЕНТОВ АДАПТАЦИИ */
+    .controls-panel-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .control-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* КНОПКИ ШРИФТА A- / A+ */
+    .font-size-stepper {
+      display: flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .stepper-btn {
+      background: transparent;
+      border: none;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .stepper-btn:hover {
+      background: #E2E8F0;
+      color: var(--brand-purple);
+    }
+
+    .stepper-val {
+      padding: 0.45rem 0.65rem;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--brand-purple);
+      min-width: 44px;
+      text-align: center;
+      border-left: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+    }
+
+    /* ВЫПАДАЮЩИЕ СПИСКИ И ПОЛЯ */
+    .ui-select {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .ui-select:focus {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.15);
+    }
+
+    /* ПАЛИТРА ТЕМ ЧТЕНИЯ */
+    .theme-swatches-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .theme-swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+
+    .theme-swatch.active {
+      transform: scale(1.18);
+      border-color: var(--brand-purple);
+      box-shadow: 0 4px 10px rgba(99, 0, 202, 0.35);
+    }
+
+    /* КНОПКИ-ТОГГЛЫ И РЕЖИМЫ */
+    .toggle-pill-btn {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-pill-btn:hover {
+      background: #E2E8F0;
+    }
+
+    .toggle-pill-btn.active {
+      background: var(--brand-purple);
+      color: #ffffff;
+      border-color: var(--brand-purple);
+      box-shadow: 0 2px 8px rgba(99, 0, 202, 0.25);
+    }
+
+    .btn-action-main {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 3px 10px rgba(99, 0, 202, 0.2);
+      transition: all 0.2s;
+    }
+
+    .btn-action-main:hover {
+      background: var(--brand-gradient-hover);
+      transform: translateY(-1px);
+    }
+
+    /* РАБОЧАЯ ОБЛАСТЬ ЧТЕНИЯ */
+    .reader-workspace {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      min-height: 520px;
+      margin-bottom: 2rem;
+    }
+
+    /* КОНТЕЙНЕР АДАПТИРОВАННОГО ТЕКСТА */
+    .reader-content-card {
+      width: 100%;
+      max-width: 760px;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 3rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      position: relative;
+      transition: max-width 0.2s ease, background 0.2s ease, color 0.2s ease, padding 0.2s ease;
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .header-controls {
+        flex-wrap: wrap;
+      }
+      .reader-content-card {
+        padding: 1rem;
+      }
+    }
+
+    /* ЦВЕТОВЫЕ ТЕМЫ ЧТЕНИЯ */
+    .reader-theme-light {
+      background: #FFFFFF !important;
+      color: #1E293B !important;
+      border-color: #E2E8F0 !important;
+    }
+
+    .reader-theme-cream {
+      background: #FEF9C3 !important;
+      color: #422006 !important;
+      border-color: #FEF08A !important;
+    }
+
+    .reader-theme-blue {
+      background: #E0F2FE !important;
+      color: #082F49 !important;
+      border-color: #BAE6FD !important;
+    }
+
+    .reader-theme-mint {
+      background: #ECFDF5 !important;
+      color: #064E3B !important;
+      border-color: #A7F3D0 !important;
+    }
+
+    .reader-theme-dark {
+      background: #0F172A !important;
+      color: #F8FAFC !important;
+      border-color: #334155 !important;
+    }
+
+    /* РАСПОЛОЖЕНИЕ ТЕКСТА */
+    .reader-body-text {
+      text-align: left;
+      outline: none;
+      user-select: text;
+    }
+
+    .reader-body-text p {
+      margin-bottom: 1.25rem;
+      transition: opacity 0.2s ease;
+    }
+
+    /* РЕЖИМ ФОКУСИРОВКИ НА АБЗАЦЕ */
+    .reader-workspace.focus-paragraphs .reader-body-text p {
+      opacity: 0.3;
+    }
+
+    .reader-workspace.focus-paragraphs .reader-body-text p:hover,
+    .reader-workspace.focus-paragraphs .reader-body-text p.current-paragraph {
+      opacity: 1;
+    }
+
+    /* ЛИНЕЙКА ЧТЕНИЯ (READING RULER) */
+    .reading-ruler-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 48px;
+      background: rgba(234, 88, 12, 0.12);
+      border-top: 2px solid #EA580C;
+      border-bottom: 2px solid #EA580C;
+      pointer-events: none;
+      display: none;
+      z-index: 50;
+      transition: top 0.15s ease-out;
+      box-shadow: 0 0 16px rgba(234, 88, 12, 0.15);
+    }
+
+    /* РЕЖИМ ZEN (ПОЛНОЭКРАННОЕ ЧТЕНИЕ БЕЗ ПАНЕЛЕЙ) */
+    body.zen-reading-mode .app-header,
+    body.zen-reading-mode .controls-panel-card,
+    body.zen-reading-mode .app-footer,
+    body.zen-reading-mode .sample-texts-row {
+      display: none !important;
+    }
+
+    body.zen-reading-mode .app-main {
+      margin: 0 auto !important;
+      padding: 2rem 1rem !important;
+    }
+
+    .floating-exit-zen-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--brand-purple);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-full);
+      padding: 0.75rem 1.4rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 200;
+    }
+
+    body.zen-reading-mode .floating-exit-zen-btn {
+      display: inline-flex;
+    }
+
+    /* ПАНЕЛЬ ПРИМЕРОВ ТЕКСТОВ */
+    .sample-texts-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: -0.25rem;
+    }
+
+    /* ФУТЕР (ЕДИНЫЙ СТАНДАРТ ҰСТАЗ ЛАБ) */
+    .app-footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-color);
+      padding: 1rem 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: var(--brand-purple);
+    }
+
+    /* РЕЖИМ ПЕЧАТИ */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+
+      .no-print,
+      .app-header,
+      .controls-panel-card,
+      .reading-ruler-overlay,
+      .floating-exit-zen-btn,
+      .sample-texts-row,
+      .app-footer {
+        display: none !important;
+      }
+
+      .app-main {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .reader-content-card {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА ПРИЛОЖЕНИЯ -->
+  <header class="app-header no-print">
+    <div class="header-container">
+      <a href="/for-teachers/app" class="brand-section">
+        <div class="brand-logo-badge">
+          <i class="fas fa-glasses"></i>
+        </div>
+        <div class="brand-title-wrap">
+          <h1 data-i18n="app_title">Адаптивный читатель</h1>
+          <p data-i18n="app_subtitle">Настройка комфортного отображения текста для учеников начальной школы</p>
+        </div>
+      </a>
+
+      <div class="header-controls">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kz">KZ</button>
+        </div>
+        <button class="icon-header-btn" id="btnPrintText" title="Распечатать текст" aria-label="Печать">
+          <i class="fas fa-print"></i>
+        </button>
+        <button class="icon-header-btn" id="btnFullscreen" title="На весь экран" aria-label="Полный экран">
+          <i class="fas fa-expand"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="app-main">
+
+    <!-- ПАНЕЛЬ УПРАВЛЕНИЯ ПАРАМЕТРАМИ ЧТЕНИЯ -->
+    <section class="controls-panel-card no-print">
+
+      <!-- СТРОКА 1: ТИПОГРАФИКА И РАЗМЕР -->
+      <div class="toolbar-row">
+        <!-- Шрифт -->
+        <div class="toolbar-group">
+          <label for="selectFontFamily" class="control-label" data-i18n="label_font">Шрифт:</label>
+          <select id="selectFontFamily" class="ui-select">
+            <option value="'Inter', sans-serif">Inter (Чистый гротеск)</option>
+            <option value="'Lexend', sans-serif" selected>Lexend (Легкочитаемый)</option>
+            <option value="'Comic Neue', cursive">Comic (Мягкий школьный)</option>
+            <option value="'Lora', serif">Lora (Классический с засечками)</option>
+            <option value="'Fira Code', monospace">Моноширинный (Фиксированный)</option>
+          </select>
+        </div>
+
+        <!-- Размер шрифта A- / A+ -->
+        <div class="toolbar-group">
+          <span class="control-label" data-i18n="label_size">Размер:</span>
+          <div class="font-size-stepper">
+            <button class="stepper-btn" id="btnSizeDec" title="Уменьшить шрифт">A-</button>
+            <span class="stepper-val" id="fontSizeVal">22px</span>
+            <button class="stepper-btn" id="btnSizeInc" title="Увеличить шрифт">A+</button>
+          </div>
+        </div>
+
+        <!-- Межстрочный интервал -->
+        <div class="toolbar-group">
+          <label for="selectLineHeight" class="control-label" data-i18n="label_line_height">Строки:</label>
+          <select id="selectLineHeight" class="ui-select">
+            <option value="1.5">1.5 (Обычный)</option>
+            <option value="1.8" selected>1.8 (Просторный)</option>
+            <option value="2.2">2.2 (Широкий)</option>
+            <option value="2.6">2.6 (Максимум)</option>
+          </select>
+        </div>
+
+        <!-- Межбуквенный интервал -->
+        <div class="toolbar-group">
+          <label for="selectLetterSpacing" class="control-label" data-i18n="label_letter_spacing">Буквы:</label>
+          <select id="selectLetterSpacing" class="ui-select">
+            <option value="0">Стандарт</option>
+            <option value="1px" selected>+1 px</option>
+            <option value="2px">+2 px</option>
+            <option value="3px">+3 px</option>
+          </select>
+        </div>
+
+        <!-- Ширина колонки -->
+        <div class="toolbar-group">
+          <label for="selectColWidth" class="control-label" data-i18n="label_width">Ширина:</label>
+          <select id="selectColWidth" class="ui-select">
+            <option value="580px">Узкая (580px)</option>
+            <option value="760px" selected>Средняя (760px)</option>
+            <option value="960px">Широкая (960px)</option>
+            <option value="100%">На всю ширину</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- СТРОКА 2: ЦВЕТОВЫЕ ТЕМЫ И ИНСТРУМЕНТЫ ФОКУСА -->
+      <div class="toolbar-row" style="border-top: 1px solid var(--border-color); padding-top: 0.75rem;">
+
+        <!-- Палитра фонов и контраста -->
+        <div class="toolbar-group">
+          <span class="control-label" data-i18n="label_theme">Фон / Тема:</span>
+          <div class="theme-swatches-wrap">
+            <button class="theme-swatch" data-theme="light" style="background:#ffffff; color:#0F172A;" title="Классический белый">Aa</button>
+            <button class="theme-swatch active" data-theme="cream" style="background:#FEF9C3; color:#422006;" title="Тёплая бумага">Aa</button>
+            <button class="theme-swatch" data-theme="blue" style="background:#E0F2FE; color:#082F49;" title="Прохладный голубой">Aa</button>
+            <button class="theme-swatch" data-theme="mint" style="background:#ECFDF5; color:#064E3B;" title="Мягкий мятный">Aa</button>
+            <button class="theme-swatch" data-theme="dark" style="background:#0F172A; color:#F8FAFC;" title="Тёмный режим (для светочувствительности)">Aa</button>
+          </div>
+        </div>
+
+        <!-- Инструменты фокуса чтения -->
+        <div class="toolbar-group">
+          <button class="toggle-pill-btn" id="btnToggleRuler">
+            <i class="fas fa-ruler-horizontal"></i> <span data-i18n="tool_ruler">Линейка чтения</span>
+          </button>
+          <button class="toggle-pill-btn" id="btnToggleFocusPara">
+            <i class="fas fa-align-left"></i> <span data-i18n="tool_focus_para">Фокус абзаца</span>
+          </button>
+          <button class="toggle-pill-btn" id="btnToggleBionic">
+            <i class="fas fa-bold"></i> <span data-i18n="tool_bionic">Бионик-акцент</span>
+          </button>
+        </div>
+
+        <!-- Режимы: Чистое чтение и Сброс -->
+        <div class="toolbar-group">
+          <button class="btn-action-main" id="btnEnterZen">
+            <i class="fas fa-book-reader"></i> <span data-i18n="btn_zen_mode">Режим чтения</span>
+          </button>
+          <button class="toggle-pill-btn" id="btnResetSettings" title="Сбросить все настройки к начальным">
+            <i class="fas fa-undo"></i> <span data-i18n="btn_reset">Сброс</span>
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ПРИМЕРЫ ТЕКСТОВ ДЛЯ БЫСТРОЙ ЗАГРУЗКИ -->
+    <div class="sample-texts-row no-print">
+      <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);" data-i18n="label_samples">Примеры текстов:</span>
+      <button class="toggle-pill-btn" id="btnSample1" style="font-size:0.8rem; padding:0.25rem 0.65rem;" data-i18n="sample_nature">🌳 Как общаются деревья</button>
+      <button class="toggle-pill-btn" id="btnSample2" style="font-size:0.8rem; padding:0.25rem 0.65rem;" data-i18n="sample_fairy">⭐ Сказка о звёздочке</button>
+    </div>
+
+    <!-- РАБОЧАЯ ОБЛАСТЬ ЧТЕНИЯ -->
+    <section class="reader-workspace" id="readerWorkspace">
+
+      <!-- НАКЛАДНАЯ ЛИНЕЙКА ЧТЕНИЯ -->
+      <div class="reading-ruler-overlay" id="readingRuler"></div>
+
+      <!-- КАРТОЧКА С АДАПТИРОВАННЫМ ТЕКСТОМ -->
+      <article class="reader-content-card reader-theme-cream" id="readerContentCard">
+        <div class="reader-body-text" id="readerBodyText" contenteditable="true" spellcheck="false">
+          <!-- Текст вставляется скриптом или редактируется пользователем -->
+        </div>
+      </article>
+
+    </section>
+
+  </main>
+
+  <!-- ПЛАВАЮЩАЯ КНОПКА ВЫХОДА ИЗ РЕЖИМА ЧТЕНИЯ (ZEN) -->
+  <button class="floating-exit-zen-btn" id="btnExitZen">
+    <i class="fas fa-compress-arrows-alt"></i> <span data-i18n="btn_exit_zen">Вернуть панель настроек</span>
+  </button>
+
+  <!-- ФУТЕР (ЕДИНЫЙ СТАНДАРТ ҰСТАЗ ЛАБ) -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy" data-i18n="footer_copy">© Ұстаз Лаб — Образовательное веб-приложение «Адаптивный читатель»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> <span data-i18n="footer_catalog">Каталог приложений</span></a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> <span data-i18n="footer_home">Главная</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- СКРИПТ ПРИЛОЖЕНИЯ -->
+  <script>
+    // 1. ПРИМЕРЫ ТЕКСТОВ НА RU И KZ
+    const SAMPLE_TEXTS = {
+      ru: {
+        nature: [
+          'Знаете ли вы, что деревья в лесу умеют общаться друг с другом? Они не говорят словами, как люди, но передают важные сигналы под землёй.',
+          'Учёные выяснили, что под лесной почвой раскинулась гигантская сеть тончайших грибных нитей. Эту сеть называют подземным «интернетом» леса.',
+          'Если на одно дерево нападают вредные жуки или гусеницы, оно отправляет по корням химический сигнал тревоги соседям. Получив весточку, соседние берёзы и сосны заранее начинают вырабатывать горькие защитные вещества.',
+          'А старые могучие деревья-великаны делятся сахаром и водой с молодыми ростками, которым пока не хватает солнечного света в тени крон.'
+        ],
+        fairy: [
+          'В высоком ночном небе жила маленькая любопытная Звёздочка по имени Мира. Каждую ночь она ярко мерцала и смотрела вниз на спящие города и тихие реки.',
+          'Однажды Мира заметила мальчика, который читал сказку при свете настольной лампы. Мальчик вздохнул: строчки в книге казались ему слишком мелкими и прыгали перед глазами.',
+          'Тогда Звёздочка послала мягкий золотистый луч прямо на открытую страницу. Буквы стали чёткими, крупными и спокойными. Мальчик улыбнулся и с радостью дочитал главу до самого конца.'
+        ]
+      },
+      kz: {
+        nature: [
+          'Ормандағы ағаштардың бір-бірімен тілдесе алатынын білесіз бе? Олар адамдар сияқты сөйлемейді, бірақ жер асты арқылы маңызды хабарламалар береді.',
+          'Ғалымдар орман топырағының астында саңырауқұлақ жіптерінің алып торы барын анықтады. Бұл жүйені орманның жер асты «интернеті» деп те атайды.',
+          'Егер бір ағашқа зиянкес жәндіктер қауіп төндірсе, ол тамырлары арқылы көрші ағаштарға дабыл белгісін жолдайды. Хабар алған қарағайлар мен қайыңдар алдын ала қорғаныс заттарын түзе бастайды.',
+          'Ал үлкен алып ағаштар күн сәулесі жетпей тұрған жас көшеттерге қант пен нәрлі суды бөлісіп көмектеседі.'
+        ],
+        fairy: [
+          'Биік түнгі аспанда Мира есімді кішкентай ізденімпаз Жұлдызша өмір сүрді. Ол әр түнде жарқырап, төмендегі тыныш қалалар мен ұйықтап жатқан далаға қарайтын.',
+          'Бір күні Мира кітап оқып отырған баланы байқады. Баланың көзі талып, кітаптағы майда әріптер анық көрінбей қиналып отыр еді.',
+          'Сонда Жұлдызша жұмсақ алтын сәулесін кітаптың бетіне бағыттады. Әріптер анық, ірі әрі оқуға өте қолайлы болып көрінді. Бала қуанып, ертегіні соңына дейін қызыға оқып шықты.'
+        ]
+      }
+    };
+
+    // 2. ДВИЖОК АДАПТАЦИИ ТЕКСТА
+    const AdaptiveReaderEngine = (() => {
+      'use strict';
+
+      const DEFAULT_SETTINGS = {
+        fontSize: 22,
+        fontFamily: "'Lexend', sans-serif",
+        lineHeight: 1.8,
+        letterSpacing: '1px',
+        colWidth: '760px',
+        colorTheme: 'cream',
+        rulerActive: false,
+        focusParaActive: false,
+        bionicActive: false
+      };
+
+      // Преобразование текста в бионик-формат (выделение первых букв каждого слова)
+      function formatBionicText(paragraphs) {
+        let paras = paragraphs;
+        if (typeof paras === 'string') {
+          paras = paras.split(/\r?\n/).filter(p => p.trim().length > 0);
+        }
+        if (!Array.isArray(paras) || paras.length === 0) return '';
+        return paras.map(p => {
+          const words = p.split(' ');
+          const bionicWords = words.map(w => {
+            if (w.length <= 1) return '<b>' + w + '</b>';
+            const mid = Math.ceil(w.length * 0.45);
+            const boldPart = w.slice(0, mid);
+            const rest = w.slice(mid);
+            return '<b>' + boldPart + '</b>' + rest;
+          });
+          return '<p>' + bionicWords.join(' ') + '</p>';
+        }).join('');
+      }
+
+      function formatStandardText(paragraphs) {
+        let paras = paragraphs;
+        if (typeof paras === 'string') {
+          paras = paras.split(/\r?\n/).filter(p => p.trim().length > 0);
+        }
+        if (!Array.isArray(paras) || paras.length === 0) return '';
+        return paras.map(p => '<p>' + p + '</p>').join('');
+      }
+
+      function validateSettings(s) {
+        if (!s || typeof s !== 'object') return { isValid: false, error: 'Настройки должны быть объектом' };
+        if (typeof s.fontSize !== 'number' || s.fontSize < 12 || s.fontSize > 60) {
+          return { isValid: false, error: 'Размер шрифта вне диапазона 12–60' };
+        }
+        return { isValid: true };
+      }
+
+      return {
+        DEFAULT_SETTINGS,
+        formatBionicText,
+        formatStandardText,
+        validateSettings
+      };
+    })();
+
+    // Экспорт для тестов
+    window.AdaptiveReaderEngine = AdaptiveReaderEngine;
+    window.SAMPLE_TEXTS = SAMPLE_TEXTS;
+
+    // 3. СЛОВАРИ ЛОКАЛИЗАЦИИ
+    const I18N = {
+      ru: {
+        app_title: 'Адаптивный читатель',
+        app_subtitle: 'Настройка комфортного отображения текста для учеников начальной школы',
+        label_font: 'Шрифт:',
+        label_size: 'Размер:',
+        label_line_height: 'Строки:',
+        label_letter_spacing: 'Буквы:',
+        label_width: 'Ширина:',
+        label_theme: 'Фон / Тема:',
+        tool_ruler: 'Линейка чтения',
+        tool_focus_para: 'Фокус абзаца',
+        tool_bionic: 'Бионик-акцент',
+        btn_zen_mode: 'Режим чтения',
+        btn_reset: 'Сброс',
+        label_samples: 'Примеры текстов:',
+        sample_nature: '🌳 Как общаются деревья',
+        sample_fairy: '⭐ Сказка о звёздочке',
+        btn_exit_zen: 'Вернуть панель настроек',
+        footer_copy: '© Ұстаз Лаб — Образовательное веб-приложение «Адаптивный читатель»',
+        footer_catalog: 'Каталог приложений',
+        footer_home: 'Главная'
+      },
+      kz: {
+        app_title: 'Бейімделгіш оқырман',
+        app_subtitle: 'Бастауыш сынып оқушыларына арналған мәтінді ыңғайлы оқу құралы',
+        label_font: 'Қаріп:',
+        label_size: 'Өлшемі:',
+        label_line_height: 'Жолдар:',
+        label_letter_spacing: 'Әріптер:',
+        label_width: 'Ені:',
+        label_theme: 'Фон / Тақырып:',
+        tool_ruler: 'Оқу сызғышы',
+        tool_focus_para: 'Абзац фокусы',
+        tool_bionic: 'Бионик-акцент',
+        btn_zen_mode: 'Оқу режимі',
+        btn_reset: 'Қалпына келтіру',
+        label_samples: 'Үлгі мәтіндер:',
+        sample_nature: '🌳 Ағаштар қалай тілдеседі',
+        sample_fairy: '⭐ Жұлдызша ертегісі',
+        btn_exit_zen: 'Баптаулар панелін қайтару',
+        footer_copy: '© Ұстаз Лаб — «Бейімделгіш оқырман» білім беру веб-қолданбасы',
+        footer_catalog: 'Қолданбалар каталогы',
+        footer_home: 'Басты бет'
+      }
+    };
+    window.I18N = I18N;
+
+    // 4. UI КОНТРОЛЛЕР
+    (() => {
+      'use strict';
+
+      let currentLang = 'ru';
+      let currentTextParagraphs = SAMPLE_TEXTS.ru.nature.slice();
+      let settings = JSON.parse(JSON.stringify(AdaptiveReaderEngine.DEFAULT_SETTINGS));
+
+      // Загрузка сохранённых настроек из localStorage
+      function loadSavedSettings() {
+        try {
+          const saved = localStorage.getItem('ustazlab_adaptive_reader_settings');
+          if (saved) {
+            settings = Object.assign(settings, JSON.parse(saved));
+          }
+        } catch(e) {}
+      }
+
+      function saveSettings() {
+        try {
+          localStorage.setItem('ustazlab_adaptive_reader_settings', JSON.stringify(settings));
+        } catch(e) {}
+      }
+
+      // Применение всех стилей к рабочей карточке
+      function applyStyles() {
+        const card = document.getElementById('readerContentCard');
+        const textBody = document.getElementById('readerBodyText');
+        const workspace = document.getElementById('readerWorkspace');
+        const ruler = document.getElementById('readingRuler');
+
+        // Типографика
+        textBody.style.fontFamily = settings.fontFamily;
+        textBody.style.fontSize = settings.fontSize + 'px';
+        textBody.style.lineHeight = settings.lineHeight;
+        textBody.style.letterSpacing = settings.letterSpacing;
+
+        document.getElementById('fontSizeVal').textContent = settings.fontSize + 'px';
+        document.getElementById('selectFontFamily').value = settings.fontFamily;
+        document.getElementById('selectLineHeight').value = settings.lineHeight;
+        document.getElementById('selectLetterSpacing').value = settings.letterSpacing;
+        document.getElementById('selectColWidth').value = settings.colWidth;
+
+        // Ширина колонки
+        card.style.maxWidth = settings.colWidth;
+
+        // Цветовая тема
+        card.className = 'reader-content-card reader-theme-' + settings.colorTheme;
+        document.querySelectorAll('.theme-swatch').forEach(s => {
+          s.classList.toggle('active', s.getAttribute('data-theme') === settings.colorTheme);
+        });
+
+        // Линейка чтения
+        ruler.style.display = settings.rulerActive ? 'block' : 'none';
+        document.getElementById('btnToggleRuler').classList.toggle('active', settings.rulerActive);
+
+        // Фокус абзаца
+        workspace.classList.toggle('focus-paragraphs', settings.focusParaActive);
+        document.getElementById('btnToggleFocusPara').classList.toggle('active', settings.focusParaActive);
+
+        // Бионик-акцент
+        document.getElementById('btnToggleBionic').classList.toggle('active', settings.bionicActive);
+
+        renderTextContent();
+      }
+
+      // Отрисовка текста (бионик или обычный)
+      function renderTextContent() {
+        const textBody = document.getElementById('readerBodyText');
+        if (settings.bionicActive) {
+          textBody.innerHTML = AdaptiveReaderEngine.formatBionicText(currentTextParagraphs);
+        } else {
+          textBody.innerHTML = AdaptiveReaderEngine.formatStandardText(currentTextParagraphs);
+        }
+
+        // Подключение слушателей фокуса абзацев
+        textBody.querySelectorAll('p').forEach(p => {
+          p.addEventListener('mouseenter', () => {
+            if (settings.focusParaActive) {
+              textBody.querySelectorAll('p').forEach(el => el.classList.remove('current-paragraph'));
+              p.classList.add('current-paragraph');
+            }
+          });
+        });
+      }
+
+      // Перемещение линейки чтения за мышью
+      function setupRulerMovement() {
+        const workspace = document.getElementById('readerWorkspace');
+        const ruler = document.getElementById('readingRuler');
+
+        workspace.addEventListener('mousemove', (e) => {
+          if (!settings.rulerActive) return;
+          const rect = workspace.getBoundingClientRect();
+          const y = e.clientY - rect.top;
+          ruler.style.top = Math.max(0, y - 24) + 'px';
+        });
+
+        // Управление стрелками клавиатуры
+        window.addEventListener('keydown', (e) => {
+          if (!settings.rulerActive) return;
+          const currentTop = parseInt(ruler.style.top, 10) || 0;
+          if (e.key === 'ArrowDown') {
+            ruler.style.top = (currentTop + 36) + 'px';
+          } else if (e.key === 'ArrowUp') {
+            ruler.style.top = Math.max(0, currentTop - 36) + 'px';
+          }
+        });
+      }
+
+      // Переключение языка
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[lang] && I18N[lang][key]) {
+            el.textContent = I18N[lang][key];
+          }
+        });
+
+        // Загрузка дефолтного текста на выбранном языке
+        currentTextParagraphs = SAMPLE_TEXTS[lang].nature.slice();
+        renderTextContent();
+      }
+
+      // Инициализация событий интерфейса
+      function initEvents() {
+        // Язык
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+        });
+
+        // Размер шрифта
+        document.getElementById('btnSizeInc').addEventListener('click', () => {
+          if (settings.fontSize < 44) {
+            settings.fontSize += 2;
+            saveSettings();
+            applyStyles();
+          }
+        });
+
+        document.getElementById('btnSizeDec').addEventListener('click', () => {
+          if (settings.fontSize > 14) {
+            settings.fontSize -= 2;
+            saveSettings();
+            applyStyles();
+          }
+        });
+
+        // Селекторы
+        document.getElementById('selectFontFamily').addEventListener('change', (e) => {
+          settings.fontFamily = e.target.value;
+          saveSettings();
+          applyStyles();
+        });
+
+        document.getElementById('selectLineHeight').addEventListener('change', (e) => {
+          settings.lineHeight = parseFloat(e.target.value);
+          saveSettings();
+          applyStyles();
+        });
+
+        document.getElementById('selectLetterSpacing').addEventListener('change', (e) => {
+          settings.letterSpacing = e.target.value;
+          saveSettings();
+          applyStyles();
+        });
+
+        document.getElementById('selectColWidth').addEventListener('change', (e) => {
+          settings.colWidth = e.target.value;
+          saveSettings();
+          applyStyles();
+        });
+
+        // Палитра тем
+        document.querySelectorAll('.theme-swatch').forEach(swatch => {
+          swatch.addEventListener('click', () => {
+            settings.colorTheme = swatch.getAttribute('data-theme');
+            saveSettings();
+            applyStyles();
+          });
+        });
+
+        // Тоггл линейки
+        document.getElementById('btnToggleRuler').addEventListener('click', () => {
+          settings.rulerActive = !settings.rulerActive;
+          saveSettings();
+          applyStyles();
+        });
+
+        // Тоггл фокуса абзаца
+        document.getElementById('btnToggleFocusPara').addEventListener('click', () => {
+          settings.focusParaActive = !settings.focusParaActive;
+          saveSettings();
+          applyStyles();
+        });
+
+        // Тоггл бионик
+        document.getElementById('btnToggleBionic').addEventListener('click', () => {
+          settings.bionicActive = !settings.bionicActive;
+          saveSettings();
+          applyStyles();
+        });
+
+        // Сброс настроек
+        document.getElementById('btnResetSettings').addEventListener('click', () => {
+          settings = JSON.parse(JSON.stringify(AdaptiveReaderEngine.DEFAULT_SETTINGS));
+          saveSettings();
+          applyStyles();
+        });
+
+        // Режим чтения (Zen)
+        document.getElementById('btnEnterZen').addEventListener('click', () => {
+          document.body.classList.add('zen-reading-mode');
+        });
+
+        document.getElementById('btnExitZen').addEventListener('click', () => {
+          document.body.classList.remove('zen-reading-mode');
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && document.body.classList.contains('zen-reading-mode')) {
+            document.body.classList.remove('zen-reading-mode');
+          }
+        });
+
+        // Примеры текстов
+        document.getElementById('btnSample1').addEventListener('click', () => {
+          currentTextParagraphs = SAMPLE_TEXTS[currentLang].nature.slice();
+          renderTextContent();
+        });
+
+        document.getElementById('btnSample2').addEventListener('click', () => {
+          currentTextParagraphs = SAMPLE_TEXTS[currentLang].fairy.slice();
+          renderTextContent();
+        });
+
+        // Печать
+        document.getElementById('btnPrintText').addEventListener('click', () => window.print());
+
+        // Полный экран
+        document.getElementById('btnFullscreen').addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          } else {
+            document.exitFullscreen().catch(() => {});
+          }
+        });
+
+        setupRulerMovement();
+      }
+
+      // Старт
+      loadSavedSettings();
+      initEvents();
+      applyStyles();
+
+    })();
+  </script>
+</body>
+</html>

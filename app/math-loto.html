@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-key="title">Математическое лото онлайн для устного счета на уроке | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивный тренажер «Математическое лото» для начальной школы и уроков математики. Генерация примеров на сложение, вычитание и умножение в игровой форме.">
+  <meta name="keywords" content="математическое лото онлайн, устный счет тренажер, игра математика для начальной школы, дидактическая игра математика, тренажер счета для урока">
+  <link rel="canonical" href="https://ustazlab.kz/app/math-loto.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Математическое лото онлайн для устного счета на уроке | Ұстаз Лаб">
+  <meta property="og:description" content="Интерактивный тренажер «Математическое лото» для начальной школы и уроков математики. Генерация примеров на сложение, вычитание и умножение в игровой форме.">
+  <meta property="og:url" content="https://ustazlab.kz/app/math-loto.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_1_loto.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Математическое лото онлайн для урока | Ұстаз Лаб">
+  <meta name="twitter:description" content="Интерактивный тренажер устного счета для школьников. Бесплатно прямо в браузере!">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_1_loto.jpg">
+
+  <!-- Schema.org WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Математическое лото онлайн",
+    "url": "https://ustazlab.kz/app/math-loto.html",
+    "description": "Интерактивный онлайн тренажер устного счета «Математическое лото» для уроков математики в начальной и средней школе.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KZT"
+    },
+    "creator": {
+      "@type": "EducationalOrganization",
+      "name": "Ұстаз Лаб",
+      "url": "https://ustazlab.kz/"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-math-loto.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(4, 80px);
+      gap: 10px;
+      justify-content: center;
+      margin: 30px 0;
+    }
+    .cell {
+      background: #ffffff;
+      border: 2px solid #dee2e6;
+      font-size: 1.5rem;
+      font-weight: 500;
+      padding: 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .cell.correct {
+      background: #d1e7dd;
+      border-color: #198754;
+    }
+    .cell.wrong {
+      background: #f8d7da;
+      border-color: #dc3545;
+    }
+    .lang-switcher {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+    .outside-buttons-wrapper .btn {
+      min-width: 180px;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+    .operation-select {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="mb-4" id="title" data-key="title">Математическое лото</h1>
+
+    <div class="lang-switcher">
+      <button class="btn btn-sm btn-outline-secondary" onclick="setLanguage('kk')">Қаз</button>
+      <button class="btn btn-sm btn-outline-secondary" onclick="setLanguage('ru')">Рус</button>
+      <button class="btn btn-sm btn-outline-secondary" onclick="setLanguage('en')">Eng</button>
+    </div>
+
+    <div class="d-flex justify-content-center gap-4 align-items-center flex-wrap mb-3">
+      <div class="text-center">
+        <label for="rangeSelect" class="form-label fw-semibold" data-key="chooseRange">Выберите разрядность чисел</label>
+        <select class="form-select w-auto" id="rangeSelect" onchange="generateQuestion()">
+          <option value="1" data-key="range1">Однозначные</option>
+          <option value="2" data-key="range2">Двузначные</option>
+          <option value="3" data-key="range3">Трёхзначные</option>
+        </select>
+      </div>
+      <div class="text-center">
+        <label for="operationSelect" class="form-label fw-semibold" data-key="chooseOperation">Выберите операцию</label>
+        <select class="form-select w-auto" id="operationSelect" onchange="generateQuestion()">
+          <option value="add" data-key="add">Сложение</option>
+          <option value="sub" data-key="sub">Вычитание</option>
+          <option value="mul" data-key="mul">Умножение</option>
+          <option value="div" data-key="div">Деление</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <h2 id="question">5 + 3 = ?</h2>
+    </div>
+
+    <div class="game-board" id="board"></div>
+
+    <!-- <div class="outside-buttons-wrapper py-4">
+      <div class="container text-center">
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+          <a href="/for-teachers/app" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left"></i> <span data-key="back">Назад</span>
+          </a>
+          <a href="/for-teachers/app" class="btn btn-outline-success">
+            <i class="fas fa-bars"></i> <span data-key="menu">В основное меню</span>
+          </a>
+          <a href="/" class="btn btn-outline-primary">
+            <i class="fas fa-house"></i> <span data-key="home">Главная страница</span>
+          </a>
+        </div>
+      </div>
+    </div> -->
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer no-print" style="background:#ffffff; border-top:1px solid #e2e8f0; padding:16px 0; margin-top:20px; font-size:0.85rem; color:#64748b;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Математическое лото»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" style="color: #6300CA; text-decoration: none; font-weight: 600;"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" style="color: #6300CA; text-decoration: none; font-weight: 600;"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <audio id="click-sound" src="sounds/loss.mp3" preload="auto"></audio>
+  <audio id="ok-sound" src="sounds/win.mp3" preload="auto"></audio>
+
+  <script>
+    const board = document.getElementById('board');
+    const questionEl = document.getElementById('question');
+    const clickSound = document.getElementById('click-sound');
+    const okSound = document.getElementById('ok-sound');
+
+    let correctAnswer = 0;
+
+    function playSound(sound) {
+      sound.currentTime = 0;
+      sound.play();
+    }
+
+    function generateQuestion() {
+      const op = document.getElementById('operationSelect').value;
+      const range = parseInt(document.getElementById('rangeSelect').value);
+      const min = range === 1 ? 1 : range === 2 ? 10 : 100;
+      const max = range === 1 ? 9 : range === 2 ? 99 : 999;
+
+      let a = Math.floor(Math.random() * (max - min + 1)) + min;
+      let b = Math.floor(Math.random() * (max - min + 1)) + min;
+      let question = "";
+
+      switch(op) {
+        case "add":
+          correctAnswer = a + b;
+          question = `${a} + ${b} = ?`;
+          break;
+        case "sub":
+          if (a < b) [a, b] = [b, a];
+          correctAnswer = a - b;
+          question = `${a} - ${b} = ?`;
+          break;
+        case "mul":
+          correctAnswer = a * b;
+          question = `${a} × ${b} = ?`;
+          break;
+        case "div":
+          correctAnswer = a;
+          b = Math.floor(Math.random() * (max - min + 1)) + min;
+          a = b * correctAnswer;
+          question = `${a} ÷ ${b} = ?`;
+          break;
+      }
+
+      questionEl.innerText = question;
+      generateBoard(correctAnswer);
+    }
+
+    function generateBoard(answer) {
+      board.innerHTML = '';
+      const values = new Set([answer]);
+      while (values.size < 16) {
+        values.add(Math.floor(Math.random() * 100));
+      }
+      Array.from(values).sort(() => Math.random() - 0.5).forEach(val => {
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        cell.textContent = val;
+        cell.onclick = () => {
+          if (val === answer) {
+            playSound(okSound);
+            cell.classList.add('correct');
+            setTimeout(generateQuestion, 1000);
+          } else {
+            playSound(clickSound);
+            cell.classList.add('wrong');
+          }
+        };
+        board.appendChild(cell);
+      });
+    }
+
+    const translations = {
+      ru: {
+        title: "Математическое лото",
+        back: "Назад",
+        menu: "В основное меню",
+        home: "Главная страница",
+        add: "Сложение",
+        sub: "Вычитание",
+        mul: "Умножение",
+        div: "Деление",
+        range1: "Однозначные",
+        range2: "Двузначные",
+        range3: "Трёхзначные",
+        chooseRange: "Выберите разрядность чисел",
+        chooseOperation: "Выберите операцию",
+      },
+      kk: {
+        title: "Математикалық лото",
+        back: "Артқа",
+        menu: "Басты мәзір",
+        home: "Басты бет",
+        add: "Қосу",
+        sub: "Азайту",
+        mul: "Көбейту",
+        div: "Бөлу",
+        range1: "Бір таңбалы",
+        range2: "Екі таңбалы",
+        range3: "Үш таңбалы",
+        chooseRange: "Сандардың разрядын таңдаңыз",
+        chooseOperation: "Операцияны таңдаңыз",
+      },
+      en: {
+        title: "Math Lotto",
+        back: "Back",
+        menu: "Main Menu",
+        home: "Home Page",
+        add: "Addition",
+        sub: "Subtraction",
+        mul: "Multiplication",
+        div: "Division",
+        range1: "Single-digit",
+        range2: "Double-digit",
+        range3: "Triple-digit",
+        chooseRange: "Choose number range",
+        chooseOperation: "Choose operation",
+      }
+    };
+
+    function setLanguage(lang) {
+      localStorage.setItem("lang", lang);
+      const dict = translations[lang];
+      document.querySelectorAll("[data-key]").forEach(el => {
+        const key = el.getAttribute("data-key");
+        if (el.tagName === "OPTION") {
+          el.textContent = dict[key] || "";
+        } else {
+          el.textContent = dict[key] || "";
+        }
+      });
+    }
+
+    window.onload = () => {
+      const lang = localStorage.getItem("lang") || "ru";
+      setLanguage(lang);
+      generateQuestion();
+    };
+  </script>
+</body>
+</html>

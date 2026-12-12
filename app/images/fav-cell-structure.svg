@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C00AE"/>
+      <stop offset="100%" stop-color="#6300CA"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#brandGrad)"/>
+  <path d="M32 15 C44 15 49 23 48 33 C47 43 41 49 31 49 C21 49 15 42 16 31 C17 20 20 15 32 15 Z" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="31" cy="31" r="7.5" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="31" cy="31" r="3.2" fill="#FFFFFF"/>
+  <ellipse cx="39" cy="23" rx="2.5" ry="1.4" fill="#FFFFFF"/>
+  <ellipse cx="23" cy="38" rx="2" ry="1.2" fill="#FFFFFF"/>
+</svg>

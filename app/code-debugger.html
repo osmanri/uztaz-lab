@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Code Debugger — Интерактивный тренажёр поиска и исправления ошибок в коде | Ұстаз Лаб</title>
+  <meta name="description"
+    content="Интерактивный онлайн-тренажёр поиска, классификации и исправления ошибок в коде Python для 7–11 классов: 3 режима (Найди ошибку, Исправь код, Предскажи результат), запуск в WebAssembly (Pyodide), система баллов XP и разборы методистов.">
+  <meta name="keywords"
+    content="python поиск ошибок, тренажер отладки кода, найти ошибку в коде python, code debugger онлайн, syntaxerror nameerror typeerror python, ұстаз лаб образование">
+  <link rel="canonical" href="https://ustazlab.kz/app/code-debugger.html">
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Code Debugger — Поиск и исправление ошибок в Python">
+  <meta property="og:description"
+    content="Учитесь находить и исправлять баги: синтаксис, переменные, типы, условия, циклы, списки и функции. 3 режима обучения с мгновенной проверкой.">
+  <meta property="og:url" content="https://ustazlab.kz/app/code-debugger.html">
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-code-debugger.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ҰСТАЗ ЛАБ DESIGN SYSTEM: CODE DEBUGGER
+       ========================================================================== */
+    :root {
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #B500C9 0%, #7500EE 62%, #2A17FF 100%);
+      --brand-accent: #EA580C;
+      --brand-accent-hover: #F97316;
+
+      --bg-dark: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #F8FAFC;
+      --bg-terminal: #FFFFFF;
+
+      --border-color: #E2E8F0;
+      --border-subtle: #E2E8F0;
+      --border-active: #9C00AE;
+
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-gold: #D97706;
+      --color-success: #059669;
+      --color-error: #DC2626;
+      --color-warning: #D97706;
+      --color-info: #0284C7;
+
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-heading: 'Oswald', sans-serif;
+      --font-mono: 'Fira Code', monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --shadow-glow: 0 0 25px rgba(99, 0, 202, 0.15);
+      --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ШАПКА ПРИЛОЖЕНИЯ */
+    .app-header {
+      background: var(--brand-gradient);
+      box-shadow: 0 4px 20px rgba(99, 0, 202, 0.35);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.6rem 1rem;
+    }
+
+    .header-container {
+      max-width: 1720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .btn-catalog-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-catalog-back:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateX(-2px);
+    }
+
+    .app-branding {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .app-logo-icon {
+      font-size: 1.35rem;
+      color: #FBBF24;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+    }
+
+    .app-title {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .app-subtitle {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 400;
+    }
+
+    /* РЕЖИМЫ ТРЕНАЖЁРА В ЦЕНТРЕ ШАПКИ */
+    .mode-switch-bar {
+      display: flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 0.25rem;
+      border-radius: 999px;
+      gap: 0.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.8);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .mode-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      font-weight: 700;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* СЧЁТЧИКИ ОЧКОВ XP И СЕРИИ */
+    .stats-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .stats-pill.xp {
+      color: #FBBF24;
+    }
+
+    .stats-pill.streak {
+      color: #FB923C;
+    }
+
+    /* СТАТУС PYTHON */
+    .engine-status {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94A3B8;
+      box-shadow: 0 0 8px #94A3B8;
+      transition: all 0.3s;
+    }
+
+    .status-dot.ready {
+      background: #10B981;
+      box-shadow: 0 0 8px #10B981;
+    }
+
+    .status-dot.busy {
+      background: #F59E0B;
+      box-shadow: 0 0 8px #F59E0B;
+      animation: pulse 1s infinite alternate;
+    }
+
+    .status-dot.error {
+      background: #EF4444;
+      box-shadow: 0 0 8px #EF4444;
+    }
+
+    @keyframes pulse {
+      from {
+        transform: scale(0.9);
+        opacity: 0.7;
+      }
+
+      to {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+    }
+
+    /* ЯЗЫКОВОЙ ПЕРЕКЛЮЧАТЕЛЬ */
+    .lang-switcher {
+      display: flex;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 0.15rem;
+      border-radius: var(--radius-sm);
+      gap: 0.15rem;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.75);
+      padding: 0.3rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .lang-btn:hover {
+      color: #fff;
+    }
+
+    .lang-btn.active {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .icon-action-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .icon-action-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    /* ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ */
+    .app-main {
+      flex: 1;
+      max-width: 1720px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 1.25rem;
+      height: calc(100vh - 120px);
+    }
+
+    @media (max-width: 1100px) {
+      .app-main {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+    }
+
+    /* ЛЕВАЯ КОЛОНКА: НАВИГАТОР ПО ЗАДАНИЯМ */
+    .sidebar-pane {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: var(--shadow-card);
+      overflow-y: auto;
+    }
+
+    .topic-selector-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .topic-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .topic-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: #0F172A;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .topic-select:focus {
+      border-color: #A855F7;
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.3);
+    }
+
+    .progress-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .progress-val {
+      color: var(--text-gold);
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #9C00AE, #10B981);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* СПИСОК ЗАДАНИЙ */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+
+    .task-item-btn {
+      background: var(--bg-card);
+      border: 1px solid transparent;
+      color: var(--text-main);
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+      font-family: var(--font-body);
+      gap: 0.5rem;
+    }
+
+    .task-item-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: translateX(2px);
+    }
+
+    .task-item-btn.active {
+      background: rgba(99, 0, 202, 0.25);
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 14px rgba(99, 0, 202, 0.35);
+    }
+
+    .task-item-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    .task-icon-status {
+      font-size: 0.85rem;
+      color: #64748B;
+      flex-shrink: 0;
+    }
+
+    .task-item-btn.solved .task-icon-status {
+      color: var(--color-success);
+    }
+
+    .task-item-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .task-item-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .task-item-badge.easy {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34D399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .task-item-badge.medium {
+      background: rgba(245, 158, 11, 0.15);
+      color: #FBBF24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .task-item-badge.hard {
+      background: rgba(244, 63, 94, 0.15);
+      color: #FB7185;
+      border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+
+    /* НАВИГАЦИОННЫЕ КНОПКИ ВНИЗУ */
+    .task-nav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .btn-nav-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .btn-nav-step:hover:not(:disabled) {
+      background: var(--brand-purple);
+      color: #fff;
+    }
+
+    .btn-nav-step:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .task-counter-pill {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ПРАВАЯ КОЛОНКА: РАБОЧАЯ ЗОНА */
+    .workspace-pane {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: var(--shadow-card);
+      overflow-y: auto;
+    }
+
+    /* КАРТОЧКА ЗАДАНИЯ */
+    .task-header-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .task-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .task-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .task-h2 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0F172A;
+      letter-spacing: 0.5px;
+    }
+
+    .task-desc {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+
+    .task-desc code {
+      background: #F1F5F9;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: #0284C7;
+      border: 1px solid #E2E8F0;
+    }
+
+    /* ПОДСКАЗКИ */
+    .hints-accordion {
+      margin-top: 0.25rem;
+    }
+
+    .hints-btn {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #FBBF24;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .hints-btn:hover {
+      background: rgba(245, 158, 11, 0.22);
+    }
+
+    .hints-content {
+      margin-top: 0.6rem;
+      background: rgba(14, 19, 34, 0.7);
+      border: 1px dashed rgba(245, 158, 11, 0.4);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.85rem;
+      color: #FEF3C7;
+    }
+
+    /* РЕЖИМ 1: НАЙДИ ОШИБКУ */
+    .mode-view {
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .mode-view.active {
+      display: flex;
+    }
+
+    .section-instruction-banner {
+      background: rgba(99, 0, 202, 0.08);
+      border-left: 4px solid var(--brand-purple);
+      padding: 0.75rem 1rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.88rem;
+      color: #4C1D95;
+      line-height: 1.45;
+    }
+
+    /* ИНСПЕКТОР КОДА (КЛИКАБЕЛЬНЫЕ СТРОКИ) */
+    .code-inspector-card {
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .code-inspector-header {
+      background: #F8FAFC;
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .inspector-lines-wrap {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      padding: 0.5rem 0;
+    }
+
+    .code-line-row {
+      display: flex;
+      align-items: stretch;
+      cursor: pointer;
+      transition: background 0.15s;
+      user-select: none;
+    }
+
+    .code-line-row:hover {
+      background: #F1F5F9;
+    }
+
+    .code-line-row.selected {
+      background: rgba(234, 88, 12, 0.25);
+      border-left: 3px solid var(--brand-accent);
+    }
+
+    .code-line-row.correct-target {
+      background: rgba(16, 185, 129, 0.25);
+      border-left: 3px solid var(--color-success);
+    }
+
+    .code-line-num {
+      width: 45px;
+      text-align: right;
+      padding-right: 1rem;
+      color: #64748B;
+      font-size: 0.82rem;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .code-line-row.selected .code-line-num {
+      color: var(--brand-accent);
+      font-weight: 700;
+    }
+
+    .code-line-text {
+      flex: 1;
+      padding-left: 0.5rem;
+      color: #0F172A;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* СЕТКА ВЫБОРА КАТЕГОРИИ ОШИБКИ */
+    .classifier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .category-card-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .category-card-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .category-card-btn.selected {
+      background: rgba(99, 0, 202, 0.25);
+      border-color: #A855F7;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.35);
+    }
+
+    .category-card-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .category-card-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* ПАНЕЛЬ ПРОВЕРКИ РЕЖИМА 1 */
+    .find-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      background: var(--bg-card);
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .find-selection-info {
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    .find-selection-info strong {
+      color: var(--text-gold);
+    }
+
+    .btn-primary-action {
+      background: var(--brand-gradient);
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1.35rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 16px rgba(99, 0, 202, 0.4);
+      transition: all 0.2s;
+    }
+
+    .btn-primary-action:hover:not(:disabled) {
+      background: var(--brand-gradient-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(99, 0, 202, 0.5);
+    }
+
+    .btn-primary-action:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-accent-action {
+      background: var(--brand-accent);
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1.35rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 16px rgba(234, 88, 12, 0.4);
+      transition: all 0.2s;
+    }
+
+    .btn-accent-action:hover {
+      background: var(--brand-accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* БЛОК РЕЗУЛЬТАТА И РАЗБОРА ОШИБКИ */
+    .find-feedback-box {
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.6rem;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .find-feedback-box.success {
+      display: flex;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #A7F3D0;
+    }
+
+    .find-feedback-box.partial {
+      display: flex;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #FDE68A;
+    }
+
+    .find-feedback-box.wrong {
+      display: flex;
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: #FECDD3;
+    }
+
+    .feedback-header-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .explanation-card {
+      background: rgba(7, 10, 18, 0.6);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      border-left: 3px solid var(--brand-purple);
+      font-size: 0.88rem;
+      color: #F1F5F9;
+      line-height: 1.5;
+    }
+
+    /* РЕЖИМ 2: ИСПРАВЬ КОД */
+    .editor-wrapper {
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .editor-toolbar {
+      background: #F8FAFC;
+      padding: 0.5rem 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .editor-tools-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .editor-btn {
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      color: #334155;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s;
+    }
+
+    .editor-btn:hover {
+      background: var(--bg-card-hover);
+      color: #fff;
+    }
+
+    .editor-btn.stop {
+      color: var(--color-error);
+      display: none;
+    }
+
+    .editor-btn.stop.active {
+      display: inline-flex;
+    }
+
+    .editor-container-inner {
+      display: flex;
+      height: 230px;
+      position: relative;
+    }
+
+    .line-numbers-col {
+      width: 45px;
+      background: #F8FAFC;
+      border-right: 1px solid var(--border-subtle);
+      padding: 0.65rem 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #94A3B8;
+      text-align: right;
+      user-select: none;
+      overflow: hidden;
+      white-space: pre-line;
+    }
+
+    .code-textarea {
+      flex: 1;
+      background: #FFFFFF;
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 0.65rem 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #0F172A;
+      tab-size: 4;
+      white-space: pre;
+      overflow-wrap: normal;
+      overflow-x: auto;
+    }
+
+    /* НИЖНЯЯ ПАНЕЛЬ ТЕРМИНАЛА И ТЕСТОВ */
+    .terminal-wrapper {
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 190px;
+    }
+
+    .term-tabs-bar {
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.2rem 0.5rem;
+    }
+
+    .term-tabs-group {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .term-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s;
+    }
+
+    .term-tab-btn:hover {
+      color: #fff;
+    }
+
+    .term-tab-btn.active {
+      color: #0F172A;
+      background: #FFFFFF;
+    }
+
+    .term-pane {
+      padding: 0.75rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      overflow-y: auto;
+      max-height: 220px;
+    }
+
+    .console-stdout {
+      color: #0F172A;
+      white-space: pre-wrap;
+    }
+
+    .console-stderr {
+      color: #FB7185;
+      white-space: pre-wrap;
+    }
+
+    .console-system {
+      color: #64748B;
+      font-style: italic;
+    }
+
+    /* ТАБЛИЦА ТЕСТОВ */
+    .tests-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .tests-table th {
+      text-align: left;
+      padding: 0.5rem 0.65rem;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tests-table td {
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-family: var(--font-mono);
+    }
+
+    .test-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .test-badge.pass {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34D399;
+    }
+
+    .test-badge.fail {
+      background: rgba(244, 63, 94, 0.2);
+      color: #FB7185;
+    }
+
+    /* ДИАГНОСТИЧЕСКАЯ ПОДСКАЗКА ПО ОШИБКАМ */
+    .diagnostic-callout {
+      background: rgba(234, 88, 12, 0.12);
+      border-left: 3px solid var(--brand-accent);
+      padding: 0.75rem 1rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      display: none;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: #FED7AA;
+    }
+
+    /* РЕЖИМ 3: ПРЕДСКАЖИ РЕЗУЛЬТАТ */
+    .predict-code-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #0F172A;
+      white-space: pre-wrap;
+    }
+
+    .predict-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .predict-options-grid {
+        grid-template-columns: 1fr;
+      }
+      .mode-switch-bar {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .mode-switch-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .header-right {
+        flex-wrap: wrap;
+      }
+    }
+
+    .predict-card-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-align: left;
+      transition: all 0.2s;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: #0F172A;
+    }
+
+    .predict-card-btn:hover:not(.disabled) {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .predict-card-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-family: var(--font-heading);
+      flex-shrink: 0;
+      color: var(--brand-purple);
+    }
+
+    .predict-card-btn.correct {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: var(--color-success);
+      color: #A7F3D0;
+    }
+
+    .predict-card-btn.correct .predict-card-letter {
+      background: var(--color-success);
+      color: #000;
+    }
+
+    .predict-card-btn.wrong {
+      background: rgba(244, 63, 94, 0.25);
+      border-color: var(--color-error);
+      color: #FECDD3;
+    }
+
+    .predict-card-btn.wrong .predict-card-letter {
+      background: var(--color-error);
+      color: #fff;
+    }
+
+    /* СТАНДАРТНЫЙ ПОДВАЛ ҰСТАЗ ЛАБ */
+    .app-footer {
+      background: #0f172a;
+      color: #94a3b8;
+      border-top: 1px solid #1e293b;
+      padding: 1rem 0;
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+
+    .footer-copy {
+      color: #cbd5e1;
+    }
+
+    .footer-link {
+      color: #c084fc;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: #ffffff;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ШАПКА -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="header-left">
+        <a href="/for-teachers/app" class="btn-catalog-back" title="Вернуться в каталог сервисов">
+          <i class="fa fa-chevron-left"></i>
+          <span data-i18n="back_catalog">Каталог</span>
+        </a>
+        <div class="app-branding">
+          <div class="app-title-wrap">
+            <i class="fa fa-bug app-logo-icon"></i>
+            <h1 class="app-title">Code Debugger</h1>
+          </div>
+          <span class="app-subtitle" data-i18n="app_subtitle">Интерактивный тренажёр отладки программ для 7–11
+            классов</span>
+        </div>
+      </div>
+
+      <!-- ПЕРЕКЛЮЧАТЕЛЬ 3 РЕЖИМОВ -->
+      <div class="mode-switch-bar">
+        <button class="mode-btn active" data-mode="find" id="modeBtnFind">
+          <i class="fa fa-search"></i>
+          <span data-i18n="mode_find">1. Найди ошибку</span>
+        </button>
+        <button class="mode-btn" data-mode="fix" id="modeBtnFix">
+          <i class="fa fa-wrench"></i>
+          <span data-i18n="mode_fix">2. Исправь код</span>
+        </button>
+        <button class="mode-btn" data-mode="predict" id="modeBtnPredict">
+          <i class="fa fa-brain"></i>
+          <span data-i18n="mode_predict">3. Предскажи результат</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <!-- СЧЁТЧИКИ ОЧКОВ -->
+        <div class="stats-pill xp" title="Набранные баллы опыта">
+          <i class="fa fa-star"></i>
+          <span id="xpCount">0</span> XP
+        </div>
+        <div class="stats-pill streak" title="Текущая серия правильных ответов">
+          <i class="fa fa-fire"></i>
+          <span id="streakCount">0</span>
+        </div>
+
+        <!-- СТАТУС ДВИЖКА PYTHON -->
+        <div class="engine-status" id="engineStatusBadge" title="Статус среды выполнения Pyodide (WebAssembly)">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="engineStatusText" data-i18n="engine_loading">Загрузка Python...</span>
+        </div>
+
+        <!-- ЯЗЫКИ -->
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kz">KZ</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <!-- СБРОС И ПОЛНЫЙ ЭКРАН -->
+        <button class="icon-action-btn" id="resetProgressBtn" title="Сбросить прогресс">
+          <i class="fa fa-rotate-right"></i>
+        </button>
+        <button class="icon-action-btn" id="fullscreenBtn" title="Полноэкранный режим">
+          <i class="fa fa-expand"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОСНОВНАЯ ОБЛАСТЬ -->
+  <main class="app-main">
+
+    <!-- ЛЕВАЯ КОЛОНКА: ТЕМЫ И СПИСОК ЗАДАНИЙ -->
+    <aside class="sidebar-pane">
+      <div class="topic-selector-box">
+        <label class="topic-label" for="topicSelect" data-i18n="topic_select_label">Тема уроков</label>
+        <select id="topicSelect" class="topic-select"></select>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-header">
+          <span data-i18n="topic_progress">Прогресс темы</span>
+          <span class="progress-val" id="progressValText">0 / 3</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+      </div>
+
+      <div class="task-list" id="taskListContainer"></div>
+
+      <div class="task-nav-footer">
+        <button class="btn-nav-step" id="prevTaskBtn">
+          <i class="fa fa-arrow-left"></i>
+          <span data-i18n="prev_task">Назад</span>
+        </button>
+        <span class="task-counter-pill" id="taskCounterPill">1 / 18</span>
+        <button class="btn-nav-step" id="nextTaskBtn">
+          <span data-i18n="next_task">Вперёд</span>
+          <i class="fa fa-arrow-right"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ПРАВАЯ КОЛОНКА: РАБОЧАЯ ОБЛАСТЬ -->
+    <section class="workspace-pane">
+
+      <!-- КАРТОЧКА ЗАДАНИЯ -->
+      <div class="task-header-card">
+        <div class="task-title-row">
+          <div class="task-title-group">
+            <h2 class="task-h2" id="taskTitleText">Задание</h2>
+            <span class="task-item-badge easy" id="taskDifficultyBadge">EASY</span>
+          </div>
+          <div class="hints-accordion">
+            <button class="hints-btn" id="hintsToggleBtn">
+              <i class="fa fa-lightbulb"></i>
+              <span data-i18n="hints_toggle">Методическая подсказка</span>
+            </button>
+          </div>
+        </div>
+        <p class="task-desc" id="taskDescText"></p>
+        <div class="hints-content" id="hintsContent" style="display: none;"></div>
+      </div>
+
+      <!-- ====================================================================
+           РЕЖИМ 1: НАЙДИ ОШИБКУ
+           ==================================================================== -->
+      <div class="mode-view active" id="viewModeFind">
+        <div class="section-instruction-banner" data-i18n="find_instructions">
+          1. Кликните по строке кода, в которой находится ошибка. 2. Выберите тип ошибки из списка ниже. 3. Нажмите
+          кнопку «Проверить».
+        </div>
+
+        <!-- КЛИКАБЕЛЬНЫЙ КОД -->
+        <div class="code-inspector-card">
+          <div class="code-inspector-header">
+            <span><i class="fa fa-code"></i> Python Code (Click a line)</span>
+            <span id="inspectorStatusTip">Кликните на строку с ошибкой</span>
+          </div>
+          <div class="inspector-lines-wrap" id="codeLinesWrap"></div>
+        </div>
+
+        <!-- ВЫБОР КАТЕГОРИИ ОШИБКИ -->
+        <div class="classifier-grid" id="classifierGrid">
+          <button class="category-card-btn" data-type="syntax">
+            <span class="category-card-title"><i class="fa fa-exclamation-triangle" style="color:#FBBF24;"></i> <span
+                data-i18n="type_syntax">Синтаксис (SyntaxError)</span></span>
+            <span class="category-card-desc" data-i18n="type_syntax_desc">Двоеточия, незакрытые скобки, кавычки</span>
+          </button>
+          <button class="category-card-btn" data-type="name">
+            <span class="category-card-title"><i class="fa fa-font" style="color:#60A5FA;"></i> <span
+                data-i18n="type_name">Имя переменной (NameError)</span></span>
+            <span class="category-card-desc" data-i18n="type_name_desc">Опечатка в названии, переменная не
+              создана</span>
+          </button>
+          <button class="category-card-btn" data-type="type">
+            <span class="category-card-title"><i class="fa fa-cube" style="color:#A78BFA;"></i> <span
+                data-i18n="type_type">Тип данных (TypeError)</span></span>
+            <span class="category-card-desc" data-i18n="type_type_desc">Несовместимые типы, например int + str</span>
+          </button>
+          <button class="category-card-btn" data-type="indentation">
+            <span class="category-card-title"><i class="fa fa-indent" style="color:#34D399;"></i> <span
+                data-i18n="type_indentation">Отступы (IndentationError)</span></span>
+            <span class="category-card-desc" data-i18n="type_indentation_desc">Неверный сдвиг блока кода (Tab /
+              пробелы)</span>
+          </button>
+          <button class="category-card-btn" data-type="logic">
+            <span class="category-card-title"><i class="fa fa-scale-balanced" style="color:#FB923C;"></i> <span
+                data-i18n="type_logic">Логика (Logic Error)</span></span>
+            <span class="category-card-desc" data-i18n="type_logic_desc">Неверный знак сравнения, шаг цикла,
+              условие</span>
+          </button>
+          <button class="category-card-btn" data-type="index">
+            <span class="category-card-title"><i class="fa fa-list-ol" style="color:#F472B6;"></i> <span
+                data-i18n="type_index">Индекс списка (IndexError)</span></span>
+            <span class="category-card-desc" data-i18n="type_index_desc">Выход за границы списка, сдвиг диапазона</span>
+          </button>
+        </div>
+
+        <!-- КНОПКА ПРОВЕРКИ РЕЖИМА 1 -->
+        <div class="find-action-bar">
+          <div class="find-selection-info">
+            <span data-i18n="selected_line_label">Выбранная строка:</span> <strong id="selectedLineDisplay"
+              data-i18n="no_line_selected">не выбрана</strong> |
+            <span data-i18n="select_type_label">Категория ошибки:</span> <strong id="selectedTypeDisplay">не
+              выбрана</strong>
+          </div>
+          <button class="btn-primary-action" id="btnCheckFind" disabled>
+            <i class="fa fa-check"></i>
+            <span data-i18n="btn_check_find">Проверить найденную ошибку</span>
+          </button>
+        </div>
+
+        <!-- ФИДБЕК И РАЗБОР -->
+        <div class="find-feedback-box" id="findFeedbackBox">
+          <div class="feedback-header-row" id="feedbackHeaderRow"></div>
+          <div class="explanation-card" id="explanationCard"></div>
+          <div style="margin-top:0.4rem; display:flex; justify-content:flex-end;">
+            <button class="btn-accent-action" id="btnGoToFixMode">
+              <span data-i18n="btn_goto_fix">Исправить этот код →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           РЕЖИМ 2: ИСПРАВЬ КОД
+           ==================================================================== -->
+      <div class="mode-view" id="viewModeFix">
+        <div class="section-instruction-banner" data-i18n="fix_instructions">
+          Исправьте код в редакторе ниже, запустите его для проверки или нажмите «Проверить решение», чтобы
+          автоматически прогнать все тесты.
+        </div>
+
+        <div class="editor-wrapper">
+          <div class="editor-toolbar">
+            <div class="editor-tools-left">
+              <button class="editor-btn" id="btnResetEditor">
+                <i class="fa fa-rotate-left"></i>
+                <span data-i18n="btn_reset_code">Сбросить код</span>
+              </button>
+              <button class="editor-btn stop" id="btnStopExecution">
+                <i class="fa fa-stop"></i>
+                <span data-i18n="btn_stop">Остановить</span>
+              </button>
+            </div>
+            <div style="display:flex; gap:0.5rem;">
+              <button class="editor-btn" id="btnRunEditor">
+                <i class="fa fa-play" style="color:#10B981;"></i>
+                <span data-i18n="btn_run">Запустить (F9)</span>
+              </button>
+              <button class="btn-primary-action" id="btnTestEditor" style="padding:0.45rem 1rem; font-size:0.85rem;">
+                <i class="fa fa-check-double"></i>
+                <span data-i18n="btn_check_tests">Проверить решение</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="editor-container-inner">
+            <div class="line-numbers-col" id="editorLineNumbers">1</div>
+            <textarea class="code-textarea" id="codeEditorTextarea" spellcheck="false" autocomplete="off"
+              autocapitalize="off"></textarea>
+          </div>
+        </div>
+
+        <!-- ДИАГНОСТИЧЕСКАЯ ПОДСКАЗКА -->
+        <div class="diagnostic-callout" id="diagnosticBox">
+          <i class="fa fa-circle-exclamation" style="font-size:1.1rem; color:var(--brand-accent);"></i>
+          <div id="diagnosticText"></div>
+        </div>
+
+        <!-- ТЕРМИНАЛ / ТЕСТЫ / ВВОД -->
+        <div class="terminal-wrapper">
+          <div class="term-tabs-bar">
+            <div class="term-tabs-group">
+              <button class="term-tab-btn active" data-tab="console" id="tabBtnConsole">
+                <i class="fa fa-terminal"></i>
+                <span data-i18n="tab_console">Консоль вывода</span>
+              </button>
+              <button class="term-tab-btn" data-tab="tests" id="tabBtnTests">
+                <i class="fa fa-list-check"></i>
+                <span data-i18n="tab_tests">Тест-кейсы</span>
+              </button>
+              <button class="term-tab-btn" data-tab="stdin" id="tabBtnStdin">
+                <i class="fa fa-keyboard"></i>
+                <span data-i18n="tab_stdin">Входные данные (stdin)</span>
+              </button>
+            </div>
+            <button class="editor-btn" id="btnClearTerm" style="padding:0.25rem 0.6rem; font-size:0.75rem;">
+              <i class="fa fa-trash-can"></i>
+              <span data-i18n="btn_clear_term">Очистить</span>
+            </button>
+          </div>
+
+          <!-- КОНСОЛЬ -->
+          <div class="term-pane" id="paneConsole">
+            <div class="console-system" data-i18n="console_welcome"># Редактор кода готов. Внесите исправления и нажмите
+              «Проверить решение».</div>
+          </div>
+
+          <!-- ТЕСТ-КЕЙСЫ -->
+          <div class="term-pane" id="paneTests" style="display:none;">
+            <table class="tests-table">
+              <thead>
+                <tr>
+                  <th data-i18n="th_input">Входные (input)</th>
+                  <th data-i18n="th_expected">Ожидаемый вывод</th>
+                  <th data-i18n="th_actual">Ваш вывод</th>
+                  <th data-i18n="th_status">Статус</th>
+                </tr>
+              </thead>
+              <tbody id="testsTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- РУЧНОЙ ВВОД STDIN -->
+          <div class="term-pane" id="paneStdin" style="display:none;">
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.4rem;">
+              Введите данные, которые программа будет считывать через <code>input()</code>:
+            </div>
+            <textarea id="customStdinInput"
+              style="width:100%; height:90px; background:#000; border:1px solid var(--border-subtle); color:#fff; font-family:var(--font-mono); padding:0.5rem; border-radius:4px; font-size:0.85rem;"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           РЕЖИМ 3: ПРЕДСКАЖИ РЕЗУЛЬТАТ
+           ==================================================================== -->
+      <div class="mode-view" id="viewModePredict">
+        <div class="section-instruction-banner" data-i18n="predict_question">
+          Что произойдёт при выполнении этой программы?
+        </div>
+
+        <div class="predict-code-card" id="predictCodeSnippet"></div>
+
+        <div class="predict-options-grid" id="predictOptionsGrid"></div>
+
+        <div class="find-feedback-box" id="predictFeedbackBox">
+          <div class="feedback-header-row" id="predictHeaderRow"></div>
+          <div class="explanation-card" id="predictExplanationCard"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- СТАНДАРТИЗИРОВАННЫЙ ПОДВАЛ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div
+      style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy" data-i18n="footer_copy">© Ұстаз Лаб — Образовательное веб-приложение «Code
+        Debugger»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> <span
+            data-i18n="footer_catalog">Каталог приложений</span></a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> <span data-i18n="footer_home">Главная</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ИЗОЛИРОВАННЫЙ ВЕБ-ВОРКЕР PYODIDE -->
+  <script id="pyodideWorkerScript" type="text/plain">
+    importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");
+
+    let pyodide = null;
+    let isReady = false;
+
+    async function init() {
+      try {
+        pyodide = await loadPyodide({
+          indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/"
+        });
+        isReady = true;
+        postMessage({ type: 'ready' });
+      } catch (err) {
+        postMessage({ type: 'init_error', error: String(err) });
+      }
+    }
+
+    init();
+
+    self.onmessage = async function(e) {
+      const msg = e.data;
+      if (msg.type === 'run') {
+        if (!isReady) {
+          postMessage({ type: 'run_result', id: msg.id, output: '', error: 'Python environment is still loading...', duration: 0 });
+          return;
+        }
+
+        const { id, code, inputData } = msg;
+        const startTime = performance.now();
+
+        try {
+          pyodide.globals.set("__code__", code);
+          pyodide.globals.set("__input_str__", inputData || "");
+
+          const pyWrapper = `
+import sys
+import io
+
+_stdout = io.StringIO()
+_stderr = io.StringIO()
+_stdin = io.StringIO(__input_str__)
+
+_orig_stdout = sys.stdout
+_orig_stderr = sys.stderr
+_orig_stdin = sys.stdin
+
+sys.stdout = _stdout
+sys.stderr = _stderr
+sys.stdin = _stdin
+
+_error_msg = None
+
+try:
+    exec(__code__, {})
+except Exception as _e:
+    import traceback
+    _error_msg = traceback.format_exc()
+except BaseException as _be:
+    import traceback
+    _error_msg = traceback.format_exc()
+finally:
+    sys.stdout = _orig_stdout
+    sys.stderr = _orig_stderr
+    sys.stdin = _orig_stdin
+
+_out_text = _stdout.getvalue()
+_err_text = _stderr.getvalue()
+`;
+
+          await pyodide.runPythonAsync(pyWrapper);
+
+          const outText = pyodide.globals.get('_out_text') || '';
+          const errText = pyodide.globals.get('_err_text') || '';
+          const errMsg = pyodide.globals.get('_error_msg');
+          const duration = ((performance.now() - startTime) / 1000).toFixed(3);
+
+          postMessage({
+            type: 'run_result',
+            id: id,
+            output: outText + (errText ? (outText ? '\n' : '') + errText : ''),
+            error: errMsg,
+            duration: duration
+          });
+        } catch (ex) {
+          const duration = ((performance.now() - startTime) / 1000).toFixed(3);
+          postMessage({
+            type: 'run_result',
+            id: id,
+            output: '',
+            error: String(ex),
+            duration: duration
+          });
+        }
+      }
+    };
+  </script>
+
+  <!-- ДАННЫЕ ЗАДАЧ И ИНТЕРФЕЙСНЫЙ СКРИПТ -->
+  <script>
+    const APP_DATA = { "topics": [{ "id": "syntax", "icon": "fa-exclamation-triangle", "name": { "ru": "1. Синтаксис (SyntaxError)", "kz": "1. Синтаксис (SyntaxError)", "en": "1. Syntax (SyntaxError)" } }, { "id": "variables", "icon": "fa-cube", "name": { "ru": "2. Переменные и типы (TypeError, NameError)", "kz": "2. Айнымалылар мен типтер", "en": "2. Variables & Types" } }, { "id": "conditions", "icon": "fa-code-branch", "name": { "ru": "3. Ошибки в условиях (if/else)", "kz": "3. Шарттардағы қателер (if/else)", "en": "3. Condition Bugs (if/else)" } }, { "id": "loops", "icon": "fa-redo-alt", "name": { "ru": "4. Ошибки в циклах (Loops, while)", "kz": "4. Циклдардағы қателер (while)", "en": "4. Loop Bugs (while)" } }, { "id": "lists", "icon": "fa-list-ol", "name": { "ru": "5. Списки и строки (IndexError)", "kz": "5. Тізімдер мен жолдар (IndexError)", "en": "5. Lists & Strings (IndexError)" } }, { "id": "functions", "icon": "fa-puzzle-piece", "name": { "ru": "6. Функции и область видимости", "kz": "6. Функциялар және көріну аймағы", "en": "6. Functions & Scope" } }], "tasks": [{ "id": "bug-syntax-colon", "topicId": "syntax", "difficulty": "easy", "title": { "ru": "Пропущенное двоеточие в if", "kz": "if шартында қалған қоснүкте", "en": "Missing Colon in if" }, "desc": { "ru": "Ученик написал программу для проверки возраста, но Python выдаёт ошибку SyntaxError. Найдите и исправьте ошибку.", "kz": "Оқушы жасты тексеру бағдарламасын жазды, бірақ Python SyntaxError қатесін береді. Қатені тауып, түзетіңіз.", "en": "A student wrote a program to check age, but Python raises a SyntaxError. Find and fix the bug." }, "buggyCode": "age = int(input())\nif age >= 18\n    print(\"Access granted\")\nelse:\n    print(\"Access denied\")", "errorLine": 2, "errorType": "syntax", "fixedCode": "age = int(input())\nif age >= 18:\n    print(\"Access granted\")\nelse:\n    print(\"Access denied\")", "tests": [{ "input": "20", "expected": "Access granted" }, { "input": "15", "expected": "Access denied" }], "predict": { "options": ["Access granted", "SyntaxError: invalid syntax (строка 2: пропущено двоеточие)", "Access denied", "TypeError: int has no attribute"], "correctIndex": 1, "explanation": { "ru": "В Python строки с if, else, elif, for, while, def обязаны заканчиваться двоеточием :", "kz": "Python-да if, else, elif, for, while, def жолдары міндетті түрде : қоснүктемен аяқталуы керек.", "en": "In Python, header lines like if, else, elif, for, while, def must end with a colon :" } }, "hints": { "ru": ["Обратите внимание на строку 2.", "После логического условия age >= 18 обязательно ставится двоеточие :"], "kz": ["2-жолға назар аударыңыз.", "age >= 18 шартынан кейін міндетті түрде қоснүкте : қойылады."], "en": ["Look at line 2.", "A colon : must follow the logical condition age >= 18"] } }, { "id": "bug-syntax-quotes", "topicId": "syntax", "difficulty": "easy", "title": { "ru": "Несогласованные кавычки", "kz": "Сәйкес келмейтін тырнақшалар", "en": "Mismatched Quotes" }, "desc": { "ru": "Строка открывается одинарной кавычкой, а закрывается двойной. Python сообщает о SyntaxError: EOL while scanning string literal.", "kz": "Жол жалқы тырнақшамен ашылып, қос тырнақшамен жабылған. Python SyntaxError қатесін көрсетеді.", "en": "String opens with a single quote and closes with a double quote. Python raises SyntaxError." }, "buggyCode": "message = 'Ұстаз Лаб\"\nprint(message)", "errorLine": 1, "errorType": "syntax", "fixedCode": "message = \"Ұстаз Лаб\"\nprint(message)", "tests": [{ "input": "", "expected": "Ұстаз Лаб" }], "predict": { "options": ["Ұстаз Лаб", "SyntaxError: unterminated string literal / EOL scanning string", "NameError: name message is not defined", "TypeError: quote mismatch"], "correctIndex": 1, "explanation": { "ru": "Кавычки должны совпадать: либо обе одинарные ('...'), либо обе двойные (\"...\").", "kz": "Тырнақшалар бірдей болуы қажет: не екеуі де жалқы ('...'), не екеуі де қос (\"...\").", "en": "Quotes must match: either both single ('...') or both double (\"...\")." } }, "hints": { "ru": ["Проверьте первую строку: одинарная кавычка в начале и двойная в конце.", "Используйте одинаковые кавычки: \"Ұстаз Лаб\""], "kz": ["1-жолды тексеріңіз: басында жалқы, соңында қос тырнақша.", "Біркелкі тырнақшаларды қолданыңыз: \"Ұстаз Лаб\""], "en": ["Check line 1: single quote at start, double quote at end.", "Use matching quotes: \"Ұстаз Лаб\""] } }, { "id": "bug-syntax-parenthesis", "topicId": "syntax", "difficulty": "easy", "title": { "ru": "Незакрытая круглая скобка", "kz": "Жабылмаған жақша", "en": "Unclosed Parenthesis" }, "desc": { "ru": "В сложном выражении вычисления суммы пропущена закрывающая скобка, из-за чего интерпретатор не может разобрать следующую строку.", "kz": "Күрделі есептеу өрнегінде жабылатын дөңгелек жақша ұмытылған.", "en": "An expression is missing a closing parenthesis, confusing the parser." }, "buggyCode": "x = int(input())\ny = int(input())\nres = (x * 2 + (y * 3)\nprint(res)", "errorLine": 3, "errorType": "syntax", "fixedCode": "x = int(input())\ny = int(input())\nres = (x * 2 + (y * 3))\nprint(res)", "tests": [{ "input": "4\n5", "expected": "23" }, { "input": "2\n3", "expected": "13" }], "predict": { "options": ["23", "SyntaxError: unexpected EOF while parsing or invalid syntax", "NameError: y is not defined", "ValueError: invalid literal"], "correctIndex": 1, "explanation": { "ru": "Каждая открывающая скобка ( обязана иметь парную закрывающую скобку ). В строке 3 открыты две скобки, а закрыта только одна.", "kz": "Әрбір ашылған жақшаның ( сәйкес жабылатын ) жақшасы болуы керек.", "en": "Each opening parenthesis must have a matching closing parenthesis." } }, "hints": { "ru": ["Посчитайте количество скобок в строке 3: две открывающие и только одна закрывающая.", "Добавьте вторую закрывающую скобку: (x * 2 + (y * 3))"], "kz": ["3-жолдағы жақшаларды санаңыз: екі ашылған, біреуі ғана жабылған.", "Екінші жабылатын жақшаны қосыңыз: (x * 2 + (y * 3))"], "en": ["Count parentheses in line 3: two opened, only one closed.", "Add the second closing parenthesis: (x * 2 + (y * 3))"] } }, { "id": "bug-type-str-concat", "topicId": "variables", "difficulty": "easy", "title": { "ru": "Склеивание строк вместо сложения чисел", "kz": "Сандарды қосудың орнына жолдарды біріктіру", "en": "String Concatenation Instead of Sum" }, "desc": { "ru": "Программа должна находить сумму двух чисел, но вместо 5 + 7 = 12 она выводит 57! В чём ошибка?", "kz": "Бағдарлама екі санның қосындысын табуы керек, бірақ 5 + 7 = 12 орнына 57 шығарады! Қате неде?", "en": "The program should add two numbers, but outputs 57 instead of 12! What is the bug?" }, "buggyCode": "a = input()\nb = input()\nprint(a + b)", "errorLine": 1, "errorType": "type", "fixedCode": "a = int(input())\nb = int(input())\nprint(a + b)", "tests": [{ "input": "5\n7", "expected": "12" }, { "input": "10\n25", "expected": "35" }], "predict": { "options": ["12", "57 (конкатенация двух строк)", "TypeError: cannot add inputs", "0"], "correctIndex": 1, "explanation": { "ru": "Функция input() всегда возвращает строку (str). Оператор + для строк выполняет склеивание (\"5\" + \"7\" -> \"57\"). Нужно обернуть input() в int().", "kz": "input() әрқашан мәтін (str) қайтарады. Жолдарды қосу + оларды біріктіріп жібереді. Санға айналдыру үшін int() қолданыңыз.", "en": "input() returns a string. + on strings concatenates them (\"5\" + \"7\" -> \"57\"). Convert with int()." } }, "hints": { "ru": ["input() возвращает текст. Оберните оба вызова в int().", "Замените на a = int(input()) и b = int(input())."], "kz": ["input() мәтін қайтарады. Екеуін де int() функциясына салыңыз.", "a = int(input()) және b = int(input()) жазыңыз."], "en": ["input() returns a string. Wrap both calls in int().", "Write a = int(input()) and b = int(input())."] } }, { "id": "bug-type-int-str-add", "topicId": "variables", "difficulty": "easy", "title": { "ru": "TypeError: сложение строки и числа", "kz": "TypeError: мәтін мен санды қосу", "en": "TypeError: Adding String and Int" }, "desc": { "ru": "Программа пытается прибавить к возрасту число 5, но падает с ошибкой: TypeError: can only concatenate str (not \"int\") to str.", "kz": "Бағдарлама жасқа 5 санын қосқысы келеді, бірақ TypeError қатесімен құлайды.", "en": "Program tries to add 5 to age, but crashes with TypeError: can only concatenate str to str." }, "buggyCode": "age = input()\nfuture = age + 5\nprint(future)", "errorLine": 2, "errorType": "type", "fixedCode": "age = int(input())\nfuture = age + 5\nprint(future)", "tests": [{ "input": "14", "expected": "19" }, { "input": "25", "expected": "30" }], "predict": { "options": ["19", "145", "TypeError: can only concatenate str (not \"int\") to str", "NameError: future is not defined"], "correctIndex": 2, "explanation": { "ru": "В строке 1 переменная age получила тип str. В Python нельзя сложить строку и число (str + int).", "kz": "1-жолда age айнымалысы str типін алды. Python-да мәтін мен санды (str + int) қосу мүмкін емес.", "en": "In line 1, age is a str. In Python you cannot add str and int." } }, "hints": { "ru": ["Преобразуйте age в число: age = int(input())"], "kz": ["age айнымалысын бүтін санға түрлендіріңіз: age = int(input())"], "en": ["Convert age to an int: age = int(input())"] } }, { "id": "bug-name-typo", "topicId": "variables", "difficulty": "easy", "title": { "ru": "Опечатка в имени переменной (NameError)", "kz": "Айнымалы атындағы қате (NameError)", "en": "Variable Name Typo (NameError)" }, "desc": { "ru": "Переменная объявлена как total_sum, но при выводе опечатались и написали totla_sum. Python выдаёт NameError.", "kz": "Айнымалы total_sum деп аталған, бірақ шығару кезінде қателесіп totla_sum деп жазылған.", "en": "Variable declared as total_sum, but printed as totla_sum. Python raises NameError." }, "buggyCode": "total_sum = 150\nprint(totla_sum)", "errorLine": 2, "errorType": "name", "fixedCode": "total_sum = 150\nprint(total_sum)", "tests": [{ "input": "", "expected": "150" }], "predict": { "options": ["150", "NameError: name 'totla_sum' is not defined", "None", "0"], "correctIndex": 1, "explanation": { "ru": "Python чувствителен к регистру и точному написанию букв. Переменная totla_sum не существует.", "kz": "Python әріптердің жазылуына қатал қарайды. totla_sum деген айнымалы жоқ.", "en": "Python is case-sensitive and spelling-strict. totla_sum is undefined." } }, "hints": { "ru": ["Сравните total_sum в строке 1 и totla_sum в строке 2.", "Исправьте имя на total_sum."], "kz": ["1-жолдағы total_sum мен 2-жолдағы totla_sum салыстырыңыз.", "Атын total_sum етіп түзетіңіз."], "en": ["Compare total_sum in line 1 and totla_sum in line 2.", "Fix the typo to total_sum."] } }, { "id": "bug-cond-assignment", "topicId": "conditions", "difficulty": "easy", "title": { "ru": "Присваивание = вместо сравнения ==", "kz": "Салыстыру == орнына меншіктеу =", "en": "Assignment = Instead of Equality ==" }, "desc": { "ru": "В условии if x = 10 стоит один знак равенства. В Python это синтаксическая ошибка: присваивание в условии запрещено.", "kz": "if x = 10 шартында бір теңдік тұр. Python-да шарт ішінде мән меншіктеуге болмайды.", "en": "Single = used in if statement. In Python, assignment in an if condition is a SyntaxError." }, "buggyCode": "x = int(input())\nif x = 10:\n    print(\"TEN\")\nelse:\n    print(\"OTHER\")", "errorLine": 2, "errorType": "syntax", "fixedCode": "x = int(input())\nif x == 10:\n    print(\"TEN\")\nelse:\n    print(\"OTHER\")", "tests": [{ "input": "10", "expected": "TEN" }, { "input": "7", "expected": "OTHER" }], "predict": { "options": ["TEN", "SyntaxError: invalid syntax (cannot assign to expression here)", "OTHER", "NameError: x is undefined"], "correctIndex": 1, "explanation": { "ru": "Для проверки равенства используется оператор == (два знака равно). Один знак = служит для присваивания значения переменной.", "kz": "Теңдікті тексеру үшін == (екі теңдік) операторы қолданылады. Бір теңдік = мән беру үшін қызмет етеді.", "en": "Use == to test equality. Single = is for variable assignment." } }, "hints": { "ru": ["Замените x = 10 на x == 10."], "kz": ["x = 10 орнына x == 10 жазыңыз."], "en": ["Replace x = 10 with x == 10."] } }, { "id": "bug-cond-indentation", "topicId": "conditions", "difficulty": "easy", "title": { "ru": "Ошибка отступа в блоке if", "kz": "if блогындағы шегініс қатесі", "en": "IndentationError in if Block" }, "desc": { "ru": "Строка print(\"Positive\") написана без отступа под условием if. Python падает с ошибкой IndentationError: expected an indented block.", "kz": "print(\"Positive\") жолы if астында шегініссіз жазылған. Python IndentationError қатесін береді.", "en": "print(\"Positive\") lacks an indentation under if. Python raises IndentationError." }, "buggyCode": "n = int(input())\nif n > 0:\nprint(\"Positive\")\nelse:\n    print(\"Not positive\")", "errorLine": 3, "errorType": "indentation", "fixedCode": "n = int(input())\nif n > 0:\n    print(\"Positive\")\nelse:\n    print(\"Not positive\")", "tests": [{ "input": "5", "expected": "Positive" }, { "input": "-3", "expected": "Not positive" }], "predict": { "options": ["Positive", "IndentationError: expected an indented block after 'if'", "Not positive", "SyntaxError: else without if"], "correctIndex": 1, "explanation": { "ru": "Тело условия if обязано выделяться отступом (4 пробела).", "kz": "if шартының ішіндегі код міндетті түрде шегініспен (4 бос орын) жазылуы тиіс.", "en": "The body of an if statement must be indented (4 spaces)." } }, "hints": { "ru": ["Добавьте 4 пробела перед print(\"Positive\") в строке 3."], "kz": ["3-жолдағы print(\"Positive\") алдына 4 бос орын шегініс қосыңыз."], "en": ["Add 4 spaces indentation before print(\"Positive\") on line 3."] } }, { "id": "bug-cond-logic-range", "topicId": "conditions", "difficulty": "medium", "title": { "ru": "Логическая ошибка: or вместо and", "kz": "Логикалық қате: and орнына or", "en": "Logic Bug: or Instead of and" }, "desc": { "ru": "Программа должна проверять, лежит ли оценка в диапазоне от 1 до 5 включительно. Однако из-за оператора or она выводит VALID для числа 100!", "kz": "Бағдарлама бағаның 1 мен 5 аралығында екенін тексеруі керек. Бірақ or операторының кесірінен 100 санына да VALID деп шығарады!", "en": "Program should check if grade is between 1 and 5. Due to or, it prints VALID for 100!" }, "buggyCode": "grade = int(input())\nif grade >= 1 or grade <= 5:\n    print(\"VALID\")\nelse:\n    print(\"INVALID\")", "errorLine": 2, "errorType": "logic", "fixedCode": "grade = int(input())\nif grade >= 1 and grade <= 5:\n    print(\"VALID\")\nelse:\n    print(\"INVALID\")", "tests": [{ "input": "4", "expected": "VALID" }, { "input": "10", "expected": "INVALID" }, { "input": "-2", "expected": "INVALID" }], "predict": { "options": ["INVALID для числа 10", "VALID для числа 10 (потому что 10 >= 1 истинно)", "SyntaxError", "TypeError"], "correctIndex": 1, "explanation": { "ru": "При операторе or достаточно истинности хотя бы одного условия. Для числа 10 условие 10 >= 1 истинно! Нужно использовать and или цепочку: 1 <= grade <= 5.", "kz": "or операторы кезінде бір шарттың орындалуы жеткілікті. 10 >= 1 ақиқат болғандықтан қате жұмыс істейді. and операторын қолдану қажет.", "en": "With or, 10 >= 1 is True so condition passes for 10. Use and or 1 <= grade <= 5." } }, "hints": { "ru": ["Замените or на and в условии: grade >= 1 and grade <= 5."], "kz": ["Шартағы or операторын and операторына ауыстырыңыз."], "en": ["Replace or with and: grade >= 1 and grade <= 5."] } }, { "id": "bug-loop-infinite", "topicId": "loops", "difficulty": "medium", "title": { "ru": "Бесконечный цикл: забытый инкремент i", "kz": "Шексіз цикл: i қадамын ұмыту", "en": "Infinite Loop: Missing Increment" }, "desc": { "ru": "Цикл while должен выводить числа от 0 до 4. Но счётчик i внутри цикла не увеличивается, из-за чего программа зависает в бесконечном цикле!", "kz": "while циклы 0-ден 4-ке дейін санауы керек, бірақ цикл ішінде i ұлғайтылмайды, сондықтан шексіз айналады!", "en": "while loop should print 0 to 4, but i is never incremented, causing an infinite loop!" }, "buggyCode": "i = 0\nwhile i < 5:\n    print(i)", "errorLine": 3, "errorType": "logic", "fixedCode": "i = 0\nwhile i < 5:\n    print(i)\n    i += 1", "tests": [{ "input": "", "expected": "0\n1\n2\n3\n4" }], "predict": { "options": ["0 1 2 3 4", "Бесконечный вывод нулей 0 0 0 ... (зависание программы)", "IndexError", "0"], "correctIndex": 1, "explanation": { "ru": "Поскольку i остаётся равным 0, условие i < 5 всегда истинно. Необходимо увеличивать i на 1 на каждом шаге: i += 1.", "kz": "i әрқашан 0 болып қалғандықтан, i < 5 шарты үнемі орындалады. i += 1 қадамын қосу керек.", "en": "Since i stays 0, i < 5 is always True. You must increment i: i += 1." } }, "hints": { "ru": ["В конце тела цикла while добавьте шаг увеличения: i += 1."], "kz": ["while циклінің ішіне i += 1 қадамын қосыңыз."], "en": ["Add i += 1 inside the while loop body."] } }, { "id": "bug-loop-reset-accumulator", "topicId": "loops", "difficulty": "medium", "title": { "ru": "Обнуление суммы внутри цикла", "kz": "Цикл ішінде қосындыны нөлдеу", "en": "Resetting Sum Inside the Loop" }, "desc": { "ru": "Программа должна подсчитывать сумму чисел от 1 до 4 (1 + 2 + 3 + 4 = 10). Но переменная total обнуляется на каждой итерации, выводя 4!", "kz": "Бағдарлама 1-ден 4-ке дейінгі сандардың қосындысын табуы керек (10), бірақ total әр қадамда қайта нөлденіп, тек 4 шығарады!", "en": "Program should sum numbers 1 to 4 (10), but total is reset to 0 inside loop, printing 4!" }, "buggyCode": "for i in range(1, 5):\n    total = 0\n    total += i\nprint(total)", "errorLine": 2, "errorType": "logic", "fixedCode": "total = 0\nfor i in range(1, 5):\n    total += i\nprint(total)", "tests": [{ "input": "", "expected": "10" }], "predict": { "options": ["10", "4 (значение последней итерации)", "0", "SyntaxError"], "correctIndex": 1, "explanation": { "ru": "Строка total = 0 находится внутри цикла, поэтому на каждом шаге накопленная сумма стирается. Инициализацию total = 0 нужно вынести ПЕРЕД циклом.", "kz": "total = 0 цикл ішінде тұр, сондықтан әр қадамда жиналған сома өшеді. total = 0 жолын циклдің СЫРТЫНА шығару қажет.", "en": "total = 0 is inside the loop, wiping previous progress. Move total = 0 before the loop." } }, "hints": { "ru": ["Вынесите total = 0 перед циклом for."], "kz": ["total = 0 жолын for циклінің алдына шығарыңыз."], "en": ["Move total = 0 before the for loop."] } }, { "id": "bug-loop-off-by-one", "topicId": "loops", "difficulty": "easy", "title": { "ru": "Ошибка на единицу: range(1, N)", "kz": "Бір санға қателесу: range(1, N)", "en": "Off-by-One in range(1, N)" }, "desc": { "ru": "Программа должна вывести числа от 1 до 5 включительно. Однако range(1, 5) останавливается на числе 4!", "kz": "Бағдарлама 1-ден 5-ке дейінгі сандарды шығаруы керек. Бірақ range(1, 5) 4 санына жетіп тоқтайды!", "en": "Program should output 1 to 5 inclusive. But range(1, 5) stops at 4!" }, "buggyCode": "for i in range(1, 5):\n    print(i)", "errorLine": 1, "errorType": "logic", "fixedCode": "for i in range(1, 6):\n    print(i)", "tests": [{ "input": "", "expected": "1\n2\n3\n4\n5" }], "predict": { "options": ["1 2 3 4 5", "1 2 3 4 (правая граница range не включается)", "0 1 2 3 4", "5"], "correctIndex": 1, "explanation": { "ru": "В функции range(start, stop) правая граница stop НЕ включается. Чтобы дойти до 5, нужно указать range(1, 6).", "kz": "range(start, stop) функциясында оң жақ stop шегі қосылмайды. 5-ке жету үшін range(1, 6) жазу керек.", "en": "In range(start, stop), the stop boundary is exclusive. To include 5, use range(1, 6)." } }, "hints": { "ru": ["Замените range(1, 5) на range(1, 6)."], "kz": ["range(1, 5) орнына range(1, 6) жазыңыз."], "en": ["Replace range(1, 5) with range(1, 6)."] } }, { "id": "bug-list-index-error", "topicId": "lists", "difficulty": "easy", "title": { "ru": "IndexError: индекс вне границ списка", "kz": "IndexError: тізім шегінен шығу", "en": "IndexError: List Index Out of Range" }, "desc": { "ru": "В списке из 3 элементов ученик пытается получить последний элемент по индексу 3. Программа падает с IndexError!", "kz": "3 элементтен тұратын тізімде оқушы 3-индекс арқылы соңғы элементті алмақшы болады, бірақ IndexError шығады.", "en": "In a 3-element list, student accesses index 3 to get the last element, causing IndexError!" }, "buggyCode": "items = [\"apple\", \"banana\", \"cherry\"]\nprint(items[3])", "errorLine": 2, "errorType": "index", "fixedCode": "items = [\"apple\", \"banana\", \"cherry\"]\nprint(items[2])", "tests": [{ "input": "", "expected": "cherry" }], "predict": { "options": ["cherry", "IndexError: list index out of range", "None", "banana"], "correctIndex": 1, "explanation": { "ru": "Индексация в Python начинается с 0! В списке из 3 элементов индексы: 0 (\"apple\"), 1 (\"banana\"), 2 (\"cherry\"). Индекса 3 не существует.", "kz": "Python-да индекстеу 0-ден басталады! 3 элементтің индекстері: 0, 1, 2. 3-индекс жоқ.", "en": "Python indexing starts at 0! For 3 elements, indices are 0, 1, 2. Index 3 does not exist." } }, "hints": { "ru": ["Последний элемент имеет индекс 2 или -1: items[2] или items[-1]."], "kz": ["Соңғы элементтің индексі 2 немесе -1: items[2] немесе items[-1]."], "en": ["Last element has index 2 or -1: items[2] or items[-1]."] } }, { "id": "bug-list-append-assign", "topicId": "lists", "difficulty": "medium", "title": { "ru": "Присваивание результата .append() (None)", "kz": ".append() нәтижесін меншіктеу (None)", "en": "Assigning Result of .append() (None)" }, "desc": { "ru": "Метод .append() изменяет список на месте и возвращает None! Конструкция nums = nums.append(4) превращает список в None.", "kz": ".append() әдісі тізімді орнында өзгертеді және None қайтарады! nums = nums.append(4) тізімді жойып жібереді.", "en": ".append() modifies list in-place and returns None! nums = nums.append(4) replaces list with None." }, "buggyCode": "nums = [1, 2, 3]\nnums = nums.append(4)\nprint(nums)", "errorLine": 2, "errorType": "logic", "fixedCode": "nums = [1, 2, 3]\nnums.append(4)\nprint(nums)", "tests": [{ "input": "", "expected": "[1, 2, 3, 4]" }], "predict": { "options": ["[1, 2, 3, 4]", "None (потому что .append() ничего не возвращает)", "TypeError", "[4]"], "correctIndex": 1, "explanation": { "ru": "Методы списков .append(), .sort(), .reverse() изменяют объект на месте и возвращают None. Не нужно присваивать результат обратно переменной: просто nums.append(4).", "kz": ".append() әдісі None қайтарады. Оны қайта айнымалыға теңестірудің қажеті жоқ: жай ғана nums.append(4) деп жазыңыз.", "en": ".append() modifies in-place and returns None. Just write nums.append(4)." } }, "hints": { "ru": ["Уберите nums = во второй строке: напишите просто nums.append(4)."], "kz": ["2-жолдағы nums = алып тастаңыз: тек nums.append(4) қалдырыңыз."], "en": ["Remove nums = on line 2: just write nums.append(4)."] } }, { "id": "bug-str-immutable", "topicId": "lists", "difficulty": "medium", "title": { "ru": "TypeError: попытка изменить символ строки", "kz": "TypeError: жол таңбасын өзгертуге әрекет", "en": "TypeError: String Immutability" }, "desc": { "ru": "Строки в Python неизменяемы (immutable). Попытка s[0] = \"H\" приводит к ошибке TypeError: 'str' object does not support item assignment.", "kz": "Python-да мәтіндік жолдар өзгермейді (immutable). s[0] = \"H\" әрекеті TypeError қатесін тудырады.", "en": "Strings are immutable in Python. s[0] = \"H\" triggers TypeError: 'str' object does not support item assignment." }, "buggyCode": "s = \"hello\"\ns[0] = \"H\"\nprint(s)", "errorLine": 2, "errorType": "type", "fixedCode": "s = \"hello\"\ns = \"H\" + s[1:]\nprint(s)", "tests": [{ "input": "", "expected": "Hello" }], "predict": { "options": ["Hello", "TypeError: 'str' object does not support item assignment", "hello", "IndexError"], "correctIndex": 1, "explanation": { "ru": "Строки нельзя менять по индексам. Чтобы изменить символ, создают новую строку с помощью срезов: s = \"H\" + s[1:] или s.capitalize().", "kz": "Жолды индексі арқылы өзгертуге болмайды. Жаңа жол жасау керек: s = \"H\" + s[1:] немесе s.capitalize().", "en": "Strings are immutable. Create a new string with slicing: s = \"H\" + s[1:]." } }, "hints": { "ru": ["Замените строку 2 на: s = \"H\" + s[1:]"], "kz": ["2-жолды былай түзетіңіз: s = \"H\" + s[1:]"], "en": ["Replace line 2 with: s = \"H\" + s[1:]"] } }, { "id": "bug-func-missing-return", "topicId": "functions", "difficulty": "medium", "title": { "ru": "Забытый return: функция возвращает None", "kz": "Ұмытылған return: функция None қайтарады", "en": "Missing return: Function Returns None" }, "desc": { "ru": "Функция add() вычисляет сумму, но забывает вернуть её через return. В результате переменная res получает значение None.", "kz": "add() функциясы қосындыны есептейді, бірақ return арқылы қайтаруды ұмытады. Нәтижесінде res мәні None болады.", "en": "add() computes sum but forgets to return it. Result variable res becomes None." }, "buggyCode": "def add(a, b):\n    total = a + b\n\nres = add(5, 7)\nprint(res)", "errorLine": 2, "errorType": "logic", "fixedCode": "def add(a, b):\n    total = a + b\n    return total\n\nres = add(5, 7)\nprint(res)", "tests": [{ "input": "", "expected": "12" }], "predict": { "options": ["12", "None (функция без return возвращает None)", "0", "SyntaxError"], "correctIndex": 1, "explanation": { "ru": "Если в функции нет оператора return, она автоматически возвращает специальное значение None.", "kz": "Егер функцияда return операторы болмаса, ол автоматты түрде None мәнін қайтарады.", "en": "A Python function without return returns None by default." } }, "hints": { "ru": ["Добавьте return total внутри функции add."], "kz": ["add функциясының ішіне return total қосыңыз."], "en": ["Add return total inside function add."] } }, { "id": "bug-func-scope", "topicId": "functions", "difficulty": "hard", "title": { "ru": "Область видимости: локальная переменная вне функции", "kz": "Көріну аймағы: локальді айнымалыны сыртында қолдану", "en": "Variable Scope: Local Variable Outside" }, "desc": { "ru": "Переменная message создана внутри функции greet() и является локальной. Попытка вывести её снаружи функции вызывает NameError.", "kz": "message айнымалысы greet() функциясының ішінде жасалған. Оны сыртында шығаруға тырысу NameError тудырады.", "en": "Variable message is created inside greet() and is local. Accessing it outside triggers NameError." }, "buggyCode": "def greet(name):\n    message = f\"Hello, {name}!\"\n\ngreet(\"Alice\")\nprint(message)", "errorLine": 5, "errorType": "name", "fixedCode": "def greet(name):\n    message = f\"Hello, {name}!\"\n    return message\n\nmsg = greet(\"Alice\")\nprint(msg)", "tests": [{ "input": "", "expected": "Hello, Alice!" }], "predict": { "options": ["Hello, Alice!", "NameError: name 'message' is not defined (локальная переменная)", "None", "Alice"], "correctIndex": 1, "explanation": { "ru": "Переменные, объявленные внутри функции, недоступны вне её тела. Их нужно возвращать через return.", "kz": "Функция ішіндегі айнымалылар оның сыртында көрінбейді. Оларды return арқылы қайтару керек.", "en": "Variables declared inside a function are local. Return them via return." } }, "hints": { "ru": ["Верните message из функции: return message, и сохраните результат вызова: msg = greet(\"Alice\")."], "kz": ["message мәнін қайтарыңыз: return message, және оны сыртында айнымалыға меншіктеңіз: msg = greet(\"Alice\")."], "en": ["Return message from greet(): return message, and capture it: msg = greet(\"Alice\")."] } }, { "id": "bug-func-args-count", "topicId": "functions", "difficulty": "easy", "title": { "ru": "TypeError: неверное число аргументов", "kz": "TypeError: аргументтер саны сәйкес емес", "en": "TypeError: Argument Count Mismatch" }, "desc": { "ru": "Функция multiply(a, b) требует ровно два аргумента, но при вызове передали только один: multiply(6). Python выдаёт TypeError.", "kz": "multiply(a, b) функциясы екі аргумент талап етеді, бірақ шақырғанда тек біреуі ғана берілген: multiply(6).", "en": "multiply(a, b) requires 2 arguments, but called with only 1: multiply(6). Python raises TypeError." }, "buggyCode": "def multiply(a, b):\n    return a * b\n\nprint(multiply(6))", "errorLine": 4, "errorType": "type", "fixedCode": "def multiply(a, b):\n    return a * b\n\nprint(multiply(6, 7))", "tests": [{ "input": "", "expected": "42" }], "predict": { "options": ["36", "TypeError: multiply() missing 1 required positional argument: 'b'", "None", "6"], "correctIndex": 1, "explanation": { "ru": "Если у параметра нет значения по умолчанию, его передача при вызове строго обязательна.", "kz": "Егер параметрдің әдепкі мәні болмаса, оған шақыру кезінде міндетті түрде мән беру керек.", "en": "If a parameter has no default value, passing it is strictly required." } }, "hints": { "ru": ["Передайте второй аргумент при вызове функции, например: multiply(6, 7)."], "kz": ["Функцияны шақырғанда екінші аргументті де беріңіз, мысалы: multiply(6, 7)."], "en": ["Pass the second argument when calling the function, e.g.: multiply(6, 7)."] } }] };
+    const I18N = { "ru": { "back_catalog": "Каталог", "app_subtitle": "Интерактивный тренажёр отладки программ для 7–11 классов", "engine_loading": "Загрузка Python...", "engine_ready": "Python 3.11: Готов", "engine_busy": "Выполнение кода...", "engine_error": "Ошибка Python Runtime", "xp_label": "XP", "streak_label": "Серия", "mode_find": "1. Найди ошибку", "mode_fix": "2. Исправь код", "mode_predict": "3. Предскажи результат", "topic_select_label": "Тема уроков", "task_counter": "Задание {current} из {total}", "prev_task": "Назад", "next_task": "Вперёд", "status_solved": "Решено", "status_unsolved": "Не решено", "difficulty_easy": "Легко", "difficulty_medium": "Средне", "difficulty_hard": "Сложно", "hints_toggle": "Методическая подсказка", "find_title": "Режим 1: Поиск и классификация ошибки", "find_instructions": "1. Кликните по строке кода, в которой находится ошибка. 2. Выберите тип ошибки из списка ниже. 3. Нажмите кнопку «Проверить».", "selected_line_label": "Выбранная строка:", "no_line_selected": "не выбрана (нажмите на код)", "select_type_label": "Категория ошибки:", "btn_check_find": "Проверить найденную ошибку", "btn_goto_fix": "Исправить этот код →", "line_prefix": "Строка", "type_syntax": "Синтаксис (SyntaxError)", "type_syntax_desc": "Двоеточия, незакрытые скобки, кавычки", "type_name": "Имя переменной (NameError)", "type_name_desc": "Опечатка в названии, переменная не создана", "type_type": "Тип данных (TypeError)", "type_type_desc": "Несовместимые типы, например int + str", "type_indentation": "Отступы (IndentationError)", "type_indentation_desc": "Неверный сдвиг блока кода (Tab / пробелы)", "type_logic": "Логика (Logic Error)", "type_logic_desc": "Неверный знак сравнения, шаг цикла, условие", "type_index": "Индекс списка (IndexError)", "type_index_desc": "Выход за границы списка, сдвиг диапазона", "find_success_both": "Великолепно! Строка {line} и категория «{type}» определены абсолютно точно! (+25 XP)", "find_success_line": "Номер строки {line} найден правильно! Но категория ошибки другая, подумайте ещё. (+10 XP)", "find_success_type": "Категория «{type}» верна! Но ошибка допущена в другой строке кода. (+15 XP)", "find_wrong": "В строке {line} этой ошибки нет. Внимательно посмотрите на структуру кода или возьмите подсказку.", "explanation_title": "Разбор ошибки методистом:", "fix_title": "Режим 2: Редактирование и запуск тестов", "fix_instructions": "Исправьте код в редакторе ниже, запустите его для проверки или нажмите «Проверить решение», чтобы автоматически прогнать все тесты.", "btn_run": "Запустить (F9)", "btn_check_tests": "Проверить решение", "btn_reset_code": "Сбросить код", "btn_stop": "Остановить", "tab_console": "Консоль вывода", "tab_tests": "Тест-кейсы", "tab_stdin": "Входные данные (stdin)", "btn_clear_term": "Очистить", "th_input": "Входные (input)", "th_expected": "Ожидаемый вывод", "th_actual": "Ваш вывод", "th_status": "Статус", "test_passed": "Пройден", "test_failed": "Ошибка", "all_tests_passed": "Поздравляем! Все тесты пройдены успешно! Ошибка полностью устранена! (+25 XP)", "tests_failed_alert": "Некоторые тесты не прошли. Сравните ожидаемый и фактический результат в таблице.", "console_welcome": "# Редактор кода готов. Внесите исправления и нажмите «Проверить решение».", "stopped_msg": "Выполнение принудительно остановлено пользователем.", "timeout_error": "Превышен лимит времени (5 сек)! Возможно, в коде бесконечный цикл.", "predict_title": "Режим 3: Предсказание результата выполнения", "predict_question": "Что выведет данный фрагмент кода при запуске или какая ошибка возникнет?", "predict_correct": "Абсолютно верно! Отличное чтение кода! (+10 XP)", "predict_incorrect": "Неверно. Компьютер выполнит этот код иначе. Изучите объяснение ниже.", "confirm_reset": "Вы действительно хотите сбросить весь прогресс и набранные баллы?", "footer_text": "Ұстаз Лаб Educational Services — Интерактивные веб-приложения для педагогов и школьников.", "footer_copy": "© Ұстаз Лаб — Образовательное веб-приложение «Code Debugger»", "footer_catalog": "Каталог приложений", "footer_home": "Главная" }, "kz": { "back_catalog": "Каталог", "app_subtitle": "7–11 сыныптарға арналған код қателерін табу және түзету тренажёры", "engine_loading": "Python жүктелуде...", "engine_ready": "Python 3.11: Дайын", "engine_busy": "Код орындалуда...", "engine_error": "Python қатесі", "xp_label": "XP", "streak_label": "Серия", "mode_find": "1. Қатені тап", "mode_fix": "2. Кодты түзе", "mode_predict": "3. Нәтижені болжа", "topic_select_label": "Сабақ тақырыбы", "task_counter": "{total} тапсырмадан {current}", "prev_task": "Артқа", "next_task": "Алға", "status_solved": "Шешілді", "status_unsolved": "Орындалмаған", "difficulty_easy": "Оңай", "difficulty_medium": "Орташа", "difficulty_hard": "Күрделі", "hints_toggle": "Әдістемелік кеңес", "find_title": "1-режим: Қатені іздеу және жіктеу", "find_instructions": "1. Қате бар код жолын басыңыз. 2. Төмендегі тізімнен қате түрін таңдаңыз. 3. «Тексеру» батырмасын басыңыз.", "selected_line_label": "Таңдалған жол:", "no_line_selected": "таңдалмаған (кодты басыңыз)", "select_type_label": "Қате категориясы:", "btn_check_find": "Табылған қатені тексеру", "btn_goto_fix": "Бұл кодты түзету →", "line_prefix": "Жол", "type_syntax": "Синтаксис (SyntaxError)", "type_syntax_desc": "Қоснүкте, жабылмаған жақшалар, тырнақшалар", "type_name": "Айнымалы аты (NameError)", "type_name_desc": "Атаудағы қате, айнымалы құрылмаған", "type_type": "Деректер типі (TypeError)", "type_type_desc": "Үйлеспейтін типтер, мысалы int + str", "type_indentation": "Шегіністер (IndentationError)", "type_indentation_desc": "Код блогының дұрыс емес шегінісі (Tab / бос орындар)", "type_logic": "Логика (Logic Error)", "type_logic_desc": "Салыстыру белгісі, цикл қадамы, шарт қатесі", "type_index": "Тізім индексі (IndexError)", "type_index_desc": "Тізім шегінен шығу, индекс ауытқуы", "find_success_both": "Керемет! {line}-жол және «{type}» қатесі дәл анықталды! (+25 XP)", "find_success_line": "{line}-жол дұрыс табылды! Бірақ қате түрі басқаша, қайта ойланыңыз. (+10 XP)", "find_success_type": "«{type}» қате категориясы дұрыс! Бірақ қате басқа жолда. (+15 XP)", "find_wrong": "{line}-жолда бұл қате жоқ. Код құрылымын мұқият қарап шығыңыз.", "explanation_title": "Әдіскердің түсіндірмесі:", "fix_title": "2-режим: Өңдеу және тесттерді іске қосу", "fix_instructions": "Төмендегі редакторда қатені түзетіп, «Шешімді тексеру» батырмасымен барлық тесттерден өткізіңіз.", "btn_run": "Іске қосу (F9)", "btn_check_tests": "Шешімді тексеру", "btn_reset_code": "Кодты қалпына келтіру", "btn_stop": "Тоқтату", "tab_console": "Шығару консолі", "tab_tests": "Тест нәтижелері", "tab_stdin": "Кіріс мәндері (stdin)", "btn_clear_term": "Тазалау", "th_input": "Кіріс (input)", "th_expected": "Күтілетін нәтиже", "th_actual": "Сіздің нәтижеңіз", "th_status": "Күйі", "test_passed": "Өтті", "test_failed": "Қате", "all_tests_passed": "Құттықтаймыз! Барлық тесттер сәтті өтті! Қате толығымен түзелді! (+25 XP)", "tests_failed_alert": "Кейбір тесттер өтпеді. Кестедегі күтілетін және нақты нәтижені салыстырыңыз.", "console_welcome": "# Код редакторы дайын. Түзетулер енгізіп, «Шешімді тексеру» батырмасын басыңыз.", "stopped_msg": "Орындалу қолданушы тарапынан тоқтатылды.", "timeout_error": "Уақыт шегі асып кетті (5 сек)! Циклде шексіз қайталану болуы мүмкін.", "predict_title": "3-режим: Орындалу нәтижесін болжау", "predict_question": "Бұл кодты іске қосқанда экранға не шығады немесе қандай қате туындайды?", "predict_correct": "Өте дұрыс! Кодты тамаша түсінесіз! (+10 XP)", "predict_incorrect": "Дұрыс емес. Компьютер бұл кодты басқаша орындайды. Төмендегі түсініктемені оқыңыз.", "confirm_reset": "Барлық үлгерім мен жиналған ұпайларды нөлдегіңіз келе ме?", "footer_text": "Ұстаз Лаб Educational Services — Мұғалімдер мен оқушыларға арналған интерактивті веб-құралдар.", "footer_copy": "© Ұстаз Лаб — «Code Debugger» білім беру веб-қолданбасы", "footer_catalog": "Қолданбалар каталогы", "footer_home": "Басты бет" }, "en": { "back_catalog": "Catalog", "app_subtitle": "Interactive Code Debugging & Bug-Hunting Trainer for Grades 7–11", "engine_loading": "Loading Python...", "engine_ready": "Python 3.11: Ready", "engine_busy": "Executing code...", "engine_error": "Python Runtime Error", "xp_label": "XP", "streak_label": "Streak", "mode_find": "1. Find the Bug", "mode_fix": "2. Fix the Code", "mode_predict": "3. Predict Output", "topic_select_label": "Curriculum Topic", "task_counter": "Task {current} of {total}", "prev_task": "Prev", "next_task": "Next", "status_solved": "Solved", "status_unsolved": "Unsolved", "difficulty_easy": "Easy", "difficulty_medium": "Medium", "difficulty_hard": "Hard", "hints_toggle": "Pedagogical Hint", "find_title": "Mode 1: Locate & Classify the Bug", "find_instructions": "1. Click on the line of code containing the bug. 2. Select the bug type below. 3. Click «Check Bug».", "selected_line_label": "Selected Line:", "no_line_selected": "none (click a code line)", "select_type_label": "Error Category:", "btn_check_find": "Check Identified Bug", "btn_goto_fix": "Fix This Code →", "line_prefix": "Line", "type_syntax": "Syntax (SyntaxError)", "type_syntax_desc": "Colons, unclosed brackets, missing quotes", "type_name": "Variable Name (NameError)", "type_name_desc": "Typo in name, undefined variable, wrong case", "type_type": "Data Type (TypeError)", "type_type_desc": "Incompatible types, e.g. int + str", "type_indentation": "Indentation (IndentationError)", "type_indentation_desc": "Incorrect block indentation (Tab / spaces)", "type_logic": "Logic (Logic Error)", "type_logic_desc": "Wrong comparison operator, loop step, condition", "type_index": "List Index (IndexError)", "type_index_desc": "List index out of range, off-by-one", "find_success_both": "Brilliant! Line {line} and category «{type}» were identified with 100% accuracy! (+25 XP)", "find_success_line": "Line number {line} is correct! But the error category is different. (+10 XP)", "find_success_type": "Error category «{type}» is correct! But the bug is on a different line. (+15 XP)", "find_wrong": "Line {line} has no such error. Inspect the code structure or open the hint.", "explanation_title": "Teacher's Diagnostic Breakdown:", "fix_title": "Mode 2: Edit & Run Tests", "fix_instructions": "Fix the bug in the code editor below, test your solution or click «Submit & Test» to run all test cases.", "btn_run": "Run Code (F9)", "btn_check_tests": "Submit & Test", "btn_reset_code": "Reset Code", "btn_stop": "Stop", "tab_console": "Output Console", "tab_tests": "Test Cases", "tab_stdin": "Custom Input (stdin)", "btn_clear_term": "Clear", "th_input": "Input (stdin)", "th_expected": "Expected Output", "th_actual": "Your Output", "th_status": "Status", "test_passed": "Passed", "test_failed": "Failed", "all_tests_passed": "Congratulations! All test cases passed! The bug has been fixed! (+25 XP)", "tests_failed_alert": "Some test cases failed. Compare expected and actual output in the table.", "console_welcome": "# Code editor ready. Apply your fix and click «Submit & Test».", "stopped_msg": "Execution was manually stopped by user.", "timeout_error": "Execution timed out (5s)! Infinite loop detected.", "predict_title": "Mode 3: Predict Execution Output", "predict_question": "What will this code print when executed, or what error will occur?", "predict_correct": "Correct! Excellent code reading intuition! (+10 XP)", "predict_incorrect": "Not quite. Python will execute this differently. Read the explanation below.", "confirm_reset": "Are you sure you want to reset all progress and points?", "footer_text": "Ұстаз Лаб Educational Services — Interactive Web Tools for Teachers and Students.", "footer_copy": "© Ұстаз Лаб — Educational Web Application 'Code Debugger'", "footer_catalog": "Apps Catalog", "footer_home": "Home" } };
+  </script>
+
+  <!-- ОСНОВНАЯ ЛОГИКА ТРЕНАЖЁРА -->
+  <script>
+    (() => {
+      'use strict';
+
+      let currentLang = 'ru';
+      let currentTaskIndex = 0;
+      let currentMode = 'find'; // 'find' | 'fix' | 'predict'
+
+      let selectedLine = null;
+      let selectedCategory = null;
+
+      let xpScore = 0;
+      let streak = 0;
+      let solvedTasks = new Set();
+      let mode1Solved = new Set();
+      let mode3Solved = new Set();
+
+      let worker = null;
+      let isWorkerReady = false;
+      let runRequestId = 0;
+      let runCallbacks = {};
+      let executionTimeout = null;
+
+      const STORAGE_KEY = 'ustazlab_code_debugger_v1';
+
+      // Элементы интерфейса
+      const xpCount = document.getElementById('xpCount');
+      const streakCount = document.getElementById('streakCount');
+      const engineStatusText = document.getElementById('engineStatusText');
+      const statusDot = document.getElementById('statusDot');
+      const topicSelect = document.getElementById('topicSelect');
+      const taskListContainer = document.getElementById('taskListContainer');
+      const progressValText = document.getElementById('progressValText');
+      const progressBarFill = document.getElementById('progressBarFill');
+      const prevTaskBtn = document.getElementById('prevTaskBtn');
+      const nextTaskBtn = document.getElementById('nextTaskBtn');
+      const taskCounterPill = document.getElementById('taskCounterPill');
+
+      const taskTitleText = document.getElementById('taskTitleText');
+      const taskDifficultyBadge = document.getElementById('taskDifficultyBadge');
+      const taskDescText = document.getElementById('taskDescText');
+      const hintsToggleBtn = document.getElementById('hintsToggleBtn');
+      const hintsContent = document.getElementById('hintsContent');
+
+      // Режимы
+      const modeBtnFind = document.getElementById('modeBtnFind');
+      const modeBtnFix = document.getElementById('modeBtnFix');
+      const modeBtnPredict = document.getElementById('modeBtnPredict');
+      const viewModeFind = document.getElementById('viewModeFind');
+      const viewModeFix = document.getElementById('viewModeFix');
+      const viewModePredict = document.getElementById('viewModePredict');
+
+      // Режим 1: элементы
+      const codeLinesWrap = document.getElementById('codeLinesWrap');
+      const classifierGrid = document.getElementById('classifierGrid');
+      const selectedLineDisplay = document.getElementById('selectedLineDisplay');
+      const selectedTypeDisplay = document.getElementById('selectedTypeDisplay');
+      const btnCheckFind = document.getElementById('btnCheckFind');
+      const findFeedbackBox = document.getElementById('findFeedbackBox');
+      const feedbackHeaderRow = document.getElementById('feedbackHeaderRow');
+      const explanationCard = document.getElementById('explanationCard');
+      const btnGoToFixMode = document.getElementById('btnGoToFixMode');
+
+      // Режим 2: элементы
+      const codeEditorTextarea = document.getElementById('codeEditorTextarea');
+      const editorLineNumbers = document.getElementById('editorLineNumbers');
+      const btnResetEditor = document.getElementById('btnResetEditor');
+      const btnRunEditor = document.getElementById('btnRunEditor');
+      const btnTestEditor = document.getElementById('btnTestEditor');
+      const btnStopExecution = document.getElementById('btnStopExecution');
+      const paneConsole = document.getElementById('paneConsole');
+      const paneTests = document.getElementById('paneTests');
+      const paneStdin = document.getElementById('paneStdin');
+      const testsTableBody = document.getElementById('testsTableBody');
+      const customStdinInput = document.getElementById('customStdinInput');
+      const diagnosticBox = document.getElementById('diagnosticBox');
+      const diagnosticText = document.getElementById('diagnosticText');
+      const btnClearTerm = document.getElementById('btnClearTerm');
+
+      // Режим 3: элементы
+      const predictCodeSnippet = document.getElementById('predictCodeSnippet');
+      const predictOptionsGrid = document.getElementById('predictOptionsGrid');
+      const predictFeedbackBox = document.getElementById('predictFeedbackBox');
+      const predictHeaderRow = document.getElementById('predictHeaderRow');
+      const predictExplanationCard = document.getElementById('predictExplanationCard');
+
+      // 1. Хранилище
+      function loadStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            xpScore = parsed.xp || 0;
+            streak = parsed.streak || 0;
+            if (Array.isArray(parsed.solved)) solvedTasks = new Set(parsed.solved);
+            if (Array.isArray(parsed.m1)) mode1Solved = new Set(parsed.m1);
+            if (Array.isArray(parsed.m3)) mode3Solved = new Set(parsed.m3);
+          }
+        } catch (e) { }
+        updateScoreUI();
+      }
+
+      function saveStorage() {
+        try {
+          const obj = {
+            xp: xpScore,
+            streak: streak,
+            solved: Array.from(solvedTasks),
+            m1: Array.from(mode1Solved),
+            m3: Array.from(mode3Solved)
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+        } catch (e) { }
+        updateScoreUI();
+      }
+
+      function updateScoreUI() {
+        xpCount.textContent = xpScore;
+        streakCount.textContent = streak;
+      }
+
+      function addXP(points) {
+        xpScore += points;
+        streak += 1;
+        saveStorage();
+      }
+
+      function resetStreak() {
+        streak = 0;
+        saveStorage();
+      }
+
+      // 2. Инициализация Web Worker
+      function spawnWorker() {
+        if (worker) {
+          try { worker.terminate(); } catch (e) { }
+        }
+
+        const scriptBlob = new Blob([document.getElementById('pyodideWorkerScript').textContent], { type: 'application/javascript' });
+        worker = new Worker(URL.createObjectURL(scriptBlob));
+
+        isWorkerReady = false;
+        statusDot.className = 'status-dot';
+        engineStatusText.textContent = I18N[currentLang].engine_loading;
+
+        worker.onmessage = (e) => {
+          const msg = e.data;
+          if (msg.type === 'ready') {
+            isWorkerReady = true;
+            statusDot.className = 'status-dot ready';
+            engineStatusText.textContent = I18N[currentLang].engine_ready;
+            btnRunEditor.disabled = false;
+            btnTestEditor.disabled = false;
+          } else if (msg.type === 'init_error') {
+            isWorkerReady = false;
+            statusDot.className = 'status-dot error';
+            engineStatusText.textContent = I18N[currentLang].engine_error || 'Ошибка Python Runtime';
+            appendConsoleLine('Ошибка загрузки Python Runtime (Pyodide): ' + (msg.error || 'проверьте подключение к сети.'), 'console-stderr');
+          } else if (msg.type === 'run_result') {
+            if (executionTimeout) {
+              clearTimeout(executionTimeout);
+              executionTimeout = null;
+            }
+            setExecutingState(false);
+            if (runCallbacks[msg.id]) {
+              runCallbacks[msg.id](msg);
+              delete runCallbacks[msg.id];
+            }
+          }
+        };
+
+        worker.onerror = (err) => {
+          setExecutingState(false);
+          isWorkerReady = false;
+          statusDot.className = 'status-dot error';
+          engineStatusText.textContent = I18N[currentLang].engine_error || 'Ошибка Python Runtime';
+          appendConsoleLine('Worker error: ' + (err.message || 'Ошибка сети при обращении к CDN Pyodide'), 'console-stderr');
+        };
+      }
+
+      function setExecutingState(isExecuting) {
+        if (isExecuting) {
+          statusDot.className = 'status-dot busy';
+          engineStatusText.textContent = I18N[currentLang].engine_busy;
+          btnStopExecution.classList.add('active');
+          btnRunEditor.disabled = true;
+          btnTestEditor.disabled = true;
+        } else {
+          statusDot.className = 'status-dot ready';
+          engineStatusText.textContent = I18N[currentLang].engine_ready;
+          btnStopExecution.classList.remove('active');
+          btnRunEditor.disabled = false;
+          btnTestEditor.disabled = false;
+        }
+      }
+
+      function executePythonCode(code, inputData, timeoutMs = 5000) {
+        return new Promise((resolve) => {
+          const reqId = ++runRequestId;
+          setExecutingState(true);
+
+          executionTimeout = setTimeout(() => {
+            appendConsoleLine(I18N[currentLang].timeout_error, 'console-stderr');
+            spawnWorker();
+            setExecutingState(false);
+            resolve({ output: '', error: I18N[currentLang].timeout_error, duration: 5.0 });
+          }, timeoutMs);
+
+          runCallbacks[reqId] = (result) => {
+            resolve(result);
+          };
+
+          worker.postMessage({
+            type: 'run',
+            id: reqId,
+            code: code,
+            inputData: inputData
+          });
+        });
+      }
+
+      function appendConsoleLine(text, className = 'console-stdout') {
+        const div = document.createElement('div');
+        div.className = className;
+        div.textContent = text;
+        paneConsole.appendChild(div);
+        paneConsole.scrollTop = paneConsole.scrollHeight;
+      }
+
+      // 3. Переключение режимов
+      function setMode(mode) {
+        currentMode = mode;
+        [modeBtnFind, modeBtnFix, modeBtnPredict].forEach(b => b.classList.remove('active'));
+        [viewModeFind, viewModeFix, viewModePredict].forEach(v => v.classList.remove('active'));
+
+        if (mode === 'find') {
+          modeBtnFind.classList.add('active');
+          viewModeFind.classList.add('active');
+        } else if (mode === 'fix') {
+          modeBtnFix.classList.add('active');
+          viewModeFix.classList.add('active');
+          updateEditorLineNumbers();
+        } else if (mode === 'predict') {
+          modeBtnPredict.classList.add('active');
+          viewModePredict.classList.add('active');
+        }
+      }
+
+      modeBtnFind.addEventListener('click', () => setMode('find'));
+      modeBtnFix.addEventListener('click', () => setMode('fix'));
+      modeBtnPredict.addEventListener('click', () => setMode('predict'));
+      btnGoToFixMode.addEventListener('click', () => setMode('fix'));
+
+      // 4. Отрисовка текущей задачи
+      function renderCurrentTask() {
+        const task = APP_DATA.tasks[currentTaskIndex];
+        if (!task) return;
+
+        // Обновляем селектор темы
+        topicSelect.value = task.topicId;
+
+        // Заголовки и тексты
+        taskTitleText.textContent = task.title[currentLang] || task.title.ru;
+        taskDifficultyBadge.textContent = (I18N[currentLang]['difficulty_' + task.difficulty] || task.difficulty).toUpperCase();
+        taskDifficultyBadge.className = 'task-item-badge ' + task.difficulty;
+
+        taskDescText.textContent = task.desc[currentLang] || task.desc.ru;
+
+        // Подсказки
+        const hints = task.hints[currentLang] || task.hints.ru || [];
+        hintsContent.innerHTML = hints.map(h => '<div><i class="fa fa-angle-right" style="color:#FBBF24;"></i> ' + escapeHtml(h) + '</div>').join('');
+        hintsContent.style.display = 'none';
+
+        // Обновляем список задач
+        renderTaskList();
+
+        // Навигация
+        prevTaskBtn.disabled = currentTaskIndex === 0;
+        nextTaskBtn.disabled = currentTaskIndex === APP_DATA.tasks.length - 1;
+        taskCounterPill.textContent = I18N[currentLang].task_counter
+          .replace('{current}', currentTaskIndex + 1)
+          .replace('{total}', APP_DATA.tasks.length);
+
+        // РЕЖИМ 1: НАЙДИ ОШИБКУ
+        selectedLine = null;
+        selectedCategory = null;
+        selectedLineDisplay.textContent = I18N[currentLang].no_line_selected;
+        selectedTypeDisplay.textContent = I18N[currentLang].no_line_selected;
+        btnCheckFind.disabled = true;
+        findFeedbackBox.style.display = 'none';
+
+        document.querySelectorAll('.category-card-btn').forEach(b => b.classList.remove('selected'));
+
+        // Строим кликабельный код
+        const lines = task.buggyCode.split('\n');
+        codeLinesWrap.innerHTML = '';
+        lines.forEach((lineText, idx) => {
+          const lineNum = idx + 1;
+          const row = document.createElement('div');
+          row.className = 'code-line-row';
+          row.setAttribute('data-line', lineNum);
+          row.innerHTML = '<span class="code-line-num">' + lineNum + '</span><span class="code-line-text">' + escapeHtml(lineText || ' ') + '</span>';
+          row.addEventListener('click', () => {
+            document.querySelectorAll('.code-line-row').forEach(r => r.classList.remove('selected'));
+            row.classList.add('selected');
+            selectedLine = lineNum;
+            selectedLineDisplay.textContent = I18N[currentLang].line_prefix + ' ' + lineNum;
+            checkFindReady();
+          });
+          codeLinesWrap.appendChild(row);
+        });
+
+        // Если режим 1 уже решён ранее
+        if (mode1Solved.has(task.id)) {
+          showFindSuccessState(task);
+        }
+
+        // РЕЖИМ 2: ИСПРАВЬ КОД
+        const savedCode = localStorage.getItem('code_debugger_edit_' + task.id);
+        codeEditorTextarea.value = savedCode !== null ? savedCode : task.buggyCode;
+        updateEditorLineNumbers();
+        diagnosticBox.style.display = 'none';
+        renderTestsTable(task);
+
+        // РЕЖИМ 3: ПРЕДСКАЖИ РЕЗУЛЬТАТ
+        renderPredictMode(task);
+      }
+
+      function checkFindReady() {
+        btnCheckFind.disabled = !(selectedLine && selectedCategory);
+      }
+
+      // Клик по категориям ошибки
+      document.querySelectorAll('.category-card-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.category-card-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedCategory = btn.getAttribute('data-type');
+          const title = btn.querySelector('.category-card-title span').textContent;
+          selectedTypeDisplay.textContent = title;
+          checkFindReady();
+        });
+      });
+
+      // Проверка режима 1
+      btnCheckFind.addEventListener('click', () => {
+        const task = APP_DATA.tasks[currentTaskIndex];
+        const isLineCorrect = selectedLine === task.errorLine;
+        const isTypeCorrect = selectedCategory === task.errorType;
+
+        findFeedbackBox.style.display = 'flex';
+        findFeedbackBox.className = 'find-feedback-box';
+
+        const categoryTitle = I18N[currentLang]['type_' + task.errorType] || task.errorType;
+        const explanationText = task.predict.explanation[currentLang] || task.predict.explanation.ru;
+
+        if (isLineCorrect && isTypeCorrect) {
+          findFeedbackBox.classList.add('success');
+          feedbackHeaderRow.innerHTML = '<i class="fa fa-circle-check" style="color:#10B981; font-size:1.3rem;"></i> ' +
+            I18N[currentLang].find_success_both
+              .replace('{line}', task.errorLine)
+              .replace('{type}', categoryTitle);
+          explanationCard.innerHTML = '<strong>' + I18N[currentLang].explanation_title + '</strong><br>' + escapeHtml(explanationText);
+
+          if (!mode1Solved.has(task.id)) {
+            mode1Solved.add(task.id);
+            addXP(25);
+          }
+          // Подсвечиваем строку зеленым
+          const correctRow = document.querySelector('.code-line-row[data-line="' + task.errorLine + '"]');
+          if (correctRow) correctRow.classList.add('correct-target');
+        } else if (isLineCorrect && !isTypeCorrect) {
+          findFeedbackBox.classList.add('partial');
+          const wrongTitle = I18N[currentLang]['type_' + selectedCategory] || selectedCategory;
+          feedbackHeaderRow.innerHTML = '<i class="fa fa-circle-half-stroke" style="color:#F59E0B; font-size:1.3rem;"></i> ' +
+            I18N[currentLang].find_success_line
+              .replace('{line}', task.errorLine)
+              .replace('{selectedType}', wrongTitle);
+          explanationCard.innerHTML = '<strong>' + I18N[currentLang].explanation_title + '</strong><br>' + escapeHtml(explanationText);
+          addXP(10);
+        } else if (!isLineCorrect && isTypeCorrect) {
+          findFeedbackBox.classList.add('partial');
+          feedbackHeaderRow.innerHTML = '<i class="fa fa-circle-half-stroke" style="color:#F59E0B; font-size:1.3rem;"></i> ' +
+            I18N[currentLang].find_success_type
+              .replace('{type}', categoryTitle);
+          explanationCard.innerHTML = '<strong>' + I18N[currentLang].explanation_title + '</strong><br>' + escapeHtml(explanationText);
+          addXP(15);
+        } else {
+          findFeedbackBox.classList.add('wrong');
+          feedbackHeaderRow.innerHTML = '<i class="fa fa-circle-xmark" style="color:#F43F5E; font-size:1.3rem;"></i> ' +
+            I18N[currentLang].find_wrong.replace('{line}', selectedLine);
+          explanationCard.innerHTML = '<strong>' + I18N[currentLang].hints_toggle + ':</strong> ' + escapeHtml(task.hints[currentLang] ? task.hints[currentLang][0] : task.hints.ru[0]);
+          resetStreak();
+        }
+      });
+
+      function showFindSuccessState(task) {
+        findFeedbackBox.style.display = 'flex';
+        findFeedbackBox.className = 'find-feedback-box success';
+        const categoryTitle = I18N[currentLang]['type_' + task.errorType] || task.errorType;
+        const explanationText = task.predict.explanation[currentLang] || task.predict.explanation.ru;
+        feedbackHeaderRow.innerHTML = '<i class="fa fa-circle-check" style="color:#10B981; font-size:1.3rem;"></i> ' +
+          I18N[currentLang].find_success_both
+            .replace('{line}', task.errorLine)
+            .replace('{type}', categoryTitle);
+        explanationCard.innerHTML = '<strong>' + I18N[currentLang].explanation_title + '</strong><br>' + escapeHtml(explanationText);
+
+        const correctRow = document.querySelector('.code-line-row[data-line="' + task.errorLine + '"]');
+        if (correctRow) correctRow.classList.add('correct-target');
+      }
+
+      // 5. Режим 2: редактор и тесты
+      function updateEditorLineNumbers() {
+        const count = codeEditorTextarea.value.split('\n').length;
+        let str = '';
+        for (let i = 1; i <= count; i++) str += i + '\n';
+        editorLineNumbers.textContent = str;
+      }
+
+      codeEditorTextarea.addEventListener('input', () => {
+        updateEditorLineNumbers();
+        const task = APP_DATA.tasks[currentTaskIndex];
+        localStorage.setItem('code_debugger_edit_' + task.id, codeEditorTextarea.value);
+      });
+
+      codeEditorTextarea.addEventListener('scroll', () => {
+        editorLineNumbers.scrollTop = codeEditorTextarea.scrollTop;
+      });
+
+      // Поддержка Tab и умного Enter
+      codeEditorTextarea.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const start = codeEditorTextarea.selectionStart;
+          const end = codeEditorTextarea.selectionEnd;
+          codeEditorTextarea.value = codeEditorTextarea.value.substring(0, start) + '    ' + codeEditorTextarea.value.substring(end);
+          codeEditorTextarea.selectionStart = codeEditorTextarea.selectionEnd = start + 4;
+          updateEditorLineNumbers();
+        } else if (e.key === 'Enter') {
+          const start = codeEditorTextarea.selectionStart;
+          const lineStart = codeEditorTextarea.value.lastIndexOf('\n', start - 1) + 1;
+          const currentLine = codeEditorTextarea.value.substring(lineStart, start);
+          const match = currentLine.match(/^(\s*)/);
+          let indent = match ? match[1] : '';
+
+          if (currentLine.trimEnd().endsWith(':')) {
+            indent += '    ';
+          }
+
+          if (indent.length > 0) {
+            e.preventDefault();
+            const end = codeEditorTextarea.selectionEnd;
+            codeEditorTextarea.value = codeEditorTextarea.value.substring(0, start) + '\n' + indent + codeEditorTextarea.value.substring(end);
+            codeEditorTextarea.selectionStart = codeEditorTextarea.selectionEnd = start + 1 + indent.length;
+            updateEditorLineNumbers();
+          }
+        } else if (e.key === 'F9') {
+          e.preventDefault();
+          btnRunEditor.click();
+        }
+      });
+
+      btnResetEditor.addEventListener('click', () => {
+        const task = APP_DATA.tasks[currentTaskIndex];
+        codeEditorTextarea.value = task.buggyCode;
+        updateEditorLineNumbers();
+        localStorage.removeItem('code_debugger_edit_' + task.id);
+      });
+
+      btnStopExecution.addEventListener('click', () => {
+        spawnWorker();
+        setExecutingState(false);
+        appendConsoleLine(I18N[currentLang].stopped_msg, 'console-system');
+      });
+
+      btnClearTerm.addEventListener('click', () => {
+        paneConsole.innerHTML = '';
+      });
+
+      // Запуск кода в консоли
+      btnRunEditor.addEventListener('click', async () => {
+        switchTab('console');
+        appendConsoleLine('>>> Запуск Python...', 'console-system');
+        const code = codeEditorTextarea.value;
+        const inputData = customStdinInput.value;
+        const res = await executePythonCode(code, inputData);
+
+        if (res.output) appendConsoleLine(res.output, 'console-stdout');
+        if (res.error) {
+          appendConsoleLine(res.error, 'console-stderr');
+          showDiagnostic(res.error);
+        } else {
+          diagnosticBox.style.display = 'none';
+        }
+      });
+
+      // Запуск автоматических тестов
+      btnTestEditor.addEventListener('click', async () => {
+        switchTab('tests');
+        const task = APP_DATA.tasks[currentTaskIndex];
+        const code = codeEditorTextarea.value;
+        testsTableBody.innerHTML = '';
+
+        let allPassed = true;
+
+        for (let i = 0; i < task.tests.length; i++) {
+          const t = task.tests[i];
+          const res = await executePythonCode(code, t.input);
+          const cleanOutput = (res.output || '').replace(/\r\n/g, '\n').trim();
+          const cleanExpected = (t.expected || '').replace(/\r\n/g, '\n').trim();
+          const passed = !res.error && cleanOutput === cleanExpected;
+
+          if (!passed) allPassed = false;
+
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${t.input ? escapeHtml(t.input) : '<span style="color:#64748B;">(пусто)</span>'}</td>
+            <td><strong style="color:#38BDF8;">${escapeHtml(t.expected)}</strong></td>
+            <td><span style="color:${passed ? '#34D399' : '#FB7185'};">${escapeHtml(cleanOutput || (res.error ? 'Error' : ''))}</span></td>
+            <td>
+              <span class="test-badge ${passed ? 'pass' : 'fail'}">
+                <i class="fa ${passed ? 'fa-check' : 'fa-xmark'}"></i>
+                ${passed ? I18N[currentLang].test_passed : I18N[currentLang].test_failed}
+              </span>
+            </td>
+          `;
+          testsTableBody.appendChild(tr);
+
+          if (res.error) showDiagnostic(res.error);
+        }
+
+        if (allPassed) {
+          diagnosticBox.style.display = 'none';
+          appendConsoleLine(I18N[currentLang].all_tests_passed, 'console-stdout');
+          if (!solvedTasks.has(task.id)) {
+            solvedTasks.add(task.id);
+            addXP(25);
+            renderTaskList();
+          }
+          alert(I18N[currentLang].all_tests_passed);
+        } else {
+          appendConsoleLine(I18N[currentLang].tests_failed_alert, 'console-stderr');
+        }
+      });
+
+      function renderTestsTable(task) {
+        testsTableBody.innerHTML = '';
+        task.tests.forEach(t => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${t.input ? escapeHtml(t.input) : '<span style="color:#64748B;">(пусто)</span>'}</td>
+            <td><strong style="color:#38BDF8;">${escapeHtml(t.expected)}</strong></td>
+            <td><span style="color:#64748B;">—</span></td>
+            <td><span style="color:#64748B;">—</span></td>
+          `;
+          testsTableBody.appendChild(tr);
+        });
+      }
+
+      function showDiagnostic(errStr) {
+        let text = "";
+        if (errStr.includes("SyntaxError")) {
+          text = "<strong>Синтаксическая ошибка (SyntaxError):</strong> Проверьте наличие двоеточия ':' после if/else/for/def, закрыты ли кавычки и скобки.";
+        } else if (errStr.includes("IndentationError")) {
+          text = "<strong>Ошибка отступов (IndentationError):</strong> Все строки внутри блока должны иметь одинаковый отступ (4 пробела).";
+        } else if (errStr.includes("NameError")) {
+          text = "<strong>Неизвестное имя (NameError):</strong> Имя переменной или функции не найдено. Проверьте опечатки и регистр букв.";
+        } else if (errStr.includes("TypeError")) {
+          text = "<strong>Ошибка типов (TypeError):</strong> Попытка операции с несовместимыми типами данных (например, str и int). Используйте int() или str().";
+        } else if (errStr.includes("IndexError")) {
+          text = "<strong>Индекс за границами (IndexError):</strong> Запрошен элемент списка, которого нет. Помните: индексы начинаются с 0.";
+        } else {
+          text = "<strong>Ошибка выполнения:</strong> Внимательно изучите текст ошибки в консоли.";
+        }
+        diagnosticText.innerHTML = text;
+        diagnosticBox.style.display = 'flex';
+      }
+
+      function switchTab(tab) {
+        [tabBtnConsole, tabBtnTests, tabBtnStdin].forEach(b => b.classList.remove('active'));
+        [paneConsole, paneTests, paneStdin].forEach(p => p.style.display = 'none');
+
+        if (tab === 'console') {
+          tabBtnConsole.classList.add('active');
+          paneConsole.style.display = 'block';
+        } else if (tab === 'tests') {
+          tabBtnTests.classList.add('active');
+          paneTests.style.display = 'block';
+        } else if (tab === 'stdin') {
+          tabBtnStdin.classList.add('active');
+          paneStdin.style.display = 'block';
+        }
+      }
+
+      tabBtnConsole.addEventListener('click', () => switchTab('console'));
+      tabBtnTests.addEventListener('click', () => switchTab('tests'));
+      tabBtnStdin.addEventListener('click', () => switchTab('stdin'));
+
+      // 6. Режим 3: предскажи результат
+      function renderPredictMode(task) {
+        predictCodeSnippet.textContent = task.buggyCode;
+        predictOptionsGrid.innerHTML = '';
+        predictFeedbackBox.style.display = 'none';
+
+        const letters = ['A', 'B', 'C', 'D'];
+        task.predict.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'predict-card-btn';
+          btn.innerHTML = `
+            <span class="predict-card-letter">${letters[idx]}</span>
+            <span>${escapeHtml(optText)}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            const isCorrect = idx === task.predict.correctIndex;
+            document.querySelectorAll('.predict-card-btn').forEach((b, i) => {
+              b.classList.add('disabled');
+              if (i === task.predict.correctIndex) b.classList.add('correct');
+              else if (i === idx && !isCorrect) b.classList.add('wrong');
+            });
+
+            predictFeedbackBox.style.display = 'flex';
+            predictFeedbackBox.className = 'find-feedback-box ' + (isCorrect ? 'success' : 'wrong');
+            predictHeaderRow.innerHTML = isCorrect
+              ? '<i class="fa fa-circle-check" style="color:#10B981; font-size:1.3rem;"></i> ' + I18N[currentLang].predict_correct
+              : '<i class="fa fa-circle-xmark" style="color:#F43F5E; font-size:1.3rem;"></i> ' + I18N[currentLang].predict_incorrect;
+
+            const exp = task.predict.explanation[currentLang] || task.predict.explanation.ru;
+            predictExplanationCard.innerHTML = '<strong>' + I18N[currentLang].explanation_title + '</strong><br>' + escapeHtml(exp);
+
+            if (isCorrect && !mode3Solved.has(task.id)) {
+              mode3Solved.add(task.id);
+              addXP(10);
+            } else if (!isCorrect) {
+              resetStreak();
+            }
+          });
+
+          predictOptionsGrid.appendChild(btn);
+        });
+      }
+
+      // 7. Список задач и тем
+      function initTopics() {
+        topicSelect.innerHTML = '';
+        APP_DATA.topics.forEach(top => {
+          const opt = document.createElement('option');
+          opt.value = top.id;
+          opt.textContent = top.name[currentLang] || top.name.ru;
+          topicSelect.appendChild(opt);
+        });
+      }
+
+      topicSelect.addEventListener('change', () => {
+        const topId = topicSelect.value;
+        const firstTaskIdx = APP_DATA.tasks.findIndex(t => t.topicId === topId);
+        if (firstTaskIdx !== -1) {
+          currentTaskIndex = firstTaskIdx;
+          renderCurrentTask();
+        }
+      });
+
+      function renderTaskList() {
+        taskListContainer.innerHTML = '';
+        const currentTopicId = APP_DATA.tasks[currentTaskIndex].topicId;
+        const topicTasks = APP_DATA.tasks.filter(t => t.topicId === currentTopicId);
+        const solvedCount = topicTasks.filter(t => solvedTasks.has(t.id)).length;
+
+        progressValText.textContent = solvedCount + ' / ' + topicTasks.length;
+        const pct = topicTasks.length > 0 ? (solvedCount / topicTasks.length) * 100 : 0;
+        progressBarFill.style.width = pct + '%';
+
+        APP_DATA.tasks.forEach((t, idx) => {
+          if (t.topicId !== currentTopicId) return;
+
+          const isSolved = solvedTasks.has(t.id);
+          const isActive = idx === currentTaskIndex;
+
+          const btn = document.createElement('button');
+          btn.className = 'task-item-btn' + (isActive ? ' active' : '') + (isSolved ? ' solved' : '');
+          btn.innerHTML = `
+            <div class="task-item-left">
+              <i class="fa ${isSolved ? 'fa-check-circle' : 'fa-circle'} task-icon-status"></i>
+              <span class="task-item-title">${idx + 1}. ${escapeHtml(t.title[currentLang] || t.title.ru)}</span>
+            </div>
+            <span class="task-item-badge ${t.difficulty}">${(I18N[currentLang]['difficulty_' + t.difficulty] || t.difficulty).toUpperCase()}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            currentTaskIndex = idx;
+            renderCurrentTask();
+          });
+
+          taskListContainer.appendChild(btn);
+        });
+      }
+
+      prevTaskBtn.addEventListener('click', () => {
+        if (currentTaskIndex > 0) {
+          currentTaskIndex--;
+          renderCurrentTask();
+        }
+      });
+
+      nextTaskBtn.addEventListener('click', () => {
+        if (currentTaskIndex < APP_DATA.tasks.length - 1) {
+          currentTaskIndex++;
+          renderCurrentTask();
+        }
+      });
+
+      hintsToggleBtn.addEventListener('click', () => {
+        const isHidden = hintsContent.style.display === 'none';
+        hintsContent.style.display = isHidden ? 'flex' : 'none';
+      });
+
+      // 8. Локализация (RU, KZ, EN)
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[lang] && I18N[lang][key]) {
+            el.textContent = I18N[lang][key];
+          }
+        });
+
+        initTopics();
+        renderCurrentTask();
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      // 9. Сброс прогресса и полный экран
+      document.getElementById('resetProgressBtn').addEventListener('click', () => {
+        if (confirm(I18N[currentLang].confirm_reset)) {
+          xpScore = 0;
+          streak = 0;
+          solvedTasks.clear();
+          mode1Solved.clear();
+          mode3Solved.clear();
+          localStorage.removeItem(STORAGE_KEY);
+          updateScoreUI();
+          renderCurrentTask();
+        }
+      });
+
+      document.getElementById('fullscreenBtn').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => { });
+        } else {
+          document.exitFullscreen().catch(() => { });
+        }
+      });
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // Инициализация
+      loadStorage();
+      initTopics();
+      renderCurrentTask();
+      spawnWorker();
+
+    })();
+  </script>
+</body>
+
+</html>

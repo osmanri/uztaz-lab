@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="lvlUpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C00AE" />
+      <stop offset="62%" stop-color="#6300CA" />
+      <stop offset="100%" stop-color="#1300F6" />
+    </linearGradient>
+  </defs>
+  <!-- Squircle Background -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lvlUpGrad)" />
+  <!-- Mathematics Equation Symbol: 2x = 8 / Balance scale & x = ? -->
+  <g fill="#ffffff" transform="translate(10, 12)">
+    <!-- Variable x -->
+    <path d="M 5 10 L 11 20 L 5 30 L 9 30 L 13 23 L 17 30 L 21 30 L 15 20 L 21 10 L 17 10 L 13 17 L 9 10 Z" />
+    <!-- Equal sign = -->
+    <rect x="25" y="15" width="14" height="3" rx="1.5" />
+    <rect x="25" y="22" width="14" height="3" rx="1.5" />
+    <!-- Number / result symbol (checkmark or question) -->
+    <circle cx="32" cy="7" r="2.5" />
+    <path d="M 28 32 L 36 32" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+</svg>

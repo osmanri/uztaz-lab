@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Конструктор адаптированных заданий — Методический инструмент | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивный конструктор адаптированных учебных заданий для учителей начальной и основной школы. Пошаговые алгоритмы, визуальные опоры, снижение когнитивной нагрузки, сравнение «было/стало» и печать рабочих листов.">
+  <meta name="keywords" content="конструктор адаптированных заданий, адаптация заданий инклюзия, пошаговое задание школа, дифференциация обучения, визуальные опоры для уроков, ұстаз лаб задания">
+  <link rel="canonical" href="https://ustazlab.kz/app/adapted-task-builder.html">
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Конструктор адаптированных заданий — Инструмент педагога">
+  <meta property="og:description" content="Структурируйте задания в понятные пошаговые шаги с визуальными подсказками для комфортного обучения каждого ученика.">
+  <meta property="og:url" content="https://ustazlab.kz/app/adapted-task-builder.html">
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-adapted-task-builder.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ҰСТАЗ ЛАБ DESIGN SYSTEM: LIGHT THEME ADAPTED TASK BUILDER
+       ========================================================================== */
+    :root {
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #B500C9 0%, #7500EE 62%, #2A17FF 100%);
+      --brand-accent: #EA580C;
+      --brand-accent-hover: #F97316;
+
+      --bg-body: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-highlight: #FAF5FF;
+
+      --border-color: #E2E8F0;
+      --border-accent: rgba(99, 0, 202, 0.25);
+      --border-active: #9C00AE;
+
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-brand: #6300CA;
+
+      --color-success: #10B981;
+      --color-success-bg: #ECFDF5;
+      --color-warning: #F59E0B;
+      --color-warning-bg: #FFFBEB;
+      --color-info: #0284C7;
+      --color-info-bg: #E0F2FE;
+      --color-error: #EF4444;
+
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-heading: 'Oswald', 'Inter', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-card: 0 4px 16px -2px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px -4px rgba(99, 0, 202, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ШАПКА ПРИЛОЖЕНИЯ */
+    .app-header {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      padding: 0.85rem 1.5rem;
+      box-shadow: 0 4px 20px rgba(99, 0, 202, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-logo-badge {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap h1 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-title-wrap p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      font-weight: 400;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: var(--radius-full);
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .icon-header-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .icon-header-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    /* ОСНОВНОЙ КОНТЕЙНЕР */
+    .app-main {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 1.25rem auto;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ОСНОВНАЯ СЕТКА: ВВОД СЛЕВА, РЕЗУЛЬТАТ СПРАВА */
+    .builder-layout-grid {
+      display: grid;
+      grid-template-columns: 480px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .builder-layout-grid {
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
+      }
+      .form-panel-card, .preview-panel-card {
+        min-width: 0;
+        padding: 1rem;
+      }
+      .header-inner, .header-controls {
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+    }
+
+    /* ЛЕВАЯ КОЛОНКА: ПАРАМЕТРЫ И ИСХОДНОЕ ЗАДАНИЕ */
+    .form-panel-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--bg-subtle);
+      padding-bottom: 0.75rem;
+      gap: 0.5rem;
+    }
+
+    .panel-header h2 {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .form-input, .form-textarea, .form-select {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.85rem;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.15);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .sample-presets-group {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .preset-pill-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      padding: 0.25rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-pill-btn:hover {
+      background: var(--bg-highlight);
+      color: var(--brand-purple);
+      border-color: var(--border-accent);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #E2E8F0;
+      color: var(--brand-purple);
+    }
+
+    .btn-action-main {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.75rem 1.4rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 12px rgba(99, 0, 202, 0.25);
+      transition: all 0.2s;
+    }
+
+    .btn-action-main:hover {
+      background: var(--brand-gradient-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(99, 0, 202, 0.35);
+    }
+
+    /* ПРАВАЯ КОЛОНКА: АДАПТИРОВАННОЕ ЗАДАНИЕ */
+    .preview-panel-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      border: 2px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      position: sticky;
+      top: 5rem;
+    }
+
+    .preview-tabs-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--bg-subtle);
+      padding-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab-btn-group {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .view-tab-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.4rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .view-tab-btn.active {
+      background: var(--brand-purple);
+      color: #ffffff;
+      border-color: var(--brand-purple);
+    }
+
+    /* РАБОЧИЙ ЛИСТ АДАПТИРОВАННОГО ЗАДАНИЯ */
+    .worksheet-preview-box {
+      background: #FFFFFF;
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .worksheet-title-banner {
+      border-bottom: 2px solid var(--brand-purple);
+      padding-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .worksheet-heading-text {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .objective-highlight-box {
+      background: var(--bg-highlight);
+      border-left: 4px solid var(--brand-purple);
+      padding: 0.65rem 0.85rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: #4C1D95;
+    }
+
+    /* БЛОК ШАГОВ (MICRO-STEPS) */
+    .steps-list-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .step-item-card {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      transition: border-color 0.15s;
+    }
+
+    .step-item-card:hover {
+      border-color: var(--brand-purple);
+    }
+
+    .step-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--brand-purple);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-body-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .step-title-input {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 2px 4px;
+      outline: none;
+      width: 100%;
+    }
+
+    .step-title-input:hover, .step-title-input:focus {
+      background: #FFFFFF;
+      border-color: var(--border-color);
+    }
+
+    .step-delete-btn {
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 4px;
+      transition: color 0.15s;
+    }
+
+    .step-delete-btn:hover {
+      color: var(--color-error);
+    }
+
+    /* ОПОРНАЯ СХЕМА / ПОДСКАЗКА */
+    .cue-card-box {
+      background: var(--color-info-bg);
+      border: 1.5px solid var(--color-info);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .cue-card-header {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #0369A1;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .cue-card-content {
+      font-size: 0.92rem;
+      color: #0C4A6E;
+      line-height: 1.45;
+      outline: none;
+    }
+
+    /* РЕЖИМ СРАВНЕНИЯ «БЫЛО / СТАЛО» */
+    .compare-view-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      display: none;
+    }
+
+    .compare-col {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .compare-col-header {
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* ФУТЕР (ЕДИНЫЙ СТАНДАРТ ҰСТАЗ ЛАБ) */
+    .app-footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-color);
+      padding: 1rem 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: var(--brand-purple);
+    }
+
+    /* РЕЖИМ ПЕЧАТИ (РАБОЧИЙ ЛИСТ УЧЕНИКА) */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+
+      .no-print,
+      .app-header,
+      .form-panel-card,
+      .preview-tabs-row,
+      .step-delete-btn,
+      .app-footer {
+        display: none !important;
+      }
+
+      .app-main {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .builder-layout-grid {
+        display: block !important;
+      }
+
+      .preview-panel-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        position: static !important;
+      }
+
+      .worksheet-preview-box {
+        border: none !important;
+        padding: 0 !important;
+      }
+
+      .step-item-card {
+        background: #FFFFFF !important;
+        border: 1px solid #CBD5E1 !important;
+        page-break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .form-row-2 {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА ПРИЛОЖЕНИЯ -->
+  <header class="app-header no-print">
+    <div class="header-container">
+      <a href="/for-teachers/app" class="brand-section">
+        <div class="brand-logo-badge">
+          <i class="fas fa-layer-group"></i>
+        </div>
+        <div class="brand-title-wrap">
+          <h1 data-i18n="app_title">Конструктор адаптированных заданий</h1>
+          <p data-i18n="app_subtitle">Методический конструктор пошаговых заданий с визуальными опорами</p>
+        </div>
+      </a>
+
+      <div class="header-controls">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kz">KZ</button>
+        </div>
+        <button class="icon-header-btn" id="btnPrintWorksheet" title="Распечатать рабочий лист" aria-label="Печать">
+          <i class="fas fa-print"></i>
+        </button>
+        <button class="icon-header-btn" id="btnFullscreen" title="На весь экран" aria-label="Полный экран">
+          <i class="fas fa-expand"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="app-main">
+
+    <div class="builder-layout-grid">
+
+      <!-- ЛЕВАЯ КОЛОНКА: ВВОД ДАННЫХ И СТРАТЕГИЯ -->
+      <section class="form-panel-card no-print">
+        <div class="panel-header">
+          <h2><i class="fas fa-edit" style="color: var(--brand-purple);"></i> <span data-i18n="title_input_params">Параметры задания</span></h2>
+          <div class="sample-presets-group">
+            <span style="font-size:0.75rem; color:var(--text-muted);" data-i18n="label_samples">Примеры:</span>
+            <button class="preset-pill-btn" id="btnPresetMath">📐 Математика</button>
+            <button class="preset-pill-btn" id="btnPresetGrammar">📖 Грамматика</button>
+            <button class="preset-pill-btn" id="btnPresetScience">🌿 Окружающий мир</button>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="inputSubject" data-i18n="label_subject">Предмет:</label>
+            <input type="text" id="inputSubject" class="form-input" value="Математика">
+          </div>
+          <div class="form-group">
+            <label for="selectGrade" data-i18n="label_grade">Класс:</label>
+            <select id="selectGrade" class="form-select">
+              <option value="1">1 класс</option>
+              <option value="2" selected>2 класс</option>
+              <option value="3">3 класс</option>
+              <option value="4">4 класс</option>
+              <option value="5">5 класс</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputObjective" data-i18n="label_objective">Учебная цель (без изменений):</label>
+          <input type="text" id="inputObjective" class="form-input" placeholder="Например: Решать составные текстовые задачи на нахождение остатка">
+        </div>
+
+        <div class="form-group">
+          <label for="inputOriginalTask" data-i18n="label_original_task">Исходный текст задания (из учебника):</label>
+          <textarea id="inputOriginalTask" class="form-textarea" rows="4" placeholder="Вставьте сложное или многосоставное задание..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="selectStrategy" data-i18n="label_strategy">Формат адаптации:</label>
+          <select id="selectStrategy" class="form-select">
+            <option value="step_by_step" selected>1. Пошаговый алгоритм (разбиение на микро-шаги)</option>
+            <option value="visual_cue">2. Опорная схема + визуальный пример решения</option>
+            <option value="multiple_choice">3. Снижение нагрузки (выбор верного шага)</option>
+            <option value="fill_gaps">4. Каркас с пропусками (заполнение опорных мест)</option>
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="selectStepCount" data-i18n="label_steps_count">Количество шагов:</label>
+            <select id="selectStepCount" class="form-select">
+              <option value="3" selected>3 шага</option>
+              <option value="4">4 шага</option>
+              <option value="5">5 шагов</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="selectResponseFormat" data-i18n="label_response_format">Формат ответа:</label>
+            <select id="selectResponseFormat" class="form-select">
+              <option value="write_box" selected>Поле для ответа</option>
+              <option value="checkboxes">Чекбоксы шагов</option>
+              <option value="options">Выбор вариантов (A, B, C)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputTeacherNotes" data-i18n="label_teacher_notes">Инструкция учителю / ассистенту:</label>
+          <input type="text" id="inputTeacherNotes" class="form-input" placeholder="Например: Разрешено использовать калькулятор или счётные палочки">
+        </div>
+
+        <button class="btn-action-main" id="btnGenerateAdapted">
+          <i class="fas fa-magic"></i> <span data-i18n="btn_generate">Сформировать адаптацию</span>
+        </button>
+      </section>
+
+      <!-- ПРАВАЯ КОЛОНКА: АДАПТИРОВАННОЕ ЗАДАНИЕ (ГОТОВО К ПЕЧАТИ И РЕДАКТИРОВАНИЮ) -->
+      <section class="preview-panel-card">
+        <div class="preview-tabs-row no-print">
+          <div class="tab-btn-group">
+            <button class="view-tab-btn active" id="tabViewWorksheet" data-i18n="tab_adapted">Адаптированное задание</button>
+            <button class="view-tab-btn" id="tabViewCompare" data-i18n="tab_compare">Сравнение: Было / Стало</button>
+          </div>
+
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn-secondary" id="btnAddStepBtn">
+              <i class="fas fa-plus"></i> <span data-i18n="btn_add_step">Добавить шаг</span>
+            </button>
+            <button class="btn-secondary" id="btnSaveTask">
+              <i class="fas fa-save"></i> <span data-i18n="btn_save">Сохранить</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ОСНОВНОЙ ВИД: РАБОЧИЙ ЛИСТ -->
+        <div class="worksheet-preview-box" id="worksheetBox">
+          <!-- Шапка листа для печати -->
+          <div class="worksheet-title-banner">
+            <div>
+              <div class="worksheet-heading-text" id="wsHeadingText">Математика • 2 класс</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);" id="wsStudentFields">
+                Ученик: ____________________ Дата: __________
+              </div>
+            </div>
+            <span style="font-size: 0.8rem; font-weight: 700; background: var(--bg-highlight); color: var(--brand-purple); padding: 0.25rem 0.65rem; border-radius: 99px;" id="wsStrategyBadge">
+              Пошаговый алгоритм
+            </span>
+          </div>
+
+          <!-- Учебная цель -->
+          <div class="objective-highlight-box" id="wsObjectiveBox">
+            <strong>🎯 Учебная цель:</strong> <span id="wsObjectiveText">Решать составные текстовые задачи на нахождение остатка</span>
+          </div>
+
+          <!-- Опорная схема / подсказка -->
+          <div class="cue-card-box" id="wsCueBox">
+            <div class="cue-card-header">
+              <i class="fas fa-lightbulb"></i> <span id="wsCueTitle">Опорная подсказка</span>
+            </div>
+            <div class="cue-card-content" id="wsCueContent" contenteditable="true" spellcheck="false">
+              Подчеркни числовые данные задачи карандашом. Помни: чтобы найти остаток, нужно вычесть потраченное.
+            </div>
+          </div>
+
+          <!-- Список пошаговых действий -->
+          <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+            <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;" data-i18n="label_steps">
+              Шаги выполнения:
+            </div>
+            <div class="steps-list-container" id="stepsListContainer">
+              <!-- Шаги генерируются скриптом -->
+            </div>
+          </div>
+
+          <!-- Поле итогового ответа -->
+          <div style="background: var(--bg-subtle); border: 1.5px solid var(--border-color); border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; gap: 0.4rem;">
+            <strong style="font-size: 0.95rem;">Ответ ученика:</strong>
+            <div style="min-height: 48px; border-bottom: 2px dashed #94A3B8; margin-top: 0.5rem;" id="wsAnswerArea"></div>
+          </div>
+
+          <!-- Примечание учителя -->
+          <div style="font-size: 0.8rem; color: var(--text-muted); font-style: italic;" id="wsTeacherNotesBox">
+            💡 <strong>Примечание:</strong> <span id="wsTeacherNotesText">Разрешено использовать счётные палочки.</span>
+          </div>
+        </div>
+
+        <!-- РЕЖИМ СРАВНЕНИЯ «БЫЛО / СТАЛО» -->
+        <div class="compare-view-grid" id="compareGrid">
+          <div class="compare-col">
+            <div class="compare-col-header" style="color: var(--color-error);">
+              <i class="fas fa-times-circle"></i> <span>Исходное задание (Сложное)</span>
+            </div>
+            <div id="compareOriginalText" style="font-size: 0.92rem; line-height: 1.5; color: var(--text-main);"></div>
+          </div>
+
+          <div class="compare-col">
+            <div class="compare-col-header" style="color: var(--color-success);">
+              <i class="fas fa-check-circle"></i> <span>Адаптированное задание (Пошаговое)</span>
+            </div>
+            <div id="compareAdaptedSummary" style="font-size: 0.92rem; line-height: 1.5; color: var(--text-main);"></div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- ФУТЕР (ЕДИНЫЙ СТАНДАРТ ҰСТАЗ ЛАБ) -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy" data-i18n="footer_copy">© Ұстаз Лаб — Образовательное веб-приложение «Конструктор адаптированных заданий»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> <span data-i18n="footer_catalog">Каталог приложений</span></a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> <span data-i18n="footer_home">Главная</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- СКРИПТ ПРИЛОЖЕНИЯ -->
+  <script>
+    // 1. БАЗА ОБРАЗЦОВ ЗАДАНИЙ (RU & KZ)
+    const SAMPLE_TASKS = {
+      ru: {
+        math: {
+          subject: 'Математика',
+          grade: 2,
+          objective: 'Решать составные текстовые задачи на нахождение остатка',
+          original: 'В школьную библиотеку привезли 50 новых книг. В первый день ученикам выдали 18 книг, а во второй день — на 6 книг меньше. Сколько книг осталось в библиотеке?',
+          strategy: 'step_by_step',
+          stepCount: 3,
+          cue: 'Опорные слова: Привезли = 50; Выдали 1 день = 18; Выдали 2 день = (18 − 6). Осталось = 50 − (всего выдали).',
+          notes: 'Разрешено пользоваться черновиком и счётным материалом.'
+        },
+        grammar: {
+          subject: 'Русский язык',
+          grade: 3,
+          objective: 'Находить главные члены предложения (подлежащее и сказуемое)',
+          original: 'Выпишите из текста предложения с однородными членами, подчеркните главные члены и надпишите части речи над каждым словом.',
+          strategy: 'visual_cue',
+          stepCount: 3,
+          cue: 'Подлежащее отвечает на вопрос Кто? Что? (подчеркни одной чертой). Сказуемое отвечает на вопрос Что делает? (подчеркни двумя чертами).',
+          notes: 'Сначала найди действие, затем того, кто его выполняет.'
+        },
+        science: {
+          subject: 'Окружающий мир',
+          grade: 4,
+          objective: 'Объяснять круговорот воды в природе',
+          original: 'Составьте подробную схему круговорота воды в природе, укажите все фазовые переходы и объясните роль солнечной энергии.',
+          strategy: 'step_by_step',
+          stepCount: 4,
+          cue: 'Шаги круговорота: 1) Испарение от солнца → 2) Охлаждение и облака → 3) Осадки (дождь/снег) → 4) Сток в реки и океан.',
+          notes: 'Можно использовать цветные стрелочки на схеме.'
+        }
+      },
+      kz: {
+        math: {
+          subject: 'Математика',
+          grade: 2,
+          objective: 'Қалдықты табуға берілген құрама мәтіндік есептерді шығару',
+          original: 'Мектеп кітапханасына 50 жаңа кітап әкелінді. Бірінші күні оқушыларға 18 кітап, ал екінші күні одан 6 кітап кем берілді. Кітапханада қанша кітап қалды?',
+          strategy: 'step_by_step',
+          stepCount: 3,
+          cue: 'Тірек сөздер: Әкелінді = 50; 1-күні = 18; 2-күні = (18 − 6). Қалды = 50 − (барлығы берілгені).',
+          notes: 'Есептеуде санау таяқшаларын немесе сызбаны пайдалануға болады.'
+        },
+        grammar: {
+          subject: 'Қазақ тілі',
+          grade: 3,
+          objective: 'Сөйлемнің бірыңғай мүшелері мен тұрлаулы мүшелерін табу',
+          original: 'Мәтіннен сөйлемнің бірыңғай мүшелерін тауып жазыңыз, бастауыш пен баяндауыштың астын сызып, сөз таптарын белгілеңіз.',
+          strategy: 'visual_cue',
+          stepCount: 3,
+          cue: 'Бастауыш (Кім? Не?) — астын бір сыз. Баяндауыш (Не істеді?) — астын екі сыз.',
+          notes: 'Алдымен қимылды тап, сосын оны кім орындағанын анықта.'
+        },
+        science: {
+          subject: 'Жаратылыстану',
+          grade: 4,
+          objective: 'Табиғаттағы судың айналымын түсіндіру',
+          original: 'Табиғаттағы судың айналымының толық сызбасын құрып, күн сәулесінің рөлі мен су күйлерінің өзгеруін дәлелдеңіз.',
+          strategy: 'step_by_step',
+          stepCount: 4,
+          cue: 'Су айналымы: 1) Булану → 2) Бұлттың түзілуі → 3) Жауын-шашын → 4) Өзендер мен мұхитқа қайту.',
+          notes: 'Сызбада түсті бағыттауыштарды қолдануға болады.'
+        }
+      }
+    };
+
+    // 2. МЕТОДИЧЕСКИЙ ДВИЖОК АДАПТАЦИИ ЗАДАНИЙ (БЕЗ ВНЕШНИХ ИИ-СЕТЕЙ, ПРОЗРАЧНЫЕ ПРАВИЛА)
+    const AdaptedTaskEngine = (() => {
+      'use strict';
+
+      // Генерация структурированного адаптированного задания
+      function buildAdaptedStructure(params, lang) {
+        const isKz = (lang === 'kz');
+        const count = parseInt(params.stepCount, 10) || 3;
+        const steps = [];
+
+        if (params.strategy === 'step_by_step') {
+          if (count === 3) {
+            steps.push({
+              id: 's1',
+              title: isKz ? '1-қадам. Берілген мәтінді оқып, басты мәліметтерді тап' : 'Шаг 1. Внимательно прочитай задание и подчеркни числовые данные'
+            });
+            steps.push({
+              id: 's2',
+              title: isKz ? '2-қадам. Бірінші аралық амалды орындап, жаз' : 'Шаг 2. Выполни первое промежуточное действие'
+            });
+            steps.push({
+              id: 's3',
+              title: isKz ? '3-қадам. Негізгі сұраққа жауап беріп, жауапты тексер' : 'Шаг 3. Ответь на главный вопрос задания и запиши ответ'
+            });
+          } else if (count === 4) {
+            steps.push({ id: 's1', title: isKz ? '1-қадам. Берілгенін анықта' : 'Шаг 1. Запиши кратко, что известно' });
+            steps.push({ id: 's2', title: isKz ? '2-қадам. Сұрақты тап' : 'Шаг 2. Выдели главный вопрос задания' });
+            steps.push({ id: 's3', title: isKz ? '3-қадам. Амалды орында' : 'Шаг 3. Выполни вычисление или поиск' });
+            steps.push({ id: 's4', title: isKz ? '4-қадам. Толық жауап жаз' : 'Шаг 4. Запиши и перепроверь результат' });
+          } else {
+            for (let i = 1; i <= count; i++) {
+              steps.push({ id: 's' + i, title: (isKz ? i + '-қадам. Әрекетті орында' : 'Шаг ' + i + '. Выполни последовательное действие') });
+            }
+          }
+        } else if (params.strategy === 'visual_cue') {
+          steps.push({ id: 's1', title: isKz ? '1-қадам. Төмендегі тірек үлгіні қарап шық' : 'Шаг 1. Изучи образец и подсказку ниже' });
+          steps.push({ id: 's2', title: isKz ? '2-қадам. Үлгі бойынша өз тапсырмаңды орында' : 'Шаг 2. По аналогии с образцом реши своё задание' });
+          steps.push({ id: 's3', title: isKz ? '3-қадам. Жауапты сызбамен салыстыр' : 'Шаг 3. Сверь полученный результат с правилом' });
+        } else if (params.strategy === 'multiple_choice') {
+          steps.push({ id: 's1', title: isKz ? '1-қадам. Берілген нұсқаларды оқы' : 'Шаг 1. Прочитай предложенные варианты решения' });
+          steps.push({ id: 's2', title: isKz ? '2-қадам. Дұрыс емес нұсқаларды сызып таста' : 'Шаг 2. Исключи заведомо неверные ответы' });
+          steps.push({ id: 's3', title: isKz ? '3-қадам. Дұрыс жауапты дөңгелектеп белгіле' : 'Шаг 3. Выбери верный ответ и обоснуй свой выбор' });
+        } else {
+          // fill_gaps
+          steps.push({ id: 's1', title: isKz ? '1-қадам. Сөйлемдегі бос орындарды тап' : 'Шаг 1. Прочитай опорный текст с пропусками' });
+          steps.push({ id: 's2', title: isKz ? '2-қадам. Керекті сөздерді қойып жаз' : 'Шаг 2. Вставь пропущенные слова или числа' });
+          steps.push({ id: 's3', title: isKz ? '3-қадам. Толық сөйлемді дауыстап оқы' : 'Шаг 3. Прочитай полученное предложение целиком' });
+        }
+
+        return {
+          subject: params.subject,
+          grade: params.grade,
+          objective: params.objective,
+          original: params.original,
+          strategy: params.strategy,
+          cue: params.cue || (isKz ? 'Тірек сөздер мен үлгіні қолдан.' : 'Используй памятку и ключевые слова.'),
+          notes: params.notes || '',
+          steps: steps
+        };
+      }
+
+      function validateInput(p) {
+        if (!p || typeof p !== 'object') return { isValid: false, error: 'Параметры должны быть объектом' };
+        if (!p.objective || p.objective.trim().length === 0) {
+          return { isValid: false, error: 'Укажите учебную цель задания' };
+        }
+        if (!p.original || p.original.trim().length === 0) {
+          return { isValid: false, error: 'Укажите исходный текст задания' };
+        }
+        return { isValid: true };
+      }
+
+      return {
+        buildAdaptedStructure,
+        validateInput
+      };
+    })();
+
+    // Экспорт для тестов
+    window.AdaptedTaskEngine = AdaptedTaskEngine;
+    window.SAMPLE_TASKS = SAMPLE_TASKS;
+
+    // 3. СЛОВАРИ ЛОКАЛИЗАЦИИ
+    const I18N = {
+      ru: {
+        app_title: 'Конструктор адаптированных заданий',
+        app_subtitle: 'Методический конструктор пошаговых заданий с визуальными опорами',
+        title_input_params: 'Параметры задания',
+        label_samples: 'Примеры:',
+        label_subject: 'Предмет:',
+        label_grade: 'Класс:',
+        label_objective: 'Учебная цель (без изменений):',
+        label_original_task: 'Исходный текст задания (из учебника):',
+        label_strategy: 'Формат адаптации:',
+        label_steps_count: 'Количество шагов:',
+        label_response_format: 'Формат ответа:',
+        label_teacher_notes: 'Инструкция учителю / ассистенту:',
+        btn_generate: 'Сформировать адаптацию',
+        tab_adapted: 'Адаптированное задание',
+        tab_compare: 'Сравнение: Было / Стало',
+        btn_add_step: 'Добавить шаг',
+        btn_save: 'Сохранить',
+        label_steps: 'Шаги выполнения:',
+        footer_copy: '© Ұстаз Лаб — Образовательное веб-приложение «Конструктор адаптированных заданий»',
+        footer_catalog: 'Каталог приложений',
+        footer_home: 'Главная'
+      },
+      kz: {
+        app_title: 'Бейімделген тапсырмалар конструкторы',
+        app_subtitle: 'Көрнекі тіректері бар қадамдық тапсырмалардың әдістемелік құралы',
+        title_input_params: 'Тапсырма параметрлері',
+        label_samples: 'Үлгілер:',
+        label_subject: 'Пән:',
+        label_grade: 'Сынып:',
+        label_objective: 'Оқу мақсаты (өзгеріссіз):',
+        label_original_task: 'Бастапқы тапсырма мәтіні (оқулықтан):',
+        label_strategy: 'Бейімдеу пішімі:',
+        label_steps_count: 'Қадамдар саны:',
+        label_response_format: 'Жауап форматы:',
+        label_teacher_notes: 'Мұғалімге / ассистентке нұсқаулық:',
+        btn_generate: 'Бейімдеуді құру',
+        tab_adapted: 'Бейімделген тапсырма',
+        tab_compare: 'Салыстыру: Бастапқы / Бейімделген',
+        btn_add_step: 'Қадам қосу',
+        btn_save: 'Сақтау',
+        label_steps: 'Орындау қадамдары:',
+        footer_copy: '© Ұстаз Лаб — «Бейімделген тапсырмалар конструкторы» білім беру веб-қолданбасы',
+        footer_catalog: 'Қолданбалар каталогы',
+        footer_home: 'Басты бет'
+      }
+    };
+    window.I18N = I18N;
+
+    // 4. UI КОНТРОЛЛЕР
+    (() => {
+      'use strict';
+
+      let currentLang = 'ru';
+      let currentTask = null;
+      let activeTab = 'worksheet'; // 'worksheet' | 'compare'
+
+      // Загрузка пресета
+      function loadPreset(key) {
+        const p = SAMPLE_TASKS[currentLang][key];
+        if (!p) return;
+
+        document.getElementById('inputSubject').value = p.subject;
+        document.getElementById('selectGrade').value = p.grade;
+        document.getElementById('inputObjective').value = p.objective;
+        document.getElementById('inputOriginalTask').value = p.original;
+        document.getElementById('selectStrategy').value = p.strategy;
+        document.getElementById('selectStepCount').value = p.stepCount;
+        document.getElementById('inputTeacherNotes').value = p.notes || '';
+
+        generateFromInputs();
+      }
+
+      // Генерация на основе данных формы
+      function generateFromInputs() {
+        const subject = document.getElementById('inputSubject').value.trim();
+        const grade = document.getElementById('selectGrade').value;
+        const objective = document.getElementById('inputObjective').value.trim();
+        const original = document.getElementById('inputOriginalTask').value.trim();
+        const strategy = document.getElementById('selectStrategy').value;
+        const stepCount = document.getElementById('selectStepCount').value;
+        const notes = document.getElementById('inputTeacherNotes').value.trim();
+
+        if (!objective || !original) {
+          alert(currentLang === 'kz' ? 'Оқу мақсаты мен бастапқы тапсырманы толтырыңыз!' : 'Заполните учебную цель и текст задания!');
+          return;
+        }
+
+        currentTask = AdaptedTaskEngine.buildAdaptedStructure({
+          subject,
+          grade,
+          objective,
+          original,
+          strategy,
+          stepCount,
+          notes
+        }, currentLang);
+
+        renderAdaptedTask();
+      }
+
+      // Отрисовка адаптированного задания
+      function renderAdaptedTask() {
+        if (!currentTask) return;
+
+        // Шапка листа
+        document.getElementById('wsHeadingText').textContent = currentTask.subject + ' • ' + currentTask.grade + ' ' + (currentLang === 'kz' ? 'сынып' : 'класс');
+        document.getElementById('wsObjectiveText').textContent = currentTask.objective;
+
+        const stratNames = {
+          step_by_step: currentLang === 'kz' ? 'Қадамдық алгоритм' : 'Пошаговый алгоритм',
+          visual_cue: currentLang === 'kz' ? 'Көрнекі тірек үлгі' : 'Опорная схема',
+          multiple_choice: currentLang === 'kz' ? 'Нұсқаларды таңдау' : 'Выбор вариантов',
+          fill_gaps: currentLang === 'kz' ? 'Бос орындарды толтыру' : 'Каркас с пропусками'
+        };
+        document.getElementById('wsStrategyBadge').textContent = stratNames[currentTask.strategy] || currentTask.strategy;
+
+        // Подсказка
+        document.getElementById('wsCueContent').textContent = currentTask.cue || '';
+
+        // Список шагов
+        const container = document.getElementById('stepsListContainer');
+        container.innerHTML = '';
+
+        currentTask.steps.forEach((st, idx) => {
+          const item = document.createElement('div');
+          item.className = 'step-item-card';
+
+          const badge = document.createElement('div');
+          badge.className = 'step-badge';
+          badge.textContent = idx + 1;
+          item.appendChild(badge);
+
+          const bodyWrap = document.createElement('div');
+          bodyWrap.className = 'step-body-wrap';
+
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.className = 'step-title-input';
+          input.value = st.title;
+          input.addEventListener('input', (e) => {
+            st.title = e.target.value;
+          });
+          bodyWrap.appendChild(input);
+          item.appendChild(bodyWrap);
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'step-delete-btn no-print';
+          delBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
+          delBtn.title = 'Удалить шаг';
+          delBtn.addEventListener('click', () => {
+            currentTask.steps.splice(idx, 1);
+            renderAdaptedTask();
+          });
+          item.appendChild(delBtn);
+
+          container.appendChild(item);
+        });
+
+        // Примечание
+        document.getElementById('wsTeacherNotesText').textContent = currentTask.notes || (currentLang === 'kz' ? 'Арнайы ескертпелер жоқ.' : 'Особых примечаний нет.');
+
+        // Сравнение Было/Стало
+        document.getElementById('compareOriginalText').textContent = currentTask.original;
+        document.getElementById('compareAdaptedSummary').innerHTML = '<strong>' + (currentLang === 'kz' ? 'Қадамдар:' : 'Шаги:') + '</strong><br>' + currentTask.steps.map((s, i) => (i + 1) + '. ' + s.title).join('<br>') + '<br><br><strong>' + (currentLang === 'kz' ? 'Тірек:' : 'Опора:') + '</strong> ' + currentTask.cue;
+      }
+
+      // Переключение вкладок
+      function switchTab(tab) {
+        activeTab = tab;
+        document.getElementById('tabViewWorksheet').classList.toggle('active', tab === 'worksheet');
+        document.getElementById('tabViewCompare').classList.toggle('active', tab === 'compare');
+
+        document.getElementById('worksheetBox').style.display = tab === 'worksheet' ? 'flex' : 'none';
+        document.getElementById('compareGrid').style.display = tab === 'compare' ? 'grid' : 'none';
+      }
+
+      // Переключение языков
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[lang] && I18N[lang][key]) {
+            el.textContent = I18N[lang][key];
+          }
+        });
+
+        loadPreset('math');
+      }
+
+      // Инициализация событий
+      function initEvents() {
+        // Язык
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+        });
+
+        // Пресеты
+        document.getElementById('btnPresetMath').addEventListener('click', () => loadPreset('math'));
+        document.getElementById('btnPresetGrammar').addEventListener('click', () => loadPreset('grammar'));
+        document.getElementById('btnPresetScience').addEventListener('click', () => loadPreset('science'));
+
+        // Кнопка генерации
+        document.getElementById('btnGenerateAdapted').addEventListener('click', generateFromInputs);
+
+        // Вкладки
+        document.getElementById('tabViewWorksheet').addEventListener('click', () => switchTab('worksheet'));
+        document.getElementById('tabViewCompare').addEventListener('click', () => switchTab('compare'));
+
+        // Добавление шага
+        document.getElementById('btnAddStepBtn').addEventListener('click', () => {
+          if (!currentTask) return;
+          currentTask.steps.push({
+            id: 's_' + Date.now(),
+            title: currentLang === 'kz' ? (currentTask.steps.length + 1) + '-қадам. Жаңа әрекетті орында' : 'Шаг ' + (currentTask.steps.length + 1) + '. Выполни новое действие'
+          });
+          renderAdaptedTask();
+        });
+
+        // Сохранение
+        document.getElementById('btnSaveTask').addEventListener('click', () => {
+          if (!currentTask) return;
+          try {
+            const list = JSON.parse(localStorage.getItem('ustazlab_adapted_tasks') || '[]');
+            list.push(currentTask);
+            localStorage.setItem('ustazlab_adapted_tasks', JSON.stringify(list));
+            alert(currentLang === 'kz' ? 'Тапсырма сәтті сақталды!' : 'Задание успешно сохранено!');
+          } catch(e) {}
+        });
+
+        // Печать
+        document.getElementById('btnPrintWorksheet').addEventListener('click', () => {
+          switchTab('worksheet');
+          window.print();
+        });
+
+        // Полный экран
+        document.getElementById('btnFullscreen').addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          } else {
+            document.exitFullscreen().catch(() => {});
+          }
+        });
+      }
+
+      // Старт
+      initEvents();
+      loadPreset('math');
+
+    })();
+  </script>
+</body>
+</html>

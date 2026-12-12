@@ -1,0 +1,3356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Симулятор фотосинтеза онлайн — Интерактивная биологическая лаборатория | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивный симулятор фотосинтеза для школьников 7-11 классов: управление светом, CO2, температурой и водой, анимация листа, строение хлоропласта, закон Либиха, графики, тренажёр и викторина.">
+  <link rel="canonical" href="https://ustazlab.kz/app/photosynthesis-simulator.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Симулятор фотосинтеза онлайн — Интерактивная биологическая лаборатория | Ұстаз Лаб">
+  <meta property="og:description" content="Интерактивный симулятор фотосинтеза для школьников 7-11 классов: управление светом, CO2, температурой и водой, анимация листа, строение хлоропласта, графики и тренажёр.">
+  <meta property="og:url" content="https://ustazlab.kz/app/photosynthesis-simulator.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_photosynthesis-simulator.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Симулятор фотосинтеза онлайн — Интерактивная биологическая лаборатория | Ұстаз Лаб">
+  <meta name="twitter:description" content="Интерактивный симулятор фотосинтеза для школьников: свет, CO2, температура, графики и эксперименты онлайн.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_photosynthesis-simulator.jpg">
+    <link rel="icon" type="image/svg+xml" href="images/fav-photosynthesis-simulator.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-light: #d1fae5;
+      --secondary: #0284c7;
+      --secondary-light: #e0f2fe;
+      --sun-gold: #f59e0b;
+      --sun-light: #fef3c7;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --success: #10b981;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 25px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+      color: white;
+      padding: 1.15rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .badge {
+      background: linear-gradient(135deg, #10b981, #0284c7);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .header-title h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+    .header-title p {
+      font-size: 0.85rem;
+      color: #a7f3d0;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .lang-switcher {
+      display: flex;
+      background: rgba(255,255,255,0.15);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      backdrop-filter: blur(8px);
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #d1fae5;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: white;
+      color: #064e3b;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+
+    /* Quick info bar */
+    .equation-bar {
+      background: #022c22;
+      color: #a7f3d0;
+      padding: 0.6rem 1rem;
+      font-size: 0.9rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .formula-badge {
+      font-family: "Courier New", monospace;
+      font-weight: 700;
+      color: #fef08a;
+      background: rgba(254, 240, 138, 0.15);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    /* Tabs Navigation */
+    .tabs-nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 68px;
+      z-index: 40;
+    }
+    .tabs-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 1rem;
+    }
+    .tabs-container::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 0.85rem 1.15rem;
+      border: none;
+      background: transparent;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      color: var(--primary);
+      background: #f0fdf4;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: #ecfdf5;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1rem;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.25rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #064e3b;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: white; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f1f5f9; border-color: var(--border-hover); }
+    .btn-secondary { background: var(--secondary); color: white; }
+    .btn-secondary:hover { background: #0369a1; }
+    .btn-warning { background: var(--warning); color: #78350f; }
+    .btn-warning:hover { background: #d97706; color: white; }
+    .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.8rem; }
+
+    /* Lab Visual Scene */
+    .sim-scene-container {
+      position: relative;
+      background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 60%, #ecfdf5 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.5s ease;
+    }
+    .sim-scene-container.night-mode {
+      background: linear-gradient(180deg, #090d16 0%, #0f172a 65%, #064e3b 100%);
+    }
+
+    .scene-controls {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .scene-controls > * { pointer-events: auto; }
+    .control-group {
+      display: flex;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.9);
+      padding: 0.3rem 0.5rem;
+      border-radius: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      backdrop-filter: blur(4px);
+    }
+    .night-mode .control-group {
+      background: rgba(15,23,42,0.85);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .night-mode .btn-outline {
+      background: rgba(255,255,255,0.1);
+      color: #e2e8f0;
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .sim-canvas {
+      width: 100%;
+      height: 480px;
+      display: block;
+    }
+
+    /* Live HUD on top of plant */
+    .lab-metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .metric-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .metric-box.highlight {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+    .metric-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .metric-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #064e3b;
+    }
+    .metric-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Sliders panel */
+    .slider-item {
+      margin-bottom: 1.1rem;
+      background: #f8fafc;
+      padding: 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+    .slider-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .slider-value {
+      font-family: monospace;
+      font-weight: 700;
+      background: white;
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: #064e3b;
+    }
+    .slider-input {
+      width: 100%;
+      height: 6px;
+      -webkit-appearance: none;
+      background: #cbd5e1;
+      border-radius: 3px;
+      outline: none;
+      margin: 0.5rem 0;
+    }
+    .slider-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      cursor: pointer;
+      border: 2px solid white;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+      transition: transform 0.1s;
+    }
+    .slider-input::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+    .slider-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* Limiting Factor Banner */
+    .limiting-factor-card {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .limiting-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .limiting-content h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 0.2rem;
+    }
+    .limiting-content p {
+      font-size: 0.85rem;
+      color: #78350f;
+    }
+
+    /* Chloroplast & Chemical Theory */
+    .chloroplast-box {
+      background: #064e3b;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      color: white;
+      margin-bottom: 1.5rem;
+    }
+    .chloroplast-canvas-wrap {
+      background: #022c22;
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .chloro-phase-btns {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      justify-content: center;
+    }
+    .phase-pill {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .phase-pill.active {
+      background: #10b981;
+      border-color: #34d399;
+      box-shadow: 0 0 12px rgba(16,185,129,0.5);
+    }
+    .phase-desc {
+      background: rgba(255,255,255,0.1);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* Atom balance checker */
+    .balance-box {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .balance-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+    .balance-side {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+    .atom-counts {
+      margin-top: 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .atom-tag {
+      background: #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    /* Charts Tab */
+    .charts-nav {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .chart-canvas-wrap {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      position: relative;
+    }
+    .chart-canvas {
+      width: 100%;
+      height: 380px;
+      display: block;
+    }
+
+    /* Scenarios Presets Grid */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .preset-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+    }
+    .preset-card:hover {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .preset-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #064e3b;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .preset-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Experiment data table */
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 1.25rem;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+    .data-table th, .data-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .data-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+    }
+    .data-table tr:hover {
+      background: #f1f5f9;
+    }
+
+    /* Trainer & Quiz */
+    .quiz-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .quiz-q-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .quiz-q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .quiz-opt-btn {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    .quiz-opt-btn.correct {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .quiz-opt-btn.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+    .quiz-feedback {
+      margin-top: 0.75rem;
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.success { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+    .quiz-feedback.error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+    /* Footer */
+    footer {
+      background: white;
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1rem;
+      margin-top: auto;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Print Styles */
+    @media print {
+      header, .tabs-nav, .scene-controls, .charts-nav, .quiz-opt-btn, footer, .no-print {
+        display: none !important;
+      }
+      body { background: white; color: black; }
+      main { max-width: 100%; padding: 0; }
+      .tab-pane { display: block !important; page-break-after: always; }
+      .card { border: 1px solid #ccc; box-shadow: none; break-inside: avoid; }
+      .sim-scene-container { min-height: 250px; background: white !important; }
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .lab-metrics-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container,
+      .app-footer > div {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo-area">
+        <span class="badge">Ұстаз Лаб</span>
+        <div class="header-title">
+          <h1 data-i18n="appTitle">Симулятор фотосинтеза</h1>
+          <p data-i18n="appSubtitle">Интерактивная учебная лаборатория биологии для 7–11 классов</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm no-print" id="btnRandomExp" title="Случайный эксперимент" data-i18n-title="randomExp">
+          🎲 <span data-i18n="randomExpBtn">Случайный опыт</span>
+        </button>
+        <button class="btn btn-outline btn-sm no-print" id="btnResetAll" title="Сброс симулятора" data-i18n-title="resetBtn">
+          🔄 <span data-i18n="resetBtn">Сброс</span>
+        </button>
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kz">KZ</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Balanced Formula Banner -->
+  <div class="equation-bar">
+    <span data-i18n="equationLabel">Сбалансированное уравнение фотосинтеза:</span>
+    <span class="formula-badge">6CO₂ + 6H₂O + свет ➔ C₆H₁₂O₆ + 6O₂</span>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs-nav no-print">
+    <div class="tabs-container">
+      <button class="tab-btn active" data-tab="lab">
+        🌱 <span data-i18n="tabLab">Лаборатория</span>
+      </button>
+      <button class="tab-btn" data-tab="theory">
+        🔬 <span data-i18n="tabTheory">Как происходит фотосинтез</span>
+      </button>
+      <button class="tab-btn" data-tab="factors">
+        📈 <span data-i18n="tabFactors">Факторы и графики</span>
+      </button>
+      <button class="tab-btn" data-tab="experiments">
+        🧪 <span data-i18n="tabExperiments">Эксперименты</span>
+      </button>
+      <button class="tab-btn" data-tab="trainer">
+        🎯 <span data-i18n="tabTrainer">Тренажёр</span>
+      </button>
+      <button class="tab-btn" data-tab="quiz">
+        🏆 <span data-i18n="tabQuiz">Викторина</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- TAB 1: LABORATORY -->
+    <div id="tab-lab" class="tab-pane active">
+      
+      <!-- Limiting factor banner -->
+      <div class="limiting-factor-card" id="limitingCard">
+        <div class="limiting-icon" id="limitingIcon">⚠️</div>
+        <div class="limiting-content">
+          <h3 id="limitingTitle">Ограничивающий фактор: Интенсивность освещения</h3>
+          <p id="limitingDesc">Скорость фотосинтеза лимитирована недостатком световой энергии. Для синтеза молекул АТФ и НАДФ·Н в световой фазе требуется больше квантов света.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Interactive Scene -->
+        <div>
+          <div class="sim-scene-container" id="simScene">
+            <!-- Scene Floating Controls -->
+            <div class="scene-controls">
+              <div class="control-group">
+                <button class="btn btn-sm btn-outline" id="btnPlayPause">⏸️ <span data-i18n="pause">Пауза</span></button>
+                <button class="btn btn-sm btn-outline" id="btnDayNight">☀️ <span data-i18n="dayMode">День</span></button>
+              </div>
+              <div class="control-group">
+                <button class="btn btn-sm btn-outline" id="btnCopyData" title="Копировать показатели">📋 <span data-i18n="copyData">Копировать</span></button>
+              </div>
+            </div>
+
+            <canvas id="plantCanvas" class="sim-canvas"></canvas>
+          </div>
+
+          <!-- Live metrics -->
+          <div class="lab-metrics-bar">
+            <div class="metric-box highlight">
+              <div class="metric-label" data-i18n="rateLabel">Скорость фотосинтеза</div>
+              <div class="metric-value" id="valRate">72.4</div>
+              <div class="metric-sub" data-i18n="rateUnit">усл. ед.</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label" data-i18n="percentMaxLabel">От максимума</div>
+              <div class="metric-value" id="valPercent">72%</div>
+              <div class="metric-sub">max: 100%</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label" data-i18n="o2Label">Выделено O₂</div>
+              <div class="metric-value" id="valO2">148</div>
+              <div class="metric-sub" data-i18n="bubblesUnit">усл. пузырьков</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label" data-i18n="sugarLabel">Синтез сахара</div>
+              <div class="metric-value" id="valSugar">24.6</div>
+              <div class="metric-sub" data-i18n="sugarUnit">усл. мг глюкозы</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sliders Controls Panel -->
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="controlsTitle">⚙️ Регулируемые параметры среды</span>
+            <button class="btn btn-sm btn-outline" id="btnResetSliders" data-i18n="resetSliders">Сбросить</button>
+          </div>
+
+          <!-- 1. Light Slider -->
+          <div class="slider-item">
+            <div class="slider-header">
+              <span class="slider-title">☀️ <span data-i18n="sliderLight">Интенсивность света</span></span>
+              <span class="slider-value" id="numLight">80%</span>
+            </div>
+            <input type="range" min="0" max="100" value="80" class="slider-input" id="sliderLight">
+            <div class="slider-desc" data-i18n="sliderLightDesc">Энергия фотонов для фотолиза воды и синтеза АТФ в тилакоидах. При 0% фотосинтез прекращается.</div>
+          </div>
+
+          <!-- 2. CO2 Slider -->
+          <div class="slider-item">
+            <div class="slider-header">
+              <span class="slider-title">💨 <span data-i18n="sliderCo2">Концентрация CO₂</span></span>
+              <span class="slider-value" id="numCo2">400 ppm</span>
+            </div>
+            <input type="range" min="0" max="1000" step="10" value="400" class="slider-input" id="sliderCo2">
+            <div class="slider-desc" data-i18n="sliderCo2Desc">Углекислый газ поступает через устьица и является источником углерода для цикла Кальвина.</div>
+          </div>
+
+          <!-- 3. Temp Slider -->
+          <div class="slider-item">
+            <div class="slider-header">
+              <span class="slider-title">🌡️ <span data-i18n="sliderTemp">Температура воздуха</span></span>
+              <span class="slider-value" id="numTemp">25 °C</span>
+            </div>
+            <input type="range" min="0" max="50" step="1" value="25" class="slider-input" id="sliderTemp">
+            <div class="slider-desc" data-i18n="sliderTempDesc">Ферментативный оптимум ~25–30°C (фермент Рубиско). При температуре >42°C начинается тепловая денатурация.</div>
+          </div>
+
+          <!-- 4. Water Slider -->
+          <div class="slider-item">
+            <div class="slider-header">
+              <span class="slider-title">💧 <span data-i18n="sliderWater">Доступность воды</span></span>
+              <span class="slider-value" id="numWater">80%</span>
+            </div>
+            <input type="range" min="0" max="100" value="80" class="slider-input" id="sliderWater">
+            <div class="slider-desc" data-i18n="sliderWaterDesc">Вода участвует в фотолизе. При засухе устьица закрываются, резко снижая поступление CO₂.</div>
+          </div>
+
+          <!-- 5. Chlorophyll Slider -->
+          <div class="slider-item">
+            <div class="slider-header">
+              <span class="slider-title">🌿 <span data-i18n="sliderChl">Содержание хлорофилла</span></span>
+              <span class="slider-value" id="numChl">100%</span>
+            </div>
+            <input type="range" min="0" max="100" value="100" class="slider-input" id="sliderChl">
+            <div class="slider-desc" data-i18n="sliderChlDesc">Зелёный пигмент мембран тилакоидов. При хлорозе способность листа улавливать фотоны света снижается.</div>
+          </div>
+
+          <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+            <button class="btn btn-primary" id="btnRecordQuick" style="flex: 1;" data-i18n="recordResultBtn">📝 Записать в эксперименты</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: HOW PHOTOSYNTHESIS WORKS -->
+    <div id="tab-theory" class="tab-pane">
+      
+      <!-- Chloroplast section -->
+      <div class="chloroplast-box">
+        <h2 style="font-size: 1.3rem; margin-bottom: 0.5rem; text-align: center;" data-i18n="chloroHeader">Строение хлоропласта и фазы фотосинтеза</h2>
+        <p style="text-align: center; font-size: 0.88rem; color: #a7f3d0; margin-bottom: 1.25rem;" data-i18n="chloroSub">
+          Интерактивная карта органоида клетки растения: исследуйте световую фазу и цикл Кальвина
+        </p>
+
+        <div class="chloro-phase-btns">
+          <button class="phase-pill active" id="btnPhaseLight" data-i18n="phaseLightBtn">☀️ Световая фаза (тилакоиды)</button>
+          <button class="phase-pill" id="btnPhaseDark" data-i18n="phaseDarkBtn">🔄 Цикл Кальвина (строма)</button>
+          <button class="phase-pill" id="btnPhaseAll" data-i18n="phaseAllBtn">🔬 Полная схема хлоропласта</button>
+        </div>
+
+        <div class="chloroplast-canvas-wrap">
+          <canvas id="chloroCanvas" width="900" height="380" style="max-width: 100%; height: auto; display: block; margin: 0 auto;"></canvas>
+        </div>
+
+        <div class="phase-desc" id="phaseDescBox">
+          <!-- Dynamic text injected by JS -->
+        </div>
+      </div>
+
+      <!-- Chemical balance & Atoms -->
+      <div class="balance-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+          <h3 style="color: #064e3b; font-size: 1.15rem;" data-i18n="chemBalanceTitle">⚖️ Химическая основа и закон сохранения атомов</h3>
+          <button class="btn btn-sm btn-outline" id="btnToggleMolecules" data-i18n="toggleMolecules">Показать молекулярные схемы</button>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.35rem;" data-i18n="chemBalanceSub">
+          В фотосинтезе атомы углерода, водорода и кислорода перегруппировываются из неорганических веществ в органические. Кислород O₂ выделяется именно из молекул воды H₂O в результате фотолиза!
+        </p>
+
+        <div class="balance-grid">
+          <!-- Reactants -->
+          <div class="balance-side">
+            <h4 style="color: #0284c7; margin-bottom: 0.5rem;" data-i18n="reactantsTitle">Исходные вещества (Реагенты)</h4>
+            <div style="font-size: 1.1rem; font-weight: 700;">6 CO₂ + 6 H₂O + Свет</div>
+            <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">
+              • CO₂ — поглощается из воздуха через устьица<br>
+              • H₂O — поступает от корней по сосудам ксилемы
+            </div>
+            <div class="atom-counts">
+              <span class="atom-tag" style="background: #e2e8f0;">Углерод (C): 6</span>
+              <span class="atom-tag" style="background: #dbeafe;">Водород (H): 12</span>
+              <span class="atom-tag" style="background: #fee2e2;">Кислород (O): 18</span>
+            </div>
+          </div>
+
+          <div style="font-size: 1.8rem; text-align: center; color: var(--primary);">➔</div>
+
+          <!-- Products -->
+          <div class="balance-side">
+            <h4 style="color: #059669; margin-bottom: 0.5rem;" data-i18n="productsTitle">Конечные продукты</h4>
+            <div style="font-size: 1.1rem; font-weight: 700;">C₆H₁₂O₆ + 6 O₂</div>
+            <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">
+              • C₆H₁₂O₆ (Глюкоза) — строительный блок и запас крахмала<br>
+              • O₂ (Кислород) — побочный продукт фотолиза воды
+            </div>
+            <div class="atom-counts">
+              <span class="atom-tag" style="background: #e2e8f0;">Углерод (C): 6</span>
+              <span class="atom-tag" style="background: #dbeafe;">Водород (H): 12</span>
+              <span class="atom-tag" style="background: #fee2e2;">Кислород (O): 18</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="molecularView" style="display: none; margin-top: 1.25rem; background: white; padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+          <canvas id="moleculesCanvas" width="900" height="180" style="width: 100%; height: auto; display: block;"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TAB 3: FACTORS & ANALYSIS -->
+    <div id="tab-factors" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="chartsTitle">📊 Графики зависимости скорости фотосинтеза</span>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-sm btn-outline" id="btnExportChartPng" data-i18n="exportPng">📥 Экспорт графика в PNG</button>
+          </div>
+        </div>
+
+        <!-- Sub-tabs for graphs -->
+        <div class="charts-nav">
+          <button class="btn btn-sm btn-primary" id="btnGraphLight" data-graph="light" data-i18n="graphLightBtn">☀️ Зависимость от света</button>
+          <button class="btn btn-sm btn-outline" id="btnGraphCo2" data-graph="co2" data-i18n="graphCo2Btn">💨 Зависимость от CO₂</button>
+          <button class="btn btn-sm btn-outline" id="btnGraphTemp" data-graph="temp" data-i18n="graphTempBtn">🌡️ Зависимость от температуры</button>
+        </div>
+
+        <div class="chart-canvas-wrap">
+          <canvas id="analysisChartCanvas" class="chart-canvas"></canvas>
+        </div>
+
+        <div style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;" id="chartAnnotation">
+          <!-- Dynamic chart commentary -->
+        </div>
+      </div>
+
+      <!-- Liebig Law explanation card -->
+      <div class="card">
+        <div class="card-title">
+          <span>⚖️ <span data-i18n="liebigTitle">Закон лимитирующего фактора (Закон минимума Либиха)</span></span>
+        </div>
+        <p style="font-size: 0.9rem; line-height: 1.5; color: #334155;" data-i18n="liebigText">
+          Интенсивность фотосинтеза определяется тем фактором среды, который находится в наибольшем недостатке по отношению к оптимуму. Например, если в воздухе не хватает углекислого газа, увеличение освещённости не приведёт к росту скорости процесса, пока не будет восполнен дефицит CO₂.
+        </p>
+      </div>
+    </div>
+
+    <!-- TAB 4: EXPERIMENTS -->
+    <div id="tab-experiments" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>🚀 <span data-i18n="presetsTitle">Готовые экспериментальные сценарии</span></span>
+          <span style="font-size: 0.8rem; color: var(--text-muted);" data-i18n="presetsHint">Нажмите на карточку для мгновенной загрузки условий</span>
+        </div>
+
+        <div class="presets-grid" id="presetsGrid">
+          <!-- 10 scenarios injected by JS -->
+        </div>
+      </div>
+
+      <!-- Results Table -->
+      <div class="card">
+        <div class="card-title">
+          <span>📋 <span data-i18n="tableTitle">Журнал наблюдений и измерений</span></span>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button class="btn btn-sm btn-primary" id="btnRecordTable" data-i18n="recordBtn">➕ Записать текущий опыт</button>
+            <button class="btn btn-sm btn-outline" id="btnExportCsv" data-i18n="exportCsv">📁 Экспорт CSV</button>
+            <button class="btn btn-sm btn-outline" id="btnPrintSheet" data-i18n="printSheet">🖨️ Печать листа A4</button>
+            <button class="btn btn-sm btn-outline" id="btnClearTable" data-i18n="clearTable">🗑️ Очистить</button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="data-table" id="expTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-i18n="thCond">Условия опыта</th>
+                <th>Свет</th>
+                <th>CO₂</th>
+                <th>T, °C</th>
+                <th>H₂O</th>
+                <th>Хлорофилл</th>
+                <th data-i18n="thRate">Скорость (усл. ед.)</th>
+                <th data-i18n="thLimiting">Ограничивающий фактор</th>
+              </tr>
+            </thead>
+            <tbody id="expTableBody">
+              <!-- Rows added dynamically -->
+            </tbody>
+          </table>
+        </div>
+        <p id="tableEmptyNotice" style="text-align: center; color: var(--text-muted); font-size: 0.88rem; padding: 1rem;" data-i18n="emptyNotice">
+          Журнал пока пуст. Изменяйте параметры и нажимайте «Записать текущий опыт»!
+        </p>
+      </div>
+    </div>
+
+    <!-- TAB 5: TRAINER -->
+    <div id="tab-trainer" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>🎯 <span data-i18n="trainerHeader">Интерактивный биологический тренажёр</span></span>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-sm btn-outline active-tier" id="btnTier1" data-tier="1" data-i18n="tier1">Уровень 1: Базовый</button>
+            <button class="btn btn-sm btn-outline" id="btnTier2" data-tier="2" data-i18n="tier2">Уровень 2: Средний</button>
+            <button class="btn btn-sm btn-outline" id="btnTier3" data-tier="3" data-i18n="tier3">Уровень 3: Продвинутый</button>
+          </div>
+        </div>
+
+        <div id="trainerTasksContainer">
+          <!-- Trainer tasks injected by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: QUIZ -->
+    <div id="tab-quiz" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>🏆 <span data-i18n="quizHeader">Итоговая викторина по теме «Фотосинтез»</span></span>
+          <div style="font-size: 0.9rem; font-weight: 700; color: var(--primary);" id="quizScoreBadge">
+            Счёт: <span id="quizScore">0</span> / <span id="quizTotal">15</span>
+          </div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;" data-i18n="quizSub">
+          Ответьте на 15 научных вопросов. Проверка осуществляется мгновенно с подробным биологическим объяснением.
+        </p>
+
+        <div id="quizContainer">
+          <!-- 15 quiz items injected by JS -->
+        </div>
+
+        <div style="text-align: center; margin-top: 1.5rem;">
+          <button class="btn btn-primary" id="btnRestartQuiz" data-i18n="restartQuiz">🔄 Пройти викторину заново</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Симулятор фотосинтеза»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT LOGIC -->
+  <script>
+    // --- LOCALIZATION DICTIONARY (RU / KZ / EN) ---
+    const I18N = {
+      ru: {
+        appTitle: "Симулятор фотосинтеза",
+        appSubtitle: "Интерактивная учебная лаборатория биологии для 7–11 классов",
+        equationLabel: "Сбалансированное уравнение фотосинтеза:",
+        tabLab: "Лаборатория",
+        tabTheory: "Как происходит фотосинтез",
+        tabFactors: "Факторы и графики",
+        tabExperiments: "Эксперименты",
+        tabTrainer: "Тренажёр",
+        tabQuiz: "Викторина",
+        pause: "Пауза",
+        resume: "Старт",
+        dayMode: "День",
+        nightMode: "Ночь",
+        copyData: "Копировать",
+        rateLabel: "Скорость фотосинтеза",
+        rateUnit: "усл. ед.",
+        percentMaxLabel: "От максимума",
+        o2Label: "Выделено O₂",
+        bubblesUnit: "усл. пузырьков",
+        sugarLabel: "Синтез сахара",
+        sugarUnit: "усл. мг глюкозы",
+        controlsTitle: "⚙️ Регулируемые параметры среды",
+        resetSliders: "Сбросить",
+        sliderLight: "Интенсивность света",
+        sliderLightDesc: "Энергия фотонов для фотолиза воды и синтеза АТФ в тилакоидах. При 0% фотосинтез прекращается.",
+        sliderCo2: "Концентрация CO₂",
+        sliderCo2Desc: "Углекислый газ поступает через устьица и является источником углерода для цикла Кальвина.",
+        sliderTemp: "Температура воздуха",
+        sliderTempDesc: "Ферментативный оптимум ~25–30°C (фермент Рубиско). При температуре >42°C начинается тепловая денатурация.",
+        sliderWater: "Доступность воды",
+        sliderWaterDesc: "Вода участвует в фотолизе. При засухе устьица закрываются, резко снижая поступление CO₂.",
+        sliderChl: "Содержание хлорофилла",
+        sliderChlDesc: "Зелёный пигмент мембран тилакоидов. При хлорозе способность листа улавливать фотоны света снижается.",
+        recordResultBtn: "📝 Записать в эксперименты",
+        chloroHeader: "Строение хлоропласта и фазы фотосинтеза",
+        chloroSub: "Интерактивная карта органоида клетки растения: исследуйте световую фазу и цикл Кальвина",
+        phaseLightBtn: "☀️ Световая фаза (тилакоиды)",
+        phaseDarkBtn: "🔄 Цикл Кальвина (строма)",
+        phaseAllBtn: "🔬 Полная схема хлоропласта",
+        chemBalanceTitle: "⚖️ Химическая основа и закон сохранения атомов",
+        chemBalanceSub: "В фотосинтезе атомы углерода, водорода и кислорода перегруппировываются из неорганических веществ в органические. Кислород O₂ выделяется именно из молекул воды H₂O в результате фотолиза!",
+        toggleMolecules: "Показать молекулярные схемы",
+        reactantsTitle: "Исходные вещества (Реагенты)",
+        productsTitle: "Конечные продукты",
+        chartsTitle: "📊 Графики зависимости скорости фотосинтеза",
+        exportPng: "📥 Экспорт графика в PNG",
+        graphLightBtn: "☀️ Зависимость от света",
+        graphCo2Btn: "💨 Зависимость от CO₂",
+        graphTempBtn: "🌡️ Зависимость от температуры",
+        liebigTitle: "Закон лимитирующего фактора (Закон минимума Либиха)",
+        liebigText: "Интенсивность фотосинтеза определяется тем фактором среды, который находится в наибольшем недостатке по отношению к оптимуму. Например, если в воздухе не хватает углекислого газа, увеличение освещённости не приведёт к росту скорости процесса, пока не будет восполнен дефицит CO₂.",
+        presetsTitle: "🚀 Готовые экспериментальные сценарии",
+        presetsHint: "Нажмите на карточку для мгновенной загрузки условий",
+        tableTitle: "📋 Журнал наблюдений и измерений",
+        recordBtn: "➕ Записать текущий опыт",
+        exportCsv: "📁 Экспорт CSV",
+        printSheet: "🖨️ Печать листа A4",
+        clearTable: "🗑️ Очистить",
+        thCond: "Условия опыта",
+        thRate: "Скорость (усл. ед.)",
+        thLimiting: "Ограничивающий фактор",
+        emptyNotice: "Журнал пока пуст. Изменяйте параметры и нажимайте «Записать текущий опыт»!",
+        trainerHeader: "Интерактивный биологический тренажёр",
+        tier1: "Уровень 1: Базовый",
+        tier2: "Уровень 2: Средний",
+        tier3: "Уровень 3: Продвинутый",
+        quizHeader: "🏆 Итоговая викторина по теме «Фотосинтез»",
+        quizSub: "Ответьте на 15 научных вопросов. Проверка осуществляется мгновенно с подробным биологическим объяснением.",
+        restartQuiz: "🔄 Пройти викторину заново",
+        footerDisclaimer: "Математическая учебная модель. Предназначено для демонстрации базовых кинетических закономерностей школьного курса биологии.",
+        randomExpBtn: "🎲 Случайный опыт",
+        resetBtn: "🔄 Сброс"
+      },
+      kz: {
+        appTitle: "Фотосинтез симуляторы",
+        appSubtitle: "7–11 сыныптарға арналған интерактивті биология зертханасы",
+        equationLabel: "Фотосинтездің теңестірілген теңдеуі:",
+        tabLab: "Зертхана",
+        tabTheory: "Фотосинтез қалай жүреді",
+        tabFactors: "Факторлар мен графиктер",
+        tabExperiments: "Тәжірибелер",
+        tabTrainer: "Жаттықтырғыш",
+        tabQuiz: "Викторина",
+        pause: "Кідірту",
+        resume: "Бастау",
+        dayMode: "Күндіз",
+        nightMode: "Түн",
+        copyData: "Көшіру",
+        rateLabel: "Фотосинтез жылдамдығы",
+        rateUnit: "шартты бірлік",
+        percentMaxLabel: "Максимумнан үлес",
+        o2Label: "Бөлінген O₂",
+        bubblesUnit: "шартты көпіршік",
+        sugarLabel: "Қант түзілуі",
+        sugarUnit: "мг глюкоза",
+        controlsTitle: "⚙️ Ортаның реттелетін параметрлері",
+        resetSliders: "Қалпына келтіру",
+        sliderLight: "Жарық қарқындылығы",
+        sliderLightDesc: "Судың фотолизі және тилакоидтарда АТФ түзілуі үшін қажет фотондар энергиясы. 0% кезінде үдеріс тоқтайды.",
+        sliderCo2: "CO₂ концентрациясы",
+        sliderCo2Desc: "Көмірқышқыл газы лептесіктер арқылы енеді және Кальвин циклі үшін көміртектің негізгі көзі болып табылады.",
+        sliderTemp: "Ауа температурасы",
+        sliderTempDesc: "Ферменттік оптимум ~25–30°C (Рубиско ферменті). >42°C кезінде ферменттердің денатурациясы басталады.",
+        sliderWater: "Судың қолжетімділігі",
+        sliderWaterDesc: "Су фотолизге қатысады. Құрғақшылық кезінде лептесіктер жабылып, CO₂ келуін күрт азайтады.",
+        sliderChl: "Хлорофилл мөлшері",
+        sliderChlDesc: "Тилакоид жарғақшасының жасыл пигменті. Хлороз кезінде жарық фотондарын сіңіру қабілеті төмендейді.",
+        recordResultBtn: "📝 Тәжірибелерге жазу",
+        chloroHeader: "Хлоропласт құрылысы және фотосинтез фазалары",
+        chloroSub: "Өсімдік жасушасы органоидының интерактивті картасы: жарық фазасы мен Кальвин циклін зерттеңіз",
+        phaseLightBtn: "☀️ Жарық фазасы (тилакоидтар)",
+        phaseDarkBtn: "🔄 Кальвин циклі (строма)",
+        phaseAllBtn: "🔬 Хлоропласттың толық сұлбасы",
+        chemBalanceTitle: "⚖️ Химиялық негізі және атомдардың сақталу заңы",
+        chemBalanceSub: "Фотосинтез кезінде көміртек, сутек және оттек атомдары органикалық затқа қайта құрылады. O₂ газы дәл судың (H₂O) фотолизінен түзіледі!",
+        toggleMolecules: "Молекулалар сызбасын көрсету",
+        reactantsTitle: "Бастапқы заттар (Реагенттер)",
+        productsTitle: "Соңғы өнімдер",
+        chartsTitle: "📊 Фотосинтез жылдамдығының тәуелділік графиктері",
+        exportPng: "📥 Графикті PNG етіп жүктеу",
+        graphLightBtn: "☀️ Жарыққа тәуелділік",
+        graphCo2Btn: "💨 CO₂-ге тәуелділік",
+        graphTempBtn: "🌡️ Температураға тәуелділік",
+        liebigTitle: "Шектеуші фактор заңы (Либихтің минимум заңы)",
+        liebigText: "Фотосинтез қарқындылығы оңтайлы мәнге қатысты ең аз мөлшерде тұрған шектеуші фактормен анықталады. Егер көмірқышқыл газы жетіспесе, жарықты қанша арттырса да үдеріс жылдамдығы өспейді.",
+        presetsTitle: "🚀 Дайын тәжірибелік сценарийлер",
+        presetsHint: "Шарттарды бірден жүктеу үшін карточканы басыңыз",
+        tableTitle: "📋 Бақылаулар мен өлшеулер журналы",
+        recordBtn: "➕ Ағымдағы тәжірибені жазу",
+        exportCsv: "📁 CSV экспорт",
+        printSheet: "🖨️ A4 парағын басып шығару",
+        clearTable: "🗑️ Тазалау",
+        thCond: "Тәжірибе шарты",
+        thRate: "Жылдамдық (шартты бірлік)",
+        thLimiting: "Шектеуші фактор",
+        emptyNotice: "Журнал әзірге бос. Параметрлерді өзгертіп, «Ағымдағы тәжірибені жазу» түймесін басыңыз!",
+        trainerHeader: "Интерактивті биологиялық жаттықтырғыш",
+        tier1: "1-деңгей: Базалық",
+        tier2: "2-деңгей: Орташа",
+        tier3: "3-деңгей: Күрделі",
+        quizHeader: "🏆 «Фотосинтез» тақырыбы бойынша қорытынды тест",
+        quizSub: "15 ғылыми сұраққа жауап беріңіз. Әр жауап толық биологиялық түсіндірмемен беріледі.",
+        restartQuiz: "🔄 Викторинаны қайта бастау",
+        footerDisclaimer: "Математикалық оқу үлгісі. Мектеп биология курсының кинетикалық заңдылықтарын көрнекі көрсетуге арналған.",
+        randomExpBtn: "🎲 Кездейсоқ тәжірибе",
+        resetBtn: "🔄 Қалпына келтіру"
+      },
+      en: {
+        appTitle: "Photosynthesis Simulator",
+        appSubtitle: "Interactive Biology Laboratory for Grades 7–11",
+        equationLabel: "Balanced photosynthesis equation:",
+        tabLab: "Laboratory",
+        tabTheory: "How Photosynthesis Works",
+        tabFactors: "Factors & Graphs",
+        tabExperiments: "Experiments",
+        tabTrainer: "Trainer",
+        tabQuiz: "Quiz",
+        pause: "Pause",
+        resume: "Resume",
+        dayMode: "Day",
+        nightMode: "Night",
+        copyData: "Copy",
+        rateLabel: "Photosynthetic Rate",
+        rateUnit: "rel. units",
+        percentMaxLabel: "% of Maximum",
+        o2Label: "O₂ Released",
+        bubblesUnit: "rel. bubbles",
+        sugarLabel: "Sugar Produced",
+        sugarUnit: "rel. mg glucose",
+        controlsTitle: "⚙️ Environmental Controls",
+        resetSliders: "Reset",
+        sliderLight: "Light Intensity",
+        sliderLightDesc: "Photon energy for photolysis of water and ATP synthesis in thylakoids. At 0%, process ceases.",
+        sliderCo2: "CO₂ Concentration",
+        sliderCo2Desc: "Carbon dioxide enters through stomata and serves as the carbon source for the Calvin Cycle.",
+        sliderTemp: "Air Temperature",
+        sliderTempDesc: "Enzymatic optimum ~25–30°C (RuBisCO enzyme). At >42°C thermal denaturation occurs.",
+        sliderWater: "Water Availability",
+        sliderWaterDesc: "Water participates in photolysis. During drought, stomata close, drastically reducing CO₂ intake.",
+        sliderChl: "Chlorophyll Content",
+        sliderChlDesc: "Green pigment in thylakoid membranes. Chlorosis reduces photon absorption capacity.",
+        recordResultBtn: "📝 Record to Experiments",
+        chloroHeader: "Chloroplast Anatomy & Photosynthetic Stages",
+        chloroSub: "Interactive map of plant cell organelle: explore Light Reactions and the Calvin Cycle",
+        phaseLightBtn: "☀️ Light Reactions (Thylakoids)",
+        phaseDarkBtn: "🔄 Calvin Cycle (Stroma)",
+        phaseAllBtn: "🔬 Full Chloroplast Diagram",
+        chemBalanceTitle: "⚖️ Chemical Basis & Conservation of Atoms",
+        chemBalanceSub: "During photosynthesis, atoms of carbon, hydrogen, and oxygen are rearranged from inorganic to organic substances. Molecular oxygen (O₂) originates from water (H₂O) photolysis!",
+        toggleMolecules: "Show Molecular Structures",
+        reactantsTitle: "Reactants",
+        productsTitle: "Products",
+        chartsTitle: "📊 Photosynthetic Rate Dependency Curves",
+        exportPng: "📥 Export Chart to PNG",
+        graphLightBtn: "☀️ Light Curve",
+        graphCo2Btn: "💨 CO₂ Curve",
+        graphTempBtn: "🌡️ Temperature Curve",
+        liebigTitle: "Law of the Limiting Factor (Liebig's Minimum)",
+        liebigText: "The photosynthetic rate is controlled by the factor that is nearest to its minimum. If CO₂ is deficient, increasing light intensity will not elevate the rate until the CO₂ deficit is addressed.",
+        presetsTitle: "🚀 Predefined Experimental Scenarios",
+        presetsHint: "Click any scenario card to instantly load parameters",
+        tableTitle: "📋 Observation & Measurement Log",
+        recordBtn: "➕ Record Current Trial",
+        exportCsv: "📁 Export CSV",
+        printSheet: "🖨️ Print A4 Sheet",
+        clearTable: "🗑️ Clear",
+        thCond: "Conditions",
+        thRate: "Rate (rel. units)",
+        thLimiting: "Limiting Factor",
+        emptyNotice: "Log is currently empty. Adjust sliders and click 'Record Current Trial'!",
+        trainerHeader: "Interactive Biology Trainer",
+        tier1: "Tier 1: Basic",
+        tier2: "Tier 2: Intermediate",
+        tier3: "Tier 3: Advanced",
+        quizHeader: "🏆 Comprehensive Photosynthesis Quiz",
+        quizSub: "Answer 15 scientific questions with immediate verification and pedagogical explanations.",
+        restartQuiz: "🔄 Retake Quiz",
+        footerDisclaimer: "Educational mathematical model. Designed for conceptual exploration of secondary school biology.",
+        randomExpBtn: "🎲 Random Trial",
+        resetBtn: "🔄 Reset"
+      }
+    };
+
+    // --- APPLICATION STATE ---
+    const STATE = {
+      lang: 'ru',
+      activeTab: 'lab',
+      isPlaying: true,
+      isDay: true,
+      params: {
+        light: 80,
+        co2: 400,
+        temp: 25,
+        water: 80,
+        chlorophyll: 100
+      },
+      currentRate: 0,
+      totalO2: 120,
+      totalSugar: 20,
+      limitingKey: 'light',
+      selectedGraph: 'light',
+      selectedPhase: 'light',
+      showMolecules: false,
+      experiments: [],
+      particles: [],
+      bubbles: [],
+      quizAnswers: {},
+      quizScore: 0
+    };
+
+    // --- MATHEMATICAL MODEL CALCULATION ---
+    function calculatePhotosynthesis(params) {
+      const { light, co2, temp, water, chlorophyll } = params;
+
+      // Light factor with saturation
+      if (light <= 0 || chlorophyll <= 0) {
+        return { rate: 0, limiting: 'light', factors: { fL: 0, fC: 0, fW: 0, fT: 0 } };
+      }
+      const kL = 25;
+      const fL_raw = (light / (light + kL)) * ((100 + kL) / 100);
+      const fL = Math.max(0, Math.min(1, fL_raw * (chlorophyll / 100)));
+
+      // CO2 factor with saturation (0 - 1000 ppm)
+      if (co2 <= 0) {
+        return { rate: 0, limiting: 'co2', factors: { fL, fC: 0, fW: 0, fT: 0 } };
+      }
+      const kC = 200;
+      const fC_raw = (co2 / (co2 + kC)) * ((1000 + kC) / 1000);
+      const fC = Math.max(0, Math.min(1, fC_raw));
+
+      // Water factor
+      if (water <= 0) {
+        return { rate: 0, limiting: 'water', factors: { fL, fC, fW: 0, fT: 0 } };
+      }
+      const kW = 18;
+      const fW_raw = (water / (water + kW)) * ((100 + kW) / 100);
+      const fW = Math.max(0, Math.min(1, fW_raw));
+
+      // Temperature enzymatic bell-curve
+      let fT = 0;
+      if (temp > 0 && temp < 48) {
+        if (temp <= 28) {
+          fT = Math.exp(-Math.pow(temp - 28, 2) / (2 * 11 * 11));
+        } else {
+          fT = Math.exp(-Math.pow(temp - 28, 2) / (2 * 7 * 7));
+        }
+      }
+      fT = Math.max(0, Math.min(1, fT));
+
+      if (fT <= 0.001) {
+        return { rate: 0, limiting: 'temp', factors: { fL, fC, fW, fT: 0 } };
+      }
+
+      // Substrate by Liebig Law
+      const substrate = Math.min(fL, fC, fW);
+      const rate = Math.round(100 * substrate * fT * 10) / 10;
+
+      // Limiting factor determination
+      const list = [
+        { key: 'light', val: fL },
+        { key: 'co2', val: fC },
+        { key: 'water', val: fW },
+        { key: 'temp', val: fT }
+      ];
+      if (chlorophyll < 40 && fL < fC && fL < fW) {
+        list[0].key = 'chlorophyll';
+      }
+      list.sort((a, b) => a.val - b.val);
+
+      return {
+        rate: Math.max(0, Math.min(100, rate)),
+        limiting: list[0].key,
+        factors: { fL, fC, fW, fT }
+      };
+    }
+
+    // --- 10 PRESET EXPERIMENTS ---
+    const PRESETS = [
+      {
+        id: 'ideal',
+        icon: '🌟',
+        title: { ru: 'Идеальные условия', kz: 'Оңтайлы жағдайлар', en: 'Optimal Conditions' },
+        desc: { ru: 'Высокий свет, достаток CO₂ и воды, температура 26°C. Максимальный фотосинтез.', kz: 'Жоғары жарық, жеткілікті CO₂ мен су, 26°C. Максималды фотосинтез.', en: 'High light, abundant CO₂ & water, 26°C. Peak photosynthesis.' },
+        params: { light: 85, co2: 700, temp: 26, water: 90, chlorophyll: 100 }
+      },
+      {
+        id: 'darkness',
+        icon: '🌑',
+        title: { ru: 'Полная темнота', kz: 'Толық қараңғылық', en: 'Total Darkness' },
+        desc: { ru: 'Интенсивность света 0%. Световая фаза не идёт, скорость фотосинтеза равна 0.', kz: 'Жарық қарқындылығы 0%. Жарық фазасы жүрмейді, жылдамдық 0.', en: 'Light intensity 0%. Light reactions cease, photosynthetic rate is 0.' },
+        params: { light: 0, co2: 400, temp: 22, water: 80, chlorophyll: 100 }
+      },
+      {
+        id: 'low_co2',
+        icon: '💨',
+        title: { ru: 'Недостаток CO₂', kz: 'CO₂ тапшылығы', en: 'Low CO₂ Concentration' },
+        desc: { ru: 'Концентрация всего 60 ppm. Скорость лимитирована дефицитом углерода для цикла Кальвина.', kz: 'Тек 60 ppm. Жылдамдық көміртектің тапшылығымен шектелген.', en: 'Only 60 ppm. Rate strictly limited by carbon starvation in Calvin cycle.' },
+        params: { light: 80, co2: 60, temp: 25, water: 85, chlorophyll: 100 }
+      },
+      {
+        id: 'drought',
+        icon: '🌵',
+        title: { ru: 'Засуха', kz: 'Құрғақшылық', en: 'Severe Drought' },
+        desc: { ru: 'Доступность воды 8%. Устьица закрываются, резко тормозится фотолиз и приток газов.', kz: 'Су қолжетімділігі 8%. Лептесіктер жабылып, фотолиз баяулайды.', en: 'Water availability 8%. Stomata close, severely hindering photolysis.' },
+        params: { light: 80, co2: 400, temp: 28, water: 8, chlorophyll: 100 }
+      },
+      {
+        id: 'cold',
+        icon: '❄️',
+        title: { ru: 'Низкая температура', kz: 'Төмен температура', en: 'Cold Temperature' },
+        desc: { ru: 'Температура 5°C. Резко снижается кинетическая активность ферментов Рубиско.', kz: 'Температура 5°C. Рубиско ферменттерінің белсенділігі төмендейді.', en: 'Temperature 5°C. Enzymatic activity of RuBisCO drops drastically.' },
+        params: { light: 75, co2: 400, temp: 5, water: 80, chlorophyll: 100 }
+      },
+      {
+        id: 'overheating',
+        icon: '🔥',
+        title: { ru: 'Перегрев растения', kz: 'Өсімдіктің қызып кетуі', en: 'Thermal Overheating' },
+        desc: { ru: 'Температура 45°C. Тепловая денатурация белков-ферментов стромы хлоропласта.', kz: 'Температура 45°C. Хлоропласт стромасы ферменттерінің денатурациясы.', en: 'Temperature 45°C. Thermal denaturation of stroma enzymes.' },
+        params: { light: 85, co2: 450, temp: 45, water: 75, chlorophyll: 100 }
+      },
+      {
+        id: 'low_chlorophyll',
+        icon: '🍂',
+        title: { ru: 'Недостаток хлорофилла', kz: 'Хлорофилл жеткіліксіздігі', en: 'Chlorosis (Low Pigment)' },
+        desc: { ru: 'Хлорофилл 15% (хлороз листьев). Снижена способность поглощать фотоны света.', kz: 'Хлорофилл 15% (хлороз). Жарық кванттарын жұту қабілеті азаяды.', en: 'Chlorophyll 15%. Reduced capacity to capture incoming photons.' },
+        params: { light: 80, co2: 400, temp: 25, water: 80, chlorophyll: 15 }
+      },
+      {
+        id: 'sunny_day',
+        icon: '☀️',
+        title: { ru: 'Яркий солнечный день', kz: 'Ашық шуақты күн', en: 'Bright Sunny Day' },
+        desc: { ru: 'Свет 95%, CO₂ 400 ppm (атмосферный уровень). Свет выходит на плато насыщения.', kz: 'Жарық 95%, CO₂ 400 ppm. Жарық қанығу деңгейіне жетеді.', en: 'Light 95%, atmospheric CO₂ 400 ppm. Light saturation plateau reached.' },
+        params: { light: 95, co2: 400, temp: 26, water: 85, chlorophyll: 100 }
+      },
+      {
+        id: 'greenhouse_co2',
+        icon: '🏡',
+        title: { ru: 'Теплица с подкормкой CO₂', kz: 'Жылыжайдағы CO₂ тыңайтқышы', en: 'CO₂-Enriched Greenhouse' },
+        desc: { ru: 'Повышенный уровень CO₂ (900 ppm) ускоряет темновую фазу и общий фотосинтез.', kz: 'Жоғары CO₂ (900 ppm) қараңғы фазаны және жалпы фотосинтезді жеделдетеді.', en: 'Elevated CO₂ (900 ppm) accelerates carbon fixation in greenhouses.' },
+        params: { light: 85, co2: 900, temp: 27, water: 90, chlorophyll: 100 }
+      },
+      {
+        id: 'custom_lab',
+        icon: '🔬',
+        title: { ru: 'Свободный эксперимент', kz: 'Еркін тәжірибе', en: 'Custom Laboratory Trial' },
+        desc: { ru: 'Настройте любые собственные комбинации факторов для независимого исследования.', kz: 'Тәуелсіз зерттеу үшін кез келген факторлар комбинациясын таңдаңыз.', en: 'Set any custom factor combination for independent research.' },
+        params: { light: 60, co2: 350, temp: 22, water: 70, chlorophyll: 90 }
+      }
+    ];
+
+    // --- LIMITING FACTOR EXPLANATIONS ---
+    const LIMITING_INFO = {
+      light: {
+        icon: '☀️',
+        title: { ru: 'Ограничивающий фактор: Интенсивность света', kz: 'Шектеуші фактор: Жарық қарқындылығы', en: 'Limiting Factor: Light Intensity' },
+        desc: {
+          ru: 'Недостаточно квантов света для фотолиза воды и синтеза достаточного количества АТФ и НАДФ·Н на тилакоидах.',
+          kz: 'Су фотолизі және тилакоидтарда АТФ пен НАДФ·Н молекулаларын синтездеу үшін жарық кванттары жеткіліксіз.',
+          en: 'Insufficient photon flux for photolysis of water and generation of ATP & NADPH on thylakoids.'
+        }
+      },
+      co2: {
+        icon: '💨',
+        title: { ru: 'Ограничивающий фактор: Концентрация CO₂', kz: 'Шектеуші фактор: CO₂ концентрациясы', en: 'Limiting Factor: Carbon Dioxide' },
+        desc: {
+          ru: 'Концентрация углекислого газа слишком мала. Фермент Рубиско в строме не насыщен субстратом для карбоксилирования в цикле Кальвина.',
+          kz: 'Көмірқышқыл газы тым аз. Стромадағы Рубиско ферменті Кальвин циклінде көміртекті бекіту үшін субстратпен толық қамтылмаған.',
+          en: 'CO₂ concentration is limiting. RuBisCO in the stroma is substrate-undersaturated during carbon fixation.'
+        }
+      },
+      water: {
+        icon: '💧',
+        title: { ru: 'Ограничивающий фактор: Доступность воды', kz: 'Шектеуші фактор: Су қолжетімділігі', en: 'Limiting Factor: Water Availability' },
+        desc: {
+          ru: 'При дефиците влаги устьица закрываются для предотвращения иссушения, что резко блокирует доступ CO₂ и снижает гидролиз.',
+          kz: 'Ылғал тапшы болғанда лептесіктер жабылып, жапыраққа CO₂ келуін бөгейді және фотолиз бәсеңдейді.',
+          en: 'Water stress causes stomatal closure to prevent desiccation, heavily restricting CO₂ influx.'
+        }
+      },
+      temp: {
+        icon: '🌡️',
+        title: { ru: 'Ограничивающий фактор: Температура', kz: 'Шектеуші фактор: Температура', en: 'Limiting Factor: Temperature' },
+        desc: {
+          ru: 'Температура неоптимальна: при низкой температуре молекулы ферментов малоподвижны, а при перегреве (>40°C) происходит их денатурация.',
+          kz: 'Температура оңтайлы емес: суықта ферменттер белсенділігі төмен, ал қызып кеткенде (>40°C) денатурация басталады.',
+          en: 'Suboptimal temperature: low temp reduces enzyme collision frequency; high temp (>40°C) denatures proteins.'
+        }
+      },
+      chlorophyll: {
+        icon: '🌿',
+        title: { ru: 'Ограничивающий фактор: Содержание хлорофилла', kz: 'Шектеуші фактор: Хлорофилл мөлшері', en: 'Limiting Factor: Chlorophyll Content' },
+        desc: {
+          ru: 'Дефицит пигмента хлорофилла снижает светоосаждающую способность антенных комплексов фотосистем II и I.',
+          kz: 'Хлорофилл жетіспеушілігі жарық жинақтаушы кешендердің фотондарды сіңіру қабілетін күрт кемітеді.',
+          en: 'Chlorophyll deficiency impairs the light-harvesting complexes of photosystems II and I.'
+        }
+      }
+    };
+
+    // --- CHLOROPLAST THEORY DETAILS ---
+    const CHLORO_THEORY = {
+      light: {
+        title: { ru: 'Световая фаза фотосинтеза', kz: 'Фотосинтездің жарық фазасы', en: 'Light-Dependent Reactions' },
+        desc: {
+          ru: '<strong>Локализация:</strong> мембраны тилакоидов хлоропласта.<br>' +
+              '<strong>Процессы:</strong> Поглощение фотонов хлорофиллом, фотолиз воды (2H₂O → 4H⁺ + 4e⁻ + O₂↑).<br>' +
+              '<strong>Результат:</strong> Выделяется свободный кислород O₂ (из молекул воды!), синтезируются богатые энергией молекулы АТФ и восстановитель НАДФ·Н, направляемые в строму.',
+          kz: '<strong>Орны:</strong> хлоропласттың тилакоид жарғақшалары.<br>' +
+              '<strong>Үдерістер:</strong> Хлорофиллдің жарық фотондарын жұтуы, судың фотолизі (2H₂O → 4H⁺ + 4e⁻ + O₂↑).<br>' +
+              '<strong>Нәтижесі:</strong> Бос оттек O₂ бөлінеді (дәл судан!), энергияға бай АТФ және НАДФ·Н түзіліп, стромаға жіберіледі.',
+          en: '<strong>Site:</strong> Thylakoid membranes.<br>' +
+              '<strong>Key events:</strong> Photon absorption by chlorophyll, photolysis of water (2H₂O → 4H⁺ + 4e⁻ + O₂↑).<br>' +
+              '<strong>Products:</strong> Free molecular oxygen O₂ is released (from water!), ATP and NADPH are synthesized to fuel the stroma.'
+        }
+      },
+      dark: {
+        title: { ru: 'Цикл Кальвина (фиксация углерода)', kz: 'Кальвин циклі (көміртекті бекіту)', en: 'Calvin Cycle (Carbon Fixation)' },
+        desc: {
+          ru: '<strong>Локализация:</strong> строма хлоропласта.<br>' +
+              '<strong>Процессы:</strong> Фермент Рубиско связывает CO₂ из воздуха. Используя энергию АТФ и НАДФ·Н из световой фазы, углерод восстанавливается в триозофосфаты и глюкозу.<br>' +
+              '<em>Важно:</em> цикл не поглощает свет напрямую, но строго зависит от дневных продуктов световой фазы (АТФ и НАДФ·Н)!',
+          kz: '<strong>Орны:</strong> хлоропласт стромасы.<br>' +
+              '<strong>Үдерістер:</strong> Рубиско ферменті ауадан келген CO₂ газын байланыстырады. Жарық фазасынан келген АТФ және НАДФ·Н есебінен көмірсулар түзіледі.<br>' +
+              '<em>Маңызды:</em> бұл фаза жарықты тікелей пайдаланбайды, бірақ жарық фазасының өнімдеріне толықтай тәуелді!',
+          en: '<strong>Site:</strong> Chloroplast stroma.<br>' +
+              '<strong>Key events:</strong> RuBisCO fixes atmospheric CO₂. Powered by ATP and NADPH from light reactions, carbon is converted into triose phosphates and glucose.<br>' +
+              '<em>Scientific note:</em> Does not directly consume photons, but strictly depends on ATP/NADPH generated during light reactions.'
+        }
+      },
+      all: {
+        title: { ru: 'Строение хлоропласта', kz: 'Хлоропласттың құрылысы', en: 'Chloroplast Ultrastructure' },
+        desc: {
+          ru: 'Хлоропласт — двумембранный органоид. Внутренняя полость заполнена стромой, в которой расположены стопки тилакоидов — <strong>граны</strong>. Мембраны тилакоидов содержат светособирающие комплексы хлорофилла. Координация тилакоидов и стромы обеспечивает полный цикл фотосинтеза.',
+          kz: 'Хлоропласт — қос жарғақшалы органоид. Ішкі кеңістігі стромамен толтырылған, онда тилакоидтар бағаналары — <strong>граналар</strong> орналасқан. Тилакоид жарғақшалары мен строманың үйлесімді жұмысы толық фотосинтезді қамтамасыз етеді.',
+          en: 'A double-membrane organelle. The inner fluid is the stroma, housing stacks of thylakoid discs termed <strong>grana</strong>. Synchronized operation of thylakoids and stroma drives the complete photosynthetic pathway.'
+        }
+      }
+    };
+
+    // --- TRAINER TASKS (3 TIERS, 12 TASKS) ---
+    const TRAINER_TASKS = [
+      // Tier 1
+      {
+        tier: 1,
+        id: 't1_1',
+        type: 'choice',
+        title: { ru: 'Задание 1: Исходные вещества', kz: '1-тапсырма: Бастапқы заттар', en: 'Task 1: Essential Reactants' },
+        q: {
+          ru: 'Какие неорганические вещества непосредственно поглощаются растением для процесса фотосинтеза?',
+          kz: 'Фотосинтез үдерісі үшін өсімдік тікелей қандай бейорганикалық заттарды сіңіреді?',
+          en: 'Which inorganic substances are directly absorbed by the plant for photosynthesis?'
+        },
+        options: [
+          { text: { ru: 'CO₂ (углекислый газ) и H₂O (вода)', kz: 'CO₂ (көмірқышқыл газы) және H₂O (су)', en: 'CO₂ (carbon dioxide) and H₂O (water)' }, correct: true },
+          { text: { ru: 'O₂ (кислород) и глюкоза', kz: 'O₂ (оттек) және глюкоза', en: 'O₂ (oxygen) and glucose' }, correct: false },
+          { text: { ru: 'Азот и аммиак', kz: 'Азот және аммиак', en: 'Nitrogen and ammonia' }, correct: false },
+          { text: { ru: 'Угарный газ и метан', kz: 'Иіс газы және метан', en: 'Carbon monoxide and methane' }, correct: false }
+        ],
+        explanation: {
+          ru: 'Правильно! Фотосинтез использует углекислый газ (источник C) и воду (донор электронов и H).',
+          kz: 'Дұрыс! Фотосинтезде көмірқышқыл газы мен су қолданылады.',
+          en: 'Correct! Photosynthesis requires CO₂ (carbon source) and H₂O (electron/proton donor).'
+        }
+      },
+      {
+        tier: 1,
+        id: 't1_2',
+        type: 'choice',
+        title: { ru: 'Задание 2: Происхождение кислорода', kz: '2-тапсырма: Оттектің шығу тегі', en: 'Task 2: Origin of Oxygen' },
+        q: {
+          ru: 'Из какого вещества образуется свободный молекулярный кислород (O₂), выделяемый растением?',
+          kz: 'Өсімдік бөліп шығаратын бос оттек (O₂) қай заттың ыдырауынан түзіледі?',
+          en: 'From which substance does the released molecular oxygen (O₂) originate?'
+        },
+        options: [
+          { text: { ru: 'Из воды (H₂O) при фотолизе', kz: 'Судың (H₂O) фотолизінен', en: 'From water (H₂O) during photolysis' }, correct: true },
+          { text: { ru: 'Из углекислого газа (CO₂)', kz: 'Көмірқышқыл газынан (CO₂)', en: 'From carbon dioxide (CO₂)' }, correct: false },
+          { text: { ru: 'Из глюкозы', kz: 'Глюкозадан', en: 'From glucose' }, correct: false },
+          { text: { ru: 'Из молекул АТФ', kz: 'АТФ молекулаларынан', en: 'From ATP molecules' }, correct: false }
+        ],
+        explanation: {
+          ru: 'Отлично! Кислород O₂ образуется в тилакоидах именно в результате фотолиза воды, а не из CO₂.',
+          kz: 'Өте жақсы! O₂ оттегі CO₂-ден емес, судың фотолизі нәтижесінде түзіледі.',
+          en: 'Excellent! Oxygen is liberated via water photolysis on thylakoid membranes, NOT from CO₂.'
+        }
+      },
+      {
+        tier: 1,
+        id: 't1_3',
+        type: 'sim_config',
+        title: { ru: 'Задание 3: Исследование темноты', kz: '3-тапсырма: Қараңғылықты зерттеу', en: 'Task 3: Nighttime Simulation' },
+        q: {
+          ru: 'Настройте в лаборатории условие полного отсутствия света (Свет = 0%) и проверьте скорость фотосинтеза.',
+          kz: 'Зертханада жарықты толық өшіріңіз (Жарық = 0%) және фотосинтез жылдамдығын тексеріңіз.',
+          en: 'Configure zero light in the lab (Light = 0%) and verify the photosynthetic rate.'
+        },
+        targetCheck: (p) => p.light === 0,
+        explanation: {
+          ru: 'Верно! Без энергии фотонов световая фаза невозможна, скорость светозависимого фотосинтеза равна 0.',
+          kz: 'Дұрыс! Жарық кванттарынсыз жарық фазасы жүрмейді, жылдамдық 0-ге тең.',
+          en: 'Correct! Without photons, light reactions cannot generate ATP/NADPH, yielding zero rate.'
+        }
+      },
+      {
+        tier: 1,
+        id: 't1_4',
+        type: 'choice',
+        title: { ru: 'Задание 4: Органоид фотосинтеза', kz: '4-тапсырма: Фотосинтез органоиды', en: 'Task 4: Photosynthetic Organelle' },
+        q: {
+          ru: 'В каких клеточных органоидах растений сосредоточен хлорофилл и протекает фотосинтез?',
+          kz: 'Өсімдік жасушасының қай органоидында хлорофилл шоғырланған және фотосинтез жүреді?',
+          en: 'In which cellular organelle is chlorophyll housed and photosynthesis conducted?'
+        },
+        options: [
+          { text: { ru: 'Хлоропласты', kz: 'Хлоропластар', en: 'Chloroplasts' }, correct: true },
+          { text: { ru: 'Митохондрии', kz: 'Митохондриялар', en: 'Mitochondria' }, correct: false },
+          { text: { ru: 'Рибосомы', kz: 'Рибосомалар', en: 'Ribosomes' }, correct: false },
+          { text: { ru: 'Комплекс Гольджи', kz: 'Гольджи аппараты', en: 'Golgi apparatus' }, correct: false }
+        ],
+        explanation: {
+          ru: 'Верно! Хлоропласты — специализированные пластиды зеленых растений.',
+          kz: 'Дұрыс! Хлоропластар — өсімдіктердің жасыл пластидтері.',
+          en: 'Correct! Chloroplasts are the dedicated photosynthetic plastids in plants.'
+        }
+      },
+
+      // Tier 2
+      {
+        tier: 2,
+        id: 't2_1',
+        type: 'choice',
+        title: { ru: 'Задание 5: Световое насыщение', kz: '5-тапсырма: Жарықпен қанығу', en: 'Task 5: Light Saturation' },
+        q: {
+          ru: 'Почему при достижении высокой освещенности дальнейшее увеличение света перестает увеличивать скорость фотосинтеза?',
+          kz: 'Жарық өте жоғары болғанда, жарықты одан әрі көбейту неліктен жылдамдықты арттырмайды?',
+          en: 'Why does photosynthetic rate plateau at high light intensities?'
+        },
+        options: [
+          { text: { ru: 'Наступает насыщение электрон-транспортной цепи или лимитирует CO₂', kz: 'Электрон тасымалдау тізбегі қанығады немесе CO₂ шектеуші болады', en: 'Electron transport saturates or CO₂/enzymes become limiting' }, correct: true },
+          { text: { ru: 'Растение полностью прекращает испарение воды', kz: 'Өсімдік судың булануын толық тоқтатады', en: 'The plant completely halts water transpiration' }, correct: false },
+          { text: { ru: 'Кислород начинает разрушать клеточную стенку', kz: 'Оттек жасуша қабырғасын бұза бастайды', en: 'Oxygen begins destroying the cell wall' }, correct: false },
+          { text: { ru: 'Хлорофилл превращается в каротиноиды', kz: 'Хлорофилл каротиноидқа айналады', en: 'Chlorophyll transforms into carotenoids' }, correct: false }
+        ],
+        explanation: {
+          ru: 'Именно так! Реакционные центры фотосистем работают с предельной скоростью, и лимитирующим становится приток CO₂ или скорость ферментов стромы.',
+          kz: 'Дәл солай! Фотожүйелер шекті жылдамдықта жұмыс істейді, енді шектеуші фактор CO₂ немесе ферменттер болады.',
+          en: 'Exactly! Reaction centers operate at maximum turnover, shifting limitation to CO₂ or enzymatic capacity.'
+        }
+      },
+      {
+        tier: 2,
+        id: 't2_2',
+        type: 'sim_config',
+        title: { ru: 'Задание 6: Моделирование засухи', kz: '6-тапсырма: Құрғақшылықты үлгілеу', en: 'Task 6: Drought Experiment' },
+        q: {
+          ru: 'Установите доступность воды ниже 15% при нормальном освещении (>70%) и выясните лимитирующий фактор.',
+          kz: 'Қалыпты жарықта (>70%) судың қолжетімділігін 15%-дан төмендетіп, шектеуші факторды тексеріңіз.',
+          en: 'Set water availability below 15% with normal light (>70%) and verify the limiting factor.'
+        },
+        targetCheck: (p) => p.water < 15 && p.light >= 70,
+        explanation: {
+          ru: 'Отлично! Ограничивающим фактором стала доступность воды, что вызвало падение скорости фотосинтеза.',
+          kz: 'Өте жақсы! Шектеуші фактор су болды, бұл фотосинтезді күрт бәсеңдетті.',
+          en: 'Well done! Water limitation dramatically reduced the overall photosynthetic rate.'
+        }
+      },
+      {
+        tier: 2,
+        id: 't2_3',
+        type: 'choice',
+        title: { ru: 'Задание 7: Световая фаза и строма', kz: '7-тапсырма: Жарық фазасы мен строма', en: 'Task 7: Light Reactions vs Stroma' },
+        q: {
+          ru: 'Какие продукты световой фазы передаются в строму для обеспечения цикла Кальвина?',
+          kz: 'Кальвин циклін қамтамасыз ету үшін жарық фазасының қай өнімдері стромаға беріледі?',
+          en: 'Which products of light reactions are transferred to the stroma to drive the Calvin cycle?'
+        },
+        options: [
+          { text: { ru: 'АТФ и НАДФ·Н', kz: 'АТФ және НАДФ·Н', en: 'ATP and NADPH' }, correct: true },
+          { text: { ru: 'Кислород и глюкоза', kz: 'Оттек және глюкоза', en: 'Oxygen and glucose' }, correct: false },
+          { text: { ru: 'Вода и углекислый газ', kz: 'Су және көмірқышқыл газы', en: 'Water and carbon dioxide' }, correct: false },
+          { text: { ru: 'Хлорофилл и крахмал', kz: 'Хлорофилл және крахмал', en: 'Chlorophyll and starch' }, correct: false }
+        ],
+        explanation: {
+          ru: 'Точно! АТФ дает энергию, а НАДФ·Н — водород и электроны для фиксации углерода.',
+          kz: 'Дәл солай! АТФ энергия береді, ал НАДФ·Н көміртекті тотықсыздандыру үшін қажет.',
+          en: 'Correct! ATP supplies chemical energy and NADPH supplies reducing equivalents.'
+        }
+      },
+      {
+        tier: 2,
+        id: 't2_4',
+        type: 'sim_config',
+        title: { ru: 'Задание 8: Оптимум температуры', kz: '8-тапсырма: Температура оптимумы', en: 'Task 8: Temperature Optimum' },
+        q: {
+          ru: 'Подберите температуру в диапазоне 25–29 °C при хороших остальных условиях (свет >75%, CO₂ >400 ppm, вода >75%).',
+          kz: 'Жақсы жағдайда (жарық >75%, CO₂ >400 ppm, су >75%) температураны 25–29 °C аралығына орнатыңыз.',
+          en: 'Adjust temperature into the 25–29 °C optimal window under ample light (>75%), CO₂ (>400 ppm), and water (>75%).'
+        },
+        targetCheck: (p) => p.temp >= 25 && p.temp <= 29 && p.light >= 75 && p.co2 >= 400 && p.water >= 75,
+        explanation: {
+          ru: 'Великолепно! Скорость фотосинтеза близка к теоретическому максимуму модели.',
+          kz: 'Тамаша! Фотосинтез жылдамдығы модельдің теориялық максимумына жақындады.',
+          en: 'Great job! Photosynthetic rate approaches the theoretical maximum.'
+        }
+      },
+
+      // Tier 3
+      {
+        tier: 3,
+        id: 't3_1',
+        type: 'choice',
+        title: { ru: 'Задание 9: Перегрев и ферменты', kz: '9-тапсырма: Қызып кету және ферменттер', en: 'Task 9: Thermal Denaturation' },
+        q: {
+          ru: 'Почему при нагреве выше 45°C скорость фотосинтеза стремительно падает практически до нуля?',
+          kz: '45°C-тан жоғары қызғанда фотосинтез жылдамдығы неліктен нөлге дейін күрт құлдырайды?',
+          en: 'Why does photosynthetic rate collapse toward zero at temperatures above 45°C?'
+        },
+        options: [
+          { text: { ru: 'Происходит тепловая денатурация белков-ферментов (Рубиско и др.)', kz: 'Белок-ферменттердің (Рубиско және т.б.) жылулық денатурациясы жүреді', en: 'Enzymes (such as RuBisCO) undergo irreversible thermal denaturation' }, correct: true },
+          { text: { ru: 'Свет перестает проникать в хлоропласты', kz: 'Жарық хлоропластқа өтпей қалады', en: 'Photons can no longer penetrate chloroplasts' }, correct: false },
+          { text: { ru: 'Вода закипает в вакуолях', kz: 'Вакуольдегі су қайнап кетеді', en: 'Water boils inside vacuoles' }, correct: false },
+          { text: { ru: 'Углекислый газ превращается в кислород', kz: 'Көмірқышқыл газы оттекке айналады', en: 'Carbon dioxide transforms into oxygen' }, correct: false }
+        ],
+        explanation: {
+          ru: 'Абсолютно верно! Ферменты являются белками, их третичная и четвертичная структура разрушается при нагреве.',
+          kz: 'Өте дұрыс! Ферменттер — нәруыздар, олардың кеңістіктік құрылымы қызудан бұзылады.',
+          en: 'Precisely! Enzymes are proteins whose tertiary/quaternary structures denature at extreme heat.'
+        }
+      },
+      {
+        tier: 3,
+        id: 't3_2',
+        type: 'sim_config',
+        title: { ru: 'Задание 10: Устранение лимита CO₂', kz: '10-тапсырма: CO₂ шектеуін жою', en: 'Task 10: Relieving CO₂ Limitation' },
+        q: {
+          ru: 'Создайте условия теплицы: поднимите концентрацию CO₂ выше 800 ppm при освещении >80% и температуре 24–28°C.',
+          kz: 'Жылыжай жағдайын жасаңыз: жарық >80% және 24–28°C кезінде CO₂ деңгейін 800 ppm-нен жоғары көтеріңіз.',
+          en: 'Replicate enriched greenhouse conditions: raise CO₂ above 800 ppm with light >80% and temp 24–28°C.'
+        },
+        targetCheck: (p) => p.co2 >= 800 && p.light >= 80 && p.temp >= 24 && p.temp <= 28,
+        explanation: {
+          ru: 'Отличная работа! Подкормка CO₂ позволила раскрыть потенциал световой фазы и достичь максимальной продуктивности.',
+          kz: 'Керемет жұмыс! CO₂ тыңайтқышы максималды өнімділікке қол жеткізді.',
+          en: 'Superb! CO₂ enrichment unleashes the full potential of photochemical reactions.'
+        }
+      },
+      {
+        tier: 3,
+        id: 't3_3',
+        type: 'choice',
+        title: { ru: 'Задание 11: Анализ двух опытов', kz: '11-тапсырма: Екі тәжірибені салыстыру', en: 'Task 11: Comparing Two Trials' },
+        q: {
+          ru: 'В опыте А: Свет 80%, CO₂ 100 ppm, T 25°C. В опыте Б: Свет 40%, CO₂ 800 ppm, T 25°C. В каком опыте скорость выше и почему?',
+          kz: 'А тәжірибесінде: Жарық 80%, CO₂ 100 ppm. Б тәжірибесінде: Жарық 40%, CO₂ 800 ppm. Қайсысында жылдамдық жоғары?',
+          en: 'Trial A: Light 80%, CO₂ 100 ppm, 25°C. Trial B: Light 40%, CO₂ 800 ppm, 25°C. Which has a higher rate?'
+        },
+        options: [
+          { text: { ru: 'В опыте Б (в опыте А острый дефицит CO₂ сильнее сдерживает процесс)', kz: 'Б тәжірибесінде (А тәжірибесіндегі өткір CO₂ тапшылығы үдерісті көбірек тежейді)', en: 'In Trial B (severe CO₂ deficit in A restricts rate more than moderate light in B)' }, correct: true },
+          { text: { ru: 'В опыте А (свет всегда важнее углекислого газа)', kz: 'А тәжірибесінде (жарық әрқашан маңыздырақ)', en: 'In Trial A (light is always more important than CO₂)' }, correct: false },
+          { text: { ru: 'Скорости абсолютно одинаковы', kz: 'Жылдамдықтары бірдей', en: 'Both rates are identical' }, correct: false },
+          { text: { ru: 'В обоих опытах фотосинтез равен нулю', kz: 'Екеуінде де нөлге тең', en: 'Photosynthesis is zero in both' }, correct: false }
+        ],
+        explanation: {
+          ru: 'Верно! При 100 ppm CO₂ скорость падает примерно до 25%, тогда как при 40% света и избытке CO₂ скорость превышает 55%.',
+          kz: 'Дұрыс! 100 ppm CO₂ кезінде жылдамдық қатты тежеледі, ал Б тәжірибесінде әлдеқайда жоғары.',
+          en: 'Correct! Extreme CO₂ depletion in A creates a tighter bottleneck than 40% light in B.'
+        }
+      },
+      {
+        tier: 3,
+        id: 't3_4',
+        type: 'sim_config',
+        title: { ru: 'Задание 12: Исследование хлороза', kz: '12-тапсырма: Хлорозды зерттеу', en: 'Task 12: Chlorosis Investigation' },
+        q: {
+          ru: 'Установите содержание хлорофилла ниже 25% при ярком свете (90%) и проверьте ограничивающий фактор.',
+          kz: 'Жарық 90% болғанда хлорофиллді 25%-дан төмендетіп, шектеуші факторды анықтаңыз.',
+          en: 'Set chlorophyll below 25% under bright light (90%) and identify the limiting factor.'
+        },
+        targetCheck: (p) => p.chlorophyll < 25 && p.light >= 90,
+        explanation: {
+          ru: 'Замечательно! Несмотря на избыток внешнего света, лист физически не может поглотить энергию из-за дефицита пигмента.',
+          kz: 'Керемет! Жарық көп болса да, пигменттің аздығынан жапырақ оны сіңіре алмайды.',
+          en: 'Well done! Despite high photon irradiance, deficient pigment density caps absorption.'
+        }
+      }
+    ];
+
+    // --- 15 COMPREHENSIVE QUIZ QUESTIONS ---
+    const QUIZ_QUESTIONS = [
+      {
+        q: {
+          ru: '1. Какое химическое уравнение верно и сбалансированно описывает суммарный процесс фотосинтеза?',
+          kz: '1. Қай теңдеу фотосинтездің жиынтық үдерісін дұрыс және теңестірілген түрде көрсетеді?',
+          en: '1. Which chemical equation correctly and balance-accurately represents overall photosynthesis?'
+        },
+        options: [
+          { text: { ru: '6CO₂ + 6H₂O + свет ➔ C₆H₁₂O₆ + 6O₂', kz: '6CO₂ + 6H₂O + жарық ➔ C₆H₁₂O₆ + 6O₂', en: '6CO₂ + 6H₂O + light ➔ C₆H₁₂O₆ + 6O₂' }, correct: true },
+          { text: { ru: 'CO₂ + H₂O ➔ CH₂O + O₂', kz: 'CO₂ + H₂O ➔ CH₂O + O₂', en: 'CO₂ + H₂O ➔ CH₂O + O₂' }, correct: false },
+          { text: { ru: '6O₂ + C₆H₁₂O₆ ➔ 6CO₂ + 6H₂O', kz: '6O₂ + C₆H₁₂O₆ ➔ 6CO₂ + 6H₂O', en: '6O₂ + C₆H₁₂O₆ ➔ 6CO₂ + 6H₂O' }, correct: false },
+          { text: { ru: '6CO₂ + 12H₂O ➔ C₆H₁₂O₆ + 6H₂O', kz: '6CO₂ + 12H₂O ➔ C₆H₁₂O₆ + 6H₂O', en: '6CO₂ + 12H₂O ➔ C₆H₁₂O₆ + 6H₂O' }, correct: false }
+        ],
+        expl: {
+          ru: 'Классическое сбалансированное уравнение: из 6 молекул CO₂ и 6 молекул H₂O образуется одна молекула глюкозы и 6 молекул кислорода.',
+          kz: 'Классикалық теңдеу: 6 CO₂ және 6 H₂O молекуласынан бір глюкоза және 6 оттек молекуласы түзіледі.',
+          en: 'The balanced equation shows 6 moles of CO₂ and 6 moles of H₂O yielding 1 mole of glucose and 6 moles of O₂.'
+        }
+      },
+      {
+        q: {
+          ru: '2. Откуда происходит кислород (O₂), выделяемый в атмосферу при фотосинтезе?',
+          kz: '2. Фотосинтез кезінде атмосфераға бөлінетін оттек (O₂) қайдан түзіледі?',
+          en: '2. What is the source of the oxygen (O₂) released into the atmosphere during photosynthesis?'
+        },
+        options: [
+          { text: { ru: 'В результате фотолиза воды (H₂O) на мембранах тилакоидов', kz: 'Тилакоид жарғақшаларында судың (H₂O) фотолизі нәтижесінде', en: 'From the photolysis of water (H₂O) on thylakoid membranes' }, correct: true },
+          { text: { ru: 'Из молекул углекислого газа (CO₂)', kz: 'Көмірқышқыл газынан (CO₂)', en: 'From carbon dioxide (CO₂) molecules' }, correct: false },
+          { text: { ru: 'При распаде глюкозы в цитоплазме', kz: 'Цитоплазмада глюкозаның ыдырауынан', en: 'From glucose breakdown in cytoplasm' }, correct: false },
+          { text: { ru: 'Из нитратов почвенного раствора', kz: 'Топырақтағы нитраттардан', en: 'From soil nitrate ions' }, correct: false }
+        ],
+        expl: {
+          ru: 'Эксперименты с меченым кислородом-18 (опыты Рубена и Камена) доказали: весь выделяемый O₂ образуется из воды!',
+          kz: 'Таңбаланған оттек-18 тәжірибелері дәлелдегендей, бөлінетін O₂ толықтай судан түзіледі.',
+          en: 'Isotope tracing with ¹⁸O proved that all liberated O₂ originates from water molecules, not carbon dioxide.'
+        }
+      },
+      {
+        q: {
+          ru: '3. Где именно в хлоропласте протекают реакции световой фазы?',
+          kz: '3. Хлоропласттың нақты қай бөлігінде жарық фазасы реакциялары жүреді?',
+          en: '3. Where specifically inside the chloroplast do light-dependent reactions occur?'
+        },
+        options: [
+          { text: { ru: 'На мембранах тилакоидов (гранах)', kz: 'Тилакоид жарғақшаларында (граналарда)', en: 'On thylakoid membranes (grana)' }, correct: true },
+          { text: { ru: 'В строме хлоропласта', kz: 'Хлоропласт стромасында', en: 'In the chloroplast stroma' }, correct: false },
+          { text: { ru: 'В межмембранном пространстве', kz: 'Жарғақшааралық кеңістікте', en: 'In the intermembrane space' }, correct: false },
+          { text: { ru: 'На наружной мембране органоида', kz: 'Органоидтың сыртқы жарғақшасында', en: 'On the outer chloroplast membrane' }, correct: false }
+        ],
+        expl: {
+          ru: 'Фотосистемы II и I, хлорофилл и АТФ-синтаза встроены в мембрану тилакоидов.',
+          kz: 'Фотожүйелер, хлорофилл және АТФ-синтаза тилакоид жарғақшасына енгізілген.',
+          en: 'Photosystems I & II, light-harvesting pigments, and ATP synthase are embedded in thylakoid membranes.'
+        }
+      },
+      {
+        q: {
+          ru: '4. Где в хлоропласте протекает цикл Кальвина?',
+          kz: '4. Хлоропластта Кальвин циклі қайда жүреді?',
+          en: '4. Where within the chloroplast does the Calvin cycle take place?'
+        },
+        options: [
+          { text: { ru: 'В строме (жидкой среде хлоропласта)', kz: 'Стромада (хлоропласттың сұйық ортасында)', en: 'In the stroma (fluid matrix of chloroplast)' }, correct: true },
+          { text: { ru: 'Внутри полости тилакоида (люмене)', kz: 'Тилакоид қуысында (люменде)', en: 'Inside the thylakoid lumen' }, correct: false },
+          { text: { ru: 'На рибосомах цитоплазмы', kz: 'Цитоплазма рибосомаларында', en: 'On cytoplasmic ribosomes' }, correct: false },
+          { text: { ru: 'В ядре клетки', kz: 'Жасуша ядросында', en: 'In the cell nucleus' }, correct: false }
+        ],
+        expl: {
+          ru: 'Ферменты цикла Кальвина (включая Рубиско) растворены в строме хлоропласта.',
+          kz: 'Кальвин циклінің ферменттері (соның ішінде Рубиско) стромада ериді.',
+          en: 'Enzymes of the Calvin cycle, notably RuBisCO, reside dissolved in the stroma.'
+        }
+      },
+      {
+        q: {
+          ru: '5. Требует ли цикл Кальвина прямого поглощения квантов света?',
+          kz: '5. Кальвин циклі жарық кванттарын тікелей жұтуды талап ете ме?',
+          en: '5. Does the Calvin cycle directly require photon absorption?'
+        },
+        options: [
+          { text: { ru: 'Нет, но он строго зависит от АТФ и НАДФ·Н, образованных на свету', kz: 'Жоқ, бірақ жарықта түзілген АТФ және НАДФ·Н молекулаларына толық тәуелді', en: 'No, but it strictly depends on ATP and NADPH generated in the light' }, correct: true },
+          { text: { ru: 'Да, свет непосредственно активирует углекислый газ', kz: 'Иә, жарық көмірқышқыл газын тікелей белсендіреді', en: 'Yes, light directly activates CO₂ molecules' }, correct: false },
+          { text: { ru: 'Цикл Кальвина протекает только глубокой ночью', kz: 'Кальвин циклі тек түнде ғана жүреді', en: 'The Calvin cycle operates exclusively at midnight' }, correct: false },
+          { text: { ru: 'Свет разрушает ферменты цикла Кальвина', kz: 'Жарық Кальвин циклінің ферменттерін бұзады', en: 'Light destroys Calvin cycle enzymes' }, correct: false }
+        ],
+        expl: {
+          ru: 'Цикл Кальвина химический и темнонезависимый напрямую, но без АТФ и НАДФ·Н из световой фазы он быстро останавливается.',
+          kz: 'Тікелей жарық қажет емес, бірақ жарық фазасының өнімдерінсіз бұл цикл жылдам тоқтайды.',
+          en: 'It does not absorb photons directly, yet it starves without ATP and NADPH produced during illumination.'
+        }
+      },
+      {
+        q: {
+          ru: '6. Какова основная биологическая функция пигмента хлорофилла?',
+          kz: '6. Хлорофилл пигментінің негізгі биологиялық қызметі қандай?',
+          en: '6. What is the primary biological function of chlorophyll?'
+        },
+        options: [
+          { text: { ru: 'Поглощение квантов света (преимущественно красного и синего спектра)', kz: 'Жарық кванттарын жұту (негізінен қызыл және көк спектрді)', en: 'Absorption of light quanta (mainly red and blue wavelengths)' }, correct: true },
+          { text: { ru: 'Удержание молекул воды в вакуоли', kz: 'Вакуольде суды ұстап тұру', en: 'Retaining water inside vacuoles' }, correct: false },
+          { text: { ru: 'Транспорт сахаров по ситовидным трубкам', kz: 'Сүзгіден өткен түтіктермен қант тасымалдау', en: 'Transporting sugars through sieve tubes' }, correct: false },
+          { text: { ru: 'Защита от насекомых-вредителей', kz: 'Зиянкес жәндіктерден қорғау', en: 'Defense against insect herbivores' }, correct: false }
+        ],
+        expl: {
+          ru: 'Хлорофилл поглощает синий и красный свет, а зелёный отражает, поэтому листья кажутся зелёными.',
+          kz: 'Хлорофилл қызыл және көк жарықты жұтып, жасыл жарықты шағылыстырады.',
+          en: 'Chlorophyll captures red and blue photons while reflecting green wavelengths, giving leaves their color.'
+        }
+      },
+      {
+        q: {
+          ru: '7. Как недостаток воды влияет на фотосинтез?',
+          kz: '7. Су тапшылығы фотосинтезге қалай әсер етеді?',
+          en: '7. How does water deficit affect photosynthesis?'
+        },
+        options: [
+          { text: { ru: 'Устьица закрываются для снижения транспирации, ограничивая приток CO₂', kz: 'Лептесіктер жабылып, жапыраққа CO₂ келуін шектейді', en: 'Stomata close to conserve moisture, starving the leaf of CO₂' }, correct: true },
+          { text: { ru: 'Увеличивает поглощение света в 2 раза', kz: 'Жарық сіңіруді 2 есе арттырады', en: 'Doubles light absorption efficiency' }, correct: false },
+          { text: { ru: 'Не оказывает никакого влияния', kz: 'Ешқандай әсер етпейді', en: 'Has zero impact on the process' }, correct: false },
+          { text: { ru: 'Приводит к мгновенному выделению чистого водорода', kz: 'Таза сутектің бірден бөлінуіне әкеледі', en: 'Causes instantaneous release of pure hydrogen gas' }, correct: false }
+        ],
+        expl: {
+          ru: 'Защитная реакция растения на засуху — закрытие устьиц, что блокирует диффузию CO₂ внутрь мезофилла.',
+          kz: 'Құрғақшылықта өсімдік лептесіктерін жабады, бұл CO₂ диффузиясын бөгейді.',
+          en: 'Closing stomata minimizes transpiration but cuts off CO₂ diffusion into mesophyll cells.'
+        }
+      },
+      {
+        q: {
+          ru: '8. Что утверждает закон минимума Либиха применительно к фотосинтезу?',
+          kz: '8. Фотосинтезге қатысты Либихтің минимум заңы нені білдіреді?',
+          en: '8. What does Liebig’s Law of the Minimum state regarding photosynthesis?'
+        },
+        options: [
+          { text: { ru: 'Скорость процесса лимитируется фактором, находящимся в наибольшем дефиците', kz: 'Үдеріс жылдамдығы ең тапшы болып тұрған фактормен шектеледі', en: 'The rate is constrained by whichever essential factor is in shortest supply' }, correct: true },
+          { text: { ru: 'Любой избыток света компенсирует нехватку всех других веществ', kz: 'Кез келген жарық басқа заттардың тапшылығын өтейді', en: 'Surplus light compensates for any missing chemical reactant' }, correct: false },
+          { text: { ru: 'Фотосинтез зависит исключительно от температуры почвы', kz: 'Фотосинтез тек топырақ температурасына байланысты', en: 'Photosynthesis depends solely on soil temperature' }, correct: false },
+          { text: { ru: 'Факторы не влияют друг на друга', kz: 'Факторлар бір-біріне мүлдем әсер етпейді', en: 'Environmental factors act in total isolation' }, correct: false }
+        ],
+        expl: {
+          ru: 'Если не хватает CO₂, никакое увеличение света или полива не ускорит фотосинтез.',
+          kz: 'Егер CO₂ жетіспесе, жарықты қанша көбейтсе де фотосинтез өспейді.',
+          en: 'If CO₂ is scarce, boosting light or water will not increase the rate until CO₂ deficit is resolved.'
+        }
+      },
+      {
+        q: {
+          ru: '9. Почему при нагреве выше 45°C скорость фотосинтеза резко падает?',
+          kz: '9. 45°C-тан жоғары қызғанда фотосинтез жылдамдығы неге күрт құлдырайды?',
+          en: '9. Why does photosynthesis decline sharply at temperatures above 45°C?'
+        },
+        options: [
+          { text: { ru: 'Происходит тепловая денатурация ферментов (Рубиско и др.)', kz: 'Ферменттердің (Рубиско және т.б.) жылулық денатурациясы жүреді', en: 'Enzymes (such as RuBisCO) undergo thermal denaturation' }, correct: true },
+          { text: { ru: 'Разрушаются атомы углерода', kz: 'Көміртек атомдары ыдырайды', en: 'Carbon atoms disintegrate' }, correct: false },
+          { text: { ru: 'Фотоны света теряют энергию', kz: 'Жарық фотондары энергиясын жоғалтады', en: 'Photons lose kinetic energy' }, correct: false },
+          { text: { ru: 'Хлоропласты превращаются в митохондрии', kz: 'Хлоропластар митохондрияға айналады', en: 'Chloroplasts mutate into mitochondria' }, correct: false }
+        ],
+        expl: {
+          ru: 'Ферменты цикла Кальвина белковой природы, при высоких температурах нарушается их активный центр.',
+          kz: 'Кальвин циклі ферменттері нәруыз тектес болғандықтан, қызудан олардың белсенді орталығы бұзылады.',
+          en: 'Photosynthetic enzymes are proteins whose catalytic conformation unfolds at excessive heat.'
+        }
+      },
+      {
+        q: {
+          ru: '10. Какова средняя естественная концентрация CO₂ в атмосфере Земли?',
+          kz: '10. Жер атмосферасындағы CO₂ газының орташа табиғи концентрациясы қандай?',
+          en: '10. What is the current approximate atmospheric concentration of CO₂?'
+        },
+        options: [
+          { text: { ru: 'Около 400–420 ppm (0.04%)', kz: 'Шамамен 400–420 ppm (0.04%)', en: 'Around 400–420 ppm (~0.04%)' }, correct: true },
+          { text: { ru: 'Около 21% (210 000 ppm)', kz: 'Шамамен 21% (210 000 ppm)', en: 'About 21% (210,000 ppm)' }, correct: false },
+          { text: { ru: 'Около 78%', kz: 'Шамамен 78%', en: 'About 78%' }, correct: false },
+          { text: { ru: 'Менее 1 ppm', kz: '1 ppm-нен аз', en: 'Less than 1 ppm' }, correct: false }
+        ],
+        expl: {
+          ru: 'Атмосферный воздух содержит около 0.04% CO₂ (420 ppm), что часто является лимитирующим фактором в природе.',
+          kz: 'Атмосферада шамамен 0.04% CO₂ бар, бұл табиғатта жиі шектеуші фактор болады.',
+          en: 'Atmospheric air holds ~0.04% CO₂ (~420 ppm), which frequently bottlenecks natural photosynthesis.'
+        }
+      },
+      {
+        q: {
+          ru: '11. Что происходит со скоростью фотосинтеза при выходе интенсивности света на плато насыщения?',
+          kz: '11. Жарық қарқындылығы қанығу платосына жеткенде фотосинтез жылдамдығы қалай өзгереді?',
+          en: '11. How does photosynthetic rate respond once light saturation is reached?'
+        },
+        options: [
+          { text: { ru: 'Остается постоянной, так как скорость упирается в другой лимитирующий фактор', kz: 'Тұрақты болып қалады, себебі басқа шектеуші факторға тіреледі', en: 'Levels off because limitation transfers to another factor (CO₂/enzymes)' }, correct: true },
+          { text: { ru: 'Продолжает расти бесконечно', kz: 'Шексіз өсе береді', en: 'Keeps climbing indefinitely' }, correct: false },
+          { text: { ru: 'Мгновенно падает до нуля', kz: 'Бірден нөлге дейін құлайды', en: 'Drops instantaneously to zero' }, correct: false },
+          { text: { ru: 'Начинает колебаться как синусоида', kz: 'Синусоида сияқты тербеле бастайды', en: 'Oscillates like a sine wave' }, correct: false }
+        ],
+        expl: {
+          ru: 'Насыщение означает, что фотохимический аппарат работает на пределе возможностей при данных CO₂ и температуре.',
+          kz: 'Қанығу барлық фотохимиялық кешендердің берілген жағдайда шекті деңгейде жұмыс істеуін білдіреді.',
+          en: 'Saturation indicates photochemical electron flow has reached capacity for the available CO₂ and temperature.'
+        }
+      },
+      {
+        q: {
+          ru: '12. Какую ключевую роль играет фермент Рубиско (RuBisCO)?',
+          kz: '12. Рубиско (RuBisCO) ферменті қандай негізгі рөл атқарады?',
+          en: '12. What crucial catalytic role does the enzyme RuBisCO play?'
+        },
+        options: [
+          { text: { ru: 'Катализирует первичную фиксацию CO₂ в цикле Кальвина', kz: 'Кальвин циклінде CO₂-ні бастапқы бекітуді катализдейді', en: 'Catalyzes primary carbon fixation of CO₂ in the Calvin cycle' }, correct: true },
+          { text: { ru: 'Расщепляет воду на кислород и водород', kz: 'Суды оттек пен сутекке ыдыратады', en: 'Directly splits water into oxygen and protons' }, correct: false },
+          { text: { ru: 'Окрашивает лепестки цветков в красный цвет', kz: 'Гүл күлтелерін қызыл түске бояйды', en: 'Pigments flower petals red' }, correct: false },
+          { text: { ru: 'Транспортирует калий через клеточную мембрану', kz: 'Жасуша жарғақшасы арқылы калий тасымалдайды', en: 'Pumps potassium through membrane channels' }, correct: false }
+        ],
+        expl: {
+          ru: 'Рибулозобисфосфаткарбоксилаза (Рубиско) — самый распространённый фермент на Земле, фиксирующий неорганический углерод.',
+          kz: 'Рубиско — бейорганикалық көміртекті байланыстыратын Жер бетіндегі ең көп таралған фермент.',
+          en: 'RuBisCO is arguably the most abundant enzyme on Earth, catalyzing the first major step of carbon fixation.'
+        }
+      },
+      {
+        q: {
+          ru: '13. В какую форму консервируется избыточный сахар в хлоропластах растений?',
+          kz: '13. Өсімдік хлоропластарында артық қант қандай түрде қорға жиналады?',
+          en: '13. Into which insoluble storage form is excess sugar converted within chloroplasts?'
+        },
+        options: [
+          { text: { ru: 'В нерастворимый полисахарид — крахмал', kz: 'Ерімейтін полисахарид — крахмалға', en: 'Insoluble polysaccharide — starch grains' }, correct: true },
+          { text: { ru: 'В гликоген', kz: 'Гликогенге', en: 'Glycogen granules' }, correct: false },
+          { text: { ru: 'В хитин', kz: 'Хитинге', en: 'Chitin fibers' }, correct: false },
+          { text: { ru: 'В гемоглобин', kz: 'Гемоглобинге', en: 'Hemoglobin' }, correct: false }
+        ],
+        expl: {
+          ru: 'Растения полимеризуют избыток глюкозы в крахмальные зерна, чтобы не нарушать осмотическое давление клетки.',
+          kz: 'Өсімдіктер осмостық қысымды бұзбау үшін глюкозаны крахмал дәндеріне айналдырады.',
+          en: 'Plants condense glucose into insoluble starch granules to avoid osmotic disruption.'
+        }
+      },
+      {
+        q: {
+          ru: '14. Через какие микроскопические структуры листа углекислый газ диффундирует внутрь тканей?',
+          kz: '14. Көмірқышқыл газы жапырақ ұлпасына қандай микроқұрылымдар арқылы енеді?',
+          en: '14. Through which microscopic leaf apertures does carbon dioxide diffuse into mesophyll tissues?'
+        },
+        options: [
+          { text: { ru: 'Через устьица эпидермиса', kz: 'Эпидермис лептесіктері арқылы', en: 'Through stomata in the epidermis' }, correct: true },
+          { text: { ru: 'Через сосуды ксилемы', kz: 'Ксилема түтіктері арқылы', en: 'Through xylem vessel pits' }, correct: false },
+          { text: { ru: 'Через корневые волоски', kz: 'Тамыр түктері арқылы', en: 'Through root hair extensions' }, correct: false },
+          { text: { ru: 'Через восковую кутикулу', kz: 'Балауызды кутикула арқылы', en: 'Directly across the waxy cuticle' }, correct: false }
+        ],
+        expl: {
+          ru: 'Устьица окружены двумя замыкающими клетками, регулирующими газообмен и транспирацию.',
+          kz: 'Лептесіктер газ алмасу мен булануды реттейтін екі жанаспа жасушамен қоршалған.',
+          en: 'Stomatal pores, flanked by guard cells, modulate gas exchange and transpiration.'
+        }
+      },
+      {
+        q: {
+          ru: '15. Каково глобальное биосферное значение фотосинтеза?',
+          kz: '15. Фотосинтездің ғаламдық биосфералық маңызы қандай?',
+          en: '15. What is the planetary significance of photosynthesis for the biosphere?'
+        },
+        options: [
+          { text: { ru: 'Создание первичного органического вещества и поддержание кислородной атмосферы', kz: 'Бастапқы органикалық зат түзу және оттекті атмосфераны ұстап тұру', en: 'Generation of primary biomass and replenishment of atmospheric O₂' }, correct: true },
+          { text: { ru: 'Охлаждение ядра планеты Земля', kz: 'Жер планетасының ядросын салқындату', en: 'Cooling the planetary core' }, correct: false },
+          { text: { ru: 'Уничтожение озонового экрана', kz: 'Озон қабатын жою', en: 'Depleting the stratospheric ozone layer' }, correct: false },
+          { text: { ru: 'Превращение всех металлов в руды', kz: 'Барлық металдарды кенге айналдыру', en: 'Mineralization of heavy metals' }, correct: false }
+        ],
+        expl: {
+          ru: 'Фотосинтез обеспечивает практически все живые организмы Земли пищей (энергией) и кислородом для дыхания!',
+          kz: 'Фотосинтез Жер бетіндегі тіршілікті қорекпен (энергиямен) және тыныс алуға қажет оттекпен қамтамасыз етеді.',
+          en: 'Photosynthesis supplies the fundamental organic energy base and oxygen reservoir supporting aerobic life.'
+        }
+      }
+    ];
+
+    // --- APPLICATION LOGIC & CONTROLLER ---
+    document.addEventListener('DOMContentLoaded', () => {
+      initStorage();
+      setupLocalization();
+      setupTabs();
+      setupSliders();
+      setupSceneControls();
+      setupChloroplastView();
+      setupCharts();
+      setupPresets();
+      setupTable();
+      setupTrainer();
+      setupQuiz();
+
+      // Initial simulation cycle & canvas loop
+      updateSimulationMetrics();
+      startAnimationLoop();
+      renderChloroplast();
+      renderMoleculesScheme();
+      renderAnalysisChart();
+    });
+
+    // --- STORAGE ---
+    const STORAGE_KEY = 'ustazlab_photosynthesis_simulator_v1';
+    function initStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.params) Object.assign(STATE.params, parsed.params);
+          if (parsed.lang && ['ru', 'kz', 'en'].includes(parsed.lang)) STATE.lang = parsed.lang;
+          if (Array.isArray(parsed.experiments)) STATE.experiments = parsed.experiments;
+        }
+      } catch (e) {
+        console.warn('Storage load failed', e);
+      }
+    }
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          params: STATE.params,
+          lang: STATE.lang,
+          experiments: STATE.experiments
+        }));
+      } catch (e) {
+        console.warn('Storage save failed', e);
+      }
+    }
+
+    // --- LOCALIZATION ---
+    function setupLocalization() {
+      const btns = document.querySelectorAll('.lang-btn');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const lang = btn.getAttribute('data-lang');
+          setLanguage(lang);
+        });
+      });
+      setLanguage(STATE.lang);
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      STATE.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      });
+
+      // Update text nodes with data-i18n
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) {
+          el.innerHTML = I18N[lang][key];
+        }
+      });
+
+      // Update titles
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        if (I18N[lang][key]) {
+          el.setAttribute('title', I18N[lang][key]);
+        }
+      });
+
+      // Update current dynamic elements
+      updateLimitingFactorBanner();
+      updatePhaseDescription();
+      renderPresets();
+      renderTable();
+      renderTrainer();
+      renderQuiz();
+      renderAnalysisChart();
+      saveStorage();
+    }
+
+    // --- TABS ---
+    function setupTabs() {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tabId = btn.getAttribute('data-tab');
+          switchTab(tabId);
+        });
+      });
+    }
+
+    function switchTab(tabId) {
+      STATE.activeTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
+      });
+      document.querySelectorAll('.tab-pane').forEach(p => {
+        p.classList.toggle('active', p.id === 'tab-' + tabId);
+      });
+
+      // Resize or render canvas for the tab
+      if (tabId === 'theory') {
+        renderChloroplast();
+        if (STATE.showMolecules) renderMoleculesScheme();
+      } else if (tabId === 'factors') {
+        renderAnalysisChart();
+      }
+    }
+
+    // --- SLIDERS & CONTROLS ---
+    function setupSliders() {
+      const lightInput = document.getElementById('sliderLight');
+      const co2Input = document.getElementById('sliderCo2');
+      const tempInput = document.getElementById('sliderTemp');
+      const waterInput = document.getElementById('sliderWater');
+      const chlInput = document.getElementById('sliderChl');
+
+      function syncInputs() {
+        lightInput.value = STATE.params.light;
+        document.getElementById('numLight').innerText = STATE.params.light + '%';
+
+        co2Input.value = STATE.params.co2;
+        document.getElementById('numCo2').innerText = STATE.params.co2 + ' ppm';
+
+        tempInput.value = STATE.params.temp;
+        document.getElementById('numTemp').innerText = STATE.params.temp + ' °C';
+
+        waterInput.value = STATE.params.water;
+        document.getElementById('numWater').innerText = STATE.params.water + '%';
+
+        chlInput.value = STATE.params.chlorophyll;
+        document.getElementById('numChl').innerText = STATE.params.chlorophyll + '%';
+      }
+
+      syncInputs();
+
+      lightInput.addEventListener('input', (e) => {
+        STATE.params.light = parseInt(e.target.value);
+        document.getElementById('numLight').innerText = STATE.params.light + '%';
+        if (STATE.params.light > 0 && !STATE.isDay) setDayNight(true);
+        updateSimulationMetrics();
+      });
+
+      co2Input.addEventListener('input', (e) => {
+        STATE.params.co2 = parseInt(e.target.value);
+        document.getElementById('numCo2').innerText = STATE.params.co2 + ' ppm';
+        updateSimulationMetrics();
+      });
+
+      tempInput.addEventListener('input', (e) => {
+        STATE.params.temp = parseInt(e.target.value);
+        document.getElementById('numTemp').innerText = STATE.params.temp + ' °C';
+        updateSimulationMetrics();
+      });
+
+      waterInput.addEventListener('input', (e) => {
+        STATE.params.water = parseInt(e.target.value);
+        document.getElementById('numWater').innerText = STATE.params.water + '%';
+        updateSimulationMetrics();
+      });
+
+      chlInput.addEventListener('input', (e) => {
+        STATE.params.chlorophyll = parseInt(e.target.value);
+        document.getElementById('numChl').innerText = STATE.params.chlorophyll + '%';
+        updateSimulationMetrics();
+      });
+
+      document.getElementById('btnResetSliders').addEventListener('click', () => {
+        STATE.params = { light: 80, co2: 400, temp: 25, water: 80, chlorophyll: 100 };
+        syncInputs();
+        updateSimulationMetrics();
+      });
+
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        STATE.params = { light: 80, co2: 400, temp: 25, water: 80, chlorophyll: 100 };
+        STATE.totalO2 = 0;
+        STATE.totalSugar = 0;
+        setDayNight(true);
+        syncInputs();
+        updateSimulationMetrics();
+      });
+
+      document.getElementById('btnRandomExp').addEventListener('click', () => {
+        STATE.params.light = Math.floor(Math.random() * 101);
+        STATE.params.co2 = Math.floor(Math.random() * 95) * 10 + 50;
+        STATE.params.temp = Math.floor(Math.random() * 45) + 3;
+        STATE.params.water = Math.floor(Math.random() * 95) + 5;
+        STATE.params.chlorophyll = Math.floor(Math.random() * 80) + 20;
+        syncInputs();
+        updateSimulationMetrics();
+      });
+    }
+
+    function setDayNight(isDay) {
+      STATE.isDay = isDay;
+      const scene = document.getElementById('simScene');
+      const btn = document.getElementById('btnDayNight');
+      if (isDay) {
+        scene.classList.remove('night-mode');
+        btn.innerHTML = '☀️ ' + I18N[STATE.lang].dayMode;
+        if (STATE.params.light === 0) {
+          STATE.params.light = 80;
+          document.getElementById('sliderLight').value = 80;
+          document.getElementById('numLight').innerText = '80%';
+        }
+      } else {
+        scene.classList.add('night-mode');
+        btn.innerHTML = '🌙 ' + I18N[STATE.lang].nightMode;
+        STATE.params.light = 0;
+        document.getElementById('sliderLight').value = 0;
+        document.getElementById('numLight').innerText = '0%';
+      }
+      updateSimulationMetrics();
+    }
+
+    function setupSceneControls() {
+      const btnPlay = document.getElementById('btnPlayPause');
+      btnPlay.addEventListener('click', () => {
+        STATE.isPlaying = !STATE.isPlaying;
+        btnPlay.innerHTML = STATE.isPlaying 
+          ? ('⏸️ ' + I18N[STATE.lang].pause) 
+          : ('▶️ ' + I18N[STATE.lang].resume);
+      });
+
+      const btnDayNight = document.getElementById('btnDayNight');
+      btnDayNight.addEventListener('click', () => {
+        setDayNight(!STATE.isDay);
+      });
+
+      const btnCopy = document.getElementById('btnCopyData');
+      btnCopy.addEventListener('click', () => {
+        const text = `[Ұстаз Лаб Photosynthesis Simulator]\n` +
+          `Light: ${STATE.params.light}%, CO2: ${STATE.params.co2} ppm, Temp: ${STATE.params.temp}°C, Water: ${STATE.params.water}%, Chlorophyll: ${STATE.params.chlorophyll}%\n` +
+          `Rate: ${STATE.currentRate} rel. units (${Math.round(STATE.currentRate)}%), Limiting Factor: ${STATE.limitingKey}`;
+        navigator.clipboard.writeText(text).then(() => {
+          btnCopy.innerText = '✅ OK';
+          setTimeout(() => { btnCopy.innerHTML = '📋 ' + I18N[STATE.lang].copyData; }, 1500);
+        });
+      });
+    }
+
+    // --- UPDATE METRICS & LIMITING FACTOR ---
+    function updateSimulationMetrics() {
+      const calc = calculatePhotosynthesis(STATE.params);
+      STATE.currentRate = calc.rate;
+      STATE.limitingKey = calc.limiting;
+
+      // Update UI numbers
+      document.getElementById('valRate').innerText = calc.rate.toFixed(1);
+      document.getElementById('valPercent').innerText = Math.round(calc.rate) + '%';
+      document.getElementById('valO2').innerText = Math.floor(STATE.totalO2);
+      document.getElementById('valSugar').innerText = (STATE.totalSugar).toFixed(1);
+
+      updateLimitingFactorBanner();
+      renderAnalysisChart();
+      saveStorage();
+    }
+
+    function updateLimitingFactorBanner() {
+      const info = LIMITING_INFO[STATE.limitingKey] || LIMITING_INFO.light;
+      document.getElementById('limitingIcon').innerText = info.icon;
+      document.getElementById('limitingTitle').innerText = info.title[STATE.lang];
+      document.getElementById('limitingDesc').innerText = info.desc[STATE.lang];
+    }
+
+    // --- SIMULATION CANVAS ANIMATION LOOP ---
+    let animReq = null;
+    let lastTime = performance.now();
+
+    function startAnimationLoop() {
+      const canvas = document.getElementById('plantCanvas');
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        if (canvas.width !== rect.width || canvas.height !== rect.height) {
+          canvas.width = rect.width;
+          canvas.height = rect.height;
+        }
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      // Particle system initialization
+      for (let i = 0; i < 30; i++) {
+        STATE.particles.push({
+          x: Math.random() * 800,
+          y: Math.random() * 400,
+          type: Math.random() > 0.5 ? 'co2' : 'h2o',
+          speed: 0.5 + Math.random() * 1.5,
+          rad: 3 + Math.random() * 3
+        });
+      }
+
+      function loop(now) {
+        const dt = (now - lastTime) / 1000;
+        lastTime = now;
+
+        if (STATE.isPlaying) {
+          // Accumulate O2 and Sugar proportionally to rate
+          const rateSec = STATE.currentRate * dt * 0.5;
+          STATE.totalO2 += rateSec * 1.2;
+          STATE.totalSugar += rateSec * 0.15;
+          document.getElementById('valO2').innerText = Math.floor(STATE.totalO2);
+          document.getElementById('valSugar').innerText = (STATE.totalSugar).toFixed(1);
+        }
+
+        renderScene(ctx, canvas.width, canvas.height, dt);
+        animReq = requestAnimationFrame(loop);
+      }
+      animReq = requestAnimationFrame(loop);
+    }
+
+    function renderScene(ctx, w, h, dt) {
+      ctx.clearRect(0, 0, w, h);
+
+      const isNight = !STATE.isDay || STATE.params.light === 0;
+
+      // 1. Sky & Sun / Moon
+      const sunX = w - 90;
+      const sunY = 80;
+
+      if (!isNight) {
+        // Bright Sun
+        const sunRadius = 38;
+        const grad = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, sunRadius * 2);
+        grad.addColorStop(0, 'rgba(253, 224, 71, 0.95)');
+        grad.addColorStop(0.5, 'rgba(250, 204, 21, 0.5)');
+        grad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, sunRadius * 2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, sunRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Animated Sun Rays directed at plant
+        if (STATE.params.light > 0) {
+          const rayIntensity = (STATE.params.light / 100);
+          ctx.strokeStyle = `rgba(254, 240, 138, ${0.25 * rayIntensity})`;
+          ctx.lineWidth = 14;
+          for (let a = 0; a < 5; a++) {
+            const offset = (performance.now() * 0.05 + a * 30) % 150;
+            ctx.beginPath();
+            ctx.moveTo(sunX - 30, sunY + 20);
+            ctx.lineTo(w * 0.48 + (a - 2) * 45, h * 0.55);
+            ctx.stroke();
+          }
+        }
+      } else {
+        // Moon & Stars
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, 26, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#090d16';
+        ctx.beginPath();
+        ctx.arc(sunX - 10, sunY - 4, 24, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Stars
+        ctx.fillStyle = 'rgba(255,255,255,0.7)';
+        for (let i = 0; i < 15; i++) {
+          const sx = (i * 73) % (w - 150) + 40;
+          const sy = (i * 47) % 140 + 20;
+          ctx.fillRect(sx, sy, 2, 2);
+        }
+      }
+
+      // 2. Ground & Pot
+      const potW = 160;
+      const potH = 110;
+      const potX = w * 0.5 - potW / 2;
+      const potY = h - potH - 20;
+
+      // Soil line
+      ctx.fillStyle = isNight ? '#064e3b' : '#a7f3d0';
+      ctx.fillRect(0, h - 35, w, 35);
+
+      // Ceramic Pot
+      ctx.fillStyle = '#b45309';
+      ctx.beginPath();
+      ctx.moveTo(potX, potY);
+      ctx.lineTo(potX + potW, potY);
+      ctx.lineTo(potX + potW - 25, potY + potH);
+      ctx.lineTo(potX + 25, potY + potH);
+      ctx.closePath();
+      ctx.fill();
+
+      // Pot rim
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(potX - 8, potY - 10, potW + 16, 14);
+
+      // Soil inside pot
+      ctx.fillStyle = '#451a03';
+      ctx.beginPath();
+      ctx.ellipse(potX + potW / 2, potY, potW / 2 - 6, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 3. Root Water flow (blue pulses)
+      const waterRate = STATE.params.water / 100;
+      ctx.strokeStyle = '#0284c7';
+      ctx.lineWidth = 3;
+      // Roots
+      ctx.beginPath();
+      ctx.moveTo(potX + potW / 2, potY + 5);
+      ctx.quadraticCurveTo(potX + 40, potY + 45, potX + 35, potY + 80);
+      ctx.moveTo(potX + potW / 2, potY + 5);
+      ctx.quadraticCurveTo(potX + potW - 40, potY + 45, potX + potW - 35, potY + 80);
+      ctx.stroke();
+
+      if (waterRate > 0.1 && STATE.isPlaying) {
+        // Water droplets traveling up root
+        const pulse = (performance.now() * 0.08) % 60;
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(potX + 50 + pulse * 0.4, potY + 80 - pulse, 3.5, 0, Math.PI * 2);
+        ctx.arc(potX + potW - 50 - pulse * 0.4, potY + 80 - pulse, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 4. Plant Stem & Foliage
+      const plantCenterX = potX + potW / 2;
+      const stemTopY = potY - 140;
+
+      // Stem
+      ctx.strokeStyle = '#059669';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(plantCenterX, potY);
+      ctx.quadraticCurveTo(plantCenterX - 15, potY - 70, plantCenterX, stemTopY);
+      ctx.stroke();
+
+      // Leaves with color reflecting Chlorophyll level
+      const chlFactor = STATE.params.chlorophyll / 100;
+      const leafColor = `rgb(${Math.round(40 + (1 - chlFactor) * 160)}, ${Math.round(150 * chlFactor + 50)}, 60)`;
+
+      function drawLeaf(x, y, angle, scale, label) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = leafColor;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(40, -50, 110, -30, 140, 0);
+        ctx.bezierCurveTo(110, 30, 40, 50, 0, 0);
+        ctx.fill();
+
+        // Main vein
+        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(5, 0);
+        ctx.lineTo(130, 0);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // Draw 4 lush leaves
+      drawLeaf(plantCenterX - 5, potY - 50, -0.45, 0.9);
+      drawLeaf(plantCenterX + 5, potY - 70, 0.35, 1.0);
+      drawLeaf(plantCenterX - 4, potY - 110, -0.65, 1.15);
+      drawLeaf(plantCenterX + 2, stemTopY, 0.5, 1.1);
+
+      // 5. Dynamic Gas Particles: CO2 influx and O2 release
+      if (STATE.isPlaying) {
+        // Oxygen Bubbles (cyan / blue floating up from leaves)
+        if (STATE.currentRate > 2) {
+          const spawnCount = Math.ceil(STATE.currentRate / 20);
+          if (Math.random() < 0.35 * spawnCount) {
+            STATE.bubbles.push({
+              x: plantCenterX + (Math.random() - 0.5) * 120,
+              y: potY - 70 - Math.random() * 80,
+              vy: 0.8 + Math.random() * (STATE.currentRate / 30),
+              vx: (Math.random() - 0.5) * 0.8,
+              rad: 4 + Math.random() * 5,
+              alpha: 1.0
+            });
+          }
+        }
+      }
+
+      // Update & render O2 bubbles
+      for (let i = STATE.bubbles.length - 1; i >= 0; i--) {
+        const b = STATE.bubbles[i];
+        if (STATE.isPlaying) {
+          b.y -= b.vy;
+          b.x += b.vx;
+          b.alpha -= 0.006;
+        }
+
+        ctx.fillStyle = `rgba(56, 189, 248, ${Math.max(0, b.alpha)})`;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.rad, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Little highlight
+        ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0, b.alpha * 0.8)})`;
+        ctx.beginPath();
+        ctx.arc(b.x - b.rad * 0.3, b.y - b.rad * 0.3, b.rad * 0.35, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Bubble O2 label
+        if (b.rad > 6 && b.alpha > 0.4) {
+          ctx.fillStyle = `rgba(15, 23, 42, ${b.alpha})`;
+          ctx.font = 'bold 9px sans-serif';
+          ctx.fillText('O₂', b.x - 6, b.y + 3);
+        }
+
+        if (b.y < 30 || b.alpha <= 0) {
+          STATE.bubbles.splice(i, 1);
+        }
+      }
+
+      // 6. Air CO2 particles drifting towards leaf stomata
+      ctx.fillStyle = isNight ? 'rgba(148, 163, 184, 0.4)' : 'rgba(71, 85, 105, 0.45)';
+      const co2Active = STATE.params.co2 > 50 && STATE.isPlaying;
+      for (let p of STATE.particles) {
+        if (co2Active) {
+          // Drift towards leaf center
+          const dx = plantCenterX - p.x;
+          const dy = (potY - 90) - p.y;
+          p.x += dx * 0.004 * p.speed;
+          p.y += dy * 0.004 * p.speed;
+
+          if (Math.hypot(dx, dy) < 25) {
+            p.x = Math.random() < 0.5 ? 20 : w - 40;
+            p.y = 80 + Math.random() * 200;
+          }
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.rad, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = '8px sans-serif';
+        ctx.fillText('CO₂', p.x + 4, p.y + 3);
+      }
+
+      // 7. Glucose Storage Jar on the right
+      const jarX = w - 120;
+      const jarY = h - 130;
+      const jarW = 60;
+      const jarH = 80;
+
+      ctx.fillStyle = 'rgba(255,255,255,0.7)';
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 2;
+      ctx.fillRect(jarX, jarY, jarW, jarH);
+      ctx.strokeRect(jarX, jarY, jarW, jarH);
+
+      // Sugar fill
+      const sugarLevel = Math.min(jarH - 6, (STATE.totalSugar % 50) * 1.5);
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(jarX + 3, jarY + jarH - sugarLevel - 2, jarW - 6, sugarLevel);
+
+      // Jar label
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 9px sans-serif';
+      ctx.fillText('C₆H₁₂O₆', jarX + 8, jarY + 16);
+      ctx.font = '8px sans-serif';
+      ctx.fillText(I18N[STATE.lang].sugarUnit, jarX + 6, jarY + 28);
+    }
+
+    // --- TAB 2: CHLOROPLAST VIEW & ATOMS ---
+    function setupChloroplastView() {
+      document.getElementById('btnPhaseLight').addEventListener('click', () => setPhase('light'));
+      document.getElementById('btnPhaseDark').addEventListener('click', () => setPhase('dark'));
+      document.getElementById('btnPhaseAll').addEventListener('click', () => setPhase('all'));
+
+      document.getElementById('btnToggleMolecules').addEventListener('click', () => {
+        STATE.showMolecules = !STATE.showMolecules;
+        document.getElementById('molecularView').style.display = STATE.showMolecules ? 'block' : 'none';
+        if (STATE.showMolecules) renderMoleculesScheme();
+      });
+
+      updatePhaseDescription();
+    }
+
+    function setPhase(phase) {
+      STATE.selectedPhase = phase;
+      document.getElementById('btnPhaseLight').classList.toggle('active', phase === 'light');
+      document.getElementById('btnPhaseDark').classList.toggle('active', phase === 'dark');
+      document.getElementById('btnPhaseAll').classList.toggle('active', phase === 'all');
+      updatePhaseDescription();
+      renderChloroplast();
+    }
+
+    function updatePhaseDescription() {
+      const data = CHLORO_THEORY[STATE.selectedPhase] || CHLORO_THEORY.all;
+      const box = document.getElementById('phaseDescBox');
+      box.innerHTML = `<h4 style="color: #6ee7b7; margin-bottom: 0.35rem; font-size: 1rem;">${data.title[STATE.lang]}</h4>` +
+        `<div>${data.desc[STATE.lang]}</div>`;
+    }
+
+    function renderChloroplast() {
+      const canvas = document.getElementById('chloroCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Outer & Inner membrane oval
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const rx = 380;
+      const ry = 160;
+
+      // Outer membrane
+      ctx.strokeStyle = '#047857';
+      ctx.lineWidth = 10;
+      ctx.fillStyle = '#064e3b';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Inner membrane
+      ctx.strokeStyle = '#059669';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx - 12, ry - 12, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Stroma background
+      const stromaGlow = STATE.selectedPhase === 'dark' || STATE.selectedPhase === 'all';
+      ctx.fillStyle = stromaGlow ? '#065f46' : '#044e39';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx - 16, ry - 16, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Draw Thylakoid Stacks (Grana)
+      const thylakoidHighlight = STATE.selectedPhase === 'light' || STATE.selectedPhase === 'all';
+      const granumColor = thylakoidHighlight ? '#10b981' : '#059669';
+      const granumBorder = thylakoidHighlight ? '#6ee7b7' : '#047857';
+
+      function drawGranum(gx, gy, discs) {
+        ctx.fillStyle = granumColor;
+        ctx.strokeStyle = granumBorder;
+        ctx.lineWidth = 2;
+        for (let d = 0; d < discs; d++) {
+          const dy = gy + (d - discs / 2) * 12;
+          ctx.beginPath();
+          ctx.ellipse(gx, dy, 32, 8, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+
+      // 4 Grana clusters
+      drawGranum(cx - 200, cy - 20, 5);
+      drawGranum(cx - 110, cy + 30, 6);
+      drawGranum(cx - 20, cy - 35, 5);
+      drawGranum(cx + 80, cy + 25, 6);
+
+      // Lamellae connecting thylakoids
+      ctx.strokeStyle = granumBorder;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cx - 200, cy - 20);
+      ctx.lineTo(cx - 110, cy + 30);
+      ctx.lineTo(cx - 20, cy - 35);
+      ctx.lineTo(cx + 80, cy + 25);
+      ctx.stroke();
+
+      // Labels on Diagram
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillStyle = '#a7f3d0';
+      ctx.fillText(STATE.lang === 'ru' ? 'Наружная и внутренняя мембраны' : (STATE.lang === 'kz' ? 'Сыртқы және ішкі жарғақшалар' : 'Outer & Inner Membranes'), cx - 350, 40);
+      ctx.fillText(STATE.lang === 'ru' ? 'Строма (Цикл Кальвина)' : (STATE.lang === 'kz' ? 'Строма (Кальвин циклі)' : 'Stroma (Calvin Cycle)'), cx + 180, cy - 60);
+      ctx.fillText(STATE.lang === 'ru' ? 'Граны (стопки тилакоидов: Световая фаза)' : (STATE.lang === 'kz' ? 'Граналар (жарық фазасы)' : 'Grana (Thylakoids: Light reactions)'), cx - 220, cy + 90);
+
+      // Phase Highlights Overlay
+      if (STATE.selectedPhase === 'light') {
+        // Sunlight photons entering thylakoids
+        ctx.fillStyle = '#fde047';
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 3;
+        for (let i = 0; i < 4; i++) {
+          ctx.beginPath();
+          ctx.moveTo(cx - 260 + i * 70, 30);
+          ctx.lineTo(cx - 220 + i * 70, cy - 20);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#fef08a';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('2 H₂O ➔ 4 H⁺ + 4 e⁻ + O₂↑', cx - 230, cy + 120);
+        ctx.fillText('АТФ + НАДФ·Н ➔ в строму', cx - 80, cy - 60);
+      } else if (STATE.selectedPhase === 'dark') {
+        // Calvin Cycle cycle ring in stroma
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 4;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.arc(cx + 220, cy, 55, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('CO₂ ➔ Рубиско', cx + 175, cy - 20);
+        ctx.fillText('➔ C₆H₁₂O₆ (Глюкоза)', cx + 160, cy + 30);
+      }
+    }
+
+    function renderMoleculesScheme() {
+      const canvas = document.getElementById('moleculesCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillStyle = '#0f172a';
+
+      // Ball and stick schematic for 6CO2 + 6H2O -> C6H12O6 + 6O2
+      // C = black/grey, O = red, H = white/blue
+      function drawAtom(x, y, color, label) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(x, y, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = (color === '#f8fafc' || color === '#ffffff') ? '#0f172a' : '#ffffff';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, x, y);
+      }
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText('6 CO₂ (Углекислый газ):', 20, 30);
+      drawAtom(80, 70, '#ef4444', 'O');
+      drawAtom(105, 70, '#475569', 'C');
+      drawAtom(130, 70, '#ef4444', 'O');
+
+      ctx.fillText('6 H₂O (Вода):', 220, 30);
+      drawAtom(270, 80, '#38bdf8', 'H');
+      drawAtom(290, 65, '#ef4444', 'O');
+      drawAtom(310, 80, '#38bdf8', 'H');
+
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillStyle = '#059669';
+      ctx.fillText('➔', 380, 75);
+
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText('C₆H₁₂O₆ (Глюкоза, кольцо):', 440, 30);
+      // Small 6-carbon ring
+      const ringX = 540;
+      const ringY = 70;
+      for (let i = 0; i < 6; i++) {
+        const ang = (i * Math.PI) / 3;
+        drawAtom(ringX + Math.cos(ang) * 26, ringY + Math.sin(ang) * 26, '#475569', 'C');
+      }
+
+      ctx.fillText('6 O₂ (Кислород):', 700, 30);
+      drawAtom(750, 70, '#ef4444', 'O');
+      drawAtom(772, 70, '#ef4444', 'O');
+    }
+
+    // --- TAB 3: CHARTS ---
+    function setupCharts() {
+      const bLight = document.getElementById('btnGraphLight');
+      const bCo2 = document.getElementById('btnGraphCo2');
+      const bTemp = document.getElementById('btnGraphTemp');
+
+      function setGraph(type) {
+        STATE.selectedGraph = type;
+        bLight.className = type === 'light' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+        bCo2.className = type === 'co2' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+        bTemp.className = type === 'temp' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+        renderAnalysisChart();
+      }
+
+      bLight.addEventListener('click', () => setGraph('light'));
+      bCo2.addEventListener('click', () => setGraph('co2'));
+      bTemp.addEventListener('click', () => setGraph('temp'));
+
+      document.getElementById('btnExportChartPng').addEventListener('click', () => {
+        const canvas = document.getElementById('analysisChartCanvas');
+        const link = document.createElement('a');
+        link.download = `photosynthesis_chart_${STATE.selectedGraph}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+    }
+
+    function renderAnalysisChart() {
+      const canvas = document.getElementById('analysisChartCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width || 700;
+      canvas.height = 360;
+
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const padL = 60;
+      const padR = 40;
+      const padT = 40;
+      const padB = 50;
+
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      // Draw Grid & Axes
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      for (let yStep = 0; yStep <= 5; yStep++) {
+        const y = padT + (plotH / 5) * yStep;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '11px sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(Math.round(100 - yStep * 20), padL - 8, y + 4);
+      }
+
+      // Axes labels
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+
+      let xLabel = '';
+      let maxX = 100;
+      let currX = 0;
+      let curveColor = '#059669';
+
+      if (STATE.selectedGraph === 'light') {
+        xLabel = STATE.lang === 'ru' ? 'Интенсивность света (%)' : (STATE.lang === 'kz' ? 'Жарық қарқындылығы (%)' : 'Light Intensity (%)');
+        maxX = 100;
+        currX = STATE.params.light;
+        curveColor = '#f59e0b';
+      } else if (STATE.selectedGraph === 'co2') {
+        xLabel = STATE.lang === 'ru' ? 'Концентрация CO₂ (ppm)' : (STATE.lang === 'kz' ? 'CO₂ концентрациясы (ppm)' : 'CO₂ Concentration (ppm)');
+        maxX = 1000;
+        currX = STATE.params.co2;
+        curveColor = '#0284c7';
+      } else if (STATE.selectedGraph === 'temp') {
+        xLabel = STATE.lang === 'ru' ? 'Температура (°C)' : (STATE.lang === 'kz' ? 'Температура (°C)' : 'Temperature (°C)');
+        maxX = 50;
+        currX = STATE.params.temp;
+        curveColor = '#dc2626';
+      }
+
+      ctx.fillText(xLabel, padL + plotW / 2, h - 12);
+
+      // Y-axis label
+      ctx.save();
+      ctx.translate(16, padT + plotH / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText(STATE.lang === 'ru' ? 'Скорость фотосинтеза (усл. ед.)' : (STATE.lang === 'kz' ? 'Жылдамдық (шартты бірлік)' : 'Rate (rel. units)'), 0, 0);
+      ctx.restore();
+
+      // Plot Theoretical Curve
+      ctx.strokeStyle = curveColor;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+
+      const steps = 60;
+      let currPointY = 0;
+
+      for (let s = 0; s <= steps; s++) {
+        const testVal = (maxX / steps) * s;
+        const testParams = Object.assign({}, STATE.params);
+        if (STATE.selectedGraph === 'light') testParams.light = testVal;
+        if (STATE.selectedGraph === 'co2') testParams.co2 = testVal;
+        if (STATE.selectedGraph === 'temp') testParams.temp = testVal;
+
+        const rate = calculatePhotosynthesis(testParams).rate;
+        const px = padL + (testVal / maxX) * plotW;
+        const py = padT + plotH - (rate / 100) * plotH;
+
+        if (s === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+
+        if (Math.abs(testVal - currX) < (maxX / steps)) {
+          currPointY = py;
+        }
+      }
+      ctx.stroke();
+
+      // Current Experiment Point Marker
+      const ptX = padL + (currX / maxX) * plotW;
+      const ptY = padT + plotH - (STATE.currentRate / 100) * plotH;
+
+      ctx.fillStyle = '#f43f5e';
+      ctx.beginPath();
+      ctx.arc(ptX, ptY, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'white';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Point coordinates tooltip
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`(${currX}, ${STATE.currentRate})`, ptX + 10, ptY - 8);
+
+      // Annotation text under graph
+      const ann = document.getElementById('chartAnnotation');
+      if (STATE.selectedGraph === 'light') {
+        ann.innerHTML = STATE.lang === 'ru' 
+          ? '<strong>Кривая светового насыщения:</strong> при слабом освещении скорость линейно растет. При высокой интенсивности света кривая выходит на плато (насыщение фотосистем).'
+          : (STATE.lang === 'kz'
+            ? '<strong>Жарық қанығу қисығы:</strong> әлсіз жарықта жылдамдық түзу өседі. Жоғары қарқындылықта қанығу деңгейіне шығады.'
+            : '<strong>Light saturation curve:</strong> initial linear rise transitioning into an asymptote as photochemical turnover saturates.');
+      } else if (STATE.selectedGraph === 'co2') {
+        ann.innerHTML = STATE.lang === 'ru'
+          ? '<strong>Зависимость от CO₂:</strong> повышение углекислого газа увеличивает скорость до насыщения карбоксилирования Рубиско (около 800–1000 ppm).'
+          : (STATE.lang === 'kz'
+            ? '<strong>CO₂-ге тәуелділік:</strong> көмірқышқыл газын арттыру Рубиско ферментінің қанығу деңгейіне дейін жылдамдықты өсіреді.'
+            : '<strong>CO₂ response curve:</strong> hyperbolic saturation as RuBisCO active sites become fully occupied with substrate.');
+      } else {
+        ann.innerHTML = STATE.lang === 'ru'
+          ? '<strong>Температурный колокол:</strong> рост активности ферментов достигает оптимума при 26–29°C. При дальнейшем нагреве (>40°C) происходит необратимая денатурация белков.'
+          : (STATE.lang === 'kz'
+            ? '<strong>Температуралық қисық:</strong> ферменттер белсенділігі 26–29°C кезінде оптимумға жетеді. 40°C-тан жоғары нәруыздар денатурацияға ұшырайды.'
+            : '<strong>Temperature bell-curve:</strong> Arrhenius thermal acceleration peaking at ~28°C followed by steep enzymatic denaturation above 42°C.');
+      }
+    }
+
+    // --- TAB 4: EXPERIMENTS & PRESETS ---
+    function setupPresets() {
+      renderPresets();
+    }
+
+    function renderPresets() {
+      const grid = document.getElementById('presetsGrid');
+      grid.innerHTML = '';
+      PRESETS.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'preset-card';
+        card.innerHTML = `<div class="preset-title">${p.icon} <span>${p.title[STATE.lang]}</span></div>` +
+          `<div class="preset-desc">${p.desc[STATE.lang]}</div>`;
+        card.addEventListener('click', () => {
+          Object.assign(STATE.params, p.params);
+          document.getElementById('sliderLight').value = STATE.params.light;
+          document.getElementById('sliderCo2').value = STATE.params.co2;
+          document.getElementById('sliderTemp').value = STATE.params.temp;
+          document.getElementById('sliderWater').value = STATE.params.water;
+          document.getElementById('sliderChl').value = STATE.params.chlorophyll;
+          document.getElementById('numLight').innerText = STATE.params.light + '%';
+          document.getElementById('numCo2').innerText = STATE.params.co2 + ' ppm';
+          document.getElementById('numTemp').innerText = STATE.params.temp + ' °C';
+          document.getElementById('numWater').innerText = STATE.params.water + '%';
+          document.getElementById('numChl').innerText = STATE.params.chlorophyll + '%';
+          setDayNight(STATE.params.light > 0);
+          updateSimulationMetrics();
+          switchTab('lab');
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function setupTable() {
+      document.getElementById('btnRecordQuick').addEventListener('click', recordExperiment);
+      document.getElementById('btnRecordTable').addEventListener('click', recordExperiment);
+      document.getElementById('btnClearTable').addEventListener('click', () => {
+        STATE.experiments = [];
+        renderTable();
+        saveStorage();
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        if (STATE.experiments.length === 0) {
+          alert('Таблица измерений пуста!');
+          return;
+        }
+        let csv = 'ID,Light_pct,CO2_ppm,Temp_C,Water_pct,Chlorophyll_pct,Rate_rel,Limiting_factor\n';
+        STATE.experiments.forEach(row => {
+          csv += `${row.id},${row.light},${row.co2},${row.temp},${row.water},${row.chl},${row.rate},${row.limiting}\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'photosynthesis_experiments.csv';
+        a.click();
+      });
+
+      document.getElementById('btnPrintSheet').addEventListener('click', () => {
+        window.print();
+      });
+
+      renderTable();
+    }
+
+    function recordExperiment() {
+      const id = STATE.experiments.length + 1;
+      const row = {
+        id,
+        light: STATE.params.light,
+        co2: STATE.params.co2,
+        temp: STATE.params.temp,
+        water: STATE.params.water,
+        chl: STATE.params.chlorophyll,
+        rate: STATE.currentRate,
+        limiting: STATE.limitingKey
+      };
+      STATE.experiments.push(row);
+      renderTable();
+      saveStorage();
+
+      const btn = document.getElementById('btnRecordQuick');
+      btn.innerText = '✅ ' + (STATE.lang === 'ru' ? 'Записано!' : (STATE.lang === 'kz' ? 'Жазылды!' : 'Recorded!'));
+      setTimeout(() => { btn.innerText = I18N[STATE.lang].recordResultBtn; }, 1200);
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('expTableBody');
+      tbody.innerHTML = '';
+      const empty = document.getElementById('tableEmptyNotice');
+
+      if (STATE.experiments.length === 0) {
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+
+      STATE.experiments.forEach(r => {
+        const tr = document.createElement('tr');
+        const limitTitle = LIMITING_INFO[r.limiting] ? LIMITING_INFO[r.limiting].title[STATE.lang] : r.limiting;
+        tr.innerHTML = `<td>${r.id}</td>` +
+          `<td>Опыт #${r.id}</td>` +
+          `<td>${r.light}%</td>` +
+          `<td>${r.co2} ppm</td>` +
+          `<td>${r.temp}°C</td>` +
+          `<td>${r.water}%</td>` +
+          `<td>${r.chl}%</td>` +
+          `<td><strong>${r.rate}</strong></td>` +
+          `<td><span class="badge" style="background:#e0f2fe;color:#0369a1;">${limitTitle}</span></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // --- TAB 5: TRAINER ---
+    let currentTier = 1;
+    function setupTrainer() {
+      const b1 = document.getElementById('btnTier1');
+      const b2 = document.getElementById('btnTier2');
+      const b3 = document.getElementById('btnTier3');
+
+      function setTier(t) {
+        currentTier = t;
+        b1.classList.toggle('btn-primary', t === 1);
+        b1.classList.toggle('btn-outline', t !== 1);
+        b2.classList.toggle('btn-primary', t === 2);
+        b2.classList.toggle('btn-outline', t !== 2);
+        b3.classList.toggle('btn-primary', t === 3);
+        b3.classList.toggle('btn-outline', t !== 3);
+        renderTrainer();
+      }
+
+      b1.addEventListener('click', () => setTier(1));
+      b2.addEventListener('click', () => setTier(2));
+      b3.addEventListener('click', () => setTier(3));
+      setTier(1);
+    }
+
+    function renderTrainer() {
+      const container = document.getElementById('trainerTasksContainer');
+      container.innerHTML = '';
+
+      const tasks = TRAINER_TASKS.filter(t => t.tier === currentTier);
+      tasks.forEach((task, idx) => {
+        const card = document.createElement('div');
+        card.className = 'quiz-card';
+
+        const title = task.title[STATE.lang] || task.title.ru;
+        const qText = task.q[STATE.lang] || task.q.ru;
+
+        let contentHtml = `<div class="quiz-q-num">${title}</div><div class="quiz-q-text">${qText}</div>`;
+
+        if (task.type === 'choice') {
+          contentHtml += `<div class="quiz-options">`;
+          task.options.forEach((opt, oIdx) => {
+            const optText = opt.text[STATE.lang] || opt.text.ru;
+            contentHtml += `<button class="quiz-opt-btn" data-t="${task.id}" data-o="${oIdx}">${optText}</button>`;
+          });
+          contentHtml += `</div>`;
+        } else if (task.type === 'sim_config') {
+          contentHtml += `<div style="display:flex; gap:0.5rem; align-items:center;">
+            <button class="btn btn-primary btn-check-sim" data-t="${task.id}">🔍 Проверить настройки лаборатории</button>
+            <span style="font-size:0.8rem; color:var(--text-muted);">Текущие параметры: Свет ${STATE.params.light}%, CO₂ ${STATE.params.co2} ppm, T ${STATE.params.temp}°C, H₂O ${STATE.params.water}%</span>
+          </div>`;
+        }
+
+        contentHtml += `<div class="quiz-feedback" id="fb_${task.id}"></div>`;
+        card.innerHTML = contentHtml;
+        container.appendChild(card);
+
+        // Choice task listeners
+        if (task.type === 'choice') {
+          card.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const oIdx = parseInt(btn.getAttribute('data-o'));
+              const isCorrect = task.options[oIdx].correct;
+              const fb = card.querySelector(`#fb_${task.id}`);
+
+              card.querySelectorAll('.quiz-opt-btn').forEach((b, i) => {
+                b.disabled = true;
+                if (task.options[i].correct) b.classList.add('correct');
+                else if (i === oIdx) b.classList.add('wrong');
+              });
+
+              fb.className = 'quiz-feedback show ' + (isCorrect ? 'success' : 'error');
+              fb.innerHTML = (isCorrect ? '✅ ' : '❌ ') + task.explanation[STATE.lang];
+            });
+          });
+        } else if (task.type === 'sim_config') {
+          card.querySelector('.btn-check-sim').addEventListener('click', () => {
+            const fb = card.querySelector(`#fb_${task.id}`);
+            const ok = task.targetCheck(STATE.params);
+            fb.className = 'quiz-feedback show ' + (ok ? 'success' : 'error');
+            fb.innerHTML = ok 
+              ? ('✅ ' + task.explanation[STATE.lang])
+              : ('❌ Условия пока не соблюдены. Перейдите во вкладку «Лаборатория», скорректируйте ползунки и вернитесь к проверке.');
+          });
+        }
+      });
+    }
+
+    // --- TAB 6: QUIZ ---
+    function setupQuiz() {
+      document.getElementById('quizTotal').innerText = QUIZ_QUESTIONS.length;
+      document.getElementById('btnRestartQuiz').addEventListener('click', () => {
+        STATE.quizAnswers = {};
+        STATE.quizScore = 0;
+        document.getElementById('quizScore').innerText = '0';
+        renderQuiz();
+      });
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+      let score = 0;
+
+      QUIZ_QUESTIONS.forEach((qItem, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'quiz-card';
+
+        const qText = qItem.q[STATE.lang] || qItem.q.ru;
+        let html = `<div class="quiz-q-num">Вопрос ${qIdx + 1} / ${QUIZ_QUESTIONS.length}</div>` +
+          `<div class="quiz-q-text">${qText}</div>` +
+          `<div class="quiz-options">`;
+
+        qItem.options.forEach((opt, oIdx) => {
+          const optText = opt.text[STATE.lang] || opt.text.ru;
+          html += `<button class="quiz-opt-btn" data-q="${qIdx}" data-o="${oIdx}">${optText}</button>`;
+        });
+        html += `</div><div class="quiz-feedback" id="qfb_${qIdx}"></div>`;
+        card.innerHTML = html;
+        container.appendChild(card);
+
+        // Check if already answered
+        if (STATE.quizAnswers[qIdx] !== undefined) {
+          const userAns = STATE.quizAnswers[qIdx];
+          const isCorrect = qItem.options[userAns].correct;
+          if (isCorrect) score++;
+
+          const fb = card.querySelector(`#qfb_${qIdx}`);
+          card.querySelectorAll('.quiz-opt-btn').forEach((b, i) => {
+            b.disabled = true;
+            if (qItem.options[i].correct) b.classList.add('correct');
+            else if (i === userAns) b.classList.add('wrong');
+          });
+          fb.className = 'quiz-feedback show ' + (isCorrect ? 'success' : 'error');
+          fb.innerHTML = (isCorrect ? '✅ ' : '❌ ') + qItem.expl[STATE.lang];
+        } else {
+          // Event listener
+          card.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const oIdx = parseInt(btn.getAttribute('data-o'));
+              STATE.quizAnswers[qIdx] = oIdx;
+              renderQuiz();
+            });
+          });
+        }
+      });
+
+      STATE.quizScore = score;
+      document.getElementById('quizScore').innerText = score;
+    }
+  </script>
+</body>
+</html>

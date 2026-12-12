@@ -1,0 +1,138 @@
+/* Ұстаз Лаб — motion layer. Effects re-created in vanilla CSS/JS in the spirit of Animata (MIT) components:
+   interactive grid, animated beams, moving gradient, shooting stars, ai-button, arrow-button, duolingo 3D,
+   icon-ripple, work/shining buttons, glowing & tilt cards, wave-reveal, cycle text, counter, ticker. */
+@property --az-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{
+  --font-heading:'Source Serif 4','Tiempos Headline','Iowan Old Style',Georgia,serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --az-ease:cubic-bezier(.22,1,.36,1);--az-a:#2E8B6E;--az-b:#1F5C4D;--az-c:#2F5DA8;
+}
+@keyframes az-spin{to{--az-angle:360deg}}
+
+/* ================= TYPE ================= */
+h1,h2,h3,h4,.hero-title,.page-hero-title,.showcase-title,.course-title,.footer-title{font-family:var(--font-heading)!important;font-weight:600;letter-spacing:-.015em;text-transform:none}
+h1,.hero-title,.page-hero-title{letter-spacing:-.025em;line-height:1.12}
+.luxury-phone-number{font-family:var(--font-mono)!important;letter-spacing:-.01em}
+.logo-tagline span:last-child{font-family:var(--font-mono);font-size:10.5px}
+
+/* ================= PROGRESS ================= */
+.az-progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--az-a),var(--az-b),var(--az-c));z-index:9999;pointer-events:none}
+
+/* ================= BACKGROUNDS ================= */
+.az-host{position:relative;isolation:isolate;overflow:hidden}
+.az-host>.container{position:relative;z-index:2}
+.az-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+/* Animata "Grid" (notebook squares) + soft static blobs on first screens */
+.az-mesh{position:absolute;inset:0;background:#fbf7ec}
+.az-mesh::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#cfe0f2 1px,transparent 1px),linear-gradient(to right,#cfe0f2 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse at 50% 32%,#000 25%,transparent 82%);mask-image:radial-gradient(ellipse at 50% 32%,#000 25%,transparent 82%)}
+.az-mesh::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(420px circle at 10% 14%,rgba(245,194,66,.30),transparent 70%),
+  radial-gradient(520px circle at 92% 8%,rgba(46,139,110,.20),transparent 70%),
+  radial-gradient(480px circle at 72% 98%,rgba(232,116,59,.13),transparent 70%)}
+/* dark board section: Animata "Diagonal lines" as chalk hatching */
+.lead-section .az-mesh{background:transparent}
+.lead-section .az-mesh::before{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0,rgba(255,255,255,.07) 1px,transparent 0,transparent 50%);background-size:16px 16px;-webkit-mask-image:none;mask-image:none}
+.lead-section .az-mesh::after{background:radial-gradient(520px circle at 8% 10%,rgba(245,194,66,.16),transparent 70%),radial-gradient(520px circle at 95% 90%,rgba(46,139,110,.28),transparent 70%)}
+/* diagonal-lines for alternate sections */
+.section-alt{background-image:radial-gradient(rgba(31,92,77,.20) 1px,transparent 1px);background-size:22px 22px}
+
+/* ================= BUTTONS ================= */
+.btn{position:relative;isolation:isolate;overflow:hidden;transition:transform .35s var(--az-ease),box-shadow .4s ease,filter .3s}
+.btn:active{transform:scale(.97)}
+.btn i{transition:transform .5s var(--az-ease)}
+/* shine sweep (shining-button) */
+.btn::after{content:"";position:absolute;top:0;left:-70px;width:36px;height:100%;background:rgba(255,255,255,.22);transform:rotate(30deg) scaleY(1.7);transition:left .8s ease-in-out;pointer-events:none}
+.btn:hover::after{left:calc(100% + 30px)}
+/* PRIMARY = ai-button: dark core, rotating gradient border, glow, sparkles */
+.btn-primary:not(.btn-sm){color:#fff!important;border:2px solid transparent!important;
+  background:linear-gradient(#14302a,#1b3f36) padding-box,conic-gradient(from var(--az-angle),#2E8B6E,#7DB3F0,#2F5DA8,#F5C242,#2E8B6E) border-box!important;
+  animation:az-spin 3.4s linear infinite;box-shadow:0 12px 32px -12px rgba(31,92,77,.7),inset 0 0 22px rgba(46,139,110,.35)}
+.btn-primary:not(.btn-sm):hover{transform:translateY(-3px);box-shadow:0 18px 40px -12px rgba(31,92,77,.85),inset 0 0 30px rgba(46,139,110,.55);animation-duration:1.6s}
+.az-sp{position:absolute;left:var(--l);bottom:30%;font-size:var(--fs);color:#fde68a;opacity:0;pointer-events:none;z-index:2;font-style:normal}
+.btn:hover .az-sp{animation:az-spark 1.1s ease-out var(--dl) infinite}
+@keyframes az-spark{0%{transform:translateY(0) scale(.4) rotate(0);opacity:0}25%{opacity:1}100%{transform:translateY(-34px) scale(1.2) rotate(90deg);opacity:0}}
+/* HEADER CTA = duolingo 3D press */
+.btn-sm.btn-primary{background:linear-gradient(#2E8B6E,#1F5C4D)!important;border:0!important;color:#fff!important;border-radius:12px;box-shadow:0 4px 0 #123D32,0 10px 18px -8px rgba(31,92,77,.6);transition:transform .12s,box-shadow .12s,filter .2s;animation:none}
+.btn-sm.btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 5px 0 #123D32,0 14px 22px -8px rgba(31,92,77,.6)}
+.btn-sm.btn-primary:active{transform:translateY(4px);box-shadow:0 0 0 #123D32}
+/* SECONDARY = arrow-button: arrow panel slides over the label */
+.btn-secondary{border:2px solid var(--az-b)!important;color:var(--az-b)!important;background:#fff!important;border-radius:999px}
+.btn-secondary::before{content:"→";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;line-height:1;background:linear-gradient(100deg,var(--az-b),var(--az-a));color:#fff;transform:translateX(-101%);transition:transform .45s var(--az-ease);z-index:3}
+.btn-secondary:hover::before{transform:translateX(0)}
+.btn-secondary:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(31,92,77,.6)}
+/* messenger buttons = icon-ripple */
+.btn-whatsapp i,.btn-telegram i{position:relative}
+.btn-whatsapp i::after,.btn-telegram i::after{content:"";position:absolute;inset:-7px;border:2px solid currentColor;border-radius:50%;opacity:0;animation:az-ping 2s ease-out infinite}
+@keyframes az-ping{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+.btn-whatsapp:hover,.btn-telegram:hover{transform:translateY(-3px);box-shadow:0 14px 28px -12px rgba(0,0,0,.45)}
+.header-actions .messenger-btn{position:relative;transition:transform .35s var(--az-ease);animation:az-pulse 2.8s ease-out infinite}
+.header-actions .messenger-btn.wa{--pc:37,211,102}.header-actions .messenger-btn.tg{--pc:42,171,238}.header-actions .messenger-btn.phone{--pc:99,0,202}
+@keyframes az-pulse{0%{box-shadow:0 0 0 0 rgba(var(--pc,99,0,202),.45)}70%,100%{box-shadow:0 0 0 12px rgba(var(--pc,99,0,202),0)}}
+.header-actions .messenger-btn:hover{transform:translateY(-3px) rotate(-8deg) scale(1.1)}
+/* card links = work-button: fill rises from the bottom */
+.showcase-action a:not(.btn){position:relative;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;overflow:hidden;isolation:isolate;border:1px solid rgba(31,92,77,.25);transition:color .35s,transform .2s}
+.showcase-action a:not(.btn)::before{content:"";position:absolute;left:-10%;bottom:0;width:120%;height:140%;background:linear-gradient(100deg,var(--az-b),var(--az-a));border-radius:50% 50% 0 0;transform:translateY(100%);transition:transform .45s var(--az-ease);z-index:-1}
+.showcase-action a:not(.btn):hover{color:#fff!important}
+.showcase-action a:not(.btn):hover::before{transform:translateY(0)}
+.showcase-action a:not(.btn):active{transform:scale(.95)}
+/* ripple on click */
+.az-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:az-rip .7s ease-out forwards;pointer-events:none;z-index:4}
+@keyframes az-rip{to{transform:scale(1);opacity:0}}
+
+/* ================= BADGES (running-border) ================= */
+.badge-pill{border:1.5px solid transparent!important;font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.01em;
+  background:linear-gradient(rgba(255,255,255,.92),rgba(255,255,255,.92)) padding-box,conic-gradient(from var(--az-angle),rgba(46,139,110,.15) 0 55%,var(--az-a),var(--az-c),rgba(46,139,110,.15)) border-box;
+  color:var(--az-b);animation:az-spin 4.5s linear infinite}
+.badge-pill i{color:var(--az-a)}
+.luxury-badge{font-family:var(--font-mono);font-size:11px}
+
+/* ================= CARDS ================= */
+.showcase-card,.course-card,.feature-box{position:relative;transform-style:preserve-3d;transition:transform .35s ease-out,box-shadow .5s ease}
+.showcase-card:hover,.course-card:hover,.feature-box:hover{box-shadow:0 30px 60px -22px rgba(31,92,77,.38)}
+.az-spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(46,139,110,.14),transparent 62%);z-index:0}
+.az-glowb{position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:conic-gradient(from var(--az-angle),transparent 0 55%,var(--az-a),var(--az-c),#7DB3F0,transparent);animation:az-spin 3.5s linear infinite;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.showcase-card:hover>.az-spot,.course-card:hover>.az-spot,.feature-box:hover>.az-spot,.showcase-card:hover>.az-glowb,.course-card:hover>.az-glowb,.feature-box:hover>.az-glowb{opacity:1}
+.showcase-card>*:not(.az-spot):not(.az-glowb),.course-card>*:not(.az-spot):not(.az-glowb){position:relative;z-index:1}
+.showcase-icon{transition:transform .6s var(--az-ease)}
+.showcase-card:hover .showcase-icon{transform:translateZ(30px) rotate(-8deg) scale(1.14)}
+.showcase-card.card-purple .az-glowb{opacity:1}
+
+/* ================= TEXT ================= */
+.text-gradient{background:linear-gradient(100deg,var(--az-b),var(--az-a),var(--az-c),var(--az-a),var(--az-b))!important;background-size:240% auto!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;animation:az-pan 6s linear infinite}
+@keyframes az-pan{to{background-position:240% 0}}
+.nav-link{background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0 2px;transition:background-size .4s var(--az-ease),color .3s}
+.nav-link:hover,.nav-item.active>.nav-link{background-size:100% 2px}
+/* wave reveal */
+.az-w{display:inline-block;white-space:nowrap}
+.az-ch{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);filter:blur(8px);animation:az-wave .8s var(--az-ease) forwards;animation-delay:calc(var(--i)*26ms + 120ms)}
+@keyframes az-wave{to{opacity:1;transform:none;filter:none}}
+/* cycle text: in-place swap, no width tricks */
+.az-cycle{display:inline-block;transition:opacity .28s ease,transform .28s ease,filter .28s ease}
+.az-cycle.swap{opacity:0;transform:translateY(-.35em);filter:blur(6px)}
+.az-cycle.pre{opacity:0;transform:translateY(.35em);filter:blur(6px);transition:none}
+/* blur-in on scroll */
+.az-blur{opacity:0;filter:blur(12px);transform:translateY(16px);transition:opacity .9s var(--az-ease),filter .9s var(--az-ease),transform .9s var(--az-ease)}
+.az-blur.in{opacity:1;filter:none;transform:none}
+/* stats */
+.az-stats{display:flex;gap:36px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+.az-stat{text-align:center}
+.az-stat b{display:block;font-family:var(--font-heading);font-size:38px;line-height:1;font-weight:700;color:var(--color-heading,#111);font-variant-numeric:tabular-nums}
+.az-stat span{font-family:var(--font-mono);font-size:12px;color:var(--color-text-muted,#6B7A74)}
+
+/* ================= TICKER ================= */
+.az-ticker{overflow:hidden;padding:18px 0;border-block:1px solid rgba(31,92,77,.12);background:linear-gradient(90deg,#fff,rgba(31,92,77,.04),#fff);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.az-ticker-track{display:flex;gap:40px;width:max-content;animation:az-marquee 38s linear infinite}
+.az-ticker:hover .az-ticker-track{animation-play-state:paused}
+.az-ticker span{font-family:var(--font-mono);font-size:14px;color:var(--color-text-muted,#6B7A74);white-space:nowrap}
+.az-ticker span::before{content:"✦";color:var(--az-a);margin-right:14px}
+@keyframes az-marquee{to{transform:translateX(-50%)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .az-ch,.az-blur{opacity:1!important;filter:none!important;transform:none!important}
+}
+
+/* highlighter marker under the changing word */
+.az-cycle.text-gradient{background:linear-gradient(transparent 62%,rgba(245,194,66,.65) 62%)!important;-webkit-text-fill-color:currentColor!important;color:var(--az-b)!important;animation:none!important;padding:0 .12em;border-radius:3px}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C00AE"/>
+      <stop offset="100%" stop-color="#6300CA"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#brandGrad)"/>
+  <rect x="24" y="15" width="12" height="12" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+  <rect x="24" y="27" width="12" height="12" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+  <rect x="24" y="39" width="12" height="12" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+  <rect x="12" y="27" width="12" height="12" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+  <rect x="36" y="27" width="12" height="12" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+  <text x="30" y="24" font-family="Arial,sans-serif" font-weight="bold" font-size="8" fill="#FFFFFF" text-anchor="middle">A</text>
+  <text x="30" y="36" font-family="Arial,sans-serif" font-weight="bold" font-size="8" fill="#FFFFFF" text-anchor="middle">B</text>
+  <text x="30" y="48" font-family="Arial,sans-serif" font-weight="bold" font-size="8" fill="#FFFFFF" text-anchor="middle">C</text>
+</svg>

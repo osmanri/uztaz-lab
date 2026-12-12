@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="luGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C00AE" />
+      <stop offset="62%" stop-color="#6300CA" />
+      <stop offset="100%" stop-color="#1300F6" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#luGrad)" />
+  <g fill="#ffffff" filter="url(#shadow)">
+    <!-- Open book -->
+    <path d="M12 20c0-2.2 1.8-4 4-4h14v28H16c-2.2 0-4-1.8-4-4V20zm24-4h14c2.2 0 4 1.8 4 4v20c0 2.2-1.8 4-4 4H36V16z" opacity="0.9"/>
+    <path d="M30 18v26c-3-1.5-8-1.5-12-1.5V18c4 0 9 0 12 0zm4 0c3 0 8 0 12 0v24.5c-4 0-9 0-12 1.5V18z"/>
+    <!-- Magnifier / checkmark highlight accent -->
+    <circle cx="43" cy="23" r="6" fill="#FBBF24" stroke="#ffffff" stroke-width="2"/>
+    <path d="M47 27l4 4" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M41 23l1.5 1.5 3-3" stroke="#78350F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+</svg>

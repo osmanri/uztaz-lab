@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экономический симулятор и бизнес-тренажер для школьников | Ұстаз Лаб</title>
+    <meta name="description" content="Обучающий бизнес-симулятор «Школа финансов» для уроков обществознания и финансовой грамотности. Управление бюджетом, инвестиции и стратегия для учеников.">
+    <meta name="keywords" content="экономический симулятор онлайн, финансовая грамотность для школьников игра, бизнес тренажер для урока, экономическая игра для детей, уроки финансов школа">
+    <link rel="canonical" href="https://ustazlab.kz/app/economic-simulator.html">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+    <meta property="og:title" content="Экономический симулятор и бизнес-тренажер для школьников | Ұстаз Лаб">
+    <meta property="og:description" content="Обучающий бизнес-симулятор «Школа финансов» для уроков обществознания и финансовой грамотности. Управление бюджетом, инвестиции и стратегия для учеников.">
+    <meta property="og:url" content="https://ustazlab.kz/app/economic-simulator.html">
+    <meta property="og:image" content="https://ustazlab.kz/images/screenshot_xfdsf111.jpg">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Экономический симулятор «Школа финансов» | Ұстаз Лаб">
+    <meta name="twitter:description" content="Интерактивный бизнес-тренажер финансовой грамотности для школьников онлайн!">
+    <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_xfdsf111.jpg">
+
+    <!-- Schema.org WebApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Экономический симулятор «Школа финансов»",
+      "url": "https://ustazlab.kz/app/economic-simulator.html",
+      "description": "Интерактивный образовательный симулятор управления личными финансами, бюджетом и инвестициями для школьников.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KZT"
+      },
+      "creator": {
+        "@type": "EducationalOrganization",
+        "name": "Ұстаз Лаб",
+        "url": "https://ustazlab.kz/"
+      }
+    }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+      <link rel="icon" type="image/svg+xml" href="images/fav-economic-simulator.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* === БАЗОВЫЕ СТИЛИ === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        #app {
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* === ЭКРАНЫ === */
+        .screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 1;
+            background: #f7fafc;
+        }
+
+        .screen.active {
+            display: block;
+            z-index: 10;
+        }
+
+        /* === ГЛАВНОЕ МЕНЮ === */
+        #main-menu {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 500px;
+            width: 100%;
+            z-index: 1;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .welcome-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .welcome-header h1 {
+            font-size: 3.5em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        .features-preview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .menu-section {
+            width: 100%;
+        }
+
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+
+        /* === КНОПКИ === */
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn.secondary {
+            background: rgba(255, 255, 255, 0.9);
+            color: #4a5568;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn.secondary:hover {
+            background: white;
+            border-color: #cbd5e0;
+            transform: translateY(-1px);
+        }
+
+        .btn.large {
+            padding: 20px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #4a5568;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn.large:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-icon {
+            font-size: 1.5em;
+        }
+
+        .btn-text {
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .btn-subtitle {
+            font-size: 0.85em;
+            opacity: 0.7;
+            font-weight: 400;
+        }
+
+        .btn.mini {
+            padding: 8px 16px;
+            font-size: 0.9em;
+        }
+
+        .btn.small {
+            padding: 6px 12px;
+            font-size: 0.8em;
+            border-radius: 6px;
+        }
+
+        .btn.disabled {
+            background: #f7fafc;
+            color: #a0aec0;
+            border: 2px solid #e2e8f0;
+            cursor: not-allowed;
+        }
+
+        .btn.success {
+            background: #c6f6d5;
+            color: #2f855a;
+            border: 2px solid #9ae6b4;
+            cursor: default;
+        }
+
+        /* === ИГРОВОЙ ЭКРАН === */
+        #game-screen {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 10px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+
+        .top-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .player-info {
+            display: flex;
+            gap: 30px;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .money {
+            color: #38a169;
+            font-weight: 600;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* === ОСНОВНОЙ КОНТЕНТ === */
+        .game-content {
+            display: grid;
+            grid-template-columns: 420px 1fr 300px;
+            gap: 30px;
+            padding: 0 20px 30px;
+            max-width: 1900px;
+            margin: 0 auto;
+            width: 98%;
+        }
+
+        /* === ЛЕВАЯ ПАНЕЛЬ === */
+        .sidebar {
+            background: rgba(247, 250, 252, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            height: fit-content;
+        }
+
+        .sidebar-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            padding: 4px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 8px 12px;
+            background: transparent;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85em;
+            font-weight: 500;
+            color: #718096;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #4a5568;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* === БАНКОВСКАЯ СЕКЦИЯ === */
+        .bank-section, .career-section, .shop-section {
+            margin-bottom: 25px;
+        }
+
+        .bank-section h4, .career-section h4, .shop-section h4 {
+            color: #4a5568;
+            margin-bottom: 10px;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-description {
+            color: #718096;
+            font-size: 0.85em;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .deposit-options, .credit-options, .job-options, .course-options, .shop-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .bank-btn {
+            padding: 10px 15px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9em;
+        }
+
+        .bank-btn:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+
+        .active-items {
+            background: white;
+            border-radius: 8px;
+            padding: 10px;
+            min-height: 40px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .no-items {
+            color: #718096;
+            font-size: 0.85em;
+            text-align: center;
+            padding: 15px;
+            font-style: italic;
+        }
+
+        /* === БАНКОВСКИЕ ПРОДУКТЫ === */
+        .bank-product-item {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .bank-product-item:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-color: #cbd5e0;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .product-amount {
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 0.95em;
+        }
+
+        .product-rate {
+            font-size: 0.85em;
+            color: #4299e1;
+            font-weight: 500;
+        }
+
+        .product-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .product-time {
+            font-size: 0.8em;
+            color: #718096;
+        }
+
+        .product-income {
+            font-size: 0.8em;
+            color: #38a169;
+            font-weight: 500;
+        }
+
+        .product-expense {
+            font-size: 0.8em;
+            color: #e53e3e;
+            font-weight: 500;
+        }
+
+        .credit-warning {
+            font-size: 0.75em;
+            color: #ed8936;
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        /* === ЦЕНТРАЛЬНАЯ ОБЛАСТЬ === */
+        .main-area {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .current-situation {
+            margin-bottom: 30px;
+        }
+
+        .current-situation h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .current-situation p {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .choices {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .choice-btn {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .choice-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(72, 187, 120, 0.4);
+        }
+
+        /* === ПРАВАЯ ПАНЕЛЬ === */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .achievements-mini, .tips, .notifications-panel {
+            background: rgba(247, 250, 252, 0.8);
+            border-radius: 15px;
+            padding: 15px;
+        }
+
+        .achievements-mini h4, .tips h4, .notifications-panel h4 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .no-achievements {
+            color: #a0aec0;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+
+        .tips p {
+            color: #4a5568;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        /* === ПАНЕЛЬ УВЕДОМЛЕНИЙ === */
+        .no-notifications {
+            color: #a0aec0;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+
+        .notification-item {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 8px;
+            font-size: 0.85em;
+            color: #4a5568;
+            line-height: 1.3;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .notification-item:hover {
+            border-color: #cbd5e0;
+            background: #f7fafc;
+        }
+
+        .notification-item.new {
+            border-color: #4299e1;
+            background: #ebf8ff;
+            box-shadow: 0 2px 4px rgba(66, 153, 225, 0.1);
+        }
+
+        .notification-timestamp {
+            font-size: 0.75em;
+            color: #a0aec0;
+            margin-top: 4px;
+        }
+
+        /* === МЕСЯЧНЫЙ ОТЧЕТ === */
+        .monthly-report {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .report-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .report-header h3 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        .report-subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .report-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .report-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .report-section h4 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .report-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .report-item:last-child {
+            border-bottom: none;
+        }
+
+        .report-item-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.95em;
+        }
+
+        .report-item-value {
+            font-weight: 600;
+            font-size: 1em;
+        }
+
+        .positive {
+            color: #68d391;
+        }
+
+        .negative {
+            color: #fc8181;
+        }
+
+        .report-summary {
+            grid-column: span 2;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .balance-change {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .continue-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .continue-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* === ЭКРАН ДОСТИЖЕНИЙ === */
+        #achievements-screen {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .achievements-container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .achievements-header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .achievements-header h1,
+        .achievements-header h2 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .achievements-subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .achievements-content {
+            padding: 30px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .achievement-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .achievement-card.unlocked {
+            border-color: #48bb78;
+            background: linear-gradient(135deg, #c6f6d5, #f0fff4);
+        }
+
+        .achievement-card.locked {
+            opacity: 0.6;
+            border-color: #cbd5e0;
+            background: #f7fafc;
+        }
+
+        .achievement-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .achievement-card.unlocked .achievement-icon {
+            color: #48bb78;
+        }
+
+        .achievement-card.locked .achievement-icon {
+            color: #a0aec0;
+        }
+
+        .achievement-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+
+        .achievement-description {
+            color: #4a5568;
+            line-height: 1.5;
+            font-size: 0.95em;
+        }
+
+        .achievement-status {
+            margin-top: 10px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .achievement-card.unlocked .achievement-status {
+            color: #2f855a;
+        }
+
+        .achievement-card.locked .achievement-status {
+            color: #718096;
+        }
+
+        .achievements-footer {
+            text-align: center;
+            padding: 20px 30px;
+            border-top: 1px solid #e2e8f0;
+            background: #f7fafc;
+        }
+
+
+
+        /* === АДАПТИВНОСТЬ === */
+        @media (max-width: 768px) {
+            .game-content {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .player-info {
+                flex-direction: column;
+                gap: 10px;
+                font-size: 1em;
+            }
+            
+            .top-panel {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+
+        .app-footer {
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            padding: 16px 0;
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        .app-footer a:hover {
+            color: #9C00AE !important;
+            text-decoration: underline !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Главное меню -->
+        <div id="main-menu" class="screen active">
+            <div class="welcome-container">
+                <div class="welcome-header">
+                    <h1><i class="fas fa-coins"></i> Школа финансов</h1>
+                    <p class="subtitle">Экономический симулятор для казахстанских школьников</p>
+                    <div class="features-preview">
+                        <div class="feature-item"><i class="fas fa-money-bill-wave"></i> Изучайте финансовую грамотность</div>
+                        <div class="feature-item"><i class="fas fa-graduation-cap"></i> Развивайте навыки и карьеру</div>
+                        <div class="feature-item"><i class="fas fa-bullseye"></i> Принимайте важные решения</div>
+                        <div class="feature-item"><i class="fas fa-trophy"></i> Достигайте финансовых целей</div>
+                    </div>
+                </div>
+                
+                <div class="menu-section">
+                    <div class="menu-buttons">
+                        <button class="btn primary large" onclick="startNewGame()">
+                            <span class="btn-icon"><i class="fas fa-rocket"></i></span>
+                            <span class="btn-text">Начать новую игру</span>
+                            <span class="btn-subtitle">Начните изучение финансов с 3,000₸</span>
+                        </button>
+                        <button class="btn secondary" onclick="loadGame()">
+                            <span class="btn-icon"><i class="fas fa-folder-open"></i></span>
+                            <span class="btn-text">Загрузить игру</span>
+                        </button>
+                        <button class="btn secondary" onclick="showAchievements()">
+                            <span class="btn-icon"><i class="fas fa-trophy"></i></span>
+                            <span class="btn-text">Достижения</span>
+                        </button>
+                        <button class="btn secondary" onclick="showHelp()">
+                            <span class="btn-icon"><i class="fas fa-question-circle"></i></span>
+                            <span class="btn-text">Как играть</span>
+                        </button>
+                        <a href="/for-teachers/app" class="btn secondary" style="text-decoration:none; display:flex; align-items:center;">
+                            <span class="btn-icon"><i class="fas fa-th-large"></i></span>
+                            <span class="btn-text">Каталог приложений</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Игровой экран -->
+        <div id="game-screen" class="screen">
+            <!-- Топ панель -->
+            <div class="top-panel">
+                <div class="player-info">
+                    <div class="money"><i class="fas fa-coins"></i> <span id="balance">3,000</span> ₸</div>
+                    <div class="age"><i class="fas fa-user"></i> <span id="age">17</span> лет</div>
+                    <div class="month"><i class="fas fa-calendar"></i> <span id="current-month">Январь</span> <span id="current-year">2025</span></div>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn mini secondary" onclick="showMainMenu()"><i class="fas fa-bars"></i> Меню</button>
+                    <button class="btn mini secondary" onclick="saveGame()"><i class="fas fa-save"></i> Сохранить</button>
+                    <button class="btn mini primary" onclick="nextMonth()"><i class="fas fa-forward"></i> Следующий месяц</button>
+                </div>
+            </div>
+
+            <!-- Основной контент -->
+            <div class="game-content">
+                <!-- Левая панель -->
+                <div class="sidebar">
+                    <div class="sidebar-tabs">
+                        <button class="tab-btn active" onclick="switchTab('bank-tab')"><i class="fas fa-university"></i> Банк</button>
+                        <button class="tab-btn" onclick="switchTab('career-tab')"><i class="fas fa-briefcase"></i> Карьера</button>
+                        <button class="tab-btn" onclick="switchTab('shop-tab')"><i class="fas fa-shopping-cart"></i> Магазин</button>
+                    </div>
+
+                    <!-- Банковская вкладка -->
+                    <div id="bank-tab" class="tab-content active">
+                        <div class="bank-section">
+                            <h4><i class="fas fa-piggy-bank"></i> Депозиты</h4>
+                            <p class="section-description">Откройте депозит для накопления денег под проценты</p>
+                            <div class="deposit-options">
+                                <button class="bank-btn" onclick="openDeposit(3, 8)">
+                                    <i class="fas fa-calendar-alt"></i> 3 месяца (8%)
+                                </button>
+                                <button class="bank-btn" onclick="openDeposit(6, 9)">
+                                    <i class="fas fa-calendar-alt"></i> 6 месяцев (9%)
+                                </button>
+                                <button class="bank-btn" onclick="openDeposit(12, 10)">
+                                    <i class="fas fa-calendar-alt"></i> 1 год (10%)
+                                </button>
+                            </div>
+                            
+                            <div id="active-deposits" class="active-items">
+                                <div class="no-items"><i class="fas fa-info-circle"></i> Депозитов нет</div>
+                            </div>
+                        </div>
+
+                        <div class="bank-section">
+                            <h4><i class="fas fa-credit-card"></i> Кредиты</h4>
+                            <p class="section-description">Возьмите кредит при необходимости (будьте осторожны!)</p>
+                            <div class="credit-options">
+                                <button class="bank-btn" onclick="takeCredit(5000, 15)">
+                                    <i class="fas fa-money-bill-wave"></i> 5,000₸ (15%)
+                                </button>
+                                <button class="bank-btn" onclick="takeCredit(10000, 18)">
+                                    <i class="fas fa-money-bill-wave"></i> 10,000₸ (18%)
+                                </button>
+                                <button class="bank-btn" onclick="takeCredit(25000, 20)">
+                                    <i class="fas fa-money-bill-wave"></i> 25,000₸ (20%)
+                                </button>
+                            </div>
+                            
+                            <div id="active-credits" class="active-items">
+                                <div class="no-items"><i class="fas fa-info-circle"></i> Кредитов нет</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карьерная вкладка -->
+                    <div id="career-tab" class="tab-content">
+                        <div class="career-section">
+                            <h4><i class="fas fa-briefcase"></i> Работа</h4>
+                            <div id="job-info">
+                                <p class="no-job">Работы нет</p>
+                            </div>
+                            <div id="available-jobs" class="job-options">
+                                <!-- Доступные работы -->
+                            </div>
+                        </div>
+
+                        <div class="career-section">
+                            <h4><i class="fas fa-graduation-cap"></i> Образование</h4>
+                            <div id="course-info">
+                                <p class="no-course">Курсов нет</p>
+                            </div>
+                            <div id="available-courses" class="course-options">
+                                <!-- Доступные курсы -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Магазин вкладка -->
+                    <div id="shop-tab" class="tab-content">
+                        <div class="shop-section">
+                            <h4><i class="fas fa-mobile-alt"></i> Техника</h4>
+                            <div id="shop-items" class="shop-options">
+                                <!-- Товары магазина -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Центральная область -->
+                <div class="main-area">
+                    <div class="current-situation">
+                        <h3 id="situation-title">Добро пожаловать в экономический симулятор!</h3>
+                        <p id="situation-description">
+                            Вы начинаете свою взрослую жизнь с 3,000 тенге в кармане. 
+                            Время принимать первые финансовые решения! Используйте панель слева для управления финансами.
+                        </p>
+                        
+                        <div id="situation-choices" class="choices">
+                            <!-- Выборы будут здесь -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая панель -->
+                <div class="right-panel">
+                    <div class="achievements-mini">
+                        <h4><i class="fas fa-trophy"></i> Достижения</h4>
+                        <div id="recent-achievements">
+                            <p class="no-achievements">Пока нет достижений</p>
+                        </div>
+                    </div>
+                    
+                    <div class="tips">
+                        <h4><i class="fas fa-lightbulb"></i> Совет</h4>
+                        <p id="current-tip">Начните с поиска работы или откройте депозит!</p>
+                    </div>
+                    
+                    <div class="notifications-panel">
+                        <h4><i class="fas fa-bell"></i> Уведомления</h4>
+                        <div id="notifications-list">
+                            <p class="no-notifications">Нет новых уведомлений</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран достижений -->
+        <div id="achievements-screen" class="screen">
+            <div class="achievements-container">
+                <div class="achievements-header">
+                    <h2><i class="fas fa-trophy"></i> Достижения</h2>
+                    <p class="achievements-subtitle">Отслеживайте свой прогресс в симуляторе</p>
+                </div>
+                
+                <div class="achievements-content">
+                    <div class="achievements-grid" id="achievements-grid">
+                        <!-- Достижения будут здесь -->
+                    </div>
+                </div>
+                
+                <div class="achievements-footer">
+                    <button class="btn secondary" onclick="showMainMenu()">
+                        <i class="fas fa-arrow-left"></i> Назад в меню
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer no-print">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Экономический симулятор»</span>
+            <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+                <a href="/for-teachers/app" style="color: #6300CA; text-decoration: none; font-weight: 600;"><i class="fas fa-th-large"></i> Каталог приложений</a>
+                <a href="/" style="color: #6300CA; text-decoration: none; font-weight: 600;"><i class="fas fa-home"></i> Главная</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // === ОСНОВНОЕ СОСТОЯНИЕ ИГРЫ ===
+        let gameState = {
+            balance: 3000,
+            age: 17,
+            month: 0,
+            year: 2025,
+            totalEarned: 0,
+            totalSpent: 0,
+            jobsCount: 0,
+            coursesCompleted: 0,
+            skills: {
+                communication: 0,
+                computer: 0,
+                design: 0,
+                programming: 0,
+                business: 0,
+                knowledge: 0
+            },
+            currentJob: null,
+            currentCourse: null,
+            courseProgress: 0,
+            deposits: [],
+            credits: [],
+            items: {
+                hasPhone: false,
+                hasComputer: false,
+                hasTablet: false,
+                hasInternet: false
+            },
+            achievements: [],
+            eventHistory: [],
+            completedCourses: [],
+            monthlyExpenses: 2500
+        };
+
+        // === ДАННЫЕ ===
+        const availableJobs = [
+            {
+                id: 'leaflets',
+                title: '📄 Раздача листовок',
+                description: 'Простая работа для новичков',
+                hourlyPay: 375,
+                skillRequired: { communication: 0 },
+                hoursPerMonth: 40,
+                requirements: 'Никаких особых требований'
+            },
+            {
+                id: 'cashier',
+                title: '🏪 Кассир в магазине',
+                description: 'Работа с клиентами и кассой',
+                hourlyPay: 500,
+                skillRequired: { communication: 1 },
+                hoursPerMonth: 60,
+                requirements: 'Базовые коммуникативные навыки + телефон',
+                needsPhone: true
+            },
+            {
+                id: 'tutor',
+                title: '📚 Репетитор',
+                description: 'Помощь школьникам с уроками',
+                hourlyPay: 1333,
+                skillRequired: { communication: 1, knowledge: 1 },
+                hoursPerMonth: 30,
+                requirements: 'Курс общения + введение в науку',
+                needsCourse: ['communication', 'science_intro']
+            },
+            {
+                id: 'designer',
+                title: '🎨 Дизайнер',
+                description: 'Создание графики и логотипов',
+                hourlyPay: 2000,
+                skillRequired: { design: 2, computer: 1 },
+                hoursPerMonth: 35,
+                requirements: 'Курс дизайна + компьютерная грамотность + планшет',
+                needsTablet: true,
+                needsCourse: ['design', 'computer_basics']
+            },
+            {
+                id: 'programmer',
+                title: '💻 Веб-разработчик',
+                description: 'Создание сайтов на заказ',
+                hourlyPay: 3750,
+                skillRequired: { programming: 3 },
+                hoursPerMonth: 40,
+                requirements: 'Курс программирования + компьютер + интернет',
+                needsComputer: true,
+                needsInternet: true,
+                needsCourse: ['programming']
+            }
+        ];
+
+        const availableCourses = [
+            {
+                id: 'communication',
+                title: '🗣️ Курс общения',
+                description: 'Развитие коммуникативных навыков',
+                cost: 30000,
+                duration: 2,
+                skillBoost: 1,
+                skill: 'communication'
+            },
+            {
+                id: 'science_intro',
+                title: '📖 Введение в науку',
+                description: 'Основы научных знаний для преподавания',
+                cost: 40000,
+                duration: 3,
+                skillBoost: 1,
+                skill: 'knowledge'
+            },
+            {
+                id: 'computer_basics',
+                title: '💻 Компьютерная грамотность',
+                description: 'Основы работы с компьютером',
+                cost: 50000,
+                duration: 3,
+                skillBoost: 1,
+                skill: 'computer'
+            },
+            {
+                id: 'design',
+                title: '🎨 Графический дизайн',
+                description: 'Создание графики и дизайн логотипов',
+                cost: 80000,
+                duration: 4,
+                skillBoost: 2,
+                skill: 'design'
+            },
+            {
+                id: 'programming',
+                title: '👨‍💻 Программирование',
+                description: 'Веб-разработка с нуля',
+                cost: 100000,
+                duration: 6,
+                skillBoost: 3,
+                skill: 'programming'
+            }
+        ];
+
+        const shopItems = [
+            {
+                id: 'phone',
+                name: '📱 Смартфон',
+                price: 20000,
+                description: 'Необходим для многих работ',
+                requirement: 'hasPhone',
+                monthlyExpenseIncrease: 3900
+            },
+            {
+                id: 'computer',
+                name: '💻 Ноутбук',
+                price: 80000,
+                description: 'Для программирования и дизайна',
+                requirement: 'hasComputer',
+                monthlyExpenseIncrease: 7500
+            },
+            {
+                id: 'tablet',
+                name: '📱 Планшет',
+                price: 35000,
+                description: 'Для учебы и развлечений',
+                requirement: 'hasTablet',
+                monthlyExpenseIncrease: 1000
+            },
+            {
+                id: 'internet',
+                name: '🌐 Интернет',
+                price: 8000,
+                description: 'Ежемесячная абонентская плата',
+                requirement: 'hasInternet',
+                monthlyExpenseIncrease: 8000,
+                isSubscription: true
+            }
+        ];
+
+        const achievements = [
+            {
+                id: 'first_job',
+                title: 'Первая работа',
+                description: 'Получите свою первую работу',
+                icon: 'fas fa-briefcase',
+                condition: () => gameState.currentJob !== null
+            },
+            {
+                id: 'big_saver',
+                title: 'Большие накопления',
+                description: 'Накопите 50,000₸',
+                icon: 'fas fa-piggy-bank',
+                condition: () => gameState.balance >= 50000
+            },
+            {
+                id: 'course_master',
+                title: 'Мастер курсов',
+                description: 'Завершите 3 курса',
+                icon: 'fas fa-graduation-cap',
+                condition: () => gameState.coursesCompleted >= 3
+            },
+            {
+                id: 'first_deposit',
+                title: 'Первый депозит',
+                description: 'Откройте свой первый депозит',
+                icon: 'fas fa-university',
+                condition: () => gameState.deposits.length > 0
+            },
+            {
+                id: 'millionaire',
+                title: 'Миллионер',
+                description: 'Накопите 1,000,000₸',
+                icon: 'fas fa-crown',
+                condition: () => gameState.balance >= 1000000
+            },
+            {
+                id: 'skillful',
+                title: 'Многопрофильный',
+                description: 'Изучите 5 различных навыков',
+                icon: 'fas fa-star',
+                condition: () => Object.values(gameState.skills).filter(skill => skill > 0).length >= 5
+            },
+            {
+                id: 'tech_savvy',
+                title: 'Техно-гуру',
+                description: 'Купите все виды техники',
+                icon: 'fas fa-laptop',
+                condition: () => gameState.items.hasPhone && gameState.items.hasComputer && gameState.items.hasTablet && gameState.items.hasInternet
+            },
+            {
+                id: 'age_milestone',
+                title: 'Совершеннолетие',
+                description: 'Достигните 18 лет',
+                icon: 'fas fa-birthday-cake',
+                condition: () => gameState.age >= 18
+            },
+            {
+                id: 'debt_free',
+                title: 'Без долгов',
+                description: 'Погасите все кредиты',
+                icon: 'fas fa-check-circle',
+                condition: () => gameState.credits.length === 0 && gameState.totalEarned > 0
+            },
+            {
+                id: 'high_earner',
+                title: 'Высокий доход',
+                description: 'Работайте программистом или дизайнером',
+                icon: 'fas fa-rocket',
+                condition: () => gameState.currentJob === 'programmer' || gameState.currentJob === 'designer'
+            },
+            {
+                id: 'financial_wise',
+                title: 'Финансовая мудрость',
+                description: 'Накопите больше чем потратили после первых трат',
+                icon: 'fas fa-balance-scale',
+                condition: () => gameState.totalSpent > 5000 && gameState.balance > gameState.totalSpent
+            },
+            {
+                id: 'persistent',
+                title: 'Настойчивость',
+                description: 'Играйте больше года в игре',
+                icon: 'fas fa-calendar-alt',
+                condition: () => gameState.year > 2025
+            }
+        ];
+
+        // === УТИЛИТЫ ===
+        function formatMoney(amount) {
+            return new Intl.NumberFormat('ru-KZ').format(amount);
+        }
+
+        function getCurrentDate() {
+            const months = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+                           'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+            return `${months[gameState.month]} ${gameState.year}`;
+        }
+
+        // Массив для отслеживания уведомлений
+        let notificationsList = [];
+        const MAX_NOTIFICATIONS = 8; // Максимум уведомлений в панели
+
+        function showNotification(message) {
+            // Добавляем уведомление в массив
+            const notification = {
+                id: Date.now(),
+                message: message,
+                timestamp: new Date().toLocaleTimeString('ru-KZ', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                }),
+                isNew: true
+            };
+            
+            notificationsList.unshift(notification); // Добавляем в начало массива
+            
+            // Ограничиваем количество уведомлений
+            if (notificationsList.length > MAX_NOTIFICATIONS) {
+                notificationsList = notificationsList.slice(0, MAX_NOTIFICATIONS);
+            }
+            
+            // Обновляем панель уведомлений
+            updateNotificationsPanel();
+            
+            // Убираем статус "новое" через 10 секунд
+            setTimeout(() => {
+                const notif = notificationsList.find(n => n.id === notification.id);
+                if (notif) {
+                    notif.isNew = false;
+                    updateNotificationsPanel();
+                }
+            }, 10000);
+        }
+
+        function updateNotificationsPanel() {
+            const notificationsContainer = document.getElementById('notifications-list');
+            
+            if (notificationsList.length === 0) {
+                notificationsContainer.innerHTML = '<p class="no-notifications">Нет новых уведомлений</p>';
+                return;
+            }
+            
+            notificationsContainer.innerHTML = '';
+            
+            notificationsList.forEach(notification => {
+                const notificationElement = document.createElement('div');
+                notificationElement.className = `notification-item ${notification.isNew ? 'new' : ''}`;
+                
+                notificationElement.innerHTML = `
+                    <div class="notification-message">${notification.message}</div>
+                    <div class="notification-timestamp">${notification.timestamp}</div>
+                `;
+                
+                notificationsContainer.appendChild(notificationElement);
+            });
+        }
+
+        // === ОБНОВЛЕНИЕ UI ===
+        function updateUI() {
+            document.getElementById('balance').textContent = formatMoney(gameState.balance);
+            document.getElementById('age').textContent = gameState.age;
+            document.getElementById('current-month').textContent = getCurrentDate().split(' ')[0];
+            document.getElementById('current-year').textContent = gameState.year;
+            
+            updateJobInfo();
+            updateCourseInfo();
+            updateFinanceInfo();
+            updateJobsList();
+            updateCoursesList();
+            updateShopItems();
+            updateAchievements();
+        }
+
+        function updateJobInfo() {
+            const jobInfoElement = document.getElementById('job-info');
+            if (gameState.currentJob) {
+                const job = availableJobs.find(j => j.id === gameState.currentJob);
+                if (job) {
+                    jobInfoElement.innerHTML = `
+                        <div class="current-job">
+                            <h5>${job.title}</h5>
+                            <p>💰 ${formatMoney(job.hourlyPay * job.hoursPerMonth)}₸/месяц</p>
+                            <button class="btn small secondary" onclick="quitJob()">Уволиться</button>
+                        </div>
+                    `;
+                }
+            } else {
+                jobInfoElement.innerHTML = '<p class="no-job">Работы нет</p>';
+            }
+        }
+
+        function updateCourseInfo() {
+            const courseInfoElement = document.getElementById('course-info');
+            if (gameState.currentCourse) {
+                const course = availableCourses.find(c => c.id === gameState.currentCourse);
+                if (course) {
+                    const progress = Math.round((gameState.courseProgress / course.duration) * 100);
+                    courseInfoElement.innerHTML = `
+                        <div class="current-course">
+                            <h5>${course.title}</h5>
+                            <p>Прогресс: ${gameState.courseProgress}/${course.duration} месяцев (${progress}%)</p>
+                        </div>
+                    `;
+                }
+            } else {
+                courseInfoElement.innerHTML = '<p class="no-course">Курсов нет</p>';
+            }
+        }
+
+        function updateFinanceInfo() {
+            const depositsContainer = document.getElementById('active-deposits');
+            const creditsContainer = document.getElementById('active-credits');
+            
+            // Обновляем депозиты
+            if (gameState.deposits.length === 0) {
+                depositsContainer.innerHTML = '<div class="no-items"><i class="fas fa-info-circle"></i> Депозитов нет</div>';
+            } else {
+                depositsContainer.innerHTML = '';
+                gameState.deposits.forEach((deposit, index) => {
+                    const monthlyInterest = Math.round(deposit.amount * (deposit.rate / 100) / 12);
+                    const depositElement = document.createElement('div');
+                    depositElement.className = 'bank-product-item';
+                    depositElement.innerHTML = `
+                        <div class="product-header">
+                            <span class="product-amount"><i class="fas fa-piggy-bank"></i> ${formatMoney(deposit.amount)}₸</span>
+                            <span class="product-rate">${deposit.rate}% годовых</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-info">
+                                <span class="product-time"><i class="fas fa-clock"></i> ${deposit.monthsLeft} мес. осталось</span>
+                                <span class="product-income"><i class="fas fa-arrow-up"></i> +${formatMoney(monthlyInterest)}₸/мес</span>
+                            </div>
+                            <button onclick="withdrawDeposit(${index})" class="btn small secondary">
+                                <i class="fas fa-arrow-circle-down"></i> Снять
+                            </button>
+                        </div>
+                    `;
+                    depositsContainer.appendChild(depositElement);
+                });
+            }
+            
+            // Обновляем кредиты
+            if (gameState.credits.length === 0) {
+                creditsContainer.innerHTML = '<div class="no-items"><i class="fas fa-info-circle"></i> Кредитов нет</div>';
+            } else {
+                creditsContainer.innerHTML = '';
+                gameState.credits.forEach((credit, index) => {
+                    const creditElement = document.createElement('div');
+                    creditElement.className = 'bank-product-item';
+                    creditElement.innerHTML = `
+                        <div class="product-header">
+                            <span class="product-amount"><i class="fas fa-credit-card"></i> ${formatMoney(credit.amount)}₸</span>
+                            <span class="product-rate">${credit.rate}% годовых</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-info">
+                                <span class="product-time"><i class="fas fa-clock"></i> ${credit.monthsLeft} мес. осталось</span>
+                                <span class="product-expense"><i class="fas fa-arrow-down"></i> -${formatMoney(credit.monthlyPayment)}₸/мес</span>
+                            </div>
+                            <div class="credit-warning">
+                                <i class="fas fa-exclamation-triangle"></i> Автоплатеж
+                            </div>
+                        </div>
+                    `;
+                    creditsContainer.appendChild(creditElement);
+                });
+            }
+        }
+
+        function updateJobsList() {
+            const jobsList = document.getElementById('available-jobs');
+            jobsList.innerHTML = '';
+            
+            availableJobs.forEach(job => {
+                // Проверяем навыки
+                let hasSkills = true;
+                if (typeof job.skillRequired === 'object') {
+                    for (const [skill, level] of Object.entries(job.skillRequired)) {
+                        if (gameState.skills[skill] < level) {
+                            hasSkills = false;
+                            break;
+                        }
+                    }
+                } else {
+                    // Старый формат для совместимости
+                    hasSkills = gameState.skills.communication >= job.skillRequired;
+                }
+                
+                // Проверяем оборудование
+                const hasEquipment = (!job.needsPhone || gameState.items.hasPhone) && 
+                                   (!job.needsComputer || gameState.items.hasComputer) &&
+                                   (!job.needsTablet || gameState.items.hasTablet) &&
+                                   (!job.needsInternet || gameState.items.hasInternet);
+                
+                // Проверяем курсы
+                let hasCourses = true;
+                if (job.needsCourse) {
+                    hasCourses = job.needsCourse.every(courseId => 
+                        gameState.completedCourses.includes(courseId)
+                    );
+                }
+                
+                const isCurrentJob = gameState.currentJob === job.id;
+                const canApply = hasSkills && hasEquipment && hasCourses && !isCurrentJob;
+                
+                const jobElement = document.createElement('button');
+                jobElement.className = `bank-btn ${canApply ? '' : 'disabled'}`;
+                jobElement.disabled = !canApply;
+                
+                let statusText = '';
+                if (isCurrentJob) statusText = ' (Текущая работа)';
+                else if (!hasSkills) statusText = ' (Нужны навыки)';
+                else if (!hasEquipment) statusText = ' (Нужно оборудование)';
+                else if (!hasCourses) statusText = ' (Нужны курсы)';
+                
+                jobElement.innerHTML = `
+                    <div>${job.title}</div>
+                    <div style="font-size: 0.8em; color: #666;">
+                        ${formatMoney(job.hourlyPay * job.hoursPerMonth)}₸/мес${statusText}
+                    </div>
+                    <div style="font-size: 0.75em; color: #999; margin-top: 2px;">
+                        ${job.requirements}
+                    </div>
+                `;
+                
+                if (canApply) {
+                    jobElement.onclick = () => applyForJob(job.id);
+                }
+                
+                jobsList.appendChild(jobElement);
+            });
+        }
+
+        function updateCoursesList() {
+            const coursesList = document.getElementById('available-courses');
+            coursesList.innerHTML = '';
+            
+            availableCourses.forEach(course => {
+                const canAfford = gameState.balance >= course.cost;
+                const isCurrentCourse = gameState.currentCourse === course.id;
+                const isCompleted = gameState.completedCourses.includes(course.id);
+                
+                const courseElement = document.createElement('button');
+                courseElement.className = `bank-btn ${isCompleted ? 'success' : canAfford && !gameState.currentCourse ? '' : 'disabled'}`;
+                courseElement.disabled = isCompleted || !canAfford || gameState.currentCourse;
+                
+                let statusText = '';
+                if (isCompleted) statusText = ' (Завершен)';
+                else if (isCurrentCourse) statusText = ' (Изучается)';
+                
+                courseElement.innerHTML = `
+                    <div>${course.title}</div>
+                    <div style="font-size: 0.8em; color: #666;">
+                        ${isCompleted ? 'Пройден' : formatMoney(course.cost) + '₸ • ' + course.duration + ' мес.'}${statusText}
+                    </div>
+                `;
+                
+                if (!isCompleted && canAfford && !gameState.currentCourse) {
+                    courseElement.onclick = () => enrollCourse(course.id);
+                }
+                
+                coursesList.appendChild(courseElement);
+            });
+        }
+
+        function updateShopItems() {
+            const shopContainer = document.getElementById('shop-items');
+            shopContainer.innerHTML = '';
+            
+            shopItems.forEach(item => {
+                const canAfford = gameState.balance >= item.price;
+                const isOwned = gameState.items[item.requirement];
+                
+                const itemElement = document.createElement('button');
+                itemElement.className = `bank-btn ${isOwned ? 'success' : canAfford ? '' : 'disabled'}`;
+                itemElement.disabled = isOwned || !canAfford;
+                
+                itemElement.innerHTML = `
+                    <div>${item.name}</div>
+                    <div style="font-size: 0.8em; color: #666;">
+                        ${isOwned ? 'Куплено' : formatMoney(item.price) + '₸'}
+                    </div>
+                `;
+                
+                if (!isOwned && canAfford) {
+                    itemElement.onclick = () => buyItem(item.id);
+                }
+                
+                shopContainer.appendChild(itemElement);
+            });
+        }
+
+        function updateAchievements() {
+            achievements.forEach(achievement => {
+                if (!gameState.achievements.includes(achievement.id) && achievement.condition()) {
+                    gameState.achievements.push(achievement.id);
+                    showNotification(`🏆 Достижение: ${achievement.title}!`);
+                }
+            });
+            
+            const achievementsContainer = document.getElementById('recent-achievements');
+            
+            // Собираем все достижения и курсы
+            const allItems = [];
+            
+            // Добавляем достижения
+            gameState.achievements.forEach(id => {
+                const achievement = achievements.find(a => a.id === id);
+                if (achievement) {
+                    allItems.push(`<div style="font-size: 0.8em; margin-bottom: 5px; color: #d4af37;"><i class="fas fa-trophy"></i> ${achievement.title}</div>`);
+                }
+            });
+            
+            // Добавляем завершенные курсы
+            gameState.completedCourses.forEach(courseId => {
+                const course = availableCourses.find(c => c.id === courseId);
+                if (course) {
+                    allItems.push(`<div style="font-size: 0.8em; margin-bottom: 5px; color: #38a169;"><i class="fas fa-graduation-cap"></i> ${course.title}</div>`);
+                }
+            });
+            
+            if (allItems.length === 0) {
+                achievementsContainer.innerHTML = '<p class="no-achievements">Пока нет достижений</p>';
+            } else {
+                achievementsContainer.innerHTML = allItems.slice(-5).join(''); // Показываем последние 5 элементов
+            }
+        }
+
+        // === МЕСЯЧНЫЙ ОТЧЕТ ===
+        function showMonthlyReport(reportData) {
+            const mainArea = document.querySelector('.main-area');
+            
+            mainArea.innerHTML = `
+                <div class="monthly-report">
+                    <div class="report-header">
+                        <h3><i class="fas fa-chart-line"></i> Месячный отчет</h3>
+                        <p class="report-subtitle">${getCurrentDate()}</p>
+                    </div>
+                    
+                    <div class="report-content">
+                        <!-- Доходы -->
+                        <div class="report-section">
+                            <h4><i class="fas fa-arrow-up"></i> Доходы</h4>
+                            ${reportData.income.map(item => `
+                                <div class="report-item">
+                                    <span class="report-item-label">
+                                        <i class="${item.icon}"></i> ${item.label}
+                                    </span>
+                                    <span class="report-item-value positive">+${formatMoney(item.amount)}₸</span>
+                                </div>
+                            `).join('')}
+                            ${reportData.income.length === 0 ? 
+                                '<div class="report-item"><span class="report-item-label">Доходов нет</span><span class="report-item-value">0₸</span></div>' 
+                                : ''}
+                        </div>
+                        
+                        <!-- Расходы -->
+                        <div class="report-section">
+                            <h4><i class="fas fa-arrow-down"></i> Расходы</h4>
+                            ${reportData.expenses.map(item => `
+                                <div class="report-item">
+                                    <span class="report-item-label">
+                                        <i class="${item.icon}"></i> ${item.label}
+                                    </span>
+                                    <span class="report-item-value negative">-${formatMoney(item.amount)}₸</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <!-- События -->
+                        ${reportData.events.length > 0 ? `
+                        <div class="report-section">
+                            <h4><i class="fas fa-calendar-check"></i> События месяца</h4>
+                            ${reportData.events.map(event => `
+                                <div class="report-item">
+                                    <span class="report-item-label">
+                                        <i class="${event.icon}"></i> ${event.label}
+                                    </span>
+                                    <span class="report-item-value">${event.value}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        ` : ''}
+                        
+                        <!-- Прогресс -->
+                        <div class="report-section">
+                            <h4><i class="fas fa-chart-bar"></i> Прогресс</h4>
+                            ${reportData.progress.map(item => `
+                                <div class="report-item">
+                                    <span class="report-item-label">
+                                        <i class="${item.icon}"></i> ${item.label}
+                                    </span>
+                                    <span class="report-item-value">${item.value}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <!-- Итого -->
+                        <div class="report-summary">
+                            <div class="balance-change ${reportData.balanceChange >= 0 ? 'positive' : 'negative'}">
+                                <i class="fas fa-wallet"></i> Изменение баланса: 
+                                ${reportData.balanceChange >= 0 ? '+' : ''}${formatMoney(reportData.balanceChange)}₸
+                            </div>
+                            <p>Текущий баланс: <strong>${formatMoney(gameState.balance)}₸</strong></p>
+                            <button class="continue-btn" onclick="hideMonthlyReport()">
+                                <i class="fas fa-play"></i> Продолжить игру
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function hideMonthlyReport() {
+            const mainArea = document.querySelector('.main-area');
+            mainArea.innerHTML = `
+                <div class="current-situation">
+                    <h3 id="situation-title">Экономический симулятор</h3>
+                    <p id="situation-description">
+                        Используйте левую панель для управления финансами, карьерой и покупками. 
+                        Нажмите "Следующий месяц" для продолжения симуляции.
+                    </p>
+                    
+                    <div id="situation-choices" class="choices">
+                        <!-- Выборы будут здесь -->
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateMonthlyReport() {
+            // Сохраняем начальный баланс
+            const initialBalance = gameState.balance;
+            
+            // Массивы для сбора данных
+            const income = [];
+            const expenses = [];
+            const events = [];
+            const progress = [];
+            
+            // Доходы от работы
+            if (gameState.currentJob) {
+                const job = availableJobs.find(j => j.id === gameState.currentJob);
+                if (job) {
+                    let salary = job.hourlyPay * job.hoursPerMonth;
+                    
+                    if (job.needsPhone && !gameState.items.hasPhone) {
+                        events.push({
+                            icon: 'fas fa-exclamation-triangle',
+                            label: 'Потеряна работа',
+                            value: 'Нет телефона'
+                        });
+                        gameState.currentJob = null;
+                    } else if (job.needsComputer && !gameState.items.hasComputer) {
+                        events.push({
+                            icon: 'fas fa-exclamation-triangle',
+                            label: 'Потеряна работа',
+                            value: 'Нет компьютера'
+                        });
+                        gameState.currentJob = null;
+                    } else {
+                        income.push({
+                            icon: 'fas fa-briefcase',
+                            label: 'Зарплата',
+                            amount: salary
+                        });
+                        gameState.balance += salary;
+                        gameState.totalEarned += salary;
+                    }
+                }
+            }
+            
+            // Прогресс курса
+            if (gameState.currentCourse) {
+                gameState.courseProgress++;
+                const course = availableCourses.find(c => c.id === gameState.currentCourse);
+                if (course) {
+                    progress.push({
+                        icon: 'fas fa-graduation-cap',
+                        label: 'Прогресс курса',
+                        value: `${gameState.courseProgress}/${course.duration} мес.`
+                    });
+                    
+                    if (gameState.courseProgress >= course.duration) {
+                        completeCourse(course);
+                        events.push({
+                            icon: 'fas fa-trophy',
+                            label: 'Курс завершен',
+                            value: course.title
+                        });
+                    }
+                }
+            }
+            
+            // Ежемесячные расходы (детализированно)
+            const baseExpenses = 2500; // Базовые жизненные расходы
+            
+            // Базовые расходы на жизнь
+            expenses.push({
+                icon: 'fas fa-home',
+                label: 'Базовые расходы',
+                amount: baseExpenses
+            });
+            gameState.balance -= baseExpenses;
+            gameState.totalSpent += baseExpenses;
+            
+            // Тариф мобильной связи
+            if (gameState.items.hasPhone) {
+                expenses.push({
+                    icon: 'fas fa-mobile-alt',
+                    label: 'Тариф мобильной связи',
+                    amount: 3900
+                });
+                gameState.balance -= 3900;
+                gameState.totalSpent += 3900;
+            }
+            
+            // Плата за электричество (ноутбук)
+            if (gameState.items.hasComputer) {
+                expenses.push({
+                    icon: 'fas fa-bolt',
+                    label: 'Электричество (ноутбук)',
+                    amount: 7500
+                });
+                gameState.balance -= 7500;
+                gameState.totalSpent += 7500;
+            }
+            
+            // Дополнительные расходы (планшет)
+            if (gameState.items.hasTablet) {
+                expenses.push({
+                    icon: 'fas fa-tablet-alt',
+                    label: 'Обслуживание планшета',
+                    amount: 1000
+                });
+                gameState.balance -= 1000;
+                gameState.totalSpent += 1000;
+            }
+            
+            // Абонентская плата за интернет
+            if (gameState.items.hasInternet) {
+                expenses.push({
+                    icon: 'fas fa-wifi',
+                    label: 'Абонентская плата за интернет',
+                    amount: 8000
+                });
+                gameState.balance -= 8000;
+                gameState.totalSpent += 8000;
+            }
+            
+
+            
+            // Проценты по депозитам
+            let totalDepositIncome = 0;
+            gameState.deposits.forEach((deposit, index) => {
+                const monthlyInterest = Math.round(deposit.amount * (deposit.rate / 100) / 12);
+                deposit.amount += monthlyInterest;
+                gameState.balance += monthlyInterest;
+                totalDepositIncome += monthlyInterest;
+                
+                deposit.monthsLeft--;
+                if (deposit.monthsLeft <= 0) {
+                    gameState.balance += deposit.amount;
+                    events.push({
+                        icon: 'fas fa-piggy-bank',
+                        label: 'Депозит завершен',
+                        value: `+${formatMoney(deposit.amount)}₸`
+                    });
+                    gameState.deposits.splice(index, 1);
+                }
+            });
+            
+            if (totalDepositIncome > 0) {
+                income.push({
+                    icon: 'fas fa-piggy-bank',
+                    label: 'Проценты по депозитам',
+                    amount: totalDepositIncome
+                });
+            }
+            
+            // Платежи по кредитам
+            let totalCreditPayments = 0;
+            gameState.credits.forEach((credit, index) => {
+                gameState.balance -= credit.monthlyPayment;
+                gameState.totalSpent += credit.monthlyPayment;
+                totalCreditPayments += credit.monthlyPayment;
+                
+                credit.monthsLeft--;
+                if (credit.monthsLeft <= 0) {
+                    events.push({
+                        icon: 'fas fa-check-circle',
+                        label: 'Кредит погашен',
+                        value: 'Полностью'
+                    });
+                    gameState.credits.splice(index, 1);
+                }
+            });
+            
+            if (totalCreditPayments > 0) {
+                expenses.push({
+                    icon: 'fas fa-credit-card',
+                    label: 'Платежи по кредитам',
+                    amount: totalCreditPayments
+                });
+            }
+            
+            // Статистика
+            progress.push({
+                icon: 'fas fa-calendar',
+                label: 'Возраст',
+                value: `${gameState.age} лет`
+            });
+            
+            if (gameState.achievements.length > 0) {
+                progress.push({
+                    icon: 'fas fa-trophy',
+                    label: 'Достижения',
+                    value: `${gameState.achievements.length} шт.`
+                });
+            }
+            
+            // Случайные события
+            if (Math.random() < 0.35) {
+                const randomEvents = [
+                    // Положительные события (доходы)
+                    { title: '💰 Нашли деньги в старой куртке', cost: -2000, effect: {}, icon: 'fas fa-wallet', label: 'Нашли деньги в куртке' },
+                    { title: '🎰 Выиграли в лотерею', cost: -5000, effect: {}, icon: 'fas fa-ticket-alt', label: 'Выиграли в лотерею' },
+                    { title: '🎓 Премия за хорошие оценки', cost: -8000, effect: {}, icon: 'fas fa-medal', label: 'Премия от родителей' },
+                    { title: '💳 Кэшбэк с карты', cost: -1500, effect: {}, icon: 'fas fa-credit-card', label: 'Получили кэшбэк' },
+                    { title: '💰 Вернули забытый долг', cost: -4000, effect: {}, icon: 'fas fa-handshake', label: 'Вернули долг' },
+                    { title: '🏆 Призовое место в олимпиаде', cost: -10000, effect: {}, icon: 'fas fa-trophy', label: 'Приз за олимпиаду' },
+                    { title: '📝 Выиграли конкурс эссе', cost: -7000, effect: {}, icon: 'fas fa-pen', label: 'Приз за эссе' },
+                    { title: '🎓 Стипендия за отличную учёбу', cost: -12000, effect: {}, icon: 'fas fa-graduation-cap', label: 'Получили стипендию' },
+                    { title: '🏠 Помощь соседу', cost: -3000, effect: {}, icon: 'fas fa-home', label: 'Помогли соседу' },
+                    { title: '💼 Подработка на выходных', cost: -6000, effect: {}, icon: 'fas fa-briefcase', label: 'Подработали' },
+                    { title: '💰 Друг вернул долг', cost: -5000, effect: {}, icon: 'fas fa-user-friends', label: 'Вернули долг' },
+                    
+                    // Отрицательные события (расходы)
+                    { title: '💊 Заболели, купили лекарства', cost: 4000, effect: {}, icon: 'fas fa-pills', label: 'Покупка лекарств' },
+                    { title: '🚑 Вызов скорой помощи', cost: 15000, effect: {}, icon: 'fas fa-ambulance', label: 'Вызов скорой' },
+                    { title: '🦷 Поход к стоматологу', cost: 18000, effect: {}, icon: 'fas fa-tooth', label: 'Лечение зубов' },
+                    { title: '💊 Покупка витаминов', cost: 3500, effect: {}, icon: 'fas fa-capsules', label: 'Покупка витаминов' },
+                    { title: '🎫 Потеря проездного', cost: 2500, effect: {}, icon: 'fas fa-bus', label: 'Потерян проездной' },
+                    { title: '🚌 Штраф в транспорте', cost: 3000, effect: {}, icon: 'fas fa-exclamation-triangle', label: 'Штраф в автобусе' },
+                    { title: '🚕 Экстренное такси', cost: 4500, effect: {}, icon: 'fas fa-taxi', label: 'Поездка на такси' },
+                    { title: '📱 Превышение лимита связи', cost: 2000, effect: {}, icon: 'fas fa-mobile-alt', label: 'Доплата за связь' },
+                    { title: '🎁 Подарок другу', cost: 8000, effect: {}, icon: 'fas fa-gift', label: 'Подарок на день рождения' },
+                    { title: '🛒 Помощь родителям', cost: 12000, effect: {}, icon: 'fas fa-shopping-basket', label: 'Помощь с продуктами' },
+                    { title: '🤝 Помощь другу', cost: 5000, effect: {}, icon: 'fas fa-hands-helping', label: 'Денежная помощь другу' },
+                    { title: '📚 Дополнительные учебники', cost: 6000, effect: {}, icon: 'fas fa-book', label: 'Покупка учебников' },
+                    { title: '👨‍🏫 Оплата репетитора', cost: 15000, effect: {}, icon: 'fas fa-chalkboard-teacher', label: 'Занятия с репетитором' },
+                    { title: '🗝️ Потеря ключей', cost: 3000, effect: {}, icon: 'fas fa-key', label: 'Изготовление ключей' },
+                    { title: '👕 Ремонт одежды', cost: 7000, effect: {}, icon: 'fas fa-tshirt', label: 'Ремонт в ателье' },
+                    { title: '💔 Возмещение ущерба', cost: 9000, effect: {}, icon: 'fas fa-exclamation-circle', label: 'Разбили чужую вещь' },
+                    
+                    // Поломки техники (восстанавливают товары в магазине)
+                    { title: '📱 Разбился смартфон', cost: 0, effect: { hasPhone: false }, icon: 'fas fa-mobile-alt', label: 'Смартфон разбился', restoreShopItem: 'phone' },
+                    { title: '💻 Сломался ноутбук', cost: 0, effect: { hasComputer: false }, icon: 'fas fa-laptop', label: 'Ноутбук сломался', restoreShopItem: 'computer' },
+                    { title: '📱 Планшет разбился', cost: 0, effect: { hasTablet: false }, icon: 'fas fa-tablet-alt', label: 'Планшет разбился', restoreShopItem: 'tablet' },
+                    { title: '🌐 Отключили интернет', cost: 0, effect: { hasInternet: false }, icon: 'fas fa-wifi', label: 'Проблемы с интернетом', restoreShopItem: 'internet' }
+                ];
+                
+                const randomEvent = randomEvents[Math.floor(Math.random() * randomEvents.length)];
+                
+                if (randomEvent.cost <= gameState.balance || randomEvent.cost < 0) {
+                    gameState.balance -= randomEvent.cost;
+                    if (randomEvent.cost > 0) {
+                        gameState.totalSpent += randomEvent.cost;
+                        expenses.push({
+                            icon: randomEvent.icon,
+                            label: randomEvent.label,
+                            amount: randomEvent.cost
+                        });
+                    } else {
+                        gameState.totalEarned += Math.abs(randomEvent.cost);
+                        income.push({
+                            icon: randomEvent.icon,
+                            label: randomEvent.label,
+                            amount: Math.abs(randomEvent.cost)
+                        });
+                    }
+                    
+                    Object.assign(gameState.items, randomEvent.effect);
+                    
+                    // Восстановление товаров в магазине при поломке техники
+                    if (randomEvent.restoreShopItem) {
+                        // Находим товар в магазине и делаем его доступным
+                        const shopItem = shopItems.find(item => item.id === randomEvent.restoreShopItem);
+                        if (shopItem) {
+                            shopItem.available = true;
+                        }
+                    }
+                    
+                    events.push({
+                        icon: randomEvent.icon,
+                        label: randomEvent.label,
+                        value: randomEvent.cost > 0 ? `-${formatMoney(randomEvent.cost)}₸` : `+${formatMoney(Math.abs(randomEvent.cost))}₸`
+                    });
+                }
+            }
+            
+            // Вычисляем изменение баланса
+            const balanceChange = gameState.balance - initialBalance;
+            
+            return {
+                income,
+                expenses,
+                events,
+                progress,
+                balanceChange
+            };
+        }
+
+        // === ДЕЙСТВИЯ ===
+        function nextMonth() {
+            gameState.month++;
+            if (gameState.month >= 12) {
+                gameState.month = 0;
+                gameState.year++;
+                gameState.age++;
+            }
+            
+            // Генерируем месячный отчет с автоматическими расчетами
+            const reportData = generateMonthlyReport();
+            
+            // Обновляем UI и показываем отчет
+            updateUI();
+            showMonthlyReport(reportData);
+        }
+
+        function applyForJob(jobId) {
+            if (gameState.currentJob) {
+                if (!confirm('У вас уже есть работа. Хотите сменить её?')) {
+                    return;
+                }
+            }
+            
+            gameState.currentJob = jobId;
+            gameState.jobsCount++;
+            
+            const job = availableJobs.find(j => j.id === jobId);
+            showNotification(`🎉 Устроились на работу: ${job.title}`);
+            updateUI();
+        }
+
+        function quitJob() {
+            if (!gameState.currentJob) return;
+            
+            if (confirm('Вы уверены, что хотите уволиться?')) {
+                gameState.currentJob = null;
+                showNotification('👋 Уволились с работы');
+                updateUI();
+            }
+        }
+
+        function enrollCourse(courseId) {
+            const course = availableCourses.find(c => c.id === courseId);
+            
+            if (gameState.balance < course.cost) {
+                alert('Недостаточно денег!');
+                return;
+            }
+            
+            if (gameState.currentCourse) {
+                alert('Вы уже проходите курс!');
+                return;
+            }
+            
+            gameState.balance -= course.cost;
+            gameState.totalSpent += course.cost;
+            gameState.currentCourse = courseId;
+            gameState.courseProgress = 0;
+            
+            showNotification(`📚 Записались на курс: ${course.title}`);
+            updateUI();
+        }
+
+        function completeCourse(course) {
+            gameState.skills[course.skill] = Math.min(5, gameState.skills[course.skill] + course.skillBoost);
+            gameState.coursesCompleted++;
+            gameState.completedCourses.push(course.id);
+            gameState.currentCourse = null;
+            gameState.courseProgress = 0;
+            
+            showNotification(`🎓 Завершили курс: ${course.title}!`);
+            updateUI();
+        }
+
+        function openDeposit(duration, rate) {
+            const amount = parseInt(prompt(`Сумма депозита на ${duration} месяцев под ${rate}% (минимум 1,000₸):`));
+            
+            if (isNaN(amount) || amount < 1000) {
+                alert('Минимальная сумма депозита: 1,000₸');
+                return;
+            }
+            
+            if (amount > gameState.balance) {
+                alert('Недостаточно денег!');
+                return;
+            }
+            
+            gameState.balance -= amount;
+            gameState.totalSpent += amount;
+            gameState.deposits.push({
+                amount: amount,
+                rate: rate,
+                monthsLeft: duration
+            });
+            
+            showNotification(`🏦 Открыт депозит: ${formatMoney(amount)}₸`);
+            updateUI();
+        }
+
+        function takeCredit(fixedAmount, fixedRate) {
+            const duration = parseInt(prompt(`Срок кредита ${formatMoney(fixedAmount)}₸ под ${fixedRate}% (6-36 месяцев):`));
+            
+            if (isNaN(duration) || duration < 6 || duration > 36) {
+                alert('Срок кредита должен быть от 6 до 36 месяцев');
+                return;
+            }
+            
+            const monthlyRate = fixedRate / 100 / 12;
+            const monthlyPayment = Math.round(fixedAmount * monthlyRate / (1 - Math.pow(1 + monthlyRate, -duration)));
+            
+            gameState.balance += fixedAmount;
+            gameState.totalEarned += fixedAmount;
+            gameState.credits.push({
+                amount: fixedAmount,
+                rate: fixedRate,
+                monthsLeft: duration,
+                monthlyPayment: monthlyPayment
+            });
+            
+            showNotification(`💳 Взят кредит: ${formatMoney(fixedAmount)}₸`);
+            updateUI();
+        }
+
+        function withdrawDeposit(index) {
+            const deposit = gameState.deposits[index];
+            if (!deposit) return;
+            
+            if (confirm('Снять депозит досрочно? Потеряете накопленные проценты!')) {
+                gameState.balance += deposit.amount;
+                gameState.deposits.splice(index, 1);
+                showNotification(`💰 Снят депозит: ${formatMoney(deposit.amount)}₸`);
+                updateUI();
+            }
+        }
+
+        function buyItem(itemId) {
+            const item = shopItems.find(i => i.id === itemId);
+            if (!item) return;
+            
+            if (gameState.balance < item.price) {
+                alert('Недостаточно денег!');
+                return;
+            }
+            
+            gameState.balance -= item.price;
+            gameState.totalSpent += item.price;
+            gameState.items[item.requirement] = true;
+            
+            // Увеличиваем ежемесячные расходы
+            if (item.monthlyExpenseIncrease) {
+                gameState.monthlyExpenses += item.monthlyExpenseIncrease;
+            }
+            
+            showNotification(`🛍️ Куплено: ${item.name}`);
+            updateUI();
+        }
+
+        function triggerRandomEvent() {
+            const events = [
+                {
+                    title: '📱 Сломался телефон',
+                    description: 'Ваш телефон упал и разбился.',
+                    choices: [
+                        { text: 'Купить новый (15,000₸)', cost: 15000, effect: { hasPhone: true } },
+                        { text: 'Обойтись без телефона', cost: 0, effect: { hasPhone: false } }
+                    ]
+                },
+                {
+                    title: '🎉 Неожиданный доход',
+                    description: 'Нашли подработку на выходные.',
+                    choices: [
+                        { text: 'Поработать (+5,000₸)', cost: -5000, effect: {} }
+                    ]
+                }
+            ];
+            
+            const event = events[Math.floor(Math.random() * events.length)];
+            const choice = event.choices[Math.floor(Math.random() * event.choices.length)];
+            
+            if (choice.cost <= gameState.balance) {
+                gameState.balance -= choice.cost;
+                if (choice.cost > 0) gameState.totalSpent += choice.cost;
+                else gameState.totalEarned += Math.abs(choice.cost);
+                
+                Object.assign(gameState.items, choice.effect);
+                showNotification(`📋 ${event.title}: ${choice.text}`);
+                updateUI();
+            }
+        }
+
+        // === УПРАВЛЕНИЕ ЭКРАНАМИ ===
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            const targetScreen = document.getElementById(screenId);
+            if (targetScreen) {
+                targetScreen.classList.add('active');
+            }
+        }
+
+        function showMainMenu() {
+            showScreen('main-menu');
+        }
+
+        function showGame() {
+            showScreen('game-screen');
+            updateUI();
+        }
+
+        function showHelp() {
+            alert('Экономический симулятор для школьников\n\n' +
+                  '• Управляйте финансами\n' +
+                  '• Находите работу\n' +
+                  '• Изучайте курсы\n' +
+                  '• Покупайте нужные вещи\n' +
+                  '• Открывайте депозиты\n' +
+                  '• Следите за балансом');
+        }
+
+        function showAchievements() {
+            showScreen('achievements-screen');
+            updateAchievementsScreen();
+        }
+
+        function updateAchievementsScreen() {
+            const achievementsGrid = document.getElementById('achievements-grid');
+            achievementsGrid.innerHTML = '';
+            
+            achievements.forEach(achievement => {
+                const isUnlocked = gameState.achievements.includes(achievement.id);
+                
+                const achievementCard = document.createElement('div');
+                achievementCard.className = `achievement-card ${isUnlocked ? 'unlocked' : 'locked'}`;
+                
+                achievementCard.innerHTML = `
+                    <div class="achievement-icon">
+                        <i class="${achievement.icon}"></i>
+                    </div>
+                    <div class="achievement-title">${achievement.title}</div>
+                    <div class="achievement-description">${achievement.description}</div>
+                    <div class="achievement-status">
+                        ${isUnlocked ? '✅ Получено' : '🔒 Заблокировано'}
+                    </div>
+                `;
+                
+                achievementsGrid.appendChild(achievementCard);
+            });
+        }
+
+        // === ВКЛАДКИ ===
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabId).classList.add('active');
+            
+            const buttons = document.querySelectorAll('.tab-btn');
+            if (tabId === 'bank-tab') buttons[0].classList.add('active');
+            if (tabId === 'career-tab') buttons[1].classList.add('active');
+            if (tabId === 'shop-tab') buttons[2].classList.add('active');
+        }
+
+        // === СОХРАНЕНИЕ/ЗАГРУЗКА ===
+        function saveGame() {
+            try {
+                localStorage.setItem('economicSimulatorSave', JSON.stringify(gameState));
+                showNotification('💾 Игра сохранена!');
+            } catch (error) {
+                alert('Ошибка сохранения игры!');
+            }
+        }
+
+        function loadGame() {
+            try {
+                const savedGame = localStorage.getItem('economicSimulatorSave');
+                if (savedGame) {
+                    gameState = JSON.parse(savedGame);
+                    showGame();
+                    showNotification('📂 Игра загружена!');
+                } else {
+                    alert('Сохраненной игры не найдено!');
+                }
+            } catch (error) {
+                alert('Ошибка загрузки игры!');
+            }
+        }
+
+        function startNewGame() {
+            gameState = {
+                balance: 3000,
+                age: 17,
+                month: 0,
+                year: 2025,
+                totalEarned: 0,
+                totalSpent: 0,
+                jobsCount: 0,
+                coursesCompleted: 0,
+                skills: {
+                    communication: 0,
+                    computer: 0,
+                    design: 0,
+                    programming: 0,
+                    business: 0,
+                    knowledge: 0
+                },
+                currentJob: null,
+                currentCourse: null,
+                courseProgress: 0,
+                deposits: [],
+                credits: [],
+                items: {
+                    hasPhone: false,
+                    hasComputer: false,
+                    hasTablet: false,
+                    hasInternet: false
+                },
+                achievements: [],
+                eventHistory: [],
+                completedCourses: [],
+                monthlyExpenses: 2500
+            };
+            
+            showGame();
+            showNotification('🚀 Добро пожаловать в симулятор экономики!');
+        }
+
+        // === ИНИЦИАЛИЗАЦИЯ ===
+        document.addEventListener('DOMContentLoaded', function() {
+            showScreen('main-menu');
+            updateUI();
+        });
+    </script>
+</body>
+</html>

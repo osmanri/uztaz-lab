@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="luGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C00AE" />
+      <stop offset="62%" stop-color="#6300CA" />
+      <stop offset="100%" stop-color="#1300F6" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#luGrad)" />
+  <g fill="#ffffff" filter="url(#shadow)">
+    <!-- Schedule Board / Cards Layout -->
+    <rect x="12" y="14" width="40" height="36" rx="6" fill="#ffffff" opacity="0.95"/>
+    <!-- Header strip -->
+    <rect x="12" y="14" width="40" height="10" rx="4" fill="#6300CA"/>
+    <circle cx="18" cy="19" r="2" fill="#ffffff"/>
+    <circle cx="24" cy="19" r="2" fill="#ffffff"/>
+    <!-- Card 1 (checked) -->
+    <rect x="16" y="28" width="14" height="8" rx="2" fill="#10B981"/>
+    <path d="M19 32l2 2 4-4" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="33" y="30" width="15" height="4" rx="1" fill="#94A3B8"/>
+    <!-- Card 2 (active) -->
+    <rect x="16" y="39" width="14" height="8" rx="2" fill="#EA580C"/>
+    <circle cx="23" cy="43" r="2" fill="#ffffff"/>
+    <rect x="33" y="41" width="15" height="4" rx="1" fill="#6300CA"/>
+  </g>
+</svg>

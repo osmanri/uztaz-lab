@@ -1,0 +1,6 @@
+{
+  "name": "ustazlab-site",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Python Trainer — Интерактивный тренажёр программирования | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивный онлайн-тренажёр Python для 7–11 классов: настоящее выполнение кода через WebAssembly (Pyodide), редактор с подсветкой, 22 практических задания, автоматическая проверка тестов и подсказки без раскрытия решения.">
+  <meta name="keywords" content="python онлайн тренажер, учить python в школе, python 7 8 9 класс, pyodide python online, онлайн компилятор python с проверкой, ұстаз лаб python">
+  <link rel="canonical" href="https://ustazlab.kz/app/python-trainer.html">
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Python Trainer — Интерактивный тренажёр программирования">
+  <meta property="og:description" content="Выполняйте настоящий Python-код прямо в браузере, решайте пошаговые задачи и готовьтесь к урокам информатики и олимпиадам.">
+  <meta property="og:url" content="https://ustazlab.kz/app/python-trainer.html">
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-python-trainer.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ҰСТАЗ ЛАБ DESIGN SYSTEM: PYTHON TRAINER
+       ========================================================================== */
+    :root {
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #B500C9 0%, #7500EE 62%, #2A17FF 100%);
+      --brand-accent: #EA580C;
+      --brand-accent-hover: #F97316;
+
+      --bg-dark: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-card: #F8FAFC;
+      --bg-card-hover: #F1F5F9;
+      --bg-terminal: #FFFFFF;
+
+      --border-color: #E2E8F0;
+      --border-subtle: #E2E8F0;
+      --border-active: #9C00AE;
+
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-gold: #D97706;
+      --text-emerald: #059669;
+      --text-rose: #DC2626;
+      --text-cyan: #0284C7;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+
+      --shadow-sm: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --shadow-glow: 0 0 25px rgba(99, 0, 202, 0.15);
+
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-heading: 'Oswald', sans-serif;
+      --font-code: 'Fira Code', 'Consolas', 'Courier New', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Шапка Ұстаз Лаб */
+    .app-header {
+      background: var(--brand-gradient);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .header-back-btn {
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+      flex-shrink: 0;
+    }
+
+    .header-back-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateX(-2px);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FBBF24;
+      font-size: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .brand-subtitle {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-center {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .engine-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FBBF24;
+      box-shadow: 0 0 10px #FBBF24;
+      transition: all 0.3s;
+    }
+
+    .status-dot.ready {
+      background: #10B981;
+      box-shadow: 0 0 10px #10B981;
+    }
+
+    .status-dot.busy {
+      background: #EA580C;
+      box-shadow: 0 0 10px #EA580C;
+      animation: pulse 1s infinite;
+    }
+
+    .status-dot.error {
+      background: #EF4444;
+      box-shadow: 0 0 10px #EF4444;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 3px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.75);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active, .lang-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: scale(1.05);
+    }
+
+    /* Основная рабочая область */
+    .main-workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 480px 1fr;
+      gap: 16px;
+      padding: 16px 20px;
+      max-width: 1920px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    @media (max-width: 1100px) {
+      .main-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Левая колонка: Задания и теория */
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(156,0,174,0.15) 0%, rgba(99,0,202,0.15) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+    }
+
+    .progress-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .progress-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .progress-count {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--brand-purple);
+    }
+
+    .progress-bar-wrap {
+      width: 130px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10B981, #38BDF8);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    /* Селектор темы */
+    .topic-selector-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topic-selector-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .topic-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      transition: border 0.2s;
+      width: 100%;
+    }
+
+    .topic-select:focus {
+      border-color: var(--brand-purple);
+    }
+
+    /* Навигация по заданиям */
+    .task-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .btn-nav {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background: var(--bg-card-hover);
+      border-color: var(--brand-purple);
+      color: #fff;
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .task-counter-pill {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Карточка описания задания */
+    .task-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .task-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .task-title {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      font-weight: 600;
+      color: #0F172A;
+      line-height: 1.25;
+    }
+
+    .difficulty-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .difficulty-badge.easy { background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .difficulty-badge.medium { background: rgba(251, 191, 36, 0.15); color: #FBBF24; border: 1px solid rgba(251, 191, 36, 0.3); }
+    .difficulty-badge.hard { background: rgba(244, 63, 94, 0.15); color: #F43F5E; border: 1px solid rgba(244, 63, 94, 0.3); }
+
+    .task-status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .task-status-tag.solved {
+      background: rgba(16, 185, 129, 0.2);
+      color: #10B981;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .task-status-tag.unsolved {
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-muted);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .task-desc {
+      font-size: 14.5px;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    .task-desc code {
+      background: var(--bg-card);
+      color: var(--text-cyan);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font-code);
+      font-size: 13.5px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .io-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .io-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .io-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .io-text {
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .examples-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    .examples-table th {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      text-align: left;
+      padding: 8px 12px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .examples-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      font-family: var(--font-code);
+      vertical-align: top;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* Подсказки */
+    .hints-accordion {
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      background: rgba(251, 191, 36, 0.04);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .hints-header {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      color: var(--text-gold);
+      font-weight: 700;
+      font-size: 13px;
+      user-select: none;
+    }
+
+    .hints-body {
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: #E2E8F0;
+      border-top: 1px solid rgba(251, 191, 36, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hint-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+
+    .hint-step i {
+      color: var(--text-gold);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Правая колонка: Редактор и Консоль */
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .editor-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .editor-toolbar {
+      background: #F8FAFC;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .editor-file-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .editor-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      border: none;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-run {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-run:hover:not(:disabled) {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-check {
+      background: var(--brand-gradient);
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(99, 0, 202, 0.4);
+    }
+
+    .btn-check:hover:not(:disabled) {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-stop {
+      background: #E11D48;
+      color: #fff;
+      display: none;
+    }
+
+    .btn-stop.active {
+      display: inline-flex;
+      animation: pulse 1s infinite;
+    }
+
+    .btn-reset {
+      background: rgba(255, 255, 255, 0.08);
+      color: #CBD5E1;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-reset:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    .editor-body-wrap {
+      display: flex;
+      min-height: 280px;
+      max-height: 480px;
+      height: 340px;
+      background: #FFFFFF;
+      position: relative;
+    }
+
+    .line-numbers {
+      width: 44px;
+      padding: 12px 6px;
+      text-align: right;
+      font-family: var(--font-code);
+      font-size: 14px;
+      line-height: 1.6;
+      color: #94A3B8;
+      background: #F8FAFC;
+      border-right: 1px solid var(--border-subtle);
+      user-select: none;
+      overflow: hidden;
+      white-space: pre-line;
+    }
+
+    .code-textarea {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #0F172A;
+      font-family: var(--font-code);
+      font-size: 14px;
+      line-height: 1.6;
+      padding: 12px 14px;
+      resize: none;
+      white-space: pre;
+      overflow-wrap: normal;
+      overflow-x: auto;
+      tab-size: 4;
+    }
+
+    /* Консоль и результаты тестов */
+    .terminal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      flex: 1;
+      min-height: 280px;
+    }
+
+    .terminal-tabs {
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tab-group {
+      display: flex;
+      gap: 2px;
+    }
+
+    .term-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .term-tab-btn:hover {
+      color: #fff;
+    }
+
+    .term-tab-btn.active {
+      color: #fff;
+      border-bottom-color: var(--brand-purple);
+      background: rgba(99, 0, 202, 0.08);
+    }
+
+    .term-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .term-clear-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .term-clear-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .term-content-pane {
+      background: var(--bg-terminal);
+      flex: 1;
+      padding: 14px;
+      font-family: var(--font-code);
+      font-size: 13.5px;
+      line-height: 1.6;
+      overflow-y: auto;
+      max-height: 380px;
+      min-height: 200px;
+    }
+
+    /* Вывод консоли */
+    .console-line {
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin-bottom: 2px;
+    }
+
+    .console-stdout {
+      color: #0F172A;
+    }
+
+    .console-stderr {
+      color: #FB7185;
+      background: rgba(244, 63, 94, 0.08);
+      padding: 4px 8px;
+      border-radius: 4px;
+      border-left: 3px solid #F43F5E;
+      margin: 6px 0;
+    }
+
+    .console-system {
+      color: #94A3B8;
+      font-style: italic;
+    }
+
+    .console-prompt-line {
+      color: #FBBF24;
+      font-weight: 600;
+    }
+
+    /* Секция интерактивного ввода */
+    .interactive-input-wrap {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .interactive-input-field {
+      flex: 1;
+      background: #111827;
+      border: 1px solid var(--brand-purple);
+      color: #FBBF24;
+      font-family: var(--font-code);
+      font-size: 13.5px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      outline: none;
+    }
+
+    .interactive-input-btn {
+      background: var(--brand-purple);
+      border: none;
+      color: #fff;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    /* Карточки тест-кейсов */
+    .test-cases-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .test-case-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    .test-case-header {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .test-case-header.passed {
+      border-left: 4px solid #10B981;
+    }
+
+    .test-case-header.failed {
+      border-left: 4px solid #F43F5E;
+    }
+
+    .test-case-body {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .diff-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .diff-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .diff-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .diff-val {
+      background: #050811;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 8px;
+      border-radius: 4px;
+      font-family: var(--font-code);
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* Диагностика ошибок */
+    .diagnostic-callout {
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .diagnostic-icon {
+      color: #F43F5E;
+      font-size: 20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .diagnostic-content {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .diagnostic-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FDA4AF;
+    }
+
+    .diagnostic-explanation {
+      font-size: 13px;
+      color: #E2E8F0;
+      line-height: 1.5;
+    }
+
+    /* СТАНДАРТНЫЙ ПОДВАЛ ҰСТАЗ ЛАБ */
+    .app-footer {
+      background: #0f172a;
+      color: #94a3b8;
+      border-top: 1px solid #1e293b;
+      padding: 1rem 0;
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+
+    .footer-copy {
+      color: #cbd5e1;
+    }
+
+    .footer-link {
+      color: #c084fc;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: #ffffff;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА ПРИЛОЖЕНИЯ -->
+  <header class="app-header">
+    <div class="header-left">
+      <a href="/for-teachers/app" class="header-back-btn" title="Вернуться в каталог сервисов">
+        <i class="fa fa-arrow-left"></i> <span data-i18n="back_catalog">Каталог</span>
+      </a>
+      <div class="header-brand">
+        <div class="brand-logo-icon">
+          <i class="fab fa-python"></i>
+        </div>
+        <div class="brand-titles">
+          <h1 class="brand-title">Python Trainer</h1>
+          <span class="brand-subtitle" data-i18n="app_subtitle">Тренажёр программирования для 7–11 классов</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-center">
+      <div class="engine-status-badge" id="engineStatusBadge" title="Статус WebAssembly интерпретатора Python">
+        <div class="status-dot" id="statusDot"></div>
+        <span id="engineStatusText" data-i18n="engine_loading">Загрузка Pyodide...</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="lang-switcher">
+        <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+        <button type="button" class="lang-btn" data-lang="kz">KZ</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="icon-btn" id="resetProgressBtn" title="Сбросить сохранённый прогресс" aria-label="Сброс прогресса">
+        <i class="fa fa-redo-alt"></i>
+      </button>
+      <button type="button" class="icon-btn" id="fullscreenBtn" title="Развернуть во весь экран (F11)" aria-label="Полный экран">
+        <i class="fa fa-expand"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЕ РАБОЧЕЕ ПРОСТРАНСТВО -->
+  <main class="main-workspace">
+    
+    <!-- ЛЕВАЯ КОЛОНКА: ЗАДАНИЯ И ТЕОРИЯ -->
+    <aside class="left-panel">
+      <!-- Баннер общего прогресса -->
+      <div class="progress-banner">
+        <div class="progress-info">
+          <span class="progress-title" data-i18n="progress_label">Ваш прогресс</span>
+          <span class="progress-count" id="progressCount">0 / 22 (0%)</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+      </div>
+
+      <!-- Селектор темы и задания -->
+      <div class="panel-card topic-selector-wrap">
+        <label for="topicSelect" class="topic-selector-label" data-i18n="topic_select_label">Тема урока</label>
+        <select id="topicSelect" class="topic-select">
+          <!-- Опции генерируются динамически -->
+        </select>
+
+        <div class="task-nav-bar">
+          <button type="button" class="btn-nav" id="prevTaskBtn">
+            <i class="fa fa-chevron-left"></i> <span data-i18n="prev_task">Назад</span>
+          </button>
+          <span class="task-counter-pill" id="taskCounterPill">Задание 1 из 22</span>
+          <button type="button" class="btn-nav" id="nextTaskBtn">
+            <span data-i18n="next_task">Вперёд</span> <i class="fa fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Карточка выбранного задания -->
+      <div class="task-card">
+        <div class="task-header">
+          <div>
+            <h2 class="task-title" id="taskTitleText">1. Привет, мир!</h2>
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <span class="difficulty-badge easy" id="taskDifficultyBadge">Легко</span>
+            <span class="task-status-tag unsolved" id="taskStatusTag">
+              <i class="fa fa-circle"></i> <span data-i18n="status_unsolved">Не решено</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="task-desc" id="taskDescText">
+          Условие задачи...
+        </div>
+
+        <!-- Требования к вводу и выводу -->
+        <div class="io-section">
+          <div class="io-item">
+            <span class="io-label"><i class="fa fa-arrow-down"></i> <span data-i18n="input_label">Входные данные:</span></span>
+            <span class="io-text" id="taskInputFormat">Входных данных нет.</span>
+          </div>
+          <div class="io-item">
+            <span class="io-label"><i class="fa fa-arrow-up"></i> <span data-i18n="output_label">Выходные данные:</span></span>
+            <span class="io-text" id="taskOutputFormat">Выведите одну строку.</span>
+          </div>
+
+          <div style="margin-top: 4px;">
+            <span class="io-label" style="margin-bottom: 4px;"><i class="fa fa-table"></i> <span data-i18n="examples_label">Примеры:</span></span>
+            <table class="examples-table">
+              <thead>
+                <tr>
+                  <th style="width: 50%;" data-i18n="th_input">Входные (input)</th>
+                  <th style="width: 50%;" data-i18n="th_expected">Ожидаемый вывод</th>
+                </tr>
+              </thead>
+              <tbody id="examplesTableBody">
+                <!-- Генерируется динамически -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Пошаговые педагогические подсказки -->
+        <div class="hints-accordion">
+          <div class="hints-header" id="hintsToggleBtn">
+            <span><i class="fa fa-lightbulb" style="color: #FBBF24; margin-right: 6px;"></i> <span data-i18n="hints_toggle">Методическая подсказка</span></span>
+            <i class="fa fa-chevron-down" id="hintsIcon"></i>
+          </div>
+          <div class="hints-body" id="hintsBody" style="display: none;">
+            <!-- Генерируется динамически -->
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ПРАВАЯ КОЛОНКА: РЕДАКТОР И КОНСОЛЬ -->
+    <section class="right-panel">
+      <!-- Редактор кода -->
+      <div class="editor-card">
+        <div class="editor-toolbar">
+          <div class="editor-file-info">
+            <i class="fab fa-python" style="color: #38BDF8;"></i>
+            <span>main.py</span>
+            <span style="color: var(--text-muted); font-size: 11px;">(Python 3.11 WASM)</span>
+          </div>
+
+          <div class="editor-actions">
+            <button type="button" class="btn-action btn-reset" id="resetCodeBtn" title="Вернуть исходный шаблон кода">
+              <i class="fa fa-undo"></i> <span data-i18n="btn_reset_code">Сбросить код</span>
+            </button>
+            <button type="button" class="btn-action btn-stop" id="stopExecutionBtn" title="Принудительно прервать выполнение">
+              <i class="fa fa-stop"></i> <span data-i18n="btn_stop">Остановить</span>
+            </button>
+            <button type="button" class="btn-action btn-run" id="runCodeBtn" title="Запустить код в свободном режиме (F9)">
+              <i class="fa fa-play"></i> <span data-i18n="btn_run">Запустить</span>
+            </button>
+            <button type="button" class="btn-action btn-check" id="checkSolutionBtn" title="Проверить решение на всех тестах">
+              <i class="fa fa-check-double"></i> <span data-i18n="btn_check">Проверить решение</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Текстовое поле редактора с номерами строк -->
+        <div class="editor-body-wrap">
+          <div class="line-numbers" id="lineNumbers">1</div>
+          <textarea id="codeEditor" class="code-textarea" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        </div>
+      </div>
+
+      <!-- Терминал и Тест-раннер -->
+      <div class="terminal-card">
+        <div class="terminal-tabs">
+          <div class="tab-group">
+            <button type="button" class="term-tab-btn active" data-tab="console" id="tabConsoleBtn">
+              <i class="fa fa-terminal"></i> <span data-i18n="tab_console">Консоль вывода</span>
+            </button>
+            <button type="button" class="term-tab-btn" data-tab="tests" id="tabTestsBtn">
+              <i class="fa fa-tasks"></i> <span data-i18n="tab_tests">Результаты проверки</span>
+            </button>
+            <button type="button" class="term-tab-btn" data-tab="stdin" id="tabStdinBtn">
+              <i class="fa fa-keyboard"></i> <span data-i18n="tab_stdin">Входные данные (stdin)</span>
+            </button>
+          </div>
+
+          <div class="term-tools">
+            <span id="execTimeBadge" style="font-size: 11.5px; color: var(--text-muted); font-family: var(--font-code);"></span>
+            <button type="button" class="term-clear-btn" id="clearTerminalBtn" title="Очистить терминал">
+              <i class="fa fa-trash-alt"></i> <span data-i18n="btn_clear_term">Очистить</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Панель 1: Консоль вывода -->
+        <div class="term-content-pane" id="consolePane">
+          <div class="console-line console-system" data-i18n="console_welcome">
+            # Среда Python готова. Нажмите «Запустить» для проверки вывода.
+          </div>
+        </div>
+
+        <!-- Панель 2: Результаты тест-кейсов -->
+        <div class="term-content-pane" id="testsPane" style="display: none;">
+          <div class="console-line console-system" id="testsPlaceholder" data-i18n="tests_placeholder">
+            Нажмите «Проверить решение», чтобы запустить автоматическую проверку по тест-кейсам.
+          </div>
+          <div class="test-cases-list" id="testCasesList"></div>
+          <!-- Блок разбора ошибки -->
+          <div id="diagnosticCallout" style="display: none;"></div>
+        </div>
+
+        <!-- Панель 3: Пользовательский ввод (stdin) -->
+        <div class="term-content-pane" id="stdinPane" style="display: none;">
+          <div style="color: var(--text-muted); font-size: 12px; margin-bottom: 8px;" data-i18n="stdin_hint">
+            Введите данные, которые программа будет построчно считывать через функцию input():
+          </div>
+          <textarea id="customStdinInput" style="width: 100%; height: 120px; background: #070912; border: 1px solid var(--border-subtle); color: #FBBF24; font-family: var(--font-code); padding: 8px 12px; border-radius: 6px; outline: none;" placeholder="5&#10;7"></textarea>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- СТАНДАРТИЗИРОВАННЫЙ ПОДВАЛ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy" data-i18n="footer_copy">© Ұстаз Лаб — Образовательное веб-приложение «Python Trainer»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> <span data-i18n="footer_catalog">Каталог приложений</span></a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> <span data-i18n="footer_home">Главная</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ИЗОЛИРОВАННЫЙ ВЕБ-ВОРКЕР PYODIDE -->
+  <script id="pyodideWorkerScript" type="text/plain">
+    importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");
+
+    let pyodide = null;
+    let isReady = false;
+
+    async function init() {
+      try {
+        pyodide = await loadPyodide({
+          indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/"
+        });
+        isReady = true;
+        postMessage({ type: 'ready' });
+      } catch (err) {
+        postMessage({ type: 'init_error', error: String(err) });
+      }
+    }
+
+    init();
+
+    self.onmessage = async function(e) {
+      const msg = e.data;
+      if (msg.type === 'run') {
+        if (!isReady) {
+          postMessage({ type: 'run_result', id: msg.id, output: '', error: 'Python environment is still loading...', duration: 0 });
+          return;
+        }
+
+        const { id, code, inputData } = msg;
+        const startTime = performance.now();
+
+        try {
+          pyodide.globals.set("__code__", code);
+          pyodide.globals.set("__input_str__", inputData || "");
+
+          const pyWrapper = `
+import sys
+import io
+
+_stdout = io.StringIO()
+_stderr = io.StringIO()
+_stdin = io.StringIO(__input_str__)
+
+_orig_stdout = sys.stdout
+_orig_stderr = sys.stderr
+_orig_stdin = sys.stdin
+
+sys.stdout = _stdout
+sys.stderr = _stderr
+sys.stdin = _stdin
+
+_error_msg = None
+
+try:
+    exec(__code__, {})
+except Exception as _e:
+    import traceback
+    _error_msg = traceback.format_exc()
+except BaseException as _be:
+    import traceback
+    _error_msg = traceback.format_exc()
+finally:
+    sys.stdout = _orig_stdout
+    sys.stderr = _orig_stderr
+    sys.stdin = _orig_stdin
+
+_out_text = _stdout.getvalue()
+_err_text = _stderr.getvalue()
+`;
+
+          await pyodide.runPythonAsync(pyWrapper);
+
+          const outText = pyodide.globals.get('_out_text') || '';
+          const errText = pyodide.globals.get('_err_text') || '';
+          const errMsg = pyodide.globals.get('_error_msg');
+          const duration = ((performance.now() - startTime) / 1000).toFixed(3);
+
+          postMessage({
+            type: 'run_result',
+            id: id,
+            output: outText + (errText ? (outText ? '\n' : '') + errText : ''),
+            error: errMsg,
+            duration: duration
+          });
+        } catch (ex) {
+          const duration = ((performance.now() - startTime) / 1000).toFixed(3);
+          postMessage({
+            type: 'run_result',
+            id: id,
+            output: '',
+            error: String(ex),
+            duration: duration
+          });
+        }
+      }
+    };
+  </script>
+
+  <!-- ДАННЫЕ ЗАДАЧ И ИНТЕРФЕЙСНЫЙ СКРИПТ -->
+  <script>
+    const APP_DATA = {"topics":[{"id":"output","icon":"fa-terminal","name":{"ru":"1. Вывод данных print()","kz":"1. print() деректерді шығару","en":"1. Output print()"}},{"id":"variables","icon":"fa-cube","name":{"ru":"2. Переменные и типы","kz":"2. Айнымалылар мен типтер","en":"2. Variables & Types"}},{"id":"input_output","icon":"fa-keyboard","name":{"ru":"3. Ввод данных input()","kz":"3. input() деректерді енгізу","en":"3. Input input()"}},{"id":"arithmetic","icon":"fa-calculator","name":{"ru":"4. Арифметика и математика","kz":"4. Арифметика және математика","en":"4. Arithmetic & Math"}},{"id":"conditions","icon":"fa-code-branch","name":{"ru":"5. Условия if / else","kz":"5. if / else шарттары","en":"5. Conditions if / else"}},{"id":"loops","icon":"fa-redo-alt","name":{"ru":"6. Циклы for / while","kz":"6. for / while циклдары","en":"6. Loops for / while"}},{"id":"strings","icon":"fa-font","name":{"ru":"7. Строки и срезы","kz":"7. Жолдар мен қиындылар","en":"7. Strings & Slicing"}},{"id":"lists","icon":"fa-list-ol","name":{"ru":"8. Списки (массивы)","kz":"8. Тізімдер (массивтер)","en":"8. Lists (Arrays)"}},{"id":"functions","icon":"fa-puzzle-piece","name":{"ru":"9. Функции def","kz":"9. def функциялары","en":"9. Functions def"}}],"tasks":[{"id":"print-hello","topicId":"output","title":{"ru":"1. Привет, мир!","kz":"1. Сәлем, Әлем!","en":"1. Hello, World!"},"difficulty":"easy","desc":{"ru":"Напишите программу, которая выводит на экран классическую фразу программистов: `Hello, World!`","kz":"Экранға бағдарламашылардың классикалық сөз тіркесін шығаратын бағдарлама жазыңыз: `Hello, World!`","en":"Write a program that outputs the classic programmer phrase: `Hello, World!`"},"inputFormat":{"ru":"Входных данных нет.","kz":"Кіріс деректері жоқ.","en":"No input data."},"outputFormat":{"ru":"Выведите ровно одну строку: Hello, World!","kz":"Тура бір жолды шығарыңыз: Hello, World!","en":"Output exactly one line: Hello, World!"},"starterCode":{"ru":"# Выведите строку \"Hello, World!\" с помощью print()\n","kz":"# print() көмегімен \"Hello, World!\" жолын шығарыңыз\n","en":"# Output the string \"Hello, World!\" using print()\n"},"tests":[{"input":"","expected":"Hello, World!"}],"hints":{"ru":["Используйте функцию print().","Текст внутри print() должен быть заключён в кавычки: print(\"Hello, World!\")"],"kz":["print() функциясын қолданыңыз.","print() ішіндегі мәтін тырнақшаға алынуы керек: print(\"Hello, World!\")"],"en":["Use the print() function.","Text inside print() must be enclosed in quotes: print(\"Hello, World!\")"]}},{"id":"print-multiline","topicId":"output","title":{"ru":"2. Ступени строк","kz":"2. Жолдар баспалдағы","en":"2. Stepping Lines"},"difficulty":"easy","desc":{"ru":"Выведите три строки: на первой строке `Python`, на второй `is`, на третьей `awesome!`.","kz":"Үш жолды шығарыңыз: бірінші жолда `Python`, екіншіде `is`, үшіншіде `awesome!`.","en":"Output three lines: first line `Python`, second line `is`, third line `awesome!`."},"inputFormat":{"ru":"Входных данных нет.","kz":"Кіріс деректері жоқ.","en":"No input data."},"outputFormat":{"ru":"Три строки текста, каждая на новой строке.","kz":"Әрқайсысы жаңа жолда орналасқан үш мәтін жолы.","en":"Three lines of text, each on a new line."},"starterCode":{"ru":"# Вызовите команду print() три раза\n","kz":"# print() командасын үш рет шақырыңыз\n","en":"# Call print() three times\n"},"tests":[{"input":"","expected":"Python\nis\nawesome!"}],"hints":{"ru":["Каждый вызов print() по умолчанию завершается переходом на новую строку.","Вызовите print(\"Python\"), print(\"is\"), print(\"awesome!\")."],"kz":["Әрбір print() әдепкі бойынша жаңа жолға өтеді.","print(\"Python\"), print(\"is\"), print(\"awesome!\") шақырыңыз."],"en":["Each print() outputs on a new line by default.","Call print(\"Python\"), print(\"is\"), print(\"awesome!\")."]}},{"id":"vars-intro","topicId":"variables","title":{"ru":"3. Переменные и f-строки","kz":"3. Айнымалылар және f-жолдар","en":"3. Variables & f-strings"},"difficulty":"easy","desc":{"ru":"Создайте переменную `language` со значением `\"Python\"` и переменную `year` со значением `1991`. Выведите фразу: `Python was created in 1991`.","kz":"`language` айнымалысын `\"Python\"` мәнімен және `year` айнымалысын `1991` мәнімен құрыңыз. `Python was created in 1991` сөйлемін шығарыңыз.","en":"Create variable `language` with value `\"Python\"` and variable `year` with value `1991`. Output: `Python was created in 1991`."},"inputFormat":{"ru":"Нет.","kz":"Жоқ.","en":"None."},"outputFormat":{"ru":"Python was created in 1991","kz":"Python was created in 1991","en":"Python was created in 1991"},"starterCode":{"ru":"language = \"Python\"\nyear = 1991\n# Выведите фразу, используя эти переменные\n","kz":"language = \"Python\"\nyear = 1991\n# Осы айнымалыларды қолданып сөйлемді шығарыңыз\n","en":"language = \"Python\"\nyear = 1991\n# Output phrase using these variables\n"},"tests":[{"input":"","expected":"Python was created in 1991"}],"hints":{"ru":["Используйте f-строку: print(f\"{language} was created in {year}\")"],"kz":["f-жолды пайдаланыңыз: print(f\"{language} was created in {year}\")"],"en":["Use an f-string: print(f\"{language} was created in {year}\")"]}},{"id":"vars-types","topicId":"variables","title":{"ru":"4. Определение типов type()","kz":"4. type() типтерін анықтау","en":"4. Type Checking type()"},"difficulty":"easy","desc":{"ru":"Дано целое число `score = 95` и вещественное число `pi = 3.14`. Выведите их типы на отдельных строках с помощью встроенной функции `type()`.","kz":"`score = 95` бүтін саны және `pi = 3.14` нақты саны берілген. Олардың типтерін `type()` арқылы жеке жолдарда шығарыңыз.","en":"Given integer `score = 95` and float `pi = 3.14`. Output their types on separate lines using built-in `type()`."},"inputFormat":{"ru":"Нет.","kz":"Жоқ.","en":"None."},"outputFormat":{"ru":"<class 'int'>\n<class 'float'>","kz":"<class 'int'>\n<class 'float'>","en":"<class 'int'>\n<class 'float'>"},"starterCode":{"ru":"score = 95\npi = 3.14\n# Выведите тип score, затем тип pi\n","kz":"score = 95\npi = 3.14\n# score типін, сосын pi типін шығарыңыз\n","en":"score = 95\npi = 3.14\n# Output type of score, then type of pi\n"},"tests":[{"input":"","expected":"<class 'int'>\n<class 'float'>"}],"hints":{"ru":["Вызовите print(type(score)), а на следующей строке print(type(pi))."],"kz":["print(type(score)), келесі жолда print(type(pi)) шақырыңыз."],"en":["Call print(type(score)), then print(type(pi))."]}},{"id":"input-greeting","topicId":"input_output","title":{"ru":"5. Приветствие пользователя","kz":"5. Қолданушымен амандасу","en":"5. User Greeting"},"difficulty":"easy","desc":{"ru":"Программа считывает с клавиатуры имя пользователя (одну строку) и выводит приветствие: `Привет, <имя>!`","kz":"Бағдарлама пернетақтадан қолданушының атын оқып, `Привет, <имя>!` сәлемдесуін шығарады.","en":"The program reads a user name (one string) and outputs: `Привет, <имя>!`"},"inputFormat":{"ru":"Одна строка — имя пользователя.","kz":"Бір жол — қолданушы есімі.","en":"One line — user name."},"outputFormat":{"ru":"Привет, <имя>!","kz":"Привет, <имя>!","en":"Привет, <имя>!"},"starterCode":{"ru":"name = input()\n# Выведите приветствие\n","kz":"name = input()\n# Сәлемдесуді шығарыңыз\n","en":"name = input()\n# Output greeting\n"},"tests":[{"input":"Алихан","expected":"Привет, Алихан!"},{"input":"Anna","expected":"Привет, Anna!"},{"input":"Диас","expected":"Привет, Диас!"}],"hints":{"ru":["Используйте f-строку: print(f\"Привет, {name}!\")"],"kz":["f-жолды қолданыңыз: print(f\"Привет, {name}!\")"],"en":["Use an f-string: print(f\"Привет, {name}!\")"]}},{"id":"input-sum2","topicId":"input_output","title":{"ru":"6. Сумма двух чисел int()","kz":"6. Екі санның қосындысы int()","en":"6. Sum of Two Integers int()"},"difficulty":"easy","desc":{"ru":"На вход подаются два целых числа (каждое на отдельной строке). Вычислите и выведите их сумму.","kz":"Кіріске екі бүтін сан беріледі (әрқайсысы жеке жолда). Олардың қосындысын есептеп шығарыңыз.","en":"Two integers are given on separate lines. Calculate and print their sum."},"inputFormat":{"ru":"Два целых числа, каждое на отдельной строке.","kz":"Екі бүтін сан, әрқайсысы жеке жолда.","en":"Two integers, each on a separate line."},"outputFormat":{"ru":"Одно целое число — сумма.","kz":"Бір бүтін сан — қосынды.","en":"One integer — the sum."},"starterCode":{"ru":"a = int(input())\nb = int(input())\n# Выведите сумму a + b\n","kz":"a = int(input())\nb = int(input())\n# a + b қосындысын шығарыңыз\n","en":"a = int(input())\nb = int(input())\n# Print the sum a + b\n"},"tests":[{"input":"5\n7","expected":"12"},{"input":"-10\n4","expected":"-6"},{"input":"120\n380","expected":"500"}],"hints":{"ru":["input() возвращает строку. Функция int(input()) преобразует её в целое число."],"kz":["input() мәтін қайтарады. int(input()) оны бүтін санға айналдырады."],"en":["input() returns a string. int(input()) converts it to an integer."]}},{"id":"arith-apples","topicId":"arithmetic","title":{"ru":"7. Делёж яблок (// и %)","kz":"7. Алма бөлісу (// және %)","en":"7. Apple Sharing (// and %)"},"difficulty":"easy","desc":{"ru":"$N$ школьников делят $K$ яблок поровну. Сколько яблок достанется каждому и сколько останется в корзинке? На вход подаются $N$, затем $K$. Выведите два числа на отдельных строках: целую часть от деления ($K // N$) и остаток ($K \\% N$).","kz":"$N$ оқушы $K$ алманы тең бөліседі. Әрқайсысына қанша бүтін алма тиеді және себетте қанша қалады? Кіріске $N$, сосын $K$ беріледі. $K // N$ және $K % N$ жеке жолдарда шығарыңыз.","en":"$N$ students share $K$ apples equally. How many apples does each get and how many remain? Input: $N$, then $K$. Output two numbers on separate lines: $K // N$ and $K % N$."},"inputFormat":{"ru":"Два целых числа: N и K.","kz":"Екі бүтін сан: N және K.","en":"Two integers: N and K."},"outputFormat":{"ru":"Два числа на отдельных строках: K // N и K % N.","kz":"Жеке жолдардағы екі сан: K // N және K % N.","en":"Two numbers on separate lines: K // N and K % N."},"starterCode":{"ru":"n = int(input())\nk = int(input())\n# Выведите k // n и k % n\n","kz":"n = int(input())\nk = int(input())\n# k // n және k % n шығарыңыз\n","en":"n = int(input())\nk = int(input())\n# Print k // n and k % n\n"},"tests":[{"input":"3\n14","expected":"4\n2"},{"input":"10\n100","expected":"10\n0"},{"input":"7\n5","expected":"0\n5"}],"hints":{"ru":["Оператор целочисленного деления — //, а остатка — %."],"kz":["Бүтін бөлу — //, қалдықты табу — %."],"en":["Integer division is //, modulo is %."]}},{"id":"arith-power","topicId":"arithmetic","title":{"ru":"8. Степень и площадь (**)","kz":"8. Дәреже және аудан (**)","en":"8. Power and Area (**)"},"difficulty":"easy","desc":{"ru":"Дана сторона квадрата $A$. Найдите площадь квадрата ($S = A^2$) и объём куба ($V = A^3$). Выведите площадь и объём на отдельных строках.","kz":"Квадрат қабырғасы $A$ берілген. Квадрат ауданын ($S = A^2$) және куб көлемін ($V = A^3$) табыңыз. Екеуін жеке жолдарда шығарыңыз.","en":"Given square side $A$. Find square area ($S = A^2$) and cube volume ($V = A^3$). Output area and volume on separate lines."},"inputFormat":{"ru":"Одно целое положительное число A.","kz":"Бір оң бүтін сан A.","en":"One positive integer A."},"outputFormat":{"ru":"Два числа: S и V.","kz":"Екі сан: S және V.","en":"Two numbers: S and V."},"starterCode":{"ru":"a = int(input())\n# Возведение в степень выполняется оператором **\n","kz":"a = int(input())\n# Дәрежелеу ** операторымен орындалады\n","en":"a = int(input())\n# Exponentiation is done with **\n"},"tests":[{"input":"3","expected":"9\n27"},{"input":"5","expected":"25\n125"},{"input":"10","expected":"100\n1000"}],"hints":{"ru":["print(a ** 2), а затем print(a ** 3)."],"kz":["print(a ** 2), содан соң print(a ** 3)."],"en":["print(a ** 2), then print(a ** 3)."]}},{"id":"if-even-odd","topicId":"conditions","title":{"ru":"9. Чётное или нечётное","kz":"9. Жұп немесе тақ сан","en":"9. Even or Odd"},"difficulty":"easy","desc":{"ru":"Дано целое число. Если оно чётное, выведите `EVEN`, иначе выведите `ODD`.","kz":"Бүтін сан берілген. Егер ол жұп болса, `EVEN`, әйтпесе `ODD` шығарыңыз.","en":"Given an integer. If it is even, print `EVEN`, otherwise print `ODD`."},"inputFormat":{"ru":"Одно целое число.","kz":"Бір бүтін сан.","en":"One integer."},"outputFormat":{"ru":"Строка EVEN или ODD.","kz":"EVEN немесе ODD жолы.","en":"String EVEN or ODD."},"starterCode":{"ru":"n = int(input())\n# Проверьте условие: n % 2 == 0\n","kz":"n = int(input())\n# n % 2 == 0 шартын тексеріңіз\n","en":"n = int(input())\n# Check condition: n % 2 == 0\n"},"tests":[{"input":"4","expected":"EVEN"},{"input":"7","expected":"ODD"},{"input":"0","expected":"EVEN"},{"input":"-11","expected":"ODD"}],"hints":{"ru":["if n % 2 == 0: print(\"EVEN\") else: print(\"ODD\")"],"kz":["if n % 2 == 0: print(\"EVEN\") else: print(\"ODD\")"],"en":["if n % 2 == 0: print(\"EVEN\") else: print(\"ODD\")"]}},{"id":"if-max3","topicId":"conditions","title":{"ru":"10. Максимум из трёх чисел","kz":"10. Үш санның максимумы","en":"10. Maximum of Three"},"difficulty":"medium","desc":{"ru":"Даны три целых числа, каждое на отдельной строке. Найдите и выведите наибольшее из них с помощью условных операторов `if/elif/else`.","kz":"Үш бүтін сан берілген, әрқайсысы жеке жолда. `if/elif/else` арқылы олардың ең үлкенін тауып шығарыңыз.","en":"Given three integers on separate lines. Find and print the maximum using `if/elif/else`."},"inputFormat":{"ru":"Три целых числа.","kz":"Үш бүтін сан.","en":"Three integers."},"outputFormat":{"ru":"Одно наибольшее число.","kz":"Бір ең үлкен сан.","en":"One maximum integer."},"starterCode":{"ru":"a = int(input())\nb = int(input())\nc = int(input())\n# Найдите наибольшее число\n","kz":"a = int(input())\nb = int(input())\nc = int(input())\n# Ең үлкен санды табыңыз\n","en":"a = int(input())\nb = int(input())\nc = int(input())\n# Find the maximum number\n"},"tests":[{"input":"1\n5\n3","expected":"5"},{"input":"10\n2\n7","expected":"10"},{"input":"-4\n-9\n-1","expected":"-1"},{"input":"8\n8\n8","expected":"8"}],"hints":{"ru":["Заведите переменную m = a, затем if b > m: m = b, if c > m: m = c."],"kz":["m = a бастапқы мән алып, if b > m: m = b, if c > m: m = c тексеріңіз."],"en":["Initialize m = a, then if b > m: m = b, if c > m: m = c."]}},{"id":"if-leap-year","topicId":"conditions","title":{"ru":"11. Високосный год","kz":"11. Кібісе жылы","en":"11. Leap Year"},"difficulty":"medium","desc":{"ru":"Год является високосным, если его номер делится на 4, но не делится на 100, либо делится на 400. На вход подаётся номер года. Выведите `YES`, если год високосный, и `NO` иначе.","kz":"Жыл 4-ке бөлініп, 100-ге бөлінбесе, немесе 400-ге бөлінсе кібісе жылы болады. Кіріске жыл нөмірі беріледі. Кібісе болса `YES`, әйтпесе `NO` шығарыңыз.","en":"A year is leap if it is divisible by 4 and not by 100, or if it is divisible by 400. Print `YES` if leap, otherwise `NO`."},"inputFormat":{"ru":"Одно целое число (год, например 2024).","kz":"Бір бүтін сан (мысалы 2024).","en":"One integer (e.g. 2024)."},"outputFormat":{"ru":"Строка YES или NO.","kz":"YES немесе NO жолы.","en":"String YES or NO."},"starterCode":{"ru":"year = int(input())\n# Проверьте условия кратности\n","kz":"year = int(input())\n# Бөлінгіштік шарттарын тексеріңіз\n","en":"year = int(input())\n# Check divisibility conditions\n"},"tests":[{"input":"2024","expected":"YES"},{"input":"2023","expected":"NO"},{"input":"1900","expected":"NO"},{"input":"2000","expected":"YES"}],"hints":{"ru":["Условие: (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)"],"kz":["Шарт: (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)"],"en":["Condition: (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)"]}},{"id":"loop-mult-table","topicId":"loops","title":{"ru":"12. Таблица умножения for","kz":"12. Көбейту кестесі for","en":"12. Multiplication Table for"},"difficulty":"easy","desc":{"ru":"Дано целое число $N$. Выведите таблицу умножения числа $N$ от 1 до 5 в формате: `N x i = result`.","kz":"Бүтін $N$ саны берілген. 1-ден 5-ке дейінгі көбейту кестесін `N x i = result` форматында шығарыңыз.","en":"Given integer $N$. Print multiplication table from 1 to 5 formatted as: `N x i = result`."},"inputFormat":{"ru":"Одно целое число N.","kz":"Бір бүтін сан N.","en":"One integer N."},"outputFormat":{"ru":"5 строк: N x 1 = ..., ..., N x 5 = ...","kz":"5 жол: N x 1 = ..., ..., N x 5 = ...","en":"5 lines: N x 1 = ..., ..., N x 5 = ..."},"starterCode":{"ru":"n = int(input())\nfor i in range(1, 6):\n    # Выведите строку таблицы\n","kz":"n = int(input())\nfor i in range(1, 6):\n    # Кесте жолын шығарыңыз\n","en":"n = int(input())\nfor i in range(1, 6):\n    # Print table line\n"},"tests":[{"input":"7","expected":"7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35"},{"input":"3","expected":"3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15"}],"hints":{"ru":["print(f\"{n} x {i} = {n * i}\")"],"kz":["print(f\"{n} x {i} = {n * i}\")"],"en":["print(f\"{n} x {i} = {n * i}\")"]}},{"id":"loop-factorial","topicId":"loops","title":{"ru":"13. Факториал числа N!","kz":"13. N! санының факториалы","en":"13. Factorial of N!"},"difficulty":"medium","desc":{"ru":"Факториал числа $N$ ($N!$) — это произведение натуральных чисел от 1 до $N$. Дано число $N$ ($1 \\le N \\le 12$). Вычислите $N!$.","kz":"$N!$ — 1-ден $N$-ге дейінгі сандардың көбейтіндісі. $N$ ($1 \\le N \\le 12$) берілген. $N!$ мәнін табыңыз.","en":"Factorial of $N$ ($N!$) is the product of integers from 1 to $N$. Given $N$ ($1 \\le N \\le 12$). Find $N!$."},"inputFormat":{"ru":"Одно целое число N.","kz":"Бір бүтін сан N.","en":"One integer N."},"outputFormat":{"ru":"Одно целое число — N!.","kz":"Бір бүтін сан — N!.","en":"One integer — N!."},"starterCode":{"ru":"n = int(input())\nfact = 1\n# Умножьте fact на каждое число от 1 до n\n","kz":"n = int(input())\nfact = 1\n# fact мәнін 1-ден n-ге дейінгі сандарға көбейтіңіз\n","en":"n = int(input())\nfact = 1\n# Multiply fact by each number from 1 to n\n"},"tests":[{"input":"5","expected":"120"},{"input":"1","expected":"1"},{"input":"6","expected":"720"},{"input":"8","expected":"40320"}],"hints":{"ru":["for i in range(1, n + 1): fact *= i"],"kz":["for i in range(1, n + 1): fact *= i"],"en":["for i in range(1, n + 1): fact *= i"]}},{"id":"loop-sum-until-zero","topicId":"loops","title":{"ru":"14. Сумма чисел до нуля (while)","kz":"14. Нөлге дейінгі қосынды (while)","en":"14. Sum Until Zero (while)"},"difficulty":"medium","desc":{"ru":"Последовательность целых чисел завершается нулём (число 0 служит признаком окончания ввода). Найдите сумму всех введённых чисел.","kz":"Бүтін сандар тізбегі 0 санымен аяқталады (0 енгізудің аяқталу белгісі). Барлық енгізілген сандардың қосындысын табыңыз.","en":"A sequence of integers ends with zero (0 marks the end of input). Find the sum of all entered numbers."},"inputFormat":{"ru":"Числа, каждое на новой строке, в конце 0.","kz":"Әрқайсысы жаңа жолдағы сандар, соңында 0.","en":"Numbers on separate lines, ending with 0."},"outputFormat":{"ru":"Одно число — сумма.","kz":"Бір сан — қосынды.","en":"One integer — the sum."},"starterCode":{"ru":"total = 0\nwhile True:\n    x = int(input())\n    if x == 0:\n        break\n    # Прибавьте x к total\n","kz":"total = 0\nwhile True:\n    x = int(input())\n    if x == 0:\n        break\n    # x-ті total-ға қосыңыз\n","en":"total = 0\nwhile True:\n    x = int(input())\n    if x == 0:\n        break\n    # Add x to total\n"},"tests":[{"input":"3\n5\n8\n0","expected":"16"},{"input":"10\n-4\n2\n0","expected":"8"},{"input":"0","expected":"0"}],"hints":{"ru":["total += x внутри цикла перед break."],"kz":["Цикл ішінде break-тен кейін total += x жазыңыз."],"en":["Add total += x inside the loop."]}},{"id":"str-len-case","topicId":"strings","title":{"ru":"15. Длина и регистр строки","kz":"15. Жол ұзындығы мен регистрі","en":"15. String Length & Case"},"difficulty":"easy","desc":{"ru":"Дана строка $S$. Выведите её длину `len(S)`, затем строку в верхнем регистре (`S.upper()`), затем в нижнем регистре (`S.lower()`).","kz":"$S$ жолы берілген. Оның ұзындығын `len(S)`, бас әріптермен (`S.upper()`), кіші әріптермен (`S.lower()`) шығарыңыз.","en":"Given string $S$. Print its length `len(S)`, then in uppercase (`S.upper()`), then in lowercase (`S.lower()`)."},"inputFormat":{"ru":"Одна строка текста.","kz":"Бір мәтін жолы.","en":"One string of text."},"outputFormat":{"ru":"Три строки: длина, UPPER, lower.","kz":"Үш жол: ұзындығы, UPPER, lower.","en":"Three lines: length, UPPER, lower."},"starterCode":{"ru":"s = input()\n# Выведите len(s), s.upper(), s.lower()\n","kz":"s = input()\n# len(s), s.upper(), s.lower() шығарыңыз\n","en":"s = input()\n# Print len(s), s.upper(), s.lower()\n"},"tests":[{"input":"Python","expected":"6\nPYTHON\npython"},{"input":"Ұстаз Лаб","expected":"8\nҰСТАЗ ЛАБ\nұстаз лаб"}],"hints":{"ru":["print(len(s)), затем print(s.upper()), затем print(s.lower())."],"kz":["print(len(s)), сосын print(s.upper()), сосын print(s.lower())."],"en":["print(len(s)), then print(s.upper()), then print(s.lower())."]}},{"id":"str-palindrome","topicId":"strings","title":{"ru":"16. Палиндром [::-1]","kz":"16. Палиндром [::-1]","en":"16. Palindrome [::-1]"},"difficulty":"medium","desc":{"ru":"Проверьте, является ли введённое слово палиндромом (читается одинаково слева направо и справа налево). Если да — выведите `YES`, иначе `NO`. Используйте срез `[::-1]`.","kz":"Енгізілген сөздің палиндром екенін тексеріңіз. Иә болса `YES`, әйтпесе `NO` шығарыңыз. `[::-1]` қиындысын қолданыңыз.","en":"Check if the entered word is a palindrome (reads the same backwards and forwards). Output `YES` if it is, else `NO`. Use slice `[::-1]`."},"inputFormat":{"ru":"Одно слово.","kz":"Бір сөз.","en":"One word."},"outputFormat":{"ru":"YES или NO.","kz":"YES немесе NO.","en":"YES or NO."},"starterCode":{"ru":"s = input()\n# Сравните s и s[::-1]\n","kz":"s = input()\n# s және s[::-1] салыстырыңыз\n","en":"s = input()\n# Compare s and s[::-1]\n"},"tests":[{"input":"radar","expected":"YES"},{"input":"python","expected":"NO"},{"input":"level","expected":"YES"}],"hints":{"ru":["if s == s[::-1]: print(\"YES\") else: print(\"NO\")"],"kz":["if s == s[::-1]: print(\"YES\") else: print(\"NO\")"],"en":["if s == s[::-1]: print(\"YES\") else: print(\"NO\")"]}},{"id":"str-replace-char","topicId":"strings","title":{"ru":"17. Замена символов .replace()","kz":"17. Символдарды ауыстыру .replace()","en":"17. Replace Chars .replace()"},"difficulty":"easy","desc":{"ru":"Дана строка. Замените в ней все символы `@` на символ `a` с помощью метода `.replace()`, и выведите полученную строку.","kz":"Жол берілген. `.replace()` әдісі арқылы ондағы барлық `@` таңбаларын `a` әрпіне ауыстырып, алынған жолды шығарыңыз.","en":"Given a string. Replace all occurrences of `@` with `a` using `.replace()`, and print the resulting string."},"inputFormat":{"ru":"Одна строка.","kz":"Бір жол.","en":"One string."},"outputFormat":{"ru":"Преобразованная строка.","kz":"Өзгертілген жол.","en":"Modified string."},"starterCode":{"ru":"s = input()\n# Замените \"@\" на \"a\"\n","kz":"s = input()\n# \"@\" белгісін \"a\" әрпіне ауыстырыңыз\n","en":"s = input()\n# Replace \"@\" with \"a\"\n"},"tests":[{"input":"p@ssword","expected":"password"},{"input":"b@n@n@","expected":"banana"},{"input":"code","expected":"code"}],"hints":{"ru":["print(s.replace(\"@\", \"a\"))"],"kz":["print(s.replace(\"@\", \"a\"))"],"en":["print(s.replace(\"@\", \"a\"))"]}},{"id":"list-stats","topicId":"lists","title":{"ru":"18. Статистика списка чисел","kz":"18. Сандар тізімінің статистикасы","en":"18. List Statistics"},"difficulty":"medium","desc":{"ru":"Дана строка чисел через пробел. Преобразуйте её в список целых чисел и выведите через пробел: количество элементов, сумму, максимум и минимум.","kz":"Бос орынмен бөлінген сандар берілген. Бүтін сандар тізімін жасап, бос орын арқылы шығарыңыз: саны, қосындысы, максимумы, минимумы.","en":"Given space-separated integers. Convert to a list of ints and output separated by space: count, sum, max, min."},"inputFormat":{"ru":"Строка целых чисел через пробел.","kz":"Бос орынмен бөлінген сандар.","en":"Space-separated integers."},"outputFormat":{"ru":"Четыре числа через пробел: len sum max min","kz":"Бос орынмен төрт сан: len sum max min","en":"Four space-separated numbers: len sum max min"},"starterCode":{"ru":"nums = list(map(int, input().split()))\n# Выведите len(nums), sum(nums), max(nums), min(nums)\n","kz":"nums = list(map(int, input().split()))\n# len(nums), sum(nums), max(nums), min(nums) шығарыңыз\n","en":"nums = list(map(int, input().split()))\n# Print len(nums), sum(nums), max(nums), min(nums)\n"},"tests":[{"input":"4 8 1 9 2","expected":"5 24 9 1"},{"input":"10 -5 20","expected":"3 25 20 -5"},{"input":"7","expected":"1 7 7 7"}],"hints":{"ru":["print(len(nums), sum(nums), max(nums), min(nums))"],"kz":["print(len(nums), sum(nums), max(nums), min(nums))"],"en":["print(len(nums), sum(nums), max(nums), min(nums))"]}},{"id":"list-filter-even","topicId":"lists","title":{"ru":"19. Фильтрация чётных чисел","kz":"19. Жұп сандарды сүзу","en":"19. Filter Even Numbers"},"difficulty":"medium","desc":{"ru":"Дан список целых чисел через пробел. Отберите только чётные числа и выведите их через пробел в исходном порядке.","kz":"Бос орынмен бөлінген сандар берілген. Тек жұп сандарды таңдап, бастапқы ретімен бос орын арқылы шығарыңыз.","en":"Given space-separated integers. Filter only even numbers and output them space-separated in original order."},"inputFormat":{"ru":"Строка целых чисел через пробел.","kz":"Бос орынмен бөлінген бүтін сандар.","en":"Space-separated integers."},"outputFormat":{"ru":"Чётные числа через пробел.","kz":"Бос орынмен бөлінген жұп сандар.","en":"Even integers separated by space."},"starterCode":{"ru":"nums = list(map(int, input().split()))\nevens = []\n# Добавьте чётные числа в evens\n","kz":"nums = list(map(int, input().split()))\nevens = []\n# Жұп сандарды evens тізіміне қосыңыз\n","en":"nums = list(map(int, input().split()))\nevens = []\n# Add even numbers to evens\n"},"tests":[{"input":"1 2 3 4 5 6","expected":"2 4 6"},{"input":"7 9 11","expected":""},{"input":"10 20 30","expected":"10 20 30"}],"hints":{"ru":["for x in nums: if x % 2 == 0: evens.append(x). Затем print(*evens)."],"kz":["for x in nums: if x % 2 == 0: evens.append(x). Сосын print(*evens)."],"en":["for x in nums: if x % 2 == 0: evens.append(x). Then print(*evens)."]}},{"id":"list-reverse","topicId":"lists","title":{"ru":"20. Разворот списка","kz":"20. Тізімді кері төңкеру","en":"20. Reverse a List"},"difficulty":"easy","desc":{"ru":"Дан список слов через пробел. Выведите элементы списка в обратном порядке через пробел. Используйте срез `[::-1]`.","kz":"Бос орынмен бөлінген сөздер тізімі берілген. Элементтерді кері ретпен бос орын арқылы шығарыңыз. `[::-1]` қолданыңыз.","en":"Given a list of space-separated words. Output the elements in reverse order separated by space. Use slice `[::-1]`."},"inputFormat":{"ru":"Строка слов через пробел.","kz":"Бос орынмен бөлінген сөздер.","en":"Space-separated words."},"outputFormat":{"ru":"Слова в обратном порядке через пробел.","kz":"Кері реттегі сөздер.","en":"Words in reverse order separated by space."},"starterCode":{"ru":"words = input().split()\n# Разверните список words[::-1] и выведите\n","kz":"words = input().split()\n# words[::-1] тізімін кері айналдырып шығарыңыз\n","en":"words = input().split()\n# Reverse words[::-1] and print\n"},"tests":[{"input":"apple banana cherry","expected":"cherry banana apple"},{"input":"one two three four","expected":"four three two one"}],"hints":{"ru":["print(*words[::-1])"],"kz":["print(*words[::-1])"],"en":["print(*words[::-1])"]}},{"id":"func-square","topicId":"functions","title":{"ru":"21. Функция square(n)","kz":"21. square(n) функциясы","en":"21. Function square(n)"},"difficulty":"medium","desc":{"ru":"Напишите функцию `square(n)`, возвращающую квадрат числа $n$ (`return n ** 2`). Считайте число через `input()`, передайте в функцию и напечатайте результат.","kz":"$n$ санының квадратын қайтаратын `square(n)` функциясын жазыңыз (`return n ** 2`). Санды оқып, функцияны шақырып, нәтижені шығарыңыз.","en":"Write function `square(n)` returning square of $n$ (`return n ** 2`). Read number via `input()`, pass to function, print result."},"inputFormat":{"ru":"Одно целое число.","kz":"Бір бүтін сан.","en":"One integer."},"outputFormat":{"ru":"Квадрат числа.","kz":"Сан квадраты.","en":"Square of the number."},"starterCode":{"ru":"def square(n):\n    # Напишите return n ** 2\n    pass\n\nval = int(input())\nprint(square(val))\n","kz":"def square(n):\n    # return n ** 2 жазыңыз\n    pass\n\nval = int(input())\nprint(square(val))\n","en":"def square(n):\n    # Write return n ** 2\n    pass\n\nval = int(input())\nprint(square(val))\n"},"tests":[{"input":"4","expected":"16"},{"input":"-7","expected":"49"},{"input":"0","expected":"0"}],"hints":{"ru":["def square(n): return n ** 2"],"kz":["def square(n): return n ** 2"],"en":["def square(n): return n ** 2"]}},{"id":"func-is-prime","topicId":"functions","title":{"ru":"22. Функция is_prime(n)","kz":"22. is_prime(n) функциясы","en":"22. Function is_prime(n)"},"difficulty":"hard","desc":{"ru":"Напишите функцию `is_prime(n)`, которая возвращает `True`, если число $n > 1$ простое, и `False` иначе. Считайте целое число $n$ и выведите результат работы функции.","kz":"$n > 1$ жай сан болса `True`, әйтпесе `False` қайтаратын `is_prime(n)` функциясын жазыңыз. $n$ санын оқып, нәтижені шығарыңыз.","en":"Write function `is_prime(n)` returning `True` if $n > 1$ is prime, else `False`. Read integer $n$ and output function result."},"inputFormat":{"ru":"Одно целое число n.","kz":"Бір бүтін сан n.","en":"One integer n."},"outputFormat":{"ru":"True или False.","kz":"True немесе False.","en":"True or False."},"starterCode":{"ru":"def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\nnum = int(input())\nprint(is_prime(num))\n","kz":"def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\nnum = int(input())\nprint(is_prime(num))\n","en":"def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\nnum = int(input())\nprint(is_prime(num))\n"},"tests":[{"input":"7","expected":"True"},{"input":"12","expected":"False"},{"input":"1","expected":"False"},{"input":"29","expected":"True"},{"input":"2","expected":"True"}],"hints":{"ru":["Числа меньше 2 не простые. Проверяйте делители от 2 до int(n ** 0.5) + 1."],"kz":["2-ден кіші сандар жай сан емес. 2-ден int(n ** 0.5) + 1-ге дейінгі бөлгіштерді тексеріңіз."],"en":["Numbers < 2 are not prime. Test divisors up to int(n ** 0.5) + 1."]}}]};
+
+    const I18N = {
+      ru: {
+        back_catalog: "Каталог",
+        app_subtitle: "Тренажёр программирования для 7–11 классов",
+        engine_loading: "Загрузка Pyodide...",
+        engine_ready: "Python 3.11: Готов",
+        engine_busy: "Выполнение кода...",
+        engine_error: "Ошибка Python Runtime",
+        progress_label: "Ваш прогресс",
+        topic_select_label: "Тема урока",
+        prev_task: "Назад",
+        next_task: "Вперёд",
+        task_counter: "Задание {current} из {total}",
+        status_solved: "Решено",
+        status_unsolved: "Не решено",
+        input_label: "Входные данные:",
+        output_label: "Выходные данные:",
+        examples_label: "Примеры:",
+        th_input: "Входные (input)",
+        th_expected: "Ожидаемый вывод",
+        hints_toggle: "Методическая подсказка",
+        btn_reset_code: "Сбросить код",
+        btn_stop: "Остановить",
+        btn_run: "Запустить",
+        btn_check: "Проверить решение",
+        tab_console: "Консоль вывода",
+        tab_tests: "Результаты проверки",
+        tab_stdin: "Входные данные (stdin)",
+        btn_clear_term: "Очистить",
+        console_welcome: "# Среда Python готова. Нажмите «Запустить» для проверки вывода.",
+        tests_placeholder: "Нажмите «Проверить решение», чтобы запустить автоматическую проверку по тест-кейсам.",
+        stdin_hint: "Введите данные, которые программа будет построчно считывать через функцию input():",
+        footer_copy: "© Ұстаз Лаб — Образовательное веб-приложение «Python Trainer»",
+        footer_catalog: "Каталог приложений",
+        footer_home: "Главная",
+        confirm_reset: "Вы уверены, что хотите сбросить весь сохранённый прогресс по всем задачам?",
+        all_tests_passed: "Поздравляем! Все тесты пройдены успешно!",
+        tests_failed_alert: "Некоторые тесты не прошли. Изучите различия между ожидаемым и вашим выводом.",
+        stopped_msg: "Выполнение принудительно остановлено.",
+        timeout_error: "Превышен лимит времени выполнения (5 секунд)! Возможно, в коде бесконечный цикл (while без выхода)."
+      },
+      kz: {
+        back_catalog: "Каталог",
+        app_subtitle: "7–11 сыныптарға арналған Python тренажёры",
+        engine_loading: "Pyodide жүктелуде...",
+        engine_ready: "Python 3.11: Дайын",
+        engine_busy: "Орындалуда...",
+        engine_error: "Python қатесі",
+        progress_label: "Сіздің үлгеріміңіз",
+        topic_select_label: "Сабақ тақырыбы",
+        prev_task: "Артқа",
+        next_task: "Алға",
+        task_counter: "{total} тапсырмадан {current}",
+        status_solved: "Шешілді",
+        status_unsolved: "Орындалмаған",
+        input_label: "Кіріс деректері:",
+        output_label: "Шығыс деректері:",
+        examples_label: "Мысалдар:",
+        th_input: "Кіріс (input)",
+        th_expected: "Күтілетін нәтиже",
+        hints_toggle: "Әдістемелік кеңес",
+        btn_reset_code: "Кодты қалпына келтіру",
+        btn_stop: "Тоқтату",
+        btn_run: "Іске қосу",
+        btn_check: "Шешімді тексеру",
+        tab_console: "Шығару консолі",
+        tab_tests: "Тексеру нәтижелері",
+        tab_stdin: "Кіріс мәндері (stdin)",
+        btn_clear_term: "Тазалау",
+        console_welcome: "# Python ортасы дайын. Нәтижені көру үшін «Іске қосу» батырмасын басыңыз.",
+        tests_placeholder: "Барлық тесттер бойынша автоматты тексеруді бастау үшін «Шешімді тексеру» батырмасын басыңыз.",
+        stdin_hint: "Бағдарлама input() арқылы жолма-жол оқитын деректерді енгізіңіз:",
+        footer_copy: "© Ұстаз Лаб — «Python Trainer» білім беру веб-қолданбасы",
+        footer_catalog: "Қолданбалар каталогы",
+        footer_home: "Басты бет",
+        confirm_reset: "Барлық тапсырмалар бойынша сақталған үлгерімді нөлдегіңіз келе ме?",
+        all_tests_passed: "Құттықтаймыз! Барлық тесттер сәтті өтті!",
+        tests_failed_alert: "Кейбір тесттер өтпеді. Күтілетін және алынған нәтижелер айырмашылығын тексеріңіз.",
+        stopped_msg: "Орындау мәжбүрлі түрде тоқтатылды.",
+        timeout_error: "Орындалу уақыты асып кетті (5 секунд)! Циклде шексіз қайталану болуы мүмкін."
+      },
+      en: {
+        back_catalog: "Catalog",
+        app_subtitle: "Python Programming Trainer for Grades 7–11",
+        engine_loading: "Loading Pyodide...",
+        engine_ready: "Python 3.11: Ready",
+        engine_busy: "Executing code...",
+        engine_error: "Python Runtime Error",
+        progress_label: "Your Progress",
+        topic_select_label: "Curriculum Topic",
+        prev_task: "Prev",
+        next_task: "Next",
+        task_counter: "Task {current} of {total}",
+        status_solved: "Solved",
+        status_unsolved: "Unsolved",
+        input_label: "Input Data:",
+        output_label: "Output Format:",
+        examples_label: "Examples:",
+        th_input: "Input (stdin)",
+        th_expected: "Expected Output",
+        hints_toggle: "Pedagogical Hint",
+        btn_reset_code: "Reset Code",
+        btn_stop: "Stop",
+        btn_run: "Run Code",
+        btn_check: "Submit & Test",
+        tab_console: "Output Console",
+        tab_tests: "Test Results",
+        tab_stdin: "Custom Input (stdin)",
+        btn_clear_term: "Clear",
+        console_welcome: "# Python runtime is ready. Click 'Run Code' to see execution output.",
+        tests_placeholder: "Click 'Submit & Test' to automatically evaluate your solution against test cases.",
+        stdin_hint: "Enter custom data that your program will read sequentially using input():",
+        footer_copy: "© Ұстаз Лаб — Educational Web Application 'Python Trainer'",
+        footer_catalog: "Apps Catalog",
+        footer_home: "Home",
+        confirm_reset: "Are you sure you want to reset all saved progress across all tasks?",
+        all_tests_passed: "Congratulations! All test cases passed successfully!",
+        tests_failed_alert: "Some test cases failed. Please check the difference between expected and actual output.",
+        stopped_msg: "Execution was manually stopped.",
+        timeout_error: "Time limit exceeded (5 seconds)! Possible infinite loop detected."
+      }
+    };
+  </script>
+
+  <!-- ОСНОВНАЯ ЛОГИКА ТРЕНАЖЁРА -->
+  <script>
+    (() => {
+      'use strict';
+
+      let currentLang = 'ru';
+      let currentTaskIndex = 0;
+      let solvedTasks = new Set();
+      let worker = null;
+      let isWorkerReady = false;
+      let runRequestId = 0;
+      let runCallbacks = {};
+      let executionTimeout = null;
+
+      // DOM Elements
+      const engineStatusBadge = document.getElementById('engineStatusBadge');
+      const statusDot = document.getElementById('statusDot');
+      const engineStatusText = document.getElementById('engineStatusText');
+      const topicSelect = document.getElementById('topicSelect');
+      const prevTaskBtn = document.getElementById('prevTaskBtn');
+      const nextTaskBtn = document.getElementById('nextTaskBtn');
+      const taskCounterPill = document.getElementById('taskCounterPill');
+      const taskTitleText = document.getElementById('taskTitleText');
+      const taskDifficultyBadge = document.getElementById('taskDifficultyBadge');
+      const taskStatusTag = document.getElementById('taskStatusTag');
+      const taskDescText = document.getElementById('taskDescText');
+      const taskInputFormat = document.getElementById('taskInputFormat');
+      const taskOutputFormat = document.getElementById('taskOutputFormat');
+      const examplesTableBody = document.getElementById('examplesTableBody');
+      const hintsToggleBtn = document.getElementById('hintsToggleBtn');
+      const hintsBody = document.getElementById('hintsBody');
+      const hintsIcon = document.getElementById('hintsIcon');
+      const codeEditor = document.getElementById('codeEditor');
+      const lineNumbers = document.getElementById('lineNumbers');
+      const runCodeBtn = document.getElementById('runCodeBtn');
+      const checkSolutionBtn = document.getElementById('checkSolutionBtn');
+      const stopExecutionBtn = document.getElementById('stopExecutionBtn');
+      const resetCodeBtn = document.getElementById('resetCodeBtn');
+      const consolePane = document.getElementById('consolePane');
+      const testsPane = document.getElementById('testsPane');
+      const stdinPane = document.getElementById('stdinPane');
+      const customStdinInput = document.getElementById('customStdinInput');
+      const testCasesList = document.getElementById('testCasesList');
+      const testsPlaceholder = document.getElementById('testsPlaceholder');
+      const diagnosticCallout = document.getElementById('diagnosticCallout');
+      const clearTerminalBtn = document.getElementById('clearTerminalBtn');
+      const execTimeBadge = document.getElementById('execTimeBadge');
+      const progressCount = document.getElementById('progressCount');
+      const progressBarFill = document.getElementById('progressBarFill');
+      const resetProgressBtn = document.getElementById('resetProgressBtn');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+      // 1. Инициализация хранилища
+      const STORAGE_KEY = 'ustazlab_python_trainer_progress_v1';
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) solvedTasks = new Set(arr);
+          }
+        } catch (e) {}
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(solvedTasks)));
+        } catch (e) {}
+      }
+
+      function updateProgressUI() {
+        const total = APP_DATA.tasks.length;
+        const solved = solvedTasks.size;
+        const pct = Math.round((solved / total) * 100);
+        progressCount.textContent = `${solved} / ${total} (${pct}%)`;
+        progressBarFill.style.width = `${pct}%`;
+      }
+
+      // 2. Инициализация Web Worker
+      function spawnWorker() {
+        if (worker) {
+          try { worker.terminate(); } catch (e) {}
+        }
+
+        const scriptBlob = new Blob([document.getElementById('pyodideWorkerScript').textContent], { type: 'application/javascript' });
+        worker = new Worker(URL.createObjectURL(scriptBlob));
+
+        isWorkerReady = false;
+        statusDot.className = 'status-dot';
+        engineStatusText.textContent = I18N[currentLang].engine_loading;
+
+        worker.onmessage = (e) => {
+          const msg = e.data;
+          if (msg.type === 'ready') {
+            isWorkerReady = true;
+            statusDot.className = 'status-dot ready';
+            engineStatusText.textContent = I18N[currentLang].engine_ready;
+            runCodeBtn.disabled = false;
+            checkSolutionBtn.disabled = false;
+          } else if (msg.type === 'init_error') {
+            isWorkerReady = false;
+            statusDot.className = 'status-dot error';
+            engineStatusText.textContent = I18N[currentLang].engine_error || 'Ошибка Python Runtime';
+            appendConsoleLine('Ошибка загрузки Python Runtime (Pyodide): ' + (msg.error || 'проверьте подключение к сети.'), 'console-stderr');
+          } else if (msg.type === 'run_result') {
+            if (executionTimeout) {
+              clearTimeout(executionTimeout);
+              executionTimeout = null;
+            }
+            setExecutingState(false);
+            if (runCallbacks[msg.id]) {
+              runCallbacks[msg.id](msg);
+              delete runCallbacks[msg.id];
+            }
+          }
+        };
+
+        worker.onerror = (err) => {
+          setExecutingState(false);
+          isWorkerReady = false;
+          statusDot.className = 'status-dot error';
+          engineStatusText.textContent = I18N[currentLang].engine_error || 'Ошибка Python Runtime';
+          appendConsoleLine('Worker error: ' + (err.message || 'Ошибка сети при обращении к CDN Pyodide'), 'console-stderr');
+        };
+      }
+
+      function setExecutingState(isExecuting) {
+        if (isExecuting) {
+          statusDot.className = 'status-dot busy';
+          engineStatusText.textContent = I18N[currentLang].engine_busy;
+          stopExecutionBtn.classList.add('active');
+          runCodeBtn.disabled = true;
+          checkSolutionBtn.disabled = true;
+        } else {
+          statusDot.className = 'status-dot ready';
+          engineStatusText.textContent = I18N[currentLang].engine_ready;
+          stopExecutionBtn.classList.remove('active');
+          runCodeBtn.disabled = false;
+          checkSolutionBtn.disabled = false;
+        }
+      }
+
+      function executePythonCode(code, inputData, timeoutMs = 5000) {
+        return new Promise((resolve) => {
+          const reqId = ++runRequestId;
+          setExecutingState(true);
+
+          executionTimeout = setTimeout(() => {
+            appendConsoleLine(I18N[currentLang].timeout_error, 'console-stderr');
+            spawnWorker();
+            setExecutingState(false);
+            resolve({ output: '', error: I18N[currentLang].timeout_error, duration: 5.0 });
+          }, timeoutMs);
+
+          runCallbacks[reqId] = (result) => {
+            resolve(result);
+          };
+
+          worker.postMessage({
+            type: 'run',
+            id: reqId,
+            code: code,
+            inputData: inputData
+          });
+        });
+      }
+
+      // 3. Управление редактором и номерами строк
+      function updateLineNumbers() {
+        const lines = codeEditor.value.split('\n').length;
+        let lineStr = '';
+        for (let i = 1; i <= lines; i++) {
+          lineStr += i + '\n';
+        }
+        lineNumbers.textContent = lineStr;
+      }
+
+      codeEditor.addEventListener('input', updateLineNumbers);
+      codeEditor.addEventListener('scroll', () => {
+        lineNumbers.scrollTop = codeEditor.scrollTop;
+      });
+
+      // Поддержка Tab (4 пробела) и умного Enter
+      codeEditor.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const start = codeEditor.selectionStart;
+          const end = codeEditor.selectionEnd;
+          codeEditor.value = codeEditor.value.substring(0, start) + '    ' + codeEditor.value.substring(end);
+          codeEditor.selectionStart = codeEditor.selectionEnd = start + 4;
+          updateLineNumbers();
+        } else if (e.key === 'Enter') {
+          const start = codeEditor.selectionStart;
+          const lineStart = codeEditor.value.lastIndexOf('\n', start - 1) + 1;
+          const currentLine = codeEditor.value.substring(lineStart, start);
+          const match = currentLine.match(/^(\s*)/);
+          let indent = match ? match[1] : '';
+
+          if (currentLine.trimEnd().endsWith(':')) {
+            indent += '    ';
+          }
+
+          if (indent.length > 0) {
+            e.preventDefault();
+            const end = codeEditor.selectionEnd;
+            codeEditor.value = codeEditor.value.substring(0, start) + '\n' + indent + codeEditor.value.substring(end);
+            codeEditor.selectionStart = codeEditor.selectionEnd = start + 1 + indent.length;
+            updateLineNumbers();
+          }
+        } else if (e.key === 'F9') {
+          e.preventDefault();
+          runCodeBtn.click();
+        }
+      });
+
+      // 4. Отрисовка задания
+      function renderCurrentTask() {
+        const task = APP_DATA.tasks[currentTaskIndex];
+        if (!task) return;
+
+        // Обновляем селектор темы
+        topicSelect.value = task.topicId;
+
+        // Навигация
+        prevTaskBtn.disabled = currentTaskIndex === 0;
+        nextTaskBtn.disabled = currentTaskIndex === APP_DATA.tasks.length - 1;
+        taskCounterPill.textContent = I18N[currentLang].task_counter
+          .replace('{current}', currentTaskIndex + 1)
+          .replace('{total}', APP_DATA.tasks.length);
+
+        // Статус
+        const isSolved = solvedTasks.has(task.id);
+        taskStatusTag.className = 'task-status-tag ' + (isSolved ? 'solved' : 'unsolved');
+        taskStatusTag.innerHTML = isSolved 
+          ? '<i class="fa fa-check-circle"></i> ' + I18N[currentLang].status_solved
+          : '<i class="fa fa-circle"></i> ' + I18N[currentLang].status_unsolved;
+
+        // Заголовки и тексты
+        taskTitleText.textContent = task.title[currentLang] || task.title.ru;
+        taskDifficultyBadge.textContent = task.difficulty.toUpperCase();
+        taskDifficultyBadge.className = 'difficulty-badge ' + task.difficulty;
+
+        const bt = String.fromCharCode(96);
+        taskDescText.innerHTML = (task.desc[currentLang] || task.desc.ru)
+          .split(bt).map((part, i) => i % 2 === 1 ? '<code>' + escapeHtml(part) + '</code>' : escapeHtml(part)).join('');
+
+        taskInputFormat.textContent = task.inputFormat[currentLang] || task.inputFormat.ru;
+        taskOutputFormat.textContent = task.outputFormat[currentLang] || task.outputFormat.ru;
+
+        // Таблица примеров
+        examplesTableBody.innerHTML = '';
+        task.tests.slice(0, 2).forEach(t => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${t.input ? escapeHtml(t.input) : '<span style="color:#64748b;">(пусто)</span>'}</td>
+            <td><strong style="color:#38BDF8;">${escapeHtml(t.expected)}</strong></td>
+          `;
+          examplesTableBody.appendChild(tr);
+        });
+
+        // Подсказки
+        const hints = task.hints[currentLang] || task.hints.ru || [];
+        hintsBody.innerHTML = '';
+        hints.forEach((h, idx) => {
+          const div = document.createElement('div');
+          div.className = 'hint-step';
+          div.innerHTML = `<i class="fa fa-angle-right"></i> <span><strong>#${idx + 1}:</strong> ${escapeHtml(h)}</span>`;
+          hintsBody.appendChild(div);
+        });
+
+        // Загрузка сохранённого кода или стартового шаблона
+        const savedCode = localStorage.getItem('python_code_' + task.id);
+        codeEditor.value = savedCode !== null ? savedCode : (task.starterCode[currentLang] || task.starterCode.ru);
+        updateLineNumbers();
+
+        // Сброс результатов тестов
+        testCasesList.innerHTML = '';
+        testsPlaceholder.style.display = 'block';
+        diagnosticCallout.style.display = 'none';
+      }
+
+      function escapeHtml(str) {
+        return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      // 5. Консоль вывода
+      function appendConsoleLine(text, className = 'console-stdout') {
+        const div = document.createElement('div');
+        div.className = 'console-line ' + className;
+        div.textContent = text;
+        consolePane.appendChild(div);
+        consolePane.scrollTop = consolePane.scrollHeight;
+      }
+
+      function clearConsole() {
+        consolePane.innerHTML = '';
+      }
+
+      clearTerminalBtn.addEventListener('click', clearConsole);
+
+      // 6. Запуск в свободном режиме
+      runCodeBtn.addEventListener('click', async () => {
+        if (!isWorkerReady) return;
+        switchTab('console');
+        clearConsole();
+
+        const task = APP_DATA.tasks[currentTaskIndex];
+        const code = codeEditor.value;
+        localStorage.setItem('python_code_' + task.id, code);
+
+        appendConsoleLine('>>> Running ' + task.id + '...', 'console-system');
+        const customInput = customStdinInput.value;
+
+        const res = await executePythonCode(code, customInput);
+
+        if (res.output) {
+          appendConsoleLine(res.output, 'console-stdout');
+        }
+        if (res.error) {
+          appendConsoleLine(res.error, 'console-stderr');
+        }
+        execTimeBadge.textContent = res.duration + ' s';
+      });
+
+      // 7. Проверка решения по тест-кейсам
+      checkSolutionBtn.addEventListener('click', async () => {
+        if (!isWorkerReady) return;
+        switchTab('tests');
+        testsPlaceholder.style.display = 'none';
+        testCasesList.innerHTML = '';
+        diagnosticCallout.style.display = 'none';
+
+        const task = APP_DATA.tasks[currentTaskIndex];
+        const code = codeEditor.value;
+        localStorage.setItem('python_code_' + task.id, code);
+
+        let allPassed = true;
+        let firstError = null;
+
+        for (let i = 0; i < task.tests.length; i++) {
+          const test = task.tests[i];
+          const testCard = document.createElement('div');
+          testCard.className = 'test-case-item';
+          testCard.innerHTML = `
+            <div class="test-case-header">
+              <span style="font-weight:700;"><i class="fa fa-spinner fa-spin"></i> Тест #${i + 1}</span>
+            </div>
+          `;
+          testCasesList.appendChild(testCard);
+
+          const res = await executePythonCode(code, test.input);
+
+          const cleanActual = (res.output || '').replace(/\r\n/g, '\n').trim();
+          const cleanExpected = (test.expected || '').replace(/\r\n/g, '\n').trim();
+
+          const isPassed = !res.error && cleanActual === cleanExpected;
+          if (!isPassed) {
+            allPassed = false;
+            if (res.error && !firstError) firstError = res.error;
+          }
+
+          testCard.innerHTML = `
+            <div class="test-case-header ${isPassed ? 'passed' : 'failed'}">
+              <span style="font-weight:700; display:flex; align-items:center; gap:8px;">
+                <i class="fa ${isPassed ? 'fa-check-circle' : 'fa-times-circle'}" style="color: ${isPassed ? '#10B981' : '#F43F5E'};"></i>
+                Тест #${i + 1}
+              </span>
+              <span style="font-size:12px; font-weight:700; color: ${isPassed ? '#10B981' : '#F43F5E'};">
+                ${isPassed ? 'ПРОЙДЕН (PASSED)' : 'НЕ ПРОЙДЕН (FAILED)'}
+              </span>
+            </div>
+            <div class="test-case-body">
+              <div class="diff-block">
+                <div class="diff-box">
+                  <span class="diff-title">Входные данные (input):</span>
+                  <div class="diff-val">${test.input ? escapeHtml(test.input) : '<span style="color:#64748b;">(пусто)</span>'}</div>
+                </div>
+                <div class="diff-box">
+                  <span class="diff-title">Ожидаемый вывод:</span>
+                  <div class="diff-val" style="color:#38BDF8;">${escapeHtml(test.expected)}</div>
+                </div>
+              </div>
+              <div class="diff-box">
+                <span class="diff-title">Фактический вывод вашей программы:</span>
+                <div class="diff-val" style="color: ${isPassed ? '#10B981' : '#FB7185'};">${res.error ? escapeHtml(res.error) : (cleanActual ? escapeHtml(cleanActual) : '<span style="color:#64748b;">(пустой вывод)</span>')}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (allPassed) {
+          solvedTasks.add(task.id);
+          saveProgress();
+          updateProgressUI();
+          taskStatusTag.className = 'task-status-tag solved';
+          taskStatusTag.innerHTML = '<i class="fa fa-check-circle"></i> ' + I18N[currentLang].status_solved;
+
+          const successBanner = document.createElement('div');
+          successBanner.style.cssText = 'background: rgba(16, 185, 129, 0.15); border: 1px solid #10B981; border-radius: 8px; padding: 14px; text-align: center; color: #10B981; font-weight: 700; font-size: 14px; margin-top: 10px;';
+          successBanner.innerHTML = '<i class="fa fa-trophy" style="font-size: 20px; margin-bottom: 4px; display:block;"></i> ' + I18N[currentLang].all_tests_passed;
+          testCasesList.prepend(successBanner);
+        } else if (firstError) {
+          renderDiagnosticHelp(firstError);
+        }
+      });
+
+      // 8. Разбор и объяснение ошибок Python
+      function renderDiagnosticHelp(errorStr) {
+        let title = "Диагностика ошибки";
+        let tip = "Проверьте синтаксис и логику программы.";
+
+        if (errorStr.includes('SyntaxError')) {
+          title = "Синтаксическая ошибка (SyntaxError)";
+          tip = "В Python каждая строка должна строго следовать грамматике. Проверьте: закрыты ли все кавычки и скобки, не пропущено ли двоеточие ':' в конце if, for, def или while.";
+        } else if (errorStr.includes('IndentationError')) {
+          title = "Ошибка отступов (IndentationError)";
+          tip = "В Python отступы определяют блоки кода. Все строки внутри функции или условия должны иметь одинаковый отступ (обычно 4 пробела).";
+        } else if (errorStr.includes('NameError')) {
+          title = "Неизвестное имя (NameError)";
+          tip = "Вы обратились к переменной или функции, которая ещё не была создана. Проверьте правильность написания имени (регистр букв имеет значение!).";
+        } else if (errorStr.includes('TypeError')) {
+          title = "Ошибка типа данных (TypeError)";
+          tip = "Попытка объединить несовместимые типы данных. Например, нельзя складывать число и строку ('age: ' + 15). Преобразуйте число в строку: str(15).";
+        } else if (errorStr.includes('ZeroDivisionError')) {
+          title = "Деление на ноль (ZeroDivisionError)";
+          tip = "Программа попыталась разделить число на ноль. Проверьте значение делителя.";
+        } else if (errorStr.includes('IndexError')) {
+          title = "Выход за границы списка (IndexError)";
+          tip = "Вы запросили элемент по индексу, которого нет в списке. Помните: индексы в Python начинаются с 0.";
+        } else if (errorStr.includes('ValueError')) {
+          title = "Неверное значение (ValueError)";
+          tip = "Функция int() не смогла преобразовать строку в число, так как в строке содержались буквы или пустота.";
+        }
+
+        diagnosticCallout.style.display = 'flex';
+        diagnosticCallout.className = 'diagnostic-callout';
+        diagnosticCallout.innerHTML = `
+          <i class="fa fa-exclamation-triangle diagnostic-icon"></i>
+          <div class="diagnostic-content">
+            <span class="diagnostic-title">${title}</span>
+            <p class="diagnostic-explanation">${tip}</p>
+          </div>
+        `;
+      }
+
+      // 9. Кнопки и вкладки
+      stopExecutionBtn.addEventListener('click', () => {
+        spawnWorker();
+        setExecutingState(false);
+        appendConsoleLine(I18N[currentLang].stopped_msg, 'console-system');
+      });
+
+      resetCodeBtn.addEventListener('click', () => {
+        const task = APP_DATA.tasks[currentTaskIndex];
+        codeEditor.value = task.starterCode[currentLang] || task.starterCode.ru;
+        updateLineNumbers();
+        localStorage.removeItem('python_code_' + task.id);
+      });
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.term-tab-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-tab') === tabName);
+        });
+        consolePane.style.display = tabName === 'console' ? 'block' : 'none';
+        testsPane.style.display = tabName === 'tests' ? 'block' : 'none';
+        stdinPane.style.display = tabName === 'stdin' ? 'block' : 'none';
+      }
+
+      document.querySelectorAll('.term-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      // Переключение подсказок
+      hintsToggleBtn.addEventListener('click', () => {
+        const isHidden = hintsBody.style.display === 'none';
+        hintsBody.style.display = isHidden ? 'flex' : 'none';
+        hintsIcon.className = isHidden ? 'fa fa-chevron-up' : 'fa fa-chevron-down';
+      });
+
+      // 10. Навигация по задачам и темам
+      function initTopicSelect() {
+        topicSelect.innerHTML = '';
+        APP_DATA.topics.forEach(top => {
+          const opt = document.createElement('option');
+          opt.value = top.id;
+          opt.textContent = top.name[currentLang] || top.name.ru;
+          topicSelect.appendChild(opt);
+        });
+      }
+
+      topicSelect.addEventListener('change', () => {
+        const selectedTopicId = topicSelect.value;
+        const targetIdx = APP_DATA.tasks.findIndex(t => t.topicId === selectedTopicId);
+        if (targetIdx !== -1) {
+          currentTaskIndex = targetIdx;
+          renderCurrentTask();
+        }
+      });
+
+      prevTaskBtn.addEventListener('click', () => {
+        if (currentTaskIndex > 0) {
+          currentTaskIndex--;
+          renderCurrentTask();
+        }
+      });
+
+      nextTaskBtn.addEventListener('click', () => {
+        if (currentTaskIndex < APP_DATA.tasks.length - 1) {
+          currentTaskIndex++;
+          renderCurrentTask();
+        }
+      });
+
+      // Сброс прогресса
+      resetProgressBtn.addEventListener('click', () => {
+        if (confirm(I18N[currentLang].confirm_reset)) {
+          solvedTasks.clear();
+          localStorage.removeItem(STORAGE_KEY);
+          updateProgressUI();
+          renderCurrentTask();
+        }
+      });
+
+      // Полный экран
+      fullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // 11. Локализация (RU, KZ, EN)
+      function applyLocalization(lang) {
+        currentLang = lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[lang] && I18N[lang][key]) {
+            el.textContent = I18N[lang][key];
+          }
+        });
+
+        initTopicSelect();
+        renderCurrentTask();
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyLocalization(btn.getAttribute('data-lang'));
+        });
+      });
+
+      // Инициализация при загрузке
+      loadProgress();
+      initTopicSelect();
+      updateProgressUI();
+      renderCurrentTask();
+      spawnWorker();
+
+    })();
+  </script>
+</body>
+</html>

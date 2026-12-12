@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Симулятор движения онлайн | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивный симулятор кинематики: движение тела под углом к горизонту, свободное падение, равномерное и равноускоренное движение, графики и тренажёр задач.">
+  <meta name="keywords" content="симулятор движения онлайн, кинематика онлайн, бросок под углом к горизонту, баллистика, равномерное прямолинейное движение, равноускоренное движение, физика 9 класс">
+  <link rel="canonical" href="https://ustazlab.kz/app/motion-simulator.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Симулятор движения: Интерактивная физика | Ұстаз Лаб">
+  <meta property="og:description" content="Наглядная кинематика: бросок под углом к горизонту, разложение скорости, параболическая траектория, графики и задачи.">
+  <meta property="og:url" content="https://ustazlab.kz/app/motion-simulator.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_motion-simulator.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Симулятор движения | Ұстаз Лаб">
+  <meta name="twitter:description" content="Интерактивная физическая симуляция кинематики и баллистики.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_motion-simulator.jpg">
+
+  <!-- Schema.org WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Симулятор движения: Интерактивная кинематика",
+    "url": "https://ustazlab.kz/app/motion-simulator.html",
+    "description": "Интерактивное образовательное веб-приложение для изучения кинематики: бросок под углом к горизонту, графики движения и тренажёр физических задач.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KZT"
+    },
+    "creator": {
+      "@type": "EducationalOrganization",
+      "name": "Ұстаз Лаб",
+      "url": "https://ustazlab.kz/"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-motion-simulator.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-btn: linear-gradient(44.2deg, #9C00AE 0%, #5800D4 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #870097 0%, #4d00b0 62%, #0e00be 100%);
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --color-text: #0f172a;
+      --color-muted: #64748b;
+      --color-bg: #f8fafc;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(99, 0, 202, 0.08);
+      --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.08);
+
+      --color-vx: #2563eb;
+      --color-vy: #9C00AE;
+      --color-v: #10b981;
+      --color-traj: #f59e0b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    main { flex: 1; }
+
+    /* Шапка сайта */
+    .app-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .header-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .app-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(156, 0, 174, 0.08);
+      color: var(--brand-purple);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .app-title-gradient {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* Языковой переключатель */
+    .lang-btn-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      border-radius: 20px;
+      padding: 3px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Навигация по вкладкам */
+    .modes-navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .modes-nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nav-pills-custom {
+      display: flex;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills-custom .nav-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--color-muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .nav-pills-custom .nav-link-btn:hover {
+      color: var(--brand-purple);
+    }
+
+    .nav-pills-custom .nav-link-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 6px rgba(99, 0, 202, 0.12);
+    }
+
+    .action-tools-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Кнопки */
+    .btn-lu-primary {
+      background: var(--brand-gradient-btn);
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-lu-primary:hover {
+      background: var(--brand-gradient-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(99, 0, 202, 0.25);
+    }
+
+    .btn-lu-outline {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .btn-lu-outline:hover {
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+      background: rgba(156, 0, 174, 0.04);
+    }
+
+    .btn-lu-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .btn-lu-success {
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+    }
+    .btn-lu-success:hover { background: #059669; }
+
+    .btn-lu-danger {
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+    .btn-lu-danger:hover {
+      background: #fef2f2;
+      border-color: #dc2626;
+      color: #b91c1c;
+    }
+
+    /* Контейнер контента */
+    .content-container {
+      max-width: 1240px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Карточки */
+    .lu-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-sm);
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    .lu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lu-card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Панели параметров и слайдеры */
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .control-label-group {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .control-input-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .control-slider {
+      flex: 1;
+      accent-color: var(--brand-purple);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .control-num-input {
+      width: 75px;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .preset-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .preset-chip {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-chip:hover {
+      background: rgba(156, 0, 174, 0.08);
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+    }
+
+    /* Статистические плашки */
+    .stat-badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-pill {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-pill-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .stat-pill-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    /* Холст симуляции */
+    .canvas-stage-wrapper {
+      position: relative;
+      background: linear-gradient(180deg, #f0fdf4 0%, #e0f2fe 75%, #dcfce7 100%);
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .canvas-stage {
+      width: 100%;
+      height: 380px;
+      display: block;
+      cursor: crosshair;
+    }
+
+    /* Панель управления плеером симуляции */
+    .playback-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+
+    .playback-btn-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Легенда векторов */
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 10px;
+      color: #475569;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    /* Графики */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chart-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .chart-box-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .chart-canvas {
+      width: 100%;
+      height: 180px;
+      display: block;
+    }
+
+    /* Тестовый тренажёр */
+    .quiz-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-question-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .quiz-input-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .quiz-input {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      width: 160px;
+    }
+
+    .quiz-feedback {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+      line-height: 1.5;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+    .quiz-feedback.error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container,
+      .app-footer > div {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 8px !important;
+      }
+    }
+
+    /* Печать */
+    @media print {
+      .modes-navbar, .action-tools-group, .playback-toolbar, .btn-lu-primary, .btn-lu-outline, .lang-btn-group, .preset-chips-row {
+        display: none !important;
+      }
+      body { background: #ffffff; font-size: 11pt; }
+      .lu-card { box-shadow: none; border: 1px solid #999; page-break-inside: avoid; }
+      .tab-section { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="app-header">
+    <div class="header-container">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span class="app-brand-badge">Ұстаз Лаб • ustazlab.kz</span>
+        <h1 style="font-size: 1.35rem; margin: 0;" class="app-title-gradient" id="uiAppTitle">Симулятор движения</h1>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="lang-btn-group">
+          <button class="lang-btn active" data-lang="ru" onclick="motionApp.setLanguage('ru')">RU</button>
+          <button class="lang-btn" data-lang="kz" onclick="motionApp.setLanguage('kz')">KZ</button>
+          <button class="lang-btn" data-lang="en" onclick="motionApp.setLanguage('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Навигация по режимам -->
+  <nav class="modes-navbar">
+    <div class="modes-nav-container">
+      <div class="nav-pills-custom">
+        <button class="nav-link-btn active" data-tab="theory" onclick="motionApp.switchTab('theory')">
+          <span>📖</span> <span id="tabTheoryTitle">Изучение</span>
+        </button>
+        <button class="nav-link-btn" data-tab="projectile" onclick="motionApp.switchTab('projectile')">
+          <span>🎯</span> <span id="tabProjectileTitle">Бросок под углом</span>
+        </button>
+        <button class="nav-link-btn" data-tab="linear" onclick="motionApp.switchTab('linear')">
+          <span>🚗</span> <span id="tabLinearTitle">1D Движение</span>
+        </button>
+        <button class="nav-link-btn" data-tab="compare" onclick="motionApp.switchTab('compare')">
+          <span>📐</span> <span id="tabCompareTitle">Сравнение углов</span>
+        </button>
+        <button class="nav-link-btn" data-tab="charts" onclick="motionApp.switchTab('charts')">
+          <span>📈</span> <span id="tabChartsTitle">Графики</span>
+        </button>
+        <button class="nav-link-btn" data-tab="trainer" onclick="motionApp.switchTab('trainer')">
+          <span>🏆</span> <span id="tabTrainerTitle">Тренажёр задач</span>
+        </button>
+      </div>
+
+      <div class="action-tools-group">
+        <button class="btn-lu-outline" onclick="motionApp.copySummary()" title="Копировать сводку расчёта">
+          📋 <span id="btnCopyLabel">Копировать</span>
+        </button>
+        <button class="btn-lu-outline" onclick="motionApp.exportPNG()" title="Экспорт симуляции в PNG">
+          🖼️ <span>PNG</span>
+        </button>
+        <button class="btn-lu-outline" onclick="window.print()" title="Печать листа А4">
+          🖨️ <span id="btnPrintLabel">Печать</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Основной контейнер -->
+  <main class="content-container">
+
+    <!-- 1. ИЗУЧЕНИЕ КИНЕМАТИКИ (ТЕОРИЯ) -->
+    <section id="tab-theory" class="tab-section active">
+      <div class="lu-card">
+        <div class="lu-card-header">
+          <h2 class="lu-card-title">📚 <span id="theoryHeading">Кинематика: движение в поле тяжести</span></h2>
+        </div>
+        <div style="line-height: 1.6; color: #334155;">
+          <p id="theoryP1">
+            <strong>Механическое движение</strong> — изменение положения тела в пространстве относительно других тел с течением времени.
+            В кинематике тело рассматривается как <strong>материальная точка</strong>, размерами которой в условиях задачи можно пренебречь.
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0;">
+            <div style="background: #f1f5f9; padding: 14px; border-radius: 12px; border-left: 4px solid var(--color-vx);">
+              <h4 style="margin: 0 0 6px; color: #0f172a;">Равномерное движение</h4>
+              <p style="margin: 0; font-size: 0.9rem;">Скорость постоянна ($a = 0$):</p>
+              <div style="font-weight: 700; color: #1e3a8a; margin-top: 4px;">x = x₀ + v·t</div>
+            </div>
+            <div style="background: #f1f5f9; padding: 14px; border-radius: 12px; border-left: 4px solid var(--brand-purple);">
+              <h4 style="margin: 0 0 6px; color: #0f172a;">Равноускоренное движение</h4>
+              <p style="margin: 0; font-size: 0.9rem;">Ускорение постоянно ($a = \text{const}$):</p>
+              <div style="font-weight: 700; color: var(--brand-purple); margin-top: 4px;">v = v₀ + a·t<br>x = x₀ + v₀·t + (a·t²)/2</div>
+            </div>
+            <div style="background: #f1f5f9; padding: 14px; border-radius: 12px; border-left: 4px solid var(--color-v);">
+              <h4 style="margin: 0 0 6px; color: #0f172a;">Свободное падение</h4>
+              <p style="margin: 0; font-size: 0.9rem;">Движение под действием силы тяжести ($g \approx 9.81\ \text{м/с}^2$):</p>
+              <div style="font-weight: 700; color: #065f46; margin-top: 4px;">h = h₀ + v₀y·t − (g·t²)/2</div>
+            </div>
+          </div>
+
+          <div style="background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 14px; padding: 18px; margin: 20px 0;">
+            <h3 style="margin-top: 0; color: var(--brand-purple);">Движение тела, брошенного под углом к горизонту</h3>
+            <p style="font-size: 0.95rem;">
+              Движение в поле тяжести без учёта сопротивления воздуха представляет собой суперпозицию двух независимых движений:
+            </p>
+            <ul style="font-size: 0.95rem; margin-bottom: 0;">
+              <li><strong>По горизонтали (ось X):</strong> равномерное движение со скоростью $v_x = v_0 \cos\alpha$.</li>
+              <li><strong>По вертикали (ось Y):</strong> равноускоренное движение с ускорением свободного падения $-g$.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ОСНОВНОЙ ЭКСПЕРИМЕНТ: БРОСОК ПОД УГЛОМ -->
+    <section id="tab-projectile" class="tab-section">
+      <div class="grid-2col">
+        <!-- Левая часть: Холст симуляции и плеер -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">🎯 <span id="projCardTitle">Баллистическая траектория</span></h2>
+            <div class="playback-btn-group">
+              <button class="btn-lu-outline btn-lu-sm btn-lu-danger" onclick="motionApp.resetProjectile()">Сброс</button>
+            </div>
+          </div>
+
+          <div class="canvas-stage-wrapper">
+            <canvas id="projectileCanvas" class="canvas-stage"></canvas>
+          </div>
+
+          <div class="playback-toolbar">
+            <div class="playback-btn-group">
+              <button id="btnPlayPause" class="btn-lu-primary btn-lu-sm" onclick="motionApp.togglePlay()">▶ Запуск</button>
+              <button class="btn-lu-outline btn-lu-sm" onclick="motionApp.stepForward()">+0.05с</button>
+              <button class="btn-lu-outline btn-lu-sm" onclick="motionApp.resetProjectile()">↺ Заново</button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600;">
+              <span>Скорость:</span>
+              <select id="simSpeedSelect" onchange="motionApp.setSimSpeed(this.value)" style="padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1;">
+                <option value="0.25">0.25x (замедленно)</option>
+                <option value="0.5">0.5x</option>
+                <option value="1" selected>1.0x (реально)</option>
+                <option value="2">2.0x (быстро)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Переключатели отображения -->
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 12px;">
+            <label style="cursor: pointer;"><input type="checkbox" id="chkShowVectors" checked onchange="motionApp.drawProjectileFrame()"> Векторы скорости</label>
+            <label style="cursor: pointer;"><input type="checkbox" id="chkShowTrail" checked onchange="motionApp.drawProjectileFrame()"> След траектории</label>
+            <label style="cursor: pointer;"><input type="checkbox" id="chkShowGrid" checked onchange="motionApp.drawProjectileFrame()"> Координатная сетка</label>
+          </div>
+
+          <div class="legend-row">
+            <div class="legend-item"><div class="legend-dot" style="background: var(--color-v);"></div><span>Полная скорость (v)</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background: var(--color-vx);"></div><span>Горизонтальная (vx)</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background: var(--color-vy);"></div><span>Вертикальная (vy)</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background: var(--color-traj);"></div><span>Траектория</span></div>
+          </div>
+        </div>
+
+        <!-- Правая часть: Панель параметров и текущие показатели -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">⚙️ <span id="paramsCardTitle">Параметры броска</span></h2>
+          </div>
+
+          <!-- Начальная скорость v0 -->
+          <div class="control-row">
+            <div class="control-label-group">
+              <span>Начальная скорость (v₀):</span>
+              <span id="labelV0Val">20.0 м/с</span>
+            </div>
+            <div class="control-input-group">
+              <input type="range" class="control-slider" id="sliderV0" min="1" max="50" step="0.5" value="20" oninput="motionApp.onParamChange('v0', this.value)">
+              <input type="number" class="control-num-input" id="numV0" min="1" max="50" step="0.5" value="20" onchange="motionApp.onParamChange('v0', this.value)">
+            </div>
+          </div>
+
+          <!-- Угол броска alpha -->
+          <div class="control-row">
+            <div class="control-label-group">
+              <span>Угол броска (α):</span>
+              <span id="labelAngleVal">45°</span>
+            </div>
+            <div class="control-input-group">
+              <input type="range" class="control-slider" id="sliderAngle" min="0" max="90" step="1" value="45" oninput="motionApp.onParamChange('angle', this.value)">
+              <input type="number" class="control-num-input" id="numAngle" min="0" max="90" step="1" value="45" onchange="motionApp.onParamChange('angle', this.value)">
+            </div>
+            <div class="preset-chips-row">
+              <span class="preset-chip" onclick="motionApp.setPresetAngle(0)">0° (Горизонт)</span>
+              <span class="preset-chip" onclick="motionApp.setPresetAngle(30)">30°</span>
+              <span class="preset-chip" onclick="motionApp.setPresetAngle(45)">45° (Макс. дальность)</span>
+              <span class="preset-chip" onclick="motionApp.setPresetAngle(60)">60°</span>
+              <span class="preset-chip" onclick="motionApp.setPresetAngle(90)">90° (Вертикаль)</span>
+            </div>
+          </div>
+
+          <!-- Начальная высота h0 -->
+          <div class="control-row">
+            <div class="control-label-group">
+              <span>Начальная высота (h₀):</span>
+              <span id="labelH0Val">0.0 м</span>
+            </div>
+            <div class="control-input-group">
+              <input type="range" class="control-slider" id="sliderH0" min="0" max="50" step="1" value="0" oninput="motionApp.onParamChange('h0', this.value)">
+              <input type="number" class="control-num-input" id="numH0" min="0" max="50" step="1" value="0" onchange="motionApp.onParamChange('h0', this.value)">
+            </div>
+          </div>
+
+          <!-- Ускорение g -->
+          <div class="control-row">
+            <div class="control-label-group">
+              <span>Ускорение своб. падения (g):</span>
+              <span id="labelGVal">9.81 м/с²</span>
+            </div>
+            <div class="control-input-group">
+              <input type="range" class="control-slider" id="sliderG" min="1" max="20" step="0.1" value="9.81" oninput="motionApp.onParamChange('g', this.value)">
+              <input type="number" class="control-num-input" id="numG" min="1" max="20" step="0.01" value="9.81" onchange="motionApp.onParamChange('g', this.value)">
+            </div>
+            <div class="preset-chips-row">
+              <span class="preset-chip" onclick="motionApp.onParamChange('g', 9.81)">Земля (9.81)</span>
+              <span class="preset-chip" onclick="motionApp.onParamChange('g', 10.0)">Школа (10.0)</span>
+              <span class="preset-chip" onclick="motionApp.onParamChange('g', 1.62)">Луна (1.62)</span>
+              <span class="preset-chip" onclick="motionApp.onParamChange('g', 3.71)">Марс (3.71)</span>
+            </div>
+          </div>
+
+          <!-- Плашки реального времени -->
+          <h3 style="font-size: 0.95rem; margin: 18px 0 10px; color: #0f172a;">Текущие координаты и скорость:</h3>
+          <div class="stat-badge-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="stat-pill">
+              <div class="stat-pill-label">Время (t)</div>
+              <div class="stat-pill-value" id="curTimeVal">0.00 с</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Дальность (x)</div>
+              <div class="stat-pill-value" id="curXVal">0.0 м</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Высота (y)</div>
+              <div class="stat-pill-value" id="curYVal">0.0 м</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Скорость (v)</div>
+              <div class="stat-pill-value" id="curVVal" style="color: var(--color-v);">0.0 м/с</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Скорость vx</div>
+              <div class="stat-pill-value" id="curVxVal" style="color: var(--color-vx);">0.0 м/с</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Скорость vy</div>
+              <div class="stat-pill-value" id="curVyVal" style="color: var(--color-vy);">0.0 м/с</div>
+            </div>
+          </div>
+
+          <!-- Итоговые расчётные показатели полёта -->
+          <h3 style="font-size: 0.95rem; margin: 14px 0 10px; color: #0f172a;">Теоретические характеристики:</h3>
+          <div class="stat-badge-grid" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="stat-pill">
+              <div class="stat-pill-label">Полное время (T)</div>
+              <div class="stat-pill-value" id="calcTotalTimeVal" style="color: var(--brand-purple);">0.00 с</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Полная дальность (L)</div>
+              <div class="stat-pill-value" id="calcRangeVal" style="color: var(--brand-purple);">0.0 м</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Макс. высота (Hmax)</div>
+              <div class="stat-pill-value" id="calcMaxHeightVal">0.0 м</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Время подъёма (t_подъёма)</div>
+              <div class="stat-pill-value" id="calcRiseTimeVal">0.00 с</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ЭКСПЕРИМЕНТ: 1D ДВИЖЕНИЕ (РАВНОМЕРНОЕ И РАВНОУСКОРЕННОЕ) -->
+    <section id="tab-linear" class="tab-section">
+      <div class="grid-2col">
+        <!-- Левая часть: 1D Трек -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">🚗 <span id="linearCardTitle">Одномерное прямолинейное движение</span></h2>
+            <div class="playback-btn-group">
+              <button class="btn-lu-outline btn-lu-sm btn-lu-danger" onclick="motionApp.resetLinear()">Сброс</button>
+            </div>
+          </div>
+
+          <div class="canvas-stage-wrapper" style="height: 240px;">
+            <canvas id="linearCanvas" class="canvas-stage" style="height: 240px;"></canvas>
+          </div>
+
+          <div class="playback-toolbar">
+            <div class="playback-btn-group">
+              <button id="btnPlayPauseLinear" class="btn-lu-primary btn-lu-sm" onclick="motionApp.togglePlayLinear()">▶ Запуск</button>
+              <button class="btn-lu-outline btn-lu-sm" onclick="motionApp.stepForwardLinear()">+0.1с</button>
+              <button class="btn-lu-outline btn-lu-sm" onclick="motionApp.resetLinear()">↺ Заново</button>
+            </div>
+          </div>
+
+          <!-- Показатели 1D -->
+          <div class="stat-badge-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 16px;">
+            <div class="stat-pill">
+              <div class="stat-pill-label">Время (t)</div>
+              <div class="stat-pill-value" id="linCurT">0.00 с</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Координата (x)</div>
+              <div class="stat-pill-value" id="linCurX">0.0 м</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Скорость (v)</div>
+              <div class="stat-pill-value" id="linCurV" style="color: var(--color-vx);">0.0 м/с</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Ускорение (a)</div>
+              <div class="stat-pill-value" id="linCurA">0.0 м/с²</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Перемещение (Δx)</div>
+              <div class="stat-pill-value" id="linCurDisp">0.0 м</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-pill-label">Пройденный путь (s)</div>
+              <div class="stat-pill-value" id="linCurPath" style="color: #10b981;">0.0 м</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая часть: Настройки 1D -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">⚙️ <span id="linearParamsTitle">Параметры движения</span></h2>
+            <div class="playback-btn-group">
+              <button class="btn-lu-outline btn-lu-sm" onclick="motionApp.setLinearPreset('uniform')">Равномерное</button>
+              <button class="btn-lu-outline btn-lu-sm" onclick="motionApp.setLinearPreset('accel')">Ускоренное</button>
+              <button class="btn-lu-outline btn-lu-sm" onclick="motionApp.setLinearPreset('brake')">Торможение</button>
+            </div>
+          </div>
+
+          <!-- Начальная координата x0 -->
+          <div class="control-row">
+            <div class="control-label-group">
+              <span>Начальная координата (x₀):</span>
+              <span id="labelLinX0Val">0.0 м</span>
+            </div>
+            <div class="control-input-group">
+              <input type="range" class="control-slider" id="sliderLinX0" min="-50" max="50" step="1" value="0" oninput="motionApp.onLinearParamChange('x0', this.value)">
+              <input type="number" class="control-num-input" id="numLinX0" min="-50" max="50" step="1" value="0" onchange="motionApp.onLinearParamChange('x0', this.value)">
+            </div>
+          </div>
+
+          <!-- Начальная скорость v0 -->
+          <div class="control-row">
+            <div class="control-label-group">
+              <span>Начальная скорость (v₀):</span>
+              <span id="labelLinV0Val">10.0 м/с</span>
+            </div>
+            <div class="control-input-group">
+              <input type="range" class="control-slider" id="sliderLinV0" min="-30" max="30" step="1" value="10" oninput="motionApp.onLinearParamChange('v0', this.value)">
+              <input type="number" class="control-num-input" id="numLinV0" min="-30" max="30" step="1" value="10" onchange="motionApp.onLinearParamChange('v0', this.value)">
+            </div>
+          </div>
+
+          <!-- Ускорение a -->
+          <div class="control-row">
+            <div class="control-label-group">
+              <span>Ускорение (a):</span>
+              <span id="labelLinAVal">0.0 м/с²</span>
+            </div>
+            <div class="control-input-group">
+              <input type="range" class="control-slider" id="sliderLinA" min="-10" max="10" step="0.5" value="0" oninput="motionApp.onLinearParamChange('a', this.value)">
+              <input type="number" class="control-num-input" id="numLinA" min="-10" max="10" step="0.5" value="0" onchange="motionApp.onLinearParamChange('a', this.value)">
+            </div>
+          </div>
+
+          <!-- Предельное время наблюдения -->
+          <div class="control-row">
+            <div class="control-label-group">
+              <span>Время наблюдения (t_макс):</span>
+              <span id="labelLinMaxTVal">10.0 с</span>
+            </div>
+            <div class="control-input-group">
+              <input type="range" class="control-slider" id="sliderLinMaxT" min="2" max="25" step="1" value="10" oninput="motionApp.onLinearParamChange('maxT', this.value)">
+              <input type="number" class="control-num-input" id="numLinMaxT" min="2" max="25" step="1" value="10" onchange="motionApp.onLinearParamChange('maxT', this.value)">
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. СРАВНИТЕЛЬНЫЙ ЭКСПЕРИМЕНТ: УГЛЫ БРОСКА -->
+    <section id="tab-compare" class="tab-section">
+      <div class="lu-card">
+        <div class="lu-card-header">
+          <h2 class="lu-card-title">📐 <span id="compareCardTitle">Сравнение дальности полёта при разных углах</span></h2>
+          <div style="font-size: 0.9rem; color: #64748b;">
+            При одинаковой скорости $v_0 = 20\ \text{м/с}$ и высоте $h_0 = 0$
+          </div>
+        </div>
+
+        <div class="canvas-stage-wrapper" style="height: 340px;">
+          <canvas id="compareCanvas" class="canvas-stage" style="height: 340px;"></canvas>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <table class="prob-table" style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0; text-align: left;">
+                <th style="padding: 10px;">Цвет</th>
+                <th style="padding: 10px;">Угол (α)</th>
+                <th style="padding: 10px;">Время полёта (T)</th>
+                <th style="padding: 10px;">Макс. высота (Hmax)</th>
+                <th style="padding: 10px;">Дальность (L)</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody"></tbody>
+          </table>
+        </div>
+
+        <div style="background: #fefce8; border-left: 4px solid #facc15; padding: 12px 16px; border-radius: 8px; font-size: 0.9rem; color: #713f12; margin-top: 16px;">
+          💡 <em>Закономерность:</em> В модели без сопротивления воздуха максимальная дальность полёта при старте с уровня земли ($h_0 = 0$) строго достигается при угле <strong>45°</strong>. Обратите внимание: углы, дающие в сумме 90° (например, 30° и 60°, или 15° и 75°), обеспечивают одинаковую дальность $L$, но разную высоту и время полёта!
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ГРАФИКИ ДВИЖЕНИЯ -->
+    <section id="tab-charts" class="tab-section">
+      <div class="lu-card">
+        <div class="lu-card-header">
+          <h2 class="lu-card-title">📈 <span id="chartsCardTitle">Кинематические графики броска под углом</span></h2>
+        </div>
+
+        <div class="charts-grid">
+          <!-- График y(t) -->
+          <div class="chart-box">
+            <div class="chart-box-title">
+              <span>Высота: y(t)</span>
+              <span style="font-weight: 500; font-size: 0.8rem; color: #64748b;">Парабола</span>
+            </div>
+            <canvas id="chartY" class="chart-canvas"></canvas>
+          </div>
+
+          <!-- График x(t) -->
+          <div class="chart-box">
+            <div class="chart-box-title">
+              <span>Дальность: x(t)</span>
+              <span style="font-weight: 500; font-size: 0.8rem; color: #64748b;">Прямая</span>
+            </div>
+            <canvas id="chartX" class="chart-canvas"></canvas>
+          </div>
+
+          <!-- График vy(t) -->
+          <div class="chart-box">
+            <div class="chart-box-title">
+              <span>Вертикальная скорость: vy(t)</span>
+              <span style="font-weight: 500; font-size: 0.8rem; color: #64748b;">Наклонная прямая</span>
+            </div>
+            <canvas id="chartVy" class="chart-canvas"></canvas>
+          </div>
+
+          <!-- График v(t) -->
+          <div class="chart-box">
+            <div class="chart-box-title">
+              <span>Полный модуль скорости: v(t)</span>
+              <span style="font-weight: 500; font-size: 0.8rem; color: #64748b;">Минимум в вершине</span>
+            </div>
+            <canvas id="chartV" class="chart-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ТРЕНАЖЁР ЗАДАЧ -->
+    <section id="tab-trainer" class="tab-section">
+      <div class="lu-card">
+        <div class="lu-card-header">
+          <h2 class="lu-card-title">🏆 <span id="trainerCardTitle">Тренажёр физических задач</span></h2>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <select id="trainerDifficulty" onchange="motionApp.generateProblem()" style="padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 600; font-size: 0.85rem;">
+              <option value="easy">Базовый уровень</option>
+              <option value="medium" selected>Стандартный уровень</option>
+              <option value="hard">Углублённый уровень</option>
+            </select>
+            <button class="btn-lu-outline btn-lu-sm" onclick="motionApp.generateProblem()">Новая задача</button>
+          </div>
+        </div>
+
+        <div class="stat-badge-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 20px;">
+          <div class="stat-pill">
+            <div class="stat-pill-label">Решено задач</div>
+            <div class="stat-pill-value" id="trainerSolvedCount">0</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">Верно</div>
+            <div class="stat-pill-value" id="trainerCorrectCount" style="color: #10b981;">0</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">Точность</div>
+            <div class="stat-pill-value" id="trainerAccuracy" style="color: var(--brand-purple);">0%</div>
+          </div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-question-title" id="trainerQuestionText">Загрузка задачи...</div>
+          <div class="quiz-input-row">
+            <input type="number" step="0.01" class="quiz-input" id="trainerUserAnswer" placeholder="Ваш ответ...">
+            <span id="trainerUnitLabel" style="font-weight: 700; color: #475569;">м</span>
+            <button class="btn-lu-primary btn-lu-sm" onclick="motionApp.checkAnswer()">Проверить</button>
+          </div>
+          <div class="quiz-feedback" id="trainerFeedbackBox"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Симулятор движения»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Скрипт симуляции кинематики -->
+  <script>
+  /**
+   * ҰСТАЗ ЛАБ — Симулятор движения (Кинематика)
+   * 100% Vanilla JS, чистая физика, без внешних библиотек.
+   */
+  const motionApp = {
+    lang: 'ru',
+    activeTab: 'theory',
+
+    // Физическая модель: Бросок под углом
+    projectile: {
+      v0: 20,       // м/с
+      angle: 45,    // градусы
+      h0: 0,        // м
+      g: 9.81,      // м/с²
+      t: 0,         // текущее физическое время (с)
+      isPlaying: false,
+      speedMult: 1.0,
+      trail: [],
+      lastTimestamp: null
+    },
+
+    // Физическая модель: 1D Движение
+    linear: {
+      x0: 0,        // м
+      v0: 10,       // м/с
+      a: 0,         // м/с²
+      maxT: 10,     // с
+      t: 0,         // с
+      isPlaying: false,
+      lastTimestamp: null
+    },
+
+    // Тренажёр
+    trainer: {
+      solved: 0,
+      correct: 0,
+      currentProblem: null
+    },
+
+    // Словарь локализации
+    i18n: {
+      ru: {
+        appTitle: "Симулятор движения",
+        tabTheory: "Изучение",
+        tabProjectile: "Бросок под углом",
+        tabLinear: "1D Движение",
+        tabCompare: "Сравнение углов",
+        tabCharts: "Графики",
+        tabTrainer: "Тренажёр задач",
+        btnCopy: "Копировать",
+        btnPrint: "Печать"
+      },
+      kz: {
+        appTitle: "Қозғалыс симуляторы",
+        tabTheory: "Теория",
+        tabProjectile: "Бұрышпен лақтыру",
+        tabLinear: "1D Қозғалыс",
+        tabCompare: "Бұрыштарды салыстыру",
+        tabCharts: "Графиктер",
+        tabTrainer: "Есептер тренажёры",
+        btnCopy: "Көшіру",
+        btnPrint: "Басып шығару"
+      },
+      en: {
+        appTitle: "Motion Simulator",
+        tabTheory: "Theory",
+        tabProjectile: "Projectile Motion",
+        tabLinear: "1D Motion",
+        tabCompare: "Angle Comparison",
+        tabCharts: "Kinematic Charts",
+        tabTrainer: "Problem Trainer",
+        btnCopy: "Copy",
+        btnPrint: "Print"
+      }
+    },
+
+    init() {
+      this.loadSettings();
+      this.updateProjectileCalculations();
+      this.drawProjectileFrame();
+      this.drawLinearFrame();
+      this.renderAngleComparison();
+      this.drawCharts();
+      this.generateProblem();
+      this.applyLanguage();
+
+      // Цикл анимации через requestAnimationFrame
+      const loop = (ts) => {
+        this.updatePhysics(ts);
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    },
+
+    setLanguage(lang) {
+      this.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      this.applyLanguage();
+      this.saveSettings();
+    },
+
+    applyLanguage() {
+      const t = this.i18n[this.lang];
+      document.getElementById('uiAppTitle').textContent = t.appTitle;
+      document.getElementById('tabTheoryTitle').textContent = t.tabTheory;
+      document.getElementById('tabProjectileTitle').textContent = t.tabProjectile;
+      document.getElementById('tabLinearTitle').textContent = t.tabLinear;
+      document.getElementById('tabCompareTitle').textContent = t.tabCompare;
+      document.getElementById('tabChartsTitle').textContent = t.tabCharts;
+      document.getElementById('tabTrainerTitle').textContent = t.tabTrainer;
+      document.getElementById('btnCopyLabel').textContent = t.btnCopy;
+      document.getElementById('btnPrintLabel').textContent = t.btnPrint;
+    },
+
+    switchTab(tabId) {
+      this.activeTab = tabId;
+      document.querySelectorAll('.nav-link-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tab-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === 'tab-' + tabId);
+      });
+
+      if (tabId === 'projectile') this.drawProjectileFrame();
+      if (tabId === 'linear') this.drawLinearFrame();
+      if (tabId === 'compare') this.renderAngleComparison();
+      if (tabId === 'charts') this.drawCharts();
+    },
+
+    /* ========================================================================
+       ФИЗИЧЕСКИЙ РАСЧЁТ: БРОСОК ПОД УГЛОМ К ГОРИЗОНТУ
+    ======================================================================== */
+    calcProjectileTheoretical(v0, angleDeg, h0, g) {
+      const rad = (angleDeg * Math.PI) / 180;
+      const v0x = v0 * Math.cos(rad);
+      const v0y = v0 * Math.sin(rad);
+
+      // Полное время полёта T: решение y(T) = h0 + v0y*T - 0.5*g*T^2 = 0
+      // 0.5*g*T^2 - v0y*T - h0 = 0 -> D = v0y^2 + 2*g*h0
+      const disc = v0y * v0y + 2 * g * h0;
+      const T = disc >= 0 ? (v0y + Math.sqrt(disc)) / g : 0;
+
+      // Время подъёма t_max
+      const tRise = v0y > 0 ? v0y / g : 0;
+
+      // Максимальная высота над землей
+      const Hmax = h0 + (v0y > 0 ? (v0y * v0y) / (2 * g) : 0);
+
+      // Полная дальность
+      const L = v0x * T;
+
+      return { v0x, v0y, T, tRise, Hmax, L, rad };
+    },
+
+    calcProjectileAtTime(t, v0, angleDeg, h0, g) {
+      const rad = (angleDeg * Math.PI) / 180;
+      const v0x = v0 * Math.cos(rad);
+      const v0y = v0 * Math.sin(rad);
+
+      const x = v0x * t;
+      const y = Math.max(0, h0 + v0y * t - 0.5 * g * t * t);
+
+      const vx = v0x;
+      const vy = v0y - g * t;
+      const v = Math.sqrt(vx * vx + vy * vy);
+
+      return { x, y, vx, vy, v };
+    },
+
+    updateProjectileCalculations() {
+      const p = this.projectile;
+      const calc = this.calcProjectileTheoretical(p.v0, p.angle, p.h0, p.g);
+
+      document.getElementById('calcTotalTimeVal').textContent = `${calc.T.toFixed(2)} с`;
+      document.getElementById('calcRangeVal').textContent = `${calc.L.toFixed(1)} м`;
+      document.getElementById('calcMaxHeightVal').textContent = `${calc.Hmax.toFixed(1)} м`;
+      document.getElementById('calcRiseTimeVal').textContent = `${calc.tRise.toFixed(2)} с`;
+
+      this.updateProjectileLiveStats();
+    },
+
+    updateProjectileLiveStats() {
+      const p = this.projectile;
+      const cur = this.calcProjectileAtTime(p.t, p.v0, p.angle, p.h0, p.g);
+
+      document.getElementById('curTimeVal').textContent = `${p.t.toFixed(2)} с`;
+      document.getElementById('curXVal').textContent = `${cur.x.toFixed(1)} м`;
+      document.getElementById('curYVal').textContent = `${cur.y.toFixed(1)} м`;
+      document.getElementById('curVVal').textContent = `${cur.v.toFixed(1)} м/с`;
+      document.getElementById('curVxVal').textContent = `${cur.vx.toFixed(1)} м/с`;
+      document.getElementById('curVyVal').textContent = `${cur.vy.toFixed(1)} м/с`;
+    },
+
+    onParamChange(param, val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+
+      if (param === 'v0') {
+        this.projectile.v0 = num;
+        document.getElementById('sliderV0').value = num;
+        document.getElementById('numV0').value = num;
+        document.getElementById('labelV0Val').textContent = `${num.toFixed(1)} м/с`;
+      } else if (param === 'angle') {
+        this.projectile.angle = num;
+        document.getElementById('sliderAngle').value = num;
+        document.getElementById('numAngle').value = num;
+        document.getElementById('labelAngleVal').textContent = `${num}°`;
+      } else if (param === 'h0') {
+        this.projectile.h0 = num;
+        document.getElementById('sliderH0').value = num;
+        document.getElementById('numH0').value = num;
+        document.getElementById('labelH0Val').textContent = `${num.toFixed(1)} м`;
+      } else if (param === 'g') {
+        this.projectile.g = num;
+        document.getElementById('sliderG').value = num;
+        document.getElementById('numG').value = num;
+        document.getElementById('labelGVal').textContent = `${num.toFixed(2)} м/с²`;
+      }
+
+      this.resetProjectile();
+      this.updateProjectileCalculations();
+      this.drawCharts();
+      this.saveSettings();
+    },
+
+    setPresetAngle(angle) {
+      this.onParamChange('angle', angle);
+    },
+
+    togglePlay() {
+      this.projectile.isPlaying = !this.projectile.isPlaying;
+      document.getElementById('btnPlayPause').innerHTML =
+        this.projectile.isPlaying ? '⏸ Пауза' : '▶ Запуск';
+      this.projectile.lastTimestamp = null;
+    },
+
+    stepForward() {
+      this.projectile.isPlaying = false;
+      document.getElementById('btnPlayPause').innerHTML = '▶ Запуск';
+      const calc = this.calcProjectileTheoretical(this.projectile.v0, this.projectile.angle, this.projectile.h0, this.projectile.g);
+      this.projectile.t = Math.min(this.projectile.t + 0.05, calc.T);
+      const cur = this.calcProjectileAtTime(this.projectile.t, this.projectile.v0, this.projectile.angle, this.projectile.h0, this.projectile.g);
+      this.projectile.trail.push({ x: cur.x, y: cur.y });
+      this.updateProjectileLiveStats();
+      this.drawProjectileFrame();
+    },
+
+    resetProjectile() {
+      this.projectile.isPlaying = false;
+      this.projectile.t = 0;
+      this.projectile.trail = [];
+      this.projectile.lastTimestamp = null;
+      document.getElementById('btnPlayPause').innerHTML = '▶ Запуск';
+      this.updateProjectileLiveStats();
+      this.drawProjectileFrame();
+    },
+
+    setSimSpeed(speed) {
+      this.projectile.speedMult = parseFloat(speed) || 1.0;
+    },
+
+    /* ========================================================================
+       АНИМАЦИОННЫЙ ЦИКЛ
+    ======================================================================== */
+    updatePhysics(ts) {
+      // 1. Бросок под углом
+      if (this.projectile.isPlaying) {
+        if (!this.projectile.lastTimestamp) this.projectile.lastTimestamp = ts;
+        const dt = ((ts - this.projectile.lastTimestamp) / 1000) * this.projectile.speedMult;
+        this.projectile.lastTimestamp = ts;
+
+        const calc = this.calcProjectileTheoretical(this.projectile.v0, this.projectile.angle, this.projectile.h0, this.projectile.g);
+
+        this.projectile.t += dt;
+        if (this.projectile.t >= calc.T) {
+          this.projectile.t = calc.T;
+          this.projectile.isPlaying = false;
+          document.getElementById('btnPlayPause').innerHTML = '▶ Запуск';
+        }
+
+        const cur = this.calcProjectileAtTime(this.projectile.t, this.projectile.v0, this.projectile.angle, this.projectile.h0, this.projectile.g);
+        this.projectile.trail.push({ x: cur.x, y: cur.y });
+
+        this.updateProjectileLiveStats();
+        if (this.activeTab === 'projectile') this.drawProjectileFrame();
+      }
+
+      // 2. 1D Линейное движение
+      if (this.linear.isPlaying) {
+        if (!this.linear.lastTimestamp) this.linear.lastTimestamp = ts;
+        const dt = (ts - this.linear.lastTimestamp) / 1000;
+        this.linear.lastTimestamp = ts;
+
+        this.linear.t += dt;
+        if (this.linear.t >= this.linear.maxT) {
+          this.linear.t = this.linear.maxT;
+          this.linear.isPlaying = false;
+          document.getElementById('btnPlayPauseLinear').innerHTML = '▶ Запуск';
+        }
+
+        this.updateLinearStats();
+        if (this.activeTab === 'linear') this.drawLinearFrame();
+      }
+    },
+
+    /* ========================================================================
+       ОТРИСОВКА ХОЛСТА: БРОСОК ПОД УГЛОМ
+    ======================================================================== */
+    drawProjectileFrame() {
+      const canvas = document.getElementById('projectileCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.clientWidth * window.devicePixelRatio || 600;
+      const h = canvas.height = canvas.clientHeight * window.devicePixelRatio || 380;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const p = this.projectile;
+      const calc = this.calcProjectileTheoretical(p.v0, p.angle, p.h0, p.g);
+
+      // Масштабирование: чтобы вся траектория и максимальная высота поместились с запасом 20%
+      const maxCoordX = Math.max(10, calc.L * 1.15, 20);
+      const maxCoordY = Math.max(10, calc.Hmax * 1.25, p.h0 * 1.2, 15);
+
+      const padLeft = 45 * window.devicePixelRatio;
+      const padBottom = 35 * window.devicePixelRatio;
+      const padTop = 25 * window.devicePixelRatio;
+      const padRight = 30 * window.devicePixelRatio;
+
+      const graphW = w - padLeft - padRight;
+      const graphH = h - padTop - padBottom;
+
+      const toScreenX = (x) => padLeft + (x / maxCoordX) * graphW;
+      const toScreenY = (y) => padTop + graphH - (y / maxCoordY) * graphH;
+
+      const showGrid = document.getElementById('chkShowGrid').checked;
+      const showVectors = document.getElementById('chkShowVectors').checked;
+      const showTrail = document.getElementById('chkShowTrail').checked;
+
+      // 1. Земля и фон
+      ctx.fillStyle = '#bbf7d0';
+      ctx.fillRect(0, padTop + graphH, w, h - (padTop + graphH));
+
+      // Линия земли
+      ctx.strokeStyle = '#15803d';
+      ctx.lineWidth = 2 * window.devicePixelRatio;
+      ctx.beginPath();
+      ctx.moveTo(0, padTop + graphH);
+      ctx.lineTo(w, padTop + graphH);
+      ctx.stroke();
+
+      // 2. Сетка
+      if (showGrid) {
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = 1 * window.devicePixelRatio;
+
+        // Вертикальные линии сетки X
+        const stepX = maxCoordX > 100 ? 20 : maxCoordX > 50 ? 10 : 5;
+        for (let x = 0; x <= maxCoordX; x += stepX) {
+          const sx = toScreenX(x);
+          ctx.beginPath();
+          ctx.moveTo(sx, padTop);
+          ctx.lineTo(sx, padTop + graphH);
+          ctx.stroke();
+
+          ctx.fillStyle = '#64748b';
+          ctx.font = `${9 * window.devicePixelRatio}px Inter, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText(`${x}м`, sx, padTop + graphH + 15 * window.devicePixelRatio);
+        }
+
+        // Горизонтальные линии сетки Y
+        const stepY = maxCoordY > 50 ? 10 : maxCoordY > 20 ? 5 : 2;
+        for (let y = 0; y <= maxCoordY; y += stepY) {
+          const sy = toScreenY(y);
+          ctx.beginPath();
+          ctx.moveTo(padLeft, sy);
+          ctx.lineTo(w - padRight, sy);
+          ctx.stroke();
+
+          ctx.fillStyle = '#64748b';
+          ctx.font = `${9 * window.devicePixelRatio}px Inter, sans-serif`;
+          ctx.textAlign = 'right';
+          ctx.fillText(`${y}м`, padLeft - 6 * window.devicePixelRatio, sy + 3 * window.devicePixelRatio);
+        }
+      }
+
+      // 3. Вышка / Платформа начальной высоты h0
+      if (p.h0 > 0) {
+        const platformW = 20 * window.devicePixelRatio;
+        const sX0 = toScreenX(0);
+        const sY0 = toScreenY(p.h0);
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(sX0 - platformW, sY0, platformW, padTop + graphH - sY0);
+        ctx.strokeStyle = '#64748b';
+        ctx.strokeRect(sX0 - platformW, sY0, platformW, padTop + graphH - sY0);
+      }
+
+      // 4. Аналитическая траектория (пунктир)
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.4)';
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 2 * window.devicePixelRatio;
+      ctx.beginPath();
+      const nSteps = 100;
+      for (let i = 0; i <= nSteps; i++) {
+        const tSample = (i / nSteps) * calc.T;
+        const pt = this.calcProjectileAtTime(tSample, p.v0, p.angle, p.h0, p.g);
+        const sx = toScreenX(pt.x);
+        const sy = toScreenY(pt.y);
+        if (i === 0) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 5. Фактический след траектории
+      if (showTrail && p.trail.length > 1) {
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 3 * window.devicePixelRatio;
+        ctx.beginPath();
+        p.trail.forEach((pt, idx) => {
+          const sx = toScreenX(pt.x);
+          const sy = toScreenY(pt.y);
+          if (idx === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        });
+        ctx.stroke();
+      }
+
+      // 6. Тело и векторы скорости
+      const cur = this.calcProjectileAtTime(p.t, p.v0, p.angle, p.h0, p.g);
+      const curSX = toScreenX(cur.x);
+      const curSY = toScreenY(cur.y);
+
+      // Векторы скорости
+      if (showVectors && cur.v > 0.1) {
+        const vecScale = 2.0 * window.devicePixelRatio;
+
+        // Вектор vx (синий)
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = 2.5 * window.devicePixelRatio;
+        ctx.beginPath();
+        ctx.moveTo(curSX, curSY);
+        ctx.lineTo(curSX + cur.vx * vecScale, curSY);
+        ctx.stroke();
+
+        // Вектор vy (пурпурный, с учётом инверсии Y на экране)
+        ctx.strokeStyle = '#9C00AE';
+        ctx.beginPath();
+        ctx.moveTo(curSX, curSY);
+        ctx.lineTo(curSX, curSY - cur.vy * vecScale);
+        ctx.stroke();
+
+        // Полный вектор v (зелёный)
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 3 * window.devicePixelRatio;
+        ctx.beginPath();
+        ctx.moveTo(curSX, curSY);
+        ctx.lineTo(curSX + cur.vx * vecScale, curSY - cur.vy * vecScale);
+        ctx.stroke();
+      }
+
+      // Тело снаряда (шар с градиентным бликом)
+      const ballR = 8 * window.devicePixelRatio;
+      const grad = ctx.createRadialGradient(curSX - 2, curSY - 2, 1, curSX, curSY, ballR);
+      grad.addColorStop(0, '#f87171');
+      grad.addColorStop(1, '#b91c1c');
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(curSX, curSY, ballR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#7f1d1d';
+      ctx.lineWidth = 1.5 * window.devicePixelRatio;
+      ctx.stroke();
+    },
+
+    /* ========================================================================
+       ФИЗИЧЕСКИЙ РАСЧЁТ: 1D ДВИЖЕНИЕ
+    ======================================================================== */
+    calcLinearAtTime(t, x0, v0, a) {
+      const v = v0 + a * t;
+      const disp = v0 * t + 0.5 * a * t * t;
+      const x = x0 + disp;
+
+      // Точный аналитический расчёт пройденного пути s:
+      let path = 0;
+      if (Math.abs(a) < 1e-9) {
+        path = Math.abs(v0) * t;
+      } else {
+        const tStop = -v0 / a;
+        if (tStop > 0 && tStop < t) {
+          // Движение с разворотом: путь до остановки + путь после
+          const s1 = Math.abs(v0 * tStop + 0.5 * a * tStop * tStop);
+          const tRem = t - tStop;
+          const s2 = 0.5 * Math.abs(a) * tRem * tRem;
+          path = s1 + s2;
+        } else {
+          path = Math.abs(v0 * t + 0.5 * a * t * t);
+        }
+      }
+
+      return { x, v, disp, path, a };
+    },
+
+    updateLinearStats() {
+      const lin = this.linear;
+      const cur = this.calcLinearAtTime(lin.t, lin.x0, lin.v0, lin.a);
+
+      document.getElementById('linCurT').textContent = `${lin.t.toFixed(2)} с`;
+      document.getElementById('linCurX').textContent = `${cur.x.toFixed(1)} м`;
+      document.getElementById('linCurV').textContent = `${cur.v.toFixed(1)} м/с`;
+      document.getElementById('linCurA').textContent = `${lin.a.toFixed(1)} м/с²`;
+      document.getElementById('linCurDisp').textContent = `${cur.disp.toFixed(1)} м`;
+      document.getElementById('linCurPath').textContent = `${cur.path.toFixed(1)} м`;
+    },
+
+    onLinearParamChange(param, val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+
+      if (param === 'x0') {
+        this.linear.x0 = num;
+        document.getElementById('sliderLinX0').value = num;
+        document.getElementById('numLinX0').value = num;
+        document.getElementById('labelLinX0Val').textContent = `${num.toFixed(1)} м`;
+      } else if (param === 'v0') {
+        this.linear.v0 = num;
+        document.getElementById('sliderLinV0').value = num;
+        document.getElementById('numLinV0').value = num;
+        document.getElementById('labelLinV0Val').textContent = `${num.toFixed(1)} м/с`;
+      } else if (param === 'a') {
+        this.linear.a = num;
+        document.getElementById('sliderLinA').value = num;
+        document.getElementById('numLinA').value = num;
+        document.getElementById('labelLinAVal').textContent = `${num.toFixed(1)} м/с²`;
+      } else if (param === 'maxT') {
+        this.linear.maxT = num;
+        document.getElementById('sliderLinMaxT').value = num;
+        document.getElementById('numLinMaxT').value = num;
+        document.getElementById('labelLinMaxTVal').textContent = `${num.toFixed(1)} с`;
+      }
+
+      this.resetLinear();
+    },
+
+    setLinearPreset(preset) {
+      if (preset === 'uniform') {
+        this.onLinearParamChange('x0', 0);
+        this.onLinearParamChange('v0', 10);
+        this.onLinearParamChange('a', 0);
+      } else if (preset === 'accel') {
+        this.onLinearParamChange('x0', 0);
+        this.onLinearParamChange('v0', 2);
+        this.onLinearParamChange('a', 3);
+      } else if (preset === 'brake') {
+        this.onLinearParamChange('x0', -20);
+        this.onLinearParamChange('v0', 15);
+        this.onLinearParamChange('a', -2.5);
+      }
+    },
+
+    togglePlayLinear() {
+      this.linear.isPlaying = !this.linear.isPlaying;
+      document.getElementById('btnPlayPauseLinear').innerHTML =
+        this.linear.isPlaying ? '⏸ Пауза' : '▶ Запуск';
+      this.linear.lastTimestamp = null;
+    },
+
+    stepForwardLinear() {
+      this.linear.isPlaying = false;
+      document.getElementById('btnPlayPauseLinear').innerHTML = '▶ Запуск';
+      this.linear.t = Math.min(this.linear.t + 0.1, this.linear.maxT);
+      this.updateLinearStats();
+      this.drawLinearFrame();
+    },
+
+    resetLinear() {
+      this.linear.isPlaying = false;
+      this.linear.t = 0;
+      this.linear.lastTimestamp = null;
+      document.getElementById('btnPlayPauseLinear').innerHTML = '▶ Запуск';
+      this.updateLinearStats();
+      this.drawLinearFrame();
+    },
+
+    drawLinearFrame() {
+      const canvas = document.getElementById('linearCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.clientWidth * window.devicePixelRatio || 600;
+      const h = canvas.height = canvas.clientHeight * window.devicePixelRatio || 240;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const trackY = h / 2;
+      const minX = -60, maxX = 60;
+
+      const toScreenX = (x) => 50 * window.devicePixelRatio + ((x - minX) / (maxX - minX)) * (w - 100 * window.devicePixelRatio);
+
+      // 1. Дорожка
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(20 * window.devicePixelRatio, trackY - 30 * window.devicePixelRatio, w - 40 * window.devicePixelRatio, 60 * window.devicePixelRatio);
+
+      // Ось X
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2 * window.devicePixelRatio;
+      ctx.beginPath();
+      ctx.moveTo(30 * window.devicePixelRatio, trackY);
+      ctx.lineTo(w - 30 * window.devicePixelRatio, trackY);
+      ctx.stroke();
+
+      // Стрелка оси
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.moveTo(w - 30 * window.devicePixelRatio, trackY - 6 * window.devicePixelRatio);
+      ctx.lineTo(w - 15 * window.devicePixelRatio, trackY);
+      ctx.lineTo(w - 30 * window.devicePixelRatio, trackY + 6 * window.devicePixelRatio);
+      ctx.fill();
+
+      // Деления шкалы
+      for (let x = -50; x <= 50; x += 10) {
+        const sx = toScreenX(x);
+        ctx.strokeStyle = x === 0 ? '#dc2626' : '#64748b';
+        ctx.lineWidth = x === 0 ? 2 * window.devicePixelRatio : 1 * window.devicePixelRatio;
+        ctx.beginPath();
+        ctx.moveTo(sx, trackY - 8 * window.devicePixelRatio);
+        ctx.lineTo(sx, trackY + 8 * window.devicePixelRatio);
+        ctx.stroke();
+
+        ctx.fillStyle = x === 0 ? '#dc2626' : '#475569';
+        ctx.font = `bold ${10 * window.devicePixelRatio}px Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(`${x}`, sx, trackY + 22 * window.devicePixelRatio);
+      }
+
+      // 2. Тело (машинка / тележка)
+      const cur = this.calcLinearAtTime(this.linear.t, this.linear.x0, this.linear.v0, this.linear.a);
+      const cartX = toScreenX(cur.x);
+      const cartW = 34 * window.devicePixelRatio;
+      const cartH = 20 * window.devicePixelRatio;
+
+      // Корпус
+      ctx.fillStyle = '#3b82f6';
+      ctx.fillRect(cartX - cartW/2, trackY - cartH - 4 * window.devicePixelRatio, cartW, cartH);
+      ctx.strokeStyle = '#1d4ed8';
+      ctx.strokeRect(cartX - cartW/2, trackY - cartH - 4 * window.devicePixelRatio, cartW, cartH);
+
+      // Колёса
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(cartX - cartW/3, trackY - 2 * window.devicePixelRatio, 4 * window.devicePixelRatio, 0, Math.PI * 2);
+      ctx.arc(cartX + cartW/3, trackY - 2 * window.devicePixelRatio, 4 * window.devicePixelRatio, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Вектор скорости v
+      if (Math.abs(cur.v) > 0.5) {
+        const arrowLen = cur.v * 2 * window.devicePixelRatio;
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 2.5 * window.devicePixelRatio;
+        ctx.beginPath();
+        ctx.moveTo(cartX, trackY - cartH - 10 * window.devicePixelRatio);
+        ctx.lineTo(cartX + arrowLen, trackY - cartH - 10 * window.devicePixelRatio);
+        ctx.stroke();
+
+        ctx.fillStyle = '#10b981';
+        ctx.beginPath();
+        const headDir = cur.v > 0 ? 1 : -1;
+        ctx.moveTo(cartX + arrowLen, trackY - cartH - 10 * window.devicePixelRatio);
+        ctx.lineTo(cartX + arrowLen - headDir * 5 * window.devicePixelRatio, trackY - cartH - 14 * window.devicePixelRatio);
+        ctx.lineTo(cartX + arrowLen - headDir * 5 * window.devicePixelRatio, trackY - cartH - 6 * window.devicePixelRatio);
+        ctx.fill();
+      }
+    },
+
+    /* ========================================================================
+       4. СРАВНИТЕЛЬНЫЙ ЭКСПЕРИМЕНТ (УГЛЫ)
+    ======================================================================== */
+    renderAngleComparison() {
+      const canvas = document.getElementById('compareCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.clientWidth * window.devicePixelRatio || 600;
+      const h = canvas.height = canvas.clientHeight * window.devicePixelRatio || 340;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const angles = [15, 30, 45, 60, 75];
+      const colors = ['#ec4899', '#3b82f6', '#10b981', '#8b5cf6', '#f59e0b'];
+      const v0 = 20, h0 = 0, g = 9.81;
+
+      // Расчёт максимальной дальности (при 45 градусах L = v0^2 / g)
+      const maxL = (v0 * v0) / g;
+      const maxH = (v0 * v0) / (2 * g);
+
+      const padLeft = 45 * window.devicePixelRatio;
+      const padBottom = 35 * window.devicePixelRatio;
+      const padTop = 25 * window.devicePixelRatio;
+      const padRight = 30 * window.devicePixelRatio;
+
+      const toScreenX = (x) => padLeft + (x / (maxL * 1.1)) * (w - padLeft - padRight);
+      const toScreenY = (y) => padTop + (h - padTop - padBottom) - (y / (maxH * 1.2)) * (h - padTop - padBottom);
+
+      // Линия земли
+      ctx.strokeStyle = '#15803d';
+      ctx.lineWidth = 2 * window.devicePixelRatio;
+      ctx.beginPath();
+      ctx.moveTo(0, h - padBottom);
+      ctx.lineTo(w, h - padBottom);
+      ctx.stroke();
+
+      const tbody = document.getElementById('compareTableBody');
+      const rows = [];
+
+      angles.forEach((ang, idx) => {
+        const calc = this.calcProjectileTheoretical(v0, ang, h0, g);
+        const col = colors[idx];
+
+        // Отрисовка траектории
+        ctx.strokeStyle = col;
+        ctx.lineWidth = ang === 45 ? 3.5 * window.devicePixelRatio : 2 * window.devicePixelRatio;
+        ctx.beginPath();
+        const nSteps = 80;
+        for (let i = 0; i <= nSteps; i++) {
+          const tSample = (i / nSteps) * calc.T;
+          const pt = this.calcProjectileAtTime(tSample, v0, ang, h0, g);
+          const sx = toScreenX(pt.x);
+          const sy = toScreenY(pt.y);
+          if (i === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+
+        const isMax = ang === 45;
+        rows.push(`
+          <tr style="${isMax ? 'background: rgba(16, 185, 129, 0.1); font-weight: 700;' : ''}">
+            <td style="padding: 8px 10px;"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${col};margin-right:6px;"></span></td>
+            <td style="padding: 8px 10px;">${ang}°</td>
+            <td style="padding: 8px 10px;">${calc.T.toFixed(2)} с</td>
+            <td style="padding: 8px 10px;">${calc.Hmax.toFixed(1)} м</td>
+            <td style="padding: 8px 10px; color: ${isMax ? '#059669' : 'inherit'};">${calc.L.toFixed(1)} м ${isMax ? '⭐ (Макс)' : ''}</td>
+          </tr>
+        `);
+      });
+
+      tbody.innerHTML = rows.join('');
+    },
+
+    /* ========================================================================
+       5. КИНЕМАТИЧЕСКИЕ ГРАФИКИ
+    ======================================================================== */
+    drawCharts() {
+      const p = this.projectile;
+      const calc = this.calcProjectileTheoretical(p.v0, p.angle, p.h0, p.g);
+      if (calc.T <= 0) return;
+
+      this.plotSingleChart('chartY', (t) => this.calcProjectileAtTime(t, p.v0, p.angle, p.h0, p.g).y, calc.T, 't (с)', 'y (м)', '#9C00AE');
+      this.plotSingleChart('chartX', (t) => this.calcProjectileAtTime(t, p.v0, p.angle, p.h0, p.g).x, calc.T, 't (с)', 'x (м)', '#2563eb');
+      this.plotSingleChart('chartVy', (t) => this.calcProjectileAtTime(t, p.v0, p.angle, p.h0, p.g).vy, calc.T, 't (с)', 'vy (м/с)', '#e11d48');
+      this.plotSingleChart('chartV', (t) => this.calcProjectileAtTime(t, p.v0, p.angle, p.h0, p.g).v, calc.T, 't (с)', 'v (м/с)', '#10b981');
+    },
+
+    plotSingleChart(canvasId, fn, maxT, xLabel, yLabel, color) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.clientWidth * window.devicePixelRatio || 300;
+      const h = canvas.height = canvas.clientHeight * window.devicePixelRatio || 180;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Выборка значений для нахождения min/max Y
+      const samples = 60;
+      const yVals = [];
+      for (let i = 0; i <= samples; i++) {
+        const t = (i / samples) * maxT;
+        yVals.push(fn(t));
+      }
+
+      let minY = Math.min(...yVals, 0);
+      let maxY = Math.max(...yVals, 1);
+      if (maxY === minY) maxY += 1;
+
+      const padL = 38 * window.devicePixelRatio;
+      const padR = 20 * window.devicePixelRatio;
+      const padT = 15 * window.devicePixelRatio;
+      const padB = 25 * window.devicePixelRatio;
+
+      const toSX = (t) => padL + (t / maxT) * (w - padL - padR);
+      const toSY = (y) => padT + (h - padT - padB) - ((y - minY) / (maxY - minY)) * (h - padT - padB);
+
+      // Сетка и оси
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1 * window.devicePixelRatio;
+
+      // Нулевая линия Y = 0
+      if (minY <= 0 && maxY >= 0) {
+        const zeroY = toSY(0);
+        ctx.strokeStyle = '#94a3b8';
+        ctx.beginPath();
+        ctx.moveTo(padL, zeroY);
+        ctx.lineTo(w - padR, zeroY);
+        ctx.stroke();
+      }
+
+      // Кривая
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.5 * window.devicePixelRatio;
+      ctx.beginPath();
+      for (let i = 0; i <= samples; i++) {
+        const t = (i / samples) * maxT;
+        const sx = toSX(t);
+        const sy = toSY(yVals[i]);
+        if (i === 0) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+
+      // Подписи
+      ctx.fillStyle = '#64748b';
+      ctx.font = `${9 * window.devicePixelRatio}px Inter, sans-serif`;
+      ctx.textAlign = 'right';
+      ctx.fillText(maxY.toFixed(1), padL - 4 * window.devicePixelRatio, padT + 10 * window.devicePixelRatio);
+      ctx.fillText(minY.toFixed(1), padL - 4 * window.devicePixelRatio, h - padB);
+
+      ctx.textAlign = 'center';
+      ctx.fillText(`${maxT.toFixed(1)}с`, w - padR, h - 8 * window.devicePixelRatio);
+    },
+
+    /* ========================================================================
+       6. ТРЕНАЖЁР ЗАДАЧ
+    ======================================================================== */
+    generateProblem() {
+      const diff = document.getElementById('trainerDifficulty').value;
+      const type = Math.floor(Math.random() * 6) + 1; // 6 основных типов задач
+
+      let prob = {};
+      const g = 10; // Для удобства школьных расчётов берем 10 м/с²
+
+      if (type === 1) {
+        // Время полёта: бросок под 30° или 45°
+        const v0 = diff === 'easy' ? 20 : 30;
+        const ang = 30; // sin(30) = 0.5
+        const ans = (2 * v0 * 0.5) / g; // T = 2 * v0y / g
+        prob.text = `Тело брошено с поверхности земли под углом 30° к горизонту с начальной скоростью ${v0} м/с. Приняв g = 10 м/с², найдите полное время полёта.`;
+        prob.answer = ans;
+        prob.unit = "с";
+        prob.sol = `v₀y = v₀·sin(30°) = ${v0}·0.5 = ${v0 * 0.5} м/с.<br>T = 2·v₀y / g = (2 · ${v0 * 0.5}) / 10 = ${ans.toFixed(2)} с.`;
+      } else if (type === 2) {
+        // Максимальная высота при вертикальном броске
+        const v0 = diff === 'easy' ? 10 : 20;
+        const ans = (v0 * v0) / (2 * g);
+        prob.text = `Камень брошен вертикально вверх со скоростью ${v0} м/с. Какова максимальная высота подъёма (g = 10 м/с²)?`;
+        prob.answer = ans;
+        prob.unit = "м";
+        prob.sol = `H_max = v₀² / (2g) = ${v0}² / 20 = ${ans.toFixed(1)} м.`;
+      } else if (type === 3) {
+        // Дальность горизонтального броска
+        const h0 = 20; // T = sqrt(2*20/10) = 2 с
+        const v0 = diff === 'easy' ? 15 : 25;
+        const ans = v0 * 2;
+        prob.text = `Тело брошено горизонтально с высоты 20 м со скоростью ${v0} м/с. Найдите дальность полёта L (g = 10 м/с²).`;
+        prob.answer = ans;
+        prob.unit = "м";
+        prob.sol = `Время падения: T = √(2h / g) = √(40 / 10) = 2 с.<br>Дальность: L = v₀ · T = ${v0} · 2 = ${ans.toFixed(1)} м.`;
+      } else if (type === 4) {
+        // Путь при равномерном движении
+        const v = diff === 'easy' ? 12 : 18;
+        const t = 5;
+        const ans = v * t;
+        prob.text = `Автомобиль движется прямолинейно и равномерно со скоростью ${v} м/с в течение 5 с. Какой путь он прошёл?`;
+        prob.answer = ans;
+        prob.unit = "м";
+        prob.sol = `s = v · t = ${v} · 5 = ${ans} м.`;
+      } else if (type === 5) {
+        // Скорость при равноускоренном движении
+        const v0 = 5;
+        const a = 3;
+        const t = 4;
+        const ans = v0 + a * t;
+        prob.text = `Тело движется с начальной скоростью 5 м/с и постоянным ускорением 3 м/с². Чему равна скорость через 4 с?`;
+        prob.answer = ans;
+        prob.unit = "м/с";
+        prob.sol = `v = v₀ + a·t = 5 + 3·4 = 17 м/с.`;
+      } else {
+        // Горизонтальная составляющая скорости
+        const v0 = 20;
+        const ang = 60; // cos(60) = 0.5
+        const ans = v0 * 0.5;
+        prob.text = `Снаряд выпущен со скоростью 20 м/с под углом 60° к горизонту. Найдите горизонтальную составляющую скорости vx.`;
+        prob.answer = ans;
+        prob.unit = "м/с";
+        prob.sol = `vx = v₀ · cos(60°) = 20 · 0.5 = 10 м/с.`;
+      }
+
+      this.trainer.currentProblem = prob;
+      document.getElementById('trainerQuestionText').innerHTML = prob.text;
+      document.getElementById('trainerUnitLabel').textContent = prob.unit;
+      document.getElementById('trainerUserAnswer').value = '';
+      const fb = document.getElementById('trainerFeedbackBox');
+      fb.className = 'quiz-feedback';
+      fb.style.display = 'none';
+    },
+
+    checkAnswer() {
+      const prob = this.trainer.currentProblem;
+      if (!prob) return;
+
+      const userVal = parseFloat(document.getElementById('trainerUserAnswer').value);
+      if (isNaN(userVal)) {
+        alert('Пожалуйста, введите числовой ответ.');
+        return;
+      }
+
+      // Допустимая погрешность ±3% или ±0.15
+      const diff = Math.abs(userVal - prob.answer);
+      const isCorrect = diff <= Math.max(0.15, prob.answer * 0.03);
+
+      this.trainer.solved++;
+      if (isCorrect) this.trainer.correct++;
+
+      document.getElementById('trainerSolvedCount').textContent = this.trainer.solved;
+      document.getElementById('trainerCorrectCount').textContent = this.trainer.correct;
+      const acc = Math.round((this.trainer.correct / this.trainer.solved) * 100);
+      document.getElementById('trainerAccuracy').textContent = `${acc}%`;
+
+      const fb = document.getElementById('trainerFeedbackBox');
+      fb.style.display = 'block';
+      fb.className = `quiz-feedback ${isCorrect ? 'success' : 'error'}`;
+      fb.innerHTML = `
+        <strong>${isCorrect ? '✅ Правильно!' : '❌ Неверно.'}</strong>
+        Точный ответ: <strong>${prob.answer.toFixed(2)} ${prob.unit}</strong>.<br>
+        <em>Решение:</em> ${prob.sol}
+      `;
+    },
+
+    /* ========================================================================
+       7. СЕРВИСНЫЕ ВОЗМОЖНОСТИ
+    ======================================================================== */
+    copySummary() {
+      const p = this.projectile;
+      const calc = this.calcProjectileTheoretical(p.v0, p.angle, p.h0, p.g);
+      const text = `Ұстаз Лаб — Симулятор движения (Кинематика)
+Параметры броска: v0 = ${p.v0} м/с, Угол = ${p.angle}°, h0 = ${p.h0} м, g = ${p.g} м/с²
+Результаты полёта:
+- Полное время полёта: ${calc.T.toFixed(2)} с
+- Дальность полёта: ${calc.L.toFixed(1)} м
+- Максимальная высота: ${calc.Hmax.toFixed(1)} м
+- Время подъёма: ${calc.tRise.toFixed(2)} с
+- Горизонтальная скорость: ${calc.v0x.toFixed(1)} м/с`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Сводка расчёта скопирована в буфер обмена!');
+      }).catch(() => {
+        prompt('Скопируйте вручную:', text);
+      });
+    },
+
+    exportPNG() {
+      const canvasId = this.activeTab === 'linear' ? 'linearCanvas' :
+                       this.activeTab === 'compare' ? 'compareCanvas' : 'projectileCanvas';
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+
+      const link = document.createElement('a');
+      link.download = `motion_${this.activeTab}_${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    },
+
+    saveSettings() {
+      try {
+        const payload = {
+          lang: this.lang,
+          v0: this.projectile.v0,
+          angle: this.projectile.angle,
+          h0: this.projectile.h0,
+          g: this.projectile.g
+        };
+        localStorage.setItem('ustazlab_motion_simulator_v1', JSON.stringify(payload));
+      } catch (e) {}
+    },
+
+    loadSettings() {
+      try {
+        const saved = localStorage.getItem('ustazlab_motion_simulator_v1');
+        if (!saved) return;
+        const d = JSON.parse(saved);
+        if (d.lang) this.lang = d.lang;
+        if (d.v0) this.projectile.v0 = d.v0;
+        if (d.angle !== undefined) this.projectile.angle = d.angle;
+        if (d.h0 !== undefined) this.projectile.h0 = d.h0;
+        if (d.g) this.projectile.g = d.g;
+      } catch (e) {}
+    }
+  };
+
+  window.addEventListener('DOMContentLoaded', () => {
+    motionApp.init();
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="lvlUpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C00AE" />
+      <stop offset="62%" stop-color="#6300CA" />
+      <stop offset="100%" stop-color="#1300F6" />
+    </linearGradient>
+  </defs>
+  <!-- Squircle Background -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lvlUpGrad)" />
+  <!-- Math Document Sheet with Operations -->
+  <g fill="#ffffff" transform="translate(14, 10)">
+    <!-- Paper Sheet -->
+    <path d="M 4 2 L 24 2 C 26 2 28 4 28 6 L 28 38 C 28 40 26 42 24 42 L 4 42 C 2 42 0 40 0 38 L 0 6 C 0 4 2 2 4 2 Z" fill="#ffffff" opacity="0.95" />
+    <!-- Lines / Math symbols on sheet -->
+    <!-- Plus -->
+    <path d="M 9 9 L 13 9 M 11 7 L 11 11" stroke="#6300CA" stroke-width="2" stroke-linecap="round" />
+    <!-- Minus -->
+    <path d="M 19 9 L 23 9" stroke="#6300CA" stroke-width="2" stroke-linecap="round" />
+    <!-- Multiply -->
+    <path d="M 9 19 L 13 23 M 13 19 L 9 23" stroke="#6300CA" stroke-width="2" stroke-linecap="round" />
+    <!-- Equals / Divide -->
+    <path d="M 19 19 L 23 19 M 19 23 L 23 23" stroke="#6300CA" stroke-width="2" stroke-linecap="round" />
+    <!-- Fraction or equation bar -->
+    <path d="M 5 31 L 23 31" stroke="#9C00AE" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="8" cy="36" r="1.5" fill="#9C00AE" />
+    <circle cx="14" cy="36" r="1.5" fill="#9C00AE" />
+    <circle cx="20" cy="36" r="1.5" fill="#9C00AE" />
+  </g>
+</svg>

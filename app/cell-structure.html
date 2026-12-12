@@ -1,0 +1,3799 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Строение клетки онлайн — Интерактивная цитологическая лаборатория | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивное учебное приложение по цитологии для 5-11 классов: растительная и животная клетки, органоиды, сравнение, конструктор клетки, анимации процессов, тренажёр и викторина.">
+  <link rel="canonical" href="https://ustazlab.kz/app/cell-structure.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Строение клетки онлайн — Интерактивная цитологическая лаборатория | Ұстаз Лаб">
+  <meta property="og:description" content="Интерактивное учебное приложение по цитологии для 5-11 классов: растительная и животная клетки, органоиды, сравнение, конструктор клетки, анимации процессов, тренажёр и викторина.">
+  <meta property="og:url" content="https://ustazlab.kz/app/cell-structure.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_cell-structure.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Строение клетки онлайн — Интерактивная цитологическая лаборатория | Ұстаз Лаб">
+  <meta name="twitter:description" content="Интерактивное учебное приложение по цитологии для 5-11 классов: растительная и животная клетки, органоиды, сравнение, конструктор клетки, анимации процессов, тренажёр и викторина.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_cell-structure.jpg">
+    <link rel="icon" type="image/svg+xml" href="images/fav-cell-structure.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --primary-light: #ccfbf1;
+      --secondary: #6366f1;
+      --secondary-light: #e0e7ff;
+      --accent: #f59e0b;
+      --accent-light: #fef3c7;
+      --danger: #ef4444;
+      --danger-light: #fee2e2;
+      --success: #10b981;
+      --success-light: #d1fae5;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 25px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #134e4a 0%, #0f766e 50%, #0d9488 100%);
+      color: white;
+      padding: 1.15rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .badge {
+      background: linear-gradient(135deg, #10b981, #6366f1);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .header-title h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+    .header-title p {
+      font-size: 0.85rem;
+      color: #99f6e4;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .lang-switcher {
+      display: flex;
+      background: rgba(255,255,255,0.15);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      backdrop-filter: blur(8px);
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #ccfbf1;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: white;
+      color: #134e4a;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+
+    /* Sub-header banner */
+    .cell-type-bar {
+      background: #042f2e;
+      color: #ccfbf1;
+      padding: 0.55rem 1rem;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .cell-type-btn {
+      background: transparent;
+      border: 1px solid rgba(204, 251, 241, 0.4);
+      color: #ccfbf1;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+    .cell-type-btn.active {
+      background: #14b8a6;
+      color: white;
+      border-color: #14b8a6;
+      box-shadow: 0 0 10px rgba(20, 184, 166, 0.5);
+    }
+
+    /* Tabs Navigation */
+    .tabs-nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 68px;
+      z-index: 40;
+    }
+    .tabs-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 1rem;
+    }
+    .tabs-container::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 0.85rem 1.15rem;
+      border: none;
+      background: transparent;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      color: var(--primary);
+      background: #f0fdfa;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: #ccfbf1;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1rem;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Layout Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.25rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #134e4a;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: white; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f1f5f9; border-color: var(--border-hover); }
+    .btn-secondary { background: var(--secondary); color: white; }
+    .btn-secondary:hover { background: #4f46e5; }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-danger:hover { background: #dc2626; }
+    .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.8rem; }
+
+    /* Interactive Cell SVG Viewer */
+    .cell-viewer-container {
+      position: relative;
+      background: radial-gradient(circle at center, #f0fdfa 0%, #e2e8f0 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .viewer-toolbar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .viewer-toolbar > * { pointer-events: auto; }
+    .tool-pill {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      padding: 0.35rem 0.75rem;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .cell-svg-wrap {
+      flex: 1;
+      width: 100%;
+      height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      user-select: none;
+    }
+    .cell-svg-wrap:active { cursor: grabbing; }
+
+    .cell-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 0.15s ease-out;
+    }
+
+    /* SVG Interactive Organelle Styles */
+    .organelle-interactive {
+      cursor: pointer;
+      transition: filter 0.2s, stroke-width 0.2s, opacity 0.2s;
+    }
+    .organelle-interactive:hover {
+      filter: drop-shadow(0 0 6px #0d9488);
+      opacity: 0.95;
+    }
+    .organelle-interactive.selected {
+      filter: drop-shadow(0 0 10px #f59e0b) brightness(1.15) !important;
+      stroke: #f59e0b !important;
+      stroke-width: 3.5px !important;
+    }
+
+    /* Organelle Details Panel */
+    .details-panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .details-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+    .details-title h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #134e4a;
+    }
+    .details-title .sub-names {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+    .organelle-tags {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .tag-plant { background: #d1fae5; color: #065f46; }
+    .tag-animal { background: #fee2e2; color: #991b1b; }
+    .tag-both { background: #e0e7ff; color: #3730a3; }
+    .tag-energy { background: #fef3c7; color: #92400e; }
+    .tag-synthesis { background: #f3e8ff; color: #6b21a8; }
+
+    .details-body {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #334155;
+    }
+    .details-section {
+      margin-top: 0.6rem;
+    }
+    .details-section h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+    .fact-box {
+      background: #f0fdfa;
+      border-left: 4px solid #0d9488;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.88rem;
+      color: #134e4a;
+    }
+
+    /* Library Tab */
+    .library-controls {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 0.6rem 0.85rem 0.6rem 2.2rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+    .filter-chips {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .chip {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active { background: #0d9488; color: white; border-color: #0d9488; }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+    .lib-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .lib-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+      border-color: #99f6e4;
+    }
+    .lib-card-top {
+      display: flex;
+      gap: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+    .lib-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background: #f0fdfa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      border: 1px solid #ccfbf1;
+    }
+    .lib-card-title h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #134e4a;
+    }
+    .lib-card-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .lib-card-desc {
+      font-size: 0.88rem;
+      color: #334155;
+      line-height: 1.45;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Comparison Tab */
+    .compare-side-by-side {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .compare-cell-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      text-align: center;
+    }
+    .compare-cell-box h3 {
+      font-size: 1.15rem;
+      color: #134e4a;
+      margin-bottom: 0.5rem;
+    }
+
+    .diff-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 1.5rem;
+    }
+    .diff-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    .diff-table th, .diff-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .diff-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+    }
+    .diff-table tr:hover { background: #f1f5f9; }
+
+    /* Find differences game */
+    .spot-diff-game {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-top: 1rem;
+    }
+    .spot-diff-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    .diff-targets-list {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+    .diff-badge {
+      background: white;
+      border: 1px solid #93c5fd;
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .diff-badge.found {
+      background: #10b981;
+      color: white;
+      border-color: #10b981;
+    }
+
+    /* Builder / Constructor Tab */
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.25rem;
+    }
+    .builder-palette {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+    .palette-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .palette-item:hover {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+      transform: translateX(3px);
+    }
+    .builder-canvas-wrap {
+      background: #ffffff;
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--radius);
+      position: relative;
+      height: 560px;
+      overflow: hidden;
+    }
+    .builder-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .builder-feedback {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      display: none;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .builder-feedback.show { display: block; }
+    .builder-feedback.success { background: #d1fae5; border: 1px solid #a7f3d0; color: #065f46; }
+    .builder-feedback.warning { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; }
+
+    /* Animated Cellular Processes Tab */
+    .process-selector {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .process-canvas-container {
+      background: #0f172a;
+      border-radius: var(--radius);
+      padding: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .process-canvas {
+      width: 100%;
+      height: 380px;
+      display: block;
+      background: #090d16;
+      border-radius: var(--radius-sm);
+    }
+    .process-controls-bar {
+      margin-top: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .process-explanation {
+      background: rgba(255,255,255,0.08);
+      color: #e2e8f0;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-top: 0.75rem;
+    }
+
+    /* Dysfunction Simulator («Что произойдёт, если...?») */
+    .dysfunction-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .dysfunction-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .dysfunction-card:hover, .dysfunction-card.active {
+      background: #f0fdfa;
+      border-color: #0d9488;
+      box-shadow: var(--shadow);
+    }
+    .dysfunction-result-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    /* Trainer & Quiz */
+    .quiz-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .quiz-q-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .quiz-q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .quiz-opt-btn {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    .quiz-opt-btn.correct {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .quiz-opt-btn.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+    .quiz-feedback {
+      margin-top: 0.75rem;
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.success { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+    .quiz-feedback.error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+    /* Footer */
+    footer {
+      background: white;
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1rem;
+      margin-top: auto;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      header, .tabs-nav, .viewer-toolbar, .process-controls-bar, .no-print, footer {
+        display: none !important;
+      }
+      body { background: white; color: black; }
+      main { max-width: 100%; padding: 0; }
+      .tab-pane { display: block !important; page-break-after: always; }
+      .card { border: 1px solid #ccc; box-shadow: none; break-inside: avoid; }
+      .cell-viewer-container { min-height: 350px; background: white !important; }
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .builder-layout { grid-template-columns: 1fr; }
+      .compare-side-by-side { grid-template-columns: 1fr; }
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container,
+      .app-footer > div {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo-area">
+        <span class="badge">Ұстаз Лаб</span>
+        <div class="header-title">
+          <h1 data-i18n="appTitle">Строение клетки</h1>
+          <p data-i18n="appSubtitle">Интерактивная биологическая лаборатория по цитологии для 5–11 классов</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm no-print" id="btnExportCellPng" title="Экспорт схемы в PNG">
+          📷 <span data-i18n="exportPng">Экспорт PNG</span>
+        </button>
+        <button class="btn btn-outline btn-sm no-print" id="btnPrintA4" title="Печать учебного листа A4">
+          🖨️ <span data-i18n="printA4">Печать листа A4</span>
+        </button>
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kz">KZ</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cell Type Selector Quick Bar -->
+  <div class="cell-type-bar">
+    <span style="font-weight: 600;" data-i18n="selectModelLabel">Исследуемая модель клетки:</span>
+    <button class="cell-type-btn active" id="btnSelectPlant" data-cell="plant">
+      🌿 <span data-i18n="plantCell">Растительная клетка</span>
+    </button>
+    <button class="cell-type-btn" id="btnSelectAnimal" data-cell="animal">
+      🐾 <span data-i18n="animalCell">Животная клетка</span>
+    </button>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs-nav no-print">
+    <div class="tabs-container">
+      <button class="tab-btn active" data-tab="explore">
+        🔬 <span data-i18n="tabExplore">Исследование клетки</span>
+      </button>
+      <button class="tab-btn" data-tab="library">
+        📖 <span data-i18n="tabLibrary">Органоиды</span>
+      </button>
+      <button class="tab-btn" data-tab="compare">
+        ⚖️ <span data-i18n="tabCompare">Сравнение клеток</span>
+      </button>
+      <button class="tab-btn" data-tab="builder">
+        🧩 <span data-i18n="tabBuilder">Конструктор клетки</span>
+      </button>
+      <button class="tab-btn" data-tab="processes">
+        ⚡ <span data-i18n="tabProcesses">Процессы в клетке</span>
+      </button>
+      <button class="tab-btn" data-tab="dysfunction">
+        ❓ <span data-i18n="tabDysfunction">Что произойдёт, если...?</span>
+      </button>
+      <button class="tab-btn" data-tab="trainer">
+        🎯 <span data-i18n="tabTrainer">Тренажёр</span>
+      </button>
+      <button class="tab-btn" data-tab="quiz">
+        🏆 <span data-i18n="tabQuiz">Викторина</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- TAB 1: EXPLORE CELL -->
+    <div id="tab-explore" class="tab-pane active">
+      <div class="grid-2">
+        <!-- Interactive SVG Viewer -->
+        <div>
+          <div class="cell-viewer-container" id="cellViewerBox">
+            <div class="viewer-toolbar">
+              <div class="tool-pill">
+                <span style="font-size: 0.82rem; font-weight: 700; color: #134e4a;" id="viewerCellTitle">Растительная клетка</span>
+              </div>
+              <div class="tool-pill">
+                <button class="btn btn-sm btn-outline" id="btnZoomIn" title="Увеличить">➕</button>
+                <button class="btn btn-sm btn-outline" id="btnZoomOut" title="Уменьшить">➖</button>
+                <button class="btn btn-sm btn-outline" id="btnZoomReset" title="Сброс масштаба">↺</button>
+              </div>
+            </div>
+
+            <div class="cell-svg-wrap" id="cellSvgWrap">
+              <!-- Dynamic Plant / Animal SVG rendered here -->
+              <svg id="mainCellSvg" class="cell-svg" viewBox="0 0 800 600"></svg>
+            </div>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem; text-align: center;" data-i18n="exploreHint">
+            💡 Нажимайте на органоиды на схеме, чтобы изучить их функции, строение и биологические факты.
+          </div>
+        </div>
+
+        <!-- Organelle Info Panel -->
+        <div>
+          <div class="details-panel" id="organelleDetailsPanel">
+            <div class="details-header">
+              <div class="details-title">
+                <h3 id="detName">Ядро</h3>
+                <div class="sub-names" id="detSubNames">Ядро (KZ) • Nucleus (EN)</div>
+              </div>
+              <div class="organelle-tags" id="detTags">
+                <span class="tag tag-both">Обе клетки</span>
+              </div>
+            </div>
+
+            <div class="details-body">
+              <div class="details-section">
+                <h4 data-i18n="functionHeader">Основная функция:</h4>
+                <p id="detFunction">Хранение, защита и воспроизведение генетической информации (ДНК), управление всеми процессами жизнедеятельности и деления клетки.</p>
+              </div>
+
+              <div class="details-section">
+                <h4 data-i18n="structureHeader">Особенности строения:</h4>
+                <p id="detStructure">Окружено двойной мембраной с ядерными порами, внутри находится кариоплазма, хроматин и одно или несколько ядрышек.</p>
+              </div>
+
+              <div class="details-section">
+                <h4 data-i18n="locationHeader">Расположение:</h4>
+                <p id="detLocation">Обычно расположено в центральной или пристеночной части цитоплазмы.</p>
+              </div>
+
+              <div class="fact-box" id="detFactBox">
+                <strong>🧬 Интересный факт:</strong> <span id="detFact">Если полностью удалить ядро из эукариотической клетки, она сможет жить лишь ограниченное время, так как прекратится синтез новых матричных РНК.</span>
+              </div>
+
+              <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem;">
+                <button class="btn btn-sm btn-outline" id="btnCopyOrganelleInfo">📋 <span data-i18n="copyInfo">Копировать описание</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: ORGANELLES LIBRARY -->
+    <div id="tab-library" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>📖 <span data-i18n="libTitle">Энциклопедия органоидов клетки</span></span>
+          <span style="font-size: 0.85rem; color: var(--text-muted);" id="libCountBadge">Всего: 16 структур</span>
+        </div>
+
+        <div class="library-controls">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="libSearchInput" placeholder="Поиск по названию (RU / KZ / EN)..." data-i18n-placeholder="searchPlaceholder">
+          </div>
+          <div class="filter-chips">
+            <button class="chip active" data-filter="all" data-i18n="filterAll">Все структуры</button>
+            <button class="chip" data-filter="plant" data-i18n="filterPlant">Только растения</button>
+            <button class="chip" data-filter="animal" data-i18n="filterAnimal">Только животные</button>
+            <button class="chip" data-filter="both" data-i18n="filterBoth">Общие структуры</button>
+            <button class="chip" data-filter="energy" data-i18n="filterEnergy">Энергетика</button>
+            <button class="chip" data-filter="synthesis" data-i18n="filterSynthesis">Синтез веществ</button>
+            <button class="chip" data-filter="transport" data-i18n="filterTransport">Хранение и транспорт</button>
+          </div>
+        </div>
+
+        <div class="library-grid" id="libGrid">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: CELL COMPARISON -->
+    <div id="tab-compare" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>⚖️ <span data-i18n="compareTitle">Сравнительный анализ растительной и животной клеток</span></span>
+        </div>
+
+        <div class="compare-side-by-side">
+          <div class="compare-cell-box">
+            <h3>🌿 <span data-i18n="plantCell">Растительная клетка</span></h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;" data-i18n="plantDesc">
+              Характеризуется жесткой клеточной стенкой из целлюлозы, пластидами (хлоропластами в зеленых тканях) и крупной центральной вакуолью с клеточным соком.
+            </p>
+            <svg id="comparePlantSvg" viewBox="0 0 400 300" style="width:100%; height:200px;"></svg>
+          </div>
+          <div class="compare-cell-box">
+            <h3>🐾 <span data-i18n="animalCell">Животная клетка</span></h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;" data-i18n="animalDesc">
+              Не имеет клеточной стенки (покрыта эластичным гликокаликсом), лишена пластид, вакуоли мелкие или отсутствуют, имеется клеточный центр с центриолями.
+            </p>
+            <svg id="compareAnimalSvg" viewBox="0 0 400 300" style="width:100%; height:200px;"></svg>
+          </div>
+        </div>
+
+        <!-- Comparative table -->
+        <h4 style="font-size: 1.05rem; font-weight: 700; color: #134e4a; margin-bottom: 0.75rem;" data-i18n="tableHeader">Сравнительная таблица признаков:</h4>
+        <div class="diff-table-wrap">
+          <table class="diff-table">
+            <thead>
+              <tr>
+                <th data-i18n="thTrait">Признак / Органоид</th>
+                <th data-i18n="thPlant">Растительная клетка</th>
+                <th data-i18n="thAnimal">Животная клетка</th>
+                <th data-i18n="thNote">Биологическое значение</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Клеточная стенка</strong></td>
+                <td><span style="color:#059669; font-weight:700;">Есть</span> (из целлюлозы)</td>
+                <td><span style="color:#dc2626; font-weight:700;">Отсутствует</span></td>
+                <td>Обеспечивает опору побегов и защиту от разрыва при гипотоническом давлении.</td>
+              </tr>
+              <tr>
+                <td><strong>Хлоропласты (пластиды)</strong></td>
+                <td><span style="color:#059669; font-weight:700;">Есть</span> (в фотосинтезирующих клетках)</td>
+                <td><span style="color:#dc2626; font-weight:700;">Отсутствуют</span></td>
+                <td>Автотрофное питание (фотосинтез). Клетки корней хлоропластов обычно не содержат!</td>
+              </tr>
+              <tr>
+                <td><strong>Крупная центральная вакуоль</strong></td>
+                <td><span style="color:#059669; font-weight:700;">Есть</span> (занимает до 90% объема)</td>
+                <td><span style="color:#dc2626; font-weight:700;">Отсутствует</span> (только мелкие пищеварительные)</td>
+                <td>Поддержание тургора растения, накопление пигментов и запасных веществ.</td>
+              </tr>
+              <tr>
+                <td><strong>Клеточный центр (центриоли)</strong></td>
+                <td><span style="color:#dc2626; font-weight:700;">Отсутствует</span> у большинства высших растений</td>
+                <td><span style="color:#059669; font-weight:700;">Есть</span></td>
+                <td>Формирование веретена деления при митозе и мейозе.</td>
+              </tr>
+              <tr>
+                <td><strong>Запасной углевод</strong></td>
+                <td>Крахмал</td>
+                <td>Гликоген</td>
+                <td>Форма долговременного хранения энергетических полисахаридов.</td>
+              </tr>
+              <tr>
+                <td><strong>Способ питания</strong></td>
+                <td>Преимущественно автотрофный</td>
+                <td>Гетеротрофный</td>
+                <td>Синтез органики из CO2/H2O против поглощения готовых органических веществ.</td>
+              </tr>
+              <tr>
+                <td><strong>Форма клетки</strong></td>
+                <td>Постоянная (прямоугольная, полигональная)</td>
+                <td>Более округлая, гибкая, разнообразная</td>
+                <td>Определяется наличием жесткого внешнего каркаса.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Spot differences interactive game -->
+        <div class="spot-diff-game">
+          <div class="spot-diff-header">
+            <div>
+              <h4 style="font-weight: 800; color: #1e40af;" data-i18n="spotDiffTitle">🎮 Интерактивный режим: «Найди отличия»</h4>
+              <p style="font-size: 0.85rem; color: #1e3a8a;" data-i18n="spotDiffDesc">
+                Найдите и отметьте структуры, которые характерны ТОЛЬКО для одного типа клеток!
+              </p>
+            </div>
+            <div style="font-weight: 700; color: #1e40af;" id="diffScoreBadge">
+              Найдено: <span id="diffFoundCount">0</span> / 4
+            </div>
+          </div>
+          <div class="diff-targets-list" id="diffTargetsList">
+            <!-- Badges populated by JS -->
+          </div>
+          <div id="diffGameReward" style="display:none; margin-top:0.75rem; color:#065f46; font-weight:700;">
+            🎉 Поздравляем! Вы успешно выявили все главные структурные отличия растительной и животной клеток!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: CELL BUILDER / CONSTRUCTOR -->
+    <div id="tab-builder" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>🧩 <span data-i18n="builderTitle">Конструктор модели клетки</span></span>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button class="btn btn-sm btn-outline" id="btnBuilderModePlant">🌿 Растительная клетка</button>
+            <button class="btn btn-sm btn-outline" id="btnBuilderModeAnimal">🐾 Животная клетка</button>
+            <button class="btn btn-sm btn-primary" id="btnValidateModel">✅ Проверить клетку</button>
+            <button class="btn btn-sm btn-outline" id="btnShowCorrectModel">👁️ Показать образец</button>
+            <button class="btn btn-sm btn-danger" id="btnClearBuilder">🗑️ Сбросить</button>
+          </div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;" data-i18n="builderSubtitle">
+          Кликайте на органоиды в левой панели, чтобы поместить их в клетку. Перемещайте их мышью, меняйте положение и проверьте биологическую корректность сборки!
+        </p>
+
+        <div class="builder-layout">
+          <!-- Palette -->
+          <div class="builder-palette" id="builderPalette">
+            <!-- Palette items injected by JS -->
+          </div>
+
+          <!-- Canvas / SVG workspace -->
+          <div>
+            <div class="builder-canvas-wrap" id="builderWrap">
+              <svg id="builderSvg" class="builder-canvas" viewBox="0 0 700 500"></svg>
+            </div>
+            <div class="builder-feedback" id="builderFeedback"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: CELLULAR PROCESSES ANIMATIONS -->
+    <div id="tab-processes" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>⚡ <span data-i18n="processesTitle">Анимированные процессы в клетке</span></span>
+        </div>
+
+        <div class="process-selector">
+          <button class="btn btn-sm btn-primary" data-p="protein">Синтез белка (Рибосома)</button>
+          <button class="btn btn-sm btn-outline" data-p="respiration">Клеточное дыхание (Митохондрия)</button>
+          <button class="btn btn-sm btn-outline" data-p="photosynthesis">Фотосинтез (Хлоропласт)</button>
+          <button class="btn btn-sm btn-outline" data-p="transport">Мембранный транспорт</button>
+          <button class="btn btn-sm btn-outline" data-p="secretion">Секреция (ЭПС ➔ Гольджи ➔ Мембрана)</button>
+        </div>
+
+        <div class="process-canvas-container">
+          <canvas id="processCanvas" class="process-canvas" width="900" height="380"></canvas>
+          <div class="process-controls-bar">
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn btn-sm btn-outline" id="btnProcPlayPause" style="color:white; border-color:rgba(255,255,255,0.3);">⏸️ Пауза</button>
+              <button class="btn btn-sm btn-outline" id="btnProcReset" style="color:white; border-color:rgba(255,255,255,0.3);">↺ Перезапуск</button>
+            </div>
+            <span style="font-size:0.85rem; color:#94a3b8;" id="procStepBadge">Шаг анимации: 1 / 4</span>
+          </div>
+          <div class="process-explanation" id="processExplanationText">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: DYSFUNCTION SIMULATOR -->
+    <div id="tab-dysfunction" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>❓ <span data-i18n="dysTitle">Исследование функций: «Что произойдёт, если...?»</span></span>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;" data-i18n="dysSubtitle">
+          Выберите органоид, чтобы смоделировать последствия нарушения его функционирования.
+        </p>
+
+        <div class="dysfunction-grid" id="dysGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="dysfunction-result-box" id="dysResultBox">
+          <h4 style="font-size: 1.1rem; color: #92400e; margin-bottom: 0.4rem;" id="dysResultTitle">Выберите органоид выше</h4>
+          <p style="font-size: 0.92rem; color: #78350f; line-height: 1.5;" id="dysResultText">
+            При повреждении или отказе органоида клетка испытывает функциональный сбой, тяжесть которого зависит от роли структуры.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 7: TRAINER -->
+    <div id="tab-trainer" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>🎯 <span data-i18n="trainerTitle">Практический тренажёр по цитологии</span></span>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-sm btn-primary" id="btnTrainTier1">Уровень 1: Базовый</button>
+            <button class="btn btn-sm btn-outline" id="btnTrainTier2">Уровень 2: Средний</button>
+            <button class="btn btn-sm btn-outline" id="btnTrainTier3">Уровень 3: Продвинутый</button>
+          </div>
+        </div>
+
+        <div id="trainerContainer">
+          <!-- Tasks injected by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 8: QUIZ -->
+    <div id="tab-quiz" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>🏆 <span data-i18n="quizTitle">Итоговая викторина: Строение клетки</span></span>
+          <div style="font-size: 0.95rem; font-weight: 700; color: var(--primary);" id="quizScoreBadge">
+            Счёт: <span id="quizScore">0</span> / <span id="quizTotal">20</span>
+          </div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;" data-i18n="quizSubtitle">
+          Ответьте на 20 вопросов школьного курса биологии. Проверка происходит мгновенно с подробными пояснениями.
+        </p>
+
+        <div id="quizContainer">
+          <!-- 20 questions injected by JS -->
+        </div>
+
+        <div id="quizSummaryBox" style="display:none; margin-top:1.5rem; background:#f0fdfa; border:1px solid #ccfbf1; border-radius:var(--radius); padding:1.25rem;">
+          <!-- Summary with weak topic analysis -->
+        </div>
+
+        <div style="text-align: center; margin-top: 1.5rem;">
+          <button class="btn btn-primary" id="btnRestartQuiz" data-i18n="restartQuiz">🔄 Пройти викторину заново</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Строение клетки»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- APPLICATION LOGIC & DATA SCRIPT -->
+  <script>
+    // --- LOCALIZATION DICTIONARY ---
+    const I18N = {
+      ru: {
+        appTitle: "Строение клетки",
+        appSubtitle: "Интерактивная биологическая лаборатория по цитологии для 5–11 классов",
+        selectModelLabel: "Исследуемая модель клетки:",
+        plantCell: "Растительная клетка",
+        animalCell: "Животная клетка",
+        exportPng: "Экспорт PNG",
+        printA4: "Печать листа A4",
+        tabExplore: "Исследование клетки",
+        tabLibrary: "Органоиды",
+        tabCompare: "Сравнение клеток",
+        tabBuilder: "Конструктор клетки",
+        tabProcesses: "Процессы в клетке",
+        tabDysfunction: "Что произойдёт, если...?",
+        tabTrainer: "Тренажёр",
+        tabQuiz: "Викторина",
+        exploreHint: "💡 Нажимайте на органоиды на схеме, чтобы изучить их функции, строение и биологические факты.",
+        functionHeader: "Основная функция:",
+        structureHeader: "Особенности строения:",
+        locationHeader: "Расположение:",
+        copyInfo: "Копировать описание",
+        libTitle: "Энциклопедия органоидов клетки",
+        searchPlaceholder: "Поиск по названию (RU / KZ / EN)...",
+        filterAll: "Все структуры",
+        filterPlant: "Только растения",
+        filterAnimal: "Только животные",
+        filterBoth: "Общие структуры",
+        filterEnergy: "Энергетика",
+        filterSynthesis: "Синтез веществ",
+        filterTransport: "Хранение и транспорт",
+        compareTitle: "Сравнительный анализ растительной и животной клеток",
+        plantDesc: "Характеризуется жесткой клеточной стенкой из целлюлозы, пластидами (хлоропластами в зеленых тканях) и крупной центральной вакуолью с клеточным соком.",
+        animalDesc: "Не имеет клеточной стенки (покрыта эластичным гликокаликсом), лишена пластид, вакуоли мелкие или отсутствуют, имеется клеточный центр с центриолями.",
+        tableHeader: "Сравнительная таблица признаков:",
+        thTrait: "Признак / Органоид",
+        thPlant: "Растительная клетка",
+        thAnimal: "Животная клетка",
+        thNote: "Биологическое значение",
+        spotDiffTitle: "🎮 Интерактивный режим: «Найди отличия»",
+        spotDiffDesc: "Найдите и отметьте структуры, которые характерны ТОЛЬКО для одного типа клеток!",
+        builderTitle: "Конструктор модели клетки",
+        builderSubtitle: "Кликайте на органоиды в левой панели, чтобы поместить их в клетку. Перемещайте их мышью, меняйте положение и проверьте биологическую корректность сборки!",
+        processesTitle: "Анимированные процессы в клетке",
+        dysTitle: "Исследование функций: «Что произойдёт, если...?»",
+        dysSubtitle: "Выберите органоид, чтобы смоделировать последствия нарушения его функционирования.",
+        trainerTitle: "Практический тренажёр по цитологии",
+        quizTitle: "Итоговая викторина: Строение клетки",
+        quizSubtitle: "Ответьте на 20 вопросов школьного курса биологии. Проверка происходит мгновенно с подробными пояснениями.",
+        restartQuiz: "🔄 Пройти викторину заново",
+        footerNotice: "Интерактивная двухмерная учебная модель. Предназначено для изучения фундаментальных основ клеточной биологии 5–11 классов."
+      },
+      kz: {
+        appTitle: "Жасушаның құрылысы",
+        appSubtitle: "5–11 сыныптарға арналған цитология бойынша интерактивті биологиялық зертхана",
+        selectModelLabel: "Зерттелетін жасуша үлгісі:",
+        plantCell: "Өсімдік жасушасы",
+        animalCell: "Жануар жасушасы",
+        exportPng: "PNG жүктеу",
+        printA4: "A4 парағын басу",
+        tabExplore: "Жасушаны зерттеу",
+        tabLibrary: "Органоидтар",
+        tabCompare: "Жасушаларды салыстыру",
+        tabBuilder: "Жасуша құрастырушы",
+        tabProcesses: "Жасушалық үдерістер",
+        tabDysfunction: "Егер бұзылса не болады...?",
+        tabTrainer: "Жаттықтырғыш",
+        tabQuiz: "Викторина",
+        exploreHint: "💡 Сұлбадағы органоидтарды басып, олардың қызметін, құрылысын және қызықты фактілерін біліңіз.",
+        functionHeader: "Негізгі қызметі:",
+        structureHeader: "Құрылыс ерекшеліктері:",
+        locationHeader: "Орналасуы:",
+        copyInfo: "Сипаттамасын көшіру",
+        libTitle: "Жасуша органоидтарының энциклопедиясы",
+        searchPlaceholder: "Атауы бойынша іздеу (RU / KZ / EN)...",
+        filterAll: "Барлық құрылымдар",
+        filterPlant: "Тек өсімдіктер",
+        filterAnimal: "Тек жануарлар",
+        filterBoth: "Ортақ құрылымдар",
+        filterEnergy: "Энергетика",
+        filterSynthesis: "Заттар синтезі",
+        filterTransport: "Сақтау және тасымалдау",
+        compareTitle: "Өсімдік және жануар жасушаларын салыстырмалы талдау",
+        plantDesc: "Целлюлозадан тұратын қатты жасуша қабырғасымен, пластидтермен және ірі орталық вакуолімен сипатталады.",
+        animalDesc: "Жасуша қабырғасы болмайды, пластидтері жоқ, вакуольдері ұсақ немесе болмайды, центриольдері бар жасуша орталығы кездеседі.",
+        tableHeader: "Белгілердің салыстырмалы кестесі:",
+        thTrait: "Белгі / Органоид",
+        thPlant: "Өсімдік жасушасы",
+        thAnimal: "Жануар жасушасы",
+        thNote: "Биологиялық маңызы",
+        spotDiffTitle: "🎮 Интерактивті ойын: «Айырмашылықтарды тап»",
+        spotDiffDesc: "Тек бір ғана жасуша түріне тән құрылымдарды тауып белгілеңіз!",
+        builderTitle: "Жасуша үлгісін құрастырушы",
+        builderSubtitle: "Сол жақ тақтадағы органоидтарды басып, оларды жасушаға орналастырыңыз. Орнын жылжытып, дұрыстығын тексеріңіз!",
+        processesTitle: "Жасушадағы анимацияланған үдерістер",
+        dysTitle: "Қызметтерді зерттеу: «Егер бұзылса не болады...?»",
+        dysSubtitle: "Органоидтың жұмысы бұзылған кездегі салдарды бақылау үшін органоидты таңдаңыз.",
+        trainerTitle: "Цитология бойынша жаттықтырғыш",
+        quizTitle: "Қорытынды тест: Жасуша құрылысы",
+        quizSubtitle: "Мектеп биологиясының 20 сұрағына жауап беріңіз. Тексеру лезде түсіндірмемен жүргізіледі.",
+        restartQuiz: "🔄 Қайта тапсыру",
+        footerNotice: "Интерактивті оқу үлгісі. 5–11 сыныптардың жасушалық биология негіздерін оқытуға арналған."
+      },
+      en: {
+        appTitle: "Cell Structure",
+        appSubtitle: "Interactive Cytology Laboratory for Grades 5–11",
+        selectModelLabel: "Active Cell Model:",
+        plantCell: "Plant Cell",
+        animalCell: "Animal Cell",
+        exportPng: "Export PNG",
+        printA4: "Print A4 Sheet",
+        tabExplore: "Cell Explorer",
+        tabLibrary: "Organelles Library",
+        tabCompare: "Cell Comparison",
+        tabBuilder: "Cell Builder",
+        tabProcesses: "Cellular Processes",
+        tabDysfunction: "What Happens If...?",
+        tabTrainer: "Trainer",
+        tabQuiz: "Quiz",
+        exploreHint: "💡 Click organelles on the diagram to explore their functions, structure, and biological facts.",
+        functionHeader: "Primary Function:",
+        structureHeader: "Structural Features:",
+        locationHeader: "Location:",
+        copyInfo: "Copy Description",
+        libTitle: "Encyclopedia of Cellular Organelles",
+        searchPlaceholder: "Search by name (RU / KZ / EN)...",
+        filterAll: "All Structures",
+        filterPlant: "Plant Only",
+        filterAnimal: "Animal Only",
+        filterBoth: "Common Structures",
+        filterEnergy: "Energy Metabolism",
+        filterSynthesis: "Biomolecule Synthesis",
+        filterTransport: "Storage & Transport",
+        compareTitle: "Comparative Analysis of Plant and Animal Cells",
+        plantDesc: "Characterized by a rigid cellulose cell wall, plastids (chloroplasts in photosynthetic tissues), and a large central vacuole.",
+        animalDesc: "Lacks a rigid cell wall, has no plastids, possesses centrioles within the centrosome, and features small or transient vesicles.",
+        tableHeader: "Comparative Feature Table:",
+        thTrait: "Trait / Organelle",
+        thPlant: "Plant Cell",
+        thAnimal: "Animal Cell",
+        thNote: "Biological Significance",
+        spotDiffTitle: "🎮 Interactive Mode: Spot the Differences",
+        spotDiffDesc: "Locate and click structures that are unique to only ONE of the two cell types!",
+        builderTitle: "Cell Model Constructor",
+        builderSubtitle: "Click organelles in the left palette to add them to the workspace. Reposition them and verify your biological assembly!",
+        processesTitle: "Animated Cellular Processes",
+        dysTitle: "Functional Inquiry: What Happens If...?",
+        dysSubtitle: "Select an organelle to explore the physiological consequences of its impairment.",
+        trainerTitle: "Cytology Practice Trainer",
+        quizTitle: "Comprehensive Cytology Quiz",
+        quizSubtitle: "Answer 20 curriculum questions with instantaneous verification and explanations.",
+        restartQuiz: "🔄 Retake Quiz",
+        footerNotice: "Educational two-dimensional interactive model for secondary school biology curriculum."
+      }
+    };
+
+    // --- COMPLETE ORGANELLES DATABASE ---
+    const ORGANELLES_DB = [
+      {
+        id: "nucleus",
+        icon: "🧬",
+        names: { ru: "Ядро", kz: "Ядро", en: "Nucleus" },
+        tags: ["both"],
+        category: "both",
+        roleCategory: "synthesis",
+        plant: true,
+        animal: true,
+        color: "#6366f1",
+        fn: {
+          ru: "Хранение, защита и репликация генетической информации (ДНК), транскрипция РНК и регуляция жизнедеятельности клетки.",
+          kz: "Генетикалық ақпаратты (ДНҚ) сақтау, көбейту, РНҚ транскрипциясы және жасуша қызметін үйлестіру.",
+          en: "Houses and protects genetic material (DNA), orchestrates transcription, and regulates cell growth and reproduction."
+        },
+        struct: {
+          ru: "Двумембранная оболочка с ядерными порами, кариоплазма, нити хроматина и плотное ядрышко.",
+          kz: "Ядролық тесіктері бар қос жарғақшалы қабықша, кариоплазма, хроматин жіпшелері және тығыз ядрошық.",
+          en: "Double-membrane envelope perforated by nuclear pores, enclosing nucleoplasm, chromatin, and nucleolus."
+        },
+        loc: {
+          ru: "В центре животной клетки; в растительной часто смещено к краю крупной вакуолью.",
+          kz: "Жануар жасушасының ортасында; өсімдік жасушасында вакуольдің әсерінен шетке ығысқан.",
+          en: "Centrally positioned in animal cells; pushed toward periphery in mature plant cells by the vacuole."
+        },
+        fact: {
+          ru: "Длина всей развернутой молекулы ДНК одного человеческого ядра составляет около 2 метров!",
+          kz: "Бір адам жасушасының ядросындағы жазылған ДНҚ ұзындығы шамамен 2 метрге жетеді!",
+          en: "Unraveled DNA from a single human cell nucleus spans roughly 2 meters in length!"
+        }
+      },
+      {
+        id: "nucleolus",
+        icon: "⚫",
+        names: { ru: "Ядрышко", kz: "Ядрошық", en: "Nucleolus" },
+        tags: ["both"],
+        category: "both",
+        roleCategory: "synthesis",
+        plant: true,
+        animal: true,
+        color: "#4338ca",
+        fn: {
+          ru: "Синтез рибосомной РНК (рРНК) и сборка субъединиц рибосом из белков и РНК.",
+          kz: "Рибосомалық РНҚ (рРНҚ) синтезі және рибосома суббірліктерін құрастыру.",
+          en: "Synthesizes ribosomal RNA (rRNA) and assembles ribosomal subunits."
+        },
+        struct: {
+          ru: "Немембранная плотная структура внутри ядра, состоящая из РНК и рибонуклеопротеинов.",
+          kz: "Жарғақшасыз тығыз денешік, РНҚ мен рибонуклеопротеидтерден құралған.",
+          en: "Non-membrane-bound dense subnuclear aggregate of RNA and ribonucleoproteins."
+        },
+        loc: {
+          ru: "Внутри ядра, исчезает во время деления клетки и заново формируется в телофазе.",
+          kz: "Ядро ішінде орналасқан, бөліну кезінде жойылып, телофазада қайта түзіледі.",
+          en: "Nested inside the nucleus; disassembles during mitosis and re-forms during telophase."
+        },
+        fact: {
+          ru: "Ядрышко — самая активная зона синтеза РНК в клетке.",
+          kz: "Ядрошық — жасушадағы РНҚ синтезі ең белсенді жүретін орын.",
+          en: "The nucleolus is the most transcriptionally active site of RNA synthesis in the eukaryotic cell."
+        }
+      },
+      {
+        id: "nuclear_envelope",
+        icon: "⭕",
+        names: { ru: "Ядерная оболочка", kz: "Ядро қабықшасы", en: "Nuclear Envelope" },
+        tags: ["both"],
+        category: "both",
+        roleCategory: "transport",
+        plant: true,
+        animal: true,
+        color: "#818cf8",
+        fn: {
+          ru: "Отделение содержимого ядра от цитоплазмы и избирательный транспорт молекул через ядерные поры.",
+          kz: "Ядро мазмұнын цитоплазмадан бөліп тұру және саңылаулар арқылы заттарды таңдамалы өткізу.",
+          en: "Separates nucleoplasm from cytoplasm and gates macromolecular transport via pore complexes."
+        },
+        struct: {
+          ru: "Две липидные мембраны, пронизанные белковыми комплексами ядерных пор.",
+          kz: "Ядролық тесіктер кешені бар екі қабатты липидті жарғақша.",
+          en: "Inner and outer lipid bilayers studded with multiprotein nuclear pore complexes."
+        },
+        loc: {
+          ru: "Ограничивает ядро по периметру; наружная мембрана переходит в мембрану ЭПС.",
+          kz: "Ядроны сыртынан қоршайды; сыртқы жарғақшасы ЭПТ-ға ұласады.",
+          en: "Encloses the nuclear perimeter; continuous with the rough endoplasmic reticulum."
+        },
+        fact: {
+          ru: "Каждую минуту через одну пору проходят сотни молекул белков и РНК!",
+          kz: "Әр минут сайын бір саңылау арқылы жүздеген ақуыз бен РНҚ молекулалары өтеді!",
+          en: "Hundreds of macromolecular translocations occur through a single pore complex every minute!"
+        }
+      },
+      {
+        id: "plasma_membrane",
+        icon: "🛡️",
+        names: { ru: "Плазматическая мембрана", kz: "Плазмалық жарғақша", en: "Plasma Membrane" },
+        tags: ["both"],
+        category: "both",
+        roleCategory: "transport",
+        plant: true,
+        animal: true,
+        color: "#0d9488",
+        fn: {
+          ru: "Барьерная, транспортная (избирательная проницаемость), рецепторная и защитная функции.",
+          kz: "Кедергілік, зат тасымалы (таңдамалы өткізгіштік), рецепторлық және қорғаныштық қызметтер.",
+          en: "Provides physical compartmentalization, selective transport, receptor signaling, and cell adhesion."
+        },
+        struct: {
+          ru: "Билипидный фосфолипидный слой со встроенными интегральными и периферическими белками.",
+          kz: "Ақуыздар кіріктірілген қос фосфолипидті қабат (сұйық-мозаикалық модель).",
+          en: "Fluid-mosaic phospholipid bilayer embedded with transport proteins, glycoproteins, and sterols."
+        },
+        loc: {
+          ru: "Окружает цитоплазму любой клетки с внешней стороны.",
+          kz: "Кез келген жасуша цитоплазмасын сыртқы жағынан шектейді.",
+          en: "Forms the outermost biological boundary of animal cells; lies directly beneath cell wall in plants."
+        },
+        fact: {
+          ru: "Толщина плазматической мембраны всего 7–10 нанометров — это в 10 000 раз тоньше волоса!",
+          kz: "Жарғақшаның қалыңдығы небары 7–10 нм — адам шашынан 10 000 есе жұқа!",
+          en: "Measuring only 7–10 nanometers thick, the membrane is roughly 10,000 times thinner than a human hair."
+        }
+      },
+      {
+        id: "cell_wall",
+        icon: "🧱",
+        names: { ru: "Клеточная стенка", kz: "Жасуша қабырғасы", en: "Cell Wall" },
+        tags: ["plant"],
+        category: "plant",
+        roleCategory: "transport",
+        plant: true,
+        animal: false,
+        color: "#15803d",
+        fn: {
+          ru: "Опорный каркас, поддержание формы клетки, защита от разрыва при осмотическом давлении.",
+          kz: "Тіректік қаңқа, жасуша пішінін сақтау, осмостық қысым кезінде жарылудан қорғау.",
+          en: "Imparts mechanical rigidity, governs structural morphology, and resists internal turgor pressure."
+        },
+        struct: {
+          ru: "Жесткая оболочка из волокон целлюлозы, гемицеллюлозы, пектина; имеет поры (плазмодесмы).",
+          kz: "Целлюлоза талшықтарынан, пектиннен тұратын қатты қабықша; плазмодесмалары бар.",
+          en: "Cross-linked microfibrils of cellulose, hemicellulose, and pectin penetrated by plasmodesmata."
+        },
+        loc: {
+          ru: "Снаружи от плазматической мембраны растительных клеток (у животных отсутствует!).",
+          kz: "Өсімдік жасушасы плазмалық жарғақшасының сыртында (жануарларда болмайды!).",
+          en: "External to the plasma membrane in plant cells (entirely absent in animal cells)."
+        },
+        fact: {
+          ru: "Благодаря клеточным стенкам гигантские деревья секвойи могут вырастать выше 100 метров без костного скелета!",
+          kz: "Жасуша қабырғаларының беріктігі арқасында алып секвойя ағаштары 100 метрден биік өсе алады!",
+          en: "The cellulose cell wall provides sufficient mechanical strength for sequoia trees to exceed 100m in height."
+        }
+      },
+      {
+        id: "cytoplasm",
+        icon: "🌊",
+        names: { ru: "Цитоплазма (Цитозоль)", kz: "Цитоплазма (Цитозоль)", en: "Cytoplasm (Cytosol)" },
+        tags: ["both"],
+        category: "both",
+        roleCategory: "transport",
+        plant: true,
+        animal: true,
+        color: "#5eead4",
+        fn: {
+          ru: "Внутренняя коллоидная среда, объединяющая органоиды, среда для метаболических реакций и гликолиза.",
+          kz: "Органоидтарды біріктіретін ішкі коллоидтық орта, гликолиз бен зат алмасу реакцияларының орны.",
+          en: "Aqueous gel-like matrix unifying organelles and facilitating enzymatic cascades and glycolysis."
+        },
+        struct: {
+          ru: "Вода (80%), растворенные белки, ферменты, ионы, пронизанная цитоскелетом.",
+          kz: "Су (80%), еріген ақуыздар, ферменттер, иондар және цитоқаңқа торлары.",
+          en: "Cytosolic solution of water, dissolved salts, suspended proteins, and the cytoskeletal meshwork."
+        },
+        loc: {
+          ru: "Заполняет все внутреннее пространство между ядром и плазмолеммой.",
+          kz: "Ядро мен сыртқы жарғақша арасындағы бүкіл кеңістікті алып жатыр.",
+          en: "Fills the entire volume between the nuclear envelope and the plasma membrane."
+        },
+        fact: {
+          ru: "В живой клетке цитоплазма непрерывно движется — это явление называется циклозом.",
+          kz: "Тірі жасушада цитоплазма үнемі қозғалыста болады — бұл құбылыс циклоз деп аталады.",
+          en: "Cytoplasmic streaming (cyclosis) continuously circulates nutrients and organelles throughout eukaryotic cells."
+        }
+      },
+      {
+        id: "chloroplast",
+        icon: "🍃",
+        names: { ru: "Хлоропласт", kz: "Хлоропласт", en: "Chloroplast" },
+        tags: ["plant"],
+        category: "plant",
+        roleCategory: "energy",
+        plant: true,
+        animal: false,
+        color: "#22c55e",
+        fn: {
+          ru: "Осуществление фотосинтеза: преобразование энергии света в химическую энергию глюкозы с выделением O₂.",
+          kz: "Фотосинтезді жүзеге асыру: жарық энергиясын глюкозаның химиялық байланыс энергиясына айналдыру.",
+          en: "Drives photosynthesis: transduces solar photon energy into chemical energy stored in carbohydrates."
+        },
+        struct: {
+          ru: "Две мембраны, строма, граны из стопок тилакоидов, кольцевая ДНК и собственные рибосомы.",
+          kz: "Қос жарғақша, строма, тилакоидтар бағаналары (граналар), сақиналы ДНҚ және рибосомалар.",
+          en: "Double-membrane plastid enclosing stroma, thylakoid grana stacks, circular DNA, and 70S ribosomes."
+        },
+        loc: {
+          ru: "В цитоплазме клеток зеленых тканей растений (листья, молодые стебли; отсутствует в корнях!).",
+          kz: "Жасыл ұлпалар цитоплазмасында (жапырақ, жас сабақ; тамыр жасушаларында болмайды!).",
+          en: "Abundant in green photosynthetic tissues (mesophyll); absent in subterranean root cells."
+        },
+        fact: {
+          ru: "Хлоропласты возникли в результате эндосимбиоза древней эукариоты с фотосинтезирующей цианобактерией!",
+          kz: "Хлоропластар ежелгі цитоплазмаға цианобактерияның енуінен (эндосимбиоз) пайда болған!",
+          en: "Chloroplasts originated via endosymbiosis of a photosynthetic cyanobacterial prokaryote."
+        }
+      },
+      {
+        id: "mitochondria",
+        icon: "⚡",
+        names: { ru: "Митохондрия", kz: "Митохондрия", en: "Mitochondria" },
+        tags: ["both"],
+        category: "both",
+        roleCategory: "energy",
+        plant: true,
+        animal: true,
+        color: "#f59e0b",
+        fn: {
+          ru: "Клеточное дыхание, окислительное фосфорилирование, выработка основной массы АТФ (энергии).",
+          kz: "Жасушалық тыныс алу, тотыға фосфорлану, АТФ (энергия) түзу.",
+          en: "Powerhouse of the cell: cellular respiration, Krebs cycle, and oxidative phosphorylation yielding ATP."
+        },
+        struct: {
+          ru: "Наружная гладкая мембрана, внутренняя мембрана со складками (кристами), матрикс, кольцевая ДНК.",
+          kz: "Тегіс сыртқы жарғақша, қатпарлы ішкі жарғақша (кристалар), матрикс, сақиналы ДНҚ.",
+          en: "Smooth outer membrane and invaginated inner membrane forming cristae, matrix, and autonomous mtDNA."
+        },
+        loc: {
+          ru: "В цитоплазме как растительных, так и животных клеток, особенно много в мышцах и печени.",
+          kz: "Өсімдік пен жануар цитоплазмасында кездеседі, әсіресе бұлшықет пен бауырда көп.",
+          en: "Dispersed throughout the cytoplasm of aerobic eukaryotes; highly concentrated in muscle and liver tissues."
+        },
+        fact: {
+          ru: "У человека митохондриальная ДНК наследуется практически исключительно по материнской линии!",
+          kz: "Адамда митохондриялық ДНҚ дерлік тек аналық желі бойынша ғана тұқым қуалайды!",
+          en: "Mitochondrial DNA is maternally inherited in humans with negligible paternal transmission."
+        }
+      },
+      {
+        id: "vacuole",
+        icon: "💧",
+        names: { ru: "Центральная вакуоль", kz: "Орталық вакуоль", en: "Central Vacuole" },
+        tags: ["plant"],
+        category: "plant",
+        roleCategory: "transport",
+        plant: true,
+        animal: false,
+        color: "#38bdf8",
+        fn: {
+          ru: "Поддержание тургорного давления, хранение воды, минеральных солей, органических кислот и пигментов.",
+          kz: "Тургорлық қысымды ұстап тұру, суды, органикалық қышқылдарды және пигменттерді сақтау.",
+          en: "Maintains cell turgidity, sequesters cellular sap, stores ions and pigments, and hydrolyzes wastes."
+        },
+        struct: {
+          ru: "Крупный резервуар, ограниченный одинарной мембраной — тонопластом, заполнен клеточным соком.",
+          kz: "Тонопласт деп аталатын бір қабатты жарғақшамен шектелген, жасуша шырыны бар үлкен қуыс.",
+          en: "Expansive fluid reservoir bounded by a specialized single membrane termed the tonoplast."
+        },
+        loc: {
+          ru: "Занимает центральную часть зрелой растительной клетки (до 70–90% объема).",
+          kz: "Жетілген өсімдік жасушасының ортасын алып жатыр (көлемнің 70–90%-на дейін).",
+          en: "Dominates the interior of mature plant cells, occupying up to 90% of total cellular volume."
+        },
+        fact: {
+          ru: "Увядание срезанного цветка происходит именно тогда, когда вакуоли теряют воду и падает тургор!",
+          kz: "Кесілген гүлдің солуы вакуольден су азайып, тургорлық қысым төмендеген кезде болады!",
+          en: "Wilting in cut flowers is caused directly by loss of vacuolar water pressure (loss of turgor)."
+        }
+      },
+      {
+        id: "rough_er",
+        icon: "🧬",
+        names: { ru: "Шероховатая ЭПС", kz: "Бұдыр ЭПТ", en: "Rough ER" },
+        tags: ["both"],
+        category: "both",
+        roleCategory: "synthesis",
+        plant: true,
+        animal: true,
+        color: "#ec4899",
+        fn: {
+          ru: "Синтез мембранных и секреторных белков на прикрепленных рибосомах, их первичная модификация.",
+          kz: "Бекітілген рибосомаларда ақуыздарды синтездеу және оларды бастапқы түрлендіру.",
+          en: "Synthesizes membrane and secretable proteins on docked ribosomes; initiates protein folding."
+        },
+        struct: {
+          ru: "Разветвленная сеть уплощенных мембранных цистерн, усеянная рибосомами на внешней поверхности.",
+          kz: "Сыртқы бетінде рибосомалары бар жалпақ жарғақшалы өзекшелер мен түтіктер жүйесі.",
+          en: "Flattened anastomosing membrane cisternae studded with translating ribosomes on cytosolic face."
+        },
+        loc: {
+          ru: "Непосредственно примыкает к ядерной оболочке.",
+          kz: "Ядро қабықшасына тікелей жалғасып жатады.",
+          en: "Continuous with the outer nuclear envelope and extends outwards into the cytosol."
+        },
+        fact: {
+          ru: "Шероховатую ЭПС называют 'фабрикой белков на экспорт', так как синтезированные в ней белки выводятся наружу.",
+          kz: "Бұдыр ЭПТ сыртқа бөлінетін ақуыздар фабрикасы деп аталады.",
+          en: "The rough ER specializes in sorting proteins destined for lysosomes, membranes, or extracellular export."
+        }
+      },
+      {
+        id: "smooth_er",
+        icon: "🧪",
+        names: { ru: "Гладкая ЭПС", kz: "Тегіс ЭПТ", en: "Smooth ER" },
+        tags: ["both"],
+        category: "both",
+        roleCategory: "synthesis",
+        plant: true,
+        animal: true,
+        color: "#fb7185",
+        fn: {
+          ru: "Синтез липидов, фосфолипидов, стероидных гормонов, детоксикация токсинов и депонирование Ca²⁺.",
+          kz: "Липидтер мен стероидты гормондар синтезі, токсиндерді залалсыздандыру және Ca²⁺ жинақтау.",
+          en: "Synthesizes lipids, phospholipids, and steroid hormones; detoxifies xenobiotics; sequesters calcium."
+        },
+        struct: {
+          ru: "Трубчатая мембранная сеть, не несущая рибосом на своей поверхности.",
+          kz: "Бетінде рибосомалары жоқ түтікше тәрізді жарғақшалар желісі.",
+          en: "Branching network of tubular membranous conduits devoid of surface ribosomes."
+        },
+        loc: {
+          ru: "В цитоплазме, продолжая сеть шероховатой ЭПС.",
+          kz: "Цитоплазмада бұдыр ЭПТ желісінің жалғасы ретінде орналасады.",
+          en: "Interconnected with rough ER tubules, distributed throughout cytocavity."
+        },
+        fact: {
+          ru: "В клетках печени человека объем гладкой ЭПС резко возрастает при нейтрализации лекарств и алкоголя.",
+          kz: "Бауыр жасушаларында дәрі-дәрмек пен алкогольді залалсыздандыру кезінде тегіс ЭПТ көлемі күрт ұлғаяды.",
+          en: "In hepatocytes, the smooth ER rapidly proliferates to handle high loads of toxins and pharmaceuticals."
+        }
+      },
+      {
+        id: "ribosome",
+        icon: "🔴",
+        names: { ru: "Рибосомы", kz: "Рибосомалар", en: "Ribosomes" },
+        tags: ["both"],
+        category: "both",
+        roleCategory: "synthesis",
+        plant: true,
+        animal: true,
+        color: "#ef4444",
+        fn: {
+          ru: "Трансляция генетического кода: синтез полипептидных цепочек (белков) из аминокислот по матрице мРНК.",
+          kz: "Генетикалық кодты трансляциялау: мРНҚ матрицасы бойынша ақуыздарды синтездеу.",
+          en: "Translates mRNA codons into amino acid polypeptide sequences during protein synthesis."
+        },
+        struct: {
+          ru: "Немембранный органоид из двух субъединиц (большой и малой), состоящий из рРНК и белков.",
+          kz: "рРНҚ мен ақуыздан тұратын екі суббірліктен (үлкен және кіші) құралған жарғақшасыз органоид.",
+          en: "Ribonucleoprotein complex composed of large and small subunits devoid of lipid membranes."
+        },
+        loc: {
+          ru: "Свободно в цитозоле или прикреплены к мембране шероховатой ЭПС.",
+          kz: "Цитоплазмада еркін немесе бұдыр ЭПТ жарғақшасына бекінген.",
+          en: "Freely suspended in the cytosol or docked upon the cytoplasmic face of the rough ER."
+        },
+        fact: {
+          ru: "Одна активная клетка может содержать до нескольких миллионов рибосом одновременно!",
+          kz: "Бір белсенді жасушада бір мезгілде бірнеше миллионға дейін рибосома болуы мүмкін!",
+          en: "A single metabolically active mammalian cell can harbor millions of functioning ribosomes."
+        }
+      },
+      {
+        id: "golgi",
+        icon: "📦",
+        names: { ru: "Аппарат Гольджи", kz: "Гольджи аппараты", en: "Golgi Apparatus" },
+        tags: ["both"],
+        category: "both",
+        roleCategory: "transport",
+        plant: true,
+        animal: true,
+        color: "#a855f7",
+        fn: {
+          ru: "Модификация, сортировка, упаковка белков и липидов в пузырьки, образование первичных лизосом.",
+          kz: "Ақуыздар мен липидтерді түрлендіру, сұрыптау, көпіршіктерге орау және лизосомаларды түзу.",
+          en: "Modifies, sorts, and packages macromolecules into vesicles for secretion or intracellular targeting."
+        },
+        struct: {
+          ru: "Стопка из 3–10 уплощенных мембранных цистерн (диктиосома) с отпочковывающимися везикулами.",
+          kz: "Шеттерінде көпіршіктері бар жалпақ жарғақшалы қалташалар (диктиосома) жиынтығы.",
+          en: "Series of stacked disc-shaped cisternae exhibiting distinct cis (entry) and trans (exit) polarities."
+        },
+        loc: {
+          ru: "Около ядра и ЭПС, обращен цис-стороной к эндоплазматической сети.",
+          kz: "Ядро мен ЭПТ маңында орналасады, кіру беті ЭПТ-ға бағытталған.",
+          en: "Positioned centrally near the nucleus and centrosome, receiving ER transport vesicles."
+        },
+        fact: {
+          ru: "Камилло Гольджи открыл этот органоид в 1898 году, окрашивая нервные клетки солями серебра!",
+          kz: "Камилло Гольджи бұл органоидты 1898 жылы күміс тұздарымен бояу арқылы ашты!",
+          en: "Camillo Golgi first identified the organelle in 1898 utilizing a silver nitrate staining technique."
+        }
+      },
+      {
+        id: "lysosome",
+        icon: "🟡",
+        names: { ru: "Лизосомы", kz: "Лизосомалар", en: "Lysosomes" },
+        tags: ["animal"],
+        category: "animal",
+        roleCategory: "transport",
+        plant: false,
+        animal: true,
+        color: "#eab308",
+        fn: {
+          ru: "Внутриклеточное расщепление биополимеров (фагоцитоз, аутофагия) с помощью кислых гидролаз.",
+          kz: "Қышқылдық гидролазалар көмегімен биополимерлерді жасушаішілік ыдырату (аутофагия).",
+          en: "Degrades endocytosed macromolecules and damaged organelles via acidic hydrolase enzymes."
+        },
+        struct: {
+          ru: "Округлая одномембранная везикула с кислым содержимым (pH ~4.5–5.0) и гидролитическими ферментами.",
+          kz: "Қышқыл ортасы (pH ~5.0) және ыдыратушы ферменттері бар бір жарғақшалы көпіршік.",
+          en: "Single-membrane digestive vesicle containing approximately 50 distinct acid hydrolases."
+        },
+        loc: {
+          ru: "Рассеяны по цитоплазме типичной животной клетки (в растениях их роль играет вакуоль).",
+          kz: "Жануар жасушасының цитоплазмасында шашыраңқы орналасады (өсімдікте бұл рөлді вакуоль атқарады).",
+          en: "Abundant across animal cytoplasm; functional equivalent in plant cells is the central vacuole."
+        },
+        fact: {
+          ru: "Лизосомы называют 'желудком клетки' и утилизаторами отходов.",
+          kz: "Лизосомаларды жасушаның 'асқазаны' және қоқыс өңдеушісі деп атайды.",
+          en: "Lysosomes facilitate apoptosis and autophagy, recycling cellular building blocks."
+        }
+      },
+      {
+        id: "centrosome",
+        icon: "✳️",
+        names: { ru: "Клеточный центр (Центросома)", kz: "Жасуша орталығы (Центросома)", en: "Centrosome with Centrioles" },
+        tags: ["animal"],
+        category: "animal",
+        roleCategory: "synthesis",
+        plant: false,
+        animal: true,
+        color: "#06b6d4",
+        fn: {
+          ru: "Организация микротрубочек цитоскелета и формирование веретена деления при митозе.",
+          kz: "Цитоқаңқа түтікшелерін ұйымдастыру және жасуша бөлінуі кезінде ұршық жіпшелерін түзу.",
+          en: "Primary microtubule organizing center (MTOC); directs mitotic spindle formation."
+        },
+        struct: {
+          ru: "Две перпендикулярные цилиндрические центриоли из 9 триплетов микротрубочек в центросфере.",
+          kz: "Микротүтікшелердің 9 триплетінен тұратын өзара перпендикуляр екі цилиндрлі центриоль.",
+          en: "Pair of barrel-shaped centrioles arrayed orthogonally and enrobed by pericentriolar matrix."
+        },
+        loc: {
+          ru: "Вблизи ядра животной клетки (не характерны для высших цветковых растений!).",
+          kz: "Жануар жасушасының ядросына жақын орналасады (жоғары сатыдағы өсімдіктерде болмайды!).",
+          en: "Juxtanuclear position in animal cells; absent in most higher gymnosperms and angiosperms."
+        },
+        fact: {
+          ru: "Перед делением клетки каждая центриоль удваивается, образуя две пары полюсов деления.",
+          kz: "Жасуша бөлінер алдында әр центриоль екі еселеніп, екі полюске ажырайды.",
+          en: "During S phase, centrioles duplicate so that daughter cells each inherit a functional centrosome."
+        }
+      },
+      {
+        id: "peroxisome",
+        icon: "🟣",
+        names: { ru: "Пероксисомы", kz: "Пероксисомалар", en: "Peroxisomes" },
+        tags: ["both"],
+        category: "both",
+        roleCategory: "energy",
+        plant: true,
+        animal: true,
+        color: "#c084fc",
+        fn: {
+          ru: "Окисление длинноцепочечных жирных кислот и нейтрализация токсичного пероксида водорода каталазой.",
+          kz: "Май қышқылдарын тотықтыру және каталаза көмегімен сутек асқын тотығын залалсыздандыру.",
+          en: "Oxidizes long-chain fatty acids and breaks down toxic hydrogen peroxide (H2O2) via catalase."
+        },
+        struct: {
+          ru: "Мелкие одномембранные пузырьки, часто содержащие кристаллический белковый центр каталазы.",
+          kz: "Каталазаның кристалды өзегі бар ұсақ бір қабатты көпіршіктер.",
+          en: "Single-membrane vesicle featuring a dense, crystalline core of oxidative enzymes."
+        },
+        loc: {
+          ru: "В цитоплазме клеток растений и животных (особенно печени и почек).",
+          kz: "Өсімдіктер мен жануарлардың цитоплазмасында кездеседі.",
+          en: "Widely distributed throughout the cytoplasm of all oxidative eukaryotes."
+        },
+        fact: {
+          ru: "Фермент каталаза пероксисом способен расщеплять до миллиона молекул H₂O₂ в секунду!",
+          kz: "Пероксисомадағы каталаза ферменті секундына миллионға дейін H₂O₂ молекуласын ыдыратады!",
+          en: "Peroxisomal catalase can decompose up to one million H₂O₂ molecules per second."
+        }
+      }
+    ];
+
+    // --- APPLICATION CONTROLLER STATE ---
+    const STATE = {
+      lang: 'ru',
+      activeTab: 'explore',
+      currentCell: 'plant', // 'plant' or 'animal'
+      selectedOrganelleId: 'nucleus',
+      zoom: 1.0,
+      panX: 0,
+      panY: 0,
+      isPanning: false,
+      panStart: { x: 0, y: 0 },
+      libFilter: 'all',
+      libSearch: '',
+      diffFound: new Set(),
+      builderCellType: 'plant',
+      builderPlaced: [],
+      builderDragging: null,
+      activeProcess: 'protein',
+      processPlaying: true,
+      processStep: 0,
+      quizAnswers: {},
+      quizScore: 0
+    };
+
+    // --- INITIALIZATION ---
+    document.addEventListener('DOMContentLoaded', () => {
+      initStorage();
+      setupLocalization();
+      setupCellTypeSwitcher();
+      setupTabs();
+      setupSvgViewer();
+      setupLibrary();
+      setupComparison();
+      setupBuilder();
+      setupProcesses();
+      setupDysfunction();
+      setupTrainer();
+      setupQuiz();
+      setupExportAndPrint();
+
+      // Render initial views
+      renderCellSvg();
+      updateOrganelleDetails(STATE.selectedOrganelleId);
+      renderLibrary();
+      renderComparisonSvgs();
+      renderBuilder();
+      renderTrainer();
+      renderQuiz();
+    });
+
+    // --- LOCAL STORAGE ---
+    const STORAGE_KEY = 'ustazlab_cell_structure_v1';
+    function initStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.lang && ['ru', 'kz', 'en'].includes(parsed.lang)) STATE.lang = parsed.lang;
+          if (parsed.currentCell) STATE.currentCell = parsed.currentCell;
+          if (Array.isArray(parsed.builderPlaced)) STATE.builderPlaced = parsed.builderPlaced;
+        }
+      } catch (e) {
+        console.warn('Storage read error', e);
+      }
+    }
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lang: STATE.lang,
+          currentCell: STATE.currentCell,
+          builderPlaced: STATE.builderPlaced
+        }));
+      } catch (e) {
+        console.warn('Storage save error', e);
+      }
+    }
+
+    // --- LOCALIZATION HANDLER ---
+    function setupLocalization() {
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+      setLanguage(STATE.lang);
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      STATE.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (I18N[lang][key]) el.setAttribute('placeholder', I18N[lang][key]);
+      });
+
+      // Update dynamic elements
+      updateOrganelleDetails(STATE.selectedOrganelleId);
+      renderLibrary();
+      renderComparisonSvgs();
+      renderProcessText();
+      renderTrainer();
+      renderQuiz();
+      saveStorage();
+    }
+
+    // --- CELL TYPE SWITCHER ---
+    function setupCellTypeSwitcher() {
+      const btnPlant = document.getElementById('btnSelectPlant');
+      const btnAnimal = document.getElementById('btnSelectAnimal');
+
+      btnPlant.addEventListener('click', () => switchCellModel('plant'));
+      btnAnimal.addEventListener('click', () => switchCellModel('animal'));
+    }
+
+    function switchCellModel(type) {
+      STATE.currentCell = type;
+      document.getElementById('btnSelectPlant').classList.toggle('active', type === 'plant');
+      document.getElementById('btnSelectAnimal').classList.toggle('active', type === 'animal');
+      document.getElementById('viewerCellTitle').innerText = type === 'plant' ? I18N[STATE.lang].plantCell : I18N[STATE.lang].animalCell;
+
+      // Reset zoom/pan
+      STATE.zoom = 1.0;
+      STATE.panX = 0;
+      STATE.panY = 0;
+
+      // Select default visible organelle
+      STATE.selectedOrganelleId = 'nucleus';
+
+      renderCellSvg();
+      updateOrganelleDetails('nucleus');
+      saveStorage();
+    }
+
+    // --- TABS CONTROLLER ---
+    function setupTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-tab');
+          switchTab(tab);
+        });
+      });
+    }
+
+    function switchTab(tab) {
+      STATE.activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+      });
+      document.querySelectorAll('.tab-pane').forEach(p => {
+        p.classList.toggle('active', p.id === 'tab-' + tab);
+      });
+
+      if (tab === 'compare') {
+        renderComparisonSvgs();
+      } else if (tab === 'processes') {
+        renderProcessFrame();
+      } else if (tab === 'builder') {
+        renderBuilder();
+      }
+    }
+
+    // --- SVG CELL VIEWER ENGINE ---
+    function setupSvgViewer() {
+      const wrap = document.getElementById('cellSvgWrap');
+      const svg = document.getElementById('mainCellSvg');
+
+      document.getElementById('btnZoomIn').addEventListener('click', () => {
+        STATE.zoom = Math.min(2.5, STATE.zoom + 0.25);
+        applyTransform();
+      });
+      document.getElementById('btnZoomOut').addEventListener('click', () => {
+        STATE.zoom = Math.max(0.75, STATE.zoom - 0.25);
+        applyTransform();
+      });
+      document.getElementById('btnZoomReset').addEventListener('click', () => {
+        STATE.zoom = 1.0;
+        STATE.panX = 0;
+        STATE.panY = 0;
+        applyTransform();
+      });
+
+      // Pan dragging
+      wrap.addEventListener('mousedown', (e) => {
+        STATE.isPanning = true;
+        STATE.panStart = { x: e.clientX - STATE.panX, y: e.clientY - STATE.panY };
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!STATE.isPanning) return;
+        STATE.panX = e.clientX - STATE.panStart.x;
+        STATE.panY = e.clientY - STATE.panStart.y;
+        applyTransform();
+      });
+      window.addEventListener('mouseup', () => { STATE.isPanning = false; });
+
+      // Wheel zoom
+      wrap.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.1 : -0.1;
+        STATE.zoom = Math.max(0.6, Math.min(3.0, STATE.zoom + delta));
+        applyTransform();
+      });
+    }
+
+    function applyTransform() {
+      const svg = document.getElementById('mainCellSvg');
+      svg.style.transform = `translate(${STATE.panX}px, ${STATE.panY}px) scale(${STATE.zoom})`;
+    }
+
+    // --- RENDER DETAILED INTERACTIVE PLANT & ANIMAL CELL SVGS ---
+    function renderCellSvg() {
+      const svg = document.getElementById('mainCellSvg');
+      const isPlant = STATE.currentCell === 'plant';
+
+      let inner = '';
+
+      if (isPlant) {
+        // PLANT CELL SVG: Polygonal / Hexagonal Cell Wall, Plasma membrane, Cytoplasm, Large Central Vacuole, Chloroplasts, Nucleus, ER, Golgi, Mitochondria
+        inner = `
+          <defs>
+            <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#15803d"/>
+              <stop offset="100%" stop-color="#166534"/>
+            </linearGradient>
+            <linearGradient id="cytoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ccfbf1"/>
+              <stop offset="100%" stop-color="#99f6e4"/>
+            </linearGradient>
+            <linearGradient id="vacuoleGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="100%" stop-color="#bae6fd"/>
+            </linearGradient>
+            <linearGradient id="nucleusGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#a5b4fc"/>
+              <stop offset="100%" stop-color="#6366f1"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 1. Cell Wall (Клеточная стенка) -->
+          <polygon id="cell_wall" class="organelle-interactive" points="80,50 720,50 770,300 720,550 80,550 30,300" 
+            fill="url(#wallGrad)" stroke="#14532d" stroke-width="14" stroke-linejoin="round"/>
+
+          <!-- 2. Plasma Membrane (Плазматическая мембрана) -->
+          <polygon id="plasma_membrane" class="organelle-interactive" points="94,64 706,64 754,300 706,536 94,536 46,300" 
+            fill="#0d9488" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>
+
+          <!-- 3. Cytoplasm (Цитоплазма) -->
+          <polygon id="cytoplasm" class="organelle-interactive" points="100,70 700,70 746,300 700,530 100,530 54,300" 
+            fill="url(#cytoGrad)"/>
+
+          <!-- 4. Central Vacuole (Центральная вакуоль с тонопластом) -->
+          <path id="vacuole" class="organelle-interactive" 
+            d="M 240,140 C 440,110 650,160 660,330 C 670,480 480,500 320,490 C 210,480 180,390 190,260 Z" 
+            fill="url(#vacuoleGrad)" stroke="#38bdf8" stroke-width="5" stroke-dasharray="8 4"/>
+
+          <!-- 5. Chloroplasts (Хлоропласты) -->
+          <g id="chloroplast_1" class="organelle-interactive organelle-chloro">
+            <ellipse cx="160" cy="120" rx="42" ry="22" transform="rotate(-25 160 120)" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+            <!-- Grana thylakoid lines -->
+            <line x1="135" y1="120" x2="185" y2="120" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+            <line x1="140" y1="114" x2="180" y2="114" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+            <line x1="142" y1="126" x2="178" y2="126" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <g id="chloroplast_2" class="organelle-interactive organelle-chloro">
+            <ellipse cx="660" cy="140" rx="42" ry="22" transform="rotate(35 660 140)" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+            <line x1="635" y1="140" x2="685" y2="140" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+            <line x1="640" y1="134" x2="680" y2="134" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+            <line x1="642" y1="146" x2="678" y2="146" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <g id="chloroplast_3" class="organelle-interactive organelle-chloro">
+            <ellipse cx="140" cy="460" rx="42" ry="22" transform="rotate(45 140 460)" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+            <line x1="115" y1="460" x2="165" y2="460" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+            <line x1="120" y1="454" x2="160" y2="454" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+            <line x1="122" y1="466" x2="158" y2="466" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <!-- 6. Mitochondria (Митохондрии) -->
+          <g id="mitochondria_1" class="organelle-interactive organelle-mito">
+            <ellipse cx="660" cy="450" rx="36" ry="18" transform="rotate(-30 660 450)" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+            <!-- Cristae folds -->
+            <path d="M 635,450 Q 645,442 650,450 T 665,450 T 680,450" fill="none" stroke="#fef3c7" stroke-width="2.5"/>
+          </g>
+          <g id="mitochondria_2" class="organelle-interactive organelle-mito">
+            <ellipse cx="210" cy="510" rx="34" ry="17" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+            <path d="M 185,510 Q 195,504 200,510 T 215,510 T 230,510" fill="none" stroke="#fef3c7" stroke-width="2.5"/>
+          </g>
+
+          <!-- 7. Endoplasmic Reticulum (ЭПС) -->
+          <g id="rough_er" class="organelle-interactive">
+            <path d="M 120,260 Q 140,240 180,250 T 170,290 T 130,310 T 160,340 T 120,360" 
+              fill="none" stroke="#ec4899" stroke-width="6" stroke-linecap="round"/>
+            <!-- Ribosome dots on Rough ER -->
+            <circle cx="140" cy="245" r="2.5" fill="#991b1b"/>
+            <circle cx="165" cy="265" r="2.5" fill="#991b1b"/>
+            <circle cx="150" cy="295" r="2.5" fill="#991b1b"/>
+            <circle cx="140" cy="335" r="2.5" fill="#991b1b"/>
+          </g>
+
+          <!-- 8. Smooth ER (Гладкая ЭПС) -->
+          <g id="smooth_er" class="organelle-interactive">
+            <path d="M 130,370 Q 160,375 150,400 T 120,415" 
+              fill="none" stroke="#fb7185" stroke-width="5" stroke-linecap="round"/>
+          </g>
+
+          <!-- 9. Golgi Apparatus (Аппарат Гольджи) -->
+          <g id="golgi" class="organelle-interactive">
+            <path d="M 460,95 Q 520,85 550,110" fill="none" stroke="#a855f7" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 465,107 Q 525,97 555,122" fill="none" stroke="#a855f7" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 475,120 Q 530,110 560,135" fill="none" stroke="#a855f7" stroke-width="5" stroke-linecap="round"/>
+            <!-- Golgi vesicles -->
+            <circle cx="565" cy="115" r="4" fill="#c084fc"/>
+            <circle cx="572" cy="130" r="3.5" fill="#c084fc"/>
+          </g>
+
+          <!-- 10. Nucleus & Nucleolus (Ядро, ядрышко, ядерная оболочка) -->
+          <g id="nucleus_group">
+            <!-- Nuclear Envelope & Nucleus body -->
+            <ellipse id="nucleus" class="organelle-interactive" cx="190" cy="280" rx="60" ry="55" 
+              fill="url(#nucleusGrad)" stroke="#4338ca" stroke-width="4"/>
+            <!-- Nucleolus -->
+            <circle id="nucleolus" class="organelle-interactive" cx="180" cy="275" r="16" 
+              fill="#312e81"/>
+          </g>
+
+          <!-- Free ribosomes -->
+          <g id="ribosome" class="organelle-interactive">
+            <circle cx="280" cy="120" r="3" fill="#ef4444"/>
+            <circle cx="310" cy="105" r="3" fill="#ef4444"/>
+            <circle cx="600" cy="180" r="3" fill="#ef4444"/>
+            <circle cx="680" cy="380" r="3" fill="#ef4444"/>
+            <circle cx="240" cy="460" r="3" fill="#ef4444"/>
+          </g>
+
+          <!-- Peroxisomes -->
+          <g id="peroxisome" class="organelle-interactive">
+            <circle cx="390" cy="110" r="11" fill="#c084fc" stroke="#7e22ce" stroke-width="2"/>
+            <circle cx="390" cy="110" r="3.5" fill="#581c87"/>
+          </g>
+        `;
+      } else {
+        // ANIMAL CELL SVG: Organic, Rounded, No Cell Wall, No Chloroplast, No Large Vacuole. Has Centrosome with centrioles, Lysosomes, Mitochondria, ER, Golgi.
+        inner = `
+          <defs>
+            <linearGradient id="animalCytoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff1f2"/>
+              <stop offset="100%" stop-color="#ffe4e6"/>
+            </linearGradient>
+            <linearGradient id="animalNuclGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c7d2fe"/>
+              <stop offset="100%" stop-color="#6366f1"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 1. Plasma Membrane (Плазматическая мембрана - волнистый край) -->
+          <path id="plasma_membrane" class="organelle-interactive" 
+            d="M 120,280 C 100,160 220,70 380,60 C 560,50 710,130 730,280 C 750,420 630,530 440,540 C 250,550 140,420 120,280 Z" 
+            fill="url(#animalCytoGrad)" stroke="#f43f5e" stroke-width="7" stroke-linejoin="round"/>
+
+          <!-- 2. Cytoplasm (Цитоплазма) -->
+          <path id="cytoplasm" class="organelle-interactive" 
+            d="M 124,280 C 105,165 222,76 379,66 C 556,56 704,134 724,280 C 743,416 626,524 439,534 C 253,544 144,416 124,280 Z" 
+            fill="url(#animalCytoGrad)"/>
+
+          <!-- 3. Nucleus & Nucleolus -->
+          <g id="nucleus_group">
+            <ellipse id="nucleus" class="organelle-interactive" cx="380" cy="300" rx="85" ry="80" 
+              fill="url(#animalNuclGrad)" stroke="#4338ca" stroke-width="4.5"/>
+            <!-- Chromatin squiggles -->
+            <path d="M 340,280 Q 360,260 380,285 T 410,270" fill="none" stroke="#4f46e5" stroke-width="2"/>
+            <path d="M 330,320 Q 360,335 390,315 T 420,330" fill="none" stroke="#4f46e5" stroke-width="2"/>
+            <!-- Nucleolus -->
+            <circle id="nucleolus" class="organelle-interactive" cx="375" cy="295" r="22" fill="#312e81"/>
+          </g>
+
+          <!-- 4. Mitochondria (Митохондрии) -->
+          <g id="mitochondria_1" class="organelle-interactive organelle-mito">
+            <ellipse cx="220" cy="180" rx="38" ry="19" transform="rotate(-35 220 180)" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+            <path d="M 195,180 Q 205,173 210,180 T 225,180 T 240,180" fill="none" stroke="#fef3c7" stroke-width="2.5"/>
+          </g>
+          <g id="mitochondria_2" class="organelle-interactive organelle-mito">
+            <ellipse cx="580" cy="400" rx="38" ry="19" transform="rotate(40 580 400)" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+            <path d="M 555,400 Q 565,393 570,400 T 585,400 T 600,400" fill="none" stroke="#fef3c7" stroke-width="2.5"/>
+          </g>
+          <g id="mitochondria_3" class="organelle-interactive organelle-mito">
+            <ellipse cx="560" cy="180" rx="36" ry="18" transform="rotate(25 560 180)" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+            <path d="M 535,180 Q 545,174 550,180 T 565,180 T 580,180" fill="none" stroke="#fef3c7" stroke-width="2.5"/>
+          </g>
+
+          <!-- 5. Rough Endoplasmic Reticulum surrounding nucleus -->
+          <g id="rough_er" class="organelle-interactive">
+            <path d="M 275,250 C 255,270 250,330 270,360" fill="none" stroke="#ec4899" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 260,240 C 235,270 230,340 255,375" fill="none" stroke="#ec4899" stroke-width="6" stroke-linecap="round"/>
+            <!-- Ribosome dots on Rough ER -->
+            <circle cx="265" cy="245" r="2.5" fill="#991b1b"/>
+            <circle cx="242" cy="285" r="2.5" fill="#991b1b"/>
+            <circle cx="240" cy="320" r="2.5" fill="#991b1b"/>
+            <circle cx="258" cy="365" r="2.5" fill="#991b1b"/>
+          </g>
+
+          <!-- 6. Smooth ER -->
+          <g id="smooth_er" class="organelle-interactive">
+            <path d="M 245,390 Q 220,410 240,430 T 265,450" fill="none" stroke="#fb7185" stroke-width="5" stroke-linecap="round"/>
+          </g>
+
+          <!-- 7. Centrosome with Centrioles (Клеточный центр) -->
+          <g id="centrosome" class="organelle-interactive">
+            <circle cx="485" cy="225" r="24" fill="rgba(6, 182, 212, 0.2)" stroke="#06b6d4" stroke-dasharray="3 3"/>
+            <!-- Two orthogonal barrel centrioles -->
+            <rect x="473" y="217" width="16" height="6" rx="2" fill="#0891b2"/>
+            <rect x="485" y="213" width="6" height="16" rx="2" fill="#0891b2"/>
+          </g>
+
+          <!-- 8. Golgi Apparatus -->
+          <g id="golgi" class="organelle-interactive">
+            <path d="M 330,410 Q 380,430 430,415" fill="none" stroke="#a855f7" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 335,425 Q 385,445 435,430" fill="none" stroke="#a855f7" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 345,440 Q 390,460 440,445" fill="none" stroke="#a855f7" stroke-width="6" stroke-linecap="round"/>
+            <!-- Secretory vesicles -->
+            <circle cx="452" cy="425" r="4.5" fill="#c084fc"/>
+            <circle cx="462" cy="445" r="4" fill="#c084fc"/>
+            <circle cx="320" cy="430" r="3.5" fill="#c084fc"/>
+          </g>
+
+          <!-- 9. Lysosomes (Лизосомы - характерны для животных) -->
+          <g id="lysosome_1" class="organelle-interactive organelle-lyso">
+            <circle cx="280" cy="430" r="13" fill="#eab308" stroke="#a16207" stroke-width="2.5"/>
+            <circle cx="277" cy="427" r="4" fill="#fef08a"/>
+          </g>
+          <g id="lysosome_2" class="organelle-interactive organelle-lyso">
+            <circle cx="510" cy="120" r="11" fill="#eab308" stroke="#a16207" stroke-width="2.5"/>
+            <circle cx="508" cy="118" r="3.5" fill="#fef08a"/>
+          </g>
+
+          <!-- 10. Peroxisomes -->
+          <g id="peroxisome" class="organelle-interactive">
+            <circle cx="210" cy="330" r="10" fill="#c084fc" stroke="#7e22ce" stroke-width="2"/>
+            <circle cx="210" cy="330" r="3" fill="#581c87"/>
+          </g>
+
+          <!-- Free ribosomes -->
+          <g id="ribosome" class="organelle-interactive">
+            <circle cx="310" cy="160" r="3" fill="#ef4444"/>
+            <circle cx="340" cy="140" r="3" fill="#ef4444"/>
+            <circle cx="480" cy="370" r="3" fill="#ef4444"/>
+            <circle cx="520" cy="340" r="3" fill="#ef4444"/>
+            <circle cx="630" cy="270" r="3" fill="#ef4444"/>
+            <circle cx="260" cy="480" r="3" fill="#ef4444"/>
+          </g>
+        `;
+      }
+
+      svg.innerHTML = inner;
+
+      // Attach click events to organelles
+      svg.querySelectorAll('.organelle-interactive').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          let organelleId = el.id;
+          if (organelleId.startsWith('chloroplast')) organelleId = 'chloroplast';
+          if (organelleId.startsWith('mitochondria')) organelleId = 'mitochondria';
+          if (organelleId.startsWith('lysosome')) organelleId = 'lysosome';
+
+          selectOrganelle(organelleId);
+        });
+      });
+
+      highlightSelectedOrganelle();
+    }
+
+    function selectOrganelle(id) {
+      STATE.selectedOrganelleId = id;
+      highlightSelectedOrganelle();
+      updateOrganelleDetails(id);
+    }
+
+    function highlightSelectedOrganelle() {
+      const svg = document.getElementById('mainCellSvg');
+      svg.querySelectorAll('.organelle-interactive').forEach(el => {
+        let match = el.id === STATE.selectedOrganelleId;
+        if (STATE.selectedOrganelleId === 'chloroplast' && el.id.startsWith('chloroplast')) match = true;
+        if (STATE.selectedOrganelleId === 'mitochondria' && el.id.startsWith('mitochondria')) match = true;
+        if (STATE.selectedOrganelleId === 'lysosome' && el.id.startsWith('lysosome')) match = true;
+
+        el.classList.toggle('selected', match);
+      });
+    }
+
+    function updateOrganelleDetails(id) {
+      const organelle = ORGANELLES_DB.find(o => o.id === id) || ORGANELLES_DB[0];
+
+      document.getElementById('detName').innerText = organelle.names[STATE.lang];
+      document.getElementById('detSubNames').innerText = `${organelle.names.ru} (RU) • ${organelle.names.kz} (KZ) • ${organelle.names.en} (EN)`;
+
+      // Tags
+      const tagsContainer = document.getElementById('detTags');
+      tagsContainer.innerHTML = '';
+      if (organelle.plant && organelle.animal) {
+        tagsContainer.innerHTML += `<span class="tag tag-both">${STATE.lang === 'ru' ? 'Обе клетки' : (STATE.lang === 'kz' ? 'Екі жасушада' : 'Both Cells')}</span>`;
+      } else if (organelle.plant) {
+        tagsContainer.innerHTML += `<span class="tag tag-plant">${STATE.lang === 'ru' ? 'Только растения' : (STATE.lang === 'kz' ? 'Тек өсімдік' : 'Plant Only')}</span>`;
+      } else if (organelle.animal) {
+        tagsContainer.innerHTML += `<span class="tag tag-animal">${STATE.lang === 'ru' ? 'Только животные' : (STATE.lang === 'kz' ? 'Тек жануар' : 'Animal Only')}</span>`;
+      }
+
+      document.getElementById('detFunction').innerText = organelle.fn[STATE.lang];
+      document.getElementById('detStructure').innerText = organelle.struct[STATE.lang];
+      document.getElementById('detLocation').innerText = organelle.loc[STATE.lang];
+      document.getElementById('detFact').innerText = organelle.fact[STATE.lang];
+    }
+
+    // --- TAB 2: ORGANELLES ENCYCLOPEDIA / LIBRARY ---
+    function setupLibrary() {
+      const searchInput = document.getElementById('libSearchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          STATE.libSearch = e.target.value;
+          renderLibrary();
+        });
+      }
+
+      const chips = document.querySelectorAll('.filter-chips .chip');
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          STATE.libFilter = chip.getAttribute('data-filter') || 'all';
+          renderLibrary();
+        });
+      });
+    }
+
+    function renderLibrary() {
+      const grid = document.getElementById('libGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const filter = STATE.libFilter;
+      const search = (STATE.libSearch || '').toLowerCase().trim();
+
+      const items = ORGANELLES_DB.filter(item => {
+        if (filter === 'plant' && !item.plant) return false;
+        if (filter === 'animal' && !item.animal) return false;
+        if (filter === 'both' && (!item.plant || !item.animal)) return false;
+        if (filter === 'energy' && item.roleCategory !== 'energy') return false;
+        if (filter === 'synthesis' && item.roleCategory !== 'synthesis') return false;
+        if (filter === 'transport' && item.roleCategory !== 'transport') return false;
+
+        if (search) {
+          const matchRu = (item.names.ru || '').toLowerCase().includes(search);
+          const matchKz = (item.names.kz || '').toLowerCase().includes(search);
+          const matchEn = (item.names.en || '').toLowerCase().includes(search);
+          if (!matchRu && !matchKz && !matchEn) return false;
+        }
+        return true;
+      });
+
+      const countBadge = document.getElementById('libCountBadge');
+      if (countBadge) {
+        countBadge.innerText = `${STATE.lang === 'ru' ? 'Всего' : (STATE.lang === 'kz' ? 'Барлығы' : 'Total')}: ${items.length}`;
+      }
+
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'library-card';
+        card.innerHTML = `
+          <div class="lib-card-header">
+            <span class="lib-card-icon">${item.icon}</span>
+            <div>
+              <div class="lib-card-title">${item.names[STATE.lang]}</div>
+              <div class="lib-card-sub">${item.names.ru} • ${item.names.kz} • ${item.names.en}</div>
+            </div>
+          </div>
+          <div class="lib-card-body">
+            <p><strong>${I18N[STATE.lang].functionHeader}</strong> ${item.fn[STATE.lang]}</p>
+            <p><strong>${I18N[STATE.lang].structureHeader}</strong> ${item.struct[STATE.lang]}</p>
+          </div>
+          <div class="lib-card-footer">
+            <button class="btn btn-sm btn-outline btn-inspect">${STATE.lang === 'ru' ? '🔍 Исследовать на схеме' : (STATE.lang === 'kz' ? '🔍 Сұлбада зерттеу' : '🔍 Inspect on Diagram')}</button>
+          </div>
+        `;
+        card.querySelector('.btn-inspect').addEventListener('click', () => {
+          switchTab('explore');
+          if (item.plant && !item.animal) switchCellModel('plant');
+          else if (item.animal && !item.plant) switchCellModel('animal');
+          selectOrganelle(item.id);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    // --- TAB 3: COMPARISON & "SPOT THE DIFFERENCES" GAME ---
+    const DIFF_TARGETS = [
+      { id: 'cell_wall', name: { ru: 'Клеточная стенка (только растения)', kz: 'Жасуша қабырғасы (тек өсімдік)', en: 'Cell Wall (Plants only)' } },
+      { id: 'chloroplast', name: { ru: 'Хлоропласты (только фотосинтезирующие растения)', kz: 'Хлоропластар (тек өсімдіктер)', en: 'Chloroplasts (Plants only)' } },
+      { id: 'vacuole', name: { ru: 'Крупная центральная вакуоль (растения)', kz: 'Ірі орталық вакуоль (өсімдік)', en: 'Central Vacuole (Plants)' } },
+      { id: 'centrosome', name: { ru: 'Центросома с центриолями (животные)', kz: 'Центросома центриольдерімен (жануарлар)', en: 'Centrosome with centrioles (Animals)' } }
+    ];
+
+    function setupComparison() {
+      renderDiffGameBadges();
+    }
+
+    function renderComparisonSvgs() {
+      // Small side-by-side plant
+      const pSvg = document.getElementById('comparePlantSvg');
+      pSvg.innerHTML = `
+        <polygon points="40,25 360,25 385,150 360,275 40,275 15,150" fill="#15803d" stroke="#14532d" stroke-width="8"/>
+        <polygon points="50,35 350,35 372,150 350,265 50,265 25,150" fill="#ccfbf1"/>
+        <ellipse cx="200" cy="150" rx="90" ry="60" fill="#bae6fd" stroke="#38bdf8" stroke-width="3"/>
+        <circle cx="100" cy="150" r="28" fill="#6366f1"/>
+        <ellipse cx="290" cy="80" rx="20" ry="11" fill="#16a34a"/>
+        <ellipse cx="290" cy="220" rx="20" ry="11" fill="#16a34a"/>
+        <ellipse cx="120" cy="80" rx="18" ry="9" fill="#f59e0b"/>
+      `;
+
+      // Small side-by-side animal
+      const aSvg = document.getElementById('compareAnimalSvg');
+      aSvg.innerHTML = `
+        <path d="M 60,140 C 50,80 110,35 190,30 C 280,25 355,65 365,140 C 375,210 315,265 220,270 C 125,275 70,210 60,140 Z" fill="#ffe4e6" stroke="#f43f5e" stroke-width="4"/>
+        <circle cx="200" cy="150" r="42" fill="#6366f1"/>
+        <circle cx="200" cy="150" r="14" fill="#312e81"/>
+        <circle cx="250" cy="115" r="12" fill="rgba(6, 182, 212, 0.4)" stroke="#06b6d4"/>
+        <ellipse cx="120" cy="90" rx="18" ry="9" fill="#f59e0b"/>
+        <ellipse cx="290" cy="200" rx="18" ry="9" fill="#f59e0b"/>
+        <circle cx="130" cy="210" r="8" fill="#eab308"/>
+      `;
+    }
+
+    function renderDiffGameBadges() {
+      const container = document.getElementById('diffTargetsList');
+      container.innerHTML = '';
+
+      DIFF_TARGETS.forEach(t => {
+        const badge = document.createElement('div');
+        const isFound = STATE.diffFound.has(t.id);
+        badge.className = 'diff-badge' + (isFound ? ' found' : '');
+        badge.innerHTML = (isFound ? '✅ ' : '❓ ') + t.name[STATE.lang];
+
+        badge.addEventListener('click', () => {
+          if (!STATE.diffFound.has(t.id)) {
+            STATE.diffFound.add(t.id);
+            renderDiffGameBadges();
+            document.getElementById('diffFoundCount').innerText = STATE.diffFound.size;
+            if (STATE.diffFound.size === DIFF_TARGETS.length) {
+              document.getElementById('diffGameReward').style.display = 'block';
+            }
+          }
+        });
+        container.appendChild(badge);
+      });
+    }
+
+    // --- TAB 4: CELL BUILDER / CONSTRUCTOR ---
+    function setupBuilder() {
+      const bp = document.getElementById('builderPalette');
+      bp.innerHTML = '';
+
+      ORGANELLES_DB.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'palette-item';
+        div.innerHTML = `<span style="font-size:1.2rem;">${item.icon}</span> <span>${item.names[STATE.lang]}</span>`;
+        div.addEventListener('click', () => addOrganelleToBuilder(item.id));
+        bp.appendChild(div);
+      });
+
+      document.getElementById('btnBuilderModePlant').addEventListener('click', () => {
+        STATE.builderCellType = 'plant';
+        renderBuilder();
+      });
+      document.getElementById('btnBuilderModeAnimal').addEventListener('click', () => {
+        STATE.builderCellType = 'animal';
+        renderBuilder();
+      });
+
+      document.getElementById('btnClearBuilder').addEventListener('click', () => {
+        STATE.builderPlaced = [];
+        renderBuilder();
+        document.getElementById('builderFeedback').className = 'builder-feedback';
+        saveStorage();
+      });
+
+      document.getElementById('btnValidateModel').addEventListener('click', validateBuilderModel);
+
+      document.getElementById('btnShowCorrectModel').addEventListener('click', () => {
+        if (STATE.builderCellType === 'plant') {
+          STATE.builderPlaced = [
+            { id: 'cell_wall', x: 350, y: 250, r: 180 },
+            { id: 'plasma_membrane', x: 350, y: 250, r: 170 },
+            { id: 'cytoplasm', x: 350, y: 250, r: 165 },
+            { id: 'vacuole', x: 420, y: 250, r: 90 },
+            { id: 'nucleus', x: 230, y: 250, r: 45 },
+            { id: 'chloroplast', x: 250, y: 140, r: 30 },
+            { id: 'mitochondria', x: 460, y: 380, r: 25 }
+          ];
+        } else {
+          STATE.builderPlaced = [
+            { id: 'plasma_membrane', x: 350, y: 250, r: 170 },
+            { id: 'cytoplasm', x: 350, y: 250, r: 165 },
+            { id: 'nucleus', x: 350, y: 250, r: 60 },
+            { id: 'centrosome', x: 430, y: 200, r: 20 },
+            { id: 'mitochondria', x: 250, y: 350, r: 25 },
+            { id: 'lysosome', x: 460, y: 320, r: 15 }
+          ];
+        }
+        renderBuilder();
+        validateBuilderModel();
+      });
+    }
+
+    function addOrganelleToBuilder(id) {
+      const count = STATE.builderPlaced.length;
+      // Stagger initial position
+      const x = 200 + (count % 5) * 70;
+      const y = 160 + Math.floor(count / 5) * 60;
+      STATE.builderPlaced.push({ id, x, y, r: id === 'nucleus' ? 45 : (id === 'vacuole' ? 70 : 25) });
+      renderBuilder();
+      saveStorage();
+    }
+
+    function renderBuilder() {
+      const svg = document.getElementById('builderSvg');
+      svg.innerHTML = '';
+
+      const isPlant = STATE.builderCellType === 'plant';
+
+      // Base membrane outline
+      if (isPlant) {
+        svg.innerHTML += `
+          <polygon points="70,50 630,50 670,250 630,450 70,450 30,250" fill="#f0fdf4" stroke="#15803d" stroke-width="8" stroke-dasharray="6 3"/>
+          <text x="350" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">Контур растительной клетки</text>
+        `;
+      } else {
+        svg.innerHTML += `
+          <path d="M 80,240 C 60,110 200,60 350,55 C 500,50 640,120 660,240 C 680,360 570,450 400,455 C 230,460 100,370 80,240 Z" fill="#fff1f2" stroke="#f43f5e" stroke-width="5" stroke-dasharray="6 3"/>
+          <text x="350" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="#f43f5e">Контур животной клетки</text>
+        `;
+      }
+
+      // Render placed items with drag handlers
+      STATE.builderPlaced.forEach((item, idx) => {
+        const organelle = ORGANELLES_DB.find(o => o.id === item.id) || ORGANELLES_DB[0];
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'builder-placed-item');
+        g.setAttribute('style', 'cursor:move;');
+
+        g.innerHTML = `
+          <circle cx="${item.x}" cy="${item.y}" r="${item.r}" fill="${organelle.color}" fill-opacity="0.8" stroke="white" stroke-width="2.5"/>
+          <text x="${item.x}" y="${item.y + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="white">${organelle.icon}</text>
+          <text x="${item.x}" y="${item.y + item.r + 14}" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">${organelle.names[STATE.lang]}</text>
+        `;
+
+        // Delete button on double click
+        g.addEventListener('dblclick', () => {
+          STATE.builderPlaced.splice(idx, 1);
+          renderBuilder();
+          saveStorage();
+        });
+
+        // Drag events (Mouse + Touch)
+        g.addEventListener('mousedown', (e) => {
+          e.stopPropagation();
+          STATE.builderDragging = { idx, startX: e.clientX, startY: e.clientY, origX: item.x, origY: item.y };
+        });
+
+        g.addEventListener('touchstart', (e) => {
+          e.stopPropagation();
+          const t = e.touches[0];
+          STATE.builderDragging = { idx, startX: t.clientX, startY: t.clientY, origX: item.x, origY: item.y };
+        }, { passive: true });
+
+        svg.appendChild(g);
+      });
+    }
+
+    // Drag move on builder SVG (Mouse + Touch)
+    function handleBuilderMove(clientX, clientY) {
+      if (!STATE.builderDragging) return;
+      const dx = clientX - STATE.builderDragging.startX;
+      const dy = clientY - STATE.builderDragging.startY;
+      const item = STATE.builderPlaced[STATE.builderDragging.idx];
+      if (item) {
+        item.x = Math.max(50, Math.min(650, STATE.builderDragging.origX + dx));
+        item.y = Math.max(50, Math.min(450, STATE.builderDragging.origY + dy));
+        renderBuilder();
+      }
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      handleBuilderMove(e.clientX, e.clientY);
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!STATE.builderDragging) return;
+      const t = e.touches[0];
+      handleBuilderMove(t.clientX, t.clientY);
+    }, { passive: true });
+
+    function handleBuilderEnd() {
+      if (STATE.builderDragging) {
+        STATE.builderDragging = null;
+        saveStorage();
+      }
+    }
+
+    window.addEventListener('mouseup', handleBuilderEnd);
+    window.addEventListener('touchend', handleBuilderEnd);
+
+    function validateBuilderModel() {
+      const isPlant = STATE.builderCellType === 'plant';
+      const placedIds = new Set(STATE.builderPlaced.map(p => p.id));
+      const fb = document.getElementById('builderFeedback');
+
+      const errors = [];
+      const warnings = [];
+
+      if (isPlant) {
+        if (!placedIds.has('cell_wall')) errors.push(STATE.lang === 'ru' ? 'Отсутствует клеточная стенка (обязательна для растительной клетки).' : (STATE.lang === 'kz' ? 'Жасуша қабырғасы жоқ.' : 'Cell wall is missing.'));
+        if (!placedIds.has('plasma_membrane')) errors.push(STATE.lang === 'ru' ? 'Отсутствует плазматическая мембрана.' : 'Plasma membrane is missing.');
+        if (!placedIds.has('nucleus')) errors.push(STATE.lang === 'ru' ? 'Отсутствует ядро.' : 'Nucleus is missing.');
+        if (!placedIds.has('vacuole')) errors.push(STATE.lang === 'ru' ? 'Отсутствует крупная центральная вакуоль.' : 'Central vacuole is missing.');
+        if (placedIds.has('centrosome')) warnings.push(STATE.lang === 'ru' ? 'Центросома с центриолями не характерна для большинства высших растений.' : 'Centrosome is atypical for higher plants.');
+      } else {
+        if (placedIds.has('cell_wall')) errors.push(STATE.lang === 'ru' ? 'ОШИБКА: Животная клетка НЕ имеет целлюлозной клеточной стенки!' : 'ERROR: Animal cells do NOT possess a cellulose cell wall!');
+        if (placedIds.has('chloroplast')) errors.push(STATE.lang === 'ru' ? 'ОШИБКА: Животная клетка НЕ содержит хлоропластов!' : 'ERROR: Animal cells do NOT contain chloroplasts!');
+        if (placedIds.has('vacuole')) warnings.push(STATE.lang === 'ru' ? 'Крупная центральная вакуоль не свойственна типичной животной клетке.' : 'Large central vacuole is not characteristic of animal cells.');
+        if (!placedIds.has('plasma_membrane')) errors.push(STATE.lang === 'ru' ? 'Отсутствует плазматическая мембрана.' : 'Plasma membrane is missing.');
+        if (!placedIds.has('nucleus')) errors.push(STATE.lang === 'ru' ? 'Отсутствует ядро.' : 'Nucleus is missing.');
+      }
+
+      if (errors.length === 0 && warnings.length === 0) {
+        fb.className = 'builder-feedback show success';
+        fb.innerHTML = '🎉 ' + (STATE.lang === 'ru' ? 'Отлично! Клетка собрана правильно и содержит все ключевые структуры без биологических противоречий.' : 'Great job! Model is biologically accurate.');
+      } else {
+        fb.className = 'builder-feedback show warning';
+        let html = '<strong>' + (STATE.lang === 'ru' ? 'Результат проверки:' : 'Validation Results:') + '</strong><br>';
+        errors.forEach(e => { html += '❌ ' + e + '<br>'; });
+        warnings.forEach(w => { html += '⚠️ ' + w + '<br>'; });
+        fb.innerHTML = html;
+      }
+    }
+
+    // --- TAB 5: ANIMATED CELLULAR PROCESSES ---
+    let procAnimId = null;
+    let procTime = 0;
+
+    const PROCESS_INFO = {
+      protein: {
+        title: { ru: '1. Синтез белка на рибосоме (Трансляция)', kz: '1. Рибосомадағы ақуыз синтезі (Трансляция)', en: '1. Protein Synthesis at the Ribosome' },
+        steps: [
+          { ru: 'Матричная РНК (мРНК) связывается с малой субъединицей рибосомы в цитоплазме.', kz: 'мРНҚ цитоплазмада рибосоманың кіші суббірлігімен байланысады.', en: 'mRNA binds to the small ribosomal subunit in the cytosol.' },
+          { ru: 'Транспортные РНК (тРНК) доставляют соответствующие аминокислоты к рибосоме.', kz: 'тРНҚ сәйкес аминқышқылдарын рибосомаға тасымалдайды.', en: 'tRNA molecules deliver matching amino acids based on codon recognition.' },
+          { ru: 'Формируется пептидная связь, наращивая белковую цепочку.', kz: 'Пептидтік байланыс түзіліп, ақуыз тізбегі ұзарады.', en: 'Peptide bonds form, extending the nascent polypeptide chain.' },
+          { ru: 'Полипептид отделяется и сворачивается в третичную структуру.', kz: 'Полипептид бөлініп, кеңістіктік құрылымға оралады.', en: 'The completed polypeptide detaches and folds into its 3D native structure.' }
+        ]
+      },
+      respiration: {
+        title: { ru: '2. Клеточное дыхание в митохондрии', kz: '2. Митохондриядағы жасушалық тыныс алу', en: '2. Cellular Respiration in Mitochondria' },
+        steps: [
+          { ru: 'Пируват из цитоплазмы и кислород (O₂) поступают в митохондрию.', kz: 'Цитоплазмадан пируват пен оттек (O₂) митохондрияға енеді.', en: 'Pyruvate from glycolysis and oxygen (O₂) enter the mitochondrion.' },
+          { ru: 'В матриксе протекает цикл Кребса, выделяя углекислый газ CO₂.', kz: 'Матриксте Кребс циклі жүріп, CO₂ бөлінеді.', en: 'Krebs cycle in the matrix generates reducing carriers and CO₂.' },
+          { ru: 'Электроны движутся по дыхательной цепи на кристах внутренней мембраны.', kz: 'Электрондар кристалардағы тыныс алу тізбегімен қозғалады.', en: 'Electrons pass along the electron transport chain on the inner cristae membrane.' },
+          { ru: 'АТФ-синтаза синтезирует молекулы АТФ (энергетическую валюту клетки).', kz: 'АТФ-синтаза жасушаның энергиясы — АТФ молекулаларын түзеді.', en: 'ATP synthase harnesses the proton gradient to synthesize ATP.' }
+        ]
+      },
+      photosynthesis: {
+        title: { ru: '3. Фотосинтез в хлоропласте', kz: '3. Хлоропласттағы фотосинтез', en: '3. Photosynthesis in Chloroplast' },
+        steps: [
+          { ru: 'Кванты света поглощаются хлорофиллом на мембранах тилакоидов.', kz: 'Жарық кванттары тилакоидтардағы хлорофиллмен жұтылады.', en: 'Photons strike chlorophyll pigments embedded in thylakoids.' },
+          { ru: 'Происходит фотолиз воды: 2H₂O ➔ 4H⁺ + 4e⁻ + O₂↑ (выделяется кислород).', kz: 'Судың фотолизі: бос оттек O₂ бөлінеді.', en: 'Photolysis of water generates protons, electrons, and releases O₂.' },
+          { ru: 'В строме хлоропласта запускается цикл Кальвина с участием фермента Рубиско.', kz: 'Стромада Рубиско ферментінің қатысуымен Кальвин циклі жүреді.', en: 'Calvin cycle in the stroma fixes carbon dioxide (CO₂) via RuBisCO.' },
+          { ru: 'Синтезируются молекулы глюкозы и крахмала.', kz: 'Глюкоза және крахмал молекулалары түзіледі.', en: 'Glucose and starch storage polysaccharides are synthesized.' }
+        ]
+      },
+      transport: {
+        title: { ru: '4. Избирательный транспорт через мембрану', kz: '4. Жарғақша арқылы таңдамалы тасымалдау', en: '4. Selective Membrane Transport' },
+        steps: [
+          { ru: 'Малые неполярные молекулы диффундируют прямо через липидный бислой.', kz: 'Шағын молекулалар липидті биқабат арқылы еркін өтеді.', en: 'Small nonpolar molecules diffuse directly across the hydrophobic lipid core.' },
+          { ru: 'Ионы и глюкоза проходят через специализированные белковые каналы.', kz: 'Иондар мен глюкоза арнайы ақуыздық өзекшелер арқылы өтеді.', en: 'Ions and glucose pass via facilitated diffusion through protein channels.' },
+          { ru: 'Активный транспорт использует энергию АТФ против градиента концентрации.', kz: 'Белсенді тасымал концентрация градиентіне қарсы АТФ энергиясын жұмсайды.', en: 'Active pumps consume ATP to transport solutes against electrochemical gradients.' },
+          { ru: 'Мембранный потенциал и гомеостаз клетки сохраняются стабильными.', kz: 'Жасушаның тұрақтылығы мен иондық балансы сақталады.', en: 'Cellular homeostasis and osmotic equilibrium are maintained.' }
+        ]
+      },
+      secretion: {
+        title: { ru: '5. Секреторный путь: ЭПС ➔ Гольджи ➔ Мембрана', kz: '5. Секреторлық жол: ЭПТ ➔ Гольджи ➔ Жарғақша', en: '5. Secretory Pathway' },
+        steps: [
+          { ru: 'Белок синтезируется на шероховатой ЭПС и упаковывается в транспортный пузырек.', kz: 'Ақуыз бұдыр ЭПТ-да синтезделіп, көпіршікке оралады.', en: 'Protein is synthesized into the rough ER lumen and packed into a transport vesicle.' },
+          { ru: 'Пузырек доставляет белок к цис-стороне аппарата Гольджи.', kz: 'Көпіршік ақуызды Гольджи аппаратына жеткізеді.', en: 'Vesicle buds off ER and fuses with the cis-cisterna of the Golgi apparatus.' },
+          { ru: 'В цистернах Гольджи происходит ферментативное дозревание и сортировка.', kz: 'Гольджи қалташаларында ақуыз өңделіп сұрыпталады.', en: 'Macromolecules undergo glycosylation and post-translational sorting.' },
+          { ru: 'Секреторный пузырек сливается с плазматической мембраной (экзоцитоз).', kz: 'Секреторлық көпіршік сыртқы жарғақшамен қосылып, затты шығарады (экзоцитоз).', en: 'Secretory vesicle fuses with the plasma membrane, releasing cargo via exocytosis.' }
+        ]
+      }
+    };
+
+    function setupProcesses() {
+      document.querySelectorAll('.process-selector button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.process-selector button').forEach(b => {
+            b.className = 'btn btn-sm btn-outline';
+          });
+          btn.className = 'btn btn-sm btn-primary';
+          STATE.activeProcess = btn.getAttribute('data-p');
+          STATE.processStep = 0;
+          renderProcessText();
+        });
+      });
+
+      const playBtn = document.getElementById('btnProcPlayPause');
+      playBtn.addEventListener('click', () => {
+        STATE.processPlaying = !STATE.processPlaying;
+        playBtn.innerText = STATE.processPlaying ? '⏸️ Пауза' : '▶️ Старт';
+      });
+
+      document.getElementById('btnProcReset').addEventListener('click', () => {
+        procTime = 0;
+        STATE.processStep = 0;
+        renderProcessText();
+      });
+
+      startProcessLoop();
+      renderProcessText();
+    }
+
+    function renderProcessText() {
+      const pData = PROCESS_INFO[STATE.activeProcess];
+      if (!pData) return;
+
+      const stepIdx = STATE.processStep % 4;
+      document.getElementById('procStepBadge').innerText = `${STATE.lang === 'ru' ? 'Шаг' : (STATE.lang === 'kz' ? 'Қадам' : 'Step')}: ${stepIdx + 1} / 4`;
+      document.getElementById('processExplanationText').innerHTML = `
+        <h4 style="color:#6ee7b7; margin-bottom:0.3rem;">${pData.title[STATE.lang]}</h4>
+        <p>${pData.steps[stepIdx][STATE.lang]}</p>
+      `;
+    }
+
+    function startProcessLoop() {
+      const canvas = document.getElementById('processCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function loop() {
+        if (STATE.processPlaying && STATE.activeTab === 'processes') {
+          procTime += 0.02;
+          const newStep = Math.floor(procTime / 4) % 4;
+          if (newStep !== STATE.processStep) {
+            STATE.processStep = newStep;
+            renderProcessText();
+          }
+        }
+        renderProcessFrame();
+        procAnimId = requestAnimationFrame(loop);
+      }
+      procAnimId = requestAnimationFrame(loop);
+    }
+
+    function renderProcessFrame() {
+      const canvas = document.getElementById('processCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      if (STATE.activeProcess === 'protein') {
+        // RIBOSOME PROTEIN SYNTHESIS
+        // Large & small subunit
+        ctx.fillStyle = '#4f46e5';
+        // Large subunit
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.45, 120, 70, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Small subunit
+        ctx.fillStyle = '#6366f1';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.65, 100, 35, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // mRNA strand sliding through cleft
+        const mrnaShift = (procTime * 40) % 60;
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.1, h * 0.55);
+        ctx.lineTo(w * 0.9, h * 0.55);
+        ctx.stroke();
+
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 12px monospace';
+        ctx.fillText("5'--[AUG][GCC][UAG][GGC][AAA][UUC]--3' mRNA", w * 0.15, h * 0.53);
+
+        // tRNA docking
+        const trnaX = w * 0.5 - 20;
+        const trnaY = h * 0.35;
+        ctx.fillStyle = '#10b981';
+        ctx.fillRect(trnaX, trnaY, 35, 50);
+        ctx.fillStyle = 'white';
+        ctx.font = '10px sans-serif';
+        ctx.fillText('tRNA', trnaX + 4, trnaY + 30);
+
+        // Growing polypeptide chain
+        ctx.fillStyle = '#ec4899';
+        for (let i = 0; i < 6; i++) {
+          const px = w * 0.5 + 20 + i * 16;
+          const py = h * 0.22 - Math.sin(i + procTime * 2) * 8;
+          ctx.beginPath();
+          ctx.arc(px, py, 9, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#fbcfe8';
+        ctx.font = '11px sans-serif';
+        ctx.fillText('Полипептид (белок)', w * 0.5 + 30, h * 0.15);
+
+      } else if (STATE.activeProcess === 'respiration') {
+        // MITOCHONDRIAL RESPIRATION
+        // Outer membrane
+        ctx.strokeStyle = '#b45309';
+        ctx.lineWidth = 8;
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.15)';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.5, 260, 130, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Inner membrane cristae
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        for (let x = w * 0.3; x <= w * 0.7; x += 40) {
+          ctx.moveTo(x, h * 0.38);
+          ctx.lineTo(x + 10, h * 0.5);
+          ctx.lineTo(x, h * 0.62);
+        }
+        ctx.stroke();
+
+        // O2 & Glucose flowing in
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = 'bold 14px sans-serif';
+        ctx.fillText('Кислород (O₂) + Пируват ➔', w * 0.12, h * 0.4);
+
+        // ATP sparkling
+        const atpPulse = Math.sin(procTime * 5) * 4;
+        ctx.fillStyle = '#fef08a';
+        ctx.font = 'bold 18px sans-serif';
+        ctx.fillText('⚡ АТФ + CO₂ + H₂O', w * 0.68, h * 0.5 + atpPulse);
+
+      } else if (STATE.activeProcess === 'photosynthesis') {
+        // CHLOROPLAST PHOTOSYNTHESIS
+        // Chloroplast outline
+        ctx.strokeStyle = '#14532d';
+        ctx.lineWidth = 8;
+        ctx.fillStyle = 'rgba(34, 197, 94, 0.2)';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.5, h * 0.5, 260, 130, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Thylakoid grana stacks
+        ctx.fillStyle = '#16a34a';
+        for (let g = 0; g < 4; g++) {
+          const gx = w * 0.35 + g * 80;
+          for (let d = 0; d < 5; d++) {
+            ctx.fillRect(gx - 22, h * 0.4 + d * 10, 44, 7);
+          }
+        }
+
+        // Sunlight photon rays
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 3;
+        for (let r = 0; r < 4; r++) {
+          const rx = w * 0.25 + r * 50;
+          ctx.beginPath();
+          ctx.moveTo(rx - 30, 30);
+          ctx.lineTo(rx + 20, h * 0.4);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('Свет ➔ Фотолиз H₂O', w * 0.18, 50);
+
+        // Released O2 & Glucose
+        ctx.fillStyle = '#67e8f9';
+        ctx.fillText('➔ O₂↑ (в атмосферу)', w * 0.65, h * 0.35);
+        ctx.fillStyle = '#fde68a';
+        ctx.fillText('➔ C₆H₁₂O₆ (Глюкоза)', w * 0.65, h * 0.65);
+
+      } else if (STATE.activeProcess === 'transport') {
+        // MEMBRANE TRANSPORT
+        const memY = h * 0.5;
+
+        // Lipid bilayer heads and tails
+        ctx.fillStyle = '#0d9488';
+        for (let x = 40; x < w - 40; x += 16) {
+          if (x > w * 0.42 && x < w * 0.58) continue; // Protein channel gap
+          ctx.beginPath();
+          ctx.arc(x, memY - 20, 6, 0, Math.PI * 2);
+          ctx.arc(x, memY + 20, 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Protein channel
+        ctx.fillStyle = '#6366f1';
+        ctx.fillRect(w * 0.44, memY - 35, 30, 70);
+        ctx.fillRect(w * 0.52, memY - 35, 30, 70);
+
+        // Particles moving through channel
+        const flowY = memY - 45 + ((procTime * 60) % 90);
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        ctx.arc(w * 0.495, flowY, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '12px sans-serif';
+        ctx.fillText('Снаружи клетки (высокая концентрация)', w * 0.1, memY - 60);
+        ctx.fillText('Внутри клетки (цитозоль)', w * 0.1, memY + 70);
+
+      } else if (STATE.activeProcess === 'secretion') {
+        // SECRETORY PATHWAY: ER -> Golgi -> Plasma Membrane
+        // 1. Rough ER
+        ctx.fillStyle = '#ec4899';
+        ctx.fillRect(80, h * 0.3, 110, 140);
+        ctx.fillStyle = 'white';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('ЭПС', 115, h * 0.5);
+
+        // 2. Transport Vesicle moving
+        const vPos = (procTime * 50) % 180;
+        ctx.fillStyle = '#f43f5e';
+        ctx.beginPath();
+        ctx.arc(220 + vPos * 0.7, h * 0.48, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 3. Golgi
+        ctx.fillStyle = '#a855f7';
+        ctx.fillRect(400, h * 0.25, 90, 160);
+        ctx.fillStyle = 'white';
+        ctx.fillText('Гольджи', 415, h * 0.5);
+
+        // 4. Secretory vesicle fusing with membrane
+        ctx.fillStyle = '#10b981';
+        ctx.fillRect(w - 70, 40, 20, h - 80); // Plasma membrane
+        ctx.fillStyle = 'white';
+        ctx.fillText('Мембрана', w - 140, h * 0.5);
+
+        // Exocytosis arrow
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(530, h * 0.5);
+        ctx.lineTo(w - 80, h * 0.5);
+        ctx.stroke();
+      }
+    }
+
+    // --- TAB 6: DYSFUNCTION SIMULATOR («Что произойдёт, если...?») ---
+    const DYSFUNCTION_DATA = [
+      {
+        id: 'mitochondria',
+        icon: '⚡',
+        name: { ru: 'Повреждение митохондрий', kz: 'Митохондрияның зақымдалуы', en: 'Mitochondrial Impairment' },
+        res: {
+          ru: '<strong>Последствия:</strong> Резко падает уровень синтеза АТФ. Клетка переходит на менее эффективный анаэробный гликолиз, накапливается лактат, замедляется активный транспорт и энергозатратные синтезы. При продолжительном дефиците энергии запускается клеточное старение или апоптоз.',
+          kz: '<strong>Салдары:</strong> АТФ синтезі күрт төмендейді. Жасуша анаэробты гликолизге көшеді, лактат жинақталады, белсенді тасымал бәсеңдейді.',
+          en: '<strong>Consequences:</strong> Cellular ATP reserves plummet. The cell relies on less efficient glycolysis, energetic transport slows, and prolonged energy deficit may induce apoptosis.'
+        }
+      },
+      {
+        id: 'ribosome',
+        icon: '🔴',
+        name: { ru: 'Блокировка рибосом', kz: 'Рибосомалардың тежелуі', en: 'Ribosome Inhibition' },
+        res: {
+          ru: '<strong>Последствия:</strong> Прекращается трансляция новых ферментов, белков цитоскелета и мембранных рецепторов. Клетка теряет способность восстанавливать изношенные структуры и делиться (на этом принципе основано действие многих антибиотиков).',
+          kz: '<strong>Салдары:</strong> Ферменттер мен ақуыздар трансляциясы тоқтайды. Жасуша бөліну және қалпына келу қабілетін жоғалтады (көптеген антибиотиктер осыған негізделген).',
+          en: '<strong>Consequences:</strong> Translation of enzymes and structural proteins ceases, arresting division and repair mechanisms.'
+        }
+      },
+      {
+        id: 'nucleus',
+        icon: '🧬',
+        name: { ru: 'Повреждение ДНК или ядра', kz: 'Ядро немесе ДНҚ зақымдалуы', en: 'Nuclear/DNA Damage' },
+        res: {
+          ru: '<strong>Последствия:</strong> Нарушается транскрипция матричных РНК. Активируются контрольные точки клеточного цикла (белок p53), клетка блокирует деление для репарации ДНК либо включает программируемую клеточную гибель.',
+          kz: '<strong>Салдары:</strong> мРНҚ транскрипциясы бұзылады. Жасушалық цикл тексеру нүктелері қосылып, ДНҚ жөнделмесе, жасуша апоптозға ұшырайды.',
+          en: '<strong>Consequences:</strong> mRNA transcription fails, cell cycle checkpoints arrest division to facilitate DNA repair or trigger programmed cell death.'
+        }
+      },
+      {
+        id: 'chloroplast',
+        icon: '🍃',
+        name: { ru: 'Нарушение хлоропластов (хлороз)', kz: 'Хлоропласттардың бұзылуы', en: 'Chloroplast Defect (Chlorosis)' },
+        res: {
+          ru: '<strong>Последствия:</strong> Прекращается синтез сахаров из углекислого газа и выделение кислорода. Растение голодает и вынуждено расходовать запасные запасы крахмала.',
+          kz: '<strong>Салдары:</strong> Көмірқышқыл газынан қант түзу және оттек бөлу тоқтайды. Өсімдік крахмал қорын жұмсауға мәжбүр болады.',
+          en: '<strong>Consequences:</strong> Autotrophic sugar production and oxygen liberation cease, forcing reliance on stored starch mobilization.'
+        }
+      },
+      {
+        id: 'plasma_membrane',
+        icon: '🛡️',
+        name: { ru: 'Разрыв плазматической мембраны', kz: 'Жарғақшаның жыртылуы', en: 'Plasma Membrane Rupture' },
+        res: {
+          ru: '<strong>Последствия:</strong> Утрачивается избирательная проницаемость. Ионы калия и ферменты вымываются наружу, а ионы кальция лавинообразно проникают внутрь, что приводит к осмотическому лизису.',
+          kz: '<strong>Салдары:</strong> Таңдамалы өткізгіштік жойылады. Иондар тепе-теңдігі бұзылып, осмостық лизиске ұшырайды.',
+          en: '<strong>Consequences:</strong> Loss of selective barrier leads to massive calcium influx, ion leakage, and osmotic lysis.'
+        }
+      },
+      {
+        id: 'vacuole',
+        icon: '💧',
+        name: { ru: 'Утрата тургора вакуоли', kz: 'Вакуоль тургорының жоғалуы', en: 'Loss of Vacuolar Turgor' },
+        res: {
+          ru: '<strong>Последствия:</strong> В растительной клетке падает гидростатическое давление на клеточную стенку. Ткани теряют жесткость, побеги и листья вянут.',
+          kz: '<strong>Салдары:</strong> Жасуша қабырғасына түсетін қысым жоғалады, өсімдік жапырақтары мен сабақтары солып қалады.',
+          en: '<strong>Consequences:</strong> Hydrostatic pressure against the plant cell wall collapses, resulting in macroscopic plant wilting.'
+        }
+      },
+      {
+        id: 'lysosome',
+        icon: '🟡',
+        name: { ru: 'Разрыв мембран лизосом', kz: 'Лизосома жарғақшасының жарылуы', en: 'Lysosomal Membrane Permeabilization' },
+        res: {
+          ru: '<strong>Последствия:</strong> Кислые гидролазы выходят в цитозоль. Хотя нейтральный pH цитозоля снижает их активность, массовый выход ферментов ведет к самоперевариванию клетки (автолизу).',
+          kz: '<strong>Салдары:</strong> Ыдыратушы ферменттер цитоплазмаға шығып, жасушаның өздігінен қорытылуына (автолизге) әкеледі.',
+          en: '<strong>Consequences:</strong> Hydrolytic enzymes leak into cytosol, initiating autolysis and necrotic digestion.'
+        }
+      },
+      {
+        id: 'golgi',
+        icon: '📦',
+        name: { ru: 'Сбой аппарата Гольджи', kz: 'Гольджи аппаратының іркілісі', en: 'Golgi Apparatus Malfunction' },
+        res: {
+          ru: '<strong>Последствия:</strong> Нарушается гликозилирование белков и образование лизосом. Неправильно отсортированные белки накапливаются в клетке, нарушая экзоцитоз.',
+          kz: '<strong>Салдары:</strong> Ақуыздарды сұрыптау және лизосомалар түзу бұзылады. Заттар жинақталып, секреция тоқтайды.',
+          en: '<strong>Consequences:</strong> Protein post-translational trafficking fails, stalling secretion and lysosome generation.'
+        }
+      }
+    ];
+
+    function setupDysfunction() {
+      const grid = document.getElementById('dysGrid');
+      grid.innerHTML = '';
+
+      DYSFUNCTION_DATA.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'dysfunction-card' + (idx === 0 ? ' active' : '');
+        card.innerHTML = `<div style="font-weight:700; color:#134e4a;">${item.icon} ${item.name[STATE.lang]}</div>`;
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.dysfunction-card').forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          document.getElementById('dysResultTitle').innerHTML = item.icon + ' ' + item.name[STATE.lang];
+          document.getElementById('dysResultText').innerHTML = item.res[STATE.lang];
+        });
+        grid.appendChild(card);
+      });
+
+      // Initial active
+      document.getElementById('dysResultTitle').innerHTML = DYSFUNCTION_DATA[0].icon + ' ' + DYSFUNCTION_DATA[0].name[STATE.lang];
+      document.getElementById('dysResultText').innerHTML = DYSFUNCTION_DATA[0].res[STATE.lang];
+    }
+
+    // --- TAB 7: PRACTICE TRAINER (3 TIERS, 12 TASKS) ---
+    const TRAINER_DATA = [
+      // Tier 1: Basic
+      {
+        tier: 1,
+        id: 'tr_1_1',
+        title: { ru: 'Задание 1: Главный центр управления', kz: '1-тапсырма: Басқару орталығы', en: 'Task 1: The Control Center' },
+        q: { ru: 'Какой органоид содержит хромосомы и управляет всеми процессами клетки?', kz: 'Хромосомаларды сақтайтын және жасушаны басқаратын органоид қайсысы?', en: 'Which organelle houses chromosomes and directs cellular operations?' },
+        opts: [
+          { text: { ru: 'Ядро', kz: 'Ядро', en: 'Nucleus' }, correct: true },
+          { text: { ru: 'Рибосома', kz: 'Рибосома', en: 'Ribosome' }, correct: false },
+          { text: { ru: 'Клеточная стенка', kz: 'Жасуша қабырғасы', en: 'Cell Wall' }, correct: false },
+          { text: { ru: 'Вакуоль', kz: 'Вакуоль', en: 'Vacuole' }, correct: false }
+        ],
+        expl: { ru: 'Верно! В ядре хранится генетический материал клетки — молекулы ДНК.', kz: 'Дұрыс! Ядрода ДНҚ орналасқан.', en: 'Correct! The nucleus contains genomic DNA.' }
+      },
+      {
+        tier: 1,
+        id: 'tr_1_2',
+        title: { ru: 'Задание 2: Энергетическая станция', kz: '2-тапсырма: Энергетикалық станция', en: 'Task 2: Power Generator' },
+        q: { ru: 'В каких органоидах происходит синтез основной массы АТФ в процессе дыхания?', kz: 'Тыныс алу кезінде АТФ синтезі қай органоидта жүреді?', en: 'In which organelles is the bulk of ATP synthesized during aerobic respiration?' },
+        opts: [
+          { text: { ru: 'Митохондрии', kz: 'Митохондриялар', en: 'Mitochondria' }, correct: true },
+          { text: { ru: 'Лизосомы', kz: 'Лизосомалар', en: 'Lysosomes' }, correct: false },
+          { text: { ru: 'Аппарат Гольджи', kz: 'Гольджи аппараты', en: 'Golgi Apparatus' }, correct: false },
+          { text: { ru: 'Ядрышко', kz: 'Ядрошық', en: 'Nucleolus' }, correct: false }
+        ],
+        expl: { ru: 'Точно! Митохондрии осуществляют окислительное фосфорилирование и выработку АТФ.', kz: 'Дәл солай! Митохондриялар АТФ түзеді.', en: 'Exactly! Mitochondria generate ATP via oxidative phosphorylation.' }
+      },
+      {
+        tier: 1,
+        id: 'tr_1_3',
+        title: { ru: 'Задание 3: Органоид фотосинтеза', kz: '3-тапсырма: Фотосинтез органоиды', en: 'Task 3: Photosynthetic Factory' },
+        q: { ru: 'Какой органоид придает листьям зеленый цвет и обеспечивает фотосинтез?', kz: 'Жапыраққа жасыл түс беретін және фотосинтезді қамтамасыз ететін органоид?', en: 'Which organelle imparts green pigmentation and facilitates photosynthesis?' },
+        opts: [
+          { text: { ru: 'Хлоропласт', kz: 'Хлоропласт', en: 'Chloroplast' }, correct: true },
+          { text: { ru: 'Центросома', kz: 'Центросома', en: 'Centrosome' }, correct: false },
+          { text: { ru: 'Цитоплазма', kz: 'Цитоплазма', en: 'Cytoplasm' }, correct: false },
+          { text: { ru: 'Пероксисома', kz: 'Пероксисома', en: 'Peroxisome' }, correct: false }
+        ],
+        expl: { ru: 'Правильно! Хлоропласты содержат зеленый пигмент хлорофилл.', kz: 'Дұрыс! Хлоропласттарда хлорофилл бар.', en: 'Correct! Chloroplasts contain the green pigment chlorophyll.' }
+      },
+      {
+        tier: 1,
+        id: 'tr_1_4',
+        title: { ru: 'Задание 4: Отличие растительной клетки', kz: '4-тапсырма: Өсімдік жасушасының айырмашылығы', en: 'Task 4: Plant Cell Hallmark' },
+        q: { ru: 'Какая структура окружает растительную клетку снаружи от мембраны, придавая ей жесткость?', kz: 'Өсімдік жасушасын сыртынан қоршап, беріктік беретін құрылым?', en: 'Which rigid outer envelope encases plant cells outside of the plasma membrane?' },
+        opts: [
+          { text: { ru: 'Целлюлозная клеточная стенка', kz: 'Целлюлозалы жасуша қабырғасы', en: 'Cellulose Cell Wall' }, correct: true },
+          { text: { ru: 'Гликокаликс', kz: 'Гликокаликс', en: 'Glycocalyx' }, correct: false },
+          { text: { ru: 'Ядерная пора', kz: 'Ядролық саңылау', en: 'Nuclear Pore' }, correct: false },
+          { text: { ru: 'Жгутик', kz: 'Талшық', en: 'Flagellum' }, correct: false }
+        ],
+        expl: { ru: 'Верно! Жесткая клеточная стенка из целлюлозы есть у растений, но отсутствует у животных.', kz: 'Дұрыс! Жануарларда бұл қабырға болмайды.', en: 'Correct! Animal cells lack a rigid cellulose wall.' }
+      },
+
+      // Tier 2: Intermediate
+      {
+        tier: 2,
+        id: 'tr_2_1',
+        title: { ru: 'Задание 5: Синтез белков', kz: '5-тапсырма: Ақуыз синтезі', en: 'Task 5: Protein Machinery' },
+        q: { ru: 'Где синтезируются белки, предназначенные для выведения из клетки (секреции)?', kz: 'Сыртқа бөлінетін ақуыздар қайда синтезделеді?', en: 'Where are proteins destined for extracellular secretion synthesized?' },
+        opts: [
+          { text: { ru: 'На рибосомах шероховатой ЭПС', kz: 'Бұдыр ЭПТ рибосомаларында', en: 'On ribosomes of the rough ER' }, correct: true },
+          { text: { ru: 'В центральной вакуоли', kz: 'Орталық вакуольде', en: 'In the central vacuole' }, correct: false },
+          { text: { ru: 'Внутри клеточной стенки', kz: 'Жасуша қабырғасында', en: 'Within the cell wall' }, correct: false },
+          { text: { ru: 'В кристах митохондрий', kz: 'Митохондрия кристаларында', en: 'In mitochondrial cristae' }, correct: false }
+        ],
+        expl: { ru: 'Верно! Шероховатая ЭПС специализируется на синтезе мембранных и секреторных белков.', kz: 'Дұрыс! Бұдыр ЭПТ экспорттық ақуыздарды синтездейді.', en: 'Correct! Rough ER synthesizes secretory and membrane-bound proteins.' }
+      },
+      {
+        tier: 2,
+        id: 'tr_2_2',
+        title: { ru: 'Задание 6: Функция вакуоли', kz: '6-тапсырма: Вакуоль қызметі', en: 'Task 6: Vacuolar Function' },
+        q: { ru: 'Какую главную механическую роль играет центральная вакуоль в растении?', kz: 'Орталық вакуоль өсімдікте қандай негізгі механикалық рөл атқарады?', en: 'What primary mechanical role does the central vacuole play in plants?' },
+        opts: [
+          { text: { ru: 'Создает тургорное гидростатическое давление на клеточную стенку', kz: 'Жасуша қабырғасына тургорлық қысым түсіреді', en: 'Generates internal turgor pressure against the cell wall' }, correct: true },
+          { text: { ru: 'Удваивает молекулы ДНК', kz: 'ДНҚ-ны екі еселейді', en: 'Replicates genomic DNA' }, correct: false },
+          { text: { ru: 'Поглощает солнечный свет', kz: 'Күн сәулесін жұтады', en: 'Directly captures photons' }, correct: false },
+          { text: { ru: 'Уничтожает кислород', kz: 'Оттекті жояды', en: 'Consumes oxygen' }, correct: false }
+        ],
+        expl: { ru: 'Именно так! Тургор позволяет неодревесневшим частям растений стоять вертикально.', kz: 'Тургор өсімдіктердің тік өсуін қамтамасыз етеді.', en: 'Precisely! Turgor pressure prevents wilting in herbaceous plants.' }
+      },
+      {
+        tier: 2,
+        id: 'tr_2_3',
+        title: { ru: 'Задание 7: Сортировка и упаковка', kz: '7-тапсырма: Сұрыптау және орау', en: 'Task 7: Sorting Station' },
+        q: { ru: 'Какой органоид принимает вещества из ЭПС, модифицирует их и упаковывает в пузырьки?', kz: 'ЭПТ-дан заттарды қабылдап, оларды өңдеп, көпіршіктерге орайтын органоид?', en: 'Which organelle receives proteins from the ER, sorts them, and packages them into vesicles?' },
+        opts: [
+          { text: { ru: 'Аппарат Гольджи', kz: 'Гольджи аппараты', en: 'Golgi Apparatus' }, correct: true },
+          { text: { ru: 'Центросома', kz: 'Центросома', en: 'Centrosome' }, correct: false },
+          { text: { ru: 'Хлоропласт', kz: 'Хлоропласт', en: 'Chloroplast' }, correct: false },
+          { text: { ru: 'Ядрышко', kz: 'Ядрошық', en: 'Nucleolus' }, correct: false }
+        ],
+        expl: { ru: 'Точно! Аппарат Гольджи выполняет функцию сортировочно-почтовой станции клетки.', kz: 'Дәл солай! Гольджи аппараты сұрыптау станциясы.', en: 'Exactly! The Golgi acts as the sorting and distribution center.' }
+      },
+      {
+        tier: 2,
+        id: 'tr_2_4',
+        title: { ru: 'Задание 8: Клеточный центр', kz: '8-тапсырма: Жасуша орталығы', en: 'Task 8: Spindle Organization' },
+        q: { ru: 'Какая структура состоит из пары центриолей и формирует веретено деления у животных?', kz: 'Жануарларда ұршық жіпшелерін түзетін екі центриольден тұратын құрылым?', en: 'Which structure consists of orthogonal centrioles and forms the spindle in animal cells?' },
+        opts: [
+          { text: { ru: 'Центросома (клеточный центр)', kz: 'Центросома (жасуша орталығы)', en: 'Centrosome' }, correct: true },
+          { text: { ru: 'Пероксисома', kz: 'Пероксисома', en: 'Peroxisome' }, correct: false },
+          { text: { ru: 'Тонопласт', kz: 'Тонопласт', en: 'Tonoplast' }, correct: false },
+          { text: { ru: 'Диктиосома', kz: 'Диктиосома', en: 'Dictyosome' }, correct: false }
+        ],
+        expl: { ru: 'Верно! Центросома организует микротрубочки веретена деления.', kz: 'Дұрыс! Центросома бөліну ұршығын түзеді.', en: 'Correct! The centrosome nucleates spindle microtubules.' }
+      },
+
+      // Tier 3: Advanced
+      {
+        tier: 3,
+        id: 'tr_3_1',
+        title: { ru: 'Задание 9: Эндосимбиоз', kz: '9-тапсырма: Эндосимбиоз', en: 'Task 9: Endosymbiotic Theory' },
+        q: { ru: 'Какие органоиды эукариотической клетки имеют собственные рибосомы и кольцевую ДНК?', kz: 'Өздік рибосомалары мен сақиналы ДНҚ-сы бар органоидтар?', en: 'Which eukaryotic organelles possess autonomous circular DNA and 70S ribosomes?' },
+        opts: [
+          { text: { ru: 'Митохондрии и хлоропласты', kz: 'Митохондриялар мен хлоропластар', en: 'Mitochondria and Chloroplasts' }, correct: true },
+          { text: { ru: 'Лизосомы и пероксисомы', kz: 'Лизосомалар мен пероксисомалар', en: 'Lysosomes and Peroxisomes' }, correct: false },
+          { text: { ru: 'Аппарат Гольджи и вакуоль', kz: 'Гольджи аппараты мен вакуоль', en: 'Golgi and Vacuole' }, correct: false },
+          { text: { ru: 'Рибосомы и центросома', kz: 'Рибосомалар мен центросома', en: 'Ribosomes and Centrosome' }, correct: false }
+        ],
+        expl: { ru: 'Великолепно! Согласно эндосимбиотической теории, они произошли от симбиотических прокариот.', kz: 'Тамаша! Бұл органоидтар бактериялардан шыққан.', en: 'Splendid! Both originated from engulfed prokaryotic endosymbionts.' }
+      },
+      {
+        tier: 3,
+        id: 'tr_3_2',
+        title: { ru: 'Задание 10: Секреторный маршрут', kz: '10-тапсырма: Секреторлық бағыт', en: 'Task 10: Secretory Trajectory' },
+        q: { ru: 'Укажите правильную последовательность пути секретируемого белка от синтеза до выхода наружу:', kz: 'Секрецияланатын ақуыздың дұрыс жолын көрсетіңіз:', en: 'Identify the correct sequence for a secretory protein from synthesis to release:' },
+        opts: [
+          { text: { ru: 'Шероховатая ЭПС ➔ Транспортный пузырек ➔ Аппарат Гольджи ➔ Секреторный пузырек ➔ Мембрана', kz: 'Бұдыр ЭПТ ➔ Тасымалдау көпіршігі ➔ Гольджи ➔ Секреторлық көпіршік ➔ Жарғақша', en: 'Rough ER ➔ Transport vesicle ➔ Golgi ➔ Secretory vesicle ➔ Plasma membrane' }, correct: true },
+          { text: { ru: 'Ядро ➔ Митохондрия ➔ Вакуоль ➔ Мембрана', kz: 'Ядро ➔ Митохондрия ➔ Вакуоль ➔ Жарғақша', en: 'Nucleus ➔ Mitochondria ➔ Vacuole ➔ Membrane' }, correct: false },
+          { text: { ru: 'Аппарат Гольджи ➔ ЭПС ➔ Лизосома ➔ Ядро', kz: 'Гольджи ➔ ЭПТ ➔ Лизосома ➔ Ядро', en: 'Golgi ➔ ER ➔ Lysosome ➔ Nucleus' }, correct: false },
+          { text: { ru: 'Лизосома ➔ Рибосома ➔ Хлоропласт', kz: 'Лизосома ➔ Рибосома ➔ Хлоропласт', en: 'Lysosome ➔ Ribosome ➔ Chloroplast' }, correct: false }
+        ],
+        expl: { ru: 'Блестяще! Это классический путь экзоцитоза белков.', kz: 'Керемет! Бұл ақуыз экзоцитозының нақты жолы.', en: 'Brilliant! This reflects the classical secretory/exocytic pathway.' }
+      },
+      {
+        tier: 3,
+        id: 'tr_3_3',
+        title: { ru: 'Задание 11: Анализ корней растений', kz: '11-тапсырма: Өсімдік тамырын талдау', en: 'Task 11: Root Cell Analysis' },
+        q: { ru: 'Содержат ли клетки кончика корня лука хлоропласты?', kz: 'Пияз тамыры ұшының жасушаларында хлоропластар бола ма?', en: 'Do cells in onion root tips normally contain chloroplasts?' },
+        opts: [
+          { text: { ru: 'Нет, так как корни растут под землей без света и не фотосинтезируют', kz: 'Жоқ, себебі тамырлар жер астында өседі және фотосинтез жүрмейді', en: 'No, because roots develop underground without light and do not photosynthesize' }, correct: true },
+          { text: { ru: 'Да, абсолютно все растительные клетки всегда имеют хлоропласты', kz: 'Иә, барлық өсімдік жасушасында хлоропласт болады', en: 'Yes, every single plant cell always harbors chloroplasts' }, correct: false },
+          { text: { ru: 'Да, но они там синего цвета', kz: 'Иә, бірақ олар көк түсті', en: 'Yes, but they are colored blue' }, correct: false },
+          { text: { ru: 'Только в зимний период', kz: 'Тек қыста ғана', en: 'Only during winter' }, correct: false }
+        ],
+        expl: { ru: 'Очень важно! Хлоропласты развиваются только в тканях, доступных свету (в корнях находятся лейкопласты).', kz: 'Маңызды! Тамыр жасушаларында лейкопластар болады.', en: 'Crucial fact! Subterranean root cells contain leukoplasts, not chloroplasts.' }
+      },
+      {
+        tier: 3,
+        id: 'tr_3_4',
+        title: { ru: 'Задание 12: Аутофагия и переваривание', kz: '12-тапсырма: Аутофагия', en: 'Task 12: Autophagy and Digestion' },
+        q: { ru: 'Какой ферментный органоид отвечает за расщепление отслуживших частей клетки у животных?', kz: 'Жануарларда ескірген органоидтарды ыдырататын ферментті құрылым?', en: 'Which enzymatic organelle digests worn-out cellular components via autophagy?' },
+        opts: [
+          { text: { ru: 'Лизосома', kz: 'Лизосома', en: 'Lysosome' }, correct: true },
+          { text: { ru: 'Гладкая ЭПС', kz: 'Тегіс ЭПТ', en: 'Smooth ER' }, correct: false },
+          { text: { ru: 'Хлоропласт', kz: 'Хлоропласт', en: 'Chloroplast' }, correct: false },
+          { text: { ru: 'Ядрышко', kz: 'Ядрошық', en: 'Nucleolus' }, correct: false }
+        ],
+        expl: { ru: 'Верно! Лизосомы разрушают поврежденные структуры кислыми гидролазами.', kz: 'Дұрыс! Лизосомалар аутофагияны жүргізеді.', en: 'Correct! Lysosomes recycle cellular debris through autophagy.' }
+      }
+    ];
+
+    let currentTrainerTier = 1;
+
+    function setupTrainer() {
+      const b1 = document.getElementById('btnTrainTier1');
+      const b2 = document.getElementById('btnTrainTier2');
+      const b3 = document.getElementById('btnTrainTier3');
+
+      function setTier(t) {
+        currentTrainerTier = t;
+        b1.className = t === 1 ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+        b2.className = t === 2 ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+        b3.className = t === 3 ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+        renderTrainer();
+      }
+
+      b1.addEventListener('click', () => setTier(1));
+      b2.addEventListener('click', () => setTier(2));
+      b3.addEventListener('click', () => setTier(3));
+    }
+
+    function renderTrainer() {
+      const container = document.getElementById('trainerContainer');
+      container.innerHTML = '';
+
+      const tasks = TRAINER_DATA.filter(t => t.tier === currentTrainerTier);
+      tasks.forEach((t) => {
+        const card = document.createElement('div');
+        card.className = 'quiz-card';
+
+        let optsHtml = '';
+        t.opts.forEach((opt, oIdx) => {
+          optsHtml += `<button class="quiz-opt-btn" data-tid="${t.id}" data-oidx="${oIdx}">${opt.text[STATE.lang]}</button>`;
+        });
+
+        card.innerHTML = `
+          <div class="quiz-q-num">${t.title[STATE.lang]}</div>
+          <div class="quiz-q-text">${t.q[STATE.lang]}</div>
+          <div class="quiz-options">${optsHtml}</div>
+          <div class="quiz-feedback" id="fb_${t.id}"></div>
+        `;
+
+        card.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const oIdx = parseInt(btn.getAttribute('data-oidx'));
+            const isCorrect = t.opts[oIdx].correct;
+            const fb = card.querySelector(`#fb_${t.id}`);
+
+            card.querySelectorAll('.quiz-opt-btn').forEach((b, i) => {
+              b.disabled = true;
+              if (t.opts[i].correct) b.classList.add('correct');
+              else if (i === oIdx) b.classList.add('wrong');
+            });
+
+            fb.className = 'quiz-feedback show ' + (isCorrect ? 'success' : 'error');
+            fb.innerHTML = (isCorrect ? '✅ ' : '❌ ') + t.expl[STATE.lang];
+          });
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    // --- TAB 8: COMPREHENSIVE 20-QUESTION QUIZ ---
+    const QUIZ_DATA = [
+      {
+        q: { ru: '1. Какой ученый впервые ввел термин «клетка» в 1665 году?', kz: '1. 1665 жылы «жасуша» терминін алғаш рет енгізген ғалым кім?', en: '1. Which scientist coined the term "cell" in 1665?' },
+        topic: 'История цитологии',
+        opts: [
+          { text: { ru: 'Роберт Гук', kz: 'Роберт Гук', en: 'Robert Hooke' }, correct: true },
+          { text: { ru: 'Антони ван Левенгук', kz: 'Антони ван Левенгук', en: 'Antonie van Leeuwenhoek' }, correct: false },
+          { text: { ru: 'Чарльз Дарвин', kz: 'Чарльз Дарвин', en: 'Charles Darwin' }, correct: false },
+          { text: { ru: 'Грегор Мендель', kz: 'Грегор Мендель', en: 'Gregor Mendel' }, correct: false }
+        ],
+        expl: { ru: 'Роберт Гук исследовал срез пробки под микроскопом и увидел ячейки, назвав их клетками.', kz: 'Роберт Гук тоз кесіндісінен жасушаларды алғаш көрді.', en: 'Robert Hooke observed cork compartments and termed them "cells".' }
+      },
+      {
+        q: { ru: '2. Из какого основного полисахарида построена клеточная стенка высших растений?', kz: '2. Жоғары сатыдағы өсімдіктердің жасуша қабырғасы қай полисахаридтен тұрады?', en: '2. What is the primary structural polysaccharide of plant cell walls?' },
+        topic: 'Клеточная стенка',
+        opts: [
+          { text: { ru: 'Целлюлоза (клетчатка)', kz: 'Целлюлоза', en: 'Cellulose' }, correct: true },
+          { text: { ru: 'Хитин', kz: 'Хитин', en: 'Chitin' }, correct: false },
+          { text: { ru: 'Гликоген', kz: 'Гликоген', en: 'Glycogen' }, correct: false },
+          { text: { ru: 'Муреин', kz: 'Муреин', en: 'Murein' }, correct: false }
+        ],
+        expl: { ru: 'Растения строят стенку из целлюлозы (у грибов — хитин, у бактерий — муреин).', kz: 'Өсімдік қабырғасы целлюлозадан тұрады.', en: 'Plant walls are made of cellulose (fungi use chitin; bacteria use peptidoglycan).' }
+      },
+      {
+        q: { ru: '3. Какое утверждение о митохондриях научно корректно?', kz: '3. Митохондриялар туралы қай тұжырым ғылыми дұрыс?', en: '3. Which statement regarding mitochondria is scientifically accurate?' },
+        topic: 'Митохондрии и дыхание',
+        opts: [
+          { text: { ru: 'Они производят большую часть АТФ клетки при кислородном дыхании', kz: 'Олар оттекті тыныс алу кезінде АТФ-тің басым бөлігін өндіреді', en: 'They produce the majority of cellular ATP via aerobic respiration' }, correct: true },
+          { text: { ru: 'Они являются единственным местом образования АТФ в любой клетке', kz: 'Олар жасушадағы АТФ түзетін жалғыз орын', en: 'They are the sole site of ATP generation in all living cells' }, correct: false },
+          { text: { ru: 'Они содержатся только в клетках хищных животных', kz: 'Олар тек жыртқыш жануарларда ғана болады', en: 'They are restricted strictly to predatory animal tissues' }, correct: false },
+          { text: { ru: 'Они не имеют собственной ДНК', kz: 'Оларда ДНҚ болмайды', en: 'They lack autonomous genetic material' }, correct: false }
+        ],
+        expl: { ru: 'Митохондрии дают максимум АТФ, но часть АТФ образуется и в цитоплазме при гликолизе!', kz: 'АТФ-тің бір бөлігі цитоплазмада гликолиз кезінде де түзіледі.', en: 'While mitochondria yield most ATP, glycolysis in cytosol also generates ATP.' }
+      },
+      {
+        q: { ru: '4. Что происходит в строме хлоропласта?', kz: '4. Хлоропласт стромасында не жүреді?', en: '4. What metabolic pathway occurs in the chloroplast stroma?' },
+        topic: 'Хлоропласты',
+        opts: [
+          { text: { ru: 'Цикл Кальвина (фиксация CO₂ и синтез углеводов)', kz: 'Кальвин циклі (көмірсулар синтезі)', en: 'Calvin Cycle (carbon fixation and carbohydrate synthesis)' }, correct: true },
+          { text: { ru: 'Фотолиз воды с выделением кислорода', kz: 'Судың фотолизі', en: 'Photolysis of water' }, correct: false },
+          { text: { ru: 'Синтез целлюлозной стенки', kz: 'Целлюлоза қабырғасын түзу', en: 'Cell wall polymerization' }, correct: false },
+          { text: { ru: 'Фагоцитоз бактерий', kz: 'Бактериялар фагоцитозы', en: 'Phagocytosis of bacteria' }, correct: false }
+        ],
+        expl: { ru: 'Фотолиз воды идет на тилакоидах, а в строме фермент Рубиско фиксирует углекислый газ в цикле Кальвина.', kz: 'Стромада Кальвин циклі жүреді.', en: 'Water photolysis occurs on thylakoids; stroma runs the Calvin cycle.' }
+      },
+      {
+        q: { ru: '5. Чем отличается шероховатая ЭПС от гладкой?', kz: '5. Бұдыр ЭПТ тегіс ЭПТ-дан қалай ерекшеленеді?', en: '5. How does rough ER differ structurally from smooth ER?' },
+        topic: 'ЭПС',
+        opts: [
+          { text: { ru: 'Наличием рибосом на наружной поверхности мембраны', kz: 'Сыртқы бетінде рибосомалардың болуымен', en: 'Presence of docked ribosomes on the cytosolic membrane face' }, correct: true },
+          { text: { ru: 'Отсутствием мембраны', kz: 'Жарғақшасының болмауымен', en: 'Total absence of lipid bilayer' }, correct: false },
+          { text: { ru: 'Зеленым цветом', kz: 'Жасыл түсімен', en: 'Green pigmentation' }, correct: false },
+          { text: { ru: 'Способностью к фотосинтезу', kz: 'Фотосинтез қабілетімен', en: 'Photosynthetic capacity' }, correct: false }
+        ],
+        expl: { ru: 'Рибосомы придают мембране «шероховатый» вид под электронным микроскопом.', kz: 'Рибосомалар бұдырлық береді.', en: 'Attached ribosomes give the rough ER its characteristic studded appearance.' }
+      },
+      {
+        q: { ru: '6. Какова основная функция аппарата Гольджи?', kz: '6. Гольджи аппаратының негізгі қызметі қандай?', en: '6. What is the main function of the Golgi apparatus?' },
+        topic: 'Аппарат Гольджи',
+        opts: [
+          { text: { ru: 'Модификация, сортировка и экспорт веществ в везикулах', kz: 'Заттарды түрлендіру, сұрыптау және экспорттау', en: 'Modification, sorting, and vesicle packaging of macromolecules' }, correct: true },
+          { text: { ru: 'Удвоение хромосом', kz: 'Хромосомаларды екі еселеу', en: 'Chromosome duplication' }, correct: false },
+          { text: { ru: 'Синтез АТФ на кристах', kz: 'Кристаларда АТФ түзу', en: 'Cristae ATP synthesis' }, correct: false },
+          { text: { ru: 'Поглощение воды из почвы', kz: 'Топырақтан су сіңіру', en: 'Soil water absorption' }, correct: false }
+        ],
+        expl: { ru: 'Гольджи сортирует молекулы и упаковывает их для секреции или лизосом.', kz: 'Гольджи сұрыптау мен экспортты атқарады.', en: 'Golgi serves as the cellular post office and modification plant.' }
+      },
+      {
+        q: { ru: '7. Какие ферменты содержатся внутри лизосом?', kz: '7. Лизосомалардың ішінде қандай ферменттер болады?', en: '7. Which enzymes are housed inside lysosomes?' },
+        topic: 'Лизосомы',
+        opts: [
+          { text: { ru: 'Кислые гидролитические ферменты (гидролазы)', kz: 'Қышқыл гидролазалар', en: 'Acid hydrolases' }, correct: true },
+          { text: { ru: 'Хлорофилл', kz: 'Хлорофилл', en: 'Chlorophyll' }, correct: false },
+          { text: { ru: 'ДНК-полимераза', kz: 'ДНҚ-полимераза', en: 'DNA polymerase' }, correct: false },
+          { text: { ru: 'Крахмалсинтаза', kz: 'Крахмалсинтаза', en: 'Starch synthase' }, correct: false }
+        ],
+        expl: { ru: 'Лизосомы содержат около 50 гидролаз, работающих при кислом pH 4.5–5.0.', kz: 'Лизосомаларда қышқыл гидролазалар бар.', en: 'Lysosomes store hydrolytic enzymes optimized for an acidic pH.' }
+      },
+      {
+        q: { ru: '8. Какую мембрану называют тонопластом?', kz: '8. Тонопласт деп қай жарғақшаны атайды?', en: '8. Which membrane is designated as the tonoplast?' },
+        topic: 'Вакуоль',
+        opts: [
+          { text: { ru: 'Мембрану центральной вакуоли растительной клетки', kz: 'Өсімдік жасушасы орталық вакуолінің жарғақшасын', en: 'The bounding membrane of the plant central vacuole' }, correct: true },
+          { text: { ru: 'Наружную мембрану ядра', kz: 'Ядроның сыртқы жарғақшасын', en: 'Outer nuclear membrane' }, correct: false },
+          { text: { ru: 'Мембрану митохондрий', kz: 'Митохондрия жарғақшасын', en: 'Mitochondrial envelope' }, correct: false },
+          { text: { ru: 'Оболочку рибосомы', kz: 'Рибосома қабықшасын', en: 'Ribosomal coat' }, correct: false }
+        ],
+        expl: { ru: 'Тонопласт — мембрана, отделяющая клеточный сок вакуоли от цитоплазмы.', kz: 'Тонопласт — вакуоль жарғақшасы.', en: 'The tonoplast is the specialized semipermeable vacuolar membrane.' }
+      },
+      {
+        q: { ru: '9. Какая структура отсутствует у большинства высших цветковых растений?', kz: '9. Жоғары сатыдағы гүлді өсімдіктердің көбінде қай құрылым болмайды?', en: '9. Which structure is absent in most higher flowering plants?' },
+        topic: 'Сравнение клеток',
+        opts: [
+          { text: { ru: 'Клеточный центр с центриолями', kz: 'Центриольдері бар жасуша орталығы', en: 'Centrosome with centrioles' }, correct: true },
+          { text: { ru: 'Ядро', kz: 'Ядро', en: 'Nucleus' }, correct: false },
+          { text: { ru: 'Митохондрии', kz: 'Митохондриялар', en: 'Mitochondria' }, correct: false },
+          { text: { ru: 'Плазматическая мембрана', kz: 'Плазмалық жарғақша', en: 'Plasma membrane' }, correct: false }
+        ],
+        expl: { ru: 'Высшие растения формируют веретено деления без типичных центриолей.', kz: 'Жоғары өсімдіктерде центриольдер болмайды.', en: 'Higher plants assemble acentrosomal mitotic spindles.' }
+      },
+      {
+        q: { ru: '10. Какой запасной углевод характерен для животных клеток?', kz: '10. Жануар жасушасына қандай қор көмірсуы тән?', en: '10. Which storage polysaccharide is characteristic of animal cells?' },
+        topic: 'Сравнение клеток',
+        opts: [
+          { text: { ru: 'Гликоген', kz: 'Гликоген', en: 'Glycogen' }, correct: true },
+          { text: { ru: 'Крахмал', kz: 'Крахмал', en: 'Starch' }, correct: false },
+          { text: { ru: 'Целлюлоза', kz: 'Целлюлоза', en: 'Cellulose' }, correct: false },
+          { text: { ru: 'Лигнин', kz: 'Лигнин', en: 'Lignin' }, correct: false }
+        ],
+        expl: { ru: 'Животные запасают гликоген (в печени и мышцах), а растения — крахмал.', kz: 'Жануарлар гликоген, өсімдіктер крахмал жинайды.', en: 'Animals store glycogen; plants polymerize excess sugars into starch.' }
+      },
+      {
+        q: { ru: '11. Из каких компонентов состоит плазматическая мембрана по жидкостно-мозаичной модели?', kz: '11. Сұйық-мозаикалық модель бойынша жарғақша неден тұрады?', en: '11. According to the fluid mosaic model, what comprises the membrane?' },
+        topic: 'Мембрана',
+        opts: [
+          { text: { ru: 'Билипидный слой фосфолипидов и встроенные белки', kz: 'Фосфолипидті қос қабат және ақуыздар', en: 'Phospholipid bilayer embedded with dynamic proteins' }, correct: true },
+          { text: { ru: 'Сплошной кристалл кремния', kz: 'Тұтас кремний кристалдары', en: 'Solid silica crystal matrix' }, correct: false },
+          { text: { ru: 'Только нуклеиновые кислоты', kz: 'Тек нуклеин қышқылдары', en: 'Pure nucleic acid strands' }, correct: false },
+          { text: { ru: 'Один слой углеводов', kz: 'Көмірсулардың бір қабаты', en: 'Single monolayer of carbohydrates' }, correct: false }
+        ],
+        expl: { ru: 'Модель Николсона–Сингера: фосфолипидный бислой с плавающими белками.', kz: 'Фосфолипидті қос қабат және мозаикалы ақуыздар.', en: 'The Singer-Nicolson model describes a fluid lipid bilayer with floating proteins.' }
+      },
+      {
+        q: { ru: '12. Какую функцию выполняет ядрышко?', kz: '12. Ядрошық қандай қызмет атқарады?', en: '12. What is the primary function of the nucleolus?' },
+        topic: 'Ядро и ядрышко',
+        opts: [
+          { text: { ru: 'Синтез рРНК и сборка субъединиц рибосом', kz: 'рРНҚ синтезі және рибосомаларды құрастыру', en: 'rRNA synthesis and assembly of ribosomal subunits' }, correct: true },
+          { text: { ru: 'Синтез АТФ', kz: 'АТФ синтезі', en: 'ATP production' }, correct: false },
+          { text: { ru: 'Фотолиз воды', kz: 'Судың фотолизі', en: 'Photolysis of water' }, correct: false },
+          { text: { ru: 'Пищеварение', kz: 'Ас қорыту', en: 'Cellular digestion' }, correct: false }
+        ],
+        expl: { ru: 'В ядрышке собираются рибосомы, которые затем выходят в цитоплазму.', kz: 'Ядрошықта рибосомалар құрастырылады.', en: 'The nucleolus transcribes rRNA and docks ribosomal subunits.' }
+      },
+      {
+        q: { ru: '13. Верно ли, что все клетки растений содержат хлоропласты?', kz: '13. Өсімдіктің барлық жасушаларында хлоропласт болады деген рас па?', en: '13. Is it true that all plant cells contain chloroplasts?' },
+        topic: 'Хлоропласты',
+        opts: [
+          { text: { ru: 'Нет, клетки корней и внутренние ткани обычно не имеют хлоропластов', kz: 'Жоқ, тамыр және ішкі ұлпаларда хлоропластар болмайды', en: 'No, subterranean root cells and deep tissues lack chloroplasts' }, correct: true },
+          { text: { ru: 'Да, абсолютно каждая клетка растения фотосинтезирует', kz: 'Иә, әр жасуша фотосинтез жүргізеді', en: 'Yes, every single plant cell conducts photosynthesis' }, correct: false },
+          { text: { ru: 'Да, включая клетки древесины', kz: 'Иә, сүрек жасушалары да', en: 'Yes, including heartwood cells' }, correct: false },
+          { text: { ru: 'Хлоропласты есть только у водорослей', kz: 'Тек балдырларда ғана бар', en: 'Chloroplasts exist only in algae' }, correct: false }
+        ],
+        expl: { ru: 'Подземные корни не освещаются, поэтому в них развиваются бесцветные лейкопласты.', kz: 'Жер асты тамырларында лейкопластар болады.', en: 'Underground roots contain leukoplasts rather than green chloroplasts.' }
+      },
+      {
+        q: { ru: '14. Какой органоид расщепляет пероксид водорода с помощью фермента каталазы?', kz: '14. Каталаза ферментімен сутек асқын тотығын ыдырататын органоид қайсысы?', en: '14. Which organelle neutralizes toxic hydrogen peroxide via catalase?' },
+        topic: 'Пероксисомы',
+        opts: [
+          { text: { ru: 'Пероксисома', kz: 'Пероксисома', en: 'Peroxisome' }, correct: true },
+          { text: { ru: 'Рибосома', kz: 'Рибосома', en: 'Ribosome' }, correct: false },
+          { text: { ru: 'Ядро', kz: 'Ядро', en: 'Nucleus' }, correct: false },
+          { text: { ru: 'Хлоропласт', kz: 'Хлоропласт', en: 'Chloroplast' }, correct: false }
+        ],
+        expl: { ru: 'Каталаза пероксисом быстро разлагает токсичный H₂O₂ на воду и кислород.', kz: 'Пероксисома сутек асқын тотығын залалсыздандырады.', en: 'Peroxisomal catalase decomposes toxic H₂O₂ into H₂O and O₂.' }
+      },
+      {
+        q: { ru: '15. Что происходит при процессе экзоцитоза?', kz: '15. Экзоцитоз үдерісі кезінде не болады?', en: '15. What occurs during the process of exocytosis?' },
+        topic: 'Транспорт веществ',
+        opts: [
+          { text: { ru: 'Секреторный пузырек сливается с мембраной и выводит вещества наружу', kz: 'Секреторлық көпіршік жарғақшамен қосылып, заттарды сыртқа шығарады', en: 'Vesicles fuse with the plasma membrane to secrete substances outwards' }, correct: true },
+          { text: { ru: 'Клетка заглатывает твердые частицы', kz: 'Жасуша қатты бөлшектерді жұтады', en: 'The cell engulfs large solid particles' }, correct: false },
+          { text: { ru: 'ДНК выходит в цитоплазму', kz: 'ДНҚ цитоплазмаға шығады', en: 'DNA is expelled into the cytosol' }, correct: false },
+          { text: { ru: 'Разрушается клеточная стенка', kz: 'Жасуша қабырғасы жойылады', en: 'The cell wall is dismantled' }, correct: false }
+        ],
+        expl: { ru: 'Экзоцитоз — процесс выведения содержимого везикул во внешнюю среду.', kz: 'Экзоцитоз — заттарды сыртқа шығару.', en: 'Exocytosis is bulk vesicular export across the plasma membrane.' }
+      },
+      {
+        q: { ru: '16. В чем заключается функция гладкой ЭПС?', kz: '16. Тегіс ЭПТ-ның қызметі қандай?', en: '16. What is the functional role of the smooth ER?' },
+        topic: 'ЭПС',
+        opts: [
+          { text: { ru: 'Синтез липидов, стероидов и обезвреживание токсинов', kz: 'Липидтер, стероидтар синтезі және токсиндерді залалсыздандыру', en: 'Lipid and steroid synthesis, and xenobiotic detoxification' }, correct: true },
+          { text: { ru: 'Синтез первичных белков', kz: 'Бастапқы ақуыз синтезі', en: 'Primary protein translation' }, correct: false },
+          { text: { ru: 'Фотосинтез глюкозы', kz: 'Глюкоза фотосинтезі', en: 'Photosynthesis of glucose' }, correct: false },
+          { text: { ru: 'Хранение хромосом', kz: 'Хромосомаларды сақтау', en: 'Chromosome repository' }, correct: false }
+        ],
+        expl: { ru: 'Гладкая ЭПС производит фосфолипиды, холестерин и нейтрализует ксенобиотики.', kz: 'Тегіс ЭПТ липидтерді синтездейді.', en: 'Smooth ER specializes in lipid metabolism and enzymatic detoxification.' }
+      },
+      {
+        q: { ru: '17. Как называется непрерывное круговое движение цитоплазмы в живой клетке?', kz: '17. Тірі жасушадағы цитоплазманың үздіксіз қозғалысы қалай аталады?', en: '17. What is the term for continuous cytoplasmic streaming in living cells?' },
+        topic: 'Цитоплазма',
+        opts: [
+          { text: { ru: 'Циклоз', kz: 'Циклоз', en: 'Cyclosis' }, correct: true },
+          { text: { ru: 'Митоз', kz: 'Митоз', en: 'Mitosis' }, correct: false },
+          { text: { ru: 'Осмос', kz: 'Осмос', en: 'Osmosis' }, correct: false },
+          { text: { ru: 'Плазмолиз', kz: 'Плазмолиз', en: 'Plasmolysis' }, correct: false }
+        ],
+        expl: { ru: 'Циклоз перемешивает питательные вещества и перемещает органоиды.', kz: 'Циклоз — цитоплазманың қозғалысы.', en: 'Cyclosis facilitates intracellular circulation of solutes and organelles.' }
+      },
+      {
+        q: { ru: '18. Какая структура связывает соседние растительные клетки сквозь клеточные стенки?', kz: '18. Өсімдік жасушаларын қабырғасы арқылы байланыстыратын құрылым қалай аталады?', en: '18. Which microscopic channels traverse plant cell walls to interconnect cells?' },
+        topic: 'Клеточная стенка',
+        opts: [
+          { text: { ru: 'Плазмодесмы', kz: 'Плазмодесмалар', en: 'Plasmodesmata' }, correct: true },
+          { text: { ru: 'Десмосомы', kz: 'Десмосомалар', en: 'Desmosomes' }, correct: false },
+          { text: { ru: 'Синапсы', kz: 'Синапстар', en: 'Synapses' }, correct: false },
+          { text: { ru: 'Ядерные поры', kz: 'Ядролық саңылаулар', en: 'Nuclear pores' }, correct: false }
+        ],
+        expl: { ru: 'Плазмодесмы — цитоплазматические мостики, объединяющие растения в симпласт.', kz: 'Плазмодесмалар жасушаларды байланыстырады.', en: 'Plasmodesmata form cytoplasmic channels unifying plant tissues into a symplast.' }
+      },
+      {
+        q: { ru: '19. Что происходит с растительной клеткой в сильно соленом растворе (гипертонической среде)?', kz: '19. Тұзды ерітіндіде (гипертониялық ортада) өсімдік жасушасында не болады?', en: '19. What occurs to a plant cell placed in a hypertonic solution?' },
+        topic: 'Вакуоль и осмос',
+        opts: [
+          { text: { ru: 'Плазмолиз (отставание цитоплазмы от стенки из-за потери воды)', kz: 'Плазмолиз (су жоғалу салдарынан цитоплазманың қабырғадан ажырауы)', en: 'Plasmolysis (protoplast contracts away from cell wall due to water loss)' }, correct: true },
+          { text: { ru: 'Мгновенный разрыв клетки', kz: 'Жасушаның жарылуы', en: 'Instant osmotic bursting' }, correct: false },
+          { text: { ru: 'Удвоение хлоропластов', kz: 'Хлоропластардың екі еселенуі', en: 'Duplication of plastids' }, correct: false },
+          { text: { ru: 'Появление ресничек', kz: 'Кірпікшелердің пайда болуы', en: 'Cilia formation' }, correct: false }
+        ],
+        expl: { ru: 'Вода выходит из вакуоли по градиенту осмоса, объем протопласта уменьшается — идет плазмолиз.', kz: 'Бұл құбылыс плазмолиз деп аталады.', en: 'Water leaves the vacuole osmotically, causing the protoplast to shrink.' }
+      },
+      {
+        q: { ru: '20. Каковы размеры большинства эукариотических клеток?', kz: '20. Эукариоттық жасушалардың басым бөлігінің мөлшері қандай?', en: '20. What is the typical diameter range for most eukaryotic cells?' },
+        topic: 'Строение клетки',
+        opts: [
+          { text: { ru: '10–100 микрометров (мкм)', kz: '10–100 микрометр (мкм)', en: '10–100 micrometers (μm)' }, correct: true },
+          { text: { ru: '1–2 сантиметра', kz: '1–2 сантиметр', en: '1–2 centimeters' }, correct: false },
+          { text: { ru: 'Менее 0.1 нанометра', kz: '0.1 нанометрден аз', en: 'Less than 0.1 nanometer' }, correct: false },
+          { text: { ru: 'Около полуметра', kz: 'Жарты метр шамасында', en: 'Roughly half a meter' }, correct: false }
+        ],
+        expl: { ru: 'Большинство эукариотических клеток имеют микроскопический размер от 10 до 100 мкм.', kz: 'Жасушалар көбіне 10–100 мкм аралығында болады.', en: 'Standard eukaryotic cell diameters span from 10 to 100 μm.' }
+      }
+    ];
+
+    function setupQuiz() {
+      document.getElementById('quizTotal').innerText = QUIZ_DATA.length;
+      document.getElementById('btnRestartQuiz').addEventListener('click', () => {
+        STATE.quizAnswers = {};
+        STATE.quizScore = 0;
+        document.getElementById('quizScore').innerText = '0';
+        document.getElementById('quizSummaryBox').style.display = 'none';
+        renderQuiz();
+      });
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+      let score = 0;
+      const missedTopics = new Set();
+
+      QUIZ_DATA.forEach((qItem, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'quiz-card';
+
+        let optsHtml = '';
+        qItem.opts.forEach((opt, oIdx) => {
+          optsHtml += `<button class="quiz-opt-btn" data-qidx="${qIdx}" data-oidx="${oIdx}">${opt.text[STATE.lang]}</button>`;
+        });
+
+        card.innerHTML = `
+          <div class="quiz-q-num">Вопрос ${qIdx + 1} / ${QUIZ_DATA.length} • ${qItem.topic}</div>
+          <div class="quiz-q-text">${qItem.q[STATE.lang]}</div>
+          <div class="quiz-options">${optsHtml}</div>
+          <div class="quiz-feedback" id="qfb_${qIdx}"></div>
+        `;
+
+        // If already answered
+        if (STATE.quizAnswers[qIdx] !== undefined) {
+          const userAns = STATE.quizAnswers[qIdx];
+          const isCorrect = qItem.opts[userAns].correct;
+          if (isCorrect) score++;
+          else missedTopics.add(qItem.topic);
+
+          const fb = card.querySelector(`#qfb_${qIdx}`);
+          card.querySelectorAll('.quiz-opt-btn').forEach((b, i) => {
+            b.disabled = true;
+            if (qItem.opts[i].correct) b.classList.add('correct');
+            else if (i === userAns) b.classList.add('wrong');
+          });
+
+          fb.className = 'quiz-feedback show ' + (isCorrect ? 'success' : 'error');
+          fb.innerHTML = (isCorrect ? '✅ ' : '❌ ') + qItem.expl[STATE.lang];
+        } else {
+          card.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const oIdx = parseInt(btn.getAttribute('data-oidx'));
+              STATE.quizAnswers[qIdx] = oIdx;
+              renderQuiz();
+            });
+          });
+        }
+
+        container.appendChild(card);
+      });
+
+      STATE.quizScore = score;
+      document.getElementById('quizScore').innerText = score;
+
+      // Summary
+      if (Object.keys(STATE.quizAnswers).length === QUIZ_DATA.length) {
+        const box = document.getElementById('quizSummaryBox');
+        box.style.display = 'block';
+        const pct = Math.round((score / QUIZ_DATA.length) * 100);
+
+        let topicsMsg = '';
+        if (missedTopics.size > 0) {
+          topicsMsg = `<div style="margin-top:0.5rem; color:#991b1b;">Рекомендуем повторить темы: <strong>${Array.from(missedTopics).join(', ')}</strong>.</div>`;
+        } else {
+          topicsMsg = `<div style="margin-top:0.5rem; color:#065f46; font-weight:700;">Идеальный результат! Вы блестяще владеете цитологией!</div>`;
+        }
+
+        box.innerHTML = `
+          <h3 style="color:#134e4a; font-size:1.2rem;">🏆 Тестирование завершено! Результат: ${score} из ${QUIZ_DATA.length} (${pct}%)</h3>
+          ${topicsMsg}
+        `;
+      }
+    }
+
+    // --- EXPORT AND PRINT HELPERS ---
+    function setupExportAndPrint() {
+      document.getElementById('btnExportCellPng').addEventListener('click', () => {
+        const svg = document.getElementById('mainCellSvg');
+        const serializer = new XMLSerializer();
+        const svgStr = serializer.serializeToString(svg);
+        const img = new Image();
+        const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 1600;
+          canvas.height = 1200;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+
+          const link = document.createElement('a');
+          link.download = `cell_structure_${STATE.currentCell}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+        };
+        img.src = url;
+      });
+
+      document.getElementById('btnPrintA4').addEventListener('click', () => {
+        window.print();
+      });
+
+      const btnCopy = document.getElementById('btnCopyOrganelleInfo');
+      if (btnCopy) {
+        btnCopy.addEventListener('click', () => {
+          const organelle = ORGANELLES_DB.find(o => o.id === STATE.selectedOrganelleId) || ORGANELLES_DB[0];
+          const textToCopy = `${organelle.names[STATE.lang]} (${organelle.names.ru} / ${organelle.names.kz} / ${organelle.names.en})\n` +
+            `Функция: ${organelle.fn[STATE.lang]}\n` +
+            `Строение: ${organelle.struct[STATE.lang]}\n` +
+            `Локализация: ${organelle.loc[STATE.lang]}\n` +
+            `Факт: ${organelle.fact[STATE.lang]}`;
+          navigator.clipboard.writeText(textToCopy).then(() => {
+            const orig = btnCopy.innerHTML;
+            btnCopy.innerText = '✅ Скопировано!';
+            setTimeout(() => { btnCopy.innerHTML = orig; }, 1800);
+          }).catch(() => {});
+        });
+      }
+    }
+
+  </script>
+</body>
+</html>

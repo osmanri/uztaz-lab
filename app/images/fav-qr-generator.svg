@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C00AE"/>
+      <stop offset="100%" stop-color="#6300CA"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#brandGrad)"/>
+  <rect x="16" y="16" width="13" height="13" rx="2.5" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+  <rect x="19.5" y="19.5" width="6" height="6" fill="#FFFFFF"/>
+  <rect x="35" y="16" width="13" height="13" rx="2.5" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+  <rect x="38.5" y="19.5" width="6" height="6" fill="#FFFFFF"/>
+  <rect x="16" y="35" width="13" height="13" rx="2.5" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+  <rect x="19.5" y="38.5" width="6" height="6" fill="#FFFFFF"/>
+  <rect x="35" y="35" width="5" height="5" fill="#FFFFFF"/>
+  <rect x="43" y="35" width="5" height="5" fill="#FFFFFF"/>
+  <rect x="35" y="43" width="5" height="5" fill="#FFFFFF"/>
+  <rect x="43" y="43" width="5" height="5" fill="#FFFFFF"/>
+</svg>

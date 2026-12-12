@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конструктор учебных карточек онлайн для уроков | Ұстаз Лаб</title>
+  <meta name="description" content="Бесплатный конструктор двусторонних учебных карточек (flashcards) для учителей: вопросы-ответы, термины, задания, режим 3D-изучения и печать на листах А4.">
+  <meta name="keywords" content="конструктор карточек для школы, флешкарты онлайн, карточки вопросов и ответов, печать карточек а4, интерактивные карточки для урока, карточки терминов">
+  <link rel="canonical" href="https://ustazlab.kz/app/card-constructor.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Конструктор учебных карточек онлайн для уроков | Ұстаз Лаб">
+  <meta property="og:description" content="Бесплатный конструктор учебных карточек для учителей: интерактивное изучение, режим сетки и двусторонняя печать А4.">
+  <meta property="og:url" content="https://ustazlab.kz/app/card-constructor.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_card-constructor.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Конструктор учебных карточек для урока | Ұстаз Лаб">
+  <meta name="twitter:description" content="Создавайте карточки для повторения, изучения и проверки знаний в один клик прямо в браузере!">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_card-constructor.jpg">
+
+  <!-- Schema.org WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Конструктор учебных карточек для уроков",
+    "url": "https://ustazlab.kz/app/card-constructor.html",
+    "description": "Интерактивный конструктор учебных карточек и флешкарт для учителей: создание наборов, 3D-режим изучения и двусторонняя печать A4.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KZT"
+    },
+    "creator": {
+      "@type": "EducationalOrganization",
+      "name": "Ұстаз Лаб",
+      "url": "https://ustazlab.kz/"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-card-constructor.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-btn: linear-gradient(44.2deg, #9C00AE 0%, #5800D4 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #870097 0%, #4d00b0 62%, #0e00be 100%);
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --color-text: #0f172a;
+      --color-muted: #64748b;
+      --color-bg: #f8fafc;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(99, 0, 202, 0.08);
+      --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.08);
+
+      /* Цветовые темы карточек */
+      --card-blue-bg: #eff6ff;   --card-blue-border: #93c5fd;   --card-blue-badge: #1d4ed8;
+      --card-green-bg: #f0fdf4;  --card-green-border: #86efac;  --card-green-badge: #15803d;
+      --card-amber-bg: #fffbeb;  --card-amber-border: #fde68a;  --card-amber-badge: #b45309;
+      --card-purple-bg: #faf5ff; --card-purple-border: #d8b4fe; --card-purple-badge: #7e22ce;
+      --card-rose-bg: #fff1f2;   --card-rose-border: #fecdd3;   --card-rose-badge: #be123c;
+      --card-cyan-bg: #ecfeff;   --card-cyan-border: #a5f3fc;   --card-cyan-badge: #0e7490;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    main { flex: 1; }
+
+    /* Верхняя панель */
+    .app-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .app-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(156, 0, 174, 0.08);
+      color: var(--brand-purple);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .app-title-gradient {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* Навигация по режимам */
+    .modes-navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-pills-wrap {
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      display: inline-flex;
+      gap: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .mode-pill-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .mode-pill-btn:hover { color: #0f172a; }
+
+    .mode-pill-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Карточки интерфейса */
+    .tool-box {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      margin-bottom: 24px;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .tool-box-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tool-box-title i { color: var(--brand-purple); }
+
+    /* Кнопки бренда */
+    .btn-brand-gradient {
+      background: var(--brand-gradient-btn);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(99, 0, 202, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-brand-gradient:hover {
+      background: var(--brand-gradient-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Список карточек в левой колонке редактора */
+    .cards-deck-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .deck-item-row {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .deck-item-row:hover {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .deck-item-row.active {
+      border-color: var(--brand-purple);
+      background: rgba(99, 0, 202, 0.04);
+      box-shadow: 0 0 0 2px rgba(99, 0, 202, 0.15);
+    }
+
+    .deck-item-text {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .deck-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-icon-sm {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-icon-sm:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    /* 3D ИНТЕРАКТИВНАЯ КАРТОЧКА (FLIP CARD) */
+    .flip-card-stage {
+      perspective: 1200px;
+      width: 100%;
+      max-width: 540px;
+      min-height: 320px;
+      margin: 0 auto 20px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      border: 2px solid rgba(0, 0, 0, 0.08);
+      user-select: none;
+    }
+
+    .flip-card-front {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .flip-card-back {
+      background: #f8fafc;
+      color: #0f172a;
+      transform: rotateY(180deg);
+    }
+
+    /* Цветовые темы для карточек */
+    .card-theme-blue .flip-card-front { background: var(--card-blue-bg); border-color: var(--card-blue-border); }
+    .card-theme-blue .flip-card-back  { background: #ffffff; border-color: var(--card-blue-border); }
+    .card-theme-green .flip-card-front { background: var(--card-green-bg); border-color: var(--card-green-border); }
+    .card-theme-green .flip-card-back  { background: #ffffff; border-color: var(--card-green-border); }
+    .card-theme-amber .flip-card-front { background: var(--card-amber-bg); border-color: var(--card-amber-border); }
+    .card-theme-amber .flip-card-back  { background: #ffffff; border-color: var(--card-amber-border); }
+    .card-theme-purple .flip-card-front { background: var(--card-purple-bg); border-color: var(--card-purple-border); }
+    .card-theme-purple .flip-card-back  { background: #ffffff; border-color: var(--card-purple-border); }
+    .card-theme-rose .flip-card-front { background: var(--card-rose-bg); border-color: var(--card-rose-border); }
+    .card-theme-rose .flip-card-back  { background: #ffffff; border-color: var(--card-rose-border); }
+    .card-theme-cyan .flip-card-front { background: var(--card-cyan-bg); border-color: var(--card-cyan-border); }
+    .card-theme-cyan .flip-card-back  { background: #ffffff; border-color: var(--card-cyan-border); }
+
+    .card-face-type-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--brand-purple);
+      background: rgba(99, 0, 202, 0.08);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .card-face-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0;
+      width: 100%;
+    }
+
+    .card-face-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .card-face-subtitle {
+      font-size: 1rem;
+      color: var(--color-muted);
+      line-height: 1.4;
+    }
+
+    .card-face-img {
+      max-height: 140px;
+      max-width: 100%;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      object-fit: contain;
+    }
+
+    .card-face-hint {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* СЕТКА ВСЕХ КАРТОЧЕК */
+    .cards-grid-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-card-preview {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      transition: all 0.2s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .grid-card-preview:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    /* РЕЖИМ ПЕЧАТИ (ПЕЧАТНЫЙ ЛИСТ А4) */
+    .print-setup-panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .print-sheets-container {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .a4-print-sheet {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      border: 1px solid #cbd5e1;
+      display: grid;
+      box-sizing: border-box;
+      page-break-after: always;
+      position: relative;
+    }
+
+    /* Сетки печати: 2, 4 или 8 карточек на страницу */
+    .print-grid-2 {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 10mm;
+    }
+
+    .print-grid-4 {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 8mm;
+    }
+
+    .print-grid-8 {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr 1fr 1fr;
+      gap: 6mm;
+    }
+
+    .print-card-unit {
+      border: 1.5px dashed #64748b;
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    .print-card-scissors {
+      position: absolute;
+      top: -10px;
+      left: 10px;
+      background: #ffffff;
+      font-size: 10px;
+      padding: 0 4px;
+      color: #94a3b8;
+    }
+
+    .print-card-badge {
+      font-size: 9px;
+      font-weight: bold;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      margin-bottom: 6px;
+    }
+
+    .print-card-title {
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1.3;
+      margin-bottom: 4px;
+      color: #000000;
+    }
+
+    .print-card-sub {
+      font-size: 11px;
+      color: #475569;
+      line-height: 1.3;
+    }
+
+    /* Печать через @media print */
+    @media print {
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .app-header,
+      .modes-navbar,
+      .print-setup-panel,
+      .outside-buttons-wrapper,
+      .btn {
+        display: none !important;
+      }
+
+      #modeEditor,
+      #modeStudy,
+      #modeGrid {
+        display: none !important;
+      }
+
+      #modePrint {
+        display: block !important;
+      }
+
+      .print-sheets-container {
+        gap: 0 !important;
+      }
+
+      .a4-print-sheet {
+        width: 100% !important;
+        min-height: 100vh !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 10mm !important;
+        margin: 0 !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+    }
+
+    /* Полноэкранный режим для доски */
+    :fullscreen body, :-webkit-full-screen body {
+      background: #0f172a !important;
+      color: #ffffff !important;
+    }
+
+    :fullscreen .app-header, :fullscreen .modes-navbar, :fullscreen .outside-buttons-wrapper,
+    :-webkit-full-screen .app-header, :-webkit-full-screen .modes-navbar, :-webkit-full-screen .outside-buttons-wrapper {
+      display: none !important;
+    }
+
+    :fullscreen .flip-card-stage, :-webkit-full-screen .flip-card-stage {
+      max-width: min(80vw, 800px) !important;
+      min-height: min(60vh, 500px) !important;
+    }
+
+    :fullscreen .card-face-title, :-webkit-full-screen .card-face-title {
+      font-size: min(4vw, 2.5rem) !important;
+    }
+
+    /* Мобильная адаптивность */
+    @media (max-width: 768px) {
+      .modes-navbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .mode-pills-wrap {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      .flip-card-stage {
+        min-height: 280px;
+      }
+
+      .a4-print-sheet {
+        width: 100%;
+        padding: 10px;
+        min-height: auto;
+      }
+    }
+
+    /* Нижние кнопки навигации */
+    .outside-buttons-wrapper {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 40px;
+    }
+
+    .outside-buttons-wrapper .btn {
+      min-width: 170px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Тост */
+    .custom-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 9999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .custom-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ВЕРХНИЙ ХЕДЕР -->
+  <header class="app-header">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <a href="/for-teachers/app" class="text-decoration-none">
+          <span class="app-brand-badge">
+            <i class="fas fa-graduation-cap"></i> Ұстаз Лаб
+          </span>
+        </a>
+        <div>
+          <h1 class="h5 m-0 fw-bold">
+            <span class="app-title-gradient">Конструктор учебных карточек</span>
+          </h1>
+          <div class="small text-muted d-none d-sm-block">Создавайте карточки для повторения, изучения и закрепления материала</div>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-sm btn-outline-dark" onclick="toggleFullscreen()" title="На весь экран" id="fsBtn">
+          <i class="fas fa-expand"></i> <span class="d-none d-sm-inline">На весь экран</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ПАНЕЛЬ НАВИГАЦИИ ПО РЕЖИМАМ -->
+  <div class="modes-navbar">
+    <div class="mode-pills-wrap">
+      <button class="mode-pill-btn active" id="btnTabEditor" onclick="switchAppMode('editor')">
+        <i class="fas fa-edit"></i> Редактор набора
+      </button>
+      <button class="mode-pill-btn" id="btnTabStudy" onclick="switchAppMode('study')">
+        <i class="fas fa-play-circle"></i> Режим изучения (3D)
+      </button>
+      <button class="mode-pill-btn" id="btnTabGrid" onclick="switchAppMode('grid')">
+        <i class="fas fa-th"></i> Все карточки
+      </button>
+      <button class="mode-pill-btn" id="btnTabPrint" onclick="switchAppMode('print')">
+        <i class="fas fa-print"></i> Печать А4
+      </button>
+    </div>
+
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <button class="btn btn-sm btn-outline-secondary" onclick="exportDeckJson()" title="Экспортировать набор в JSON">
+        <i class="fas fa-file-export"></i> Экспорт JSON
+      </button>
+      <label class="btn btn-sm btn-outline-secondary m-0" title="Импортировать набор из JSON">
+        <i class="fas fa-file-import"></i> Импорт
+        <input type="file" id="jsonFileInput" accept=".json" style="display: none;" onchange="importDeckJson(event)">
+      </label>
+      <button class="btn btn-sm btn-outline-danger" onclick="confirmResetDeck()" title="Очистить набор">
+        <i class="fas fa-trash-alt"></i>
+      </button>
+    </div>
+  </div>
+
+  <main class="container py-4">
+
+    <!-- ============================================================== -->
+    <!-- РЕЖИМ 1: РЕДАКТОР НАБОРА (EDITOR)                              -->
+    <!-- ============================================================== -->
+    <div id="modeEditor">
+      <div class="row g-4">
+        
+        <!-- Левая колонка: Параметры набора и форма создания карточки -->
+        <div class="col-lg-6">
+          
+          <!-- Параметры набора -->
+          <div class="tool-box mb-3">
+            <div class="tool-box-title">
+              <i class="fas fa-layer-group"></i> Набор карточек
+            </div>
+            <div class="row g-2 mb-2">
+              <div class="col-sm-8">
+                <label class="form-label small fw-bold">Название набора:</label>
+                <input type="text" class="form-control form-control-sm" id="deckTitleInput" value="Математика: Обыкновенные дроби" oninput="saveDeckMeta()">
+              </div>
+              <div class="col-sm-4">
+                <label class="form-label small fw-bold">Предмет:</label>
+                <input type="text" class="form-control form-control-sm" id="deckSubjectInput" value="Математика" oninput="saveDeckMeta()">
+              </div>
+            </div>
+            <div>
+              <label class="form-label small fw-bold">Описание / Класс:</label>
+              <input type="text" class="form-control form-control-sm" id="deckDescInput" value="Основные понятия, правила сложения и свойства дробей" oninput="saveDeckMeta()">
+            </div>
+          </div>
+
+          <!-- Форма создания / редактирования карточки -->
+          <div class="tool-box">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="tool-box-title m-0">
+                <i class="fas fa-id-card"></i> <span id="formCardModeTitle">Новая карточка</span>
+              </div>
+              <span class="badge bg-light text-dark border" id="formCardBadge">Карточка</span>
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label small fw-bold">Тип карточки:</label>
+                <select class="form-select form-select-sm" id="cardTypeSelect" onchange="onCardTypeChange()">
+                  <option value="qa">Вопрос — ответ</option>
+                  <option value="term">Термин — определение</option>
+                  <option value="task">Учебное задание</option>
+                  <option value="image">Карточка с картинкой</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label small fw-bold">Цвет темы:</label>
+                <select class="form-select form-select-sm" id="cardColorSelect" onchange="onCardFormChange()">
+                  <option value="blue">Синий (Ультрамарин)</option>
+                  <option value="green">Зеленый (Изумруд)</option>
+                  <option value="amber">Янтарный (Оранжевый)</option>
+                  <option value="purple" selected>Фиолетовый (Ұстаз Лаб)</option>
+                  <option value="rose">Розовый</option>
+                  <option value="cyan">Бирюзовый</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Лицевая сторона -->
+            <div class="border rounded p-3 mb-3 bg-light">
+              <div class="fw-bold small text-primary mb-2">
+                <i class="fas fa-eye"></i> ЛИЦЕВАЯ СТОРОНА (ВОПРОС / ТЕРМИН)
+              </div>
+              <div class="mb-2">
+                <label class="form-label small">Основной текст / Вопрос:</label>
+                <input type="text" class="form-control" id="cardFrontTitle" placeholder="Что такое числитель дроби?" oninput="onCardFormChange()">
+              </div>
+              <div class="mb-2">
+                <label class="form-label small">Подсказка / Дополнительно (необязательно):</label>
+                <input type="text" class="form-control form-control-sm" id="cardFrontSub" placeholder="Вспомните верхнюю часть дроби" oninput="onCardFormChange()">
+              </div>
+              <div id="frontImageGroup" style="display: none;">
+                <label class="form-label small">Изображение (файл до 1МБ):</label>
+                <input type="file" class="form-control form-control-sm" id="cardFrontImgFile" accept="image/*" onchange="handleImageUpload(event, 'front')">
+              </div>
+            </div>
+
+            <!-- Обратная сторона -->
+            <div class="border rounded p-3 mb-3 bg-light">
+              <div class="fw-bold small text-success mb-2">
+                <i class="fas fa-check-circle"></i> ОБРАТНАЯ СТОРОНА (ОТВЕТ / ПОЯСНЕНИЕ)
+              </div>
+              <div class="mb-2">
+                <label class="form-label small">Ответ / Определение:</label>
+                <textarea class="form-control" id="cardBackContent" rows="3" placeholder="Число над чертой, показывающее, сколько равных долей взято." oninput="onCardFormChange()"></textarea>
+              </div>
+              <div>
+                <label class="form-label small">Пример / Примечание:</label>
+                <input type="text" class="form-control form-control-sm" id="cardBackSub" placeholder="Например, в дроби 3/4 числитель равен 3." oninput="onCardFormChange()">
+              </div>
+            </div>
+
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-brand-gradient flex-grow-1" onclick="saveCurrentCard()">
+                <i class="fas fa-save"></i> <span id="btnSaveCardText">Сохранить карточку</span>
+              </button>
+              <button type="button" class="btn btn-outline-secondary" onclick="resetCardForm()">
+                Очистить форму
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Правая колонка: Интерактивный предпросмотр и список карточек в наборе -->
+        <div class="col-lg-6">
+          
+          <div class="tool-box mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div class="tool-box-title m-0">
+                <i class="fas fa-cube"></i> Интерактивный предпросмотр
+              </div>
+              <span class="small text-muted">Кликните, чтобы перевернуть</span>
+            </div>
+
+            <!-- Интерактивная 3D карточка предпросмотра -->
+            <div class="flip-card-stage" id="previewCardStage">
+              <div class="flip-card-inner card-theme-purple" id="previewCardInner" onclick="toggleCardFlip('previewCardInner')">
+                <div class="flip-card-face flip-card-front">
+                  <span class="card-face-type-badge" id="prevBadge">Вопрос</span>
+                  <div class="card-face-body">
+                    <img id="prevFrontImg" class="card-face-img" style="display: none;" alt="Иллюстрация">
+                    <div class="card-face-title" id="prevFrontTitle">Что такое числитель дроби?</div>
+                    <div class="card-face-subtitle" id="prevFrontSub">Вспомните верхнюю часть дроби</div>
+                  </div>
+                  <div class="card-face-hint">
+                    <i class="fas fa-hand-pointer"></i> Кликните для ответа
+                  </div>
+                </div>
+
+                <div class="flip-card-face flip-card-back">
+                  <span class="card-face-type-badge text-success bg-light" id="prevBackBadge">Ответ</span>
+                  <div class="card-face-body">
+                    <div class="card-face-title fs-5" id="prevBackContent">Число над чертой, показывающее, сколько равных долей единицы взято.</div>
+                    <div class="card-face-subtitle mt-2" id="prevBackSub">Например, в дроби 3/4 числитель равен 3.</div>
+                  </div>
+                  <div class="card-face-hint">
+                    <i class="fas fa-sync-alt"></i> Кликните, чтобы вернуться
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Список карточек в наборе -->
+          <div class="tool-box">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="tool-box-title m-0">
+                <i class="fas fa-list-ol"></i> Карточки в наборе (<span id="deckCounter">0</span>)
+              </div>
+              <button class="btn btn-sm btn-outline-primary" onclick="shuffleDeck()">
+                <i class="fas fa-random"></i> Перемешать
+              </button>
+            </div>
+
+            <div class="cards-deck-list" id="deckListContainer">
+              <!-- Список генерируется через JS -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- РЕЖИМ 2: ИЗУЧЕНИЕ (3D FLASHCARDS)                              -->
+    <!-- ============================================================== -->
+    <div id="modeStudy" style="display: none;">
+      <div class="text-center py-2 mb-4">
+        <h2 class="h4 fw-bold" id="studyDeckTitle">Математика: Обыкновенные дроби</h2>
+        <div class="text-muted small" id="studyDeckMeta">Режим запоминания и самопроверки</div>
+      </div>
+
+      <!-- Большой 3D флешкарт -->
+      <div class="flip-card-stage mx-auto" style="max-width: 620px; min-height: 360px;">
+        <div class="flip-card-inner" id="studyCardInner" onclick="toggleCardFlip('studyCardInner')">
+          <div class="flip-card-face flip-card-front" id="studyCardFrontFace">
+            <span class="card-face-type-badge" id="studyTypeBadge">Вопрос</span>
+            <div class="card-face-body">
+              <img id="studyFrontImg" class="card-face-img" style="display: none;" alt="Картинка">
+              <div class="card-face-title" id="studyFrontTitle">Загрузка...</div>
+              <div class="card-face-subtitle" id="studyFrontSub"></div>
+            </div>
+            <div class="card-face-hint">
+              <i class="fas fa-sync-alt"></i> Нажмите «Пробел» или кликните для ответа
+            </div>
+          </div>
+
+          <div class="flip-card-face flip-card-back" id="studyCardBackFace">
+            <span class="card-face-type-badge text-success bg-light">Ответ</span>
+            <div class="card-face-body">
+              <div class="card-face-title fs-5" id="studyBackContent"></div>
+              <div class="card-face-subtitle mt-2" id="studyBackSub"></div>
+            </div>
+            <div class="card-face-hint">
+              <i class="fas fa-undo"></i> Кликните, чтобы перевернуть обратно
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Панель управления изучением -->
+      <div class="d-flex justify-content-center align-items-center gap-3 mt-4 flex-wrap">
+        <button class="btn btn-outline-secondary px-3" onclick="prevStudyCard()" title="Предыдущая карточка (Стрелка влево)">
+          <i class="fas fa-arrow-left"></i> Назад
+        </button>
+        <span class="badge bg-dark fs-6 px-3 py-2" id="studyProgressBadge">1 из 10</span>
+        <button class="btn btn-outline-secondary px-3" onclick="nextStudyCard()" title="Следующая карточка (Стрелка вправо)">
+          Вперёд <i class="fas fa-arrow-right"></i>
+        </button>
+        <button class="btn btn-outline-primary px-3" onclick="shuffleDeck(); startStudyMode();">
+          <i class="fas fa-random"></i> Перемешать
+        </button>
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- РЕЖИМ 3: СЕТКА ВСЕХ КАРТОЧЕК (GRID VIEW)                       -->
+    <!-- ============================================================== -->
+    <div id="modeGrid" style="display: none;">
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h2 class="h4 fw-bold m-0">Все карточки набора (<span id="gridTotalCount">0</span>)</h2>
+        <div class="d-flex gap-2">
+          <input type="text" class="form-control form-control-sm" id="gridSearchInput" placeholder="Поиск по карточкам..." oninput="renderGridCards()" style="max-width: 240px;">
+          <select class="form-select form-select-sm" id="gridFilterType" onchange="renderGridCards()" style="max-width: 180px;">
+            <option value="all">Все типы</option>
+            <option value="qa">Вопрос-ответ</option>
+            <option value="term">Термины</option>
+            <option value="task">Задания</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cards-grid-layout" id="allCardsGridContainer">
+        <!-- Сетка карточек генерируется через JS -->
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- РЕЖИМ 4: ПЕЧАТЬ А4 (PRINT SETUP & PREVIEW)                     -->
+    <!-- ============================================================== -->
+    <div id="modePrint" style="display: none;">
+      <!-- Панель настройки печати -->
+      <div class="print-setup-panel no-print">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+          <div class="tool-box-title m-0">
+            <i class="fas fa-print"></i> Настройка печати карточек на листе А4
+          </div>
+          <button class="btn btn-brand-gradient" onclick="window.print()">
+            <i class="fas fa-print"></i> Распечатать / Сохранить в PDF
+          </button>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-sm-4">
+            <label class="form-label small fw-bold">Карточек на странице А4:</label>
+            <select class="form-select form-select-sm" id="printLayoutSelect" onchange="renderPrintSheets()">
+              <option value="2">2 крупные карточки (1 × 2)</option>
+              <option value="4" selected>4 стандартные карточки (2 × 2)</option>
+              <option value="8">8 компактных карточек (2 × 4)</option>
+            </select>
+          </div>
+          <div class="col-sm-4">
+            <label class="form-label small fw-bold">Стороны карточек:</label>
+            <select class="form-select form-select-sm" id="printSidesSelect" onchange="renderPrintSheets()">
+              <option value="both" selected>Двусторонняя (Лицо + Оборот со сдвигом)</option>
+              <option value="front">Только лицевая сторона</option>
+              <option value="back">Только обратная сторона</option>
+            </select>
+          </div>
+          <div class="col-sm-4">
+            <label class="form-label small fw-bold">Цветовой режим:</label>
+            <select class="form-select form-select-sm" id="printColorMode" onchange="renderPrintSheets()">
+              <option value="color" selected>Цветные фоновые карточки</option>
+              <option value="bw">Экономная черно-белая печать</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="small text-muted mt-2">
+          <i class="fas fa-info-circle text-primary"></i> <strong>Симметрия двусторонней печати:</strong> при выборе двусторонней печати оборотные стороны автоматически выстраиваются зеркально по горизонтали, чтобы при печати с двух сторон листа и разрезании карточек вопросы и ответы совпали на 100%!
+        </div>
+      </div>
+
+      <!-- Листы А4 -->
+      <div class="print-sheets-container" id="printSheetsContainer">
+        <!-- Генерируется через JS -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Конструктор учебных карточек»</span>
+      <div class="footer-links d-flex align-items-center gap-3">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ТОСТ УВЕДОМЛЕНИЙ -->
+  <div id="appToast" class="custom-toast">
+    <i class="fas fa-check-circle text-success fs-5"></i>
+    <span id="toastMessage">Сохранено!</span>
+  </div>
+
+  <!-- JAVASCRIPT ЛОГИКА КОНСТРУКТОРА КАРТОЧЕК -->
+  <script>
+    // --- ДЕМО-НАБОР КАРТОЧЕК ПРИ ПЕРВОМ ЗАПУСКЕ ---
+    const DEMO_CARDS = [
+      {
+        id: 'c1',
+        type: 'qa',
+        color: 'purple',
+        frontTitle: 'Что показывает числитель дроби?',
+        frontSub: 'Верхнее число в записи дроби',
+        backContent: 'Числитель показывает, сколько равных долей единицы взято.',
+        backSub: 'Например, в дроби 3/5 числитель равен 3 (взято три доли).'
+      },
+      {
+        id: 'c2',
+        type: 'qa',
+        color: 'blue',
+        frontTitle: 'Что показывает знаменатель дроби?',
+        frontSub: 'Нижнее число под чертой дроби',
+        backContent: 'Знаменатель показывает, на сколько равных частей разделена единица.',
+        backSub: 'Например, в дроби 3/5 знаменатель равен 5 (всего 5 равных частей).'
+      },
+      {
+        id: 'c3',
+        type: 'term',
+        color: 'green',
+        frontTitle: 'Правильная дробь',
+        frontSub: 'Термин из раздела арифметики',
+        backContent: 'Дробь, у которой числитель меньше знаменателя (её значение всегда меньше 1).',
+        backSub: 'Примеры: 1/2, 3/4, 7/9.'
+      },
+      {
+        id: 'c4',
+        type: 'term',
+        color: 'amber',
+        frontTitle: 'Неправильная дробь',
+        frontSub: 'Термин из раздела арифметики',
+        backContent: 'Дробь, у которой числитель больше знаменателя или равен ему (значение ≥ 1).',
+        backSub: 'Примеры: 5/3, 8/7, 4/4.'
+      },
+      {
+        id: 'c5',
+        type: 'task',
+        color: 'rose',
+        frontTitle: 'Сложите дроби: 1/4 + 2/4',
+        frontSub: 'Сложение дробей с одинаковыми знаменателями',
+        backContent: 'Ответ: 3/4',
+        backSub: 'Правило: складываем числители, а знаменатель оставляем прежним (1+2=3).'
+      },
+      {
+        id: 'c6',
+        type: 'qa',
+        color: 'cyan',
+        frontTitle: 'Основное свойство дроби',
+        frontSub: 'Фундаментальное правило сокращения',
+        backContent: 'Если числитель и знаменатель дроби умножить или разделить на одно и то же натуральное число, получится равная ей дробь.',
+        backSub: 'Пример: 2/4 = (2:2)/(4:2) = 1/2.'
+      }
+    ];
+
+    // --- СОСТОЯНИЕ ПРИЛОЖЕНИЯ ---
+    let appMode = 'editor'; // 'editor' | 'study' | 'grid' | 'print'
+    let currentEditingCardId = null; // null если создаем новую
+    let currentStudyIndex = 0;
+
+    let deckData = {
+      title: "Математика: Обыкновенные дроби",
+      subject: "Математика",
+      desc: "Основные понятия, правила сложения и свойства дробей",
+      cards: []
+    };
+
+    // --- ИНИЦИАЛИЗАЦИЯ И ХРАНЕНИЕ В LOCALSTORAGE ---
+    function initCardConstructor() {
+      loadDeckFromStorage();
+      bindKeyboardShortcuts();
+      updateDeckUi();
+      renderDeckCardsList();
+      onCardFormChange();
+    }
+
+    function loadDeckFromStorage() {
+      try {
+        const saved = localStorage.getItem('ustazlab_card_set_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.cards)) {
+            deckData = parsed;
+          } else {
+            deckData.cards = [...DEMO_CARDS];
+          }
+        } else {
+          deckData.cards = [...DEMO_CARDS];
+        }
+      } catch (e) {
+        deckData.cards = [...DEMO_CARDS];
+      }
+
+      document.getElementById('deckTitleInput').value = deckData.title || '';
+      document.getElementById('deckSubjectInput').value = deckData.subject || '';
+      document.getElementById('deckDescInput').value = deckData.desc || '';
+    }
+
+    function saveDeckToStorage() {
+      try {
+        localStorage.setItem('ustazlab_card_set_v1', JSON.stringify(deckData));
+      } catch (e) {
+        console.warn("Storage quota exceeded", e);
+      }
+      updateDeckUi();
+    }
+
+    function saveDeckMeta() {
+      deckData.title = document.getElementById('deckTitleInput').value;
+      deckData.subject = document.getElementById('deckSubjectInput').value;
+      deckData.desc = document.getElementById('deckDescInput').value;
+      saveDeckToStorage();
+    }
+
+    function updateDeckUi() {
+      const count = deckData.cards.length;
+      document.getElementById('deckCounter').innerText = count;
+      document.getElementById('gridTotalCount').innerText = count;
+      document.getElementById('studyDeckTitle').innerText = deckData.title || 'Набор карточек';
+    }
+
+    // --- ПЕРЕКЛЮЧЕНИЕ РЕЖИМОВ РАБОТЫ ПРИЛОЖЕНИЯ ---
+    function switchAppMode(mode) {
+      appMode = mode;
+
+      document.getElementById('btnTabEditor').classList.toggle('active', mode === 'editor');
+      document.getElementById('btnTabStudy').classList.toggle('active', mode === 'study');
+      document.getElementById('btnTabGrid').classList.toggle('active', mode === 'grid');
+      document.getElementById('btnTabPrint').classList.toggle('active', mode === 'print');
+
+      document.getElementById('modeEditor').style.display = (mode === 'editor') ? 'block' : 'none';
+      document.getElementById('modeStudy').style.display = (mode === 'study') ? 'block' : 'none';
+      document.getElementById('modeGrid').style.display = (mode === 'grid') ? 'block' : 'none';
+      document.getElementById('modePrint').style.display = (mode === 'print') ? 'block' : 'none';
+
+      if (mode === 'study') {
+        startStudyMode();
+      } else if (mode === 'grid') {
+        renderGridCards();
+      } else if (mode === 'print') {
+        renderPrintSheets();
+      }
+    }
+
+    // --- РЕДАКТОР: ОПЕРАЦИИ НАД КАРТОЧКАМИ ---
+    function onCardTypeChange() {
+      const type = document.getElementById('cardTypeSelect').value;
+      const imgGroup = document.getElementById('frontImageGroup');
+      imgGroup.style.display = (type === 'image') ? 'block' : 'none';
+      onCardFormChange();
+    }
+
+    function onCardFormChange() {
+      const frontTitle = document.getElementById('cardFrontTitle').value || 'Текст лицевой стороны';
+      const frontSub = document.getElementById('cardFrontSub').value || '';
+      const backContent = document.getElementById('cardBackContent').value || 'Текст ответа на обратной стороне';
+      const backSub = document.getElementById('cardBackSub').value || '';
+      const color = document.getElementById('cardColorSelect').value;
+      const type = document.getElementById('cardTypeSelect').value;
+
+      // Обновляем 3D карточку предпросмотра
+      document.getElementById('prevFrontTitle').innerText = frontTitle;
+      document.getElementById('prevFrontSub').innerText = frontSub;
+      document.getElementById('prevBackContent').innerText = backContent;
+      document.getElementById('prevBackSub').innerText = backSub;
+
+      const typeLabels = { qa: 'Вопрос', term: 'Термин', task: 'Задание', image: 'Картинка' };
+      document.getElementById('prevBadge').innerText = typeLabels[type] || 'Вопрос';
+
+      const inner = document.getElementById('previewCardInner');
+      inner.className = `flip-card-inner card-theme-${color}`;
+    }
+
+    function toggleCardFlip(innerId) {
+      const inner = document.getElementById(innerId);
+      if (inner) inner.classList.toggle('is-flipped');
+    }
+
+    function saveCurrentCard() {
+      const frontTitle = document.getElementById('cardFrontTitle').value.trim();
+      const backContent = document.getElementById('cardBackContent').value.trim();
+
+      if (!frontTitle) {
+        alert("Пожалуйста, заполните текст лицевой стороны карточки.");
+        return;
+      }
+
+      const cardObj = {
+        id: currentEditingCardId || `card_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`,
+        type: document.getElementById('cardTypeSelect').value,
+        color: document.getElementById('cardColorSelect').value,
+        frontTitle: frontTitle,
+        frontSub: document.getElementById('cardFrontSub').value.trim(),
+        backContent: backContent || 'Ответ не указан',
+        backSub: document.getElementById('cardBackSub').value.trim(),
+        frontImage: window.currentUploadedImg || null
+      };
+
+      if (currentEditingCardId) {
+        // Редактирование
+        const idx = deckData.cards.findIndex(c => c.id === currentEditingCardId);
+        if (idx !== -1) deckData.cards[idx] = cardObj;
+        showToast("✓ Карточка обновлена");
+      } else {
+        // Добавление новой
+        deckData.cards.push(cardObj);
+        showToast("✓ Карточка добавлена в набор");
+      }
+
+      saveDeckToStorage();
+      resetCardForm();
+      renderDeckCardsList();
+    }
+
+    function editCard(id) {
+      const card = deckData.cards.find(c => c.id === id);
+      if (!card) return;
+
+      currentEditingCardId = card.id;
+      document.getElementById('formCardModeTitle').innerText = 'Редактирование карточки';
+      document.getElementById('btnSaveCardText').innerText = 'Сохранить изменения';
+      document.getElementById('cardTypeSelect').value = card.type || 'qa';
+      document.getElementById('cardColorSelect').value = card.color || 'purple';
+      document.getElementById('cardFrontTitle').value = card.frontTitle || '';
+      document.getElementById('cardFrontSub').value = card.frontSub || '';
+      document.getElementById('cardBackContent').value = card.backContent || '';
+      document.getElementById('cardBackSub').value = card.backSub || '';
+
+      window.currentUploadedImg = card.frontImage || null;
+      onCardTypeChange();
+      renderDeckCardsList();
+    }
+
+    function duplicateCard(id, e) {
+      if (e) e.stopPropagation();
+      const card = deckData.cards.find(c => c.id === id);
+      if (!card) return;
+
+      const copy = JSON.parse(JSON.stringify(card));
+      copy.id = `card_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`;
+      copy.frontTitle += ' (Копия)';
+
+      const idx = deckData.cards.findIndex(c => c.id === id);
+      deckData.cards.splice(idx + 1, 0, copy);
+
+      saveDeckToStorage();
+      renderDeckCardsList();
+      showToast("✓ Карточка продублирована");
+    }
+
+    function deleteCard(id, e) {
+      if (e) e.stopPropagation();
+      if (!confirm("Удалить эту карточку из набора?")) return;
+
+      deckData.cards = deckData.cards.filter(c => c.id !== id);
+      if (currentEditingCardId === id) resetCardForm();
+
+      saveDeckToStorage();
+      renderDeckCardsList();
+      showToast("Карточка удалена");
+    }
+
+    function moveCard(id, direction, e) {
+      if (e) e.stopPropagation();
+      const idx = deckData.cards.findIndex(c => c.id === id);
+      if (idx === -1) return;
+
+      const newIdx = idx + direction;
+      if (newIdx < 0 || newIdx >= deckData.cards.length) return;
+
+      const [item] = deckData.cards.splice(idx, 1);
+      deckData.cards.splice(newIdx, 0, item);
+
+      saveDeckToStorage();
+      renderDeckCardsList();
+    }
+
+    function resetCardForm() {
+      currentEditingCardId = null;
+      document.getElementById('formCardModeTitle').innerText = 'Новая карточка';
+      document.getElementById('btnSaveCardText').innerText = 'Сохранить карточку';
+      document.getElementById('cardFrontTitle').value = '';
+      document.getElementById('cardFrontSub').value = '';
+      document.getElementById('cardBackContent').value = '';
+      document.getElementById('cardBackSub').value = '';
+      window.currentUploadedImg = null;
+      onCardFormChange();
+      renderDeckCardsList();
+    }
+
+    function shuffleDeck() {
+      for (let i = deckData.cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deckData.cards[i], deckData.cards[j]] = [deckData.cards[j], deckData.cards[i]];
+      }
+      saveDeckToStorage();
+      renderDeckCardsList();
+      showToast("🔀 Набор перемешан");
+    }
+
+    function confirmResetDeck() {
+      if (confirm("Вы уверены, что хотите очистить весь набор?")) {
+        deckData.cards = [];
+        saveDeckToStorage();
+        resetCardForm();
+        renderDeckCardsList();
+      }
+    }
+
+    // --- ОТРИСОВКА СПИСКА КАРТОЧЕК В ЛЕВОЙ КОЛОНКЕ ---
+    function renderDeckCardsList() {
+      const container = document.getElementById('deckListContainer');
+      container.innerHTML = '';
+
+      if (deckData.cards.length === 0) {
+        container.innerHTML = '<div class="text-center text-muted py-4 small">Набор пуст. Добавьте первую карточку через форму слева.</div>';
+        return;
+      }
+
+      deckData.cards.forEach((card, index) => {
+        const row = document.createElement('div');
+        row.className = `deck-item-row ${card.id === currentEditingCardId ? 'active' : ''}`;
+        row.onclick = () => editCard(card.id);
+
+        const textDiv = document.createElement('div');
+        textDiv.className = 'deck-item-text';
+        textDiv.innerHTML = `<span class="badge bg-light text-secondary me-1">${index + 1}</span> ${escapeHtml(card.frontTitle)}`;
+
+        const actions = document.createElement('div');
+        actions.className = 'deck-item-actions';
+
+        actions.innerHTML = `
+          <button class="btn-icon-sm" title="Вверх" onclick="moveCard('${card.id}', -1, event)"><i class="fas fa-chevron-up"></i></button>
+          <button class="btn-icon-sm" title="Вниз" onclick="moveCard('${card.id}', 1, event)"><i class="fas fa-chevron-down"></i></button>
+          <button class="btn-icon-sm" title="Дублировать" onclick="duplicateCard('${card.id}', event)"><i class="fas fa-copy"></i></button>
+          <button class="btn-icon-sm text-danger" title="Удалить" onclick="deleteCard('${card.id}', event)"><i class="fas fa-trash-alt"></i></button>
+        `;
+
+        row.appendChild(textDiv);
+        row.appendChild(actions);
+        container.appendChild(row);
+      });
+    }
+
+    // --- РЕЖИМ 2: ИЗУЧЕНИЕ (STUDY FLASHCARDS) ---
+    function startStudyMode() {
+      if (deckData.cards.length === 0) {
+        alert("В наборе нет карточек для изучения. Добавьте карточки в редакторе.");
+        switchAppMode('editor');
+        return;
+      }
+
+      currentStudyIndex = 0;
+      showStudyCard(currentStudyIndex);
+    }
+
+    function showStudyCard(index) {
+      if (index < 0) index = deckData.cards.length - 1;
+      if (index >= deckData.cards.length) index = 0;
+      currentStudyIndex = index;
+
+      const card = deckData.cards[currentStudyIndex];
+      const inner = document.getElementById('studyCardInner');
+      inner.classList.remove('is-flipped'); // возвращаем на лицо
+
+      inner.className = `flip-card-inner card-theme-${card.color || 'purple'}`;
+      document.getElementById('studyFrontTitle').innerText = card.frontTitle;
+      document.getElementById('studyFrontSub').innerText = card.frontSub || '';
+      document.getElementById('studyBackContent').innerText = card.backContent;
+      document.getElementById('studyBackSub').innerText = card.backSub || '';
+
+      const typeLabels = { qa: 'Вопрос', term: 'Термин', task: 'Задание', image: 'Картинка' };
+      document.getElementById('studyTypeBadge').innerText = typeLabels[card.type] || 'Вопрос';
+
+      document.getElementById('studyProgressBadge').innerText = `${currentStudyIndex + 1} из ${deckData.cards.length}`;
+    }
+
+    function nextStudyCard() {
+      showStudyCard(currentStudyIndex + 1);
+    }
+
+    function prevStudyCard() {
+      showStudyCard(currentStudyIndex - 1);
+    }
+
+    function bindKeyboardShortcuts() {
+      document.addEventListener('keydown', (e) => {
+        if (appMode !== 'study') return;
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+        if (e.code === 'Space' || e.code === 'Enter') {
+          e.preventDefault();
+          toggleCardFlip('studyCardInner');
+        } else if (e.code === 'ArrowRight') {
+          e.preventDefault();
+          nextStudyCard();
+        } else if (e.code === 'ArrowLeft') {
+          e.preventDefault();
+          prevStudyCard();
+        }
+      });
+    }
+
+    // --- РЕЖИМ 3: СЕТКА ВСЕХ КАРТОЧЕК (GRID VIEW) ---
+    function renderGridCards() {
+      const container = document.getElementById('allCardsGridContainer');
+      container.innerHTML = '';
+
+      const query = (document.getElementById('gridSearchInput').value || '').toLowerCase().trim();
+      const typeFilter = document.getElementById('gridFilterType').value;
+
+      const filtered = deckData.cards.filter(c => {
+        const matchesQuery = !query || c.frontTitle.toLowerCase().includes(query) || c.backContent.toLowerCase().includes(query);
+        const matchesType = (typeFilter === 'all') || (c.type === typeFilter);
+        return matchesQuery && matchesType;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="col-12 text-center py-5 text-muted">Карточки не найдены.</div>';
+        return;
+      }
+
+      filtered.forEach((card, idx) => {
+        const cardBox = document.createElement('div');
+        cardBox.className = `grid-card-preview card-theme-${card.color || 'purple'}`;
+        cardBox.title = "Кликните, чтобы перевернуть";
+
+        cardBox.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge bg-light text-dark border">#${idx + 1}</span>
+            <span class="card-face-type-badge">${card.type.toUpperCase()}</span>
+          </div>
+          <div class="flex-grow-1 d-flex flex-column justify-content-center text-center py-2">
+            <div class="fw-bold fs-6 mb-1">${escapeHtml(card.frontTitle)}</div>
+            <div class="small text-muted mb-2">${escapeHtml(card.frontSub || '')}</div>
+            <hr class="my-2">
+            <div class="small text-dark fw-semibold">${escapeHtml(card.backContent)}</div>
+          </div>
+          <div class="d-flex justify-content-end gap-1 pt-2 border-top">
+            <button class="btn btn-sm btn-light border py-0 px-2" onclick="editCard('${card.id}'); switchAppMode('editor'); event.stopPropagation();">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="btn btn-sm btn-light border py-0 px-2 text-danger" onclick="deleteCard('${card.id}', event);">
+              <i class="fas fa-trash-alt"></i>
+            </button>
+          </div>
+        `;
+        container.appendChild(cardBox);
+      });
+    }
+
+    // --- РЕЖИМ 4: ПЕЧАТЬ А4 (PRINT SETUP & SYMMETRY) ---
+    function renderPrintSheets() {
+      const container = document.getElementById('printSheetsContainer');
+      container.innerHTML = '';
+
+      const perPage = parseInt(document.getElementById('printLayoutSelect').value) || 4;
+      const sides = document.getElementById('printSidesSelect').value;
+      const isBw = document.getElementById('printColorMode').value === 'bw';
+
+      const cards = deckData.cards;
+      if (cards.length === 0) {
+        container.innerHTML = '<div class="text-center py-5 text-muted">В наборе нет карточек для печати.</div>';
+        return;
+      }
+
+      const totalBatches = Math.ceil(cards.length / perPage);
+
+      for (let b = 0; b < totalBatches; b++) {
+        const batch = cards.slice(b * perPage, (b + 1) * perPage);
+
+        // 1. ЛИСТ ЛИЦЕВЫХ СТОРОН
+        if (sides === 'both' || sides === 'front') {
+          const frontSheet = document.createElement('div');
+          frontSheet.className = `a4-print-sheet print-grid-${perPage} ${isBw ? 'bw-mode' : ''}`;
+
+          batch.forEach((c) => {
+            const unit = createPrintCardElement(c, 'front', isBw);
+            frontSheet.appendChild(unit);
+          });
+
+          // Заполняем пустые ячейки если на последнем листе меньше карточек
+          for (let p = batch.length; p < perPage; p++) {
+            const blank = document.createElement('div');
+            blank.className = 'print-card-unit';
+            blank.style.visibility = 'hidden';
+            frontSheet.appendChild(blank);
+          }
+
+          container.appendChild(frontSheet);
+        }
+
+        // 2. ЛИСТ ОБРАТНЫХ СТОРОН (С ГОРИЗОНТАЛЬНЫМ ЗЕРКАЛИРОВАНИЕМ ДЛЯ СОВПАДЕНИЯ ПРИ ДВУСТОРОННЕЙ ПЕЧАТИ)
+        if (sides === 'both' || sides === 'back') {
+          const backSheet = document.createElement('div');
+          backSheet.className = `a4-print-sheet print-grid-${perPage} ${isBw ? 'bw-mode' : ''}`;
+
+          // При двусторонней печати: если в сетке 2 колонки, меняем колонки местами (1 <-> 2)
+          // чтобы при переворачивании листа А4 стороны совпали!
+          let reorderedBatch = [...batch];
+
+          if (perPage === 4) {
+            // [0, 1, 2, 3] -> [1, 0, 3, 2]
+            reorderedBatch = [
+              batch[1] || null, batch[0] || null,
+              batch[3] || null, batch[2] || null
+            ];
+          } else if (perPage === 8) {
+            // 4 строки по 2 колонки: меняем местами каждую пару
+            reorderedBatch = [
+              batch[1] || null, batch[0] || null,
+              batch[3] || null, batch[2] || null,
+              batch[5] || null, batch[4] || null,
+              batch[7] || null, batch[6] || null
+            ];
+          }
+
+          reorderedBatch.forEach((c) => {
+            if (c) {
+              const unit = createPrintCardElement(c, 'back', isBw);
+              backSheet.appendChild(unit);
+            } else {
+              const blank = document.createElement('div');
+              blank.className = 'print-card-unit';
+              blank.style.visibility = 'hidden';
+              backSheet.appendChild(blank);
+            }
+          });
+
+          container.appendChild(backSheet);
+        }
+      }
+    }
+
+    function createPrintCardElement(card, side, isBw) {
+      const unit = document.createElement('div');
+      unit.className = 'print-card-unit';
+
+      if (!isBw) {
+        const bgMap = {
+          blue: '#eff6ff', green: '#f0fdf4', amber: '#fffbeb',
+          purple: '#faf5ff', rose: '#fff1f2', cyan: '#ecfeff'
+        };
+        unit.style.backgroundColor = bgMap[card.color] || '#f8fafc';
+      } else {
+        unit.style.backgroundColor = '#ffffff';
+      }
+
+      if (side === 'front') {
+        unit.innerHTML = `
+          <div class="print-card-scissors">✂ линия разреза</div>
+          <span class="print-card-badge">${escapeHtml(deckData.subject || 'Ұстаз Лаб')}</span>
+          <div>
+            <div class="print-card-title">${escapeHtml(card.frontTitle)}</div>
+            ${card.frontSub ? `<div class="print-card-sub">${escapeHtml(card.frontSub)}</div>` : ''}
+          </div>
+          <div class="small text-muted" style="font-size: 8px;">ustazlab.kz</div>
+        `;
+      } else {
+        unit.innerHTML = `
+          <div class="print-card-scissors">✂ линия разреза</div>
+          <span class="print-card-badge text-success">ОТВЕТ</span>
+          <div>
+            <div class="print-card-title" style="font-size: 13px;">${escapeHtml(card.backContent)}</div>
+            ${card.backSub ? `<div class="print-card-sub" style="margin-top: 4px;">${escapeHtml(card.backSub)}</div>` : ''}
+          </div>
+          <div class="small text-muted" style="font-size: 8px;">Ұстаз Лаб</div>
+        `;
+      }
+
+      return unit;
+    }
+
+    // --- ИМПОРТ И ЭКСПОРТ В JSON ---
+    function exportDeckJson() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(deckData, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `cards_${(deckData.title || 'deck').replace(/[\s/\\:]/g, '_')}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      showToast("✓ Набор экспортирован в JSON");
+    }
+
+    function importDeckJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !Array.isArray(parsed.cards)) {
+            alert("Ошибка формата: файл не содержит корректного массива карточек.");
+            return;
+          }
+
+          deckData = parsed;
+          saveDeckToStorage();
+          loadDeckFromStorage();
+          renderDeckCardsList();
+          showToast(`✓ Набор успешно загружен (${deckData.cards.length} карточек)`);
+        } catch (err) {
+          alert("Не удалось прочитать файл JSON: поврежденная структура данных.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // --- КЛИЕНТСКОЕ СЖАТИЕ ИЗОБРАЖЕНИЙ (FileReader + Canvas) ---
+    function handleImageUpload(event, targetSide) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          // Сжимаем изображение до макс 400x300 JPEG для экономии localStorage
+          const maxW = 400;
+          const maxH = 300;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxW || h > maxH) {
+            if (w / h > maxW / maxH) {
+              h = Math.round(h * (maxW / w));
+              w = maxW;
+            } else {
+              w = Math.round(w * (maxH / h));
+              h = maxH;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          window.currentUploadedImg = canvas.toDataURL('image/jpeg', 0.8);
+          showToast("✓ Изображение оптимизировано и прикреплено");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // --- ПОЛНОЭКРАННЫЙ РЕЖИМ ---
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('appToast');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.innerText = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // --- ПЕРВОНАЧАЛЬНАЯ ИНИЦИАЛИЗАЦИЯ ---
+    document.addEventListener('DOMContentLoaded', initCardConstructor);
+  </script>
+</body>
+</html>

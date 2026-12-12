@@ -1,0 +1,4327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Escape Room — Образовательная комната загадок | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивная образовательная игра в формате квеста Escape Room от Ұстаз Лаб: 8 уникальных сценариев, комнатные головоломки, инвентарь, визуальный конструктор для учителя.">
+  <link rel="canonical" href="https://ustazlab.kz/app/escape-room.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Escape Room — Образовательная комната загадок | Ұстаз Лаб">
+  <meta property="og:description" content="Интерактивная образовательная игра в формате квеста Escape Room от Ұстаз Лаб: 8 уникальных сценариев, комнатные головоломки, инвентарь, визуальный конструктор для учителя.">
+  <meta property="og:url" content="https://ustazlab.kz/app/escape-room.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_escape-room.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Escape Room — Образовательная комната загадок | Ұстаз Лаб">
+  <meta name="twitter:description" content="Интерактивная образовательная игра в формате квеста Escape Room от Ұстаз Лаб: 8 уникальных сценариев, комнатные головоломки, инвентарь, визуальный конструктор для учителя.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_escape-room.jpg">
+    <link rel="icon" type="image/svg+xml" href="images/fav-escape-room.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ==========================================================================
+       ҰСТАЗ ЛАБ DESIGN SYSTEM & ESCAPE ROOM ATMOSPHERE
+       ========================================================================== */
+    :root {
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #B500C9 0%, #7500EE 62%, #2A17FF 100%);
+      --brand-accent: #EA580C;
+      --brand-accent-hover: #F97316;
+
+      --bg-dark: #070611;
+      --bg-card: #100E26;
+      --bg-card-hover: #171436;
+      --bg-surface: #19163D;
+      --bg-surface-light: #252157;
+      --border-color: rgba(156, 0, 174, 0.32);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --text-gold: #FBBF24;
+      --text-emerald: #10B981;
+      --text-cyan: #38BDF8;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.55);
+      --shadow-glow: 0 0 25px rgba(156, 0, 174, 0.38);
+      --shadow-btn: 0 4px 16px rgba(99, 0, 202, 0.45);
+
+      --transition-fast: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-normal: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 10% 15%, #180F33 0%, var(--bg-dark) 65%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Oswald', 'Inter', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(7, 6, 17, 0.8); }
+    ::-webkit-scrollbar-thumb { background: rgba(99, 0, 202, 0.45); border-radius: var(--radius-sm); }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(156, 0, 174, 0.7); }
+
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    main.container, main {
+      flex: 1;
+      padding-top: 28px;
+      padding-bottom: 40px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 9px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition-normal);
+      user-select: none;
+    }
+    .btn-primary {
+      background: var(--brand-gradient);
+      color: #fff;
+      box-shadow: var(--shadow-btn);
+    }
+    .btn-primary:hover {
+      background: var(--brand-gradient-hover);
+      box-shadow: 0 6px 20px rgba(156, 0, 174, 0.6);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: #fff;
+      border-color: var(--border-color);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-surface-light);
+      border-color: var(--brand-magenta);
+      transform: translateY(-2px);
+    }
+    .btn-accent {
+      background: var(--brand-accent);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.4);
+    }
+    .btn-accent:hover {
+      background: var(--brand-accent-hover);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .btn-outline:hover {
+      color: #fff;
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ==========================================================================
+       APP HEADER & GLOBAL CONTROLS
+       ========================================================================== */
+    .app-header {
+      background: rgba(16, 14, 38, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .brand-logo-badge {
+      width: 44px;
+      height: 44px;
+      background: var(--brand-gradient);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: #fff;
+      box-shadow: var(--shadow-btn);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+    .brand-text h1 {
+      font-size: 18px;
+      line-height: 1.1;
+      background: linear-gradient(90deg, #FFFFFF, #E0E7FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-text span {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition-fast);
+      user-select: none;
+    }
+    .nav-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .nav-btn.active {
+      color: #fff;
+      background: var(--bg-surface-light);
+      border-color: var(--border-color);
+      box-shadow: inset 0 0 12px rgba(156, 0, 174, 0.2);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-stat-badge {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .lang-btn.active {
+      background: var(--brand-purple);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(99, 0, 202, 0.4);
+    }
+
+    .icon-ctrl-btn {
+      width: 38px;
+      height: 38px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-fast);
+    }
+    .icon-ctrl-btn:hover {
+      color: #fff;
+      border-color: var(--brand-magenta);
+      transform: translateY(-1px);
+    }
+
+    /* Kazakh Alphabet Bar */
+    .kz-alphabet-bar {
+      background: rgba(99, 0, 202, 0.15);
+      border-bottom: 1px solid rgba(156, 0, 174, 0.2);
+      padding: 6px 16px;
+      font-size: 11.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .kz-char-tag {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text-gold);
+      font-weight: bold;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    /* ==========================================================================
+       MAIN VIEWS
+       ========================================================================== */
+    main {
+      flex: 1;
+      padding: 20px 0 40px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       VIEW 1: LOBBY & SCENARIOS CATALOG
+       ========================================================================== */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(99, 0, 202, 0.3) 0%, rgba(19, 0, 246, 0.15) 100%), var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 36px 32px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-banner::after {
+      content: '🔑';
+      position: absolute;
+      right: 20px;
+      bottom: -20px;
+      font-size: 160px;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+    .hero-text h2 {
+      font-size: 32px;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #FFFFFF, #E0E7FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-text p {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      max-width: 650px;
+      margin-bottom: 20px;
+    }
+
+    .lobby-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .filter-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .filter-chip:hover {
+      color: #fff;
+      border-color: var(--brand-magenta);
+    }
+    .filter-chip.active {
+      color: #fff;
+      background: var(--brand-purple);
+      border-color: var(--brand-magenta);
+    }
+
+    .scenarios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+    .scenario-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+    }
+    .scenario-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--brand-magenta);
+      box-shadow: var(--shadow-md), var(--shadow-glow);
+    }
+    .sc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sc-icon {
+      font-size: 32px;
+      width: 48px;
+      height: 48px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sc-subject-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(14, 165, 233, 0.18);
+      color: #38BDF8;
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .sc-title {
+      font-size: 18px;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .sc-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+    .sc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+    }
+
+    /* ==========================================================================
+       VIEW 2: ESCAPE ROOM GAME STAGE
+       ========================================================================== */
+    .game-stage-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Top HUD */
+    .game-top-hud {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .room-title-group h2 {
+      font-size: 20px;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .room-goal-badge {
+      font-size: 12.5px;
+      color: var(--text-gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .game-stats-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* 2.5D Room Viewport Scene */
+    .room-viewport {
+      background: radial-gradient(ellipse at 50% 30%, #1A163E 0%, #0B0A1C 75%);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      height: 520px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.8), var(--shadow-md);
+      user-select: none;
+    }
+
+    /* Perspective Room Architecture Elements */
+    .room-wall-back {
+      position: absolute;
+      top: 10%;
+      left: 10%;
+      right: 10%;
+      bottom: 25%;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.02);
+      pointer-events: none;
+    }
+    .room-floor-grid {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 25%;
+      background: linear-gradient(to bottom, rgba(16, 14, 38, 0.9), rgba(7, 6, 17, 0.95));
+      border-top: 1px solid rgba(156, 0, 174, 0.4);
+      pointer-events: none;
+    }
+
+    /* Exit Door Element */
+    .room-exit-door {
+      position: absolute;
+      right: 40px;
+      bottom: 22%;
+      width: 90px;
+      height: 170px;
+      background: linear-gradient(180deg, #1E1B4B 0%, #0F0E2A 100%);
+      border: 3px solid #6300CA;
+      border-radius: 8px 8px 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(99, 0, 202, 0.4);
+      transition: var(--transition-fast);
+      z-index: 10;
+    }
+    .room-exit-door:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 30px rgba(156, 0, 174, 0.7);
+    }
+    .door-lock-icon {
+      font-size: 28px;
+      transition: transform 0.25s ease;
+    }
+    .door-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #D8B4FE;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    /* Interactive Props / Items in the room */
+    .room-item-prop {
+      position: absolute;
+      width: 76px;
+      height: 76px;
+      background: rgba(25, 22, 61, 0.85);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(156, 0, 174, 0.45);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      z-index: 15;
+    }
+    .room-item-prop:hover {
+      transform: translateY(-6px) scale(1.08);
+      border-color: #38BDF8;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.6);
+    }
+    .room-item-prop.solved {
+      border-color: #10B981;
+      background: rgba(16, 185, 129, 0.15);
+    }
+    .prop-icon {
+      font-size: 30px;
+    }
+    .prop-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      margin-top: 2px;
+      max-width: 90%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .inspect-pulse {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 14px;
+      height: 14px;
+      background: #FBBF24;
+      border-radius: 50%;
+      border: 2px solid #000;
+      animation: pulseGlow 1.5s infinite;
+    }
+    .room-item-prop.solved .inspect-pulse {
+      background: #10B981;
+      animation: none;
+    }
+    @keyframes pulseGlow {
+      0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
+      70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(251, 191, 36, 0); }
+      100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+    }
+
+    /* Bottom Control & Inventory Bar */
+    .game-bottom-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 14px 20px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .inventory-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow-x: auto;
+    }
+    .inventory-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+    .inventory-slots-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .inventory-slot {
+      width: 54px;
+      height: 54px;
+      background: var(--bg-surface);
+      border: 2px dashed rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      position: relative;
+    }
+    .inventory-slot.filled {
+      border: 2px solid var(--border-color);
+      background: var(--bg-surface-light);
+    }
+    .inventory-slot.filled:hover {
+      border-color: var(--text-gold);
+      transform: scale(1.08);
+    }
+    .inventory-slot.active-selected {
+      border-color: #FBBF24 !important;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.7);
+    }
+    .slot-item-tooltip {
+      position: absolute;
+      bottom: 110%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.9);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      pointer-events: none;
+      display: none;
+      z-index: 100;
+    }
+    .inventory-slot:hover .slot-item-tooltip {
+      display: block;
+    }
+
+    .game-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE PUZZLE MODAL
+       ========================================================================== */
+    .puzzle-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .puzzle-modal-overlay.active {
+      display: flex;
+    }
+    .puzzle-modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      max-width: 620px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: var(--shadow-md), var(--shadow-glow);
+      animation: modalPop 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .p-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+    }
+    .p-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .p-item-icon {
+      font-size: 28px;
+    }
+
+    .p-prompt-box {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #E0E7FF;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Digital Keypad Component */
+    .keypad-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .keypad-screen {
+      background: #05040B;
+      border: 2px solid var(--brand-purple);
+      border-radius: var(--radius-sm);
+      width: 220px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      color: #34D399;
+      font-family: monospace;
+      box-shadow: inset 0 0 10px rgba(52, 211, 153, 0.2);
+    }
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 62px);
+      gap: 8px;
+    }
+    .keypad-btn {
+      width: 62px;
+      height: 52px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-fast);
+    }
+    .keypad-btn:hover {
+      background: var(--brand-purple);
+      border-color: var(--brand-magenta);
+      transform: translateY(-2px);
+    }
+    .keypad-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Matching Pairs Component */
+    .matching-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .match-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      text-align: center;
+    }
+    .match-chip:hover {
+      border-color: var(--brand-magenta);
+    }
+    .match-chip.selected {
+      background: var(--brand-purple);
+      border-color: #38BDF8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+    }
+    .match-chip.matched {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: #10B981;
+      color: #6EE7B7;
+      cursor: default;
+    }
+
+    /* Ordering Sequence Component */
+    .ordering-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .order-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13.5px;
+    }
+    .order-btn-group {
+      display: flex;
+      gap: 4px;
+    }
+
+    /* Caesar Cipher Component */
+    .caesar-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .caesar-wheels {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      font-family: monospace;
+      font-size: 15px;
+      background: #090818;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Slider Experiment Component */
+    .slider-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--bg-surface);
+      padding: 16px;
+      border-radius: var(--radius-md);
+    }
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Puzzle Feedback banner */
+    .puzzle-feedback-card {
+      display: none;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       VIEW 3: VICTORY & DEBRIEFING SCREEN
+       ========================================================================== */
+    .victory-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 40px 32px;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: var(--shadow-md), var(--shadow-glow);
+    }
+    .victory-stars {
+      font-size: 48px;
+      margin-bottom: 12px;
+      color: #FBBF24;
+      animation: pulseGlow 2s infinite;
+    }
+    .victory-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 24px 0;
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+    .v-stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .v-stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ==========================================================================
+       VIEW 4: VISUAL TEACHER CONSTRUCTOR
+       ========================================================================== */
+    .constructor-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .form-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .form-control {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      color: #fff;
+      font-size: 13.5px;
+      outline: none;
+      transition: var(--transition-fast);
+      width: 100%;
+    }
+    .form-control:focus {
+      border-color: var(--brand-magenta);
+      box-shadow: 0 0 10px rgba(156, 0, 174, 0.3);
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(16, 14, 38, 0.95);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+    .toast-box.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .toast-success { border-color: #10B981; color: #6EE7B7; }
+    .toast-error { border-color: #EF4444; color: #FCA5A5; }
+
+    /* ==========================================================================
+       RESPONSIVE ADAPTATIONS
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .constructor-layout {
+        grid-template-columns: 1fr;
+      }
+      .room-viewport {
+        height: 440px;
+      }
+      .game-bottom-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        height: auto;
+        padding: 10px 0;
+        flex-wrap: wrap;
+      }
+      .header-nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+      }
+      .room-viewport {
+        height: 380px;
+      }
+      .scenarios-grid {
+        grid-template-columns: 1fr;
+      }
+      .victory-stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .app-header, .kz-alphabet-bar, .header-controls, .btn, .game-actions-group, .toast-box, .puzzle-modal-overlay {
+        display: none !important;
+      }
+      .room-viewport, .scenario-card, .victory-card {
+        border: 2px solid #000 !important;
+        background: #fff !important;
+        color: #000 !important;
+        box-shadow: none !important;
+      }
+      .v-stat-val, h2, h3 {
+        color: #000 !important;
+      }
+    }
+
+    .app-footer {
+      background: rgba(10, 11, 20, 0.85);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 18px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .app-footer a:hover {
+      color: #e9d5ff !important;
+      text-decoration: underline !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ұстаз Лаб Brand Header -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-group" onclick="App.showView('lobby')">
+        <div class="brand-logo-badge">1UP</div>
+        <div class="brand-text">
+          <h1>Escape Room</h1>
+          <span>Образовательная комната загадок</span>
+        </div>
+      </div>
+
+      <nav class="header-nav" id="mainNav">
+        <button class="nav-btn active" data-view="lobby" onclick="App.showView('lobby')">
+          <span>🚪</span> <span id="navLobbyText">Квесты</span>
+        </button>
+        <button class="nav-btn" data-view="game" id="navGameBtn" style="display:none;" onclick="App.showView('game')">
+          <span>🕹️</span> <span id="navGameText">Комната</span>
+        </button>
+        <button class="nav-btn" data-view="builder" onclick="App.showView('builder')">
+          <span>🛠️</span> <span id="navBuilderText">Конструктор</span>
+        </button>
+      </nav>
+
+      <div class="header-controls">
+        <div class="hud-stat-badge" id="hudTimerBadge" style="display:none;">
+          <span>⏱️</span> <span id="hudTimerVal">10:00</span>
+        </div>
+        <div class="hud-stat-badge" id="hudScoreBadge" style="display:none; color:var(--text-gold);">
+          <span>🏆</span> <span id="hudScoreVal">0</span>
+        </div>
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru" onclick="App.setLanguage('ru')">RU</button>
+          <button class="lang-btn" data-lang="kz" onclick="App.setLanguage('kz')">KZ</button>
+          <button class="lang-btn" data-lang="en" onclick="App.setLanguage('en')">EN</button>
+        </div>
+        <button class="icon-ctrl-btn" id="btnSoundToggle" onclick="App.toggleSound()" title="Звук">
+          <span id="soundIcon">🔊</span>
+        </button>
+        <button class="icon-ctrl-btn" onclick="App.toggleFullscreen()" title="Полноэкранный режим">
+          <i class="fas fa-expand"></i>
+        </button>
+        <a href="/for-teachers/app" class="icon-ctrl-btn" title="Каталог приложений" style="text-decoration:none;">
+          <i class="fas fa-th-large"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- Main Views Container -->
+  <main class="container">
+
+    <!-- VIEW 1: LOBBY & SCENARIOS CATALOG -->
+    <section class="view-section active" id="view-lobby">
+      <div class="hero-banner">
+        <div class="hero-text">
+          <h2 id="heroTitle">Интерактивные образовательные квесты</h2>
+          <p id="heroSub">
+            Исследуйте виртуальные помещения, разгадывайте научные головоломки, находите скрытые подсказки и применяйте инвентарь, чтобы открыть выход и завершить миссию!
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="App.startDefaultScenario()">
+              🚀 <span id="btnStartAdventure">Начать приключение</span>
+            </button>
+            <button class="btn btn-secondary" id="btnResumeAdventure" style="display:none;" onclick="App.resumeAdventure()">
+              ▶️ <span id="btnResumeText">Продолжить игру</span>
+            </button>
+            <button class="btn btn-outline" onclick="App.showRulesModal()">
+              📜 <span id="btnRulesText">Правила игры</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lobby-filter-bar">
+        <div class="filter-chips" id="subjectFilterChips">
+          <button class="filter-chip active" data-subject="all" onclick="App.filterScenarios('all')">Все предметы</button>
+          <button class="filter-chip" data-subject="history" onclick="App.filterScenarios('history')">История</button>
+          <button class="filter-chip" data-subject="math" onclick="App.filterScenarios('math')">Математика</button>
+          <button class="filter-chip" data-subject="physics" onclick="App.filterScenarios('physics')">Физика</button>
+          <button class="filter-chip" data-subject="bio" onclick="App.filterScenarios('bio')">Биология</button>
+          <button class="filter-chip" data-subject="chem" onclick="App.filterScenarios('chem')">Химия</button>
+          <button class="filter-chip" data-subject="lang" onclick="App.filterScenarios('lang')">Языки</button>
+          <button class="filter-chip" data-subject="cs" onclick="App.filterScenarios('cs')">Информатика</button>
+          <button class="filter-chip" data-subject="geo" onclick="App.filterScenarios('geo')">География РК</button>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:12.5px; color:var(--text-muted);" id="lblDiffLobby">Сложность:</span>
+          <select class="form-control" style="width:auto; padding:5px 10px; font-size:12px;" id="lobbyDifficultySelect" onchange="App.setDifficulty(this.value)">
+            <option value="easy">Жеңіл / Легкий (15 мин)</option>
+            <option value="medium" selected>Орташа / Средний (10 мин)</option>
+            <option value="hard">Қиын / Сложный (7 мин)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Scenarios Grid -->
+      <div class="scenarios-grid" id="scenariosGridContainer">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- VIEW 2: GAMEPLAY ROOM STAGE -->
+    <section class="view-section" id="view-game">
+      <div class="game-stage-container">
+        
+        <!-- Game Top HUD -->
+        <div class="game-top-hud">
+          <div class="room-title-group">
+            <h2 id="currentGameRoomName">Комната 1</h2>
+            <div class="room-goal-badge">
+              <span>🎯</span> <span id="currentGameGoal">Цель: исследуйте комнату и откройте выход</span>
+            </div>
+          </div>
+          <div class="game-stats-row">
+            <div class="hud-stat-badge" style="color:#38BDF8;">
+              <span>🧩</span> <span id="gamePuzzlesSolvedBadge">0 / 3</span>
+            </div>
+            <div class="hud-stat-badge" style="color:#FBBF24;">
+              <span>🏆</span> <span id="gameScoreBadge">0</span>
+            </div>
+            <div class="hud-stat-badge" style="color:#F97316;">
+              <span>⏱️</span> <span id="gameTimerBadge">10:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.5D Room Viewport Scene -->
+        <div class="room-viewport" id="roomViewportScene">
+          <!-- Room Perspective Architecture -->
+          <div class="room-wall-back"></div>
+          <div class="room-floor-grid"></div>
+
+          <!-- Room Props/Items will be placed dynamically -->
+          <div id="roomItemsContainer"></div>
+
+          <!-- Room Exit Door -->
+          <div class="room-exit-door" id="roomExitDoor" onclick="App.attemptExitDoor()">
+            <div class="door-lock-icon" id="doorLockIcon">🔒</div>
+            <div class="door-label" id="doorStatusLabel">ВЫХОД</div>
+          </div>
+        </div>
+
+        <!-- Bottom Inventory & Action Bar -->
+        <div class="game-bottom-bar">
+          <div class="inventory-section">
+            <span class="inventory-label" id="lblInventoryTitle">🎒 Инвентарь:</span>
+            <div class="inventory-slots-row" id="inventorySlotsRow">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <div class="game-actions-group">
+            <button class="btn btn-outline btn-sm" onclick="App.requestHint()">
+              💡 <span id="btnHintText">Подсказка</span>
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="App.togglePause()">
+              ⏸️ <span id="btnPauseText">Пауза</span>
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="App.exitToLobby()">
+              🚪 <span id="btnExitText">В меню</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIEW 3: VICTORY & DEBRIEFING SCREEN -->
+    <section class="view-section" id="view-victory">
+      <div class="victory-card">
+        <div class="victory-stars" id="victoryStarsDisplay">⭐⭐⭐</div>
+        <h2 style="font-size:28px; color:#fff; margin-bottom:8px;" id="victoryTitle">Миссия выполнена!</h2>
+        <p style="color:var(--text-muted); font-size:14.5px;" id="victorySub">
+          Вы успешно разгадали все загадки, преодолели препятствия и выбрались из комнаты!
+        </p>
+
+        <div class="victory-stats-grid">
+          <div>
+            <div class="v-stat-val" id="vStatScore">1250</div>
+            <div class="v-stat-lbl" id="vLblScore">Итоговые баллы</div>
+          </div>
+          <div>
+            <div class="v-stat-val" id="vStatTime">04:32</div>
+            <div class="v-stat-lbl" id="vLblTime">Время побега</div>
+          </div>
+          <div>
+            <div class="v-stat-val" id="vStatHints">1</div>
+            <div class="v-stat-lbl" id="vLblHints">Подсказок взято</div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="App.showView('lobby')">
+            🚪 <span id="btnVToLobby">К списку квестов</span>
+          </button>
+          <button class="btn btn-secondary" onclick="App.replayCurrentScenario()">
+            🔄 <span id="btnVReplay">Пройти снова</span>
+          </button>
+          <button class="btn btn-outline" onclick="window.print()">
+            🖨️ <span id="btnVPrint">Печать сертификата</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: TEACHER CONSTRUCTOR -->
+    <section class="view-section" id="view-builder">
+      <div class="container" style="max-width:1100px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2 style="font-size:24px; color:#fff;" id="constructorTitle">Конструктор Escape Room</h2>
+            <p style="color:var(--text-muted); font-size:13.5px;" id="constructorSub">
+              Создавайте собственные комнаты загадок, настраивайте предметы, ключи и логические цепочки.
+            </p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="App.exportScenariosJSON()">
+              📥 <span id="btnExportJson">Экспорт JSON</span>
+            </button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
+              📤 <span id="btnImportJson">Импорт JSON</span>
+              <input type="file" id="importScenarioFileInput" accept=".json" style="display:none;" onchange="App.importScenariosJSON(event)">
+            </label>
+          </div>
+        </div>
+
+        <div class="constructor-layout">
+          <!-- Form -->
+          <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-xl); padding:24px;">
+            <h3 style="font-size:17px; color:#fff; margin-bottom:16px;">Добавить / Настроить квест</h3>
+            <form id="customScenarioForm" onsubmit="App.saveCustomScenario(event)">
+              <div class="form-group">
+                <label class="form-label">Название квеста:</label>
+                <input type="text" class="form-control" id="csTitle" placeholder="Например: Тайна древнего мавзолея" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Предмет / Тема:</label>
+                <select class="form-control" id="csSubject">
+                  <option value="history">История</option>
+                  <option value="math">Математика</option>
+                  <option value="physics">Физика</option>
+                  <option value="bio">Биология</option>
+                  <option value="chem">Химия</option>
+                  <option value="lang">Языки / Тексты</option>
+                  <option value="cs">Информатика</option>
+                  <option value="geo">География Казахстана</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Описание сюжета:</label>
+                <textarea class="form-control" id="csDesc" rows="3" placeholder="Краткое описание миссии для учеников..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Название первой комнаты:</label>
+                <input type="text" class="form-control" id="csRoomName" placeholder="Входной зал" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Цель комнаты:</label>
+                <input type="text" class="form-control" id="csRoomGoal" placeholder="Найти скрытый свиток и открыть кодовый замок" required>
+              </div>
+
+              <!-- Item 1 Setup -->
+              <div style="background:var(--bg-surface); border-radius:var(--radius-sm); padding:12px; margin-bottom:14px; border:1px solid var(--border-subtle);">
+                <div style="font-size:13px; font-weight:700; color:#38BDF8; margin-bottom:8px;">Интерактивный предмет №1:</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+                  <input type="text" class="form-control" id="csItem1Name" placeholder="Название (напр. Сейф)" required>
+                  <select class="form-control" id="csItem1Type">
+                    <option value="keypad_code">Кодовый замок (PIN)</option>
+                    <option value="text_input">Текстовая загадка</option>
+                    <option value="math_problem">Математический расчёт</option>
+                    <option value="caesar_cipher">Шифр Цезаря</option>
+                  </select>
+                </div>
+                <input type="text" class="form-control" id="csItem1Prompt" placeholder="Текст загадки..." style="margin-bottom:8px;" required>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <input type="text" class="form-control" id="csItem1Correct" placeholder="Правильный ответ/код" required>
+                  <input type="text" class="form-control" id="csItem1Reward" placeholder="Название награды (напр. Ключ)" required>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">
+                💾 Сохранить и добавить квест
+              </button>
+            </form>
+          </div>
+
+          <!-- List of Created Scenarios -->
+          <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-xl); padding:24px;">
+            <h3 style="font-size:17px; color:#fff; margin-bottom:16px;">
+              Пользовательские сценарии (<span id="customScenariosCount">0</span>)
+            </h3>
+            <div id="customScenariosListContainer" style="display:flex; flex-direction:column; gap:12px;">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       APP FOOTER
+       ========================================================================== -->
+  <footer class="app-footer no-print">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Escape Room»</span>
+      <div class="footer-links" style="display:flex; align-items:center; gap:16px;">
+        <a href="/for-teachers/app" style="color:#c084fc; text-decoration:none; font-weight:600;"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" style="color:#c084fc; text-decoration:none; font-weight:600;"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       INTERACTIVE PUZZLE MODAL
+       ========================================================================== -->
+  <div class="puzzle-modal-overlay" id="puzzleModalOverlay">
+    <div class="puzzle-modal-card">
+      <div class="p-modal-header">
+        <div class="p-title-group">
+          <span class="p-item-icon" id="modalItemIcon">📦</span>
+          <div>
+            <h3 style="font-size:18px; color:#fff;" id="modalItemTitle">Осмотр предмета</h3>
+            <div style="font-size:11.5px; color:var(--text-muted);" id="modalItemSubtitle">Интерактивная загадка</div>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="App.closePuzzleModal()">✕</button>
+      </div>
+
+      <!-- Puzzle prompt -->
+      <div class="p-prompt-box" id="modalPromptText"></div>
+
+      <!-- Specific Interactive Puzzle Component Containers -->
+      <div id="modalInteractiveArea">
+        <!-- Rendered based on puzzle type -->
+      </div>
+
+      <!-- Feedback Banner -->
+      <div class="puzzle-feedback-card" id="modalFeedbackBanner"></div>
+
+      <!-- Modal Footer -->
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <button class="btn btn-outline btn-sm" onclick="App.requestModalHint()">
+          💡 <span id="lblModalHintBtn">Подсказка</span>
+        </button>
+        <button class="btn btn-secondary btn-sm" onclick="App.closePuzzleModal()">
+          ✕ <span id="lblModalCloseBtn">Закрыть</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div class="puzzle-modal-overlay" id="rulesModalOverlay">
+    <div class="puzzle-modal-card" style="max-width:540px;">
+      <div class="p-modal-header">
+        <h3 style="color:#fff; font-size:18px;">📜 Правила игры Escape Room</h3>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('rulesModalOverlay').classList.remove('active')">✕</button>
+      </div>
+      <div style="font-size:13.5px; line-height:1.6; color:#E0E7FF; display:flex; flex-direction:column; gap:10px;">
+        <p>1. <strong>Исследуйте комнату:</strong> нажимайте на светящиеся интерактивные предметы, чтобы получить загадки, подсказки и полезные вещи.</p>
+        <p>2. <strong>Используйте инвентарь:</strong> найденные ключи, батареи и инструменты помещаются в сумку. Нажмите на предмет в инвентаре, чтобы взять его в руки и применить к замку.</p>
+        <p>3. <strong>Открывайте выходы:</strong> решите ключевые загадки или найдите ключ от двери, чтобы перейти в следующую комнату.</p>
+        <p>4. <strong>Следите за таймером:</strong> чем быстрее вы завершите миссию с минимумом ошибок, тем больше баллов и звёзд (⭐⭐⭐) получите!</p>
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn btn-primary btn-sm" onclick="document.getElementById('rulesModalOverlay').classList.remove('active')">Понятно!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-box" id="toastBox">
+    <span id="toastIcon">✅</span>
+    <span id="toastMsg">Успешно!</span>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT APPLICATION ENGINE
+       ========================================================================== -->
+  <script>
+    /**
+     * Ұстаз Лаб Escape Room Game Engine
+     * Pure Vanilla JS (No external libraries)
+     */
+
+    // --- Web Audio Synthesizer ---
+    const AudioEngine = {
+      ctx: null,
+      enabled: true,
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) this.ctx = new AudioContext();
+        }
+      },
+      beep(freq, duration, type = 'sine') {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          gain.gain.setValueAtTime(0.09, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch(e) {}
+      },
+      playClick() { this.beep(440, 0.05, 'sine'); },
+      playInspect() {
+        this.beep(587.33, 0.08, 'triangle');
+        setTimeout(() => this.beep(880, 0.12, 'triangle'), 80);
+      },
+      playPickup() {
+        this.beep(523.25, 0.08, 'triangle');
+        setTimeout(() => this.beep(659.25, 0.1, 'triangle'), 90);
+        setTimeout(() => this.beep(783.99, 0.18, 'triangle'), 190);
+      },
+      playSuccess() {
+        this.beep(523.25, 0.1, 'triangle');
+        setTimeout(() => this.beep(659.25, 0.12, 'triangle'), 100);
+        setTimeout(() => this.beep(783.99, 0.15, 'triangle'), 220);
+        setTimeout(() => this.beep(1046.50, 0.25, 'triangle'), 360);
+      },
+      playError() {
+        this.beep(220, 0.15, 'sawtooth');
+        setTimeout(() => this.beep(180, 0.22, 'sawtooth'), 120);
+      },
+      playDoorOpen() {
+        this.beep(330, 0.12, 'square');
+        setTimeout(() => this.beep(493.88, 0.25, 'triangle'), 120);
+      },
+      playVictory() {
+        [523, 659, 783, 1046, 1318].forEach((f, i) => {
+          setTimeout(() => this.beep(f, 0.3, 'triangle'), i * 140);
+        });
+      }
+    };
+
+
+    // ==========================================================================
+    // 8 PRESET COMPREHENSIVE EDUCATIONAL ESCAPE ROOM SCENARIOS
+    // ==========================================================================
+    const DEFAULT_SCENARIOS = [
+      {
+        id: 'time_lab',
+        subject: 'history',
+        icon: '⏳',
+        titleRu: 'Лаборатория времени',
+        titleKz: 'Уақыт зертханасы',
+        titleEn: 'Time Laboratory',
+        descRu: 'Хронофизический сбой запер вас в экспериментальном комплексе. Пройдите через эпохи, восстановите поток времени и вернитесь в реальность.',
+        descKz: 'Хронофизикалық ақау сізді тәжірибелік кешенде жауып тастады. Дәуірлерден өтіп, уақыт ағымын қалпына келтіріңіз.',
+        descEn: 'A chronophysical anomaly locked you inside the test complex. Travel through historical eras to restore the timeline.',
+        rooms: [
+          {
+            id: 'room1',
+            nameRu: 'Кабинет хронофизика',
+            nameKz: 'Хронофизик кабинеті',
+            nameEn: 'Chronophysicist Office',
+            goalRu: 'Цель: расшифруйте хроно-журнал, найдите кварцевый резонатор и откройте выходную панель',
+            door: { reqKey: 'quartz_resonator', reqPuzzles: 2, lockedMsg: 'Дверь заблокирована. Требуется кварцевый резонатор!' },
+            items: [
+              {
+                id: 'chrono_diary',
+                nameRu: 'Хроно-журнал',
+                nameKz: 'Хроно-күнделік',
+                nameEn: 'Chrono Diary',
+                icon: '📜',
+                x: 25, y: 45,
+                solved: false,
+                puzzle: {
+                  type: 'caesar_cipher',
+                  promptRu: 'Запись профессора зашифрована кодом Цезаря (сдвиг +1). Расшифруйте древнегреческое слово ВРЕМЕНИ: «Х Р П О П Т»:',
+                  correct: 'ХРОНОС',
+                  shift: 1,
+                  cipherText: 'Ц С П П Р У',
+                  hintRu: 'Сдвиньте каждую букву назад на 1 позицию по алфавиту. Кодовое слово — ХРОНОС.',
+                  reward: { id: 'bronze_key', nameRu: 'Бронзовый ключ', icon: '🗝️', descRu: 'Ключ от сейфа с образцами' }
+                }
+              },
+              {
+                id: 'quantum_safe',
+                nameRu: 'Квантовый сейф',
+                nameKz: 'Кванттық сейф',
+                nameEn: 'Quantum Safe',
+                icon: '🧰',
+                x: 60, y: 55,
+                solved: false,
+                puzzle: {
+                  type: 'keypad_code',
+                  promptRu: 'На дисплее сейфа вопрос: «В каком году была принята Декларация о государственном суверенитете Казахстана (1990) или Закон о независимости (1991)? Введите 4 цифры года независимости РК:»',
+                  correct: '1991',
+                  hintRu: 'Год провозглашения государственной независимости Республики Казахстан — 1991.',
+                  reward: { id: 'quartz_resonator', nameRu: 'Кварцевый резонатор', icon: '💎', descRu: 'Энергетический чип для открытия портала' }
+                }
+              },
+              {
+                id: 'specimen_locker',
+                nameRu: 'Шкаф хроно-линз',
+                nameKz: 'Хроно-линзалар шкафы',
+                nameEn: 'Chrono-Lens Locker',
+                icon: '🗄️',
+                x: 75, y: 35,
+                solved: false,
+                reqItem: 'bronze_key',
+                puzzle: {
+                  type: 'inventory_lock',
+                  promptRu: 'Шкаф заперт массивным замком с гравировкой. Примените бронзовый ключ из инвентаря!',
+                  correct: 'bronze_key',
+                  hintRu: 'Выберите бронзовый ключ в инвентаре снизу и подтвердите применение.',
+                  reward: { id: 'chrono_lens', nameRu: 'Хроно-линза', icon: '🔍', descRu: 'Линза для изучения барельефов' }
+                }
+              }
+            ]
+          },
+          {
+            id: 'room2',
+            nameRu: 'Зал древних цивилизаций',
+            nameKz: 'Ежелгі өркениеттер залы',
+            nameEn: 'Hall of Ancient Civilizations',
+            goalRu: 'Цель: соберите хронологическую цепь и разгадайте тайну Золотого человека',
+            door: { reqKey: 'golden_amulet', reqPuzzles: 2, lockedMsg: 'Выходная плита заперта. Нужен Золотой амулет!' },
+            items: [
+              {
+                id: 'papyrus_scroll',
+                nameRu: 'Свиток эпох',
+                nameKz: 'Дәуірлер шиыршығы',
+                nameEn: 'Epoch Scroll',
+                icon: '📜',
+                x: 22, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'ordering_sequence',
+                  promptRu: 'Расположите исторические эпохи в правильном хронологическом порядке от древнейшей к поздней:',
+                  initialList: ['Средневековье', 'Палеолит', 'Античность', 'Бронзовый век'],
+                  correct: ['Палеолит', 'Бронзовый век', 'Античность', 'Средневековье'],
+                  hintRu: 'Порядок: Палеолит ➔ Бронзовый век ➔ Античность ➔ Средневековье.',
+                  reward: { id: 'time_gear', nameRu: 'Шестерня антикитера', icon: '⚙️', descRu: 'Древняя бронзовая деталь' }
+                }
+              },
+              {
+                id: 'archimedes_lever',
+                nameRu: 'Механизм Архимеда',
+                nameKz: 'Архимед механизмі',
+                nameEn: 'Archimedes Mechanism',
+                icon: '⚖️',
+                x: 52, y: 55,
+                solved: false,
+                puzzle: {
+                  type: 'math_problem',
+                  promptRu: 'Рычаг Архимеда в равновесии. Груз 120 кг находится на плече 2 м. Какое усилие нужно приложить к плечу длиной 8 м? (F = 120 * 2 / 8 = ?):',
+                  correct: '30',
+                  hintRu: '120 умножить на 2 = 240. 240 разделить на 8 = 30.',
+                  reward: { id: 'lever_handle', nameRu: 'Рычаг активации', icon: '🕹️', descRu: 'Рукоять для запуска ядра' }
+                }
+              },
+              {
+                id: 'golden_warrior_relief',
+                nameRu: 'Барельеф Золотого человека',
+                nameKz: 'Алтын адам барельефі',
+                nameEn: 'Golden Man Bas-relief',
+                icon: '👑',
+                x: 80, y: 42,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'В каком знаменитом кургане близ Алматы в 1969 году археолог К. Акишев нашел сакского Золотого человека?',
+                  correct: 'Иссык',
+                  hintRu: 'Курган расположен в районе города Есик (Иссык).',
+                  reward: { id: 'golden_amulet', nameRu: 'Золотой амулет', icon: '🏅', descRu: 'Сакский амулет с солярным знаком' }
+                }
+              }
+            ]
+          },
+          {
+            id: 'room3',
+            nameRu: 'Палата темпорального ядра',
+            nameKz: 'Темпоралды ядро палатасы',
+            nameEn: 'Temporal Core Chamber',
+            goalRu: 'Цель: сопоставьте великих ученых, настройте частоту ядра и откройте портал',
+            door: { reqKey: 'portal_pass', reqPuzzles: 2, lockedMsg: 'Портал не стабилизирован. Требуется код победы!' },
+            items: [
+              {
+                id: 'scientists_terminal',
+                nameRu: 'Терминал учёных',
+                nameKz: 'Ғалымдар терминалы',
+                nameEn: 'Scientists Terminal',
+                icon: '💻',
+                x: 24, y: 42,
+                solved: false,
+                puzzle: {
+                  type: 'matching_pairs',
+                  promptRu: 'Сопоставьте выдающихся мыслителей и учёных с их великими открытиями и трудами:',
+                  pairs: {
+                    'Аль-Фараби': 'Второй учитель мира',
+                    'Исаак Ньютон': 'Закон тяготения',
+                    'Альберт Эйнштейн': 'Теория относительности',
+                    'Шокан Уалиханов': 'Исследование Кашгарии'
+                  },
+                  hintRu: 'Аль-Фараби — Второй учитель; Ньютон — тяготение; Эйнштейн — относительность; Уалиханов — Кашгария.',
+                  reward: { id: 'flux_capacitor', nameRu: 'Хроно-конденсатор', icon: '🔋', descRu: 'Батарея темпорального поля' }
+                }
+              },
+              {
+                id: 'core_stabilizer',
+                nameRu: 'Калибратор ядра',
+                nameKz: 'Ядро калибраторы',
+                nameEn: 'Core Stabilizer',
+                icon: '🎛️',
+                x: 55, y: 50,
+                solved: false,
+                puzzle: {
+                  type: 'slider_experiment',
+                  promptRu: 'Отрегулируйте частоту ядра до 50 Гц и температуру реактора до 300 К для создания устойчивого темпорального моста:',
+                  sliders: [
+                    { id: 'freq', label: 'Частота ядра (Гц)', min: 10, max: 100, target: 50, val: 20 },
+                    { id: 'temp', label: 'Температура (K)', min: 100, max: 500, target: 300, val: 150 }
+                  ],
+                  hintRu: 'Установите ползунок Частоты на 50, а Температуры на 300.',
+                  reward: { id: 'core_crystal', nameRu: 'Кристалл хроноса', icon: '🔮', descRu: 'Сфокусированный квантовый кристалл' }
+                }
+              },
+              {
+                id: 'portal_console',
+                nameRu: 'Пульт эвакуации',
+                nameKz: 'Эвакуация пульті',
+                nameEn: 'Evacuation Console',
+                icon: '🕹️',
+                x: 78, y: 38,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'Финальная авторизация: введите имя космического корабля, на котором Юрий Гагарин совершил первый в истории человечества полет в космос с Байконура:',
+                  correct: 'Восток',
+                  hintRu: 'Корабль назывался «Восток-1» (введите слово: Восток).',
+                  reward: { id: 'portal_pass', nameRu: 'Ключ выхода', icon: '🚪', descRu: 'Активатор спасательного портала' }
+                }
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        id: 'abandoned_school',
+        subject: 'math',
+        icon: '🏫',
+        titleRu: 'Тайна заброшенной школы',
+        titleKz: 'Тастанды мектеп құпиясы',
+        titleEn: 'Abandoned School Mystery',
+        descRu: 'Старинное школьное здание хранит математические секреты учителей прошлого. Решите алгебраические задачи и найдите ключ от парадного входа.',
+        descKz: 'Ескі мектеп ғимараты бұрынғы мұғалімдердің математикалық құпияларын сақтайды. Есептерді шығарып, шығу кілтін табыңыз.',
+        descEn: 'The old school building holds mathematical mysteries of former masters. Solve algebraic problems to unlock the main exit.',
+        rooms: [
+          {
+            id: 'room1',
+            nameRu: 'Кабинет математики',
+            nameKz: 'Математика кабинеті',
+            nameEn: 'Math Classroom',
+            goalRu: 'Цель: решите уравнение на доске и подберите код к шкафчику учителя',
+            door: { reqKey: 'hall_pass', reqPuzzles: 2, lockedMsg: 'Дверь в коридор заперта! Нужен ключ учительской.' },
+            items: [
+              {
+                id: 'blackboard_eq',
+                nameRu: 'Классная доска',
+                nameKz: 'Сынып тақтасы',
+                nameEn: 'Blackboard',
+                icon: '📋',
+                x: 28, y: 38,
+                solved: false,
+                puzzle: {
+                  type: 'math_problem',
+                  promptRu: 'Решите линейное уравнение: 4x − 16 = 32. Чему равен x?',
+                  correct: '12',
+                  hintRu: '4x = 32 + 16 = 48. x = 48 / 4 = 12.',
+                  reward: { id: 'teacher_chalk', nameRu: 'Золотой мелок', icon: '✏️', descRu: 'Мел для проявления тайных знаков' }
+                }
+              },
+              {
+                id: 'teacher_desk',
+                nameRu: 'Учительский стол',
+                nameKz: 'Мұғалім үстелі',
+                nameEn: 'Teacher Desk',
+                icon: '🪑',
+                x: 56, y: 55,
+                solved: false,
+                puzzle: {
+                  type: 'logic_sequence',
+                  promptRu: 'Найдите закономерность в ряде чисел геометрической прогрессии: 3, 6, 12, 24, ... Какое число следующее?',
+                  correct: '48',
+                  hintRu: 'Каждое следующее число умножается на 2. 24 * 2 = 48.',
+                  reward: { id: 'hall_pass', nameRu: 'Ключ от коридора', icon: '🔑', descRu: 'Ключ от двери в школьный коридор' }
+                }
+              },
+              {
+                id: 'wall_locker',
+                nameRu: 'Шкафчик формул',
+                nameKz: 'Формулалар шкафы',
+                nameEn: 'Formula Locker',
+                icon: '🗄️',
+                x: 80, y: 42,
+                solved: false,
+                puzzle: {
+                  type: 'keypad_code',
+                  promptRu: 'Кодовый замок открывается значением периметра квадрата со стороной 8 см (P = 4 * a):',
+                  correct: '32',
+                  hintRu: '4 умножить на 8 = 32.',
+                  reward: { id: 'math_ruler', nameRu: 'Треугольная линейка', icon: '📐', descRu: 'Инструмент для чертежей' }
+                }
+              }
+            ]
+          },
+          {
+            id: 'room2',
+            nameRu: 'Школьная библиотека',
+            nameKz: 'Мектеп кітапханасы',
+            nameEn: 'School Library',
+            goalRu: 'Цель: сопоставьте произведения классиков и разгадайте тайник в глобусе',
+            door: { reqKey: 'archive_key', reqPuzzles: 2, lockedMsg: 'Дверь в архив заперта архивным ключом!' },
+            items: [
+              {
+                id: 'library_catalogue',
+                nameRu: 'Каталожный ящик',
+                nameKz: 'Каталог жәшігі',
+                nameEn: 'Card Catalogue',
+                icon: '🗃️',
+                x: 25, y: 46,
+                solved: false,
+                puzzle: {
+                  type: 'matching_pairs',
+                  promptRu: 'Сопоставьте литературные произведения с их знаменитыми авторами:',
+                  pairs: {
+                    'Абай Кунанбаев': 'Слова назидания',
+                    'Мухтар Ауэзов': 'Путь Абая',
+                    'Александр Пушкин': 'Капитанская дочка',
+                    'Уильям Шекспир': 'Гамлет'
+                  },
+                  hintRu: 'Абай — Слова назидания; Ауэзов — Путь Абая; Пушкин — Капитанская дочка; Шекспир — Гамлет.',
+                  reward: { id: 'vintage_bookmark', nameRu: 'Шелковая закладка', icon: '🔖', descRu: 'Закладка с подсказкой' }
+                }
+              },
+              {
+                id: 'globe_cache',
+                nameRu: 'Старинный глобус',
+                nameKz: 'Ескі глобус',
+                nameEn: 'Vintage Globe',
+                icon: '🌍',
+                x: 54, y: 52,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'На меридиане глобуса вопрос: какая самая протяженная река Казахстана впадает в озеро Балхаш?',
+                  correct: 'Или',
+                  hintRu: 'Река Семиречья — Или (Іле).',
+                  reward: { id: 'archive_key', nameRu: 'Архивный ключ', icon: '🗝️', descRu: 'Ключ от архива медалистов' }
+                }
+              },
+              {
+                id: 'poetry_shelf',
+                nameRu: 'Полка поэтов',
+                nameKz: 'Ақындар сөресі',
+                nameEn: 'Poetry Shelf',
+                icon: '📚',
+                x: 82, y: 38,
+                solved: false,
+                puzzle: {
+                  type: 'keypad_code',
+                  promptRu: 'Сколько слогов в слове «ГЕ-О-ГРА-ФИ-Я»? Введите число слогов:',
+                  correct: '5',
+                  hintRu: 'В слове 5 гласных звуков: Е, О, А, И, Я. Слогов — 5.',
+                  reward: { id: 'magnifier_glass', nameRu: 'Увеличительное стекло', icon: '🔎', descRu: 'Линза для поиска тайных заметок' }
+                }
+              }
+            ]
+          },
+          {
+            id: 'room3',
+            nameRu: 'Архив медалистов',
+            nameKz: 'Медалистер архиві',
+            nameEn: 'Honor Roll Archive',
+            goalRu: 'Цель: расшифруйте печать школы и откройте главный парадный выход',
+            door: { reqKey: 'golden_school_key', reqPuzzles: 2, lockedMsg: 'Парадный выход закрыт на золотой замок!' },
+            items: [
+              {
+                id: 'honor_board',
+                nameRu: 'Стенд почёта',
+                nameKz: 'Құрмет тақтасы',
+                nameEn: 'Honor Board',
+                icon: '🏆',
+                x: 26, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'ordering_sequence',
+                  promptRu: 'Расположите ступени казахстанского образования в правильном порядке:',
+                  initialList: ['Колледж / ВУЗ', 'Начальная школа (1-4 кл.)', 'Основная школа (5-9 кл.)', 'Старшая школа (10-11 кл.)'],
+                  correct: ['Начальная школа (1-4 кл.)', 'Основная школа (5-9 кл.)', 'Старшая школа (10-11 кл.)', 'Колледж / ВУЗ'],
+                  hintRu: 'Начальная ➔ Основная ➔ Старшая ➔ Колледж/ВУЗ.',
+                  reward: { id: 'silver_medal', nameRu: 'Школьная медаль', icon: '🥇', descRu: 'Медаль с гравировкой шифра' }
+                }
+              },
+              {
+                id: 'director_safe',
+                nameRu: 'Сейф директора',
+                nameKz: 'Директор сейфі',
+                nameEn: 'Principal Safe',
+                icon: '🔐',
+                x: 58, y: 56,
+                solved: false,
+                puzzle: {
+                  type: 'keypad_code',
+                  promptRu: 'Решите пример: 25 * 4 + 50 = ? Введите 3 цифры кода:',
+                  correct: '150',
+                  hintRu: '25 * 4 = 100. 100 + 50 = 150.',
+                  reward: { id: 'golden_school_key', nameRu: 'Золотой ключ школы', icon: '🔑', descRu: 'Ключ от центральных дверей' }
+                }
+              },
+              {
+                id: 'school_bell_panel',
+                nameRu: 'Пульт звонка',
+                nameKz: 'Қоңырау пульті',
+                nameEn: 'School Bell Panel',
+                icon: '🔔',
+                x: 82, y: 44,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'Расшифруйте анаграмму предмета: «И К З А Ф И» (наука о природе и законах материи):',
+                  correct: 'Физика',
+                  hintRu: 'Слово — ФИЗИКА.',
+                  reward: { id: 'bell_chime', nameRu: 'Школьный колокольчик', icon: '🛎️', descRu: 'Символ последнего звонка' }
+                }
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        id: 'mars_mission',
+        subject: 'physics',
+        icon: '🚀',
+        titleRu: 'Миссия на Марсе',
+        titleKz: 'Марстағы миссия',
+        titleEn: 'Mars Mission',
+        descRu: 'Авария в исследовательском модуле на Красной планете. Восстановите системы жизнеобеспечения, решите астрофизические задачи и запустите спасательный шаттл.',
+        descKz: 'Қызыл ғаламшардағы зерттеу модулінде төтенше жағдай. Физикалық есептерді шешіп, құтқару кемесін іске қосыңыз.',
+        descEn: 'Emergency in the Red Planet habitat module. Restore life support systems, solve astrophysics problems and launch the escape shuttle.',
+        rooms: [
+          {
+            id: 'room1',
+            nameRu: 'Шлюзовой отсек базы',
+            nameKz: 'Базаның шлюз бөлімі',
+            nameEn: 'Airlock Chamber',
+            goalRu: 'Цель: откалибруйте скафандр, введите код декомпрессии и откройте гермодверь',
+            door: { reqKey: 'airlock_card', reqPuzzles: 2, lockedMsg: 'Гермодверь заблокирована автоматикой шлюза!' },
+            items: [
+              {
+                id: 'spacesuit_dock',
+                nameRu: 'Стойка скафандра',
+                nameKz: 'Скафандр орны',
+                nameEn: 'Spacesuit Dock',
+                icon: '🧑‍🚀',
+                x: 25, y: 45,
+                solved: false,
+                puzzle: {
+                  type: 'slider_experiment',
+                  promptRu: 'Настройте давление в скафандре на 100 кПа и долю кислорода на 21%:',
+                  sliders: [
+                    { id: 'press', label: 'Давление (кПа)', min: 50, max: 200, target: 100, val: 70 },
+                    { id: 'o2', label: 'Кислород (%)', min: 5, max: 50, target: 21, val: 12 }
+                  ],
+                  hintRu: 'Установите давление 100, а кислород 21%.',
+                  reward: { id: 'suit_helmet', nameRu: 'Шлем скафандра', icon: '🪖', descRu: 'Герметичный визор с индикаторами' }
+                }
+              },
+              {
+                id: 'decompress_panel',
+                nameRu: 'Панель декомпрессии',
+                nameKz: 'Декомпрессия панелі',
+                nameEn: 'Decompression Panel',
+                icon: '📟',
+                x: 55, y: 55,
+                solved: false,
+                puzzle: {
+                  type: 'keypad_code',
+                  promptRu: 'Код сола миссии равен числу спутников у планеты Марс (Фобос и Деймос: 2) умноженному на 100 (2 * 100 = ?):',
+                  correct: '200',
+                  hintRu: '2 * 100 = 200.',
+                  reward: { id: 'airlock_card', nameRu: 'Карта шлюза', icon: '💳', descRu: 'Пропуск в гидропонный модуль' }
+                }
+              },
+              {
+                id: 'tool_chest',
+                nameRu: 'Ящик инструментов',
+                nameKz: 'Құралдар жәшігі',
+                nameEn: 'Tool Chest',
+                icon: '🧰',
+                x: 80, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'item_hunt',
+                  promptRu: 'Осмотрите аварийный инструментальный блок и найдите магнитную отвертку:',
+                  hintRu: 'Нажмите кнопку подтверждения находки.',
+                  reward: { id: 'mag_driver', nameRu: 'Магнитная отвертка', icon: '🪛', descRu: 'Инструмент для монтажа микросхем' }
+                }
+              }
+            ]
+          },
+          {
+            id: 'room2',
+            nameRu: 'Модуль гидропоники',
+            nameKz: 'Гидропоника модулі',
+            nameEn: 'Hydroponics Lab',
+            goalRu: 'Цель: сбалансируйте газовый состав и активируйте резервную батарею',
+            door: { reqKey: 'cockpit_card', reqPuzzles: 2, lockedMsg: 'Доступ в командный мостик закрыт био-замком!' },
+            items: [
+              {
+                id: 'gas_analyzer',
+                nameRu: 'Газовый анализатор',
+                nameKz: 'Газ анализаторы',
+                nameEn: 'Gas Analyzer',
+                icon: '🧪',
+                x: 26, y: 42,
+                solved: false,
+                puzzle: {
+                  type: 'math_problem',
+                  promptRu: 'В атмосфере Земли 78% азота и 21% кислорода. Сколько процентов приходится на остальные газы? (100 − 78 − 21 = ?):',
+                  correct: '1',
+                  hintRu: '100 - 99 = 1%.',
+                  reward: { id: 'gas_filter', nameRu: 'Угольный фильтр', icon: '🧯', descRu: 'Фильтр очистки атмосферы' }
+                }
+              },
+              {
+                id: 'algae_rack',
+                nameRu: 'Стеллаж хлореллы',
+                nameKz: 'Хлорелла стеллажы',
+                nameEn: 'Algae Bio-rack',
+                icon: '🌱',
+                x: 58, y: 52,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'Какой газ поглощают микроводоросли при фотосинтезе для выработки кислорода (введите: углекислый газ):',
+                  correct: 'Углекислый газ',
+                  hintRu: 'Углекислый газ (CO2).',
+                  reward: { id: 'cockpit_card', nameRu: 'Карта мостика', icon: '🎫', descRu: 'Пропуск в командный отсек' }
+                }
+              },
+              {
+                id: 'power_cell',
+                nameRu: 'Блок питания насосов',
+                nameKz: 'Қорек блогы',
+                nameEn: 'Pump Power Unit',
+                icon: '🔋',
+                x: 82, y: 44,
+                solved: false,
+                reqItem: 'mag_driver',
+                puzzle: {
+                  type: 'inventory_lock',
+                  promptRu: 'Болт крышки генератора затянут специальным шлицем. Примените магнитную отвертку из инвентаря!',
+                  correct: 'mag_driver',
+                  hintRu: 'Выберите магнитную отвертку в инвентаре.',
+                  reward: { id: 'uranium_rod', nameRu: 'Изотопный стержень', icon: '⚡', descRu: 'Источник энергии для передатчика' }
+                }
+              }
+            ]
+          },
+          {
+            id: 'room3',
+            nameRu: 'Командный мостик ровера',
+            nameKz: 'Басқару көпіршесі',
+            nameEn: 'Command Bridge',
+            goalRu: 'Цель: сопоставьте планеты, введите координаты и отправьте спасательный сигнал',
+            door: { reqKey: 'shuttle_launch_key', reqPuzzles: 2, lockedMsg: 'Шаттл не готов к старту. Требуется ключ запуска!' },
+            items: [
+              {
+                id: 'astro_map',
+                nameRu: 'Звёздная карта',
+                nameKz: 'Жұлдызды карта',
+                nameEn: 'Astro Map',
+                icon: '🌌',
+                x: 28, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'matching_pairs',
+                  promptRu: 'Сопоставьте планеты Солнечной системы с их главными характеристиками:',
+                  pairs: {
+                    'Марс': 'Красная планета',
+                    'Юпитер': 'Крупнейший газовый гигант',
+                    'Венера': 'Самая горячая планета',
+                    'Меркурий': 'Ближайшая к Солнцу'
+                  },
+                  hintRu: 'Марс — Красная; Юпитер — гигант; Венера — горячая; Меркурий — ближайшая.',
+                  reward: { id: 'nav_chip', nameRu: 'Навигационный чип', icon: '💾', descRu: 'Траектория полета к Земле' }
+                }
+              },
+              {
+                id: 'orbital_radar',
+                nameRu: 'Орбитальный радар',
+                nameKz: 'Орбиталық радар',
+                nameEn: 'Orbital Radar',
+                icon: '📡',
+                x: 58, y: 55,
+                solved: false,
+                puzzle: {
+                  type: 'keypad_code',
+                  promptRu: 'Скорость света в вакууме округленно равна 300 000 км/с. Введите первые три цифры (300):',
+                  correct: '300',
+                  hintRu: 'Введите: 300.',
+                  reward: { id: 'shuttle_launch_key', nameRu: 'Ключ зажигания шаттла', icon: '🚀', descRu: 'Активатор взлетных маршевых двигателей' }
+                }
+              },
+              {
+                id: 'launch_checklist',
+                nameRu: 'Бортовой чек-лист',
+                nameKz: 'Ұшу чек-парағы',
+                nameEn: 'Launch Checklist',
+                icon: '📝',
+                x: 82, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'ordering_sequence',
+                  promptRu: 'Расположите этапы предполетной подготовки шаттла в правильной последовательности:',
+                  initialList: ['Выход на орбиту', 'Герметизация кабины', 'Запуск двигателей', 'Отстыковка опор'],
+                  correct: ['Герметизация кабины', 'Запуск двигателей', 'Отстыковка опор', 'Выход на орбиту'],
+                  hintRu: 'Герметизация ➔ Запуск двигателей ➔ Отстыковка ➔ Выход на орбиту.',
+                  reward: { id: 'flight_auth', nameRu: 'Код разрешения полета', icon: '📜', descRu: 'Авторизация ЦУП' }
+                }
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        id: 'bio_secret',
+        subject: 'bio',
+        icon: '🧬',
+        titleRu: 'Секрет биологической лаборатории',
+        titleKz: 'Биологиялық зертхана құпиясы',
+        titleEn: 'Biology Lab Secret',
+        descRu: 'В исследовательском центре синтезирована уникальная формула. Изучите строение клетки, генетический код ДНК и синтезируйте антидот.',
+        descKz: 'Зерттеу орталығында ерекше формула жасалды. Жасуша құрылысын, ДНҚ кодын зерттеп, антидотты синтездеңіз.',
+        descEn: 'A unique formula was synthesized in the bioscience center. Explore cell biology, DNA genetics and synthesize the antidote.',
+        rooms: [
+          {
+            id: 'room1',
+            nameRu: 'Сектор цитологии',
+            nameKz: 'Цитология секторы',
+            nameEn: 'Cytology Sector',
+            goalRu: 'Цель: сопоставьте органоиды клетки и найдите код от бокса генетики',
+            door: { reqKey: 'genetics_pass', reqPuzzles: 2, lockedMsg: 'Дверь в сектор генетики заперта био-допуском!' },
+            items: [
+              {
+                id: 'electron_microscope',
+                nameRu: 'Электронный микроскоп',
+                nameKz: 'Электронды микроскоп',
+                nameEn: 'Electron Microscope',
+                icon: '🔬',
+                x: 25, y: 45,
+                solved: false,
+                puzzle: {
+                  type: 'matching_pairs',
+                  promptRu: 'Сопоставьте органоиды живой клетки с их фундаментальными функциями:',
+                  pairs: {
+                    'Митохондрия': 'Энергетическая станция (АТФ)',
+                    'Ядро': 'Хранение генетической ДНК',
+                    'Рибосома': 'Биосинтез белка',
+                    'Хлоропласт': 'Фотосинтез у растений'
+                  },
+                  hintRu: 'Митохондрия — АТФ; Ядро — ДНК; Рибосома — белок; Хлоропласт — фотосинтез.',
+                  reward: { id: 'genetics_pass', nameRu: 'Карта генетика', icon: '💳', descRu: 'Электронный пропуск в ДНК-зал' }
+                }
+              },
+              {
+                id: 'cell_thermostat',
+                nameRu: 'Термостат культур',
+                nameKz: 'Өсінділер термостаты',
+                nameEn: 'Cell Thermostat',
+                icon: '🌡️',
+                x: 56, y: 54,
+                solved: false,
+                puzzle: {
+                  type: 'math_problem',
+                  promptRu: 'Нормальная температура человеческого тела в °C составляет 36.6. Округлите до целого числа:',
+                  correct: '37',
+                  hintRu: '36.6 при округлении до целых дает 37.',
+                  reward: { id: 'pipette_tool', nameRu: 'Микродозатор', icon: '🧪', descRu: 'Инструмент для внесения реагентов' }
+                }
+              },
+              {
+                id: 'plant_specimen',
+                nameRu: 'Растительный препарат',
+                nameKz: 'Өсімдік препараты',
+                nameEn: 'Plant Specimen',
+                icon: '🌿',
+                x: 80, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'Как называется зеленый пигмент, содержащийся в хлоропластах растений?',
+                  correct: 'Хлорофилл',
+                  hintRu: 'Слово: Хлорофилл.',
+                  reward: { id: 'green_extract', nameRu: 'Экстракт хлорофилла', icon: '🧴', descRu: 'Компонент питательной среды' }
+                }
+              }
+            ]
+          },
+          {
+            id: 'room2',
+            nameRu: 'Генетический бокс',
+            nameKz: 'Генетикалық бокс',
+            nameEn: 'Genetics Chamber',
+            goalRu: 'Цель: расшифруйте азотистые основания ДНК и соберите фермент',
+            door: { reqKey: 'synthesizer_key', reqPuzzles: 2, lockedMsg: 'Комната синтеза вакцин требует ключ биореактора!' },
+            items: [
+              {
+                id: 'dna_sequencer',
+                nameRu: 'Секвенатор ДНК',
+                nameKz: 'ДНҚ секвенаторы',
+                nameEn: 'DNA Sequencer',
+                icon: '🧬',
+                x: 26, y: 42,
+                solved: false,
+                puzzle: {
+                  type: 'matching_pairs',
+                  promptRu: 'Установите комплементарные пары азотистых оснований в молекуле ДНК:',
+                  pairs: {
+                    'Аденин (А)': 'Тимин (Т)',
+                    'Гуанин (Г)': 'Цитозин (Ц)',
+                    'Цитозин (Ц)': 'Гуанин (Г)',
+                    'Тимин (Т)': 'Аденин (А)'
+                  },
+                  hintRu: 'Аденин связывается с Тимином, а Гуанин с Цитозином (правило Чаргаффа).',
+                  reward: { id: 'dna_matrix', nameRu: 'ДНК-матрица', icon: '🧾', descRu: 'Шаблон нуклеотидной цепочки' }
+                }
+              },
+              {
+                id: 'centrifuge_unit',
+                nameRu: 'Центрифуга образцов',
+                nameKz: 'Үлгілер центрифугасы',
+                nameEn: 'Sample Centrifuge',
+                icon: '🔄',
+                x: 58, y: 55,
+                solved: false,
+                puzzle: {
+                  type: 'ordering_sequence',
+                  promptRu: 'Расположите уровни организации живой материи от простейшего к сложному:',
+                  initialList: ['Орган', 'Клетка', 'Молекула', 'Организм'],
+                  correct: ['Молекула', 'Клетка', 'Орган', 'Организм'],
+                  hintRu: 'Молекула ➔ Клетка ➔ Орган ➔ Организм.',
+                  reward: { id: 'synthesizer_key', nameRu: 'Ключ биореактора', icon: '🔑', descRu: 'Ключ от камеры синтеза' }
+                }
+              },
+              {
+                id: 'cryo_locker',
+                nameRu: 'Крио-сейф ферментов',
+                nameKz: 'Ферменттер крио-сейфі',
+                nameEn: 'Enzyme Cryo-safe',
+                icon: '❄️',
+                x: 82, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'keypad_code',
+                  promptRu: 'Сколько пар хромосом находится в соматической клетке здорового человека (23 пары)? Введите число 23:',
+                  correct: '23',
+                  hintRu: 'В ядре клетки человека 46 хромосом, то есть 23 пары.',
+                  reward: { id: 'polymerase_vial', nameRu: 'Фермент полимераза', icon: '🧪', descRu: 'Фермент синтеза цепочек' }
+                }
+              }
+            ]
+          },
+          {
+            id: 'room3',
+            nameRu: 'Камера синтеза антидота',
+            nameKz: 'Антидот синтездеу камерасы',
+            nameEn: 'Antidote Synthesis Chamber',
+            goalRu: 'Цель: сбалансируйте pH среды биореактора и откройте спасательный шлюз',
+            door: { reqKey: 'antidote_vial', reqPuzzles: 2, lockedMsg: 'Выход откроется только при наличии готового антидота!' },
+            items: [
+              {
+                id: 'bioreactor_tank',
+                nameRu: 'Главный биореактор',
+                nameKz: 'Бас биореактор',
+                nameEn: 'Main Bioreactor',
+                icon: '⚗️',
+                x: 28, y: 44,
+                solved: false,
+                puzzle: {
+                  type: 'slider_experiment',
+                  promptRu: 'Установите нейтральный pH среды (7.0) и температуру культивации (37°C):',
+                  sliders: [
+                    { id: 'ph', label: 'Уровень pH', min: 1, max: 14, target: 7, val: 3 },
+                    { id: 't_cult', label: 'Температура (°C)', min: 10, max: 60, target: 37, val: 20 }
+                  ],
+                  hintRu: 'pH установите на 7, температуру на 37.',
+                  reward: { id: 'antidote_vial', nameRu: 'Ампула антидота', icon: '💉', descRu: 'Готовая сыворотка для спасения лаборатории' }
+                }
+              },
+              {
+                id: 'protein_terminal',
+                nameRu: 'Терминал синтеза белка',
+                nameKz: 'Ақуыз синтезі терминалы',
+                nameEn: 'Protein Terminal',
+                icon: '🖥️',
+                x: 58, y: 52,
+                solved: false,
+                puzzle: {
+                  type: 'ordering_sequence',
+                  promptRu: 'Укажите правильный порядок этапов передачи генетической информации в клетке:',
+                  initialList: ['Белок', 'иРНК (Транскрипция)', 'ДНК (Матрица)', 'Рибосома (Трансляция)'],
+                  correct: ['ДНК (Матрица)', 'иРНК (Транскрипция)', 'Рибосома (Трансляция)', 'Белок'],
+                  hintRu: 'ДНК ➔ иРНК ➔ Рибосома ➔ Белок (Центральная догма).',
+                  reward: { id: 'purity_cert', nameRu: 'Сертификат чистоты', icon: '📜', descRu: 'Подтверждение безопасности вакцины' }
+                }
+              },
+              {
+                id: 'safety_vault',
+                nameRu: 'Сейф герметизации',
+                nameKz: 'Герметикалық сейф',
+                nameEn: 'Safety Vault',
+                icon: '🧰',
+                x: 82, y: 42,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'Какая органелла растительной клетки заполнена клеточным соком и поддерживает тургор?',
+                  correct: 'Вакуоль',
+                  hintRu: 'Слово: Вакуоль.',
+                  reward: { id: 'seal_clamp', nameRu: 'Зажим шлюза', icon: '🗜️', descRu: 'Инструмент для ручной разблокировки' }
+                }
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        id: 'chem_code',
+        subject: 'chem',
+        icon: '⚗️',
+        titleRu: 'Химический код',
+        titleKz: 'Химиялық код',
+        titleEn: 'Chemical Code',
+        descRu: 'Таинственный исследователь спрятал формулу ценного катализатора. Изучите таблицу Менделеева, молярные массы и типы химических реакций.',
+        descKz: 'Зерттеуші құнды катализатор формуласын жасырды. Менделеев кестесін, молярлық массаларды зерттеп, катализаторды табыңыз.',
+        descEn: 'A mysterious researcher hid the formula of a valuable catalyst. Study the periodic table, molar masses and reaction types.',
+        rooms: [
+          {
+            id: 'room1',
+            nameRu: 'Склад неорганических солей',
+            nameKz: 'Бейорганикалық тұздар қоймасы',
+            nameEn: 'Inorganic Salts Storage',
+            goalRu: 'Цель: рассчитайте молярную массу воды и найдите код таблицы Менделеева',
+            door: { reqKey: 'titration_key', reqPuzzles: 2, lockedMsg: 'Дверь лаборатории титрования заперта!' },
+            items: [
+              {
+                id: 'periodic_table_board',
+                nameRu: 'Таблица Менделеева',
+                nameKz: 'Менделеев кестесі',
+                nameEn: 'Periodic Table',
+                icon: '📊',
+                x: 25, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'keypad_code',
+                  promptRu: 'Введите порядковый номер Углерода (C = 6) и Кислорода (O = 8) слитно (4 цифры: 0608):',
+                  correct: '0608',
+                  hintRu: 'Углерод под номером 6, кислород под номером 8 ➔ код 0608.',
+                  reward: { id: 'titration_key', nameRu: 'Ключ от титрования', icon: '🔑', descRu: 'Ключ от лаборатории растворов' }
+                }
+              },
+              {
+                id: 'chem_scales',
+                nameRu: 'Аналитические весы',
+                nameKz: 'Аналитикалық таразы',
+                nameEn: 'Analytical Scales',
+                icon: '⚖️',
+                x: 55, y: 55,
+                solved: false,
+                puzzle: {
+                  type: 'math_problem',
+                  promptRu: 'Рассчитайте молярную массу воды H2O в г/моль (H = 1*2, O = 16):',
+                  correct: '18',
+                  hintRu: '1 * 2 + 16 = 18 г/моль.',
+                  reward: { id: 'pure_water_flask', nameRu: 'Флакон дистиллята', icon: '🧴', descRu: 'Дистиллированная вода высокой чистоты' }
+                }
+              },
+              {
+                id: 'salt_box',
+                nameRu: 'Банка с поваренной солью',
+                nameKz: 'Ас тұзы құтысы',
+                nameEn: 'Table Salt Jar',
+                icon: '🧂',
+                x: 80, y: 42,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'Какая формула у обычной поваренной соли? (введите: NaCl):',
+                  correct: 'NaCl',
+                  hintRu: 'Хлорид натрия — NaCl.',
+                  reward: { id: 'spatula_tool', nameRu: 'Фарфоровый шпатель', icon: '🥄', descRu: 'Шпатель для забора сухого вещества' }
+                }
+              }
+            ]
+          },
+          {
+            id: 'room2',
+            nameRu: 'Лаборатория титрования',
+            nameKz: 'Титрлеу зертханасы',
+            nameEn: 'Titration Lab',
+            goalRu: 'Цель: определите цвет индикаторов в средах и синтезируйте соль',
+            door: { reqKey: 'catalysis_key', reqPuzzles: 2, lockedMsg: 'Доступ в цех катализа закрыт ключом нейтрализации!' },
+            items: [
+              {
+                id: 'indicator_rack',
+                nameRu: 'Штатив с индикаторами',
+                nameKz: 'Индикаторлар штативы',
+                nameEn: 'Indicator Rack',
+                icon: '🧪',
+                x: 26, y: 44,
+                solved: false,
+                puzzle: {
+                  type: 'matching_pairs',
+                  promptRu: 'Сопоставьте химические индикаторы с их характерным цветом в указанных средах:',
+                  pairs: {
+                    'Фенолфталеин в щелочи': 'Малиновый',
+                    'Лакмус в кислоте': 'Красный',
+                    'Лакмус в щелочи': 'Синий',
+                    'Метилоранж в кислоте': 'Розово-красный'
+                  },
+                  hintRu: 'Фенолфталеин в щелочи малиновый, лакмус в кислоте красный, в щелочи синий.',
+                  reward: { id: 'catalysis_key', nameRu: 'Ключ цеха катализа', icon: '🗝️', descRu: 'Ключ от реакторного зала' }
+                }
+              },
+              {
+                id: 'burette_stand',
+                nameRu: 'Бюретка титрования',
+                nameKz: 'Титрлеу бюреткасы',
+                nameEn: 'Titration Burette',
+                icon: '🌡️',
+                x: 58, y: 52,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'Какой газ выделяется при взаимодействии цинка Zn с соляной кислотой HCl? (введите: Водород):',
+                  correct: 'Водород',
+                  hintRu: 'Zn + 2HCl ➔ ZnCl2 + H2↑ (газ водород).',
+                  reward: { id: 'gas_burner', nameRu: 'Газовая горелка', icon: '🔥', descRu: 'Горелка Бунзена для нагрева' }
+                }
+              },
+              {
+                id: 'ph_meter',
+                nameRu: 'Цифровой pH-метр',
+                nameKz: 'Сандық pH-метр',
+                nameEn: 'Digital pH-meter',
+                icon: '📟',
+                x: 82, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'keypad_code',
+                  promptRu: 'Какое точное значение pH соответствует строго нейтральной водной среде при 25°C? Введите число 7:',
+                  correct: '7',
+                  hintRu: 'Нейтральная среда: pH = 7.',
+                  reward: { id: 'neutral_buffer', nameRu: 'Буферный раствор', icon: '🧴', descRu: 'Стабилизатор кислотности' }
+                }
+              }
+            ]
+          },
+          {
+            id: 'room3',
+            nameRu: 'Цех катализа и синтеза',
+            nameKz: 'Катализ және синтез цехы',
+            nameEn: 'Catalysis and Synthesis Room',
+            goalRu: 'Цель: сбалансируйте параметры реактора и получите формулу чистого катализатора',
+            door: { reqKey: 'golden_catalyst', reqPuzzles: 2, lockedMsg: 'Выход откроется только после получения катализатора!' },
+            items: [
+              {
+                id: 'catalytic_furnace',
+                nameRu: 'Каталитическая печь',
+                nameKz: 'Каталитикалық пеш',
+                nameEn: 'Catalytic Furnace',
+                icon: '🔥',
+                x: 28, y: 45,
+                solved: false,
+                puzzle: {
+                  type: 'slider_experiment',
+                  promptRu: 'Установите температуру синтеза на 450°C и давление в автоклаве на 200 атмосфер (процесс Габера):',
+                  sliders: [
+                    { id: 't_cat', label: 'Температура (°C)', min: 100, max: 800, target: 450, val: 250 },
+                    { id: 'p_cat', label: 'Давление (атм)', min: 50, max: 400, target: 200, val: 100 }
+                  ],
+                  hintRu: 'Температуру выставьте 450, давление 200.',
+                  reward: { id: 'golden_catalyst', nameRu: 'Чистый катализатор', icon: '✨', descRu: 'Синтезированный платиновый катализатор' }
+                }
+              },
+              {
+                id: 'reaction_types_terminal',
+                nameRu: 'Классификатор реакций',
+                nameKz: 'Реакциялар жіктеуіші',
+                nameEn: 'Reactions Terminal',
+                icon: '💻',
+                x: 58, y: 54,
+                solved: false,
+                puzzle: {
+                  type: 'matching_pairs',
+                  promptRu: 'Определите типы химических реакций по их схематическим уравнениям:',
+                  pairs: {
+                    'A + B ➔ AB': 'Реакция соединения',
+                    'AB ➔ A + B': 'Реакция разложения',
+                    'A + BC ➔ AC + B': 'Реакция замещения',
+                    'AB + CD ➔ AD + CB': 'Реакция обмена'
+                  },
+                  hintRu: 'A+B->AB (соединение); AB->A+B (разложение); замещение и обмен.',
+                  reward: { id: 'crystal_sample', nameRu: 'Монокристалл', icon: '💎', descRu: 'Эталонный кристалл чистоты' }
+                }
+              },
+              {
+                id: 'safety_shower',
+                nameRu: 'Аварийный шкаф вентиляции',
+                nameKz: 'Желдеткіш шкафы',
+                nameEn: 'Ventilation Cabinet',
+                icon: '🚪',
+                x: 82, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'Какой самый легкий химический элемент во Вселенной под номером 1 в таблице Менделеева?',
+                  correct: 'Водород',
+                  hintRu: 'Элемент №1 — Водород (H).',
+                  reward: { id: 'vent_key', nameRu: 'Ключ эвакуации', icon: '🔑', descRu: 'Ключ от главного вентиляционного выхода' }
+                }
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        id: 'lost_library',
+        subject: 'lang',
+        icon: '📚',
+        titleRu: 'Потерянная библиотека',
+        titleKz: 'Жоғалған кітапхана',
+        titleEn: 'Lost Library',
+        descRu: 'Древние книжные фолианты запечатаны литературными шарадами и лингвистическими шифрами. Разгадайте фразеологизмы, метафоры и найдите выход.',
+        descKz: 'Көне кітаптар әдеби жұмбақтармен мөрленген. Тұрақты сөз тіркестерін, метафораларды шешіп, шығу жолын табыңыз.',
+        descEn: 'Ancient folios are sealed with literary riddles and linguistic ciphers. Decode phraseology, metaphors and find your way out.',
+        rooms: [
+          {
+            id: 'room1',
+            nameRu: 'Зал древних рукописей',
+            nameKz: 'Көне қолжазбалар залы',
+            nameEn: 'Manuscripts Hall',
+            goalRu: 'Цель: разгадайте пословицы и найдите старинный пергамент с кодом',
+            door: { reqKey: 'scroll_key', reqPuzzles: 2, lockedMsg: 'Дверь ротонды заперта пергаментным замком!' },
+            items: [
+              {
+                id: 'parchment_chest',
+                nameRu: 'Сундук рукописей',
+                nameKz: 'Қолжазба сандығы',
+                nameEn: 'Manuscript Chest',
+                icon: '📦',
+                x: 25, y: 45,
+                solved: false,
+                puzzle: {
+                  type: 'matching_pairs',
+                  promptRu: 'Соедините начала и окончания мудрых пословиц:',
+                  pairs: {
+                    'Век живи': 'Век учись',
+                    'Делу время': 'Потехе час',
+                    'Семь раз отмерь': 'Один раз отрежь',
+                    'Терпение и труд': 'Всё перетрут'
+                  },
+                  hintRu: 'Век живи — век учись; Делу время — потехе час; Семь раз отмерь — один отрежь.',
+                  reward: { id: 'scroll_key', nameRu: 'Ключ из кости', icon: '🗝️', descRu: 'Резной ключ от ротонды поэтов' }
+                }
+              },
+              {
+                id: 'calligraphy_desk',
+                nameRu: 'Скрипторий каллиграфа',
+                nameKz: 'Хатшы үстелі',
+                nameEn: 'Scriptorium Desk',
+                icon: '✒️',
+                x: 56, y: 54,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'Как называется образное выражение, скрытое сравнение без союзов «как», «будто» (например, «золотые руки», «костёр рябины»)?',
+                  correct: 'Метафора',
+                  hintRu: 'Литературный троп: Метафора.',
+                  reward: { id: 'golden_quill', nameRu: 'Золотое перо', icon: '🪶', descRu: 'Перо для проявления тайных чернил' }
+                }
+              },
+              {
+                id: 'alphabet_scroll',
+                nameRu: 'Грамматический свиток',
+                nameKz: 'Грамматикалық шиыршық',
+                nameEn: 'Grammar Scroll',
+                icon: '📜',
+                x: 80, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'keypad_code',
+                  promptRu: 'Сколько букв в современном русском алфавите (33)? Введите число 33:',
+                  correct: '33',
+                  hintRu: 'В русском алфавите 33 буквы.',
+                  reward: { id: 'wax_seal', nameRu: 'Сургучная печать', icon: '🏮', descRu: 'Знак хранителя библиотеки' }
+                }
+              }
+            ]
+          },
+          {
+            id: 'room2',
+            nameRu: 'Ротонда поэтов',
+            nameKz: 'Ақындар ротондасы',
+            nameEn: 'Poets Rotunda',
+            goalRu: 'Цель: упорядочьте композицию поэмы и откройте вход в секретный архив',
+            door: { reqKey: 'secret_library_pass', reqPuzzles: 2, lockedMsg: 'Вход в секретный архив закрыт книжной решеткой!' },
+            items: [
+              {
+                id: 'abai_monument',
+                nameRu: 'Бюст Абая Кунанбаева',
+                nameKz: 'Абай Құнанбайұлы мүсіні',
+                nameEn: 'Bust of Abai',
+                icon: '🗿',
+                x: 26, y: 42,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'Как называется фундаментальный философско-прозаический труд Абая Кунанбаева, состоящий из 45 притч? («Слова ...»):',
+                  correct: 'Назидания',
+                  hintRu: '«Слова назидания» (Қара сөздер).',
+                  reward: { id: 'secret_library_pass', nameRu: 'Пропуск архива', icon: '🎫', descRu: 'Допуск в тайное книгохранилище' }
+                }
+              },
+              {
+                id: 'composition_stand',
+                nameRu: 'План композиции',
+                nameKz: 'Композиция жоспары',
+                nameEn: 'Story Arc Stand',
+                icon: '📋',
+                x: 58, y: 55,
+                solved: false,
+                puzzle: {
+                  type: 'ordering_sequence',
+                  promptRu: 'Расположите элементы классической композиции литературного произведения по порядку:',
+                  initialList: ['Развязка', 'Завязка', 'Кульминация', 'Развитие действия'],
+                  correct: ['Завязка', 'Развитие действия', 'Кульминация', 'Развязка'],
+                  hintRu: 'Завязка ➔ Развитие действия ➔ Кульминация ➔ Развязка.',
+                  reward: { id: 'silver_lyre', nameRu: 'Серебряная лира', icon: '🪕', descRu: 'Символ поэтического искусства' }
+                }
+              },
+              {
+                id: 'rhyme_cipher',
+                nameRu: 'Крипто-сонет',
+                nameKz: 'Крипто-сонет',
+                nameEn: 'Sonnet Cipher',
+                icon: '📖',
+                x: 82, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'keypad_code',
+                  promptRu: 'Сколько строк в классическом сонете Петрарки или Шекспира? Введите число 14:',
+                  correct: '14',
+                  hintRu: 'Сонет состоит ровно из 14 строк (два катрена и два терцета).',
+                  reward: { id: 'sonnet_key', nameRu: 'Ключик сонета', icon: '🔑', descRu: 'Ключ от скрытой полки' }
+                }
+              }
+            ]
+          },
+          {
+            id: 'room3',
+            nameRu: 'Секретный книжный архив',
+            nameKz: 'Құпия кітап қоры',
+            nameEn: 'Secret Book Vault',
+            goalRu: 'Цель: сопоставьте роды литературы и откройте парадный выход в реальный мир',
+            door: { reqKey: 'master_lib_key', reqPuzzles: 2, lockedMsg: 'Выход на свободу заперт мастер-ключом Хранителя!' },
+            items: [
+              {
+                id: 'genres_cabinet',
+                nameRu: 'Шкаф литературных родов',
+                nameKz: 'Әдеби тектер шкафы',
+                nameEn: 'Literary Genres Cabinet',
+                icon: '🗄️',
+                x: 28, y: 44,
+                solved: false,
+                puzzle: {
+                  type: 'matching_pairs',
+                  promptRu: 'Сопоставьте три основных рода литературы с их типичными жанрами:',
+                  pairs: {
+                    'Эпос': 'Роман, повесть, рассказ',
+                    'Лирика': 'Стихотворение, элегия, ода',
+                    'Драма': 'Трагедия, комедия, драма',
+                    'Фольклор': 'Сказка, былина, эпос'
+                  },
+                  hintRu: 'Эпос — повествование; Лирика — чувства; Драма — сцена.',
+                  reward: { id: 'master_lib_key', nameRu: 'Мастер-ключ Хранителя', icon: '🗝️', descRu: 'Золотой ключ от главных врат библиотеки' }
+                }
+              },
+              {
+                id: 'cipher_folio',
+                nameRu: 'Зашифрованный фолиант',
+                nameKz: 'Шифрленген фолиант',
+                nameEn: 'Cipher Folio',
+                icon: '📕',
+                x: 58, y: 52,
+                solved: false,
+                puzzle: {
+                  type: 'caesar_cipher',
+                  promptRu: 'Расшифруйте девиз мудрости со сдвигом Цезаря (+1): «Л О Й Д Б» ➔ К Н И Г А:',
+                  correct: 'КНИГА',
+                  shift: 1,
+                  cipherText: 'Л О Й Д Б',
+                  hintRu: 'Сдвиньте буквы на 1 шаг назад ➔ КНИГА.',
+                  reward: { id: 'knowledge_gem', nameRu: 'Камень мудрости', icon: '💎', descRu: 'Драгоценный кристалл знаний' }
+                }
+              },
+              {
+                id: 'lexicon_terminal',
+                nameRu: 'Словарь синонимов',
+                nameKz: 'Синонимдер сөздігі',
+                nameEn: 'Synonym Lexicon',
+                icon: '📚',
+                x: 82, y: 42,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'Как называются слова, противоположные по значению (например, «день — ночь», «высокий — низкий»)?',
+                  correct: 'Антонимы',
+                  hintRu: 'Слова-противоположности: Антонимы.',
+                  reward: { id: 'lexicon_cert', nameRu: 'Грамота книгочея', icon: '📜', descRu: 'Почетная грамота знатока словесности' }
+                }
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        id: 'cyber_breach',
+        subject: 'cs',
+        icon: '💻',
+        titleRu: 'Цифровой взлом',
+        titleKz: 'Цифрлық бұзу',
+        titleEn: 'Cyber Breach',
+        descRu: 'Хакерская атака заблокировала терминалы управления кибер-комплекса. Переведите двоичный код, настройте сетевые порты и деактивируйте брандмауэр.',
+        descKz: 'Хакерлік шабуыл кибер-кешенді бұғаттады. Екілік кодты ондыққа аударып, желілік порттарды реттеп, қорғанысты ашыңыз.',
+        descEn: 'A cyberattack locked down the mainframe terminals. Convert binary numbers, configure network ports and deactivate the firewall.',
+        rooms: [
+          {
+            id: 'room1',
+            nameRu: 'Серверная дата-центра',
+            nameKz: 'Деректер орталығы сервері',
+            nameEn: 'Server Datacenter',
+            goalRu: 'Цель: переведите двоичный байт и восстановите коммутацию сетевых портов',
+            door: { reqKey: 'sysadmin_token', reqPuzzles: 2, lockedMsg: 'Гермодверь дата-центра заблокирована контроллером!' },
+            items: [
+              {
+                id: 'binary_terminal',
+                nameRu: 'Бинарная консоль',
+                nameKz: 'Екілік консоль',
+                nameEn: 'Binary Console',
+                icon: '🖥️',
+                x: 25, y: 42,
+                solved: false,
+                puzzle: {
+                  type: 'math_problem',
+                  promptRu: 'Переведите двоичное число 1010 в десятичную систему счисления (1*8 + 0*4 + 1*2 + 0*1 = ?):',
+                  correct: '10',
+                  hintRu: '8 + 2 = 10.',
+                  reward: { id: 'sysadmin_token', nameRu: 'Токен сисадмина', icon: '🪙', descRu: 'Аппаратный крипто-ключ' }
+                }
+              },
+              {
+                id: 'patch_rack',
+                nameRu: 'Патч-панель серверов',
+                nameKz: 'Патч-панель',
+                nameEn: 'Network Patch Panel',
+                icon: '🎛️',
+                x: 56, y: 54,
+                solved: false,
+                puzzle: {
+                  type: 'matching_pairs',
+                  promptRu: 'Сопоставьте базовые сетевые интернет-протоколы с их стандартными портами по умолчанию:',
+                  pairs: {
+                    'HTTP (Веб)': 'Порт 80',
+                    'HTTPS (Защищенный веб)': 'Порт 443',
+                    'SSH (Удаленный доступ)': 'Порт 22',
+                    'DNS (Имена доменов)': 'Порт 53'
+                  },
+                  hintRu: 'HTTP — 80, HTTPS — 443, SSH — 22, DNS — 53.',
+                  reward: { id: 'optical_cable', nameRu: 'Оптоволоконный патчкорд', icon: '🔌', descRu: 'Кабель для прямого подключения' }
+                }
+              },
+              {
+                id: 'storage_cabinet',
+                nameRu: 'Стойка SSD-накопителей',
+                nameKz: 'SSD жинақтауыштар сөресі',
+                nameEn: 'SSD Storage Rack',
+                icon: '💾',
+                x: 80, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'keypad_code',
+                  promptRu: 'Сколько бит содержится ровно в одном байте? Введите число 8:',
+                  correct: '8',
+                  hintRu: '1 байт = 8 бит.',
+                  reward: { id: 'boot_usb', nameRu: 'Загрузочная флешка', icon: '💽', descRu: 'Флешка с образом чистой ОС' }
+                }
+              }
+            ]
+          },
+          {
+            id: 'room2',
+            nameRu: 'Кабинет инженера безопасности',
+            nameKz: 'Қауіпсіздік инженері бөлмесі',
+            nameEn: 'Security Engineer Lab',
+            goalRu: 'Цель: устраните сетевую уязвимость и разблокируйте доступ к мейнфрейму',
+            door: { reqKey: 'firewall_pass', reqPuzzles: 2, lockedMsg: 'Доступ к ядру мейнфрейма требует сертификат безопасности!' },
+            items: [
+              {
+                id: 'firewall_monitor',
+                nameRu: 'Монитор брандмауэра',
+                nameKz: 'Брандмауэр мониторы',
+                nameEn: 'Firewall Monitor',
+                icon: '🛡️',
+                x: 26, y: 44,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'Как называется вредоносная программа, маскирующаяся под полезное ПО (в честь деревянного коня древних греков)?',
+                  correct: 'Троян',
+                  hintRu: 'Вредоносная программа: Троян (Троянец).',
+                  reward: { id: 'firewall_pass', nameRu: 'Сертификат фаервола', icon: '🎫', descRu: 'Пропуск уровня Root' }
+                }
+              },
+              {
+                id: 'hash_notepad',
+                nameRu: 'Блокнот криптографа',
+                nameKz: 'Криптограф қойын дәптері',
+                nameEn: 'Crypto Notepad',
+                icon: '📓',
+                x: 58, y: 55,
+                solved: false,
+                puzzle: {
+                  type: 'caesar_cipher',
+                  promptRu: 'Пароль зашифрован сдвигом Цезаря (+1). Слово: Б М Д П С Й У Н ➔ АЛГОРИТМ:',
+                  correct: 'АЛГОРИТМ',
+                  shift: 1,
+                  cipherText: 'Б М Д П С Й У Н',
+                  hintRu: 'Сдвиг назад на 1 букву ➔ АЛГОРИТМ.',
+                  reward: { id: 'hash_key', nameRu: 'Хэш-токен', icon: '🔑', descRu: 'Хэш-ключ алгоритма SHA-256' }
+                }
+              },
+              {
+                id: 'memory_vault',
+                nameRu: 'Криптографический сейф',
+                nameKz: 'Крипто-сейф',
+                nameEn: 'Crypto Vault',
+                icon: '🗄️',
+                x: 82, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'logic_sequence',
+                  promptRu: 'Продолжите стандартный ряд объемов оперативной памяти в гигабайтах: 2, 4, 8, 16, 32, ... Какое число следующее?',
+                  correct: '64',
+                  hintRu: 'Степени двойки: 32 * 2 = 64.',
+                  reward: { id: 'ram_stick', nameRu: 'Модуль памяти DDR5', icon: '🖲️', descRu: 'Скоростная оперативная память' }
+                }
+              }
+            ]
+          },
+          {
+            id: 'room3',
+            nameRu: 'Ядро искусственного интеллекта',
+            nameKz: 'Жасанды интеллект ядросы',
+            nameEn: 'AI Core Mainframe',
+            goalRu: 'Цель: сбалансируйте тактовую частоту процессора и деактивируйте вредоносный код',
+            door: { reqKey: 'shutdown_key', reqPuzzles: 2, lockedMsg: 'Выходное реле заблокировано ИИ!' },
+            items: [
+              {
+                id: 'cpu_regulator',
+                nameRu: 'Регулятор частоты CPU',
+                nameKz: 'CPU жиілік реттегіші',
+                nameEn: 'CPU Frequency Regulator',
+                icon: '🎛️',
+                x: 28, y: 45,
+                solved: false,
+                puzzle: {
+                  type: 'slider_experiment',
+                  promptRu: 'Отрегулируйте тактовую частоту на 3.5 ГГц и температуру охлаждения на 45°C:',
+                  sliders: [
+                    { id: 'ghz', label: 'Частота (ГГц)', min: 1.0, max: 6.0, target: 3.5, val: 2.0 },
+                    { id: 'deg', label: 'Температура (°C)', min: 20, max: 100, target: 45, val: 80 }
+                  ],
+                  hintRu: 'Частоту установите 3.5, температуру 45.',
+                  reward: { id: 'shutdown_key', nameRu: 'Мастер-ключ перезагрузки', icon: '🔑', descRu: 'Аварийный ключ ручного выключения' }
+                }
+              },
+              {
+                id: 'algo_stand',
+                nameRu: 'Схема алгоритма',
+                nameKz: 'Алгоритм сызбасы',
+                nameEn: 'Algorithm Diagram',
+                icon: '📊',
+                x: 58, y: 52,
+                solved: false,
+                puzzle: {
+                  type: 'ordering_sequence',
+                  promptRu: 'Расположите базовые этапы работы линейного алгоритма программы:',
+                  initialList: ['Вывод результата', 'Ввод данных', 'Обработка и вычисления', 'Завершение работы'],
+                  correct: ['Ввод данных', 'Обработка и вычисления', 'Вывод результата', 'Завершение работы'],
+                  hintRu: 'Ввод ➔ Обработка ➔ Вывод ➔ Завершение.',
+                  reward: { id: 'source_code', nameRu: 'Исходный код без багов', icon: '💾', descRu: 'Чистый компилятор' }
+                }
+              },
+              {
+                id: 'master_switch',
+                nameRu: 'Главный аварийный рубильник',
+                nameKz: 'Бас апаттық ажыратқыш',
+                nameEn: 'Master Circuit Breaker',
+                icon: '🕹️',
+                x: 82, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'Какой логический оператор возвращает ИСТИНУ (True) только тогда, когда ОБА операнда истинны? (введите: И или AND):',
+                  correct: 'И',
+                  hintRu: 'Логическое умножение (Конъюнкция): оператор «И» (AND).',
+                  reward: { id: 'system_restored', nameRu: 'Сертификат победы', icon: '🏆', descRu: 'Система очищена и восстановлена' }
+                }
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        id: 'expedition_rescue',
+        subject: 'geo',
+        icon: '🧭',
+        titleRu: 'Спасение экспедиции',
+        titleKz: 'Экспедицияны құтқару',
+        titleEn: 'Expedition Rescue',
+        descRu: 'Географическая экспедиция потеряла связь в бескрайних просторах Сарыарки и предгорьях Тянь-Шаня. Решите топографические загадки Казахстана и вызовите спасательный вертолет.',
+        descKz: 'Географиялық экспедиция Сарыарқа мен Тянь-Шань бөктерінде байланыстан үзілді. Қазақстанның топографиялық жұмбақтарын шешіп, көмек шақырыңыз.',
+        descEn: 'A geographic expedition lost radio contact across Saryarka and Tian Shan. Solve topographic puzzles of Kazakhstan to guide the rescue chopper.',
+        rooms: [
+          {
+            id: 'room1',
+            nameRu: 'Базовый лагерь Сарыарки',
+            nameKz: 'Сарыарқа базалық лагері',
+            nameEn: 'Saryarka Base Camp',
+            goalRu: 'Цель: определите координаты столицы и настройте спутниковый навигатор',
+            door: { reqKey: 'camp_compass', reqPuzzles: 2, lockedMsg: 'Палатка снаряжения заперта на кодовый карабин!' },
+            items: [
+              {
+                id: 'kazakhstan_map_table',
+                nameRu: 'Карта Республики Казахстан',
+                nameKz: 'Қазақстан Республикасының картасы',
+                nameEn: 'Map of Kazakhstan',
+                icon: '🗺️',
+                x: 25, y: 42,
+                solved: false,
+                puzzle: {
+                  type: 'matching_pairs',
+                  promptRu: 'Сопоставьте вновь образованные в 2022 году области Казахстана с их административными центрами:',
+                  pairs: {
+                    'Абайская область': 'Семей',
+                    'Жетысуская область': 'Талдықорған',
+                    'Улытауская область': 'Жезқазған',
+                    'Алматинская область': 'Қонаев'
+                  },
+                  hintRu: 'Абайская — Семей; Жетысуская — Талдыкорган; Улытауская — Жезказган; Алматинская — Конаев.',
+                  reward: { id: 'camp_compass', nameRu: 'Горный компас', icon: '🧭', descRu: 'Магнитный геологический компас' }
+                }
+              },
+              {
+                id: 'expedition_chest',
+                nameRu: 'Походный рундук',
+                nameKz: 'Жорық сандығы',
+                nameEn: 'Field Chest',
+                icon: '🧰',
+                x: 56, y: 54,
+                solved: false,
+                puzzle: {
+                  type: 'keypad_code',
+                  promptRu: 'Сколько всего областей насчитывается в современном административном делении Казахстана? Введите число 17:',
+                  correct: '17',
+                  hintRu: 'В Казахстане 17 областей и 3 города республиканского значения.',
+                  reward: { id: 'satellite_phone', nameRu: 'Спутниковый телефон', icon: '📞', descRu: 'Радиостанция дальней связи' }
+                }
+              },
+              {
+                id: 'tent_backpack',
+                nameRu: 'Рюкзак топографа',
+                nameKz: 'Топограф рюкзагы',
+                nameEn: 'Surveyor Backpack',
+                icon: '🎒',
+                x: 80, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'Как называется столица Республики Казахстан, расположенная на реке Есиль (Ишим)?',
+                  correct: 'Астана',
+                  hintRu: 'Столица — Астана.',
+                  reward: { id: 'topo_scale', nameRu: 'Топографическая шкала', icon: '📏', descRu: 'Линейка для расчета масштаба' }
+                }
+              }
+            ]
+          },
+          {
+            id: 'room2',
+            nameRu: 'Высокогорная метеостанция',
+            nameKz: 'Биік таулы метеостанция',
+            nameEn: 'Alpine Weather Station',
+            goalRu: 'Цель: рассчитайте высоту пика Хан-Тенгри и запустите аварийный радиомаяк',
+            door: { reqKey: 'beacon_key', reqPuzzles: 2, lockedMsg: 'Выход на перевал заперт штормовой задвижкой!' },
+            items: [
+              {
+                id: 'altimeter_panel',
+                nameRu: 'Высотомер Тянь-Шаня',
+                nameKz: 'Тянь-Шань биіктік өлшегіші',
+                nameEn: 'Tian Shan Altimeter',
+                icon: '⛰️',
+                x: 26, y: 44,
+                solved: false,
+                puzzle: {
+                  type: 'math_problem',
+                  promptRu: 'Высота пика Хан-Тенгри — 6995 м, а горы Белуха на Алтае — 4506 м. На сколько метров Хан-Тенгри выше Белухи? (6995 − 4506 = ?):',
+                  correct: '2489',
+                  hintRu: '6995 - 4506 = 2489 м.',
+                  reward: { id: 'flare_gun', nameRu: 'Ракетница SOS', icon: '🔦', descRu: 'Сигнальная пиротехническая ракета' }
+                }
+              },
+              {
+                id: 'karagiye_depression',
+                nameRu: 'Сейсмический журнал',
+                nameKz: 'Сейсмикалық журнал',
+                nameEn: 'Seismic Log',
+                icon: '📑',
+                x: 58, y: 55,
+                solved: false,
+                puzzle: {
+                  type: 'keypad_code',
+                  promptRu: 'Какова глубина впадины Карагие в Мангистауской области ниже уровня мирового океана в метрах? Введите число 132:',
+                  correct: '132',
+                  hintRu: 'Впадина Карагие имеет глубину -132 метра.',
+                  reward: { id: 'beacon_key', nameRu: 'Ключ от радиомаяка', icon: '🔑', descRu: 'Ключ от антенны передатчика' }
+                }
+              },
+              {
+                id: 'balkhash_analyzer',
+                nameRu: 'Проба вод Балхаша',
+                nameKz: 'Балқаш суының сынамасы',
+                nameEn: 'Lake Balkhash Sample',
+                icon: '🧪',
+                x: 82, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'Какая часть уникального озера Балхаш является пресной — западная или восточная?',
+                  correct: 'Западная',
+                  hintRu: 'Западная часть пресная (в нее впадает река Или), а восточная — солоноватая.',
+                  reward: { id: 'radio_battery', nameRu: 'Литиевый аккумулятор', icon: '🔋', descRu: 'Питание для радиостанции' }
+                }
+              }
+            ]
+          },
+          {
+            id: 'room3',
+            nameRu: 'Ущелье древних петроглифов',
+            nameKz: 'Ежелгі петроглифтер шатқалы',
+            nameEn: 'Petroglyphs Gorge',
+            goalRu: 'Цель: соберите маршрут реки Сырдарья и зажгите сигнальный костер вертолету',
+            door: { reqKey: 'rescue_whistle', reqPuzzles: 2, lockedMsg: 'Сигнал эвакуации не подтвержден вертолетом МЧС!' },
+            items: [
+              {
+                id: 'petroglyph_stone',
+                nameRu: 'Каменная стела Тамгалы',
+                nameKz: 'Таңбалы тас стеласы',
+                nameEn: 'Tanbaly Petroglyph Stone',
+                icon: '🪨',
+                x: 28, y: 45,
+                solved: false,
+                puzzle: {
+                  type: 'ordering_sequence',
+                  promptRu: 'Расположите географические объекты вдоль бассейна реки Сырдарья от истоков к устью:',
+                  initialList: ['Северное Аральское море', 'Горы Тянь-Шань', 'Город Туркестан', 'Город Кызылорда'],
+                  correct: ['Горы Тянь-Шань', 'Город Туркестан', 'Город Кызылорда', 'Северное Аральское море'],
+                  hintRu: 'Тянь-Шань ➔ Туркестан ➔ Кызылорда ➔ Аральское море.',
+                  reward: { id: 'rescue_whistle', nameRu: 'Ультразвуковой свисток', icon: '📢', descRu: 'Сигнальное устройство для вертолета' }
+                }
+              },
+              {
+                id: 'rescue_beacon_radio',
+                nameRu: 'Аварийный спутниковый маяк',
+                nameKz: 'Апаттық спутниктік маяк',
+                nameEn: 'Emergency Satellite Beacon',
+                icon: '📡',
+                x: 58, y: 52,
+                solved: false,
+                puzzle: {
+                  type: 'text_input',
+                  promptRu: 'С какого знаменитого космодрома в Кызылординской области был запущен первый искусственный спутник Земли?',
+                  correct: 'Байконур',
+                  hintRu: 'Космодром: Байконур (Байқоңыр).',
+                  reward: { id: 'gps_fix', nameRu: 'Точные координаты GPS', icon: '🛰️', descRu: 'Координаты спасательного квадрата' }
+                }
+              },
+              {
+                id: 'signal_helipad',
+                nameRu: 'Ветроуказатель вертолетной площадки',
+                nameKz: 'Тікұшақ алаңының желбағары',
+                nameEn: 'Helipad Windsock',
+                icon: '🚁',
+                x: 82, y: 40,
+                solved: false,
+                puzzle: {
+                  type: 'keypad_code',
+                  promptRu: 'Международный номер экстренной службы спасения в Казахстане — 112. Введите 112:',
+                  correct: '112',
+                  hintRu: 'Служба спасения: 112.',
+                  reward: { id: 'chopper_call', nameRu: 'Зеленый сигнальный огонь', icon: '🟢', descRu: 'Посадочный маркер вертолета' }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+
+    // ==========================================================================
+    // GAME APPLICATION ENGINE CORE
+    // ==========================================================================
+    const App = {
+      currentLang: 'ru',
+      currentView: 'lobby',
+      difficulty: 'medium',
+      selectedSubject: 'all',
+      scenarios: [],
+      customScenarios: [],
+
+      // Active Play State
+      currentScenario: null,
+      currentRoomIndex: 0,
+      inventory: [],
+      equippedItem: null,
+      score: 0,
+      hintsUsed: 0,
+      mistakes: 0,
+      timerSeconds: 600,
+      timerInitial: 600,
+      timerInterval: null,
+      isPaused: false,
+      activePuzzleItem: null,
+
+      // Matching puzzle temporary selection
+      selectedMatchLeft: null,
+      matchedPairsCount: 0,
+
+      // Ordering puzzle temporary state
+      currentOrderList: [],
+
+      init() {
+        AudioEngine.init();
+        this.scenarios = JSON.parse(JSON.stringify(DEFAULT_SCENARIOS));
+        this.loadState();
+        this.renderScenariosGrid();
+        this.renderCustomScenariosList();
+        this.applyLanguage();
+        this.checkResumeAvailability();
+      },
+
+      loadState() {
+        try {
+          const raw = localStorage.getItem('ustazlab_escape_room_v1');
+          if (raw) {
+            const data = JSON.parse(raw);
+            if (data.lang && ['ru', 'kz', 'en'].includes(data.lang)) this.currentLang = data.lang;
+            if (data.difficulty) this.difficulty = data.difficulty;
+            if (Array.isArray(data.customScenarios)) this.customScenarios = data.customScenarios;
+            if (data.savedGame && data.savedGame.scenarioId) {
+              this.savedGame = data.savedGame;
+            }
+          }
+        } catch(e) {}
+      },
+
+      saveState() {
+        try {
+          const payload = {
+            lang: this.currentLang,
+            difficulty: this.difficulty,
+            customScenarios: this.customScenarios,
+            savedGame: this.currentScenario ? {
+              scenarioId: this.currentScenario.id,
+              roomIndex: this.currentRoomIndex,
+              inventory: this.inventory,
+              score: this.score,
+              hintsUsed: this.hintsUsed,
+              mistakes: this.mistakes,
+              timerSeconds: this.timerSeconds,
+              scenarioData: this.currentScenario
+            } : null
+          };
+          localStorage.setItem('ustazlab_escape_room_v1', JSON.stringify(payload));
+        } catch(e) {}
+      },
+
+      checkResumeAvailability() {
+        const btn = document.getElementById('btnResumeAdventure');
+        if (btn && this.savedGame && this.savedGame.scenarioId) {
+          btn.style.display = 'inline-flex';
+        }
+      },
+
+      showView(viewName) {
+        this.currentView = viewName;
+        document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+        const target = document.getElementById('view-' + viewName);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('#mainNav .nav-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.view === viewName);
+        });
+
+        // HUD elements visibility
+        const isGame = (viewName === 'game');
+        document.getElementById('hudTimerBadge').style.display = isGame ? 'flex' : 'none';
+        document.getElementById('hudScoreBadge').style.display = isGame ? 'flex' : 'none';
+        document.getElementById('navGameBtn').style.display = (this.currentScenario && isGame) ? 'flex' : 'none';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      setLanguage(lang) {
+        this.currentLang = lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+        this.applyLanguage();
+        this.saveState();
+        this.showToast(lang === 'kz' ? 'Қазақ тілі қосылды' : (lang === 'en' ? 'English language activated' : 'Русский язык активирован'));
+      },
+
+      applyLanguage() {
+        const lang = this.currentLang;
+
+        // Nav
+        document.getElementById('navLobbyText').textContent = lang === 'kz' ? 'Квесттер' : (lang === 'en' ? 'Quests' : 'Квесты');
+        document.getElementById('navGameText').textContent = lang === 'kz' ? 'Бөлме' : (lang === 'en' ? 'Room' : 'Комната');
+        document.getElementById('navBuilderText').textContent = lang === 'kz' ? 'Құрастырушы' : (lang === 'en' ? 'Constructor' : 'Конструктор');
+
+        // Hero
+        document.getElementById('heroTitle').textContent = lang === 'kz' 
+          ? 'Интерактивті білім беру квесттері' 
+          : (lang === 'en' ? 'Interactive Educational Escape Quests' : 'Интерактивные образовательные квесты');
+        document.getElementById('heroSub').textContent = lang === 'kz'
+          ? 'Виртуалды бөлмелерді зерттеңіз, ғылыми жұмбақтарды шешіңіз, инвентарьды қолданып, шығу есігін ашыңыз!'
+          : (lang === 'en' ? 'Explore virtual rooms, solve scientific puzzles, use your inventory, and unlock the exit to complete your mission!' : 'Исследуйте виртуальные помещения, разгадывайте научные головоломки, находите скрытые подсказки и применяйте инвентарь!');
+        document.getElementById('btnStartAdventure').textContent = lang === 'kz' ? 'Оқиғаны бастау' : (lang === 'en' ? 'Start Adventure' : 'Начать приключение');
+        document.getElementById('btnResumeText').textContent = lang === 'kz' ? 'Ойынды жалғастыру' : (lang === 'en' ? 'Resume Game' : 'Продолжить игру');
+        document.getElementById('btnRulesText').textContent = lang === 'kz' ? 'Ойын ережелері' : (lang === 'en' ? 'Rules' : 'Правила игры');
+
+        // Game HUD
+        document.getElementById('lblInventoryTitle').textContent = lang === 'kz' ? '🎒 Инвентарь:' : (lang === 'en' ? '🎒 Inventory:' : '🎒 Инвентарь:');
+        document.getElementById('btnHintText').textContent = lang === 'kz' ? 'Көмек' : (lang === 'en' ? 'Hint' : 'Подсказка');
+        document.getElementById('btnPauseText').textContent = lang === 'kz' ? 'Үзіліс' : (lang === 'en' ? 'Pause' : 'Пауза');
+        document.getElementById('btnExitText').textContent = lang === 'kz' ? 'Мәзірге' : (lang === 'en' ? 'To Menu' : 'В меню');
+
+        // Victory
+        document.getElementById('victoryTitle').textContent = lang === 'kz' ? 'Миссия орындалды!' : (lang === 'en' ? 'Mission Accomplished!' : 'Миссия выполнена!');
+        document.getElementById('vLblScore').textContent = lang === 'kz' ? 'Қорытынды ұпайлар' : (lang === 'en' ? 'Final Score' : 'Итоговые баллы');
+        document.getElementById('vLblTime').textContent = lang === 'kz' ? 'Қашу уақыты' : (lang === 'en' ? 'Escape Time' : 'Время побега');
+        document.getElementById('vLblHints').textContent = lang === 'kz' ? 'Алынған көмектер' : (lang === 'en' ? 'Hints Used' : 'Подсказок взято');
+
+        this.renderScenariosGrid();
+        if (this.currentScenario && this.currentView === 'game') {
+          this.renderCurrentRoom();
+        }
+      },
+
+      toggleSound() {
+        AudioEngine.enabled = !AudioEngine.enabled;
+        document.getElementById('soundIcon').textContent = AudioEngine.enabled ? '🔊' : '🔇';
+        this.showToast(AudioEngine.enabled ? 'Звук включен' : 'Звук выключен');
+      },
+
+      toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      },
+
+      showToast(msg, type = 'success') {
+        const toast = document.getElementById('toastBox');
+        document.getElementById('toastIcon').textContent = type === 'error' ? '❌' : '✅';
+        document.getElementById('toastMsg').textContent = msg;
+        toast.className = 'toast-box ' + (type === 'error' ? 'toast-error' : 'toast-success') + ' show';
+        setTimeout(() => toast.classList.remove('show'), 2600);
+      },
+
+      showRulesModal() {
+        AudioEngine.playClick();
+        document.getElementById('rulesModalOverlay').classList.add('active');
+      },
+
+      setDifficulty(diff) {
+        this.difficulty = diff;
+        this.saveState();
+      },
+
+      filterScenarios(subject) {
+        this.selectedSubject = subject;
+        document.querySelectorAll('#subjectFilterChips .filter-chip').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.subject === subject);
+        });
+        this.renderScenariosGrid();
+      },
+
+      renderScenariosGrid() {
+        const container = document.getElementById('scenariosGridContainer');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const allScenarios = [...this.scenarios, ...this.customScenarios];
+        const filtered = (this.selectedSubject === 'all') 
+          ? allScenarios 
+          : allScenarios.filter(s => s.subject === this.selectedSubject);
+
+        filtered.forEach(sc => {
+          const card = document.createElement('div');
+          card.className = 'scenario-card';
+          const title = this.currentLang === 'kz' ? sc.titleKz : (this.currentLang === 'en' ? sc.titleEn : sc.titleRu);
+          const desc = this.currentLang === 'kz' ? sc.descKz : (this.currentLang === 'en' ? sc.descEn : sc.descRu);
+
+          card.innerHTML = `
+            <div class="sc-header">
+              <div class="sc-icon">${sc.icon || '🚪'}</div>
+              <span class="sc-subject-badge">${sc.subject || 'Квест'}</span>
+            </div>
+            <h3 class="sc-title">${title}</h3>
+            <p class="sc-desc">${desc}</p>
+            <div class="sc-meta">
+              <span>🏠 ${sc.rooms.length} ${this.currentLang === 'kz' ? 'бөлме' : 'комнаты'}</span>
+              <span>⏱️ ${this.difficulty === 'easy' ? '15' : (this.difficulty === 'hard' ? '7' : '10')} мин</span>
+            </div>
+            <button class="btn btn-primary" onclick="App.startScenario('${sc.id}')">
+              🚀 ${this.currentLang === 'kz' ? 'Ойнау' : (this.currentLang === 'en' ? 'Play' : 'Играть')}
+            </button>
+          `;
+          container.appendChild(card);
+        });
+      },
+
+      startDefaultScenario() {
+        this.startScenario('time_lab');
+      },
+
+      startScenario(scenarioId) {
+        AudioEngine.playClick();
+        const sc = [...this.scenarios, ...this.customScenarios].find(s => s.id === scenarioId);
+        if (!sc) return;
+
+        this.currentScenario = JSON.parse(JSON.stringify(sc));
+        this.currentRoomIndex = 0;
+        this.inventory = [];
+        this.equippedItem = null;
+        this.score = 0;
+        this.hintsUsed = 0;
+        this.mistakes = 0;
+
+        // Difficulty timers
+        const timeMap = { easy: 900, medium: 600, hard: 420 };
+        this.timerSeconds = timeMap[this.difficulty] || 600;
+        this.timerInitial = this.timerSeconds;
+        this.startTimer();
+
+        this.showView('game');
+        this.renderCurrentRoom();
+        this.renderInventory();
+        this.saveState();
+        this.showToast('Квест начат! Исследуйте комнату');
+      },
+
+      resumeAdventure() {
+        if (!this.savedGame || !this.savedGame.scenarioData) return;
+        this.currentScenario = this.savedGame.scenarioData;
+        this.currentRoomIndex = this.savedGame.roomIndex || 0;
+        this.inventory = this.savedGame.inventory || [];
+        this.score = this.savedGame.score || 0;
+        this.hintsUsed = this.savedGame.hintsUsed || 0;
+        this.mistakes = this.savedGame.mistakes || 0;
+        this.timerSeconds = this.savedGame.timerSeconds || 600;
+
+        this.startTimer();
+        this.showView('game');
+        this.renderCurrentRoom();
+        this.renderInventory();
+        this.showToast('Игра успешно продолжена!');
+      },
+
+      startTimer() {
+        clearInterval(this.timerInterval);
+        this.isPaused = false;
+        this.updateTimerDisplay();
+
+        this.timerInterval = setInterval(() => {
+          if (!this.isPaused) {
+            this.timerSeconds--;
+            this.updateTimerDisplay();
+            if (this.timerSeconds <= 0) {
+              clearInterval(this.timerInterval);
+              AudioEngine.playError();
+              this.showToast('Время истекло! Попробуйте снова', 'error');
+              setTimeout(() => this.showView('lobby'), 2000);
+            }
+          }
+        }, 1000);
+      },
+
+      togglePause() {
+        this.isPaused = !this.isPaused;
+        this.showToast(this.isPaused ? 'Игра на паузе ⏸️' : 'Игра возобновлена ▶️');
+      },
+
+      updateTimerDisplay() {
+        const m = Math.floor(Math.max(0, this.timerSeconds) / 60);
+        const s = Math.max(0, this.timerSeconds) % 60;
+        const str = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+
+        const hudTimer = document.getElementById('hudTimerVal');
+        const gameTimer = document.getElementById('gameTimerBadge');
+        if (hudTimer) hudTimer.textContent = str;
+        if (gameTimer) gameTimer.textContent = str;
+
+        const hudScore = document.getElementById('hudScoreVal');
+        const gameScore = document.getElementById('gameScoreBadge');
+        if (hudScore) hudScore.textContent = this.score;
+        if (gameScore) gameScore.textContent = this.score;
+      },
+
+      renderCurrentRoom() {
+        const sc = this.currentScenario;
+        if (!sc || !sc.rooms[this.currentRoomIndex]) return;
+
+        const room = sc.rooms[this.currentRoomIndex];
+        const roomName = this.currentLang === 'kz' ? room.nameKz : (this.currentLang === 'en' ? room.nameEn : room.nameRu);
+        const roomGoal = this.currentLang === 'kz' ? room.goalKz : (this.currentLang === 'en' ? room.goalEn : room.goalRu);
+
+        document.getElementById('currentGameRoomName').textContent = roomName + ' (' + (this.currentRoomIndex + 1) + '/' + sc.rooms.length + ')';
+        document.getElementById('currentGameGoal').textContent = roomGoal || 'Исследуйте комнату и найдите ключ';
+
+        // Puzzles solved count
+        const solvedCount = room.items.filter(i => i.solved).length;
+        document.getElementById('gamePuzzlesSolvedBadge').textContent = solvedCount + ' / ' + room.items.length;
+
+        // Render items on canvas
+        const container = document.getElementById('roomItemsContainer');
+        container.innerHTML = '';
+
+        room.items.forEach(item => {
+          const prop = document.createElement('div');
+          prop.className = 'room-item-prop' + (item.solved ? ' solved' : '');
+          prop.style.left = item.x + '%';
+          prop.style.top = item.y + '%';
+          const itemName = this.currentLang === 'kz' ? (item.nameKz || item.nameRu) : item.nameRu;
+
+          prop.innerHTML = `
+            <div class="inspect-pulse"></div>
+            <div class="prop-icon">${item.icon || '📦'}</div>
+            <div class="prop-label">${itemName}</div>
+          `;
+          prop.onclick = () => this.inspectRoomItem(item);
+          container.appendChild(prop);
+        });
+
+        // Update Door state
+        this.updateDoorVisualState();
+      },
+
+      updateDoorVisualState() {
+        const room = this.currentScenario.rooms[this.currentRoomIndex];
+        const door = room.door;
+        const doorEl = document.getElementById('roomExitDoor');
+        const iconEl = document.getElementById('doorLockIcon');
+        const labelEl = document.getElementById('doorStatusLabel');
+
+        const hasRequiredKey = door.reqKey ? this.inventory.some(i => i.id === door.reqKey) : true;
+        const solvedCount = room.items.filter(i => i.solved).length;
+        const meetsSolvedThreshold = door.reqPuzzles ? (solvedCount >= door.reqPuzzles) : true;
+
+        const isUnlocked = hasRequiredKey && meetsSolvedThreshold;
+
+        if (isUnlocked) {
+          doorEl.style.borderColor = '#10B981';
+          doorEl.style.boxShadow = '0 0 25px rgba(16, 185, 129, 0.6)';
+          iconEl.textContent = '🔓';
+          labelEl.textContent = this.currentLang === 'kz' ? 'АШЫҚ' : 'ОТКРЫТО';
+          labelEl.style.color = '#6EE7B7';
+        } else {
+          doorEl.style.borderColor = '#6300CA';
+          doorEl.style.boxShadow = '0 0 20px rgba(99, 0, 202, 0.4)';
+          iconEl.textContent = '🔒';
+          labelEl.textContent = this.currentLang === 'kz' ? 'ЖАБЫҚ' : 'ВЫХОД';
+          labelEl.style.color = '#D8B4FE';
+        }
+      },
+
+      inspectRoomItem(item) {
+        AudioEngine.playInspect();
+        this.activePuzzleItem = item;
+
+        // Check if item requires another item first
+        if (item.reqItem && !item.solved) {
+          const hasReq = this.inventory.some(i => i.id === item.reqItem);
+          const isEquipped = (this.equippedItem && this.equippedItem.id === item.reqItem);
+
+          if (!hasReq) {
+            AudioEngine.playError();
+            this.showToast('Этот предмет заперт! Найдите подходящий ключ или инструмент.', 'error');
+            return;
+          }
+          if (!isEquipped) {
+            this.showToast('Возьмите нужный предмет в руки (кликните по нему в инвентаре снизу)!');
+            return;
+          }
+        }
+
+        // Open puzzle modal
+        this.openPuzzleModal(item);
+      },
+
+      openPuzzleModal(item) {
+        const modal = document.getElementById('puzzleModalOverlay');
+        const titleEl = document.getElementById('modalItemTitle');
+        const iconEl = document.getElementById('modalItemIcon');
+        const promptEl = document.getElementById('modalPromptText');
+        const areaEl = document.getElementById('modalInteractiveArea');
+        const fbEl = document.getElementById('modalFeedbackBanner');
+
+        iconEl.textContent = item.icon || '🔍';
+        titleEl.textContent = this.currentLang === 'kz' ? (item.nameKz || item.nameRu) : item.nameRu;
+        fbEl.style.display = 'none';
+
+        if (item.solved) {
+          promptEl.textContent = '✅ Этот объект уже исследован и решен! Награда находится в вашем инвентаре.';
+          areaEl.innerHTML = '';
+          modal.classList.add('active');
+          return;
+        }
+
+        const p = item.puzzle;
+        promptEl.textContent = p.promptRu;
+        areaEl.innerHTML = '';
+
+        // Render specific puzzle interactive mechanic
+        switch(p.type) {
+          case 'keypad_code':
+            this.renderKeypadCodePuzzle(areaEl, p);
+            break;
+          case 'math_problem':
+          case 'text_input':
+            this.renderTextInputPuzzle(areaEl, p);
+            break;
+          case 'logic_sequence':
+            this.renderLogicSequencePuzzle(areaEl, p);
+            break;
+          case 'matching_pairs':
+            this.renderMatchingPairsPuzzle(areaEl, p);
+            break;
+          case 'ordering_sequence':
+            this.renderOrderingSequencePuzzle(areaEl, p);
+            break;
+          case 'caesar_cipher':
+            this.renderCaesarCipherPuzzle(areaEl, p);
+            break;
+          case 'slider_experiment':
+            this.renderSliderExperimentPuzzle(areaEl, p);
+            break;
+          case 'item_hunt':
+            this.renderItemHuntPuzzle(areaEl, p);
+            break;
+          case 'inventory_lock':
+            this.renderInventoryLockPuzzle(areaEl, p);
+            break;
+          default:
+            this.renderTextInputPuzzle(areaEl, p);
+        }
+
+        modal.classList.add('active');
+      },
+
+      closePuzzleModal() {
+        document.getElementById('puzzleModalOverlay').classList.remove('active');
+        this.activePuzzleItem = null;
+      },
+
+      requestModalHint() {
+        if (!this.activePuzzleItem || !this.activePuzzleItem.puzzle) return;
+        const p = this.activePuzzleItem.puzzle;
+        this.hintsUsed++;
+        this.score = Math.max(0, this.score - 50);
+        this.updateTimerDisplay();
+
+        const fbEl = document.getElementById('modalFeedbackBanner');
+        fbEl.style.display = 'block';
+        fbEl.style.background = 'rgba(251, 191, 36, 0.2)';
+        fbEl.style.border = '1px solid #FBBF24';
+        fbEl.style.color = '#FDE68A';
+        fbEl.textContent = '💡 ' + (p.hintRu || 'Внимательно изучите условие задания.');
+        AudioEngine.playClick();
+      },
+
+      // --- PUZZLE RENDERERS & HANDLERS ---
+
+      renderKeypadCodePuzzle(container, puzzle) {
+        let currentCode = '';
+        const wrap = document.createElement('div');
+        wrap.className = 'keypad-container';
+
+        const screen = document.createElement('div');
+        screen.className = 'keypad-screen';
+        screen.textContent = '____';
+
+        const grid = document.createElement('div');
+        grid.className = 'keypad-grid';
+
+        const buttons = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'OK'];
+        buttons.forEach(char => {
+          const b = document.createElement('button');
+          b.className = 'keypad-btn';
+          b.textContent = char;
+          b.onclick = () => {
+            AudioEngine.playClick();
+            if (char === 'C') {
+              currentCode = '';
+              screen.textContent = '____';
+            } else if (char === 'OK') {
+              this.verifyPuzzleAnswer(currentCode.trim(), puzzle.correct);
+            } else {
+              if (currentCode.length < 6) {
+                currentCode += char;
+                screen.textContent = currentCode;
+              }
+            }
+          };
+          grid.appendChild(b);
+        });
+
+        wrap.appendChild(screen);
+        wrap.appendChild(grid);
+        container.appendChild(wrap);
+      },
+
+      renderTextInputPuzzle(container, puzzle) {
+        const wrap = document.createElement('div');
+        wrap.style.display = 'flex';
+        wrap.style.gap = '8px';
+        wrap.style.marginTop = '10px';
+
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = 'form-control';
+        inp.placeholder = 'Введите ваш ответ...';
+        inp.id = 'modalTextInput';
+        inp.onkeydown = (e) => {
+          if (e.key === 'Enter') this.verifyPuzzleAnswer(inp.value.trim(), puzzle.correct);
+        };
+
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-primary';
+        btn.textContent = 'Проверить';
+        btn.onclick = () => this.verifyPuzzleAnswer(inp.value.trim(), puzzle.correct);
+
+        wrap.appendChild(inp);
+        wrap.appendChild(btn);
+        container.appendChild(wrap);
+        setTimeout(() => inp.focus(), 150);
+      },
+
+      renderLogicSequencePuzzle(container, puzzle) {
+        this.renderTextInputPuzzle(container, puzzle);
+      },
+
+      renderMatchingPairsPuzzle(container, puzzle) {
+        const pairs = puzzle.pairs;
+        const leftKeys = Object.keys(pairs).sort(() => Math.random() - 0.5);
+        const rightVals = Object.values(pairs).sort(() => Math.random() - 0.5);
+
+        this.selectedMatchLeft = null;
+        this.matchedPairsCount = 0;
+        const totalPairs = Object.keys(pairs).length;
+
+        const grid = document.createElement('div');
+        grid.className = 'matching-grid';
+
+        const colLeft = document.createElement('div');
+        colLeft.className = 'match-col';
+        leftKeys.forEach(k => {
+          const chip = document.createElement('div');
+          chip.className = 'match-chip';
+          chip.textContent = k;
+          chip.dataset.key = k;
+          chip.onclick = () => {
+            if (chip.classList.contains('matched')) return;
+            AudioEngine.playClick();
+            colLeft.querySelectorAll('.match-chip').forEach(c => c.classList.remove('selected'));
+            chip.classList.add('selected');
+            this.selectedMatchLeft = k;
+          };
+          colLeft.appendChild(chip);
+        });
+
+        const colRight = document.createElement('div');
+        colRight.className = 'match-col';
+        rightVals.forEach(v => {
+          const chip = document.createElement('div');
+          chip.className = 'match-chip';
+          chip.textContent = v;
+          chip.onclick = () => {
+            if (chip.classList.contains('matched')) return;
+            if (!this.selectedMatchLeft) {
+              this.showToast('Сначала выберите элемент из левой колонки!');
+              return;
+            }
+            // Check match
+            if (pairs[this.selectedMatchLeft] === v) {
+              AudioEngine.playSuccess();
+              chip.classList.add('matched');
+              const leftChip = colLeft.querySelector('[data-key="' + this.selectedMatchLeft + '"]');
+              if (leftChip) {
+                leftChip.classList.remove('selected');
+                leftChip.classList.add('matched');
+              }
+              this.matchedPairsCount++;
+              this.selectedMatchLeft = null;
+
+              if (this.matchedPairsCount >= totalPairs) {
+                setTimeout(() => this.onPuzzleSolved(puzzle), 400);
+              }
+            } else {
+              AudioEngine.playError();
+              this.mistakes++;
+              this.score = Math.max(0, this.score - 15);
+              this.updateTimerDisplay();
+              chip.style.borderColor = '#EF4444';
+              setTimeout(() => { chip.style.borderColor = ''; }, 600);
+            }
+          };
+          colRight.appendChild(chip);
+        });
+
+        grid.appendChild(colLeft);
+        grid.appendChild(colRight);
+        container.appendChild(grid);
+      },
+
+      renderOrderingSequencePuzzle(container, puzzle) {
+        this.currentOrderList = [...puzzle.initialList];
+        const listContainer = document.createElement('div');
+        listContainer.className = 'ordering-list';
+
+        const renderItems = () => {
+          listContainer.innerHTML = '';
+          this.currentOrderList.forEach((item, idx) => {
+            const row = document.createElement('div');
+            row.className = 'order-item-row';
+            row.innerHTML = `
+              <span><strong>${idx + 1}.</strong> ${item}</span>
+              <div class="order-btn-group">
+                <button class="btn btn-outline btn-sm" ${idx === 0 ? 'disabled' : ''}>▲</button>
+                <button class="btn btn-outline btn-sm" ${idx === this.currentOrderList.length - 1 ? 'disabled' : ''}>▼</button>
+              </div>
+            `;
+            row.querySelectorAll('button')[0].onclick = () => {
+              if (idx > 0) {
+                const temp = this.currentOrderList[idx - 1];
+                this.currentOrderList[idx - 1] = this.currentOrderList[idx];
+                this.currentOrderList[idx] = temp;
+                AudioEngine.playClick();
+                renderItems();
+              }
+            };
+            row.querySelectorAll('button')[1].onclick = () => {
+              if (idx < this.currentOrderList.length - 1) {
+                const temp = this.currentOrderList[idx + 1];
+                this.currentOrderList[idx + 1] = this.currentOrderList[idx];
+                this.currentOrderList[idx] = temp;
+                AudioEngine.playClick();
+                renderItems();
+              }
+            };
+            listContainer.appendChild(row);
+          });
+        };
+
+        renderItems();
+        container.appendChild(listContainer);
+
+        const confirmBtn = document.createElement('button');
+        confirmBtn.className = 'btn btn-primary';
+        confirmBtn.style.marginTop = '12px';
+        confirmBtn.textContent = 'Подтвердить порядок';
+        confirmBtn.onclick = () => {
+          const isCorrect = this.currentOrderList.every((v, i) => v === puzzle.correct[i]);
+          if (isCorrect) {
+            this.onPuzzleSolved(puzzle);
+          } else {
+            this.onPuzzleFailed();
+          }
+        };
+        container.appendChild(confirmBtn);
+      },
+
+      renderCaesarCipherPuzzle(container, puzzle) {
+        const box = document.createElement('div');
+        box.className = 'caesar-box';
+
+        const encodedView = document.createElement('div');
+        encodedView.className = 'caesar-wheels';
+        encodedView.innerHTML = '<span>Зашифрованное послание:</span> <strong style="color:#FBBF24; font-size:18px;">' + (puzzle.cipherText || puzzle.correct) + '</strong>';
+
+        const shiftInfo = document.createElement('div');
+        shiftInfo.style.fontSize = '12.5px';
+        shiftInfo.style.color = 'var(--text-muted)';
+        shiftInfo.textContent = 'Сдвиг шифра Цезаря: +' + (puzzle.shift || 1);
+
+        box.appendChild(encodedView);
+        box.appendChild(shiftInfo);
+        container.appendChild(box);
+
+        this.renderTextInputPuzzle(container, puzzle);
+      },
+
+      renderSliderExperimentPuzzle(container, puzzle) {
+        const grid = document.createElement('div');
+        grid.className = 'slider-grid';
+
+        const sliderValues = {};
+        puzzle.sliders.forEach(s => {
+          sliderValues[s.id] = s.val;
+          const row = document.createElement('div');
+          row.className = 'slider-row';
+
+          const labels = document.createElement('div');
+          labels.className = 'slider-labels';
+          labels.innerHTML = '<span>' + s.label + '</span><span id="sliderVal_' + s.id + '" style="color:#38BDF8;">' + s.val + '</span>';
+
+          const slider = document.createElement('input');
+          slider.type = 'range';
+          slider.min = s.min;
+          slider.max = s.max;
+          slider.value = s.val;
+          slider.style.width = '100%';
+          slider.oninput = (e) => {
+            sliderValues[s.id] = parseInt(e.target.value);
+            document.getElementById('sliderVal_' + s.id).textContent = e.target.value;
+          };
+
+          row.appendChild(labels);
+          row.appendChild(slider);
+          grid.appendChild(row);
+        });
+
+        container.appendChild(grid);
+
+        const checkBtn = document.createElement('button');
+        checkBtn.className = 'btn btn-primary';
+        checkBtn.style.marginTop = '12px';
+        checkBtn.textContent = 'Активировать параметры';
+        checkBtn.onclick = () => {
+          const isAllTarget = puzzle.sliders.every(s => Math.abs(sliderValues[s.id] - s.target) <= 2);
+          if (isAllTarget) {
+            this.onPuzzleSolved(puzzle);
+          } else {
+            this.onPuzzleFailed();
+          }
+        };
+        container.appendChild(checkBtn);
+      },
+
+      renderItemHuntPuzzle(container, puzzle) {
+        const box = document.createElement('div');
+        box.style.background = 'var(--bg-surface)';
+        box.style.borderRadius = 'var(--radius-md)';
+        box.style.padding = '24px';
+        box.style.textAlign = 'center';
+
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-primary';
+        btn.textContent = '🔍 Найти спрятанную вещь';
+        btn.onclick = () => {
+          AudioEngine.playSuccess();
+          this.onPuzzleSolved(puzzle);
+        };
+
+        box.appendChild(btn);
+        container.appendChild(box);
+      },
+
+      renderInventoryLockPuzzle(container, puzzle) {
+        const box = document.createElement('div');
+        box.style.background = 'var(--bg-surface)';
+        box.style.borderRadius = 'var(--radius-md)';
+        box.style.padding = '20px';
+        box.style.textAlign = 'center';
+
+        const label = document.createElement('div');
+        label.style.marginBottom = '14px';
+        label.innerHTML = 'Экипирован предмет: <strong>' + (this.equippedItem ? this.equippedItem.nameRu : 'Ничего не выбрано') + '</strong>';
+
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-primary';
+        btn.textContent = '🗝️ Применить предмет';
+        btn.onclick = () => {
+          if (this.equippedItem && this.equippedItem.id === puzzle.correct) {
+            this.onPuzzleSolved(puzzle);
+          } else {
+            AudioEngine.playError();
+            this.showToast('Этот предмет не подходит к замку!', 'error');
+          }
+        };
+
+        box.appendChild(label);
+        box.appendChild(btn);
+        container.appendChild(box);
+      },
+
+      verifyPuzzleAnswer(userAns, correctAns) {
+        const cleanUser = String(userAns).trim().toLowerCase();
+        const cleanCorrect = String(correctAns).trim().toLowerCase();
+
+        if (cleanUser === cleanCorrect) {
+          this.onPuzzleSolved(this.activePuzzleItem.puzzle);
+        } else {
+          this.onPuzzleFailed();
+        }
+      },
+
+      onPuzzleSolved(puzzle) {
+        AudioEngine.playSuccess();
+        this.activePuzzleItem.solved = true;
+        this.score += 100;
+        this.updateTimerDisplay();
+
+        const fb = document.getElementById('modalFeedbackBanner');
+        fb.style.display = 'block';
+        fb.style.background = 'rgba(16, 185, 129, 0.2)';
+        fb.style.border = '1px solid #10B981';
+        fb.style.color = '#6EE7B7';
+
+        let rewardText = '';
+        if (puzzle.reward && puzzle.reward.id) {
+          if (!this.inventory.some(i => i.id === puzzle.reward.id)) {
+            this.inventory.push(puzzle.reward);
+            this.renderInventory();
+            AudioEngine.playPickup();
+            rewardText = ' Получен предмет: ' + puzzle.reward.nameRu + '!';
+          }
+        }
+
+        fb.textContent = '🎉 Загадка успешно разгадана!' + rewardText;
+        this.saveState();
+
+        setTimeout(() => {
+          this.closePuzzleModal();
+          this.renderCurrentRoom();
+        }, 1400);
+      },
+
+      onPuzzleFailed() {
+        AudioEngine.playError();
+        this.mistakes++;
+        this.score = Math.max(0, this.score - 15);
+        this.updateTimerDisplay();
+
+        const fb = document.getElementById('modalFeedbackBanner');
+        fb.style.display = 'block';
+        fb.style.background = 'rgba(239, 68, 68, 0.2)';
+        fb.style.border = '1px solid #EF4444';
+        fb.style.color = '#FCA5A5';
+        fb.textContent = '❌ Неверный ответ. Попробуйте еще раз или возьмите подсказку.';
+      },
+
+      // --- INVENTORY SYSTEM ---
+
+      renderInventory() {
+        const container = document.getElementById('inventorySlotsRow');
+        if (!container) return;
+        container.innerHTML = '';
+
+        for (let i = 0; i < 6; i++) {
+          const slot = document.createElement('div');
+          slot.className = 'inventory-slot';
+
+          if (this.inventory[i]) {
+            const item = this.inventory[i];
+            slot.classList.add('filled');
+            if (this.equippedItem && this.equippedItem.id === item.id) {
+              slot.classList.add('active-selected');
+            }
+            slot.innerHTML = `
+              <span>${item.icon || '📦'}</span>
+              <div class="slot-item-tooltip">${item.nameRu}</div>
+            `;
+            slot.onclick = () => this.equipItem(item);
+          }
+          container.appendChild(slot);
+        }
+      },
+
+      equipItem(item) {
+        AudioEngine.playClick();
+        if (this.equippedItem && this.equippedItem.id === item.id) {
+          this.equippedItem = null;
+          this.showToast('Предмет убран в сумку');
+        } else {
+          this.equippedItem = item;
+          this.showToast('Экипировано: ' + item.nameRu);
+        }
+        this.renderInventory();
+      },
+
+      // --- ROOM EXIT & VICTORY ---
+
+      attemptExitDoor() {
+        const sc = this.currentScenario;
+        const room = sc.rooms[this.currentRoomIndex];
+        const door = room.door;
+
+        const hasRequiredKey = door.reqKey ? this.inventory.some(i => i.id === door.reqKey) : true;
+        const solvedCount = room.items.filter(i => i.solved).length;
+        const meetsSolvedThreshold = door.reqPuzzles ? (solvedCount >= door.reqPuzzles) : true;
+
+        if (!hasRequiredKey || !meetsSolvedThreshold) {
+          AudioEngine.playError();
+          this.showToast(door.lockedMsg || 'Дверь заперта! Решите загадки комнаты.', 'error');
+          return;
+        }
+
+        // Room is clear!
+        AudioEngine.playDoorOpen();
+        this.currentRoomIndex++;
+
+        if (this.currentRoomIndex >= sc.rooms.length) {
+          // VICTORY!
+          this.triggerVictory();
+        } else {
+          this.showToast('Дверь открыта! Переход в следующую комнату ➔');
+          this.renderCurrentRoom();
+          this.saveState();
+        }
+      },
+
+      triggerVictory() {
+        clearInterval(this.timerInterval);
+        AudioEngine.playVictory();
+
+        // Calculate stars
+        const timeSpent = this.timerInitial - this.timerSeconds;
+        let stars = '⭐⭐⭐';
+        if (timeSpent > this.timerInitial * 0.7 || this.mistakes > 4) stars = '⭐⭐';
+        if (timeSpent > this.timerInitial * 0.9 || this.mistakes > 8) stars = '⭐';
+
+        document.getElementById('victoryStarsDisplay').textContent = stars;
+        document.getElementById('vStatScore').textContent = this.score;
+
+        const m = Math.floor(timeSpent / 60);
+        const s = timeSpent % 60;
+        document.getElementById('vStatTime').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+        document.getElementById('vStatHints').textContent = this.hintsUsed;
+
+        // Clear saved game
+        this.savedGame = null;
+        this.saveState();
+        this.checkResumeAvailability();
+
+        this.showView('victory');
+      },
+
+      replayCurrentScenario() {
+        if (this.currentScenario) {
+          this.startScenario(this.currentScenario.id);
+        } else {
+          this.showView('lobby');
+        }
+      },
+
+      requestHint() {
+        this.requestModalHint();
+      },
+
+      exitToLobby() {
+        clearInterval(this.timerInterval);
+        this.saveState();
+        this.checkResumeAvailability();
+        this.showView('lobby');
+      },
+
+      // --- VISUAL TEACHER CONSTRUCTOR ---
+
+      saveCustomScenario(e) {
+        e.preventDefault();
+        const title = document.getElementById('csTitle').value.trim();
+        const subject = document.getElementById('csSubject').value;
+        const desc = document.getElementById('csDesc').value.trim();
+        const roomName = document.getElementById('csRoomName').value.trim();
+        const roomGoal = document.getElementById('csRoomGoal').value.trim();
+
+        const item1Name = document.getElementById('csItem1Name').value.trim();
+        const item1Type = document.getElementById('csItem1Type').value;
+        const item1Prompt = document.getElementById('csItem1Prompt').value.trim();
+        const item1Correct = document.getElementById('csItem1Correct').value.trim();
+        const item1Reward = document.getElementById('csItem1Reward').value.trim();
+
+        const newScenario = {
+          id: 'custom_' + Date.now(),
+          subject: subject,
+          icon: '🛠️',
+          titleRu: title,
+          titleKz: title,
+          titleEn: title,
+          descRu: desc,
+          descKz: desc,
+          descEn: desc,
+          rooms: [
+            {
+              id: 'c_room1',
+              nameRu: roomName,
+              nameKz: roomName,
+              nameEn: roomName,
+              goalRu: roomGoal,
+              door: { reqKey: 'c_reward_1', reqPuzzles: 1, lockedMsg: 'Выход заперт! Найдите ключ.' },
+              items: [
+                {
+                  id: 'c_item1',
+                  nameRu: item1Name,
+                  nameKz: item1Name,
+                  nameEn: item1Name,
+                  icon: '🔐',
+                  x: 35, y: 50,
+                  solved: false,
+                  puzzle: {
+                    type: item1Type,
+                    promptRu: item1Prompt,
+                    correct: item1Correct,
+                    hintRu: 'Правильный ответ: ' + item1Correct,
+                    reward: { id: 'c_reward_1', nameRu: item1Reward, icon: '🗝️', descRu: 'Награда за решение загадки' }
+                  }
+                }
+              ]
+            }
+          ]
+        };
+
+        this.customScenarios.push(newScenario);
+        this.saveState();
+        this.renderScenariosGrid();
+        this.renderCustomScenariosList();
+        document.getElementById('customScenarioForm').reset();
+        this.showToast('Квест успешно создан и добавлен в каталог!');
+      },
+
+      deleteCustomScenario(id) {
+        this.customScenarios = this.customScenarios.filter(s => s.id !== id);
+        this.saveState();
+        this.renderScenariosGrid();
+        this.renderCustomScenariosList();
+        this.showToast('Квест удален');
+      },
+
+      renderCustomScenariosList() {
+        const container = document.getElementById('customScenariosListContainer');
+        const countSpan = document.getElementById('customScenariosCount');
+        if (!container || !countSpan) return;
+
+        countSpan.textContent = this.customScenarios.length;
+        if (this.customScenarios.length === 0) {
+          container.innerHTML = '<div style="color:var(--text-muted); font-size:13px; font-style:italic;">Пользовательских квестов пока нет. Создайте первый квест слева.</div>';
+          return;
+        }
+
+        container.innerHTML = '';
+        this.customScenarios.forEach(sc => {
+          const div = document.createElement('div');
+          div.style.background = 'var(--bg-surface)';
+          div.style.border = '1px solid var(--border-subtle)';
+          div.style.borderRadius = 'var(--radius-sm)';
+          div.style.padding = '12px 16px';
+          div.style.display = 'flex';
+          div.style.alignItems = 'center';
+          div.style.justifyContent = 'space-between';
+
+          div.innerHTML = `
+            <div>
+              <div style="font-weight:700; color:#fff;">${sc.titleRu}</div>
+              <div style="font-size:12px; color:var(--text-muted);">Предмет: ${sc.subject} | Комнат: ${sc.rooms.length}</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-outline btn-sm" onclick="App.startScenario('${sc.id}')">▶️ Запуск</button>
+              <button class="btn btn-outline btn-sm" style="color:#EF4444;" onclick="App.deleteCustomScenario('${sc.id}')">🗑️</button>
+            </div>
+          `;
+          container.appendChild(div);
+        });
+      },
+
+      exportScenariosJSON() {
+        const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(this.customScenarios, null, 2));
+        const a = document.createElement('a');
+        a.href = dataStr;
+        a.download = 'ustazlab_escape_room_custom.json';
+        a.click();
+        this.showToast('Пользовательские сценарии экспортированы в JSON!');
+      },
+
+      importScenariosJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const data = JSON.parse(e.target.result);
+            if (Array.isArray(data) && data.every(s => s.id && s.titleRu && Array.isArray(s.rooms))) {
+              this.customScenarios = data;
+              this.saveState();
+              this.renderScenariosGrid();
+              this.renderCustomScenariosList();
+              this.showToast('Импортировано ' + data.length + ' квестов из JSON!');
+            } else {
+              this.showToast('Некорректная структура файла сценария!', 'error');
+            }
+          } catch(err) {
+            this.showToast('Ошибка чтения JSON файла', 'error');
+          }
+        };
+        reader.readAsText(file);
+      }
+    };
+
+    // Initialize application on DOM ready
+    window.addEventListener('DOMContentLoaded', () => {
+      App.init();
+    });
+  </script>
+</body>
+</html>

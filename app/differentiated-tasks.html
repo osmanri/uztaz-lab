@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Генератор дифференцированных заданий — Для учителей | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивный генератор 3 уровней учебных заданий (Базовый A, Средний B, Продвинутый C) по одной учебной цели. Предметные шаблоны, критерии оценивания, печать карточек для начальной и средней школы.">
+  <meta name="keywords" content="дифференцированные задания генератор, разноуровневые задания школа, 3 уровня сложности задания, критерии оценивания дескрипторы, печать карточек для урока, ұстаз лаб задания">
+  <link rel="canonical" href="https://ustazlab.kz/app/differentiated-tasks.html">
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Генератор дифференцированных заданий (Уровни A, B, C)">
+  <meta property="og:description" content="Подготовка трёх уровней сложности заданий с подсказками, критериями и печатью для учителей.">
+  <meta property="og:url" content="https://ustazlab.kz/app/differentiated-tasks.html">
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-differentiated-tasks.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ҰСТАЗ ЛАБ DESIGN SYSTEM: LIGHT THEME DIFFERENTIATED TASKS
+       ========================================================================== */
+    :root {
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #B500C9 0%, #7500EE 62%, #2A17FF 100%);
+      --brand-accent: #EA580C;
+      --brand-accent-hover: #F97316;
+
+      --bg-body: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-highlight: #FAF5FF;
+
+      --border-color: #E2E8F0;
+      --border-accent: rgba(99, 0, 202, 0.25);
+      --border-active: #9C00AE;
+
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-brand: #6300CA;
+
+      --level-a-color: #10B981;
+      --level-a-bg: #ECFDF5;
+      --level-b-color: #0284C7;
+      --level-b-bg: #E0F2FE;
+      --level-c-color: #7C3AED;
+      --level-c-bg: #FAF5FF;
+
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-heading: 'Oswald', 'Inter', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-card: 0 4px 16px -2px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px -4px rgba(99, 0, 202, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ШАПКА ПРИЛОЖЕНИЯ */
+    .app-header {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      padding: 0.85rem 1.5rem;
+      box-shadow: 0 4px 20px rgba(99, 0, 202, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-logo-badge {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap h1 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-title-wrap p {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      font-weight: 400;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: var(--radius-full);
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .icon-header-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .icon-header-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    /* ОСНОВНОЙ КОНТЕЙНЕР */
+    .app-main {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 1.25rem auto;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ВЕРХНЯЯ ПАНЕЛЬ: ВЫБОР ЦЕЛИ И ПРЕДМЕТА */
+    .controls-panel-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .form-selectors-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .form-group-inline {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .form-group-inline label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .ui-select, .ui-input {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .ui-select:focus, .ui-input:focus {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.15);
+    }
+
+    .preset-pill-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-pill-btn:hover {
+      background: var(--bg-highlight);
+      color: var(--brand-purple);
+      border-color: var(--border-accent);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #E2E8F0;
+      color: var(--brand-purple);
+    }
+
+    .btn-action-main {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 3px 10px rgba(99, 0, 202, 0.2);
+      transition: all 0.2s;
+    }
+
+    .btn-action-main:hover {
+      background: var(--brand-gradient-hover);
+      transform: translateY(-1px);
+    }
+
+    /* БАННЕР ОБЩЕЙ УЧЕБНОЙ ЦЕЛИ */
+    .objective-banner-card {
+      background: linear-gradient(135deg, #FAF5FF 0%, #FFFFFF 100%);
+      border: 2px solid var(--border-accent);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .objective-text-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .objective-icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--brand-purple);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .objective-content-box {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #3B0764;
+    }
+
+    /* ТРЁХКОЛОНОЧНАЯ СЕТКА УРОВНЕЙ ЗАДАНИЙ (A, B, C) */
+    .tiered-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1024px) {
+      .tiered-cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
+      }
+      .tier-card {
+        min-width: 0;
+        padding: 1rem;
+      }
+      .header-container, .header-controls {
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+    }
+
+    /* КАРТОЧКА УРОВНЯ */
+    .tier-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      border: 2px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .tier-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* СТИЛИ ШАПКИ УРОВНЕЙ */
+    .tier-card.level-a {
+      border-color: var(--level-a-color);
+    }
+    .tier-card.level-b {
+      border-color: var(--level-b-color);
+    }
+    .tier-card.level-c {
+      border-color: var(--level-c-color);
+    }
+
+    .tier-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--bg-subtle);
+      padding-bottom: 0.75rem;
+    }
+
+    .level-badge {
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .level-badge.badge-a {
+      background: var(--level-a-bg);
+      color: #065F46;
+      border: 1px solid var(--level-a-color);
+    }
+    .level-badge.badge-b {
+      background: var(--level-b-bg);
+      color: #0C4A6E;
+      border: 1px solid var(--level-b-color);
+    }
+    .level-badge.badge-c {
+      background: var(--level-c-bg);
+      color: #4C1D95;
+      border: 1px solid var(--level-c-color);
+    }
+
+    .tier-prompt-area {
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      min-height: 85px;
+      padding: 0.65rem 0.85rem;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      outline: none;
+    }
+
+    .tier-prompt-area:focus {
+      background: #FFFFFF;
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.12);
+    }
+
+    /* БЛОК ПОДСКАЗКИ */
+    .tier-cue-box {
+      background: #FFFBEB;
+      border-left: 3.5px solid #F59E0B;
+      padding: 0.65rem 0.85rem;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      color: #92400E;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .tier-cue-box strong {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    /* ДЕСКРИПТОРЫ И КРИТЕРИИ */
+    .tier-rubric-box {
+      background: #F8FAFC;
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.85rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .tier-rubric-box strong {
+      color: var(--text-main);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    /* ОТВЕТ И КЛЮЧ */
+    .tier-key-box {
+      margin-top: auto;
+      background: #F1F5F9;
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    /* ФУТЕР (ЕДИНЫЙ СТАНДАРТ ҰСТАЗ ЛАБ) */
+    .app-footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-color);
+      padding: 1rem 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: var(--brand-purple);
+    }
+
+    /* РЕЖИМ ПЕЧАТИ */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+
+      .no-print,
+      .app-header,
+      .controls-panel-card,
+      .tier-key-box,
+      .app-footer {
+        display: none !important;
+      }
+
+      .app-main {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .tiered-cards-grid {
+        display: block !important;
+      }
+
+      .tier-card {
+        page-break-inside: avoid;
+        margin-bottom: 1.5rem !important;
+        box-shadow: none !important;
+        border: 1.5px solid #000000 !important;
+      }
+
+      .level-badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА ПРИЛОЖЕНИЯ -->
+  <header class="app-header no-print">
+    <div class="header-container">
+      <a href="/for-teachers/app" class="brand-section">
+        <div class="brand-logo-badge">
+          <i class="fas fa-layer-group"></i>
+        </div>
+        <div class="brand-title-wrap">
+          <h1 data-i18n="app_title">Генератор дифференцированных заданий</h1>
+          <p data-i18n="app_subtitle">Подготовка заданий уровней A, B, C с подсказками и дескрипторами</p>
+        </div>
+      </a>
+
+      <div class="header-controls">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kz">KZ</button>
+        </div>
+        <button class="icon-header-btn" id="btnPrintAll" title="Распечатать все уровни (A, B, C)" aria-label="Печать">
+          <i class="fas fa-print"></i>
+        </button>
+        <button class="icon-header-btn" id="btnFullscreen" title="На весь экран" aria-label="Полный экран">
+          <i class="fas fa-expand"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="app-main">
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ: ВЫБОР ПРЕДМЕТА И ПРЕСЕТОВ -->
+    <section class="controls-panel-card no-print">
+      <div class="toolbar-row">
+        <div class="form-selectors-wrap">
+          <div class="form-group-inline">
+            <label for="selectSubject" data-i18n="label_subject">Предмет:</label>
+            <select id="selectSubject" class="ui-select">
+              <option value="math" selected data-i18n="subj_math">Математика</option>
+              <option value="lang" data-i18n="subj_lang">Язык и грамматика</option>
+              <option value="science" data-i18n="subj_science">Естествознание</option>
+              <option value="history" data-i18n="subj_history">История</option>
+            </select>
+          </div>
+
+          <div class="form-group-inline">
+            <label for="selectGrade" data-i18n="label_grade">Класс:</label>
+            <select id="selectGrade" class="ui-select">
+              <option value="2">2 класс</option>
+              <option value="3" selected>3 класс</option>
+              <option value="4">4 класс</option>
+              <option value="5">5 класс</option>
+              <option value="6">6 класс</option>
+            </select>
+          </div>
+
+          <div class="form-group-inline">
+            <label for="inputCustomTopic" data-i18n="label_topic">Тема:</label>
+            <input type="text" id="inputCustomTopic" class="ui-input" style="min-width: 240px;" value="Периметр прямоугольника">
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button class="btn-secondary" id="btnSaveSet">
+            <i class="fas fa-save"></i> <span data-i18n="btn_save_set">Сохранить набор</span>
+          </button>
+          <button class="btn-action-main" id="btnResetDefault">
+            <i class="fas fa-sync-alt"></i> <span data-i18n="btn_load_template">Загрузить шаблон</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- БЫСТРЫЕ ШАБЛОНЫ ПРЕДМЕТОВ -->
+      <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; border-top: 1px solid var(--border-color); padding-top: 0.75rem;">
+        <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);" data-i18n="label_presets">Готовые шаблоны:</span>
+        <button class="preset-pill-btn" id="btnPresetMath">📐 Математика: Периметр</button>
+        <button class="preset-pill-btn" id="btnPresetGrammar">📖 Грамматика: Склонение</button>
+        <button class="preset-pill-btn" id="btnPresetBio">🌿 Биология: Фотосинтез</button>
+        <button class="preset-pill-btn" id="btnPresetHistory">🏛️ История: Шёлковый путь</button>
+      </div>
+    </section>
+
+    <!-- БАННЕР ОБЩЕЙ УЧЕБНОЙ ЦЕЛИ -->
+    <section class="objective-banner-card" id="objectiveBanner">
+      <div class="objective-text-wrap">
+        <div class="objective-icon-badge">
+          <i class="fas fa-bullseye"></i>
+        </div>
+        <div>
+          <span style="font-size: 0.78rem; text-transform: uppercase; font-weight: 800; color: var(--brand-purple);" data-i18n="label_unified_objective">Единая учебная цель для всех учащихся:</span>
+          <div class="objective-content-box" id="objectiveContentText" contenteditable="true" spellcheck="false">
+            Вычислять периметр геометрических фигур и применять формулу в практических ситуациях.
+          </div>
+        </div>
+      </div>
+      <div style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;" data-i18n="objective_hint">
+        💡 Кликните на текст любого задания, чтобы отредактировать его.
+      </div>
+    </section>
+
+    <!-- ТРЁХКОЛОНОЧНАЯ СЕТКА УРОВНЕЙ A, B, C -->
+    <div class="tiered-cards-grid" id="tieredGrid">
+
+      <!-- УРОВЕНЬ A (БАЗОВЫЙ) -->
+      <article class="tier-card level-a" id="cardLevelA">
+        <div class="tier-card-header">
+          <span class="level-badge badge-a">
+            <i class="fas fa-seedling"></i> <span data-i18n="tier_a_title">Уровень A • Базовый</span>
+          </span>
+          <span style="font-size: 0.75rem; font-weight: 700; color: #065F46;" data-i18n="tier_a_badge">С поддержкой</span>
+        </div>
+
+        <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;" data-i18n="label_task_prompt">
+          Формулировка задания:
+        </div>
+        <div class="tier-prompt-area" id="promptLevelA" contenteditable="true" spellcheck="false">
+          Дан прямоугольник со сторонами a = 4 см и b = 2 см. Вычисли его периметр P по формуле.
+        </div>
+
+        <!-- Опорная подсказка -->
+        <div class="tier-cue-box" id="cueLevelA">
+          <strong><i class="fas fa-lightbulb"></i> <span data-i18n="label_hint">Опорная подсказка:</span></strong>
+          <span id="cueTextLevelA" contenteditable="true" spellcheck="false">
+            Формула: P = (a + b) × 2. Сложи стороны: 4 + 2 = 6, затем умножь на 2.
+          </span>
+        </div>
+
+        <!-- Критерий успеха / Дескриптор -->
+        <div class="tier-rubric-box">
+          <strong><i class="fas fa-check-circle"></i> <span data-i18n="label_descriptors">Дескрипторы:</span></strong>
+          <span id="rubricLevelA" contenteditable="true" spellcheck="false">
+            • Знает формулу периметра прямоугольника;<br>
+            • Верно подставляет числа и выполняет сложение и умножение.
+          </span>
+        </div>
+
+        <!-- Ответ и решение -->
+        <div class="tier-key-box no-print">
+          <strong style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Ключ проверки:</strong>
+          <span id="keyLevelA" contenteditable="true" spellcheck="false">P = (4 + 2) × 2 = 12 см.</span>
+        </div>
+      </article>
+
+      <!-- УРОВЕНЬ B (СРЕДНИЙ / СТАНДАРТ) -->
+      <article class="tier-card level-b" id="cardLevelB">
+        <div class="tier-card-header">
+          <span class="level-badge badge-b">
+            <i class="fas fa-chart-line"></i> <span data-i18n="tier_b_title">Уровень B • Стандарт</span>
+          </span>
+          <span style="font-size: 0.75rem; font-weight: 700; color: #0C4A6E;" data-i18n="tier_b_badge">Самостоятельно</span>
+        </div>
+
+        <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;" data-i18n="label_task_prompt">
+          Формулировка задания:
+        </div>
+        <div class="tier-prompt-area" id="promptLevelB" contenteditable="true" spellcheck="false">
+          Длина прямоугольника равна 6 см, а ширина — 3 см. Начерти этот прямоугольник в тетради и найди его периметр.
+        </div>
+
+        <!-- Опорная подсказка (минимальная) -->
+        <div class="tier-cue-box" id="cueLevelB" style="background: #F0F9FF; border-left-color: #0284C7; color: #075985;">
+          <strong><i class="fas fa-info-circle"></i> <span data-i18n="label_hint">Опорная подсказка:</span></strong>
+          <span id="cueTextLevelB" contenteditable="true" spellcheck="false">
+            Используй линейку и карандаш. Не забудь указать наименование единиц (см).
+          </span>
+        </div>
+
+        <!-- Критерий успеха / Дескриптор -->
+        <div class="tier-rubric-box">
+          <strong><i class="fas fa-check-circle"></i> <span data-i18n="label_descriptors">Дескрипторы:</span></strong>
+          <span id="rubricLevelB" contenteditable="true" spellcheck="false">
+            • Аккуратно чертит прямоугольник заданных размеров;<br>
+            • Записывает формулу и находит верное значение периметра (18 см).
+          </span>
+        </div>
+
+        <!-- Ответ и решение -->
+        <div class="tier-key-box no-print">
+          <strong style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Ключ проверки:</strong>
+          <span id="keyLevelB" contenteditable="true" spellcheck="false">P = (6 + 3) × 2 = 18 см.</span>
+        </div>
+      </article>
+
+      <!-- УРОВЕНЬ C (ПРОДВИНУТЫЙ) -->
+      <article class="tier-card level-c" id="cardLevelC">
+        <div class="tier-card-header">
+          <span class="level-badge badge-c">
+            <i class="fas fa-trophy"></i> <span data-i18n="tier_c_title">Уровень C • Продвинутый</span>
+          </span>
+          <span style="font-size: 0.75rem; font-weight: 700; color: #4C1D95;" data-i18n="tier_c_badge">Углубленный</span>
+        </div>
+
+        <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;" data-i18n="label_task_prompt">
+          Формулировка задания:
+        </div>
+        <div class="tier-prompt-area" id="promptLevelC" contenteditable="true" spellcheck="false">
+          Периметр прямоугольника равен 20 см, а его ширина составляет 4 см. Найди длину прямоугольника. На сколько сантиметров длина больше ширины?
+        </div>
+
+        <!-- Опорная подсказка (на аналитическое мышление) -->
+        <div class="tier-cue-box" id="cueLevelC" style="background: #FAF5FF; border-left-color: #7C3AED; color: #581C87;">
+          <strong><i class="fas fa-brain"></i> <span data-i18n="label_hint">Опорная подсказка:</span></strong>
+          <span id="cueTextLevelC" contenteditable="true" spellcheck="false">
+            Подумай, чему равна сумма длины и ширины (полупериметр). Найди длину, затем разность.
+          </span>
+        </div>
+
+        <!-- Критерий успеха / Дескриптор -->
+        <div class="tier-rubric-box">
+          <strong><i class="fas fa-check-circle"></i> <span data-i18n="label_descriptors">Дескрипторы:</span></strong>
+          <span id="rubricLevelC" contenteditable="true" spellcheck="false">
+            • Находит полупериметр или составляет уравнение;<br>
+            • Вычисляет неизвестную длину стороны (6 см);<br>
+            • Находит разностное сравнение (6 − 4 = 2 см).
+          </span>
+        </div>
+
+        <!-- Ответ и решение -->
+        <div class="tier-key-box no-print">
+          <strong style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Ключ проверки:</strong>
+          <span id="keyLevelC" contenteditable="true" spellcheck="false">1) 20 : 2 = 10 см; 2) 10 − 4 = 6 см (длина); 3) 6 − 4 = на 2 см длиннее.</span>
+        </div>
+      </article>
+
+    </div>
+
+  </main>
+
+  <!-- ФУТЕР (ЕДИНЫЙ СТАНДАРТ ҰСТАЗ ЛАБ) -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy" data-i18n="footer_copy">© Ұстаз Лаб — Образовательное веб-приложение «Генератор дифференцированных заданий»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> <span data-i18n="footer_catalog">Каталог приложений</span></a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> <span data-i18n="footer_home">Главная</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- СКРИПТ ПРИЛОЖЕНИЯ -->
+  <script>
+    // 1. БАЗА ПРЕДМЕТНЫХ ШАБЛОНОВ (RU & KZ)
+    const SUBJECT_TEMPLATES = {
+      ru: {
+        math: {
+          subject: 'Математика',
+          grade: 3,
+          topic: 'Периметр прямоугольника',
+          objective: 'Вычислять периметр геометрических фигур и применять формулу в практических ситуациях.',
+          a: {
+            prompt: 'Дан прямоугольник со сторонами a = 4 см и b = 2 см. Вычисли его периметр P по формуле.',
+            cue: 'Формула: P = (a + b) × 2. Сложи стороны: 4 + 2 = 6, затем умножь на 2.',
+            rubric: '• Знает формулу периметра прямоугольника;\n• Верно подставляет числа и выполняет сложение и умножение.',
+            key: 'P = (4 + 2) × 2 = 12 см.'
+          },
+          b: {
+            prompt: 'Длина прямоугольника равна 6 см, а ширина — 3 см. Начерти этот прямоугольник в тетради и найди его периметр.',
+            cue: 'Используй линейку и карандаш. Не забудь указать наименование единиц (см).',
+            rubric: '• Аккуратно чертит прямоугольник заданных размеров;\n• Записывает формулу и находит верное значение периметра (18 см).',
+            key: 'P = (6 + 3) × 2 = 18 см.'
+          },
+          c: {
+            prompt: 'Периметр прямоугольника равен 20 см, а его ширина составляет 4 см. Найди длину прямоугольника. На сколько сантиметров длина больше ширины?',
+            cue: 'Подумай, чему равна сумма длины и ширины (полупериметр). Найди длину, затем разность.',
+            rubric: '• Находит полупериметр или составляет уравнение;\n• Вычисляет неизвестную длину стороны (6 см);\n• Находит разностное сравнение (6 − 4 = 2 см).',
+            key: '1) 20 : 2 = 10 см; 2) 10 − 4 = 6 см (длина); 3) 6 − 4 = на 2 см длиннее.'
+          }
+        },
+        lang: {
+          subject: 'Русский язык',
+          grade: 4,
+          topic: 'Склонение имён существительных',
+          objective: 'Определять падеж и тип склонения имён существительных, обосновывать правописание окончаний.',
+          a: {
+            prompt: 'Определи падеж выделенного слова в предложении: «Птицы сидели на высокой (ветка)».',
+            cue: 'Задай вопрос: сидели (на чём?) на ветке. Предлог «на» и вопрос «о ком? о чём?» указывают на Предложный падеж.',
+            rubric: '• Правильно ставит падежный вопрос;\n• Верно определяет Предложный падеж.',
+            key: 'На ветке — П. п., 1-е скл.'
+          },
+          b: {
+            prompt: 'Спиши предложения, вставь пропущенные окончания и укажи падеж существительных: «Идти по дорог..., подойти к деревн..., мечтать о поездк...».',
+            cue: 'Определи склонение каждого слова (дорога, деревня, поездка — 1-е скл.) и вспомни окончания падежей.',
+            rubric: '• Верно определяет 1-е склонение;\n• Пишет правильные окончания (-е);\n• Указывает Д.п., Д.п., П.п.',
+            key: 'По дороге (Д.п.), к деревне (Д.п.), о поездке (П.п.).'
+          },
+          c: {
+            prompt: 'Составь три предложения со словом «сирень», употребив его в родительном, дательном и творительном падежах. Объясни разницу в окончаниях.',
+            cue: 'Слово «сирень» — женский род с мягким знаком на конце (3-е склонение). Вспомни окончания 3-го склонения.',
+            rubric: '• Составляет грамматически верные предложения;\n• Употребляет слово в требуемых 3 падежах;\n• Обосновывает правила окончаний 3-го склонения.',
+            key: 'Р.п. — сирени (-и); Д.п. — сирени (-и); Тв.п. — сиренью (-ю).'
+          }
+        },
+        science: {
+          subject: 'Естествознание',
+          grade: 5,
+          topic: 'Фотосинтез и дыхание растений',
+          objective: 'Сравнивать процессы фотосинтеза и клеточного дыхания у растений, объяснять их экологическое значение.',
+          a: {
+            prompt: 'Заполни схему фотосинтеза: укажи, что растение поглощает из окружающей среды и что выделяет.',
+            cue: 'Поглощает: углекислый газ, вода, солнечный свет. Выделяет: кислород и глюкозу (сахар).',
+            rubric: '• Знает исходные вещества и продукты фотосинтеза;\n• Верно заполняет схему.',
+            key: 'Вход: CO2 + H2O + свет. Выход: O2 + органика.'
+          },
+          b: {
+            prompt: 'Объясни, почему фотосинтез происходит только на свету и какую роль в нём играет зелёный пигмент хлорофилл.',
+            cue: 'Хлорофилл улавливает световую энергию солнца и преобразует её в химическую энергию связей.',
+            rubric: '• Объясняет зависимость от света;\n• Раскрывает функцию хлорофилла.',
+            key: 'Хлорофилл поглощает кванты света для синтеза сахаров.'
+          },
+          c: {
+            prompt: 'Сравни процессы фотосинтеза и дыхания растений в виде таблицы (время суток, поглощаемый газ, выделяемый газ, значение). Почему растения называют «лёгкими планеты»?',
+            cue: 'Дыхание идёт круглосуточно (поглощается O2, выделяется CO2). Но днём при фотосинтезе кислорода выделяется намного больше, чем расходуется.',
+            rubric: '• Заполняет сравнительную таблицу без ошибок;\n• Делает экологический вывод о балансе газов в биосфере.',
+            key: 'Днём фотосинтез в 10–20 раз превышает дыхание по объёму газообмена.'
+          }
+        },
+        history: {
+          subject: 'История',
+          grade: 6,
+          topic: 'Великий Шёлковый путь',
+          objective: 'Характеризовать историческое значение Великого Шёлкового пути и роль средневековых городов Казахстана.',
+          a: {
+            prompt: 'Назови начальную и конечную страны Великого Шёлкового пути и перечисли 3 основных товара, которые везли караваны.',
+            cue: 'Начало — Китай (шёлковые ткани). Конец — Рим / страны Европы. Товары: шёлк, фарфор, специи, кони.',
+            rubric: '• Называет регионы пути;\n• Перечисляет товары торговли.',
+            key: 'Китай → Средиземноморье. Шёлк, фарфор, специи, бумага.'
+          },
+          b: {
+            prompt: 'Опиши роль средневековых городов Казахстана (Отрар, Тараз, Сайрам) на караванных маршрутах Шёлкового пути.',
+            cue: 'Города служили центрами торговли, ремесла, караван-сараями для отдыха купцов и культурными узлами.',
+            rubric: '• Называет функции городов;\n• Описывает их экономическое и стратегическое значение.',
+            key: 'Торговые фактории, таможня, центры ремёсел и науки.'
+          },
+          c: {
+            prompt: 'Проанализируй, почему Великий Шёлковый путь называют мостом цивилизаций. Приведи 2 примера культурного и научно-технического обмена между Востоком и Западом.',
+            cue: 'Вспомни распространение технологий (бумага, компас, порох) и религий (ислам, буддизм, христианство).',
+            rubric: '• Доказывает тезис о культурном мосте;\n• Приводит конкретные исторические примеры передачи технологий и знаний.',
+            key: 'Технология бумаги и шёлка из Китая на Запад; медицинские и философские трактаты; религиозные учения.'
+          }
+        }
+      },
+      kz: {
+        math: {
+          subject: 'Математика',
+          grade: 3,
+          topic: 'Тіктөртбұрыштың периметрі',
+          objective: 'Геометриялық фигуралардың периметрін есептеу және формуланы практикалық жағдайларда қолдану.',
+          a: {
+            prompt: 'Қабырғалары a = 4 см және b = 2 см болатын тіктөртбұрыш берілген. Оның P периметрін формула бойынша тап.',
+            cue: 'Формула: P = (a + b) × 2. Қабырғаларын қос: 4 + 2 = 6, сосын 2-ге көбейт.',
+            rubric: '• Тіктөртбұрыш периметрінің формуласын біледі;\n• Сандарды дұрыс қойып, амалдарды орындайды.',
+            key: 'P = (4 + 2) × 2 = 12 см.'
+          },
+          b: {
+            prompt: 'Тіктөртбұрыштың ұзындығы 6 см, ал ені 3 см. Дәптерге осы тіктөртбұрышты сызып, оның периметрін тап.',
+            cue: 'Сызғыш пен қарындашты пайдалан. Өлшем бірлігін (см) жазуды ұмытпа.',
+            rubric: '• Берілген өлшемдер бойынша тіктөртбұрышты ұқыпты сызады;\n• Периметрді дұрыс есептейді (18 см).',
+            key: 'P = (6 + 3) × 2 = 18 см.'
+          },
+          c: {
+            prompt: 'Тіктөртбұрыштың периметрі 20 см, ал оның ені 4 см. Тіктөртбұрыштың ұзындығын тап. Ұзындығы енінен неше сантиметр ұзын?',
+            cue: 'Ұзындығы мен енінің қосындысы (жарты периметр) неге тең екенін ойлан. Ұзындығын, сосын айырмасын тап.',
+            rubric: '• Жарты периметрді табады немесе теңдеу құрады;\n• Белгісіз ұзындықты есептейді (6 см);\n• Айырмалық салыстыруды орындайды (6 − 4 = 2 см).',
+            key: '1) 20 : 2 = 10 см; 2) 10 − 4 = 6 см (ұзындығы); 3) 6 − 4 = 2 см ұзын.'
+          }
+        },
+        lang: {
+          subject: 'Қазақ тілі',
+          grade: 4,
+          topic: 'Зат есімнің септелуі',
+          objective: 'Зат есімнің септік жалғауларын ажырату, сөйлемде дұрыс қолдану және емлесін түсіндіру.',
+          a: {
+            prompt: 'Берілген сөздің септігін сұрақ қойып анықта: «Балалар үлкен (мектепке) қарай жүгірді».',
+            cue: 'Сұрақ қой: қайда? неге? мектеп-ке. -ке жалғауы Барыс септігіне жатады.',
+            rubric: '• Септік сұрағын дұрыс қояды;\n• Барыс септігін дұрыс анықтайды.',
+            key: 'Мектепке — Барыс септігі (неге?).'
+          },
+          b: {
+            prompt: 'Сөйлемдерді көшіріп, тиісті септік жалғауларын жалғап, септігін көрсет: «Біз қала... келдік, кітап... оқыдық, сабақ... тыңдадық».',
+            cue: 'Сөздердің мағынасына қарай сұрақ қой: қала-ға (қайда?), кітап-ты (нені?), сабақ-ты (нені?).',
+            rubric: '• Жалғауларды үндестік заңымен дұрыс жалғайды;\n• Септік атауларын қатесіз жазады.',
+            key: 'Қалаға (Барыс с.), кітапты (Табыс с.), сабақты (Табыс с.).'
+          },
+          c: {
+            prompt: '«Дала» сөзін Ілік, Барыс және Жатыс септіктеріне қойып, 3 сөйлем құрастыр. Септік жалғауларының мағыналық айырмашылығын түсіндір.',
+            cue: 'Ілік (кімнің? ненің?) — даланың; Барыс (кімге? неге?) — далаға; Жатыс (кімде? неде?) — далада.',
+            rubric: '• Мағыналы әрі сауатты 3 сөйлем құрайды;\n• Септік жалғауларын дұрыс қолданады;\n• Грамматикалық қызметін түсіндіреді.',
+            key: 'Даланың (Ілік с.), далаға (Барыс с.), далада (Жатыс с.).'
+          }
+        },
+        science: {
+          subject: 'Жаратылыстану',
+          grade: 5,
+          topic: 'Өсімдіктердің фотосинтезі мен тыныс алуы',
+          objective: 'Өсімдіктердегі фотосинтез бен тыныс алу процестерін салыстыру, экологиялық маңызын дәлелдеу.',
+          a: {
+            prompt: 'Фотосинтез сызбасын толтыр: өсімдік сырттан нені сіңіреді және қоршаған ортаға нені бөліп шығарады?',
+            cue: 'Сіңіреді: көмірқышқыл газы, су, күн сәулесі. Бөледі: оттек және глюкоза (органикалық зат).',
+            rubric: '• Фотосинтез компоненттерін біледі;\n• Сызбаны дұрыс толтырады.',
+            key: 'Сіңіреді: CO2 + H2O + жарық. Бөледі: O2 + органика.'
+          },
+          b: {
+            prompt: 'Фотосинтездің тек жарықта жүретінін және жасыл хлорофилл пигментінің рөлін түсіндір.',
+            cue: 'Хлорофилл күн сәулесінің қуатын қабылдап, оны химиялық байланыстар энергиясына айналдырады.',
+            rubric: '• Жарыққа тәуелділікті түсіндіреді;\n• Хлорофилл қызметін ашады.',
+            key: 'Хлорофилл күн энергиясын органикалық зат синтезіне бағыттайды.'
+          },
+          c: {
+            prompt: 'Өсімдіктердің тыныс алуы мен фотосинтезін кесте түрінде салыстыр (уақыты, сіңірілетін газ, бөлінетін газ, маңызы). Неліктен ормандарды «планетаның өкпесі» дейді?',
+            cue: 'Тыныс алу тәулік бойы жүреді (оттек сіңіріледі). Бірақ күндіз фотосинтез кезінде бөлінетін оттек көлемі әлдеқайда көп.',
+            rubric: '• Салыстырмалы кестені қатесіз толтырады;\n• Биосферадағы газдар тепе-теңдігі бойынша қорытынды жасайды.',
+            key: 'Күндіз фотосинтез қарқыны тыныс алудан 10–20 есе асып түседі.'
+          }
+        },
+        history: {
+          subject: 'Тарих',
+          grade: 6,
+          topic: 'Ұлы Жібек жолы',
+          objective: 'Ұлы Жібек жолының тарихи маңызын және Қазақстанның ортағасырлық қалаларының рөлін сипаттау.',
+          a: {
+            prompt: 'Ұлы Жібек жолының басталған және аяқталған елдерін атап, керуендер тасыған 3 негізгі тауарды жаз.',
+            cue: 'Басы — Қытай (жібек маталар). Аяғы — Рим / Еуропа елдері. Тауарлар: жібек, фарфор, дәмдеуіштер, сәйгүліктер.',
+            rubric: '• Сауда жолының аймақтарын атайды;\n• Негізгі тауарларды тізімдейді.',
+            key: 'Қытай → Жерорта теңізі. Жібек, фарфор, дәмдеуіштер.'
+          },
+          b: {
+            prompt: 'Ұлы Жібек жолы бойындағы ортағасырлық Қазақстан қалаларының (Отырар, Тараз, Сайрам) қызметін сипатта.',
+            cue: 'Қалалар сауда, қолөнер орталығы, керуен-сарайлар және мәдениет тоғысы болды.',
+            rubric: '• Қалалардың қызметтерін көрсетеді;\n• Олардың экономикалық маңызын ашады.',
+            key: 'Сауда нүктелері, кеден бекеттері, қолөнер мен ғылым орталықтары.'
+          },
+          c: {
+            prompt: 'Неліктен Ұлы Жібек жолын «өркениеттер көпірі» деп атайды? Шығыс пен Батыс арасындағы мәдени-ғылыми байланысқа 2 нақты мысал келтір.',
+            cue: 'Технологиялар (қағаз, компас, оқ-дәрі) және діндер мен ғылыми білімнің таралуын еске түсір.',
+            rubric: '• «Өркениеттер көпірі» тұжырымын дәлелдейді;\n• Нақты тарихи мысалдар келтіреді.',
+            key: 'Қағаз бен жібек өндірісінің Батысқа таралуы; медициналық және философиялық еңбектер алмасуы.'
+          }
+        }
+      }
+    };
+
+    // 2. МЕТОДИЧЕСКИЙ ДВИЖОК ДИФФЕРЕНЦИАЦИИ
+    const DifferentiatedTaskEngine = (() => {
+      'use strict';
+
+      function createTaskSet(subject, grade, topic, objective, levelA, levelB, levelC) {
+        return {
+          id: 'diff_' + Date.now(),
+          subject: subject || 'Математика',
+          grade: grade || 3,
+          topic: topic || 'Тема задания',
+          objective: objective || 'Учебная цель',
+          levels: {
+            a: Object.assign({ prompt: '', cue: '', rubric: '', key: '' }, levelA),
+            b: Object.assign({ prompt: '', cue: '', rubric: '', key: '' }, levelB),
+            c: Object.assign({ prompt: '', cue: '', rubric: '', key: '' }, levelC)
+          }
+        };
+      }
+
+      function getTemplate(subjectKey, lang) {
+        const dict = SUBJECT_TEMPLATES[lang] || SUBJECT_TEMPLATES.ru;
+        return dict[subjectKey] || dict.math;
+      }
+
+      function validateTaskSet(ts) {
+        if (!ts || typeof ts !== 'object') return { isValid: false, error: 'Набор должен быть объектом' };
+        if (!ts.objective || ts.objective.trim().length === 0) {
+          return { isValid: false, error: 'Учебная цель обязательна' };
+        }
+        if (!ts.levels || !ts.levels.a || !ts.levels.b || !ts.levels.c) {
+          return { isValid: false, error: 'Должны присутствовать все три уровня A, B, C' };
+        }
+        return { isValid: true };
+      }
+
+      return {
+        createTaskSet,
+        getTemplate,
+        validateTaskSet
+      };
+    })();
+
+    // Экспорт для тестов
+    window.DifferentiatedTaskEngine = DifferentiatedTaskEngine;
+    window.SUBJECT_TEMPLATES = SUBJECT_TEMPLATES;
+
+    // 3. СЛОВАРИ ЛОКАЛИЗАЦИИ
+    const I18N = {
+      ru: {
+        app_title: 'Генератор дифференцированных заданий',
+        app_subtitle: 'Подготовка заданий уровней A, B, C с подсказками и дескрипторами',
+        label_subject: 'Предмет:',
+        subj_math: 'Математика',
+        subj_lang: 'Язык и грамматика',
+        subj_science: 'Естествознание',
+        subj_history: 'История',
+        label_grade: 'Класс:',
+        label_topic: 'Тема:',
+        btn_save_set: 'Сохранить набор',
+        btn_load_template: 'Загрузить шаблон',
+        label_presets: 'Готовые шаблоны:',
+        label_unified_objective: 'Единая учебная цель для всех учащихся:',
+        objective_hint: '💡 Кликните на текст любого задания, чтобы отредактировать его.',
+        tier_a_title: 'Уровень A • Базовый',
+        tier_a_badge: 'С поддержкой',
+        tier_b_title: 'Уровень B • Стандарт',
+        tier_b_badge: 'Самостоятельно',
+        tier_c_title: 'Уровень C • Продвинутый',
+        tier_c_badge: 'Углубленный',
+        label_task_prompt: 'Формулировка задания:',
+        label_hint: 'Опорная подсказка:',
+        label_descriptors: 'Дескрипторы:',
+        footer_copy: '© Ұстаз Лаб — Образовательное веб-приложение «Генератор дифференцированных заданий»',
+        footer_catalog: 'Каталог приложений',
+        footer_home: 'Главная'
+      },
+      kz: {
+        app_title: 'Сараланған тапсырмалар генераторы',
+        app_subtitle: 'Көмекші нұсқаулықтары мен дескрипторлары бар A, B, C деңгейлері',
+        label_subject: 'Пән:',
+        subj_math: 'Математика',
+        subj_lang: 'Тіл мен грамматика',
+        subj_science: 'Жаратылыстану',
+        subj_history: 'Тарих',
+        label_grade: 'Сынып:',
+        label_topic: 'Тақырып:',
+        btn_save_set: 'Жиынтықты сақтау',
+        btn_load_template: 'Үлгіні жүктеу',
+        label_presets: 'Дайын үлгілер:',
+        label_unified_objective: 'Барлық оқушыларға ортақ оқу мақсаты:',
+        objective_hint: '💡 Кез келген тапсырманың мәтінін өңдеу үшін оны басыңыз.',
+        tier_a_title: 'A деңгейі • Негізгі',
+        tier_a_badge: 'Қолдаумен',
+        tier_b_title: 'B деңгейі • Орташа',
+        tier_b_badge: 'Өздігінен',
+        tier_c_title: 'C деңгейі • Жоғары',
+        tier_c_badge: 'Тереңдетілген',
+        label_task_prompt: 'Тапсырма шарты:',
+        label_hint: 'Тірек нұсқаулық:',
+        label_descriptors: 'Дескрипторлар:',
+        footer_copy: '© Ұстаз Лаб — «Сараланған тапсырмалар генераторы» білім беру веб-қолданбасы',
+        footer_catalog: 'Қолданбалар каталогы',
+        footer_home: 'Басты бет'
+      }
+    };
+    window.I18N = I18N;
+
+    // 4. UI КОНТРОЛЛЕР
+    (() => {
+      'use strict';
+
+      let currentLang = 'ru';
+      let currentTaskSet = null;
+
+      // Загрузка шаблона
+      function loadTemplate(subjKey) {
+        const tpl = DifferentiatedTaskEngine.getTemplate(subjKey, currentLang);
+        document.getElementById('selectSubject').value = subjKey;
+        document.getElementById('selectGrade').value = tpl.grade;
+        document.getElementById('inputCustomTopic').value = tpl.topic;
+        document.getElementById('objectiveContentText').textContent = tpl.objective;
+
+        currentTaskSet = DifferentiatedTaskEngine.createTaskSet(
+          tpl.subject,
+          tpl.grade,
+          tpl.topic,
+          tpl.objective,
+          tpl.a,
+          tpl.b,
+          tpl.c
+        );
+
+        renderTaskSet();
+      }
+
+      // Отрисовка всех трёх уровней
+      function renderTaskSet() {
+        if (!currentTaskSet) return;
+
+        const a = currentTaskSet.levels.a;
+        const b = currentTaskSet.levels.b;
+        const c = currentTaskSet.levels.c;
+
+        // Level A
+        document.getElementById('promptLevelA').textContent = a.prompt;
+        document.getElementById('cueTextLevelA').textContent = a.cue;
+        document.getElementById('rubricLevelA').innerHTML = a.rubric.replace(/\n/g, '<br>');
+        document.getElementById('keyLevelA').textContent = a.key;
+
+        // Level B
+        document.getElementById('promptLevelB').textContent = b.prompt;
+        document.getElementById('cueTextLevelB').textContent = b.cue;
+        document.getElementById('rubricLevelB').innerHTML = b.rubric.replace(/\n/g, '<br>');
+        document.getElementById('keyLevelB').textContent = b.key;
+
+        // Level C
+        document.getElementById('promptLevelC').textContent = c.prompt;
+        document.getElementById('cueTextLevelC').textContent = c.cue;
+        document.getElementById('rubricLevelC').innerHTML = c.rubric.replace(/\n/g, '<br>');
+        document.getElementById('keyLevelC').textContent = c.key;
+      }
+
+      // Сохранение отредактированных данных
+      function syncFromDom() {
+        if (!currentTaskSet) return;
+        currentTaskSet.objective = document.getElementById('objectiveContentText').textContent.trim();
+        currentTaskSet.topic = document.getElementById('inputCustomTopic').value.trim();
+
+        // Level A
+        currentTaskSet.levels.a.prompt = document.getElementById('promptLevelA').textContent.trim();
+        currentTaskSet.levels.a.cue = document.getElementById('cueTextLevelA').textContent.trim();
+        currentTaskSet.levels.a.rubric = document.getElementById('rubricLevelA').innerText.trim();
+        currentTaskSet.levels.a.key = document.getElementById('keyLevelA').textContent.trim();
+
+        // Level B
+        currentTaskSet.levels.b.prompt = document.getElementById('promptLevelB').textContent.trim();
+        currentTaskSet.levels.b.cue = document.getElementById('cueTextLevelB').textContent.trim();
+        currentTaskSet.levels.b.rubric = document.getElementById('rubricLevelB').innerText.trim();
+        currentTaskSet.levels.b.key = document.getElementById('keyLevelB').textContent.trim();
+
+        // Level C
+        currentTaskSet.levels.c.prompt = document.getElementById('promptLevelC').textContent.trim();
+        currentTaskSet.levels.c.cue = document.getElementById('cueTextLevelC').textContent.trim();
+        currentTaskSet.levels.c.rubric = document.getElementById('rubricLevelC').innerText.trim();
+        currentTaskSet.levels.c.key = document.getElementById('keyLevelC').textContent.trim();
+      }
+
+      // Переключение языков
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[lang] && I18N[lang][key]) {
+            el.textContent = I18N[lang][key];
+          }
+        });
+
+        const currentSubj = document.getElementById('selectSubject').value;
+        loadTemplate(currentSubj);
+      }
+
+      // Инициализация событий
+      function initEvents() {
+        // Язык
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+        });
+
+        // Смена предмета
+        document.getElementById('selectSubject').addEventListener('change', (e) => {
+          loadTemplate(e.target.value);
+        });
+
+        // Пресеты
+        document.getElementById('btnPresetMath').addEventListener('click', () => loadTemplate('math'));
+        document.getElementById('btnPresetGrammar').addEventListener('click', () => loadTemplate('lang'));
+        document.getElementById('btnPresetBio').addEventListener('click', () => loadTemplate('science'));
+        document.getElementById('btnPresetHistory').addEventListener('click', () => loadTemplate('history'));
+
+        // Кнопка перезагрузки шаблона
+        document.getElementById('btnResetDefault').addEventListener('click', () => {
+          const subj = document.getElementById('selectSubject').value;
+          loadTemplate(subj);
+        });
+
+        // Сохранить в localStorage
+        document.getElementById('btnSaveSet').addEventListener('click', () => {
+          syncFromDom();
+          try {
+            const list = JSON.parse(localStorage.getItem('ustazlab_diff_tasks') || '[]');
+            list.push(currentTaskSet);
+            localStorage.setItem('ustazlab_diff_tasks', JSON.stringify(list));
+            alert(currentLang === 'kz' ? 'Сараланған тапсырмалар жиынтығы сәтті сақталды!' : 'Набор дифференцированных заданий успешно сохранён!');
+          } catch(e) {}
+        });
+
+        // Печать
+        document.getElementById('btnPrintAll').addEventListener('click', () => {
+          syncFromDom();
+          window.print();
+        });
+
+        // Полный экран
+        document.getElementById('btnFullscreen').addEventListener('click', () => {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          } else {
+            document.exitFullscreen().catch(() => {});
+          }
+        });
+      }
+
+      // Старт
+      initEvents();
+      loadTemplate('math');
+
+    })();
+  </script>
+</body>
+</html>

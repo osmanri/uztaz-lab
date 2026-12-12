@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="luGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C00AE" />
+      <stop offset="62%" stop-color="#6300CA" />
+      <stop offset="100%" stop-color="#1300F6" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#luGrad)" />
+  <g fill="#ffffff" filter="url(#shadow)">
+    <!-- Level 1 (Base - Emerald) -->
+    <rect x="14" y="38" width="10" height="12" rx="3" fill="#10B981"/>
+    <text x="19" y="47" font-family="'Inter', sans-serif" font-weight="900" font-size="8" fill="#ffffff" text-anchor="middle">A</text>
+    <!-- Level 2 (Mid - Blue) -->
+    <rect x="27" y="28" width="10" height="22" rx="3" fill="#0284C7"/>
+    <text x="32" y="37" font-family="'Inter', sans-serif" font-weight="900" font-size="8" fill="#ffffff" text-anchor="middle">B</text>
+    <!-- Level 3 (High - Purple/Orange) -->
+    <rect x="40" y="16" width="10" height="34" rx="3" fill="#EA580C"/>
+    <text x="45" y="25" font-family="'Inter', sans-serif" font-weight="900" font-size="8" fill="#ffffff" text-anchor="middle">C</text>
+    <!-- Star on top of highest level -->
+    <polygon points="45,10 46.5,13 50,13.5 47.5,16 48,19 45,17.5 42,19 42.5,16 40,13.5 43.5,13" fill="#FBBF24"/>
+  </g>
+</svg>

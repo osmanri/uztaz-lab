@@ -1,0 +1,3095 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kazakhstan Interactive Map — Интерактивная карта Казахстана | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивная карта Республики Казахстан: актуальное административное деление (17 областей и 3 города республиканского значения), физическая география, водные объекты, горы, рельеф, тренажёры и конструктор заданий.">
+  <link rel="canonical" href="https://ustazlab.kz/app/kazakhstan-map.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Kazakhstan Interactive Map — Интерактивная карта Казахстана | Ұстаз Лаб">
+  <meta property="og:description" content="Интерактивная карта Республики Казахстан: актуальное административное деление (17 областей и 3 города республиканского значения), физическая география, водные объекты, горы, рельеф, тренажёры и конструктор заданий.">
+  <meta property="og:url" content="https://ustazlab.kz/app/kazakhstan-map.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_kazakhstan-map.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kazakhstan Interactive Map — Интерактивная карта Казахстана | Ұстаз Лаб">
+  <meta name="twitter:description" content="Интерактивная карта Республики Казахстан: актуальное административное деление, физическая география, водные объекты, горы, рельеф и тренажёры.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_kazakhstan-map.jpg">
+    <link rel="icon" type="image/svg+xml" href="images/fav-kazakhstan-map.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ==========================================================================
+       ҰСТАЗ ЛАБ DESIGN SYSTEM & AUTHENTIC CARTOGRAPHIC PALETTES
+       ========================================================================== */
+    :root {
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #B500C9 0%, #7500EE 62%, #2A17FF 100%);
+      --brand-accent: #EA580C;
+      --brand-accent-hover: #F97316;
+
+      /* Natural Geographic Cartography Colors */
+      --map-land-default: #2E5C3B;
+      --map-land-hover: #3E7A4F;
+      --map-land-selected: #0EA5E9;
+      --map-land-stroke: #1B3824;
+      --map-water-color: #0369A1;
+      --map-water-hover: #0284C7;
+      --map-river-color: #38BDF8;
+      --map-mountain-color: #78350F;
+      --map-neighbor-color: #1F2937;
+      --map-neighbor-stroke: #374151;
+
+      --bg-dark: #090816;
+      --bg-card: #13112A;
+      --bg-card-hover: #1A173A;
+      --bg-surface: #1E1B44;
+      --bg-surface-light: #2A265E;
+      --border-color: rgba(156, 0, 174, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --text-gold: #FBBF24;
+      --text-emerald: #34D399;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+      --shadow-glow: 0 0 25px rgba(156, 0, 174, 0.35);
+      --shadow-btn: 0 4px 16px rgba(99, 0, 202, 0.45);
+
+      --transition-fast: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-normal: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 12% 10%, #150D30 0%, var(--bg-dark) 60%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Oswald', 'Inter', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(9, 8, 22, 0.8); }
+    ::-webkit-scrollbar-thumb { background: rgba(99, 0, 202, 0.45); border-radius: var(--radius-sm); }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(156, 0, 174, 0.7); }
+
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    main.container, main {
+      flex: 1;
+      padding-top: 24px;
+      padding-bottom: 40px;
+    }
+
+    /* ==========================================================================
+       APP HEADER & CONTROLS
+       ========================================================================== */
+    .app-header {
+      background: rgba(19, 17, 42, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-logo-badge {
+      width: 44px;
+      height: 44px;
+      background: var(--brand-gradient);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      color: #fff;
+      box-shadow: var(--shadow-btn);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 18px;
+      line-height: 1.1;
+      background: linear-gradient(90deg, #FFFFFF, #E0E7FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-text span {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition-fast);
+      user-select: none;
+    }
+    .nav-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .nav-btn.active {
+      color: #fff;
+      background: var(--bg-surface-light);
+      border-color: var(--border-color);
+      box-shadow: inset 0 0 12px rgba(156, 0, 174, 0.2);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .lang-btn.active {
+      background: var(--brand-purple);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(99, 0, 202, 0.4);
+    }
+
+    .icon-ctrl-btn {
+      width: 38px;
+      height: 38px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-fast);
+    }
+    .icon-ctrl-btn:hover {
+      color: #fff;
+      border-color: var(--brand-magenta);
+      transform: translateY(-1px);
+    }
+
+    /* Kazakh Alphabet Banner / Badge */
+    .kz-alphabet-bar {
+      background: rgba(99, 0, 202, 0.15);
+      border-bottom: 1px solid rgba(156, 0, 174, 0.2);
+      padding: 6px 16px;
+      font-size: 11.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .kz-char-tag {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text-gold);
+      font-weight: bold;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 9px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition-normal);
+      user-select: none;
+    }
+    .btn-primary {
+      background: var(--brand-gradient);
+      color: #fff;
+      box-shadow: var(--shadow-btn);
+    }
+    .btn-primary:hover {
+      background: var(--brand-gradient-hover);
+      box-shadow: 0 6px 20px rgba(156, 0, 174, 0.6);
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: #fff;
+      border-color: var(--border-color);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-surface-light);
+      border-color: var(--brand-magenta);
+      transform: translateY(-2px);
+    }
+    .btn-accent {
+      background: var(--brand-accent);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.4);
+    }
+    .btn-accent:hover {
+      background: var(--brand-accent-hover);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .btn-outline:hover {
+      color: #fff;
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ==========================================================================
+       MAIN VIEWS
+       ========================================================================== */
+    main {
+      flex: 1;
+      padding: 18px 0 36px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       MAP WORKSPACE GRID
+       ========================================================================== */
+    .map-workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .map-main-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Map Toolbar */
+    .map-toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .map-search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 320px;
+      min-width: 200px;
+    }
+    .map-search-input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px 8px 34px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+      transition: var(--transition-fast);
+    }
+    .map-search-input:focus {
+      border-color: var(--brand-magenta);
+      box-shadow: 0 0 10px rgba(156, 0, 174, 0.3);
+    }
+    .search-icon-pos {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .search-autocomplete-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      margin-top: 4px;
+      max-height: 250px;
+      overflow-y: auto;
+      z-index: 50;
+      display: none;
+      box-shadow: var(--shadow-md);
+    }
+    .search-result-item {
+      padding: 8px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .search-result-item:hover {
+      background: var(--bg-surface-light);
+      color: #38BDF8;
+    }
+
+    /* Quick jump buttons */
+    .quick-jump-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .quick-jump-pill {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--text-gold);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      user-select: none;
+    }
+    .quick-jump-pill:hover {
+      background: rgba(251, 191, 36, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .map-layers-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .layer-chip-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: var(--transition-fast);
+      user-select: none;
+    }
+    .layer-chip-btn:hover {
+      color: #fff;
+      border-color: var(--brand-magenta);
+    }
+    .layer-chip-btn.active {
+      color: #fff;
+      background: rgba(14, 165, 233, 0.2);
+      border-color: #0EA5E9;
+    }
+
+    /* Map Stage */
+    .map-viewport-box {
+      background: #0B1320;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      height: 620px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      cursor: grab;
+      user-select: none;
+    }
+    .map-viewport-box:active {
+      cursor: grabbing;
+    }
+
+    .svg-map-element {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    /* SVG Map Styling */
+    .region-path {
+      fill: var(--map-land-default);
+      stroke: rgba(255, 255, 255, 0.4);
+      stroke-width: 1.2;
+      stroke-linejoin: round;
+      cursor: pointer;
+      transition: fill 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+    }
+    .region-path:hover {
+      fill: var(--map-land-hover);
+      stroke: #fff;
+      stroke-width: 2.2;
+      filter: drop-shadow(0 0 8px rgba(14, 165, 233, 0.6));
+    }
+    .region-path.selected {
+      fill: var(--map-land-selected) !important;
+      stroke: #fff !important;
+      stroke-width: 2.8 !important;
+      filter: drop-shadow(0 0 14px rgba(14, 165, 233, 0.9));
+    }
+
+    .water-body-path {
+      fill: var(--map-water-color);
+      stroke: #38BDF8;
+      stroke-width: 1;
+      opacity: 0.9;
+      cursor: pointer;
+    }
+    .water-body-path:hover {
+      fill: var(--map-water-hover);
+      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.8));
+    }
+    .river-line-path {
+      fill: none;
+      stroke: var(--map-river-color);
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.85;
+      cursor: pointer;
+    }
+    .river-line-path:hover {
+      stroke-width: 3.8;
+      stroke: #67E8F9;
+    }
+
+    .mountain-range-symbol {
+      fill: none;
+      stroke: #D97706;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 4, 3;
+      cursor: pointer;
+    }
+    .mountain-range-symbol:hover {
+      stroke: #FBBF24;
+      stroke-width: 3.5;
+    }
+
+    .neighbor-land-path {
+      fill: var(--map-neighbor-color);
+      stroke: var(--map-neighbor-stroke);
+      stroke-width: 1.5;
+      stroke-dasharray: 3, 3;
+    }
+    .neighbor-label {
+      font-size: 13.5px;
+      font-weight: 800;
+      fill: #6B7280;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      pointer-events: none;
+    }
+
+    /* City markers */
+    .city-pin-circle {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .city-pin-circle:hover {
+      transform: scale(1.35);
+    }
+    .city-republican {
+      fill: #F59E0B;
+      stroke: #fff;
+      stroke-width: 2;
+    }
+    .city-regular {
+      fill: #fff;
+      stroke: #0284C7;
+      stroke-width: 1.5;
+    }
+    .city-label-text {
+      font-size: 11px;
+      font-weight: 700;
+      fill: #fff;
+      paint-order: stroke;
+      stroke: #090816;
+      stroke-width: 3px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .region-label-centroid {
+      font-size: 12px;
+      font-weight: 700;
+      fill: #E0E7FF;
+      paint-order: stroke;
+      stroke: #0B1320;
+      stroke-width: 3px;
+      pointer-events: none;
+      user-select: none;
+      text-anchor: middle;
+    }
+
+    /* Map HUD Controls */
+    .map-hud-controls {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 10;
+    }
+    .hud-btn {
+      width: 40px;
+      height: 40px;
+      background: rgba(19, 17, 42, 0.9);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 18px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-fast);
+      user-select: none;
+    }
+    .hud-btn:hover {
+      background: var(--brand-purple);
+      border-color: var(--brand-magenta);
+      transform: scale(1.06);
+    }
+
+    .map-legend-box {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(19, 17, 42, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 11.5px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      pointer-events: none;
+    }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+    }
+
+    /* Guided Tour HUD */
+    .tour-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    /* Side Info Panel Column */
+    .map-sidebar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 620px;
+    }
+
+    .dossier-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .info-header-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(14, 165, 233, 0.2);
+      color: #38BDF8;
+      border: 1px solid rgba(14, 165, 233, 0.4);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .btn-fav-star {
+      background: transparent;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: var(--text-gold);
+      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-fast);
+    }
+    .btn-fav-star:hover, .btn-fav-star.active {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: var(--text-gold);
+      transform: scale(1.1);
+    }
+
+    .info-region-title {
+      font-size: 21px;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .info-region-kz {
+      font-size: 13.5px;
+      color: var(--text-gold);
+      font-weight: 600;
+    }
+
+    .info-metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+    .info-metric-item .lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .info-metric-item .val {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .info-section-block {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .info-section-block h4 {
+      font-size: 11.5px;
+      color: #D8B4FE;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Favorites & History Dropdown */
+    .history-fav-drawer {
+      display: flex;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    /* ==========================================================================
+       TRAINER & QUIZ SCREEN
+       ========================================================================== */
+    .trainer-workspace-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .trainer-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .trainer-stats-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .stat-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trainer-mode-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .trainer-mode-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      user-select: none;
+    }
+    .trainer-mode-btn:hover {
+      color: #fff;
+      border-color: var(--brand-magenta);
+    }
+    .trainer-mode-btn.active {
+      color: #fff;
+      background: var(--brand-purple);
+      border-color: var(--brand-magenta);
+    }
+
+    .difficulty-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .quiz-opt-btn {
+      background: var(--bg-surface);
+      border: 1px solid rgba(156, 0, 174, 0.3);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: var(--transition-fast);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--brand-magenta);
+      background: var(--bg-surface-light);
+      transform: translateY(-2px);
+    }
+    .quiz-opt-btn.correct {
+      background: rgba(16, 185, 129, 0.25) !important;
+      border-color: #10B981 !important;
+      color: #6EE7B7 !important;
+    }
+    .quiz-opt-btn.incorrect {
+      background: rgba(239, 68, 68, 0.25) !important;
+      border-color: #EF4444 !important;
+      color: #FCA5A5 !important;
+    }
+
+    /* Comparison Screen */
+    .compare-workspace-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 30px;
+    }
+    .compare-select-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .form-control {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      color: #fff;
+      font-size: 13.5px;
+      outline: none;
+      transition: var(--transition-fast);
+    }
+    .form-control:focus {
+      border-color: var(--brand-magenta);
+      box-shadow: 0 0 10px rgba(156, 0, 174, 0.3);
+    }
+
+    .compare-result-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .compare-result-table th, .compare-result-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .compare-result-table th {
+      background: var(--bg-surface-light);
+      color: #D8B4FE;
+      font-weight: 700;
+    }
+    .compare-result-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Teacher Constructor */
+    .constructor-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .custom-task-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(19, 17, 42, 0.95);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+    .toast-box.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .toast-success { border-color: #10B981; color: #6EE7B7; }
+    .toast-error { border-color: #EF4444; color: #FCA5A5; }
+
+    /* Modal dialog */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.show {
+      display: flex;
+    }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      max-width: 540px;
+      width: 100%;
+      box-shadow: var(--shadow-md);
+      animation: modalPop 0.25s ease;
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       RESPONSIVE & ADAPTIVE LAYOUT
+       ========================================================================== */
+    @media (max-width: 1100px) {
+      .map-workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .map-viewport-box {
+        height: 520px;
+      }
+      .compare-select-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        height: auto;
+        padding: 10px 0;
+        flex-wrap: wrap;
+      }
+      .header-nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .map-viewport-box {
+        height: 420px;
+      }
+      .quiz-options-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .map-viewport-box {
+        height: 350px;
+      }
+      .map-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .map-search-wrap {
+        max-width: 100%;
+      }
+    }
+
+    /* ==========================================================================
+       PRINT STYLES (A4 CLEAN SHEET)
+       ========================================================================== */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .app-header, .kz-alphabet-bar, .map-toolbar, .map-hud-controls,
+      .header-controls, .btn, .trainer-mode-tabs, .toast-box, .modal-overlay,
+      .history-fav-drawer, .tour-nav-bar {
+        display: none !important;
+      }
+      .map-workspace-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+      }
+      .map-viewport-box {
+        background: #fff !important;
+        border: 2px solid #000 !important;
+        height: 500px !important;
+        box-shadow: none !important;
+      }
+      .region-path {
+        fill: #f3f4f6 !important;
+        stroke: #333 !important;
+      }
+      .region-path.selected {
+        fill: #bae6fd !important;
+        stroke: #0284c7 !important;
+      }
+      .water-body-path {
+        fill: #e0f2fe !important;
+        stroke: #0284c7 !important;
+      }
+      .map-sidebar-card, .trainer-workspace-card, .compare-workspace-card {
+        background: #fff !important;
+        border: 1px solid #ccc !important;
+        color: #000 !important;
+        box-shadow: none !important;
+      }
+      .info-region-title, .info-metric-item .val, h2, h3 {
+        color: #000 !important;
+      }
+      .info-section-block, .info-metrics-grid {
+        background: #f9fafb !important;
+        color: #000 !important;
+        border: 1px solid #e5e7eb !important;
+      }
+    }
+
+    .app-footer {
+      background: rgba(10, 11, 20, 0.85);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 18px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .app-footer a:hover {
+      color: #e9d5ff !important;
+      text-decoration: underline !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ұстаз Лаб Brand Header -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-group" onclick="App.showView('map')">
+        <div class="brand-logo-badge">1UP</div>
+        <div class="brand-text">
+          <h1>Kazakhstan Map</h1>
+          <span>Интерактивная карта Казахстана</span>
+        </div>
+      </div>
+
+      <nav class="header-nav" id="mainNav">
+        <button class="nav-btn active" data-view="map" onclick="App.showView('map')">
+          <span>🗺️</span> <span id="navMapText">Карта</span>
+        </button>
+        <button class="nav-btn" data-view="trainer" onclick="App.showView('trainer')">
+          <span>🎯</span> <span id="navTrainerText">Тренажёр</span>
+        </button>
+        <button class="nav-btn" data-view="compare" onclick="App.showView('compare')">
+          <span>⚖️</span> <span id="navCompareText">Сравнение</span>
+        </button>
+        <button class="nav-btn" data-view="builder" onclick="App.showView('builder')">
+          <span>🛠️</span> <span id="navBuilderText">Конструктор</span>
+        </button>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru" onclick="App.setLanguage('ru')">RU</button>
+          <button class="lang-btn" data-lang="kz" onclick="App.setLanguage('kz')">KZ</button>
+          <button class="lang-btn" data-lang="en" onclick="App.setLanguage('en')">EN</button>
+        </div>
+        <button class="icon-ctrl-btn" id="btnRandomFact" onclick="App.showRandomFactModal()" title="Случайный факт о Казахстане">
+          🎲
+        </button>
+        <button class="icon-ctrl-btn" id="btnSoundToggle" onclick="App.toggleSound()" title="Звук">
+          <span id="soundIcon">🔊</span>
+        </button>
+        <button class="icon-ctrl-btn" onclick="App.toggleFullscreen()" title="Полноэкранный режим">
+          <i class="fas fa-expand"></i>
+        </button>
+        <a href="/for-teachers/app" class="icon-ctrl-btn" title="Каталог приложений" style="text-decoration:none;">
+          <i class="fas fa-th-large"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Views Container -->
+  <main class="container">
+
+    <!-- VIEW 1: INTERACTIVE CENTRAL MAP -->
+    <section class="view-section active" id="view-map">
+      <div class="map-workspace-grid">
+        
+        <!-- Left: Interactive Map Column -->
+        <div class="map-main-column">
+          
+          <!-- Map Toolbar -->
+          <div class="map-toolbar">
+            <!-- Search bar -->
+            <div class="map-search-wrap">
+              <span class="search-icon-pos">🔍</span>
+              <input type="text" class="map-search-input" id="mapSearchInput" placeholder="Поиск области, города, реки..." oninput="App.handleSearchInput(event)">
+              <div class="search-autocomplete-dropdown" id="searchAutocompleteList"></div>
+            </div>
+
+            <!-- Quick Jumps -->
+            <div class="quick-jump-group">
+              <span class="quick-jump-pill" onclick="App.selectCity('astana')">★ Астана</span>
+              <span class="quick-jump-pill" onclick="App.selectCity('almaty_city')">Алматы</span>
+              <span class="quick-jump-pill" onclick="App.selectCity('shymkent')">Шымкент</span>
+            </div>
+
+            <!-- Layer Toggles -->
+            <div class="map-layers-group">
+              <button class="layer-chip-btn active" id="layerBtnCities" onclick="App.toggleMapLayer('cities')">
+                <span>🏙️</span> <span id="lblLayerCities">Города</span>
+              </button>
+              <button class="layer-chip-btn active" id="layerBtnWaters" onclick="App.toggleMapLayer('waters')">
+                <span>🌊</span> <span id="lblLayerWaters">Воды</span>
+              </button>
+              <button class="layer-chip-btn active" id="layerBtnMountains" onclick="App.toggleMapLayer('mountains')">
+                <span>⛰️</span> <span id="lblLayerMountains">Горы</span>
+              </button>
+              <button class="layer-chip-btn active" id="layerBtnLabels" onclick="App.toggleMapLayer('labels')">
+                <span>🏷️</span> <span id="lblLayerLabels">Подписи</span>
+              </button>
+              <button class="btn btn-outline btn-sm" onclick="App.toggleContourMap()" id="btnContourToggle" title="Скрыть/показать подписи для проверки знаний">
+                <span>🗺️</span> <span id="lblContourMode">Контурная</span>
+              </button>
+              <button class="btn btn-outline btn-sm" onclick="App.exportMapPNG()" title="Экспорт в PNG">
+                <span>📷</span> PNG
+              </button>
+              <button class="btn btn-outline btn-sm" onclick="App.printMapA4()" title="Печать A4">
+                <span>🖨️</span> A4
+              </button>
+            </div>
+          </div>
+
+          <!-- Guided Tour & History Strip -->
+          <div class="tour-nav-bar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-weight:700; color:var(--text-gold);" id="tourLabel">Экскурсия:</span>
+              <button class="btn btn-outline btn-sm" onclick="App.tourStep(-1)">◄ <span id="tourPrev">Пред.</span></button>
+              <button class="btn btn-outline btn-sm" onclick="App.tourStep(1)"><span id="tourNext">След.</span> ►</button>
+              <span id="tourCurrentName" style="color:#fff; font-weight:600;">Астана</span>
+            </div>
+            <div class="history-fav-drawer" id="quickFavsDrawer">
+              <span style="color:var(--text-muted);" id="favsLabel">Избранное:</span>
+              <span id="favsPillsContainer" style="display:flex; gap:4px;"></span>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Map Viewport -->
+          <div class="map-viewport-box" id="mapViewportBox">
+            <svg id="kzSvgMap" class="svg-map-element" viewBox="0 0 1100 700" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="glow-filter" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+              </defs>
+
+              <!-- Layer 0: Neighboring Countries and Caspian Sea -->
+              <g id="layerNeighbors">
+                <!-- Russia (North & West) -->
+                <path class="neighbor-land-path" d="M 10 10 L 1090 10 L 1090 90 L 880 180 L 830 140 L 760 170 L 680 110 L 580 90 L 480 110 L 320 80 L 220 120 L 140 100 L 10 210 Z" />
+                <text x="520" y="55" class="neighbor-label">Россия / Ресей / Russia</text>
+
+                <!-- China (East) -->
+                <path class="neighbor-land-path" d="M 980 230 L 1090 230 L 1090 690 L 930 690 L 930 520 L 980 430 L 970 330 Z" />
+                <text x="1000" y="440" class="neighbor-label" transform="rotate(90 1000 440)">Китай / Қытай / China</text>
+
+                <!-- Kyrgyzstan (South) -->
+                <path class="neighbor-land-path" d="M 720 540 L 890 530 L 890 620 L 710 610 Z" />
+                <text x="750" y="585" class="neighbor-label">Кыргызстан</text>
+
+                <!-- Uzbekistan (South) -->
+                <path class="neighbor-land-path" d="M 280 500 L 680 540 L 680 690 L 280 690 Z" />
+                <text x="440" y="620" class="neighbor-label">Узбекистан</text>
+
+                <!-- Turkmenistan (Southwest) -->
+                <path class="neighbor-land-path" d="M 70 570 L 260 570 L 260 690 L 70 690 Z" />
+                <text x="120" y="640" class="neighbor-label">Туркменистан</text>
+
+                <!-- Caspian Sea (West Water) -->
+                <path class="water-body-path" d="M 10 320 C 60 340 70 420 50 500 C 30 560 60 620 40 690 L 10 690 Z" />
+                <text x="25" y="480" fill="#93C5FD" font-size="12" font-weight="700" transform="rotate(-90 25 480)">Каспий теңізі / Каспийское море</text>
+              </g>
+
+              <!-- Layer 1: 17 Regions of Kazakhstan -->
+              <g id="layerRegions">
+                <!-- 1. Западно-Казахстанская (West Kazakhstan) -->
+                <path id="reg_west_kz" class="region-path" data-id="west_kz" d="M 60 180 L 150 140 L 220 180 L 210 270 L 150 300 L 80 280 L 60 210 Z" />
+                
+                <!-- 2. Атырауская (Atyrau) -->
+                <path id="reg_atyrau" class="region-path" data-id="atyrau" d="M 80 280 L 150 300 L 200 300 L 220 380 L 160 440 L 100 420 L 70 340 Z" />
+
+                <!-- 3. Мангистауская (Mangystau) -->
+                <path id="reg_mangystau" class="region-path" data-id="mangystau" d="M 100 420 L 160 440 L 210 440 L 230 570 L 110 570 L 80 500 Z" />
+
+                <!-- 4. Актюбинская (Aktobe) -->
+                <path id="reg_aktobe" class="region-path" data-id="aktobe" d="M 220 180 L 330 160 L 370 240 L 360 380 L 280 430 L 200 300 L 210 270 Z" />
+
+                <!-- 5. Костанайская (Kostanay) -->
+                <path id="reg_kostanay" class="region-path" data-id="kostanay" d="M 330 160 L 460 130 L 470 240 L 410 330 L 350 320 L 370 240 Z" />
+
+                <!-- 6. Северо-Казахстанская (North Kazakhstan) -->
+                <path id="reg_north_kz" class="region-path" data-id="north_kz" d="M 460 130 L 580 110 L 590 190 L 510 210 L 470 170 Z" />
+
+                <!-- 7. Акмолинская (Akmola, surrounds Astana) -->
+                <path id="reg_akmola" class="region-path" data-id="akmola" d="M 470 210 L 590 190 L 620 270 L 540 310 L 460 270 Z" />
+
+                <!-- 8. Павлодарская (Pavlodar) -->
+                <path id="reg_pavlodar" class="region-path" data-id="pavlodar" d="M 590 190 L 720 170 L 760 250 L 680 290 L 620 270 Z" />
+
+                <!-- 9. Карагандинская (Karaganda) -->
+                <path id="reg_karaganda" class="region-path" data-id="karaganda" d="M 540 310 L 680 290 L 750 340 L 720 440 L 600 450 L 520 380 Z" />
+
+                <!-- 10. Улытауская (Ulytau - formed 2022) -->
+                <path id="reg_ulytau" class="region-path" data-id="ulytau" d="M 360 320 L 480 310 L 520 380 L 510 480 L 400 470 L 360 380 Z" />
+
+                <!-- 11. Кызылординская (Kyzylorda) -->
+                <path id="reg_kyzylorda" class="region-path" data-id="kyzylorda" d="M 280 430 L 380 410 L 480 470 L 470 540 L 330 520 L 260 480 Z" />
+
+                <!-- 12. Туркестанская (Turkestan, surrounds Shymkent) -->
+                <path id="reg_turkestan" class="region-path" data-id="turkestan" d="M 470 520 L 560 480 L 620 540 L 580 610 L 500 580 Z" />
+
+                <!-- 13. Жамбылская (Zhambyl) -->
+                <path id="reg_zhambyl" class="region-path" data-id="zhambyl" d="M 560 470 L 670 440 L 710 520 L 640 540 L 580 500 Z" />
+
+                <!-- 14. Алматинская (Almaty region, center Qonayev) -->
+                <path id="reg_almaty_obl" class="region-path" data-id="almaty_obl" d="M 680 440 L 780 430 L 800 510 L 720 530 Z" />
+
+                <!-- 15. Жетысуская (Zhetysu - formed 2022, center Taldykorgan) -->
+                <path id="reg_zhetysu" class="region-path" data-id="zhetysu" d="M 750 340 L 860 330 L 890 440 L 790 450 L 730 400 Z" />
+
+                <!-- 16. Абайская (Abai - formed 2022, center Semey) -->
+                <path id="reg_abai" class="region-path" data-id="abai" d="M 720 230 L 860 220 L 880 320 L 760 340 L 700 270 Z" />
+
+                <!-- 17. Восточно-Казахстанская (East Kazakhstan, center Oskemen) -->
+                <path id="reg_east_kz" class="region-path" data-id="east_kz" d="M 860 200 L 960 190 L 980 310 L 880 320 Z" />
+              </g>
+
+              <!-- Layer 2: Physical Geography: Lakes, Rivers, Relief -->
+              <g id="layerWaters">
+                <!-- Lake Balkhash (Characteristic curved crescent shape) -->
+                <path class="water-body-path" d="M 660 430 C 720 410 770 420 810 440 C 780 450 720 440 660 430 Z" />
+                <!-- Aral Sea (North & South remnants) -->
+                <path class="water-body-path" d="M 280 450 C 310 445 320 475 295 485 C 275 480 270 460 280 450 Z" />
+                <!-- Lake Zaysan -->
+                <ellipse cx="915" cy="275" rx="26" ry="12" class="water-body-path" />
+                <!-- Lake Alakol -->
+                <ellipse cx="855" cy="380" rx="22" ry="10" class="water-body-path" />
+
+                <!-- Rivers -->
+                <!-- Irtysh (Ертіс) -->
+                <path class="river-line-path" d="M 940 270 Q 840 230 760 220 T 630 140" />
+                <!-- Syr Darya (Сырдария) -->
+                <path class="river-line-path" d="M 570 580 Q 520 530 460 490 T 310 465" />
+                <!-- Ili (Іле) -->
+                <path class="river-line-path" d="M 880 460 Q 800 470 740 450 T 685 435" />
+                <!-- Ural / Zhaiyk (Жайық) -->
+                <path class="river-line-path" d="M 150 140 Q 150 240 140 330 T 130 380" />
+                <!-- Ishim / Esil (Есіл) -->
+                <path class="river-line-path" d="M 590 280 Q 530 250 510 190 T 490 120" />
+              </g>
+
+              <g id="layerMountains">
+                <!-- Altai Mountains -->
+                <path class="mountain-range-symbol" d="M 890 190 L 970 210 L 980 270" />
+                <!-- Tien Shan / Zhetysu Alatau -->
+                <path class="mountain-range-symbol" d="M 740 520 L 840 510 L 890 470" />
+                <!-- Saryarka Upland -->
+                <path class="mountain-range-symbol" d="M 510 330 L 610 320 L 650 370" />
+                <!-- Ulytau Range -->
+                <path class="mountain-range-symbol" d="M 430 370 L 450 410 L 440 440" />
+              </g>
+
+              <!-- Layer 3: Cities and Capitals -->
+              <g id="layerCities">
+                <!-- 3 Republican Significance Cities -->
+                <!-- Astana (Capital) -->
+                <g class="city-pin-group" onclick="App.selectCity('astana')">
+                  <circle cx="538" cy="245" r="7" class="city-pin-circle city-republican" />
+                  <polygon points="538,240 540,244 544,244 541,247 542,251 538,248 534,251 535,247 532,244 536,244" fill="#090816" />
+                  <text x="548" y="249" class="city-label-text" style="fill:#FBBF24;">Астана ★</text>
+                </g>
+
+                <!-- Almaty -->
+                <g class="city-pin-group" onclick="App.selectCity('almaty_city')">
+                  <circle cx="755" cy="515" r="6" class="city-pin-circle city-republican" />
+                  <text x="765" y="519" class="city-label-text">Алматы</text>
+                </g>
+
+                <!-- Shymkent -->
+                <g class="city-pin-group" onclick="App.selectCity('shymkent')">
+                  <circle cx="560" cy="565" r="6" class="city-pin-circle city-republican" />
+                  <text x="570" y="569" class="city-label-text">Шымкент</text>
+                </g>
+
+                <!-- Regional Centers -->
+                <circle cx="150" cy="205" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('oral')" /><text x="157" y="209" class="city-label-text">Орал</text>
+                <circle cx="132" cy="365" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('atyrau_c')" /><text x="140" y="369" class="city-label-text">Атырау</text>
+                <circle cx="120" cy="495" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('aktau')" /><text x="127" y="499" class="city-label-text">Ақтау</text>
+                <circle cx="285" cy="240" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('aktobe_c')" /><text x="292" y="244" class="city-label-text">Ақтөбе</text>
+                <circle cx="395" cy="180" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('kostanay_c')" /><text x="402" y="184" class="city-label-text">Қостанай</text>
+                <circle cx="510" cy="140" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('petropavl')" /><text x="517" y="144" class="city-label-text">Петропавл</text>
+                <circle cx="505" cy="195" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('kokshetau')" /><text x="512" y="199" class="city-label-text">Көкшетау</text>
+                <circle cx="670" cy="210" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('pavlodar_c')" /><text x="677" y="214" class="city-label-text">Павлодар</text>
+                <circle cx="610" cy="335" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('karaganda_c')" /><text x="617" y="339" class="city-label-text">Қарағанды</text>
+                <circle cx="450" cy="390" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('zhezkazgan')" /><text x="457" y="394" class="city-label-text">Жезқазған</text>
+                <circle cx="410" cy="475" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('kyzylorda_c')" /><text x="417" y="479" class="city-label-text">Қызылорда</text>
+                <circle cx="525" cy="535" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('turkestan_c')" /><text x="532" y="539" class="city-label-text">Түркістан</text>
+                <circle cx="635" cy="515" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('taraz')" /><text x="642" y="519" class="city-label-text">Тараз</text>
+                <circle cx="735" cy="480" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('qonayev')" /><text x="742" y="484" class="city-label-text">Қонаев</text>
+                <circle cx="810" cy="420" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('taldykorgan')" /><text x="817" y="424" class="city-label-text">Талдықорған</text>
+                <circle cx="785" cy="270" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('semey')" /><text x="792" y="274" class="city-label-text">Семей</text>
+                <circle cx="910" cy="235" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('oskemen')" /><text x="917" y="239" class="city-label-text">Өскемен</text>
+              </g>
+
+              <!-- Layer 4: Region Labels -->
+              <g id="layerLabels">
+                <text x="140" y="250" class="region-label-centroid">Батыс Қазақстан</text>
+                <text x="150" y="395" class="region-label-centroid">Атырау</text>
+                <text x="170" y="515" class="region-label-centroid">Маңғыстау</text>
+                <text x="280" y="320" class="region-label-centroid">Ақтөбе</text>
+                <text x="410" y="260" class="region-label-centroid">Қостанай</text>
+                <text x="530" y="165" class="region-label-centroid">Солтүстік Қазақстан</text>
+                <text x="525" y="285" class="region-label-centroid">Ақмола</text>
+                <text x="680" y="250" class="region-label-centroid">Павлодар</text>
+                <text x="640" y="375" class="region-label-centroid">Қарағанды</text>
+                <text x="440" y="425" class="region-label-centroid">Ұлытау</text>
+                <text x="370" y="490" class="region-label-centroid">Қызылорда</text>
+                <text x="545" y="565" class="region-label-centroid">Түркістан</text>
+                <text x="635" y="485" class="region-label-centroid">Жамбыл</text>
+                <text x="745" y="465" class="region-label-centroid">Алматы облысы</text>
+                <text x="825" y="395" class="region-label-centroid">Жетісу</text>
+                <text x="795" y="310" class="region-label-centroid">Абай</text>
+                <text x="925" y="270" class="region-label-centroid">Шығыс Қазақстан</text>
+              </g>
+            </svg>
+
+            <!-- Map HUD Zoom and Reset Controls -->
+            <div class="map-hud-controls">
+              <button class="hud-btn" onclick="App.zoomMap(1.25)" title="Увеличить">+</button>
+              <button class="hud-btn" onclick="App.zoomMap(0.8)" title="Уменьшить">−</button>
+              <button class="hud-btn" onclick="App.resetMapZoom()" title="Сбросить масштаб">⟲</button>
+            </div>
+
+            <!-- Map legend overlay -->
+            <div class="map-legend-box" id="mapLegendBox">
+              <div class="legend-row">
+                <span class="legend-swatch" style="background:#2E5C3B; border:1px solid #fff;"></span>
+                <span id="legOblasts">17 областей РК</span>
+              </div>
+              <div class="legend-row">
+                <span style="color:#FBBF24; font-weight:800;">★</span>
+                <span id="legRepCities">3 города респ. значения</span>
+              </div>
+              <div class="legend-row">
+                <span class="legend-swatch" style="background:#0369A1;"></span>
+                <span id="legWaters">Озёра, моря и реки</span>
+              </div>
+              <div class="legend-row">
+                <span class="legend-swatch" style="background:#78350F; border:1px dashed #D97706;"></span>
+                <span id="legMountains">Горные хребты</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Region Dossier / Info Panel -->
+        <div class="map-sidebar-card" id="mapSidebarCard">
+          <div class="dossier-top-row">
+            <div>
+              <span class="info-header-badge" id="infoRegionType">Область Казахстана</span>
+              <h2 class="info-region-title" id="infoRegionTitle">Астана</h2>
+              <div class="info-region-kz" id="infoRegionKz">Астана қаласы</div>
+            </div>
+            <button class="btn-fav-star" id="btnToggleFavorite" onclick="App.toggleCurrentFavorite()" title="Добавить в избранное">
+              ★
+            </button>
+          </div>
+
+          <div class="info-metrics-grid">
+            <div class="info-metric-item">
+              <div class="lbl" id="lblDossierCenter">Админ. центр:</div>
+              <div class="val" id="infoAdminCenter">Астана</div>
+            </div>
+            <div class="info-metric-item">
+              <div class="lbl" id="lblDossierArea">Площадь:</div>
+              <div class="val" id="infoArea">797 км²</div>
+            </div>
+            <div class="info-metric-item">
+              <div class="lbl" id="lblDossierPop">Население (2024):</div>
+              <div class="val" id="infoPopulation">1 430 000 чел.</div>
+            </div>
+            <div class="info-metric-item">
+              <div class="lbl" id="lblDossierCities">Крупные города:</div>
+              <div class="val" id="infoMajorCities">Астана</div>
+            </div>
+          </div>
+
+          <div class="info-section-block">
+            <h4><span style="color:#38BDF8;">🌿</span> <span id="lblDossierNature">Природа и рельеф</span></h4>
+            <div id="infoNatureText" style="color:var(--text-main);">
+              Степная равнина в бассейне реки Есиль (Ишим). Континентальный сухой климат с тёплым летом и морозной зимой.
+            </div>
+          </div>
+
+          <div class="info-section-block">
+            <h4><span style="color:#FBBF24;">🏛️</span> <span id="lblDossierLandmarks">Достопримечательности</span></h4>
+            <div id="infoLandmarksText" style="color:var(--text-main);">
+              Монумент Байтерек, Дворец мира и согласия (Пирамида), мечеть Хазрет Султан, сфера Нұр Әлем (EXPO), ТРЦ Хан Шатыр.
+            </div>
+          </div>
+
+          <div class="info-section-block" style="background:rgba(99, 0, 202, 0.15); border:1px solid rgba(156, 0, 174, 0.3);">
+            <h4><span style="color:#F472B6;">💡</span> <span id="lblDossierFact">Интересный географический факт</span></h4>
+            <div id="infoFactText" style="color:#E0E7FF; font-style:italic;">
+              Астана является второй самой холодной столицей в мире после Улан-Батора.
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-top:auto;">
+            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="App.printRegionDossier()">
+              🖨️ <span id="lblPrintDossier">Печать карточки</span>
+            </button>
+            <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="App.compareWithCurrent()">
+              ⚖️ <span id="lblCompareWith">Сравнить</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: TRAINER & QUIZ SCREEN -->
+    <section class="view-section" id="view-trainer">
+      <div class="trainer-workspace-card">
+        
+        <div class="trainer-meta-row">
+          <div>
+            <h2 style="font-size: 22px; color:#fff;" id="trainerHeaderTitle">Географический тренажёр</h2>
+            <div style="font-size:13px; color:var(--text-muted);" id="trainerHeaderSub">Проверьте знания географии Казахстана в 6 обучающих режимах</div>
+          </div>
+
+          <div class="trainer-stats-pills">
+            <div class="difficulty-select-wrap">
+              <span id="lblDifficulty">Сложность:</span>
+              <select class="form-control" style="width:auto; padding:4px 8px; font-size:12px;" id="trainerDifficultySelect" onchange="App.setTrainerDifficulty(this.value)">
+                <option value="easy">Жеңіл / Легкий</option>
+                <option value="medium" selected>Орташа / Средний</option>
+                <option value="hard">Қиын / Сложный</option>
+              </select>
+            </div>
+            <div class="stat-pill" style="color:#FBBF24;">
+              <span>🏆</span> <span id="lblScore">Баллы:</span> <span id="trainerScoreVal">0</span>
+            </div>
+            <div class="stat-pill" style="color:#F97316;">
+              <span>🔥</span> <span id="lblStreak">Серия:</span> <span id="trainerStreakVal">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Trainer Modes -->
+        <div class="trainer-mode-tabs">
+          <button class="trainer-mode-btn active" data-mode="find_region" onclick="App.switchTrainerMode('find_region')">
+            1. <span id="tm1">Найди область</span>
+          </button>
+          <button class="trainer-mode-btn" data-mode="find_center" onclick="App.switchTrainerMode('find_center')">
+            2. <span id="tm2">Центры областей</span>
+          </button>
+          <button class="trainer-mode-btn" data-mode="find_city" onclick="App.switchTrainerMode('find_city')">
+            3. <span id="tm3">Города Казахстана</span>
+          </button>
+          <button class="trainer-mode-btn" data-mode="find_neighbor" onclick="App.switchTrainerMode('find_neighbor')">
+            4. <span id="tm4">Соседи</span>
+          </button>
+          <button class="trainer-mode-btn" data-mode="find_water" onclick="App.switchTrainerMode('find_water')">
+            5. <span id="tm5">Реки и озёра</span>
+          </button>
+          <button class="trainer-mode-btn" data-mode="find_mountain" onclick="App.switchTrainerMode('find_mountain')">
+            6. <span id="tm6">Горы и рельеф</span>
+          </button>
+          <button class="trainer-mode-btn" data-mode="random" onclick="App.switchTrainerMode('random')" style="border-color:#F59E0B; color:#FBBF24;">
+            🎲 <span id="tmRandom">Случайный режим</span>
+          </button>
+        </div>
+
+        <div style="background:var(--bg-surface); border-radius:var(--radius-lg); padding:24px; margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div style="font-size:13px; color:#D8B4FE; font-weight:700;" id="trainerQuestionMeta">Вопрос 1 из 10</div>
+            <div style="font-size:12px; color:var(--text-muted);" id="trainerStatsSummary">Верно: 0 | Ошибок: 0</div>
+          </div>
+          <div style="font-size:18px; font-weight:600; color:#fff; line-height:1.4; margin-bottom:18px;" id="trainerPromptText">
+            Определите административный центр области:
+          </div>
+
+          <!-- Multiple choice grid -->
+          <div class="quiz-options-grid" id="trainerQuizOptionsGrid">
+            <!-- Dynamic option buttons -->
+          </div>
+
+          <!-- Feedback notification card -->
+          <div id="trainerFeedbackCard" style="display:none; padding:14px 18px; border-radius:var(--radius-sm); margin-bottom:14px; font-size:14px;"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="App.requestTrainerHint()">💡 <span id="lblBtnHint">Подсказка</span></button>
+            <button class="btn btn-outline btn-sm" id="btnRepeatMistakes" style="display:none;" onclick="App.repeatMistakes()">🔄 <span id="lblBtnRepeat">Повторить ошибки</span></button>
+            <button class="btn btn-outline btn-sm" onclick="App.printQuizWorksheet()">🖨️ <span id="lblBtnPrintQuiz">Печать теста</span></button>
+          </div>
+          <button class="btn btn-primary" id="btnNextQuizQuestion" style="display:none;" onclick="App.nextQuizQuestion()">
+            <span id="lblBtnNext">Следующий вопрос</span> ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: REGIONAL COMPARISON TOOL -->
+    <section class="view-section" id="view-compare">
+      <div class="compare-workspace-card">
+        <h2 style="font-size: 22px; color:#fff; margin-bottom:6px;" id="compareTitle">Сравнение регионов Казахстана</h2>
+        <p style="color:var(--text-muted); font-size:13.5px; margin-bottom:24px;" id="compareSub">
+          Выберите две области или города для сопоставления площади, населения, географии, центров и достопримечательностей.
+        </p>
+
+        <div class="compare-select-grid">
+          <div>
+            <label class="form-label" id="lblComp1">Регион 1:</label>
+            <select class="form-control" id="compareSelect1" onchange="App.updateComparison()"></select>
+          </div>
+          <div>
+            <label class="form-label" id="lblComp2">Регион 2:</label>
+            <select class="form-control" id="compareSelect2" onchange="App.updateComparison()"></select>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-surface); border-radius:var(--radius-md); overflow-x:auto;">
+          <table class="compare-result-table">
+            <thead>
+              <tr>
+                <th id="thParam">Характеристика</th>
+                <th id="compareCol1Title">Регион 1</th>
+                <th id="compareCol2Title">Регион 2</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: TEACHER CONSTRUCTOR -->
+    <section class="view-section" id="view-builder">
+      <div class="constructor-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2 style="font-size: 22px; color:#fff;" id="constructorTitle">Конструктор географических заданий</h2>
+            <p style="color:var(--text-muted); font-size:13.5px;" id="constructorSub">
+              Создавайте собственные задания по карте Казахстана для уроков географии, сохраняйте в наборы и экспортируйте в JSON.
+            </p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="App.exportCustomQuizJSON()">📥 <span id="btnExportJson">Экспорт JSON</span></button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer; margin:0;">
+              📤 <span id="btnImportJson">Импорт JSON</span>
+              <input type="file" id="importCustomQuizInput" accept=".json" style="display:none;" onchange="App.importCustomQuizJSON(event)">
+            </label>
+          </div>
+        </div>
+
+        <form id="customQuizForm" onsubmit="App.saveCustomQuestion(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" id="lblCqType">Тип задания:</label>
+              <select class="form-control" id="cqType">
+                <option value="find_region">1. Поиск области</option>
+                <option value="find_center">2. Административный центр</option>
+                <option value="find_city">3. Города Казахстана</option>
+                <option value="find_neighbor">4. Соседние государства</option>
+                <option value="find_water">5. Водные объекты</option>
+                <option value="find_mountain">6. Горы и рельеф</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="lblCqObj">Связанный объект на карте:</label>
+              <select class="form-control" id="cqTargetObject"></select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" id="lblCqPrompt">Текст вопроса / задание:</label>
+              <input type="text" class="form-control" id="cqPrompt" placeholder="Например: Какой город является центром Абайской области?" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="lblCqCorrect">Правильный ответ:</label>
+              <input type="text" class="form-control" id="cqCorrect" placeholder="Семей" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" id="lblCqDistractors">Неправильные варианты (через запятую):</label>
+              <input type="text" class="form-control" id="cqDistractors" placeholder="Павлодар, Өскемен, Қарағанды" required>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" id="lblCqHint">Подсказка для ученика:</label>
+              <input type="text" class="form-control" id="cqHint" placeholder="Исторический культурный центр на реке Иртыш.">
+            </div>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn btn-primary" id="btnSaveTask">💾 Сохранить задание</button>
+            <button type="button" class="btn btn-outline" id="btnClearForm" onclick="document.getElementById('customQuizForm').reset()">Очистить</button>
+          </div>
+        </form>
+
+        <h3 style="color:#fff; font-size:17px; margin:28px 0 14px;">
+          <span id="lblCustomListTitle">Созданные задания</span> (<span id="customQuestionsCount">0</span>)
+        </h3>
+        <div id="customQuestionsListContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       APP FOOTER
+       ========================================================================== -->
+  <footer class="app-footer no-print">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Интерактивная карта Казахстана»</span>
+      <div class="footer-links" style="display:flex; align-items:center; gap:16px;">
+        <a href="/for-teachers/app" style="color:#c084fc; text-decoration:none; font-weight:600;"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" style="color:#c084fc; text-decoration:none; font-weight:600;"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal for Random Geographic Facts -->
+  <div class="modal-overlay" id="factModal" onclick="if(event.target === this) App.closeFactModal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="color:#FBBF24; font-size:18px;" id="modalFactTitle">🎲 Географический факт о Казахстане</h3>
+        <button class="btn btn-outline btn-sm" onclick="App.closeFactModal()">✕</button>
+      </div>
+      <div id="modalFactBody" style="font-size:15px; line-height:1.6; color:#fff; margin-bottom:20px;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-secondary btn-sm" onclick="App.showRandomFactModal()">🎲 <span id="lblNextFact">Другой факт</span></button>
+        <button class="btn btn-primary btn-sm" onclick="App.closeFactModal()">ОК</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast-box" id="toastBox">
+    <span id="toastIcon">✅</span>
+    <span id="toastMsg">Успешно!</span>
+  </div>
+
+  <!-- Hidden canvas for PNG export -->
+  <canvas id="exportCanvas" style="display:none;"></canvas>
+
+  <!-- ==========================================================================
+       JAVASCRIPT APPLICATION ENGINE
+       ========================================================================== -->
+  <script>
+    /**
+     * Ұстаз Лаб Kazakhstan Interactive Map Engine
+     * Pure Vanilla JS + SVG Vector Geometry (No external libraries)
+     */
+
+    // --- Audio Feedback Synth ---
+    const AudioEngine = {
+      ctx: null,
+      enabled: true,
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) this.ctx = new AudioContext();
+        }
+      },
+      beep(freq, duration, type = 'sine') {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch(e) {}
+      },
+      playSuccess() {
+        this.beep(523.25, 0.1, 'triangle');
+        setTimeout(() => this.beep(659.25, 0.12, 'triangle'), 100);
+        setTimeout(() => this.beep(783.99, 0.22, 'triangle'), 220);
+      },
+      playError() {
+        this.beep(280, 0.15, 'sawtooth');
+        setTimeout(() => this.beep(220, 0.25, 'sawtooth'), 120);
+      },
+      playClick() {
+        this.beep(440, 0.05, 'sine');
+      }
+    };
+
+    // --- Comprehensive Verified Geographic Database (Post-2022 Reform) ---
+    const KAZAKHSTAN_REGIONS = [
+      {
+        id: 'west_kz',
+        nameRu: 'Западно-Казахстанская область',
+        nameKz: 'Батыс Қазақстан облысы',
+        nameEn: 'West Kazakhstan Region',
+        center: 'Орал (Уральск)',
+        centerKz: 'Орал қаласы',
+        centerEn: 'Oral',
+        areaKm2: '151 339 км²',
+        population: '693 000 (2024)',
+        majorCities: 'Орал, Ақсай',
+        nature: 'Прикаспийская низменность, возвышенность Общий Сырт, река Урал (Жайық), степи и полупустыни.',
+        landmarks: 'Храм Христа Спасителя, исторический центр Орала, озеро Шалкар, музей М. Шолохова.',
+        fact: 'Река Жайық (Урал) делит область на европейскую и азиатскую части, связывая два континента.'
+      },
+      {
+        id: 'atyrau',
+        nameRu: 'Атырауская область',
+        nameKz: 'Атырау облысы',
+        nameEn: 'Atyrau Region',
+        center: 'Атырау',
+        centerKz: 'Атырау қаласы',
+        centerEn: 'Atyrau',
+        areaKm2: '118 631 км²',
+        population: '703 000 (2024)',
+        majorCities: 'Атырау, Құлсары',
+        nature: 'Прикаспийская низменность ниже уровня Мирового океана, дельта реки Урал, северное побережье Каспия.',
+        landmarks: 'Городище Сарайшык (столица Золотой Орды и Казахского ханства), меловое плато Ақкергешен, месторождение Тенгиз.',
+        fact: 'Город Атырау расположен на двух континентах одновременно: мост через реку Жайық соединяет Европу и Азию.'
+      },
+      {
+        id: 'mangystau',
+        nameRu: 'Мангистауская область',
+        nameKz: 'Маңғыстау облысы',
+        nameEn: 'Mangystau Region',
+        center: 'Ақтау',
+        centerKz: 'Ақтау қаласы',
+        centerEn: 'Aktau',
+        areaKm2: '165 642 км²',
+        population: '787 000 (2024)',
+        majorCities: 'Ақтау, Жаңаөзен, Форт-Шевченко',
+        nature: 'Полуостров Мангышлак, плато Устюрт, глубочайшая сухая впадина Карагие (-132 м), живописный чинк.',
+        landmarks: 'Подземная мечеть Бекет-ата, урочище Бозжыра, Долина шаров Торыш, впадина Қарақия.',
+        fact: 'Впадина Карагие (-132 м) — одна из самых глубоких континентальных впадин на планете.'
+      },
+      {
+        id: 'aktobe',
+        nameRu: 'Актюбинская область',
+        nameKz: 'Ақтөбе облысы',
+        nameEn: 'Aktobe Region',
+        center: 'Ақтөбе',
+        centerKz: 'Ақтөбе қаласы',
+        centerEn: 'Aktobe',
+        areaKm2: '300 629 км²',
+        population: '936 000 (2024)',
+        majorCities: 'Ақтөбе, Хромтау, Шалқар, Қандыағаш',
+        nature: 'Мугоджарские горы (южное продолжение Уральского хребта), степи, реки Эмба (Жем) и Илек.',
+        landmarks: 'Метеоритный кратер Жаманшин, плато Ақтолағай, Мугоджары, мемориальный комплекс Кобыланды батыра.',
+        fact: 'Вторая по площади область Казахстана; метеоритный кратер Жаманшин хранит редкие тектиты (иргизиты).'
+      },
+      {
+        id: 'kostanay',
+        nameRu: 'Костанайская область',
+        nameKz: 'Қостанай облысы',
+        nameEn: 'Kostanay Region',
+        center: 'Қостанай',
+        centerKz: 'Қостанай қаласы',
+        centerEn: 'Kostanay',
+        areaKm2: '196 001 км²',
+        population: '832 000 (2024)',
+        majorCities: 'Қостанай, Рудный, Лисаковск, Жітіқара, Арқалық',
+        nature: 'Торгайская ложбина, Зауральское плато, бассейн реки Тобол, степные черноземы.',
+        landmarks: 'Наурзумский государственный природный заповедник (объект ЮНЕСКО), геоглифы Торгая.',
+        fact: 'Главная житница твердых сортов пшеницы и крупнейший центр железорудной промышленности Казахстана.'
+      },
+      {
+        id: 'north_kz',
+        nameRu: 'Северо-Казахстанская область',
+        nameKz: 'Солтүстік Қазақстан облысы',
+        nameEn: 'North Kazakhstan Region',
+        center: 'Петропавл',
+        centerKz: 'Петропавл қаласы',
+        centerEn: 'Petropavl',
+        areaKm2: '97 993 км²',
+        population: '530 000 (2024)',
+        majorCities: 'Петропавл, Булаев, Мамлютка, Тайынша',
+        nature: 'Лесостепная зона южной окраины Западно-Сибирской равнины, река Есиль (Ишим), тысячи малых озер.',
+        landmarks: 'Поселение Ботай (место древнейшего одомашнивания лошади в мире), озеро Шалкар, озеро Имантау.',
+        fact: 'Ботайская археологическая культура доказала, что человек впервые приручил лошадь около 5500 лет назад именно здесь.'
+      },
+      {
+        id: 'akmola',
+        nameRu: 'Акмолинская область',
+        nameKz: 'Ақмола облысы',
+        nameEn: 'Akmola Region',
+        center: 'Көкшетау',
+        centerKz: 'Көкшетау қаласы',
+        centerEn: 'Kokshetau',
+        areaKm2: '146 219 км²',
+        population: '788 000 (2024)',
+        majorCities: 'Көкшетау, Степногорск, Щучинск, Атбасар',
+        nature: 'Казахский мелкосопочник (Сарыарка), Кокшетауская возвышенность, реликтовые сосновые боры.',
+        landmarks: 'Национальный парк Бурабай (Курорт Боровое, скала Жумбактас, гора Окжетпес), Коргалжынский заповедник (ЮНЕСКО).',
+        fact: 'Коргалжынские озера служат самым северным в Евразии местом гнездования розовых фламинго.'
+      },
+      {
+        id: 'pavlodar',
+        nameRu: 'Павлодарская область',
+        nameKz: 'Павлодар облысы',
+        nameEn: 'Pavlodar Region',
+        center: 'Павлодар',
+        centerKz: 'Павлодар қаласы',
+        centerEn: 'Pavlodar',
+        areaKm2: '124 800 км²',
+        population: '754 000 (2024)',
+        majorCities: 'Павлодар, Екібастұз, Ақсу',
+        nature: 'Прииртышская равнина, долина реки Ертіс (Иртыш), Баянаульский горно-лесной оазис.',
+        landmarks: 'Баянаульский национальный парк (гора Акбет, озеро Жасыбай, скала Кемпиртас), разрез Богатырь.',
+        fact: 'В Экибастузе расположен крупнейший в мире угольный разрез Богатырь, вошедший в Книгу рекордов Гиннесса.'
+      },
+      {
+        id: 'karaganda',
+        nameRu: 'Карагандинская область',
+        nameKz: 'Қарағанды облысы',
+        nameEn: 'Karaganda Region',
+        center: 'Қарағанды',
+        centerKz: 'Қарағанды қаласы',
+        centerEn: 'Karaganda',
+        areaKm2: '239 045 км²',
+        population: '1 135 000 (2024)',
+        majorCities: 'Қарағанды, Теміртау, Балқаш, Саран, Шахтинск',
+        nature: 'Центральная Сарыарка, Каркаралинские горы, полупустыни и степи, северный берег озера Балхаш.',
+        landmarks: 'Каркаралинский национальный парк (озеро Шайтанколь), музей Карлаг в Долинке, Спасский мемориал.',
+        fact: 'Крупнейший индустриально-угольный и металлургический регион Казахстана; до разделения в 2022 году была самой большой областью.'
+      },
+      {
+        id: 'ulytau',
+        nameRu: 'Улытауская область',
+        nameKz: 'Ұлытау облысы',
+        nameEn: 'Ulytau Region',
+        center: 'Жезқазған',
+        centerKz: 'Жезқазған қаласы',
+        centerEn: 'Zhezkazgan',
+        areaKm2: '188 936 км²',
+        population: '221 000 (2024)',
+        majorCities: 'Жезқазған, Сәтбаев, Қаражал',
+        nature: 'Горы Улытау, сухие степи, полупустыни Бетпақдала, богатейшие медные месторождения.',
+        landmarks: 'Мавзолей Жошы хана (старшего сына Чингисхана), мавзолей Алаша хана, священная гора Әулиетау.',
+        fact: 'Образована 8 июня 2022 года. Исторический и географический центр казахских земель, ставка великих ханов.'
+      },
+      {
+        id: 'kyzylorda',
+        nameRu: 'Кызылординская область',
+        nameKz: 'Қызылорда облысы',
+        nameEn: 'Kyzylorda Region',
+        center: 'Қызылорда',
+        centerKz: 'Қызылорда қаласы',
+        centerEn: 'Kyzylorda',
+        areaKm2: '226 019 км²',
+        population: '839 000 (2024)',
+        majorCities: 'Қызылорда, Байқоңыр, Арал, Қазалы',
+        nature: 'Туранская низменность, долина реки Сырдария, пустыни Кызылкум и Приаральские Каракумы, Аральское море.',
+        landmarks: 'Космодром Байконур, мемориал Коркыт Ата, Северное Аральское море (Кокаральская плотина).',
+        fact: 'С космодрома Байконур 12 апреля 1961 года стартовал первый в истории человечества пилотируемый космический полет Юрия Гагарина.'
+      },
+      {
+        id: 'turkestan',
+        nameRu: 'Туркестанская область',
+        nameKz: 'Түркістан облысы',
+        nameEn: 'Turkistan Region',
+        center: 'Түркістан',
+        centerKz: 'Түркістан қаласы',
+        centerEn: 'Turkistan',
+        areaKm2: '116 280 км²',
+        population: '2 140 000 (2024)',
+        majorCities: 'Түркістан, Кентау, Арыс, Сарыағаш, Жетісай',
+        nature: 'Хребет Каратау, долина Сырдарьи, отроги Западного Тянь-Шаня, оазисы и хлопковые поля.',
+        landmarks: 'Мавзолей Ходжи Ахмеда Ясави (ЮНЕСКО), древнее городище Отрар, пещера Ақмешіт, заповедник Ақсу-Жабағылы.',
+        fact: 'Самая густонаселенная область Казахстана и признанная духовная столица тюркского мира.'
+      },
+      {
+        id: 'zhambyl',
+        nameRu: 'Жамбылская область',
+        nameKz: 'Жамбыл облысы',
+        nameEn: 'Zhambyl Region',
+        center: 'Тараз',
+        centerKz: 'Тараз қаласы',
+        centerEn: 'Taraz',
+        areaKm2: '144 264 км²',
+        population: '1 220 000 (2024)',
+        majorCities: 'Тараз, Шу, Жаңатас, Қаратау',
+        nature: 'Хребет Киргизский Алатау, пески Мойынқұм, долина реки Шу (Чу) и Талас.',
+        landmarks: 'Мавзолеи Карахана и Айша-биби, дворцовый комплекс Акыртас (ЮНЕСКО), ущелье Мерке.',
+        fact: 'Таразу более 2000 лет; он был важнейшим узловым городом на Великом Шелковом пути.'
+      },
+      {
+        id: 'almaty_obl',
+        nameRu: 'Алматинская область',
+        nameKz: 'Алматы облысы',
+        nameEn: 'Almaty Region',
+        center: 'Қонаев',
+        centerKz: 'Қонаев қаласы',
+        centerEn: 'Qonayev',
+        areaKm2: '105 100 км²',
+        population: '1 530 000 (2024)',
+        majorCities: 'Қонаев, Қаскелең, Талғар, Есік',
+        nature: 'Северные склоны Заилийского Алатау, Капшагайское водохранилище, долина реки Иле (Или), плато Асы.',
+        landmarks: 'Чарынский каньон, Кольсайские озера, озеро Каинды, петроглифы Танбалы (ЮНЕСКО).',
+        fact: 'В 2022 году центр области перенесен в город Қонаев (бывший Капшагай) на берегу крупнейшего водохранилища.'
+      },
+      {
+        id: 'zhetysu',
+        nameRu: 'Жетысуская область',
+        nameKz: 'Жетісу облысы',
+        nameEn: 'Zhetysu Region',
+        center: 'Талдықорған',
+        centerKz: 'Талдықорған қаласы',
+        centerEn: 'Taldykorgan',
+        areaKm2: '118 500 км²',
+        population: '698 000 (2024)',
+        majorCities: 'Талдықорған, Текелі, Жаркент, Сарқан',
+        nature: 'Хребет Жетысуский (Джунгарский) Алатау, озеро Алаколь, Балхаш-Алакольская впадина, Джунгарские ворота.',
+        landmarks: 'Жаркентская мечеть в стиле пагоды, водопад Бурхан-булак (высочайший в ЦА, 168 м), лечебное озеро Алакөл.',
+        fact: 'Образована 8 июня 2022 года. Исторический край Семиречья (Жетісу) с уникальным природным разнообразием.'
+      },
+      {
+        id: 'abai',
+        nameRu: 'Абайская область',
+        nameKz: 'Абай облысы',
+        nameEn: 'Abai Region',
+        center: 'Семей',
+        centerKz: 'Семей қаласы',
+        centerEn: 'Semey',
+        areaKm2: '185 500 км²',
+        population: '610 000 (2024)',
+        majorCities: 'Семей, Аягөз, Курчатов, Шар',
+        nature: 'Придолинные сосновые ленточные боры вдоль Иртыша, горы Чингизтау, степи Восточной Сарыарки.',
+        landmarks: 'Урочище Жидебай (музей-усадьба Абая), литературный музей Достоевского, подвесной мост через Иртыш.',
+        fact: 'Образована в 2022 году; город Семей признан исторической и духовной колыбелью казахской литературы и движения Алаш.'
+      },
+      {
+        id: 'east_kz',
+        nameRu: 'Восточно-Казахстанская область',
+        nameKz: 'Шығыс Қазақстан облысы',
+        nameEn: 'East Kazakhstan Region',
+        center: 'Өскемен',
+        centerKz: 'Өскемен қаласы',
+        centerEn: 'Oskemen',
+        areaKm2: '97 800 км²',
+        population: '730 000 (2024)',
+        majorCities: 'Өскемен, Риддер, Алтай, Зайсан',
+        nature: 'Рудный Алтай, гора Белуха (Мұзтау, 4506 м), река Иртыш (Ертіс), озеро Зайсан, Бухтарминское водохранилище.',
+        landmarks: 'Катон-Карагайский национальный парк, озеро Маркаколь, гора Белуха, Рахмановские ключи.',
+        fact: 'Здесь расположена высшая вершина Сибири и Алтая — двуглавая гора Белуха (4506 м), а также сосредоточено до 40% гидроресурсов РК.'
+      },
+      {
+        id: 'astana',
+        nameRu: 'город Астана',
+        nameKz: 'Астана қаласы',
+        nameEn: 'Astana City',
+        center: 'Столица Республики Казахстан',
+        centerKz: 'Қазақстан Республикасының Елордасы',
+        centerEn: 'Capital of Kazakhstan',
+        areaKm2: '797 км²',
+        population: '1 430 000 (2024)',
+        majorCities: 'Астана (районы: Алматы, Байқоңыр, Есіл, Нұра, Сарыарқа)',
+        nature: 'Степная равнина в долине реки Есиль (Ишим). Резко континентальный климат с ветреной зимой.',
+        landmarks: 'Монумент Бәйтерек, Триумфальная арка Мәңгілік Ел, ТРЦ Хан Шатыр, Дворец мира и согласия, Нұр Әлем.',
+        fact: 'Главный политический, финансовый и инновационный центр Казахстана; одна из самых динамично растущих столиц Евразии.'
+      },
+      {
+        id: 'almaty_city',
+        nameRu: 'город Алматы',
+        nameKz: 'Алматы қаласы',
+        nameEn: 'Almaty City',
+        center: 'Город республиканского значения',
+        centerKz: 'Республикалық маңызы бар қала',
+        centerEn: 'City of Republican Significance',
+        areaKm2: '682 км²',
+        population: '2 230 000 (2024)',
+        majorCities: 'Алматы (8 административных районов)',
+        nature: 'Предгорья Заилийского Алатау (Северный Тянь-Шань), ущелья Медеу, Алма-Арасан, реки Большая и Малая Алматинка.',
+        landmarks: 'Высокогорный каток Медеу (1691 м), горнолыжный курорт Шымбулак (3200 м), парк Кок-Тобе, Вознесенский кафедральный собор.',
+        fact: 'Крупнейший мегаполис, культурная и экономическая столица страны, давшая миру сорт яблок Апорт.'
+      },
+      {
+        id: 'shymkent',
+        nameRu: 'город Шымкент',
+        nameKz: 'Шымкент қаласы',
+        nameEn: 'Shymkent City',
+        center: 'Город республиканского значения',
+        centerKz: 'Республикалық маңызы бар қала',
+        centerEn: 'City of Republican Significance',
+        areaKm2: '1 163 км²',
+        population: '1 225 000 (2024)',
+        majorCities: 'Шымкент (5 районов)',
+        nature: 'Оазис в предгорьях Угамского хребта, долина реки Бадам. Теплый южный климат с ранней весной.',
+        landmarks: 'Цитадель древнего Шымкента, дендропарк имени Асанбая Аскарова, площадь Аль-Фараби, этнопарк Кен-Баба.',
+        fact: 'Третий мегаполис Казахстана, признанный в 2020 году Культурной столицей СНГ; возраст древнего поселения — 2200 лет.'
+      }
+    ];
+
+    // --- Physical Geography Features ---
+    const PHYSICAL_FEATURES = {
+      waters: [
+        { id: 'balkhash', nameRu: 'Озеро Балхаш', nameKz: 'Балқаш көлі', nameEn: 'Lake Balkhash', desc: 'Уникальное полупресноводное озеро в восточном Казахстане.' },
+        { id: 'caspian', nameRu: 'Каспийское море', nameKz: 'Каспий теңізі', nameEn: 'Caspian Sea', desc: 'Крупнейший замкнутый водоем Земли, омывающий запад РК.' },
+        { id: 'aral', nameRu: 'Аральское море', nameKz: 'Арал теңізі', nameEn: 'Aral Sea', desc: 'Бессточное реликтовое море-озеро в Туранской низменности.' },
+        { id: 'zaysan', nameRu: 'Озеро Зайсан', nameKz: 'Зайсан көлі', nameEn: 'Lake Zaysan', desc: 'Проточное пресноводное озеро в Восточном Казахстане.' },
+        { id: 'alakol', nameRu: 'Озеро Алаколь', nameKz: 'Алакөл көлі', nameEn: 'Lake Alakol', desc: 'Целебное горько-соленое бессточное озеро на границе с Китаем.' },
+        { id: 'irtysh', nameRu: 'Река Иртыш (Ертіс)', nameKz: 'Ертіс өзені', nameEn: 'Irtysh River', desc: 'Главный приток Оби, важнейшая водная артерия востока и севера.' },
+        { id: 'syrdarya', nameRu: 'Река Сырдарья', nameKz: 'Сырдария өзені', nameEn: 'Syr Darya River', desc: 'Длиннейшая река Центральной Азии, питающая Аральское море.' },
+        { id: 'ural', nameRu: 'Река Урал (Жайық)', nameKz: 'Жайық өзені', nameEn: 'Ural River', desc: 'Природная граница между Европой и Азией, впадает в Каспий.' },
+        { id: 'ili', nameRu: 'Река Или (Іле)', nameKz: 'Іле өзені', nameEn: 'Ili River', desc: 'Крупнейшая река Семиречья, питающая озеро Балхаш.' },
+        { id: 'ishim', nameRu: 'Река Ишим (Есіл)', nameKz: 'Есіл өзені', nameEn: 'Ishim River', desc: 'Река, на берегах которой расположена столица Астана.' }
+      ],
+      mountains: [
+        { id: 'altai', nameRu: 'Алтайские горы', nameKz: 'Алтай таулары', nameEn: 'Altai Mountains', desc: 'Горная система на востоке с высшей точкой г. Белуха (4506 м).' },
+        { id: 'tienshan', nameRu: 'Тянь-Шань', nameKz: 'Тянь-Шань тау жүйесі', nameEn: 'Tian Shan Mountains', desc: 'Высочайшая горная система юга с пиком Хан-Тенгри (6995 м).' },
+        { id: 'zhetysu_alatau', nameRu: 'Жетысуский (Джунгарский) Алатау', nameKz: 'Жетісу Алатауы', nameEn: 'Zhetysu Alatau', desc: 'Хребет между озером Балхаш и Джунгарскими воротами.' },
+        { id: 'saryarka', nameRu: 'Сарыарка (Казахский мелкосопочник)', nameKz: 'Сарыарқа', nameEn: 'Saryarka (Kazakh Uplands)', desc: 'Древняя холмистая возвышенность в сердце Казахстана.' },
+        { id: 'mugodzhar', nameRu: 'Мугоджары', nameKz: 'Мұғалжар таулары', nameEn: 'Mugodzhar Hills', desc: 'Южное продолжение Уральских гор в Актюбинской области.' },
+        { id: 'ulytau_mounts', nameRu: 'Горы Улытау', nameKz: 'Ұлытау таулары', nameEn: 'Ulytau Mountains', desc: 'Исторический горный массив в центре степей.' }
+      ]
+    };
+
+    // --- Verified Geographic Facts Pool ---
+    const KAZAKHSTAN_FACTS = [
+      {
+        ru: "Казахстан занимает 9-е место в мире по площади (2 724 900 км²) и является крупнейшим в мире государством, не имеющим прямого выхода к Мировому океану.",
+        kz: "Қазақстан аумағы бойынша әлемде 9-орында (2 724 900 км²) және Дүниежүзілік мұхитқа тікелей шыға алмайтын әлемдегі ең үлкен мемлекет.",
+        en: "Kazakhstan ranks 9th globally in land area (2,724,900 km²) and is the largest landlocked nation in the world."
+      },
+      {
+        ru: "Озеро Балхаш уникально тем, что разделено узким проливом на две части: западная часть пресная, а восточная — солоноватая.",
+        kz: "Балқаш көлінің ерекшелігі — тар бұғаз арқылы екіге бөлінген: батыс бөлігі тұщы, ал шығыс бөлігі ащы сулы.",
+        en: "Lake Balkhash is unique because it is split into two halves: the western part is fresh water, while the eastern part is saline."
+      },
+      {
+        ru: "Впадина Карагие в Мангистауской области имеет глубину -132 метра ниже уровня мирового океана, занимая одно из первых мест по глубине в Евразии.",
+        kz: "Маңғыстау облысындағы Қарақия ойысы мұхит деңгейінен -132 метр төмен орналасқан және Еуразиядағы ең терең ойыстардың бірі.",
+        en: "The Karagiye Depression in Mangystau drops to -132 meters below sea level, among the lowest dry land points in Eurasia."
+      },
+      {
+        ru: "В 2022 году в Казахстане проведены исторические административные реформы: образованы три новые области — Абайская, Жетысуская и Улытауская.",
+        kz: "2022 жылы Қазақстанда тарихи әкімшілік реформа өтіп, жаңадан 3 облыс — Абай, Жетісу және Ұлытау облыстары құрылды.",
+        en: "In 2022, three new regions were established in Kazakhstan: Abai, Zhetysu, and Ulytau regions."
+      },
+      {
+        ru: "С космодрома Байконур в Кызылординской области 12 апреля 1961 года стартовал космический корабль 'Восток-1' с Юрием Гагариным на борту.",
+        kz: "Қызылорда облысындағы Байқоңыр ғарыш айлағынан 1961 жылы 12 сәуірде Юрий Гагарин мінген тұңғыш 'Восток-1' ғарыш кемесі ұшты.",
+        en: "The Baikonur Cosmodrome in Kyzylorda was the launch site of Vostok 1 carrying Yuri Gagarin on April 12, 1961."
+      }
+    ];
+
+    // --- Preset Geography Quiz Questions for 6 Trainer Modes ---
+    const PRESET_QUIZ_QUESTIONS = {
+      find_region: [
+        { prompt: "Какая область была образована в 2022 году с центром в городе Семей?", correct: "Абайская область", options: ["Абайская область", "Жетысуская область", "Улытауская область", "Павлодарская область"], hint: "Родина великого поэта Абая Кунанбаева." },
+        { prompt: "Какая область занимает первое место по площади в Казахстане?", correct: "Карагандинская область", options: ["Карагандинская область", "Актюбинская область", "Мангистауская область", "Алматинская область"], hint: "Индустриальный центр Сарыарки." },
+        { prompt: "В какой области находится глубочайшая впадина Карагие (-132 м)?", correct: "Мангистауская область", options: ["Мангистауская область", "Атырауская область", "Кызылординская область", "Западно-Казахстанская область"], hint: "Полуостров Мангышлак на Каспийском море." },
+        { prompt: "Какая область расположена на крайнем севере республики с центром в Петропавловске?", correct: "Северо-Казахстанская область", options: ["Северо-Казахстанская область", "Костанайская область", "Акмолинская область", "Павлодарская область"], hint: "Бассейн реки Есиль (Ишим) и место Ботайской культуры." }
+      ],
+      find_center: [
+        { prompt: "Назовите административный центр вновь образованной Жетысуской области (2022 г.):", correct: "Талдықорған", options: ["Талдықорған", "Қонаев", "Семей", "Жаркент"], hint: "Расположен в предгорьях Жетысуского Алатау." },
+        { prompt: "Какой город является центром Алматинской области с 2022 года?", correct: "Қонаев", options: ["Қонаев", "Талдықорған", "Қаскелең", "Есік"], hint: "Город на берегу Капшагайского водохранилища." },
+        { prompt: "Административный центр Улытауской области:", correct: "Жезқазған", options: ["Жезқазған", "Сәтбаев", "Қарағанды", "Арқалық"], hint: "Крупный центр цветной металлургии." },
+        { prompt: "Центр Восточно-Казахстанской области:", correct: "Өскемен", options: ["Өскемен", "Семей", "Риддер", "Алтай"], hint: "Город при слиянии рек Ульба и Иртыш." }
+      ],
+      find_city: [
+        { prompt: "Какой город Казахстана является столицей государства?", correct: "Астана", options: ["Астана", "Алматы", "Шымкент", "Қарағанды"], hint: "Город на реке Ишим, символ независимого Казахстана." },
+        { prompt: "Крупнейший по численности населения мегаполис Казахстана:", correct: "Алматы", options: ["Алматы", "Астана", "Шымкент", "Ақтөбе"], hint: "Южная столица у подножия Заилийского Алатау." },
+        { prompt: "В каком городе расположен древний мавзолей Ходжи Ахмеда Ясави?", correct: "Түркістан", options: ["Түркістан", "Тараз", "Отырар", "Шымкент"], hint: "Духовная столица тюркского мира." }
+      ],
+      find_neighbor: [
+        { prompt: "С каким государством Казахстан граничит на севере и западе (протяженность границы свыше 7500 км)?", correct: "Россия", options: ["Россия", "Китай", "Узбекистан", "Кыргызстан"], hint: "Самая протяженная непрерывная сухопутная граница в мире." },
+        { prompt: "С какой страной Казахстан граничит на востоке?", correct: "Китай", options: ["Китай", "Монголия", "Россия", "Кыргызстан"], hint: "Граница проходит через Алтай и Джунгарские ворота." },
+        { prompt: "С каким государством Казахстан граничит на юге в районе города Тараз и хребта Заилийский Алатау?", correct: "Кыргызстан", options: ["Кыргызстан", "Узбекистан", "Таджикистан", "Туркменистан"], hint: "Столица этого государства — Бишкек." }
+      ],
+      find_water: [
+        { prompt: "Какое озеро Казахстана является полупресноводным (западная часть пресная, восточная — соленая)?", correct: "Озеро Балхаш", options: ["Озеро Балхаш", "Аральское море", "Озеро Зайсан", "Озеро Алаколь"], hint: "Уникальное серповидное озеро в Балхаш-Алакольской котловине." },
+        { prompt: "Какая река протекает через столицу Казахстана город Астану?", correct: "Река Ишим (Есіл)", options: ["Река Ишим (Есіл)", "Река Иртыш (Ертіс)", "Река Сырдарья", "Река Урал (Жайық)"], hint: "Левый приток Иртыша." },
+        { prompt: "Какая река служит естественной границей между Европой и Азией в Западном Казахстане?", correct: "Река Урал (Жайық)", options: ["Река Урал (Жайық)", "Река Волга", "Река Эмба", "Река Тобол"], hint: "Впадает в Каспийское море в городе Атырау." }
+      ],
+      find_mountain: [
+        { prompt: "Где расположена высшая точка Казахстана — пик Хан-Тенгри (6995 м)?", correct: "Центральный Тянь-Шань", options: ["Центральный Тянь-Шань", "Алтайские горы", "Джунгарский Алатау", "Сарыарка"], hint: "Горный узел на стыке границ Казахстана, Кыргызстана и Китая." },
+        { prompt: "Какая двухглавая священная вершина высотой 4506 м находится в Восточном Казахстане?", correct: "Гора Белуха (Мұзтау)", options: ["Гора Белуха (Мұзтау)", "Пик Талгар", "Гора Акмечеть", "Гора Бесшокы"], hint: "Высшая точка Алтайских гор." }
+      ]
+    };
+
+    // --- Application Engine Core ---
+    const App = {
+      currentLang: 'ru',
+      currentView: 'map',
+      selectedRegionId: 'astana',
+      tourIndex: 0,
+      contourMode: false,
+      mapScale: 1.0,
+      mapPanX: 0,
+      mapPanY: 0,
+      isPanning: false,
+      panStartX: 0,
+      panStartY: 0,
+      favorites: ['astana', 'almaty_city', 'shymkent'],
+      recentlyViewed: ['astana'],
+      activeLayers: {
+        cities: true,
+        waters: true,
+        mountains: true,
+        labels: true
+      },
+      trainerMode: 'find_region',
+      trainerDifficulty: 'medium',
+      trainerScore: 0,
+      trainerStreak: 0,
+      trainerMistakes: 0,
+      trainerCurrentQuestionIndex: 0,
+      trainerCurrentQuestions: [],
+      trainerAnsweredCurrent: false,
+      trainerMistakePool: [],
+      customQuestions: [],
+
+      init() {
+        this.loadState();
+        this.initMapInteractions();
+        this.selectRegion('astana');
+        this.initComparisonSelectors();
+        this.renderFavoritesPills();
+        this.renderCustomQuestionsList();
+        this.populateConstructorObjectDropdown();
+        this.applyLanguage();
+      },
+
+      loadState() {
+        try {
+          const raw = localStorage.getItem('ustazlab_kazakhstan_map_v1');
+          if (raw) {
+            const data = JSON.parse(raw);
+            this.trainerScore = data.trainerScore || 0;
+            this.trainerStreak = data.trainerStreak || 0;
+            this.customQuestions = Array.isArray(data.customQuestions) ? data.customQuestions : [];
+            this.favorites = Array.isArray(data.favorites) ? data.favorites : this.favorites;
+            this.recentlyViewed = Array.isArray(data.recentlyViewed) ? data.recentlyViewed : this.recentlyViewed;
+            if (data.lang && ['ru', 'kz', 'en'].includes(data.lang)) this.currentLang = data.lang;
+            if (data.activeLayers) this.activeLayers = Object.assign(this.activeLayers, data.activeLayers);
+          }
+        } catch(e) {}
+      },
+
+      saveState() {
+        try {
+          const payload = {
+            trainerScore: this.trainerScore,
+            trainerStreak: this.trainerStreak,
+            customQuestions: this.customQuestions,
+            favorites: this.favorites,
+            recentlyViewed: this.recentlyViewed,
+            lang: this.currentLang,
+            activeLayers: this.activeLayers
+          };
+          localStorage.setItem('ustazlab_kazakhstan_map_v1', JSON.stringify(payload));
+        } catch(e) {}
+      },
+
+      showView(viewName) {
+        this.currentView = viewName;
+        document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+        const target = document.getElementById('view-' + viewName);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('#mainNav .nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.view === viewName);
+        });
+
+        if (viewName === 'trainer') this.initTrainerMode(this.trainerMode);
+        if (viewName === 'compare') this.updateComparison();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      setLanguage(lang) {
+        this.currentLang = lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+        this.applyLanguage();
+        this.saveState();
+        this.showToast(lang === 'kz' ? 'Қазақ тілі таңдалды' : (lang === 'en' ? 'English language selected' : 'Выбран русский язык'));
+      },
+
+      applyLanguage() {
+        const lang = this.currentLang;
+
+        // Header Nav
+        document.getElementById('navMapText').textContent = lang === 'kz' ? 'Карта' : (lang === 'en' ? 'Map' : 'Карта');
+        document.getElementById('navTrainerText').textContent = lang === 'kz' ? 'Тренажёр' : (lang === 'en' ? 'Trainer' : 'Тренажёр');
+        document.getElementById('navCompareText').textContent = lang === 'kz' ? 'Салыстыру' : (lang === 'en' ? 'Comparison' : 'Сравнение');
+        document.getElementById('navBuilderText').textContent = lang === 'kz' ? 'Құрастырушы' : (lang === 'en' ? 'Constructor' : 'Конструктор');
+
+        // Search placeholder
+        const searchInput = document.getElementById('mapSearchInput');
+        if (searchInput) {
+          searchInput.placeholder = lang === 'kz' 
+            ? 'Облыс, қала, өзен, көл іздеу...' 
+            : (lang === 'en' ? 'Search region, city, river, lake...' : 'Поиск области, города, реки, озера...');
+        }
+
+        // Layer labels
+        document.getElementById('lblLayerCities').textContent = lang === 'kz' ? 'Қалалар' : (lang === 'en' ? 'Cities' : 'Города');
+        document.getElementById('lblLayerWaters').textContent = lang === 'kz' ? 'Сулар' : (lang === 'en' ? 'Waters' : 'Воды');
+        document.getElementById('lblLayerMountains').textContent = lang === 'kz' ? 'Таулар' : (lang === 'en' ? 'Mountains' : 'Горы');
+        document.getElementById('lblLayerLabels').textContent = lang === 'kz' ? 'Жазулар' : (lang === 'en' ? 'Labels' : 'Подписи');
+        document.getElementById('lblContourMode').textContent = lang === 'kz' ? 'Контурлық' : (lang === 'en' ? 'Contour' : 'Контурная');
+
+        // Legend
+        document.getElementById('legOblasts').textContent = lang === 'kz' ? '17 облыс' : (lang === 'en' ? '17 Regions' : '17 областей РК');
+        document.getElementById('legRepCities').textContent = lang === 'kz' ? '3 республикалық қала' : (lang === 'en' ? '3 Republican Cities' : '3 города респ. значения');
+        document.getElementById('legWaters').textContent = lang === 'kz' ? 'Көлдер, теңіздер, өзендер' : (lang === 'en' ? 'Lakes, seas, rivers' : 'Озёра, моря и реки');
+        document.getElementById('legMountains').textContent = lang === 'kz' ? 'Тау жоталары' : (lang === 'en' ? 'Mountain ranges' : 'Горные хребты');
+
+        // Dossier Labels
+        document.getElementById('lblDossierCenter').textContent = lang === 'kz' ? 'Әкімшілік орталығы:' : (lang === 'en' ? 'Admin Center:' : 'Админ. центр:');
+        document.getElementById('lblDossierArea').textContent = lang === 'kz' ? 'Аумағы:' : (lang === 'en' ? 'Area:' : 'Площадь:');
+        document.getElementById('lblDossierPop').textContent = lang === 'kz' ? 'Халық саны (2024):' : (lang === 'en' ? 'Population (2024):' : 'Население (2024):');
+        document.getElementById('lblDossierCities').textContent = lang === 'kz' ? 'Ірі қалалары:' : (lang === 'en' ? 'Major Cities:' : 'Крупные города:');
+        document.getElementById('lblDossierNature').textContent = lang === 'kz' ? 'Табиғаты мен рельефі' : (lang === 'en' ? 'Nature & Relief' : 'Природа и рельеф');
+        document.getElementById('lblDossierLandmarks').textContent = lang === 'kz' ? 'Көрікті жерлері' : (lang === 'en' ? 'Landmarks & Sights' : 'Достопримечательности');
+        document.getElementById('lblDossierFact').textContent = lang === 'kz' ? 'Қызықты географиялық дерек' : (lang === 'en' ? 'Interesting Geographic Fact' : 'Интересный географический факт');
+        document.getElementById('lblPrintDossier').textContent = lang === 'kz' ? 'Карточканы басып шығару' : (lang === 'en' ? 'Print Dossier' : 'Печать карточки');
+        document.getElementById('lblCompareWith').textContent = lang === 'kz' ? 'Салыстыру' : (lang === 'en' ? 'Compare' : 'Сравнить');
+
+        // Trainer
+        document.getElementById('trainerHeaderTitle').textContent = lang === 'kz' ? 'Географиялық жаттықтырғыш' : (lang === 'en' ? 'Geography Trainer' : 'Географический тренажёр');
+        document.getElementById('trainerHeaderSub').textContent = lang === 'kz' 
+          ? 'Қазақстан географиясын 6 оқу режимінде тексеріңіз' 
+          : (lang === 'en' ? 'Test Kazakhstan geography knowledge across 6 learning modes' : 'Проверьте знания географии Казахстана в 6 обучающих режимах');
+        document.getElementById('lblScore').textContent = lang === 'kz' ? 'Ұпайлар:' : (lang === 'en' ? 'Score:' : 'Баллы:');
+        document.getElementById('lblStreak').textContent = lang === 'kz' ? 'Үздіксіз:' : (lang === 'en' ? 'Streak:' : 'Серия:');
+        document.getElementById('lblDifficulty').textContent = lang === 'kz' ? 'Күрделілік:' : (lang === 'en' ? 'Difficulty:' : 'Сложность:');
+        document.getElementById('lblBtnHint').textContent = lang === 'kz' ? 'Көмек' : (lang === 'en' ? 'Hint' : 'Подсказка');
+        document.getElementById('lblBtnNext').textContent = lang === 'kz' ? 'Келесі сұрақ' : (lang === 'en' ? 'Next Question' : 'Следующий вопрос');
+        document.getElementById('lblBtnPrintQuiz').textContent = lang === 'kz' ? 'Тестті басу' : (lang === 'en' ? 'Print Quiz' : 'Печать теста');
+        document.getElementById('lblBtnRepeat').textContent = lang === 'kz' ? 'Қателерді қайталау' : (lang === 'en' ? 'Repeat Mistakes' : 'Повторить ошибки');
+
+        // Re-render currently selected region & tour
+        this.selectRegion(this.selectedRegionId || 'astana');
+        if (this.currentView === 'compare') this.updateComparison();
+        if (this.currentView === 'trainer') this.initTrainerMode(this.trainerMode);
+      },
+
+      toggleSound() {
+        AudioEngine.enabled = !AudioEngine.enabled;
+        document.getElementById('soundIcon').textContent = AudioEngine.enabled ? '🔊' : '🔇';
+        this.showToast(AudioEngine.enabled ? 'Звук включен' : 'Звук выключен');
+      },
+
+      toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      },
+
+      showToast(msg, type = 'success') {
+        const toast = document.getElementById('toastBox');
+        document.getElementById('toastIcon').textContent = type === 'error' ? '❌' : '✅';
+        document.getElementById('toastMsg').textContent = msg;
+        toast.className = 'toast-box ' + (type === 'error' ? 'toast-error' : 'toast-success') + ' show';
+        setTimeout(() => toast.classList.remove('show'), 2600);
+      },
+
+      // --- Interactive Map Zoom, Pan & Layer Handlers ---
+      initMapInteractions() {
+        const box = document.getElementById('mapViewportBox');
+        const svg = document.getElementById('kzSvgMap');
+        if (!box || !svg) return;
+
+        // Pointer drag pan
+        box.addEventListener('pointerdown', (e) => {
+          if (e.target.classList.contains('hud-btn')) return;
+          this.isPanning = true;
+          this.panStartX = e.clientX - this.mapPanX;
+          this.panStartY = e.clientY - this.mapPanY;
+          box.setPointerCapture(e.pointerId);
+        });
+
+        box.addEventListener('pointermove', (e) => {
+          if (!this.isPanning) return;
+          this.mapPanX = e.clientX - this.panStartX;
+          this.mapPanY = e.clientY - this.panStartY;
+          this.updateSvgTransform();
+        });
+
+        const stopPan = (e) => {
+          if (this.isPanning) {
+            this.isPanning = false;
+            try { box.releasePointerCapture(e.pointerId); } catch(err) {}
+          }
+        };
+        box.addEventListener('pointerup', stopPan);
+        box.addEventListener('pointercancel', stopPan);
+
+        // Wheel Zoom
+        box.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          const zoomFactor = e.deltaY < 0 ? 1.15 : 0.87;
+          this.zoomMap(zoomFactor);
+        }, { passive: false });
+
+        // SVG Path Click Delegation
+        svg.addEventListener('click', (e) => {
+          const regionEl = e.target.closest('.region-path');
+          if (regionEl) {
+            const regId = regionEl.dataset.id;
+            if (regId) {
+              AudioEngine.playClick();
+              this.selectRegion(regId);
+            }
+          }
+        });
+      },
+
+      zoomMap(factor) {
+        const newScale = Math.min(Math.max(this.mapScale * factor, 0.75), 4.5);
+        this.mapScale = newScale;
+        this.updateSvgTransform();
+      },
+
+      resetMapZoom() {
+        this.mapScale = 1.0;
+        this.mapPanX = 0;
+        this.mapPanY = 0;
+        this.updateSvgTransform();
+      },
+
+      updateSvgTransform() {
+        const svg = document.getElementById('kzSvgMap');
+        if (svg) {
+          svg.style.transform = 'translate(' + this.mapPanX + 'px, ' + this.mapPanY + 'px) scale(' + this.mapScale + ')';
+        }
+      },
+
+      toggleMapLayer(layerName) {
+        this.activeLayers[layerName] = !this.activeLayers[layerName];
+        const btn = document.getElementById('layerBtn' + layerName.charAt(0).toUpperCase() + layerName.slice(1));
+        if (btn) btn.classList.toggle('active', this.activeLayers[layerName]);
+
+        const layerEl = document.getElementById('layer' + layerName.charAt(0).toUpperCase() + layerName.slice(1));
+        if (layerEl) {
+          layerEl.style.display = this.activeLayers[layerName] ? 'block' : 'none';
+        }
+        this.saveState();
+      },
+
+      toggleContourMap() {
+        this.contourMode = !this.contourMode;
+        const btn = document.getElementById('btnContourToggle');
+        if (btn) btn.classList.toggle('active', this.contourMode);
+
+        const layerLabels = document.getElementById('layerLabels');
+        if (layerLabels) {
+          layerLabels.style.display = this.contourMode ? 'none' : (this.activeLayers.labels ? 'block' : 'none');
+        }
+        this.showToast(this.contourMode ? 'Режим контурной карты (подписи скрыты)' : 'Подписи восстановлены');
+      },
+
+      selectRegion(regionId) {
+        this.selectedRegionId = regionId;
+        const reg = KAZAKHSTAN_REGIONS.find(r => r.id === regionId);
+        if (!reg) return;
+
+        // Update recently viewed
+        if (!this.recentlyViewed.includes(regionId)) {
+          this.recentlyViewed.unshift(regionId);
+          if (this.recentlyViewed.length > 5) this.recentlyViewed.pop();
+          this.saveState();
+        }
+
+        // Highlight SVG path
+        document.querySelectorAll('.region-path').forEach(p => p.classList.remove('selected'));
+        const targetPath = document.getElementById('reg_' + regionId);
+        if (targetPath) targetPath.classList.add('selected');
+
+        // Update Dossier Sidepanel
+        const isRepCity = (regionId === 'astana' || regionId === 'almaty_city' || regionId === 'shymkent');
+        document.getElementById('infoRegionType').textContent = isRepCity
+          ? (this.currentLang === 'kz' ? 'Республикалық маңызы бар қала' : (this.currentLang === 'en' ? 'City of Republican Significance' : 'Город республиканского значения'))
+          : (this.currentLang === 'kz' ? 'Қазақстан Республикасының облысы' : (this.currentLang === 'en' ? 'Region of Kazakhstan' : 'Область Республики Казахстан'));
+
+        const title = this.currentLang === 'kz' ? reg.nameKz : (this.currentLang === 'en' ? reg.nameEn : reg.nameRu);
+        document.getElementById('infoRegionTitle').textContent = title;
+        document.getElementById('infoRegionKz').textContent = reg.nameKz;
+
+        document.getElementById('infoAdminCenter').textContent = this.currentLang === 'kz' ? reg.centerKz : (this.currentLang === 'en' ? reg.centerEn : reg.center);
+        document.getElementById('infoArea').textContent = reg.areaKm2;
+        document.getElementById('infoPopulation').textContent = reg.population;
+        document.getElementById('infoMajorCities').textContent = reg.majorCities;
+        document.getElementById('infoNatureText').textContent = reg.nature;
+        document.getElementById('infoLandmarksText').textContent = reg.landmarks;
+        document.getElementById('infoFactText').textContent = reg.fact;
+
+        // Update Favorite Button State
+        const favBtn = document.getElementById('btnToggleFavorite');
+        if (favBtn) favBtn.classList.toggle('active', this.favorites.includes(regionId));
+
+        // Update Tour current label
+        document.getElementById('tourCurrentName').textContent = title;
+      },
+
+      selectCity(cityCode) {
+        AudioEngine.playClick();
+        const cityMap = {
+          astana: 'astana',
+          almaty_city: 'almaty_city',
+          shymkent: 'shymkent',
+          oral: 'west_kz',
+          atyrau_c: 'atyrau',
+          aktau: 'mangystau',
+          aktobe_c: 'aktobe',
+          kostanay_c: 'kostanay',
+          petropavl: 'north_kz',
+          kokshetau: 'akmola',
+          pavlodar_c: 'pavlodar',
+          karaganda_c: 'karaganda',
+          zhezkazgan: 'ulytau',
+          kyzylorda_c: 'kyzylorda',
+          turkestan_c: 'turkestan',
+          taraz: 'zhambyl',
+          qonayev: 'almaty_obl',
+          taldykorgan: 'zhetysu',
+          semey: 'abai',
+          oskemen: 'east_kz'
+        };
+        const targetReg = cityMap[cityCode] || 'astana';
+        this.selectRegion(targetReg);
+      },
+
+      // --- Favorites System ---
+      toggleCurrentFavorite() {
+        const id = this.selectedRegionId;
+        if (!id) return;
+        const idx = this.favorites.indexOf(id);
+        if (idx >= 0) {
+          this.favorites.splice(idx, 1);
+          this.showToast('Удалено из избранного');
+        } else {
+          this.favorites.push(id);
+          this.showToast('Добавлено в избранное! ⭐');
+        }
+        this.saveState();
+        const favBtn = document.getElementById('btnToggleFavorite');
+        if (favBtn) favBtn.classList.toggle('active', this.favorites.includes(id));
+        this.renderFavoritesPills();
+      },
+
+      renderFavoritesPills() {
+        const container = document.getElementById('favsPillsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        this.favorites.forEach(id => {
+          const reg = KAZAKHSTAN_REGIONS.find(r => r.id === id);
+          if (!reg) return;
+          const pill = document.createElement('span');
+          pill.className = 'quick-jump-pill';
+          pill.style.fontSize = '11px';
+          pill.style.padding = '3px 7px';
+          pill.textContent = '★ ' + (this.currentLang === 'kz' ? reg.nameKz.split(' ')[0] : reg.nameRu.split(' ')[0]);
+          pill.onclick = () => this.selectRegion(id);
+          container.appendChild(pill);
+        });
+      },
+
+      // --- Guided Tour Step ---
+      tourStep(dir) {
+        this.tourIndex = (this.tourIndex + dir + KAZAKHSTAN_REGIONS.length) % KAZAKHSTAN_REGIONS.length;
+        const target = KAZAKHSTAN_REGIONS[this.tourIndex];
+        if (target) {
+          AudioEngine.playClick();
+          this.selectRegion(target.id);
+        }
+      },
+
+      // --- Search Bar with Autocomplete ---
+      handleSearchInput(e) {
+        const query = e.target.value.toLowerCase().trim();
+        const dropdown = document.getElementById('searchAutocompleteList');
+        if (!query) {
+          dropdown.style.display = 'none';
+          return;
+        }
+
+        let matches = [];
+        KAZAKHSTAN_REGIONS.forEach(r => {
+          if (r.nameRu.toLowerCase().includes(query) || r.nameKz.toLowerCase().includes(query) || r.center.toLowerCase().includes(query)) {
+            matches.push({ type: 'Регион / Қала', name: r.nameRu, id: r.id });
+          }
+        });
+        PHYSICAL_FEATURES.waters.forEach(w => {
+          if (w.nameRu.toLowerCase().includes(query) || w.nameKz.toLowerCase().includes(query)) {
+            matches.push({ type: 'Водный объект', name: w.nameRu, id: w.id });
+          }
+        });
+        PHYSICAL_FEATURES.mountains.forEach(m => {
+          if (m.nameRu.toLowerCase().includes(query) || m.nameKz.toLowerCase().includes(query)) {
+            matches.push({ type: 'Горы / Рельеф', name: m.nameRu, id: m.id });
+          }
+        });
+
+        if (matches.length === 0) {
+          dropdown.style.display = 'none';
+          return;
+        }
+
+        dropdown.innerHTML = '';
+        matches.slice(0, 8).forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'search-result-item';
+          div.innerHTML = '<span>' + item.name + '</span><span style="color:var(--text-muted); font-size:11px;">' + item.type + '</span>';
+          div.onclick = () => {
+            if (KAZAKHSTAN_REGIONS.some(r => r.id === item.id)) {
+              this.selectRegion(item.id);
+            } else {
+              this.showToast(item.name + ' выделен на карте');
+            }
+            dropdown.style.display = 'none';
+            document.getElementById('mapSearchInput').value = '';
+          };
+          dropdown.appendChild(div);
+        });
+        dropdown.style.display = 'block';
+      },
+
+      // --- Random Fact Modal ---
+      showRandomFactModal() {
+        const modal = document.getElementById('factModal');
+        const body = document.getElementById('modalFactBody');
+        const rand = KAZAKHSTAN_FACTS[Math.floor(Math.random() * KAZAKHSTAN_FACTS.length)];
+        const text = this.currentLang === 'kz' ? rand.kz : (this.currentLang === 'en' ? rand.en : rand.ru);
+        body.textContent = text;
+        modal.classList.add('show');
+        AudioEngine.playClick();
+      },
+
+      closeFactModal() {
+        document.getElementById('factModal').classList.remove('show');
+      },
+
+      // --- Trainer & Quiz Engine ---
+      setTrainerDifficulty(diff) {
+        this.trainerDifficulty = diff;
+        this.initTrainerMode(this.trainerMode);
+      },
+
+      switchTrainerMode(modeName) {
+        this.trainerMode = modeName;
+        document.querySelectorAll('.trainer-mode-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.mode === modeName);
+        });
+        this.initTrainerMode(modeName);
+      },
+
+      initTrainerMode(modeName) {
+        let pool = [];
+        if (modeName === 'random') {
+          const allKeys = Object.keys(PRESET_QUIZ_QUESTIONS);
+          allKeys.forEach(k => pool.push(...PRESET_QUIZ_QUESTIONS[k]));
+        } else {
+          pool = PRESET_QUIZ_QUESTIONS[modeName] || PRESET_QUIZ_QUESTIONS['find_region'];
+        }
+
+        // Add custom questions matching this mode if any
+        const matchedCustom = this.customQuestions.filter(q => q.type === modeName || modeName === 'random');
+        if (matchedCustom.length > 0) pool = pool.concat(matchedCustom);
+
+        this.trainerCurrentQuestions = pool.slice().sort(() => Math.random() - 0.5);
+        this.trainerCurrentQuestionIndex = 0;
+        this.trainerAnsweredCurrent = false;
+
+        document.getElementById('trainerScoreVal').textContent = this.trainerScore;
+        document.getElementById('trainerStreakVal').textContent = this.trainerStreak;
+
+        this.renderTrainerQuestion();
+      },
+
+      renderTrainerQuestion() {
+        const total = this.trainerCurrentQuestions.length;
+        const current = this.trainerCurrentQuestionIndex + 1;
+        document.getElementById('trainerQuestionMeta').textContent = 
+          (this.currentLang === 'kz' ? 'Сұрақ ' : 'Вопрос ') + current + (this.currentLang === 'kz' ? ' / ' : ' из ') + total;
+
+        const q = this.trainerCurrentQuestions[this.trainerCurrentQuestionIndex];
+        if (!q) return;
+
+        document.getElementById('trainerPromptText').textContent = q.prompt;
+        const grid = document.getElementById('trainerQuizOptionsGrid');
+        grid.innerHTML = '';
+
+        const opts = q.options.slice().sort(() => Math.random() - 0.5);
+        opts.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-opt-btn';
+          btn.textContent = opt;
+          btn.onclick = () => this.checkTrainerAnswer(opt, btn, q);
+          grid.appendChild(btn);
+        });
+
+        const fb = document.getElementById('trainerFeedbackCard');
+        fb.style.display = 'none';
+        fb.className = '';
+        fb.textContent = '';
+        document.getElementById('btnNextQuizQuestion').style.display = 'none';
+        this.trainerAnsweredCurrent = false;
+      },
+
+      checkTrainerAnswer(selectedOpt, btnEl, questionObj) {
+        if (this.trainerAnsweredCurrent) return;
+        this.trainerAnsweredCurrent = true;
+
+        const isCorrect = (selectedOpt.trim().toLowerCase() === questionObj.correct.trim().toLowerCase());
+        const fb = document.getElementById('trainerFeedbackCard');
+        fb.style.display = 'block';
+
+        if (isCorrect) {
+          AudioEngine.playSuccess();
+          btnEl.classList.add('correct');
+          this.trainerStreak++;
+          const pts = 10 + Math.min(this.trainerStreak * 2, 20);
+          this.trainerScore += pts;
+          fb.style.background = 'rgba(16, 185, 129, 0.2)';
+          fb.style.border = '1px solid #10B981';
+          fb.style.color = '#6EE7B7';
+          fb.textContent = '🎉 ' + (this.currentLang === 'kz' ? 'Дұрыс! +' : 'Правильно! +') + pts + (this.currentLang === 'kz' ? ' ұпай' : ' баллов');
+        } else {
+          AudioEngine.playError();
+          btnEl.classList.add('incorrect');
+          this.trainerStreak = 0;
+          this.trainerMistakes++;
+          if (!this.trainerMistakePool.includes(questionObj)) {
+            this.trainerMistakePool.push(questionObj);
+            document.getElementById('btnRepeatMistakes').style.display = 'inline-flex';
+          }
+          fb.style.background = 'rgba(239, 68, 68, 0.2)';
+          fb.style.border = '1px solid #EF4444';
+          fb.style.color = '#FCA5A5';
+          fb.textContent = '❌ ' + (this.currentLang === 'kz' ? 'Қате. Дұрыс жауабы: ' : 'Неверно. Правильный ответ: ') + questionObj.correct;
+
+          // Highlight correct button
+          document.querySelectorAll('.quiz-opt-btn').forEach(b => {
+            if (b.textContent.trim().toLowerCase() === questionObj.correct.trim().toLowerCase()) {
+              b.classList.add('correct');
+            }
+          });
+        }
+
+        document.getElementById('trainerScoreVal').textContent = this.trainerScore;
+        document.getElementById('trainerStreakVal').textContent = this.trainerStreak;
+        document.getElementById('trainerStatsSummary').textContent = 
+          (this.currentLang === 'kz' ? 'Қателер саны: ' : 'Ошибок: ') + this.trainerMistakes;
+
+        this.saveState();
+        document.getElementById('btnNextQuizQuestion').style.display = 'inline-flex';
+      },
+
+      requestTrainerHint() {
+        const q = this.trainerCurrentQuestions[this.trainerCurrentQuestionIndex];
+        if (!q || !q.hint) {
+          this.showToast('Для этого вопроса нет подсказки');
+          return;
+        }
+        const fb = document.getElementById('trainerFeedbackCard');
+        fb.style.display = 'block';
+        fb.style.background = 'rgba(251, 191, 36, 0.15)';
+        fb.style.border = '1px solid rgba(251, 191, 36, 0.4)';
+        fb.style.color = '#FDE68A';
+        fb.textContent = '💡 ' + (this.currentLang === 'kz' ? 'Көмек: ' : 'Подсказка: ') + q.hint;
+        AudioEngine.playClick();
+      },
+
+      nextQuizQuestion() {
+        this.trainerCurrentQuestionIndex++;
+        if (this.trainerCurrentQuestionIndex >= this.trainerCurrentQuestions.length) {
+          this.showToast('Поздравляем! Все вопросы раунда пройдены!');
+          this.trainerCurrentQuestionIndex = 0;
+        }
+        this.renderTrainerQuestion();
+      },
+
+      repeatMistakes() {
+        if (this.trainerMistakePool.length === 0) return;
+        this.trainerCurrentQuestions = this.trainerMistakePool.slice().sort(() => Math.random() - 0.5);
+        this.trainerCurrentQuestionIndex = 0;
+        this.trainerMistakePool = [];
+        document.getElementById('btnRepeatMistakes').style.display = 'none';
+        this.renderTrainerQuestion();
+        this.showToast('Режим работы над ошибками запущен!');
+      },
+
+      printQuizWorksheet() {
+        window.print();
+      },
+
+      // --- Regional Comparison Tool ---
+      initComparisonSelectors() {
+        const s1 = document.getElementById('compareSelect1');
+        const s2 = document.getElementById('compareSelect2');
+        if (!s1 || !s2) return;
+
+        s1.innerHTML = '';
+        s2.innerHTML = '';
+        KAZAKHSTAN_REGIONS.forEach((r, idx) => {
+          const opt1 = document.createElement('option');
+          opt1.value = r.id;
+          opt1.textContent = r.nameRu;
+          if (idx === 0) opt1.selected = true;
+          s1.appendChild(opt1);
+
+          const opt2 = document.createElement('option');
+          opt2.value = r.id;
+          opt2.textContent = r.nameRu;
+          if (idx === 1) opt2.selected = true;
+          s2.appendChild(opt2);
+        });
+      },
+
+      compareWithCurrent() {
+        this.showView('compare');
+        const s1 = document.getElementById('compareSelect1');
+        if (s1 && this.selectedRegionId) {
+          s1.value = this.selectedRegionId;
+          this.updateComparison();
+        }
+      },
+
+      updateComparison() {
+        const id1 = document.getElementById('compareSelect1').value;
+        const id2 = document.getElementById('compareSelect2').value;
+        const r1 = KAZAKHSTAN_REGIONS.find(r => r.id === id1);
+        const r2 = KAZAKHSTAN_REGIONS.find(r => r.id === id2);
+        if (!r1 || !r2) return;
+
+        document.getElementById('compareCol1Title').textContent = this.currentLang === 'kz' ? r1.nameKz : r1.nameRu;
+        document.getElementById('compareCol2Title').textContent = this.currentLang === 'kz' ? r2.nameKz : r2.nameRu;
+
+        const tbody = document.getElementById('compareTableBody');
+        const isKz = this.currentLang === 'kz';
+        const isEn = this.currentLang === 'en';
+        const rows = [
+          { label: isKz ? 'Әкімшілік орталығы' : (isEn ? 'Administrative Center' : 'Административный центр'), v1: isKz ? r1.centerKz : (isEn ? r1.centerEn : r1.center), v2: isKz ? r2.centerKz : (isEn ? r2.centerEn : r2.center) },
+          { label: isKz ? 'Аумағы' : (isEn ? 'Total Area' : 'Площадь территории'), v1: r1.areaKm2, v2: r2.areaKm2 },
+          { label: isKz ? 'Халық саны (2024)' : (isEn ? 'Population (2024)' : 'Население (2024)'), v1: r1.population, v2: r2.population },
+          { label: isKz ? 'Ірі қалалары' : (isEn ? 'Major Cities' : 'Крупные города'), v1: r1.majorCities, v2: r2.majorCities },
+          { label: isKz ? 'Табиғаты мен рельефі' : (isEn ? 'Nature & Relief' : 'Природа и рельеф'), v1: r1.nature, v2: r2.nature },
+          { label: isKz ? 'Көрікті жерлері' : (isEn ? 'Landmarks & Sights' : 'Достопримечательности'), v1: r1.landmarks, v2: r2.landmarks },
+          { label: isKz ? 'Қызықты дерек' : (isEn ? 'Interesting Fact' : 'Интересный факт'), v1: r1.fact, v2: r2.fact }
+        ];
+
+        tbody.innerHTML = '';
+        rows.forEach(rw => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = '<td><strong>' + rw.label + '</strong></td><td>' + rw.v1 + '</td><td>' + rw.v2 + '</td>';
+          tbody.appendChild(tr);
+        });
+      },
+
+      // --- Teacher Constructor ---
+      populateConstructorObjectDropdown() {
+        const sel = document.getElementById('cqTargetObject');
+        if (!sel) return;
+        sel.innerHTML = '<option value="">-- Выберите объект на карте (опционально) --</option>';
+        KAZAKHSTAN_REGIONS.forEach(r => {
+          const opt = document.createElement('option');
+          opt.value = r.id;
+          opt.textContent = r.nameRu;
+          sel.appendChild(opt);
+        });
+      },
+
+      saveCustomQuestion(e) {
+        e.preventDefault();
+        const prompt = document.getElementById('cqPrompt').value.trim();
+        const correct = document.getElementById('cqCorrect').value.trim();
+        const rawDistractors = document.getElementById('cqDistractors').value.trim();
+        const hint = document.getElementById('cqHint').value.trim();
+        const type = document.getElementById('cqType').value;
+        const targetObj = document.getElementById('cqTargetObject').value;
+
+        if (!prompt || !correct || !rawDistractors) {
+          this.showToast('Заполните обязательные поля задания', 'error');
+          return;
+        }
+
+        const distractors = rawDistractors.split(',').map(s => s.trim()).filter(Boolean);
+        const options = [correct, ...distractors];
+
+        const newQ = {
+          id: 'cq_' + Date.now(),
+          type: type,
+          targetObj: targetObj,
+          prompt: prompt,
+          correct: correct,
+          options: options,
+          hint: hint
+        };
+
+        this.customQuestions.push(newQ);
+        this.saveState();
+        this.renderCustomQuestionsList();
+        document.getElementById('customQuizForm').reset();
+        this.showToast('Задание успешно сохранено в конструкторе!');
+      },
+
+      deleteCustomQuestion(qId) {
+        this.customQuestions = this.customQuestions.filter(q => q.id !== qId);
+        this.saveState();
+        this.renderCustomQuestionsList();
+        this.showToast('Задание удалено');
+      },
+
+      renderCustomQuestionsList() {
+        const container = document.getElementById('customQuestionsListContainer');
+        const countSpan = document.getElementById('customQuestionsCount');
+        if (!container || !countSpan) return;
+
+        countSpan.textContent = this.customQuestions.length;
+        if (this.customQuestions.length === 0) {
+          container.innerHTML = '<div style="color:var(--text-muted); font-size:13px; font-style:italic;">Созданных заданий пока нет. Заполните форму выше.</div>';
+          return;
+        }
+
+        container.innerHTML = '';
+        this.customQuestions.forEach(q => {
+          const div = document.createElement('div');
+          div.className = 'custom-task-card';
+          div.innerHTML = '<div>' +
+            '<div style="font-size:14px; font-weight:600; color:#fff; margin-bottom:4px;">' + q.prompt + '</div>' +
+            '<div style="font-size:12px; color:#34D399;">Правильный: ' + q.correct + ' | Варианты: ' + q.options.join(', ') + '</div>' +
+            '</div>' +
+            '<button class="btn btn-outline btn-sm" style="color:#EF4444;" onclick="App.deleteCustomQuestion(\'' + q.id + '\')">🗑️</button>';
+          container.appendChild(div);
+        });
+      },
+
+      exportCustomQuizJSON() {
+        const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(this.customQuestions, null, 2));
+        const a = document.createElement('a');
+        a.href = dataStr;
+        a.download = 'kazakhstan_custom_quiz_tasks.json';
+        a.click();
+        this.showToast('Набор заданий экспортирован в JSON!');
+      },
+
+      importCustomQuizJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const data = JSON.parse(e.target.result);
+            if (Array.isArray(data) && data.every(item => item.prompt && item.correct && Array.isArray(item.options))) {
+              this.customQuestions = data;
+              this.saveState();
+              this.renderCustomQuestionsList();
+              this.showToast('Импортировано ' + data.length + ' заданий из JSON!');
+            } else {
+              this.showToast('Некорректная структура файла JSON!', 'error');
+            }
+          } catch(err) {
+            this.showToast('Ошибка чтения JSON файла', 'error');
+          }
+        };
+        reader.readAsText(file);
+      },
+
+      // --- Export & Print Handlers ---
+      exportMapPNG() {
+        const svg = document.getElementById('kzSvgMap');
+        if (!svg) return;
+        const svgData = new XMLSerializer().serializeToString(svg);
+        const canvas = document.getElementById('exportCanvas');
+        canvas.width = 1100;
+        canvas.height = 700;
+        const ctx = canvas.getContext('2d');
+        const img = new Image();
+        img.onload = () => {
+          ctx.fillStyle = '#0B1320';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0);
+          const link = document.createElement('a');
+          link.download = 'kazakhstan_interactive_map.png';
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          this.showToast('PNG изображение карты сохранено!');
+        };
+        img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+      },
+
+      printMapA4() {
+        window.print();
+      },
+
+      printRegionDossier() {
+        window.print();
+      }
+    };
+
+    // Initialize application on DOM ready
+    window.addEventListener('DOMContentLoaded', () => {
+      App.init();
+    });
+  </script>
+</body>
+</html>

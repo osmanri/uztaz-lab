@@ -1,0 +1,351 @@
+/**
+ * Ұстаз Лаб (ustazlab.kz) - Modern Vanilla JS
+ * Pure JavaScript without jQuery or external libraries
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Sticky Header Shadow on Scroll
+    const header = document.querySelector('.site-header');
+    if (header) {
+        const handleScroll = () => {
+            if (window.scrollY > 20) {
+                header.classList.add('is-scrolled');
+            } else {
+                header.classList.remove('is-scrolled');
+            }
+        };
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
+    }
+
+    // 2. Mobile Drawer Navigation
+    const mobileToggle = document.querySelector('.mobile-toggle');
+    const drawer = document.querySelector('.mobile-drawer');
+    const backdrop = document.querySelector('.drawer-backdrop');
+    const drawerClose = document.querySelector('.drawer-close');
+
+    function openDrawer() {
+        if (drawer && backdrop) {
+            drawer.classList.add('active');
+            backdrop.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closeDrawer() {
+        if (drawer && backdrop) {
+            drawer.classList.remove('active');
+            backdrop.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    }
+
+    if (mobileToggle) {
+        mobileToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            openDrawer();
+        });
+    }
+
+    if (drawerClose) {
+        drawerClose.addEventListener('click', (e) => {
+            e.preventDefault();
+            closeDrawer();
+        });
+    }
+
+    if (backdrop) {
+        backdrop.addEventListener('click', closeDrawer);
+    }
+
+    // Close drawer when clicking nav links
+    const drawerLinks = document.querySelectorAll('.drawer-nav a');
+    drawerLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            closeDrawer();
+        });
+    });
+
+    // 3. Scroll Reveal Animations with IntersectionObserver
+    const revealElements = document.querySelectorAll('.reveal-init');
+    if ('IntersectionObserver' in window && revealElements.length > 0) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+        // Fallback for older browsers
+        revealElements.forEach(el => el.classList.add('revealed'));
+    }
+
+    // 4. Animated Counters
+    const counterElements = document.querySelectorAll('[data-counter]');
+    if ('IntersectionObserver' in window && counterElements.length > 0) {
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.getAttribute('data-counter'), 10);
+                    const suffix = el.getAttribute('data-suffix') || '';
+                    const duration = 1500;
+                    const start = 0;
+                    const startTime = performance.now();
+
+                    function updateCount(currentTime) {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        // Ease out cubic
+                        const easeOut = 1 - Math.pow(1 - progress, 3);
+                        const current = Math.floor(start + (target - start) * easeOut);
+                        el.textContent = current + suffix;
+
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCount);
+                        } else {
+                            el.textContent = target + suffix;
+                        }
+                    }
+
+                    requestAnimationFrame(updateCount);
+                    observer.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counterElements.forEach(el => counterObserver.observe(el));
+    }
+
+    // 5. Toast Notification System
+    function showLeadToast(title, message, isError = false) {
+        let toast = document.querySelector('.lead-toast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.className = 'lead-toast';
+            document.body.appendChild(toast);
+        }
+
+        toast.innerHTML = `
+            <div class="lead-toast-icon ${isError ? 'error' : ''}">
+                <i class="fa-solid ${isError ? 'fa-triangle-exclamation' : 'fa-check'}"></i>
+            </div>
+            <div style="flex: 1;">
+                <div class="lead-toast-title">${title}</div>
+                <div class="lead-toast-text">${message}</div>
+            </div>
+            <button class="lead-toast-close" aria-label="Закрыть">&times;</button>
+        `;
+
+        toast.querySelector('.lead-toast-close').addEventListener('click', () => {
+            toast.classList.remove('active');
+        });
+
+        // Trigger reflow
+        void toast.offsetWidth;
+        toast.classList.add('active');
+
+        if (window.leadToastTimer) clearTimeout(window.leadToastTimer);
+        window.leadToastTimer = setTimeout(() => {
+            toast.classList.remove('active');
+        }, 6000);
+    }
+
+    // 6. Phone Mask (+7 (7XX) XXX-XX-XX)
+    function initPhoneMask() {
+        const phoneInputs = document.querySelectorAll('input[type="tel"], .phone-mask');
+
+        function formatPhoneNumber(val) {
+            let digits = val.replace(/\D/g, '');
+            if (!digits) return '';
+
+            // Handle typing into prefilled +7
+            if (digits.startsWith('78') && digits.length > 2) {
+                digits = '7' + digits.substring(2);
+            } else if (digits.startsWith('77') && digits.length > 11) {
+                digits = digits.substring(1);
+            } else if (digits.startsWith('8')) {
+                digits = '7' + digits.substring(1);
+            } else if (digits.length === 10 && digits.startsWith('7')) {
+                digits = '7' + digits;
+            } else if (!digits.startsWith('7')) {
+                digits = '7' + digits;
+            }
+
+            digits = digits.substring(0, 11);
+
+            let res = '+7';
+            if (digits.length > 1) {
+                res += ' (' + digits.substring(1, 4);
+            }
+            if (digits.length >= 5) {
+                res += ') ' + digits.substring(4, 7);
+            }
+            if (digits.length >= 8) {
+                res += '-' + digits.substring(7, 9);
+            }
+            if (digits.length >= 10) {
+                res += '-' + digits.substring(9, 11);
+            }
+            return res;
+        }
+
+        function onPhoneInput(e) {
+            const input = e.target;
+            const formatted = formatPhoneNumber(input.value);
+            input.value = formatted;
+        }
+
+        function onPhoneKeyDown(e) {
+            const input = e.target;
+            // Allow clearing field easily
+            if (e.key === 'Backspace') {
+                const digits = input.value.replace(/\D/g, '');
+                if (digits.length <= 1) {
+                    input.value = '';
+                }
+            }
+        }
+
+        phoneInputs.forEach(input => {
+            input.removeEventListener('input', onPhoneInput);
+            input.addEventListener('input', onPhoneInput);
+            input.addEventListener('keydown', onPhoneKeyDown);
+        });
+    }
+
+    initPhoneMask();
+
+    // 7. Universal AJAX Lead Forms Submission (/api/send-lead.php)
+    function initLeadForms() {
+        const forms = document.querySelectorAll('.ajax-lead-form, #mainLeadForm');
+
+        forms.forEach(form => {
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const phoneInput = form.querySelector('input[type="tel"], input[name="phone"]');
+                if (phoneInput) {
+                    const digits = phoneInput.value.replace(/\D/g, '');
+                    if (digits.length !== 11) {
+                        phoneInput.style.borderColor = '#ef4444';
+                        phoneInput.focus();
+                        showLeadToast('Неполный номер телефона', 'Пожалуйста, укажите все 11 цифр номера телефона (например: +7 705 179-98-48)', true);
+                        return;
+                    } else {
+                        phoneInput.style.borderColor = '';
+                    }
+                }
+
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Отправка заявки...';
+                }
+
+                const formData = new FormData(form);
+                if (!formData.has('page_url')) {
+                    formData.append('page_url', window.location.href);
+                }
+                if (!formData.has('page_title')) {
+                    formData.append('page_title', document.title);
+                }
+
+                try {
+                    const res = await fetch('/api/send-lead.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const data = await res.json();
+
+                    if (res.ok && data.status === 'success') {
+                        if (typeof gtag === 'function') {
+                            gtag('event', 'generate_lead', { event_category: 'form', event_label: window.location.pathname });
+                        }
+                        form.reset();
+                        showLeadToast('Заявка принята! 🔥', data.message || 'Спасибо! Эксперт Ұстаз Лаб свяжется с вами в течение 15 минут.');
+
+                        // Inline form alert if present
+                        const alertBox = form.querySelector('#formSuccessAlert, .form-alert');
+                        if (alertBox) {
+                            alertBox.style.display = 'block';
+                            alertBox.classList.add('success');
+                        }
+
+                        if (submitBtn) {
+                            submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Заявка отправлена!';
+                            setTimeout(() => {
+                                submitBtn.disabled = false;
+                                submitBtn.innerHTML = origBtnHtml;
+                            }, 4000);
+                        }
+                    } else {
+                        showLeadToast('Ошибка отправки', data.message || 'Не удалось отправить заявку. Попробуйте еще раз или позвоните нам.', true);
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = origBtnHtml;
+                        }
+                    }
+                } catch (err) {
+                    console.error('Lead submission error:', err);
+                    showLeadToast('Связь с сервером', 'Произошла ошибка при отправке. Напишите нам напрямую в WhatsApp: +7 (705) 179-98-48', true);
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = origBtnHtml;
+                    }
+                }
+            });
+        });
+    }
+
+    initLeadForms();
+
+    // 6. Smooth Scroll for internal anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href === '#' || href === '') return;
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                const headerOffset = 90;
+                const elementPosition = target.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // 7. Scroll to Top Floating Button
+    const scrollTopBtn = document.getElementById('scrollToTopBtn');
+    if (scrollTopBtn) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        }, { passive: true });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+});

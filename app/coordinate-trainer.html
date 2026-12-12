@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Координатный тренажёр онлайн | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивный координатный тренажёр для уроков математики: координатная плоскость, построение точек, определение координат, симметрия, викторина и печать карточек.">
+  <meta name="keywords" content="координатная плоскость онлайн, тренажёр координат, построение точек на плоскости, четверти координатной плоскости, координаты 6 класс, математика 5-9 класс">
+  <link rel="canonical" href="https://ustazlab.kz/app/coordinate-trainer.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Координатный тренажёр онлайн | Ұстаз Лаб">
+  <meta property="og:description" content="Интерактивная координатная плоскость: построение точек, определение координат, четверти, симметрия и печать на А4.">
+  <meta property="og:url" content="https://ustazlab.kz/app/coordinate-trainer.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_coordinate-trainer.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Координатный тренажёр для уроков математики | Ұстаз Лаб">
+  <meta name="twitter:description" content="Интерактивная плоскость, задачи на построение, поиск координат и викторина.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_coordinate-trainer.jpg">
+
+  <!-- Schema.org WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Координатный тренажёр для уроков математики",
+    "url": "https://ustazlab.kz/app/coordinate-trainer.html",
+    "description": "Интерактивный образовательный тренажёр координатной плоскости для 5–9 классов с задачами на построение точек, определение координат и печатью A4.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KZT"
+    },
+    "creator": {
+      "@type": "EducationalOrganization",
+      "name": "Ұстаз Лаб",
+      "url": "https://ustazlab.kz/"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-coordinate-trainer.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-btn: linear-gradient(44.2deg, #9C00AE 0%, #5800D4 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #870097 0%, #4d00b0 62%, #0e00be 100%);
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --color-text: #0f172a;
+      --color-muted: #64748b;
+      --color-bg: #f8fafc;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(99, 0, 202, 0.08);
+      --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.08);
+
+      /* Цвета координатной плоскости */
+      --coord-axis: #1e293b;
+      --coord-grid-major: #cbd5e1;
+      --coord-grid-minor: #f1f5f9;
+      --coord-label: #475569;
+      --quad-1-bg: rgba(99, 0, 202, 0.025);
+      --quad-2-bg: rgba(16, 185, 129, 0.025);
+      --quad-3-bg: rgba(245, 158, 11, 0.025);
+      --quad-4-bg: rgba(14, 165, 233, 0.025);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    main { flex: 1; }
+
+    /* Шапка сайта */
+    .app-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .app-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(156, 0, 174, 0.08);
+      color: var(--brand-purple);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .app-title-gradient {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* Языковой переключатель */
+    .lang-btn-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 10px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #64748b;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Навигация по режимам */
+    .modes-navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-pills-custom {
+      display: flex;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills-custom .nav-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--color-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .nav-pills-custom .nav-link-btn:hover {
+      color: var(--brand-purple);
+    }
+
+    .nav-pills-custom .nav-link-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 6px rgba(99, 0, 202, 0.12);
+    }
+
+    /* Кнопки Ұстаз Лаб */
+    .btn-ustazlab-primary {
+      background: var(--brand-gradient-btn);
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-ustazlab-primary:hover {
+      background: var(--brand-gradient-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(99, 0, 202, 0.25);
+    }
+
+    .btn-ustazlab-outline {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-ustazlab-outline:hover {
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+      background: rgba(156, 0, 174, 0.04);
+    }
+
+    /* Карточки */
+    .lu-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .lu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .lu-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1e293b;
+    }
+
+    /* Контейнер координатной плоскости */
+    .plane-container-wrapper {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .coordinate-svg {
+      width: 100%;
+      height: auto;
+      max-width: 680px;
+      max-height: 680px;
+      aspect-ratio: 1 / 1;
+      touch-action: none;
+      user-select: none;
+      cursor: crosshair;
+    }
+
+    /* Тултип текущих координат курсора */
+    .coord-cursor-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      pointer-events: none;
+      z-index: 10;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Статистическая плашка */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .stat-pill.primary {
+      background: rgba(99, 0, 202, 0.08);
+      color: var(--brand-purple);
+    }
+
+    .stat-pill.success {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    /* Список точек в режиме исследования */
+    .point-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+    }
+
+    .point-item-badge {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Задания викторины */
+    .quiz-question-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 576px) {
+      .quiz-options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quiz-option-btn {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-option-btn:hover {
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+      background: rgba(99, 0, 202, 0.03);
+    }
+
+    .quiz-option-btn.correct {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+      color: #15803d !important;
+    }
+
+    .quiz-option-btn.incorrect {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #b91c1c !important;
+    }
+
+    /* Печать A4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 15mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .app-header,
+      .modes-navbar,
+      .no-print,
+      .btn,
+      .coord-cursor-badge,
+      .stats-bar {
+        display: none !important;
+      }
+
+      .print-worksheet-area {
+        display: block !important;
+      }
+
+      .plane-container-wrapper {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .coordinate-svg {
+        max-width: 520px !important;
+        max-height: 520px !important;
+        margin: 0 auto !important;
+      }
+    }
+
+    /* Нижние кнопки навигации */
+    .outside-buttons-wrapper {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+    .outside-buttons-wrapper .btn {
+      min-width: 170px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm, 8px);
+    }
+
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка сайта Ұстаз Лаб -->
+  <header class="app-header no-print">
+    <div class="container-fluid px-3 px-md-4">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-3">
+          <a href="/for-teachers/app" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-2" title="Вернуться в каталог приложений">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span class="d-none d-sm-inline" data-i18n="catalog">Каталог</span>
+          </a>
+          <div>
+            <div class="d-flex align-items-center gap-2">
+              <h1 class="h5 mb-0 fw-bold app-title-gradient" data-i18n="appTitle">Координатный тренажёр</h1>
+              <span class="app-brand-badge d-none d-md-inline-flex">Ұстаз Лаб EdTech</span>
+            </div>
+            <p class="small text-muted mb-0" data-i18n="appSubtitle">Интерактивная координатная плоскость, построение точек и тренировка навыков</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <!-- Языковой переключатель -->
+          <div class="lang-btn-group">
+            <button class="lang-btn active" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="kz">KZ</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button id="btnExportPng" class="btn btn-sm btn-ustazlab-outline" title="Скачать плоскость в PNG">
+              <i class="fa-solid fa-image"></i>
+              <span class="d-none d-md-inline">PNG</span>
+            </button>
+            <button id="btnPrintWorksheet" class="btn btn-sm btn-ustazlab-outline" title="Распечатать рабочий лист">
+              <i class="fa-solid fa-print"></i>
+              <span class="d-none d-md-inline" data-i18n="print">Печать</span>
+            </button>
+            <button id="btnCopyPoints" class="btn btn-sm btn-ustazlab-outline" title="Скопировать координаты точек">
+              <i class="fa-solid fa-copy"></i>
+              <span class="d-none d-md-inline" data-i18n="copy">Копировать</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Навигация по режимам -->
+  <nav class="modes-navbar no-print">
+    <div class="nav-pills-custom">
+      <button class="nav-link-btn active" data-mode="explore" id="tabExplore">
+        <i class="fa-solid fa-compass-drafting"></i>
+        <span data-i18n="modeExplore">Исследование</span>
+      </button>
+      <button class="nav-link-btn" data-mode="plot" id="tabPlot">
+        <i class="fa-solid fa-location-crosshairs"></i>
+        <span data-i18n="modePlot">Построение точек</span>
+      </button>
+      <button class="nav-link-btn" data-mode="identify" id="tabIdentify">
+        <i class="fa-solid fa-eye"></i>
+        <span data-i18n="modeIdentify">Определение координат</span>
+      </button>
+      <button class="nav-link-btn" data-mode="quiz" id="tabQuiz">
+        <i class="fa-solid fa-circle-question"></i>
+        <span data-i18n="modeQuiz">Викторина</span>
+      </button>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <button id="btnResetPlaneView" class="btn btn-sm btn-ustazlab-outline" title="Сбросить масштаб и положение плоскости">
+        <i class="fa-solid fa-arrows-to-dot"></i>
+        <span data-i18n="btnResetView">Сброс вида</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Шапка для печати (видна только на принтере) -->
+  <div class="print-worksheet-area d-none px-4 pt-3">
+    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+      <div>
+        <h2 class="h5 fw-bold mb-1" data-i18n="printHeaderTitle">Рабочий лист: Координатная плоскость</h2>
+        <div class="small text-muted">Ұстаз Лаб Образовательные технологии</div>
+      </div>
+      <div class="d-flex gap-4 small">
+        <div><strong data-i18n="printName">Ф.И. ученика:</strong> _______________________</div>
+        <div><strong data-i18n="printClass">Класс:</strong> _____</div>
+        <div><strong data-i18n="printDate">Дата:</strong> __________</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container-fluid px-3 px-md-4 py-4">
+    <div class="row g-4">
+
+      <!-- ============================================== -->
+      <!-- ЛЕВАЯ КОЛОНКА: УПРАВЛЕНИЕ И ЗАДАНИЯ           -->
+      <!-- ============================================== -->
+      <div class="col-lg-5 no-print">
+
+        <!-- 1. Настройки отображения сетки -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">
+              <i class="fa-solid fa-sliders text-primary"></i>
+              <span data-i18n="planeSettingsTitle">Параметры координатной сетки</span>
+            </h2>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label small fw-bold text-muted mb-1" data-i18n="rangeLabel">Диапазон осей:</label>
+              <select id="rangeSelect" class="form-select form-select-sm">
+                <option value="5">от −5 до +5</option>
+                <option value="10" selected>от −10 до +10</option>
+                <option value="15">от −15 до +15</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-bold text-muted mb-1" data-i18n="gridStepLabel">Шаг сетки:</label>
+              <select id="stepSelect" class="form-select form-select-sm">
+                <option value="1" selected>1 единица</option>
+                <option value="2">2 единицы</option>
+                <option value="5">5 единиц</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-6">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="checkShowGrid" checked>
+                <label class="form-check-label small" for="checkShowGrid" data-i18n="toggleGrid">Сетка</label>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="checkShowLabels" checked>
+                <label class="form-check-label small" for="checkShowLabels" data-i18n="toggleLabels">Оси X / Y</label>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="checkShowNumbers" checked>
+                <label class="form-check-label small" for="checkShowNumbers" data-i18n="toggleNumbers">Числа делений</label>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="checkShowQuadrants" checked>
+                <label class="form-check-label small" for="checkShowQuadrants" data-i18n="toggleQuadrants">Четверти (I–IV)</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Панель активного режима -->
+        <!-- РЕЖИМ: ИССЛЕДОВАНИЕ -->
+        <div id="panelExplore" class="lu-card mode-panel">
+          <div class="lu-card-header">
+            <h3 class="lu-card-title">
+              <i class="fa-solid fa-draw-polygon text-primary"></i>
+              <span data-i18n="exploreTitle">Построение и фигуры</span>
+            </h3>
+            <button id="btnClearPoints" class="btn btn-sm btn-outline-danger" title="Очистить все точки">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+
+          <p class="small text-muted mb-3" data-i18n="exploreHint">Нажимайте на плоскость для создания точек. Перетаскивайте точки мышью или пальцем.</p>
+
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <button id="btnConnectLines" class="btn btn-sm btn-ustazlab-outline">
+              <i class="fa-solid fa-bezier-curve me-1"></i>
+              <span id="textConnectLines" data-i18n="btnConnect">Соединить отрезками</span>
+            </button>
+            <div class="dropdown d-inline-block">
+              <button class="btn btn-sm btn-ustazlab-outline dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                <i class="fa-solid fa-shapes me-1"></i>
+                <span data-i18n="btnShapes">Готовые фигуры</span>
+              </button>
+              <ul class="dropdown-menu">
+                <li><button class="dropdown-item" id="btnShapeTriangle" data-i18n="shapeTriangle">Треугольник</button></li>
+                <li><button class="dropdown-item" id="btnShapeRect" data-i18n="shapeRect">Прямоугольник</button></li>
+                <li><button class="dropdown-item" id="btnShapeSquare" data-i18n="shapeSquare">Квадрат</button></li>
+                <li><button class="dropdown-item" id="btnShapePolygon" data-i18n="shapePolygon">Многоугольник</button></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label small fw-bold text-muted mb-1" data-i18n="pointsListLabel">Список созданных точек:</label>
+            <div id="explorePointsList" style="max-height: 220px; overflow-y: auto;"></div>
+          </div>
+        </div>
+
+        <!-- РЕЖИМ: ПОСТРОЕНИЕ ТОЧЕК -->
+        <div id="panelPlot" class="lu-card mode-panel d-none">
+          <div class="lu-card-header">
+            <h3 class="lu-card-title">
+              <i class="fa-solid fa-bullseye text-primary"></i>
+              <span data-i18n="plotTitle">Задание на построение</span>
+            </h3>
+            <button id="btnNewPlotTask" class="btn btn-sm btn-ustazlab-primary">
+              <i class="fa-solid fa-arrows-rotate me-1"></i>
+              <span data-i18n="btnNewTask">Новое задание</span>
+            </button>
+          </div>
+
+          <div class="p-3 bg-light rounded-3 mb-3 border">
+            <div class="fw-bold mb-1" data-i18n="plotInstruction">Поставьте точку на плоскости:</div>
+            <div id="plotTargetPrompt" class="fs-4 fw-bold font-monospace text-primary">A(3; 5)</div>
+            <div class="small text-muted mt-1" id="plotStatusHint" data-i18n="plotClickHint">Кликните по сетке в нужном месте, чтобы разместить точку.</div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button id="btnCheckPlot" class="btn-ustazlab-primary flex-grow-1">
+              <i class="fa-solid fa-circle-check"></i>
+              <span data-i18n="btnCheck">Проверить точку</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- РЕЖИМ: ОПРЕДЕЛЕНИЕ КООРДИНАТ -->
+        <div id="panelIdentify" class="lu-card mode-panel d-none">
+          <div class="lu-card-header">
+            <h3 class="lu-card-title">
+              <i class="fa-solid fa-crosshairs text-primary"></i>
+              <span data-i18n="identifyTitle">Определите координаты</span>
+            </h3>
+            <button id="btnNewIdentifyTask" class="btn btn-sm btn-ustazlab-primary">
+              <i class="fa-solid fa-arrows-rotate me-1"></i>
+              <span data-i18n="btnNewTask">Новое задание</span>
+            </button>
+          </div>
+
+          <p class="small text-muted mb-3" data-i18n="identifyInstruction">Посмотрите на точку на плоскости и введите её координаты:</p>
+
+          <div class="p-3 bg-light rounded-3 mb-3 border">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span id="identifyPointLabel" class="fs-5 fw-bold font-monospace text-primary">A( ? ; ? )</span>
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label small fw-bold text-muted mb-1">X =</label>
+                <input type="number" id="inputIdentifyX" class="form-control form-control-lg font-monospace text-center" placeholder="X">
+              </div>
+              <div class="col-6">
+                <label class="form-label small fw-bold text-muted mb-1">Y =</label>
+                <input type="number" id="inputIdentifyY" class="form-control form-control-lg font-monospace text-center" placeholder="Y">
+              </div>
+            </div>
+            <div id="identifyFeedback" class="small fw-bold mt-2 d-none"></div>
+          </div>
+
+          <button id="btnCheckIdentify" class="btn-ustazlab-primary w-100">
+            <i class="fa-solid fa-circle-check"></i>
+            <span data-i18n="btnCheck">Проверить ответ</span>
+          </button>
+        </div>
+
+        <!-- РЕЖИМ: КООРДИНАТНАЯ ВИКТОРИНА -->
+        <div id="panelQuiz" class="lu-card mode-panel d-none">
+          <div class="lu-card-header">
+            <h3 class="lu-card-title">
+              <i class="fa-solid fa-award text-primary"></i>
+              <span data-i18n="quizTitle">Координатная викторина</span>
+            </h3>
+            <button id="btnNextQuiz" class="btn btn-sm btn-ustazlab-primary">
+              <i class="fa-solid fa-arrow-right me-1"></i>
+              <span data-i18n="btnNextQuestion">Следующий вопрос</span>
+            </button>
+          </div>
+
+          <div class="quiz-question-box">
+            <div id="quizQuestionText" class="fw-bold fs-6 mb-3">Загрузка вопроса...</div>
+            <div id="quizOptionsContainer" class="quiz-options-grid"></div>
+            <div id="quizExplanation" class="small mt-3 p-2 rounded bg-white border d-none"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ============================================== -->
+      <!-- ПРАВАЯ КОЛОНКА: ИНТЕРАКТИВНАЯ ПЛОСКОСТЬ        -->
+      <!-- ============================================== -->
+      <div class="col-lg-7">
+        <div class="plane-container-wrapper" id="planeWrapper">
+          <!-- Индикатор координат курсора -->
+          <div id="cursorCoordBadge" class="coord-cursor-badge">( 0 ; 0 )</div>
+
+          <!-- Интерактивный SVG холст плоскости -->
+          <svg id="coordinateSvg" class="coordinate-svg" viewBox="0 0 700 700"></svg>
+        </div>
+
+        <!-- Статистика тренировки -->
+        <div class="stats-bar no-print">
+          <div class="stat-pill primary">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="statScore">Верно: 0 из 0 (0%)</span>
+          </div>
+          <div class="stat-pill success">
+            <i class="fa-solid fa-fire text-warning"></i>
+            <span id="statStreak">Серия: 0</span>
+          </div>
+          <div class="stat-pill">
+            <i class="fa-solid fa-bullseye"></i>
+            <span id="statCompleted">Выполнено: 0</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Координатный тренажёр»</span>
+      <div class="footer-links d-flex align-items-center gap-3">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // ТРЕХЪЯЗЫЧНАЯ ЛОКАЛИЗАЦИЯ (RU, KZ, EN)
+      // ==========================================
+      const I18N = {
+        ru: {
+          catalog: 'Каталог',
+          appTitle: 'Координатный тренажёр',
+          appSubtitle: 'Интерактивная координатная плоскость, построение точек и тренировка навыков',
+          print: 'Печать',
+          copy: 'Копировать',
+          modeExplore: 'Исследование',
+          modePlot: 'Построение точек',
+          modeIdentify: 'Определение координат',
+          modeQuiz: 'Викторина',
+          btnResetView: 'Сброс вида',
+          planeSettingsTitle: 'Параметры координатной сетки',
+          rangeLabel: 'Диапазон осей:',
+          gridStepLabel: 'Шаг сетки:',
+          toggleGrid: 'Сетка',
+          toggleLabels: 'Оси X / Y',
+          toggleNumbers: 'Числа делений',
+          toggleQuadrants: 'Четверти (I–IV)',
+          exploreTitle: 'Построение и фигуры',
+          exploreHint: 'Нажимайте на плоскость для создания точек. Перетаскивайте точки мышью или пальцем.',
+          btnConnect: 'Соединить отрезками',
+          btnDisconnect: 'Убрать отрезки',
+          btnShapes: 'Готовые фигуры',
+          shapeTriangle: 'Треугольник',
+          shapeRect: 'Прямоугольник',
+          shapeSquare: 'Квадрат',
+          shapePolygon: 'Многоугольник',
+          pointsListLabel: 'Список созданных точек:',
+          plotTitle: 'Задание на построение',
+          btnNewTask: 'Новое задание',
+          plotInstruction: 'Поставьте точку на плоскости:',
+          plotClickHint: 'Кликните по сетке в нужном месте, чтобы разместить точку.',
+          btnCheck: 'Проверить ответ',
+          identifyTitle: 'Определите координаты',
+          identifyInstruction: 'Посмотрите на точку на плоскости и введите её координаты:',
+          quizTitle: 'Координатная викторина',
+          btnNextQuestion: 'Следующий вопрос',
+          printHeaderTitle: 'Рабочий лист: Координатная плоскость',
+          printName: 'Ф.И. ученика:',
+          printClass: 'Класс:',
+          printDate: 'Дата:',
+          copiedAlert: 'Координаты точек скопированы в буфер обмена!',
+          confirmClear: 'Удалить все точки с координатной плоскости?',
+          scoreCorrect: 'Отлично! Ответ правильный.',
+          scoreIncorrect: 'Ошибка. Попробуйте ещё раз.'
+        },
+        kz: {
+          catalog: 'Каталог',
+          appTitle: 'Координаталық тренажер',
+          appSubtitle: 'Интерактивті координаталық жазықтық, нүктелерді салу және дағдыларды бекіту',
+          print: 'Басып шығару',
+          copy: 'Көшіру',
+          modeExplore: 'Зерттеу',
+          modePlot: 'Нүктелерді салу',
+          modeIdentify: 'Координаталарды анықтау',
+          modeQuiz: 'Викторина',
+          btnResetView: 'Қалпына келтіру',
+          planeSettingsTitle: 'Координаталық тор баптаулары',
+          rangeLabel: 'Осьтер ауқымы:',
+          gridStepLabel: 'Тор қадамы:',
+          toggleGrid: 'Тор',
+          toggleLabels: 'X / Y осьтері',
+          toggleNumbers: 'Бөлу сандары',
+          toggleQuadrants: 'Ширектер (I–IV)',
+          exploreTitle: 'Салу және фигуралар',
+          exploreHint: 'Нүкте қою үшін жазықтықты басыңыз. Нүктелерді тінтуірмен немесе саусақпен жылжытыңыз.',
+          btnConnect: 'Кесінділермен қосу',
+          btnDisconnect: 'Кесінділерді алып тастау',
+          btnShapes: 'Дайын фигуралар',
+          shapeTriangle: 'Үшбұрыш',
+          shapeRect: 'Тіктөртбұрыш',
+          shapeSquare: 'Шаршы',
+          shapePolygon: 'Көпбұрыш',
+          pointsListLabel: 'Жасалған нүктелер тізімі:',
+          plotTitle: 'Нүкте салу тапсырмасы',
+          btnNewTask: 'Жаңа тапсырма',
+          plotInstruction: 'Жазықтықта нүктені белгілеңіз:',
+          plotClickHint: 'Нүктені орналастыру үшін тордың қажетті жерін басыңыз.',
+          btnCheck: 'Жауапты тексеру',
+          identifyTitle: 'Координаталарды анықтаңыз',
+          identifyInstruction: 'Жазықтықтағы нүктеге қарап, оның координаталарын енгізіңіз:',
+          quizTitle: 'Координаталық викторина',
+          btnNextQuestion: 'Келесі сұрақ',
+          printHeaderTitle: 'Жұмыс парағы: Координаталық жазықтық',
+          printName: 'Оқушының аты-жөні:',
+          printClass: 'Сынып:',
+          printDate: 'Күні:',
+          copiedAlert: 'Нүктелер координаталары алмасу буферіне көшірілді!',
+          confirmClear: 'Жазықтықтағы барлық нүктелерді өшіруді қалайсыз ба?',
+          scoreCorrect: 'Тамаша! Жауап дұрыс.',
+          scoreIncorrect: 'Қате. Қайта көріңіз.'
+        },
+        en: {
+          catalog: 'Catalog',
+          appTitle: 'Coordinate Plane Trainer',
+          appSubtitle: 'Interactive Cartesian coordinate plane, plotting points and math drills',
+          print: 'Print',
+          copy: 'Copy',
+          modeExplore: 'Explore',
+          modePlot: 'Plot Points',
+          modeIdentify: 'Identify Coordinates',
+          modeQuiz: 'Quiz Drill',
+          btnResetView: 'Reset View',
+          planeSettingsTitle: 'Coordinate Grid Settings',
+          rangeLabel: 'Axis Range:',
+          gridStepLabel: 'Grid Step:',
+          toggleGrid: 'Grid',
+          toggleLabels: 'X / Y Axes',
+          toggleNumbers: 'Tick Numbers',
+          toggleQuadrants: 'Quadrants (I–IV)',
+          exploreTitle: 'Plotting & Shapes',
+          exploreHint: 'Click on the plane to place points. Drag points with mouse or touch.',
+          btnConnect: 'Connect Points',
+          btnDisconnect: 'Disconnect',
+          btnShapes: 'Preset Shapes',
+          shapeTriangle: 'Triangle',
+          shapeRect: 'Rectangle',
+          shapeSquare: 'Square',
+          shapePolygon: 'Polygon',
+          pointsListLabel: 'Placed points list:',
+          plotTitle: 'Plotting Task',
+          btnNewTask: 'New Task',
+          plotInstruction: 'Plot the point on the plane:',
+          plotClickHint: 'Click on the plane at the correct location to place the point.',
+          btnCheck: 'Check Answer',
+          identifyTitle: 'Identify Coordinates',
+          identifyInstruction: 'Look at the point on the plane and enter its coordinates:',
+          quizTitle: 'Coordinate Quiz Drill',
+          btnNextQuestion: 'Next Question',
+          printHeaderTitle: 'Worksheet: Coordinate Plane',
+          printName: 'Student Name:',
+          printClass: 'Grade:',
+          printDate: 'Date:',
+          copiedAlert: 'Point coordinates copied to clipboard!',
+          confirmClear: 'Clear all points from the plane?',
+          scoreCorrect: 'Great job! Correct answer.',
+          scoreIncorrect: 'Incorrect. Try again.'
+        }
+      };
+
+      // Состояние приложения
+      const STATE = {
+        lang: 'ru',
+        mode: 'explore', // 'explore', 'plot', 'identify', 'quiz'
+        range: 10, // -10 to +10
+        step: 1, // 1, 2, 5
+        showGrid: true,
+        showLabels: true,
+        showNumbers: true,
+        showQuadrants: true,
+        connectLines: false,
+        explorePoints: [], // { name, x, y, color }
+        activeDragPoint: null,
+
+        // Задача на построение
+        plotTarget: null, // { name: 'A', x: 3, y: 5 }
+        plotPlacedPoint: null, // { x, y }
+
+        // Задача на определение
+        identifyPoint: null, // { name: 'A', x: -4, y: 2 }
+
+        // Викторина
+        currentQuiz: null, // { question, options, answerIdx, explanation }
+
+        // Статистика
+        completedTasks: 0,
+        correctAnswers: 0,
+        streak: 0
+      };
+
+      const STORAGE_KEY = 'ustazlab_coordinate_trainer_v1';
+      const POINT_COLORS = ['#9C00AE', '#6300CA', '#1300F6', '#10b981', '#f59e0b', '#ef4444', '#06b6d4'];
+
+      // ==========================================
+      // ПРЕОБРАЗОВАНИЕ КООРДИНАТ
+      // ==========================================
+      const SVG_SIZE = 700;
+      const PADDING = 45;
+
+      function planeToScreen(x, y) {
+        const minVal = -STATE.range;
+        const maxVal = STATE.range;
+        const planeW = SVG_SIZE - 2 * PADDING;
+        const planeH = SVG_SIZE - 2 * PADDING;
+
+        const xs = PADDING + ((x - minVal) / (maxVal - minVal)) * planeW;
+        const ys = PADDING + ((maxVal - y) / (maxVal - minVal)) * planeH;
+        return { xs, ys };
+      }
+
+      function screenToPlane(xs, ys) {
+        const minVal = -STATE.range;
+        const maxVal = STATE.range;
+        const planeW = SVG_SIZE - 2 * PADDING;
+        const planeH = SVG_SIZE - 2 * PADDING;
+
+        const x = minVal + ((xs - PADDING) / planeW) * (maxVal - minVal);
+        const y = maxVal - ((ys - PADDING) / planeH) * (maxVal - minVal);
+        return { x, y };
+      }
+
+      function snapToGrid(val) {
+        return Math.round(val / STATE.step) * STATE.step;
+      }
+
+      // ==========================================
+      // ОТРИСОВКА SVG КООРДИНАТНОЙ ПЛОСКОСТИ
+      // ==========================================
+      function renderCoordinatePlane() {
+        const svg = document.getElementById('coordinateSvg');
+        svg.innerHTML = '';
+
+        const minVal = -STATE.range;
+        const maxVal = STATE.range;
+        const center = planeToScreen(0, 0);
+
+        // 1. Координатные четверти (мягкие фоновые заливки и римские цифры)
+        if (STATE.showQuadrants) {
+          const quadDefs = [
+            { x: center.xs, y: PADDING, w: SVG_SIZE - PADDING - center.xs, h: center.ys - PADDING, fill: 'var(--quad-1-bg)', label: 'I  (+, +)', lx: SVG_SIZE - PADDING - 40, ly: PADDING + 30 },
+            { x: PADDING, y: PADDING, w: center.xs - PADDING, h: center.ys - PADDING, fill: 'var(--quad-2-bg)', label: 'II (−, +)', lx: PADDING + 40, ly: PADDING + 30 },
+            { x: PADDING, y: center.ys, w: center.xs - PADDING, h: SVG_SIZE - PADDING - center.ys, fill: 'var(--quad-3-bg)', label: 'III (−, −)', lx: PADDING + 40, ly: SVG_SIZE - PADDING - 25 },
+            { x: center.xs, y: center.ys, w: SVG_SIZE - PADDING - center.xs, h: SVG_SIZE - PADDING - center.ys, fill: 'var(--quad-4-bg)', label: 'IV (+, −)', lx: SVG_SIZE - PADDING - 40, ly: SVG_SIZE - PADDING - 25 }
+          ];
+
+          quadDefs.forEach(q => {
+            const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            rect.setAttribute('x', q.x); rect.setAttribute('y', q.y);
+            rect.setAttribute('width', q.w); rect.setAttribute('height', q.h);
+            rect.setAttribute('fill', q.fill);
+            svg.appendChild(rect);
+
+            const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            text.setAttribute('x', q.lx); text.setAttribute('y', q.ly);
+            text.setAttribute('text-anchor', 'middle');
+            text.setAttribute('font-size', '14');
+            text.setAttribute('font-weight', '700');
+            text.setAttribute('fill', '#94a3b8');
+            text.textContent = q.label;
+            svg.appendChild(text);
+          });
+        }
+
+        // 2. Линии сетки
+        if (STATE.showGrid) {
+          for (let v = minVal; v <= maxVal; v += STATE.step) {
+            if (v === 0) continue; // главные оси отрисуем отдельно
+
+            const pX = planeToScreen(v, 0);
+            const pY = planeToScreen(0, v);
+
+            // Вертикальная линия
+            const vLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            vLine.setAttribute('x1', pX.xs); vLine.setAttribute('y1', PADDING);
+            vLine.setAttribute('x2', pX.xs); vLine.setAttribute('y2', SVG_SIZE - PADDING);
+            vLine.setAttribute('stroke', 'var(--coord-grid-major)');
+            vLine.setAttribute('stroke-width', '1');
+            vLine.setAttribute('stroke-dasharray', '3 3');
+            svg.appendChild(vLine);
+
+            // Горизонтальная линия
+            const hLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            hLine.setAttribute('x1', PADDING); hLine.setAttribute('y1', pY.ys);
+            hLine.setAttribute('x2', SVG_SIZE - PADDING); hLine.setAttribute('y2', pY.ys);
+            hLine.setAttribute('stroke', 'var(--coord-grid-major)');
+            hLine.setAttribute('stroke-width', '1');
+            hLine.setAttribute('stroke-dasharray', '3 3');
+            svg.appendChild(hLine);
+          }
+        }
+
+        // 3. Главные оси X и Y
+        // Ось X
+        const axisX = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        axisX.setAttribute('x1', PADDING - 15); axisX.setAttribute('y1', center.ys);
+        axisX.setAttribute('x2', SVG_SIZE - PADDING + 15); axisX.setAttribute('y2', center.ys);
+        axisX.setAttribute('stroke', 'var(--coord-axis)');
+        axisX.setAttribute('stroke-width', '2.5');
+        svg.appendChild(axisX);
+
+        // Стрелка оси X
+        const arrowX = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        const axX = SVG_SIZE - PADDING + 15;
+        arrowX.setAttribute('points', `${axX},${center.ys} ${axX - 10},${center.ys - 5} ${axX - 10},${center.ys + 5}`);
+        arrowX.setAttribute('fill', 'var(--coord-axis)');
+        svg.appendChild(arrowX);
+
+        // Ось Y
+        const axisY = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        axisY.setAttribute('x1', center.xs); axisY.setAttribute('y1', SVG_SIZE - PADDING + 15);
+        axisY.setAttribute('x2', center.xs); axisY.setAttribute('y2', PADDING - 15);
+        axisY.setAttribute('stroke', 'var(--coord-axis)');
+        axisY.setAttribute('stroke-width', '2.5');
+        svg.appendChild(axisY);
+
+        // Стрелка оси Y
+        const arrowY = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        const ayY = PADDING - 15;
+        arrowY.setAttribute('points', `${center.xs},${ayY} ${center.xs - 5},${ayY + 10} ${center.xs + 5},${ayY + 10}`);
+        arrowY.setAttribute('fill', 'var(--coord-axis)');
+        svg.appendChild(arrowY);
+
+        // Подписи осей X и Y
+        if (STATE.showLabels) {
+          const labelX = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          labelX.setAttribute('x', SVG_SIZE - PADDING + 22); labelX.setAttribute('y', center.ys + 5);
+          labelX.setAttribute('font-size', '16'); labelX.setAttribute('font-weight', '800');
+          labelX.setAttribute('fill', 'var(--coord-axis)');
+          labelX.textContent = 'X';
+          svg.appendChild(labelX);
+
+          const labelY = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          labelY.setAttribute('x', center.xs - 5); labelY.setAttribute('y', PADDING - 22);
+          labelY.setAttribute('font-size', '16'); labelY.setAttribute('font-weight', '800');
+          labelY.setAttribute('fill', 'var(--coord-axis)');
+          labelY.textContent = 'Y';
+          svg.appendChild(labelY);
+
+          // Ноль в начале координат
+          const label0 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          label0.setAttribute('x', center.xs - 12); label0.setAttribute('y', center.ys + 16);
+          label0.setAttribute('font-size', '13'); label0.setAttribute('font-weight', '700');
+          label0.setAttribute('fill', 'var(--coord-label)');
+          label0.textContent = '0';
+          svg.appendChild(label0);
+        }
+
+        // Числа делений и засечки
+        if (STATE.showNumbers) {
+          for (let v = minVal; v <= maxVal; v += STATE.step) {
+            if (v === 0) continue;
+            const pX = planeToScreen(v, 0);
+            const pY = planeToScreen(0, v);
+
+            // Засечка на X
+            const tickX = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            tickX.setAttribute('x1', pX.xs); tickX.setAttribute('y1', center.ys - 4);
+            tickX.setAttribute('x2', pX.xs); tickX.setAttribute('y2', center.ys + 4);
+            tickX.setAttribute('stroke', 'var(--coord-axis)');
+            tickX.setAttribute('stroke-width', '2');
+            svg.appendChild(tickX);
+
+            // Число под осью X
+            const numX = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            numX.setAttribute('x', pX.xs); numX.setAttribute('y', center.ys + 16);
+            numX.setAttribute('font-size', '11'); numX.setAttribute('font-weight', '600');
+            numX.setAttribute('text-anchor', 'middle');
+            numX.setAttribute('fill', 'var(--coord-label)');
+            numX.textContent = v;
+            svg.appendChild(numX);
+
+            // Засечка на Y
+            const tickY = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            tickY.setAttribute('x1', center.xs - 4); tickY.setAttribute('y1', pY.ys);
+            tickY.setAttribute('x2', center.xs + 4); tickY.setAttribute('y2', pY.ys);
+            tickY.setAttribute('stroke', 'var(--coord-axis)');
+            tickY.setAttribute('stroke-width', '2');
+            svg.appendChild(tickY);
+
+            // Число слева от оси Y
+            const numY = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            numY.setAttribute('x', center.xs - 8); numY.setAttribute('y', pY.ys + 4);
+            numY.setAttribute('font-size', '11'); numY.setAttribute('font-weight', '600');
+            numY.setAttribute('text-anchor', 'end');
+            numY.setAttribute('fill', 'var(--coord-label)');
+            numY.textContent = v;
+            svg.appendChild(numY);
+          }
+        }
+
+        // 4. Отрезки между точками (если включено в режиме исследования)
+        if (STATE.mode === 'explore' && STATE.connectLines && STATE.explorePoints.length >= 2) {
+          for (let i = 0; i < STATE.explorePoints.length; i++) {
+            const p1 = STATE.explorePoints[i];
+            const p2 = STATE.explorePoints[(i + 1) % STATE.explorePoints.length];
+            // Не замыкаем последний отрезок, если это не многоугольник с 3+ точками
+            if (i === STATE.explorePoints.length - 1 && STATE.explorePoints.length < 3) continue;
+
+            const s1 = planeToScreen(p1.x, p1.y);
+            const s2 = planeToScreen(p2.x, p2.y);
+
+            const seg = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            seg.setAttribute('x1', s1.xs); seg.setAttribute('y1', s1.ys);
+            seg.setAttribute('x2', s2.xs); seg.setAttribute('y2', s2.ys);
+            seg.setAttribute('stroke', 'var(--brand-purple)');
+            seg.setAttribute('stroke-width', '2.5');
+            seg.setAttribute('stroke-linecap', 'round');
+            svg.appendChild(seg);
+          }
+        }
+
+        // 5. Отрисовка точек в зависимости от режима
+        if (STATE.mode === 'explore') {
+          STATE.explorePoints.forEach((p, idx) => {
+            renderPointSvg(svg, p.x, p.y, p.name, p.color || POINT_COLORS[idx % POINT_COLORS.length], idx);
+          });
+        } else if (STATE.mode === 'plot') {
+          if (STATE.plotPlacedPoint) {
+            renderPointSvg(svg, STATE.plotPlacedPoint.x, STATE.plotPlacedPoint.y, STATE.plotTarget.name, '#6300CA');
+          }
+        } else if (STATE.mode === 'identify') {
+          if (STATE.identifyPoint) {
+            renderPointSvg(svg, STATE.identifyPoint.x, STATE.identifyPoint.y, STATE.identifyPoint.name, '#1300F6');
+          }
+        }
+      }
+
+      function renderPointSvg(svg, x, y, name, color, pointIndex = null) {
+        const s = planeToScreen(x, y);
+
+        const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        group.setAttribute('class', 'plane-point-group');
+        group.style.cursor = 'grab';
+
+        // Внешний ореол для удобного тапа/клика
+        const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        halo.setAttribute('cx', s.xs); halo.setAttribute('cy', s.ys);
+        halo.setAttribute('r', '14');
+        halo.setAttribute('fill', color);
+        halo.setAttribute('fill-opacity', '0.2');
+        group.appendChild(halo);
+
+        // Ядро точки
+        const core = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        core.setAttribute('cx', s.xs); core.setAttribute('cy', s.ys);
+        core.setAttribute('r', '7');
+        core.setAttribute('fill', color);
+        core.setAttribute('stroke', '#ffffff');
+        core.setAttribute('stroke-width', '2');
+        group.appendChild(core);
+
+        // Подпись точки A(x; y)
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('x', s.xs + 10); label.setAttribute('y', s.ys - 10);
+        label.setAttribute('font-size', '14');
+        label.setAttribute('font-weight', '700');
+        label.setAttribute('font-family', 'JetBrains Mono, monospace');
+        label.setAttribute('fill', '#0f172a');
+        label.textContent = `${name}(${x}; ${y})`;
+        group.appendChild(label);
+
+        // Интерактивное перемещение точки
+        if (pointIndex !== null && STATE.mode === 'explore') {
+          group.addEventListener('pointerdown', function (e) {
+            e.stopPropagation();
+            STATE.activeDragPoint = pointIndex;
+            group.setPointerCapture(e.pointerId);
+          });
+
+          group.addEventListener('pointermove', function (e) {
+            if (STATE.activeDragPoint === pointIndex) {
+              const rect = svg.getBoundingClientRect();
+              const scale = SVG_SIZE / rect.width;
+              const xs = (e.clientX - rect.left) * scale;
+              const ys = (e.clientY - rect.top) * scale;
+              const rawPlane = screenToPlane(xs, ys);
+              const snappedX = Math.max(-STATE.range, Math.min(STATE.range, snapToGrid(rawPlane.x)));
+              const snappedY = Math.max(-STATE.range, Math.min(STATE.range, snapToGrid(rawPlane.y)));
+
+              STATE.explorePoints[pointIndex].x = snappedX;
+              STATE.explorePoints[pointIndex].y = snappedY;
+              renderCoordinatePlane();
+              renderExplorePointsList();
+            }
+          });
+
+          group.addEventListener('pointerup', function (e) {
+            STATE.activeDragPoint = null;
+            saveToLocalStorage();
+          });
+        }
+
+        svg.appendChild(group);
+      }
+
+      // ==========================================
+      // ИНТЕРАКТИВНОЕ ДОБАВЛЕНИЕ ТОЧЕК НА ПЛОСКОСТЬ
+      // ==========================================
+      function attachPlaneEventListeners() {
+        const svg = document.getElementById('coordinateSvg');
+        const badge = document.getElementById('cursorCoordBadge');
+
+        // Отслеживание курсора
+        svg.addEventListener('pointermove', function (e) {
+          const rect = svg.getBoundingClientRect();
+          const scale = SVG_SIZE / rect.width;
+          const xs = (e.clientX - rect.left) * scale;
+          const ys = (e.clientY - rect.top) * scale;
+          const rawPlane = screenToPlane(xs, ys);
+          const snappedX = Math.max(-STATE.range, Math.min(STATE.range, snapToGrid(rawPlane.x)));
+          const snappedY = Math.max(-STATE.range, Math.min(STATE.range, snapToGrid(rawPlane.y)));
+          badge.textContent = `( ${snappedX} ; ${snappedY} )`;
+        });
+
+        // Клик по плоскости
+        svg.addEventListener('click', function (e) {
+          const rect = svg.getBoundingClientRect();
+          const scale = SVG_SIZE / rect.width;
+          const xs = (e.clientX - rect.left) * scale;
+          const ys = (e.clientY - rect.top) * scale;
+          const rawPlane = screenToPlane(xs, ys);
+          const snappedX = Math.max(-STATE.range, Math.min(STATE.range, snapToGrid(rawPlane.x)));
+          const snappedY = Math.max(-STATE.range, Math.min(STATE.range, snapToGrid(rawPlane.y)));
+
+          if (STATE.mode === 'explore') {
+            const letterCode = 65 + (STATE.explorePoints.length % 26);
+            const name = String.fromCharCode(letterCode) + (STATE.explorePoints.length >= 26 ? Math.floor(STATE.explorePoints.length / 26) : '');
+            STATE.explorePoints.push({
+              name,
+              x: snappedX,
+              y: snappedY,
+              color: POINT_COLORS[STATE.explorePoints.length % POINT_COLORS.length]
+            });
+            renderCoordinatePlane();
+            renderExplorePointsList();
+            saveToLocalStorage();
+          } else if (STATE.mode === 'plot') {
+            STATE.plotPlacedPoint = { x: snappedX, y: snappedY };
+            renderCoordinatePlane();
+          }
+        });
+      }
+
+      // ==========================================
+      // РЕЖИМ 1: ИССЛЕДОВАНИЕ ПЛОСКОСТИ
+      // ==========================================
+      function renderExplorePointsList() {
+        const container = document.getElementById('explorePointsList');
+        if (STATE.explorePoints.length === 0) {
+          container.innerHTML = '<div class="text-muted small py-2">Точки ещё не добавлены</div>';
+          return;
+        }
+
+        container.innerHTML = STATE.explorePoints.map((p, idx) => `
+          <div class="point-item-row">
+            <div class="d-flex align-items-center gap-2">
+              <span class="point-item-badge" style="background: ${p.color};"></span>
+              <strong>${p.name}</strong>
+              <span class="text-muted">(${p.x}; ${p.y})</span>
+            </div>
+            <button class="btn btn-sm btn-outline-danger py-0 px-2" onclick="window.Ұстаз Лаб_Coord.deletePoint(${idx})" title="Удалить">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        `).join('');
+      }
+
+      function setupPresetShape(type) {
+        let pts = [];
+        if (type === 'triangle') {
+          pts = [
+            { name: 'A', x: 0, y: 6, color: '#9C00AE' },
+            { name: 'B', x: -5, y: -4, color: '#6300CA' },
+            { name: 'C', x: 5, y: -4, color: '#1300F6' }
+          ];
+        } else if (type === 'rect') {
+          pts = [
+            { name: 'A', x: -6, y: 4, color: '#9C00AE' },
+            { name: 'B', x: 6, y: 4, color: '#6300CA' },
+            { name: 'C', x: 6, y: -4, color: '#1300F6' },
+            { name: 'D', x: -6, y: -4, color: '#10b981' }
+          ];
+        } else if (type === 'square') {
+          pts = [
+            { name: 'A', x: -4, y: 4, color: '#9C00AE' },
+            { name: 'B', x: 4, y: 4, color: '#6300CA' },
+            { name: 'C', x: 4, y: -4, color: '#1300F6' },
+            { name: 'D', x: -4, y: -4, color: '#10b981' }
+          ];
+        } else if (type === 'polygon') {
+          pts = [
+            { name: 'A', x: 0, y: 7, color: '#9C00AE' },
+            { name: 'B', x: 6, y: 3, color: '#6300CA' },
+            { name: 'C', x: 4, y: -5, color: '#1300F6' },
+            { name: 'D', x: -4, y: -5, color: '#10b981' },
+            { name: 'E', x: -6, y: 3, color: '#f59e0b' }
+          ];
+        }
+
+        STATE.explorePoints = pts;
+        STATE.connectLines = true;
+        document.getElementById('textConnectLines').textContent = I18N[STATE.lang].btnDisconnect;
+        renderCoordinatePlane();
+        renderExplorePointsList();
+        saveToLocalStorage();
+      }
+
+      // ==========================================
+      // РЕЖИМ 2: ПОСТРОЕНИЕ ТОЧЕК
+      // ==========================================
+      function startNewPlotTask() {
+        const randX = Math.floor(Math.random() * (STATE.range * 2 + 1)) - STATE.range;
+        const randY = Math.floor(Math.random() * (STATE.range * 2 + 1)) - STATE.range;
+        const names = ['A', 'B', 'C', 'M', 'K', 'P'];
+        const name = names[Math.floor(Math.random() * names.length)];
+
+        STATE.plotTarget = { name, x: randX, y: randY };
+        STATE.plotPlacedPoint = null;
+
+        document.getElementById('plotTargetPrompt').textContent = `${name}(${randX}; ${randY})`;
+        document.getElementById('plotStatusHint').className = 'small text-muted mt-1';
+        document.getElementById('plotStatusHint').textContent = I18N[STATE.lang].plotClickHint;
+
+        renderCoordinatePlane();
+      }
+
+      function checkPlotTask() {
+        if (!STATE.plotPlacedPoint || !STATE.plotTarget) return;
+
+        const isMatch = (STATE.plotPlacedPoint.x === STATE.plotTarget.x && STATE.plotPlacedPoint.y === STATE.plotTarget.y);
+        const hint = document.getElementById('plotStatusHint');
+
+        STATE.completedTasks++;
+        if (isMatch) {
+          STATE.correctAnswers++;
+          STATE.streak++;
+          hint.className = 'small fw-bold text-success mt-1';
+          hint.textContent = I18N[STATE.lang].scoreCorrect;
+        } else {
+          STATE.streak = 0;
+          hint.className = 'small fw-bold text-danger mt-1';
+          hint.textContent = `${I18N[STATE.lang].scoreIncorrect} Вы поставили (${STATE.plotPlacedPoint.x}; ${STATE.plotPlacedPoint.y}), нужно (${STATE.plotTarget.x}; ${STATE.plotTarget.y}).`;
+        }
+
+        updateStatsBar();
+      }
+
+      // ==========================================
+      // РЕЖИМ 3: ОПРЕДЕЛЕНИЕ КООРДИНАТ
+      // ==========================================
+      function startNewIdentifyTask() {
+        const randX = Math.floor(Math.random() * (STATE.range * 2 + 1)) - STATE.range;
+        const randY = Math.floor(Math.random() * (STATE.range * 2 + 1)) - STATE.range;
+        const names = ['A', 'B', 'C', 'M', 'N', 'P'];
+        const name = names[Math.floor(Math.random() * names.length)];
+
+        STATE.identifyPoint = { name, x: randX, y: randY };
+
+        document.getElementById('identifyPointLabel').textContent = `${name}( ? ; ? )`;
+        document.getElementById('inputIdentifyX').value = '';
+        document.getElementById('inputIdentifyY').value = '';
+        document.getElementById('identifyFeedback').classList.add('d-none');
+
+        renderCoordinatePlane();
+      }
+
+      function checkIdentifyTask() {
+        if (!STATE.identifyPoint) return;
+
+        const userX = parseInt(document.getElementById('inputIdentifyX').value);
+        const userY = parseInt(document.getElementById('inputIdentifyY').value);
+        const fb = document.getElementById('identifyFeedback');
+        fb.classList.remove('d-none');
+
+        if (isNaN(userX) || isNaN(userY)) {
+          fb.className = 'small fw-bold text-warning mt-2';
+          fb.textContent = 'Пожалуйста, введите оба числа X и Y!';
+          return;
+        }
+
+        const isMatch = (userX === STATE.identifyPoint.x && userY === STATE.identifyPoint.y);
+        STATE.completedTasks++;
+
+        if (isMatch) {
+          STATE.correctAnswers++;
+          STATE.streak++;
+          fb.className = 'small fw-bold text-success mt-2';
+          fb.textContent = I18N[STATE.lang].scoreCorrect;
+        } else {
+          STATE.streak = 0;
+          fb.className = 'small fw-bold text-danger mt-2';
+          fb.textContent = `${I18N[STATE.lang].scoreIncorrect} Точные координаты: (${STATE.identifyPoint.x}; ${STATE.identifyPoint.y}).`;
+        }
+
+        updateStatsBar();
+      }
+
+      // ==========================================
+      // РЕЖИМ 4: КООРДИНАТНАЯ ВИКТОРИНА
+      // ==========================================
+      function generateQuizQuestion() {
+        const types = ['quadrant', 'axis', 'symmetry', 'distance'];
+        const type = types[Math.floor(Math.random() * types.length)];
+        let qText = '', options = [], answerIdx = 0, explanation = '';
+
+        if (type === 'quadrant') {
+          // Вопрос о координатной четверти
+          const rx = (Math.random() < 0.5 ? -1 : 1) * (Math.floor(Math.random() * 8) + 1);
+          const ry = (Math.random() < 0.5 ? -1 : 1) * (Math.floor(Math.random() * 8) + 1);
+          qText = `В какой четверти расположена точка M(${rx}; ${ry})?`;
+
+          let correctQuad = 'I';
+          if (rx < 0 && ry > 0) correctQuad = 'II';
+          if (rx < 0 && ry < 0) correctQuad = 'III';
+          if (rx > 0 && ry < 0) correctQuad = 'IV';
+
+          options = ['I четверть', 'II четверть', 'III четверть', 'IV четверть'];
+          answerIdx = ['I', 'II', 'III', 'IV'].indexOf(correctQuad);
+          explanation = `Точка M имеет x=${rx} и y=${ry}. Это соответствует ${correctQuad} четверти.`;
+        } else if (type === 'axis') {
+          // Вопрос о принадлежности оси
+          const onX = Math.random() < 0.5;
+          const val = (Math.random() < 0.5 ? -1 : 1) * (Math.floor(Math.random() * 8) + 1);
+          const pt = onX ? { x: val, y: 0 } : { x: 0, y: val };
+          qText = `На какой оси лежит точка K(${pt.x}; ${pt.y})?`;
+
+          options = ['На оси X (абсцисс)', 'На оси Y (ординат)', 'Не лежит на осях', 'В начале координат'];
+          answerIdx = onX ? 0 : 1;
+          explanation = onX ? `Так как y=0, точка лежит на оси X.` : `Так как x=0, точка лежит на оси Y.`;
+        } else if (type === 'symmetry') {
+          // Вопрос на симметрию
+          const sx = Math.floor(Math.random() * 7) + 2;
+          const sy = Math.floor(Math.random() * 7) + 2;
+          const symTarget = Math.random() < 0.5 ? 'оси X' : 'оси Y';
+          qText = `Найдите координаты точки, симметричной точке P(${sx}; ${sy}) относительно ${symTarget}:`;
+
+          if (symTarget === 'оси X') {
+            options = [`(${sx}; ${-sy})`, `(${-sx}; ${sy})`, `(${-sx}; ${-sy})`, `(${sy}; ${sx})`];
+            answerIdx = 0;
+            explanation = `При симметрии относительно оси X координата x остаётся прежней, а y меняет знак: (${sx}; ${-sy}).`;
+          } else {
+            options = [`(${-sx}; ${sy})`, `(${sx}; ${-sy})`, `(${-sx}; ${-sy})`, `(${sy}; ${sx})`];
+            answerIdx = 0;
+            explanation = `При симметрии относительно оси Y координата y остаётся прежней, а x меняет знак: (${-sx}; ${sy}).`;
+          }
+        } else if (type === 'distance') {
+          // Расстояние между точками
+          const yShared = Math.floor(Math.random() * 6) - 3;
+          const x1 = -(Math.floor(Math.random() * 5) + 1);
+          const x2 = Math.floor(Math.random() * 5) + 1;
+          const dist = x2 - x1;
+          qText = `Чему равно расстояние между точками A(${x1}; ${yShared}) и B(${x2}; ${yShared})?`;
+
+          options = [`${dist}`, `${dist + 1}`, `${Math.max(1, dist - 2)}`, `${dist + 3}`];
+          answerIdx = 0;
+          explanation = `Так как y одинаковый, расстояние равно |x2 - x1| = ${x2} - (${x1}) = ${dist}.`;
+        }
+
+        STATE.currentQuiz = { qText, options, answerIdx, explanation };
+        renderQuizView();
+      }
+
+      function renderQuizView() {
+        const q = STATE.currentQuiz;
+        if (!q) return;
+
+        document.getElementById('quizQuestionText').textContent = q.qText;
+        const container = document.getElementById('quizOptionsContainer');
+        const expBox = document.getElementById('quizExplanation');
+        expBox.classList.add('d-none');
+
+        container.innerHTML = q.options.map((opt, idx) => `
+          <button class="quiz-option-btn" data-idx="${idx}">
+            <span class="badge bg-light text-dark border me-1">${String.fromCharCode(65 + idx)}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('');
+
+        container.querySelectorAll('.quiz-option-btn').forEach(btn => {
+          btn.onclick = () => {
+            const chosen = parseInt(btn.dataset.idx);
+            const isCorrect = (chosen === q.answerIdx);
+
+            container.querySelectorAll('.quiz-option-btn').forEach((b, i) => {
+              b.disabled = true;
+              if (i === q.answerIdx) b.classList.add('correct');
+              if (i === chosen && !isCorrect) b.classList.add('incorrect');
+            });
+
+            STATE.completedTasks++;
+            if (isCorrect) {
+              STATE.correctAnswers++;
+              STATE.streak++;
+            } else {
+              STATE.streak = 0;
+            }
+
+            expBox.textContent = q.explanation;
+            expBox.classList.remove('d-none');
+            updateStatsBar();
+          };
+        });
+      }
+
+      // ==========================================
+      // СТАТИСТИКА И ОБНОВЛЕНИЕ БАРА
+      // ==========================================
+      function updateStatsBar() {
+        const total = STATE.completedTasks;
+        const correct = STATE.correctAnswers;
+        const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+        document.getElementById('statScore').textContent = `Верно: ${correct} из ${total} (${percent}%)`;
+        document.getElementById('statStreak').textContent = `Серия: ${STATE.streak}`;
+        document.getElementById('statCompleted').textContent = `Выполнено: ${total}`;
+      }
+
+      // ==========================================
+      // ПЕРЕКЛЮЧЕНИЕ РЕЖИМОВ
+      // ==========================================
+      function setMode(mode) {
+        STATE.mode = mode;
+
+        document.querySelectorAll('.nav-link-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.mode === mode);
+        });
+
+        document.querySelectorAll('.mode-panel').forEach(p => p.classList.add('d-none'));
+
+        if (mode === 'explore') {
+          document.getElementById('panelExplore').classList.remove('d-none');
+          renderExplorePointsList();
+        } else if (mode === 'plot') {
+          document.getElementById('panelPlot').classList.remove('d-none');
+          startNewPlotTask();
+        } else if (mode === 'identify') {
+          document.getElementById('panelIdentify').classList.remove('d-none');
+          startNewIdentifyTask();
+        } else if (mode === 'quiz') {
+          document.getElementById('panelQuiz').classList.remove('d-none');
+          generateQuizQuestion();
+        }
+
+        renderCoordinatePlane();
+      }
+
+      // ==========================================
+      // ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА (RU / KZ / EN)
+      // ==========================================
+      function setLanguage(lang) {
+        STATE.lang = lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+
+        const dict = I18N[lang] || I18N.ru;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        saveToLocalStorage();
+      }
+
+      // ==========================================
+      // ЭКСПОРТ (PNG, PRINT, COPY, STORAGE)
+      // ==========================================
+      function exportPng() {
+        const svg = document.getElementById('coordinateSvg');
+        const clone = svg.cloneNode(true);
+        clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        const serializer = new XMLSerializer();
+        const svgStr = serializer.serializeToString(clone);
+
+        const img = new Image();
+        const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          canvas.width = 1400; // 2x разрешение
+          canvas.height = 1400;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, 1400, 1400);
+          ctx.drawImage(img, 0, 0, 1400, 1400);
+          URL.revokeObjectURL(url);
+
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL('image/png');
+          a.download = 'coordinate_plane_ustazlab.png';
+          a.click();
+        };
+        img.src = url;
+      }
+
+      function copyPointsList() {
+        if (STATE.explorePoints.length === 0) {
+          alert('На плоскости пока нет точек!');
+          return;
+        }
+        const text = STATE.explorePoints.map(p => `${p.name}(${p.x}; ${p.y})`).join('\n');
+        navigator.clipboard.writeText(text).then(() => {
+          alert(I18N[STATE.lang].copiedAlert);
+        });
+      }
+
+      function saveToLocalStorage() {
+        try {
+          const data = {
+            lang: STATE.lang,
+            range: STATE.range,
+            step: STATE.step,
+            showGrid: STATE.showGrid,
+            showLabels: STATE.showLabels,
+            showNumbers: STATE.showNumbers,
+            showQuadrants: STATE.showQuadrants,
+            explorePoints: STATE.explorePoints,
+            completedTasks: STATE.completedTasks,
+            correctAnswers: STATE.correctAnswers,
+            streak: STATE.streak
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+          console.warn('LocalStorage save failed:', e);
+        }
+      }
+
+      function loadFromLocalStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const data = JSON.parse(raw);
+            if (data && typeof data === 'object') {
+              STATE.lang = data.lang || 'ru';
+              if (data.range) STATE.range = data.range;
+              if (data.step) STATE.step = data.step;
+              if (data.showGrid !== undefined) STATE.showGrid = data.showGrid;
+              if (data.showLabels !== undefined) STATE.showLabels = data.showLabels;
+              if (data.showNumbers !== undefined) STATE.showNumbers = data.showNumbers;
+              if (data.showQuadrants !== undefined) STATE.showQuadrants = data.showQuadrants;
+              if (Array.isArray(data.explorePoints)) STATE.explorePoints = data.explorePoints;
+              if (data.completedTasks) STATE.completedTasks = data.completedTasks;
+              if (data.correctAnswers) STATE.correctAnswers = data.correctAnswers;
+              if (data.streak) STATE.streak = data.streak;
+              return true;
+            }
+          }
+        } catch (e) {
+          console.warn('LocalStorage load failed:', e);
+        }
+        return false;
+      }
+
+      // Глобальный интерфейс для вызова из встроенных обработчиков
+      window.Ұстаз Лаб_Coord = {
+        deletePoint: function (index) {
+          STATE.explorePoints.splice(index, 1);
+          renderCoordinatePlane();
+          renderExplorePointsList();
+          saveToLocalStorage();
+        }
+      };
+
+      // ==========================================
+      // ИНИЦИАЛИЗАЦИЯ
+      // ==========================================
+      function init() {
+        loadFromLocalStorage();
+
+        // Синхронизация формы
+        document.getElementById('rangeSelect').value = STATE.range;
+        document.getElementById('stepSelect').value = STATE.step;
+        document.getElementById('checkShowGrid').checked = STATE.showGrid;
+        document.getElementById('checkShowLabels').checked = STATE.showLabels;
+        document.getElementById('checkShowNumbers').checked = STATE.showNumbers;
+        document.getElementById('checkShowQuadrants').checked = STATE.showQuadrants;
+
+        setLanguage(STATE.lang);
+        renderCoordinatePlane();
+        attachPlaneEventListeners();
+        updateStatsBar();
+
+        if (STATE.explorePoints.length === 0) {
+          // Начальные 3 демонстрационные точки
+          STATE.explorePoints = [
+            { name: 'A', x: 3, y: 5, color: '#9C00AE' },
+            { name: 'B', x: -4, y: 3, color: '#6300CA' },
+            { name: 'C', x: 2, y: -6, color: '#1300F6' }
+          ];
+          renderCoordinatePlane();
+          renderExplorePointsList();
+        }
+
+        // Слушатели переключения языков
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.onclick = () => setLanguage(btn.dataset.lang);
+        });
+
+        // Слушатели режимов
+        document.querySelectorAll('.nav-link-btn').forEach(btn => {
+          btn.onclick = () => setMode(btn.dataset.mode);
+        });
+
+        // Настройки сетки
+        document.getElementById('rangeSelect').onchange = (e) => {
+          STATE.range = parseInt(e.target.value);
+          renderCoordinatePlane();
+          saveToLocalStorage();
+        };
+
+        document.getElementById('stepSelect').onchange = (e) => {
+          STATE.step = parseInt(e.target.value);
+          renderCoordinatePlane();
+          saveToLocalStorage();
+        };
+
+        document.getElementById('checkShowGrid').onchange = (e) => {
+          STATE.showGrid = e.target.checked;
+          renderCoordinatePlane();
+          saveToLocalStorage();
+        };
+
+        document.getElementById('checkShowLabels').onchange = (e) => {
+          STATE.showLabels = e.target.checked;
+          renderCoordinatePlane();
+          saveToLocalStorage();
+        };
+
+        document.getElementById('checkShowNumbers').onchange = (e) => {
+          STATE.showNumbers = e.target.checked;
+          renderCoordinatePlane();
+          saveToLocalStorage();
+        };
+
+        document.getElementById('checkShowQuadrants').onchange = (e) => {
+          STATE.showQuadrants = e.target.checked;
+          renderCoordinatePlane();
+          saveToLocalStorage();
+        };
+
+        // Кнопка сброса вида
+        document.getElementById('btnResetPlaneView').onclick = () => {
+          STATE.range = 10;
+          STATE.step = 1;
+          STATE.showGrid = true;
+          STATE.showLabels = true;
+          STATE.showNumbers = true;
+          STATE.showQuadrants = true;
+          document.getElementById('rangeSelect').value = '10';
+          document.getElementById('stepSelect').value = '1';
+          document.getElementById('checkShowGrid').checked = true;
+          document.getElementById('checkShowLabels').checked = true;
+          document.getElementById('checkShowNumbers').checked = true;
+          document.getElementById('checkShowQuadrants').checked = true;
+          renderCoordinatePlane();
+          saveToLocalStorage();
+        };
+
+        // Соединить отрезками
+        document.getElementById('btnConnectLines').onclick = () => {
+          STATE.connectLines = !STATE.connectLines;
+          const dict = I18N[STATE.lang] || I18N.ru;
+          document.getElementById('textConnectLines').textContent = STATE.connectLines ? dict.btnDisconnect : dict.btnConnect;
+          renderCoordinatePlane();
+        };
+
+        // Готовые фигуры
+        document.getElementById('btnShapeTriangle').onclick = () => setupPresetShape('triangle');
+        document.getElementById('btnShapeRect').onclick = () => setupPresetShape('rect');
+        document.getElementById('btnShapeSquare').onclick = () => setupPresetShape('square');
+        document.getElementById('btnShapePolygon').onclick = () => setupPresetShape('polygon');
+
+        // Очистить точки
+        document.getElementById('btnClearPoints').onclick = () => {
+          if (confirm(I18N[STATE.lang].confirmClear)) {
+            STATE.explorePoints = [];
+            renderCoordinatePlane();
+            renderExplorePointsList();
+            saveToLocalStorage();
+          }
+        };
+
+        // Режим 2: Построение
+        document.getElementById('btnNewPlotTask').onclick = startNewPlotTask;
+        document.getElementById('btnCheckPlot').onclick = checkPlotTask;
+
+        // Режим 3: Определение
+        document.getElementById('btnNewIdentifyTask').onclick = startNewIdentifyTask;
+        document.getElementById('btnCheckIdentify').onclick = checkIdentifyTask;
+
+        // Режим 4: Викторина
+        document.getElementById('btnNextQuiz').onclick = generateQuizQuestion;
+
+        // Экспорт и печать
+        document.getElementById('btnExportPng').onclick = exportPng;
+        document.getElementById('btnPrintWorksheet').onclick = () => window.print();
+        document.getElementById('btnCopyPoints').onclick = copyPointsList;
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>

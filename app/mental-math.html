@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Устный счёт — Интерактивный тренажёр быстрого счёта | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивный онлайн-тренажёр устного счёта для 1–9 классов: сложение, вычитание, умножение, деление, математические цепочки, соревнование на время и подробная статистика.">
+  <meta name="keywords" content="устный счет, устный счет онлайн, тренажер устного счета, математическая цепочка, быстрый счет в уме, таблица умножения тренажер, ұстаз лаб математика">
+  <link rel="canonical" href="https://ustazlab.kz/app/mental-math.html">
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Устный счёт — Тренажёр быстрого счёта для 1–9 классов">
+  <meta property="og:description" content="Тренируйте быстрый устный счёт, решайте математические цепочки и бейте рекорды скорости на интерактивной доске или компьютере.">
+  <meta property="og:url" content="https://ustazlab.kz/app/mental-math.html">
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-mental-math.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ҰСТАЗ ЛАБ DESIGN SYSTEM: LIGHT THEME MENTAL MATH
+       ========================================================================== */
+    :root {
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #B500C9 0%, #7500EE 62%, #2A17FF 100%);
+      --brand-accent: #EA580C;
+      --brand-accent-hover: #F97316;
+
+      --bg-body: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-highlight: #FAF5FF;
+
+      --border-color: #E2E8F0;
+      --border-accent: rgba(99, 0, 202, 0.25);
+      --border-active: #9C00AE;
+
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-brand: #6300CA;
+
+      --color-success: #10B981;
+      --color-success-bg: #ECFDF5;
+      --color-error: #EF4444;
+      --color-error-bg: #FEF2F2;
+      --color-warning: #F59E0B;
+      --color-warning-bg: #FFFBEB;
+
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-heading: 'Oswald', sans-serif;
+      --font-math: 'Fira Code', 'Courier New', monospace;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-equation: 0 8px 30px rgba(99, 0, 202, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* ШАПКА */
+    .app-header {
+      background: var(--brand-gradient);
+      box-shadow: 0 4px 20px rgba(99, 0, 202, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.65rem 1.25rem;
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-catalog-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-catalog-back:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .app-branding {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .app-logo-icon {
+      color: #FFD700;
+      font-size: 1.35rem;
+    }
+
+    .app-title {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .app-subtitle {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 400;
+    }
+
+    /* РЕЖИМЫ (4 ВКЛАДКИ) */
+    .mode-switch-bar {
+      display: flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 0.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      gap: 0.25rem;
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+
+    .mode-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.8);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+    }
+
+    .icon-action-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .icon-action-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* ОСНОВНАЯ РАЗМЕТКА */
+    .app-main {
+      flex: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 1.25rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .app-main {
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
+      }
+      .sidebar-pane, .main-pane, .card {
+        min-width: 0;
+      }
+      .mode-switch-bar {
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .mode-switch-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .header-container {
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+      .header-right {
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+    }
+
+    /* ЛЕВАЯ КОЛОНКА НАСТРОЕК */
+    .sidebar-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-title i {
+      color: var(--brand-purple);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .form-select:focus {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.12);
+    }
+
+    /* ЧЕКБОКСЫ ОПЕРАЦИЙ */
+    .ops-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+    }
+
+    .op-toggle-btn {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.15s;
+    }
+
+    .op-toggle-btn.active {
+      background: var(--brand-purple);
+      color: #ffffff;
+      border-color: var(--brand-purple);
+    }
+
+    .btn-action-main {
+      width: 100%;
+      background: var(--brand-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 0.8rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      box-shadow: 0 4px 14px rgba(99, 0, 202, 0.3);
+      transition: all 0.2s;
+    }
+
+    .btn-action-main:hover {
+      background: var(--brand-gradient-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(99, 0, 202, 0.4);
+    }
+
+    /* ПРАВАЯ ОБЛАСТЬ СЧЁТА */
+    .workspace-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* БАННЕР СТАТИСТИКИ */
+    .status-banner {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+      flex-wrap: wrap;
+    }
+
+    .status-metric {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .metric-value {
+      font-family: var(--font-math);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--brand-purple);
+    }
+
+    /* ИГРОВОЙ ЭКРАН */
+    .stage-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 1.5rem;
+      box-shadow: var(--shadow-equation);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.8rem;
+      min-height: 480px;
+      position: relative;
+    }
+
+    /* ЦЕПОЧКА ДЕЙСТВИЙ */
+    .chain-visual-track {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.25rem;
+      border: 2px dashed var(--border-color);
+      max-width: 640px;
+      width: 100%;
+    }
+
+    .chain-node {
+      font-family: var(--font-math);
+      font-size: 1.35rem;
+      font-weight: 700;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      color: var(--brand-purple);
+    }
+
+    .chain-arrow {
+      font-size: 1.1rem;
+      color: var(--brand-accent);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* БОЛЬШОЙ ЭКРАН ПРИМЕРА */
+    .equation-display-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .equation-text {
+      font-family: var(--font-math);
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 2px;
+      user-select: none;
+    }
+
+    @media (max-width: 640px) {
+      .equation-text {
+        font-size: 2.4rem;
+      }
+    }
+
+    .answer-slot-box {
+      min-width: 140px;
+      height: 78px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 3px solid var(--brand-purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-math);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--brand-purple);
+      padding: 0 0.75rem;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.05);
+      animation: pulseBorder 1.5s infinite;
+    }
+
+    .answer-slot-box.correct {
+      border-color: var(--color-success);
+      background: var(--color-success-bg);
+      color: var(--color-success);
+      animation: none;
+    }
+
+    .answer-slot-box.wrong {
+      border-color: var(--color-error);
+      background: var(--color-error-bg);
+      color: var(--color-error);
+      animation: shake 0.4s;
+    }
+
+    /* ЦИФРОВАЯ СЕНСОРНАЯ КЛАВИАТУРА */
+    .numpad-container {
+      display: grid;
+      grid-template-columns: repeat(3, 80px);
+      gap: 0.65rem;
+    }
+
+    .numpad-key {
+      height: 64px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      user-select: none;
+      transition: all 0.12s;
+    }
+
+    .numpad-key:hover {
+      background: var(--bg-highlight);
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+      transform: translateY(-2px);
+    }
+
+    .numpad-key:active {
+      transform: translateY(1px);
+    }
+
+    .numpad-key.key-clear {
+      background: #FEF2F2;
+      color: var(--color-error);
+      border-color: #FECACA;
+      font-size: 1.25rem;
+    }
+
+    .numpad-key.key-enter {
+      background: var(--brand-purple);
+      color: #ffffff;
+      border-color: var(--brand-purple);
+      font-size: 1.2rem;
+    }
+
+    .numpad-key.key-enter:hover {
+      background: #4F00A2;
+      color: #ffffff;
+    }
+
+    /* ОБРАТНАЯ СВЯЗЬ И РАЗБОР */
+    .feedback-panel {
+      display: none;
+      padding: 0.85rem 1.4rem;
+      border-radius: var(--radius-md);
+      font-size: 1.1rem;
+      font-weight: 700;
+      align-items: center;
+      gap: 0.5rem;
+      max-width: 580px;
+      width: 100%;
+      text-align: center;
+      justify-content: center;
+      animation: fadeIn 0.3s;
+    }
+
+    .feedback-panel.success {
+      display: flex;
+      background: var(--color-success-bg);
+      color: var(--color-success);
+      border: 1.5px solid var(--color-success);
+    }
+
+    .feedback-panel.error {
+      display: flex;
+      flex-direction: column;
+      background: var(--color-error-bg);
+      color: var(--color-error);
+      border: 1.5px solid var(--color-error);
+    }
+
+    /* ИТОГОВАЯ КАРТОЧКА РЕЗУЛЬТАТОВ */
+    .summary-card {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.2rem;
+      max-width: 480px;
+      width: 100%;
+      background: #FFFFFF;
+      border: 2px solid var(--brand-purple);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-equation);
+    }
+
+    .summary-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      width: 100%;
+      text-align: left;
+    }
+
+    .summary-stat-item {
+      background: var(--bg-subtle);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .summary-stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .summary-stat-value {
+      font-family: var(--font-math);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* АНИМАЦИИ */
+    @keyframes pulseBorder {
+      0%, 100% { border-color: var(--brand-magenta); box-shadow: 0 0 0 3px rgba(156, 0, 174, 0.2); }
+      50% { border-color: var(--brand-purple); box-shadow: 0 0 0 5px rgba(99, 0, 202, 0.35); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ФУТЕР ПРИЛОЖЕНИЯ */
+    .app-footer {
+      background: #0f172a;
+      color: #94a3b8;
+      border-top: 1px solid #1e293b;
+      padding: 1rem 0;
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+
+    .footer-copy {
+      color: #cbd5e1;
+    }
+
+    .footer-link {
+      color: #c084fc;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <header class="app-header no-print">
+    <div class="header-container">
+      <div class="header-left">
+        <a href="/for-teachers/app" class="btn-catalog-back" title="Вернуться в каталог приложений">
+          <i class="fa fa-chevron-left"></i>
+          <span data-i18n="back_catalog">Каталог</span>
+        </a>
+        <div class="app-branding">
+          <div class="app-title-wrap">
+            <i class="fa fa-bolt app-logo-icon"></i>
+            <h1 class="app-title" data-i18n="app_title">Устный счёт</h1>
+          </div>
+          <span class="app-subtitle" data-i18n="app_subtitle">Интерактивный тренажёр быстрого устного счёта и математических цепочек</span>
+        </div>
+      </div>
+
+      <!-- ПЕРЕКЛЮЧАТЕЛЬ 4 РЕЖИМОВ -->
+      <div class="mode-switch-bar">
+        <button class="mode-btn active" data-tab="standard" id="tabBtnStandard">
+          <i class="fa fa-calculator"></i>
+          <span data-i18n="tab_standard">Примеры</span>
+        </button>
+        <button class="mode-btn" data-tab="chain" id="tabBtnChain">
+          <i class="fa fa-link"></i>
+          <span data-i18n="tab_chain">Математическая цепочка</span>
+        </button>
+        <button class="mode-btn" data-tab="sprint" id="tabBtnSprint">
+          <i class="fa fa-stopwatch"></i>
+          <span data-i18n="tab_sprint">Спринт на время</span>
+        </button>
+        <button class="mode-btn" data-tab="zen" id="tabBtnZen">
+          <i class="fa fa-circle-check"></i>
+          <span data-i18n="tab_zen">Без таймера</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <!-- ЯЗЫКОВОЙ ПЕРЕКЛЮЧАТЕЛЬ -->
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kz">KZ</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button class="icon-action-btn" id="btnSoundToggle" title="Звук">
+          <i class="fa fa-volume-high" id="soundIcon"></i>
+        </button>
+
+        <button class="icon-action-btn" id="btnFullscreen" title="Полноэкранный режим">
+          <i class="fa fa-expand"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОСНОВНАЯ ОБЛАСТЬ -->
+  <main class="app-main">
+
+    <!-- ЛЕВАЯ КОЛОНКА НАСТРОЕК -->
+    <aside class="sidebar-pane no-print">
+      <div class="card">
+        <div class="card-title">
+          <i class="fa fa-sliders"></i>
+          <span data-i18n="settings_title">Параметры счёта</span>
+        </div>
+
+        <!-- КЛАСС ОБУЧЕНИЯ -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="grade_label">Класс обучения:</label>
+          <select class="form-select" id="selectGrade">
+            <option value="2" data-i18n="grade_1_2">1–2 класс (в пределах 10–20)</option>
+            <option value="4" selected data-i18n="grade_3_4">3–4 класс (в пределах 100, таблица)</option>
+            <option value="6" data-i18n="grade_5_6">5–6 класс (в пределах 1000)</option>
+            <option value="8" data-i18n="grade_7_9">7–9 класс (Алгебра и отрицательные)</option>
+          </select>
+        </div>
+
+        <!-- ДИАПАЗОН ЧИСЕЛ -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="range_label">Диапазон чисел:</label>
+          <select class="form-select" id="selectRange">
+            <option value="10" data-i18n="range_10">В пределах 10</option>
+            <option value="20" data-i18n="range_20">В пределах 20</option>
+            <option value="100" selected data-i18n="range_100">В пределах 100</option>
+            <option value="1000" data-i18n="range_1000">В пределах 1000</option>
+          </select>
+        </div>
+
+        <!-- АРИФМЕТИЧЕСКИЕ ОПЕРАЦИИ -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="ops_label">Арифметические действия:</label>
+          <div class="ops-grid">
+            <button class="op-toggle-btn active" data-op="+">+</button>
+            <button class="op-toggle-btn active" data-op="-">−</button>
+            <button class="op-toggle-btn active" data-op="*">×</button>
+            <button class="op-toggle-btn active" data-op="/">÷</button>
+          </div>
+        </div>
+
+        <!-- СЛОЖНОСТЬ -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="diff_label">Сложность:</label>
+          <select class="form-select" id="selectDifficulty">
+            <option value="easy" data-i18n="diff_easy">Базовый уровень</option>
+            <option value="medium" selected data-i18n="diff_medium">Стандартный</option>
+            <option value="hard" data-i18n="diff_hard">Повышенный</option>
+          </select>
+        </div>
+
+        <!-- КОЛИЧЕСТВО ЗАДАНИЙ -->
+        <div class="form-group" id="groupCount">
+          <label class="form-label" data-i18n="count_label">Количество примеров:</label>
+          <select class="form-select" id="selectCount">
+            <option value="10" selected>10 примеров</option>
+            <option value="15">15 примеров</option>
+            <option value="20">20 примеров</option>
+            <option value="30">30 примеров</option>
+            <option value="999">Бесконечно</option>
+          </select>
+        </div>
+
+        <!-- ВРЕМЯ СПРИНТА -->
+        <div class="form-group" id="groupSprintTime" style="display: none;">
+          <label class="form-label" data-i18n="time_label">Время спринта:</label>
+          <select class="form-select" id="selectSprintTime">
+            <option value="30">30 секунд</option>
+            <option value="60" selected>60 секунд (1 минута)</option>
+            <option value="120">120 секунд (2 минуты)</option>
+          </select>
+        </div>
+
+        <!-- КНОПКА СТАРТА / ПЕРЕЗАПУСКА -->
+        <button class="btn-action-main" id="btnRestart">
+          <i class="fa fa-rotate-right"></i>
+          <span data-i18n="btn_restart">Начать заново</span>
+        </button>
+      </div>
+
+      <!-- ПОДСКАЗКА -->
+      <div class="card" style="font-size:0.85rem; color:var(--text-muted); background:var(--bg-subtle);">
+        <i class="fa fa-lightbulb" style="color:var(--brand-purple); margin-right:4px;"></i>
+        <span>В режиме <strong>«Математическая цепочка»</strong> промежуточные результаты вычисляются последовательно в уме, а на экран вводится финальный ответ!</span>
+      </div>
+    </aside>
+
+    <!-- ПРАВАЯ ОБЛАСТЬ СЧЁТА -->
+    <section class="workspace-pane">
+
+      <!-- БАННЕР СТАТИСТИКИ -->
+      <div class="status-banner">
+        <div class="status-metric">
+          <i class="fa fa-check-double" style="color:var(--color-success);"></i>
+          <span data-i18n="score_label">Решено:</span>
+          <span class="metric-value" id="valScore">0</span>
+        </div>
+        <div class="status-metric" id="metricTimer">
+          <i class="fa fa-stopwatch" style="color:var(--brand-accent);"></i>
+          <span data-i18n="timer_label">Время:</span>
+          <span class="metric-value" id="valTimer">00:00</span>
+        </div>
+        <div class="status-metric">
+          <i class="fa fa-fire" style="color:var(--color-warning);"></i>
+          <span data-i18n="streak_label">Серия:</span>
+          <span class="metric-value" id="valStreak">0</span>
+        </div>
+      </div>
+
+      <!-- ИГРОВАЯ СЦЕНА -->
+      <div class="stage-card">
+
+        <!-- ЦЕПОЧКА ДЕЙСТВИЙ (ДЛЯ РЕЖИМА "ЦЕПОЧКА") -->
+        <div class="chain-visual-track" id="chainTrack" style="display: none;"></div>
+
+        <!-- УРАВНЕНИЕ / ПРИМЕР -->
+        <div class="equation-display-wrap" id="equationWrap">
+          <span class="equation-text" id="equationQuestionText">14 + 28 =</span>
+          <div class="answer-slot-box" id="answerSlot">?</div>
+        </div>
+
+        <!-- ОБРАТНАЯ СВЯЗЬ / РАЗБОР -->
+        <div class="feedback-panel" id="feedbackPanel"></div>
+
+        <!-- ЭКРАННАЯ ЦИФРОВАЯ КЛАВИАТУРА -->
+        <div class="numpad-container" id="numpadContainer">
+          <button class="numpad-key" data-key="1">1</button>
+          <button class="numpad-key" data-key="2">2</button>
+          <button class="numpad-key" data-key="3">3</button>
+          <button class="numpad-key" data-key="4">4</button>
+          <button class="numpad-key" data-key="5">5</button>
+          <button class="numpad-key" data-key="6">6</button>
+          <button class="numpad-key" data-key="7">7</button>
+          <button class="numpad-key" data-key="8">8</button>
+          <button class="numpad-key" data-key="9">9</button>
+          <button class="numpad-key key-clear" data-key="clear">
+            <i class="fa fa-delete-left"></i>
+          </button>
+          <button class="numpad-key" data-key="0">0</button>
+          <button class="numpad-key key-enter" id="btnSubmitAnswer">
+            <i class="fa fa-check"></i>
+          </button>
+        </div>
+
+        <!-- ИТОГОВАЯ СВОДКА РЕЗУЛЬТАТОВ -->
+        <div class="summary-card" id="summaryCard">
+          <div style="font-size:2.5rem; color:#F59E0B;"><i class="fa fa-trophy"></i></div>
+          <h2 style="font-family:var(--font-heading); font-size:1.8rem; text-transform:uppercase; color:var(--text-main);" data-i18n="results_title">
+            Результаты тренировки
+          </h2>
+          <div class="summary-stats-grid">
+            <div class="summary-stat-item">
+              <span class="summary-stat-label" data-i18n="stats_total">Всего примеров:</span>
+              <span class="summary-stat-value" id="sumTotal">10</span>
+            </div>
+            <div class="summary-stat-item">
+              <span class="summary-stat-label" data-i18n="stats_correct">Правильно:</span>
+              <span class="summary-stat-value" style="color:var(--color-success);" id="sumCorrect">8</span>
+            </div>
+            <div class="summary-stat-item">
+              <span class="summary-stat-label" data-i18n="stats_errors">Ошибок:</span>
+              <span class="summary-stat-value" style="color:var(--color-error);" id="sumErrors">2</span>
+            </div>
+            <div class="summary-stat-item">
+              <span class="summary-stat-label" data-i18n="stats_avg_speed">Средняя скорость:</span>
+              <span class="summary-stat-value" style="color:var(--brand-purple);" id="sumSpeed">3.2 с</span>
+            </div>
+          </div>
+          <div style="font-family:var(--font-heading); font-size:1.6rem; font-weight:700; color:var(--brand-purple);" id="sumMarkBadge">
+            Отлично (5)
+          </div>
+          <button class="btn-action-main" id="btnSummaryRestart">
+            <i class="fa fa-rotate-right"></i> <span data-i18n="btn_restart">Начать заново</span>
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ФУТЕР (ЕДИНЫЙ СТАНДАРТ ҰСТАЗ ЛАБ) -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy" data-i18n="footer_copy">© Ұстаз Лаб — Образовательное веб-приложение «Устный счёт»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> <span data-i18n="footer_catalog">Каталог приложений</span></a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> <span data-i18n="footer_home">Главная</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- СКРИПТ ПРИЛОЖЕНИЯ -->
+  <script>
+    const I18N = {"ru":{"back_catalog":"Каталог","app_title":"Устный счёт","app_subtitle":"Интерактивный тренажёр быстрого устного счёта и математических цепочек","tab_standard":"Примеры","tab_chain":"Математическая цепочка","tab_sprint":"Спринт на время","tab_zen":"Без таймера","settings_title":"Параметры счёта","grade_label":"Класс обучения:","grade_1_2":"1–2 класс (в пределах 10–20)","grade_3_4":"3–4 класс (в пределах 100, таблица)","grade_5_6":"5–6 класс (в пределах 1000)","grade_7_9":"7–9 класс (Алгебра и отрицательные)","range_label":"Диапазон чисел:","range_10":"В пределах 10","range_20":"В пределах 20","range_100":"В пределах 100","range_1000":"В пределах 1000","ops_label":"Арифметические действия:","op_add":"Сложение (+)","op_sub":"Вычитание (−)","op_mul":"Умножение (×)","op_div":"Деление (÷)","diff_label":"Сложность:","diff_easy":"Базовый уровень","diff_medium":"Стандартный","diff_hard":"Повышенный","count_label":"Количество примеров:","time_label":"Время спринта:","btn_start":"Начать тренировку","btn_restart":"Начать заново","btn_next":"Дальше","btn_check":"Ответить","btn_clear":"Стереть","score_label":"Решено:","accuracy_label":"Точность:","streak_label":"Серия:","timer_label":"Время:","input_placeholder":"Ответ...","feedback_correct":"Верно! Отличная скорость!","feedback_wrong":"Ошибка! Правильный ответ:","chain_title":"Цепочка действий:","results_title":"Результаты тренировки","stats_total":"Всего примеров:","stats_correct":"Правильно:","stats_errors":"Ошибок:","stats_time":"Затрачено времени:","stats_avg_speed":"Среднее время на ответ:","mark_5":"Отлично (5)","mark_4":"Хорошо (4)","mark_3":"Удовлетворительно (3)","mark_2":"Нужно потренироваться (2)","footer_copy":"© Ұстаз Лаб — Образовательное веб-приложение «Устный счёт»","footer_catalog":"Каталог приложений","footer_home":"Главная"},"kz":{"back_catalog":"Каталог","app_title":"Ауызша есептеу","app_subtitle":"Жылдам ауызша есептеу мен математикалық тізбектер тренажёры","tab_standard":"Мысалдар","tab_chain":"Математикалық тізбек","tab_sprint":"Уақытқа жарыс","tab_zen":"Таймерсіз","settings_title":"Есептеу баптаулары","grade_label":"Оқу сыныбы:","grade_1_2":"1–2 сынып (10–20 шегінде)","grade_3_4":"3–4 сынып (100 шегінде, кесте)","grade_5_6":"5–6 сынып (1000 шегінде)","grade_7_9":"7–9 сынып (Алгебра және теріс сандар)","range_label":"Сандар ауқымы:","range_10":"10 шегінде","range_20":"20 шегінде","range_100":"100 шегінде","range_1000":"1000 шегінде","ops_label":"Арифметикалық амалдар:","op_add":"Қосу (+)","op_sub":"Азайту (−)","op_mul":"Көбейту (×)","op_div":"Бөлу (÷)","diff_label":"Күрделілігі:","diff_easy":"Базалық деңгей","diff_medium":"Стандартты","diff_hard":"Күрделі","count_label":"Мысалдар саны:","time_label":"Спринт уақыты:","btn_start":"Жаттығуды бастау","btn_restart":"Қайта бастау","btn_next":"Келесі","btn_check":"Жауап беру","btn_clear":"Өшіру","score_label":"Шешілді:","accuracy_label":"Дәлдік:","streak_label":"Серия:","timer_label":"Уақыт:","input_placeholder":"Жауап...","feedback_correct":"Дұрыс! Керемет жылдамдық!","feedback_wrong":"Қате! Дұрыс жауап:","chain_title":"Амалдар тізбегі:","results_title":"Жаттығу нәтижелері","stats_total":"Барлық мысалдар:","stats_correct":"Дұрыс:","stats_errors":"Қателер:","stats_time":"Жұмсалған уақыт:","stats_avg_speed":"Орташа жауап беру жылдамдығы:","mark_5":"Өте жақсы (5)","mark_4":"Жақсы (4)","mark_3":"Қанағаттанарлық (3)","mark_2":"Қайталау қажет (2)","footer_copy":"© Ұстаз Лаб — Образовательное веб-приложение «Устный счёт»","footer_catalog":"Каталог приложений","footer_home":"Главная"},"en":{"back_catalog":"Catalog","app_title":"Mental Math","app_subtitle":"Interactive Fast Mental Arithmetic & Math Chains Trainer","tab_standard":"Equations","tab_chain":"Math Chain","tab_sprint":"Speed Sprint","tab_zen":"Untimed Mode","settings_title":"Math Settings","grade_label":"Target Grade:","grade_1_2":"Grades 1–2 (Within 10–20)","grade_3_4":"Grades 3–4 (Within 100, Times Tables)","grade_5_6":"Grades 5–6 (Within 1000)","grade_7_9":"Grades 7–9 (Algebra & Negatives)","range_label":"Number Range:","range_10":"Within 10","range_20":"Within 20","range_100":"Within 100","range_1000":"Within 1000","ops_label":"Arithmetic Operations:","op_add":"Addition (+)","op_sub":"Subtraction (−)","op_mul":"Multiplication (×)","op_div":"Division (÷)","diff_label":"Difficulty:","diff_easy":"Basic Level","diff_medium":"Standard","diff_hard":"Advanced","count_label":"Number of Tasks:","time_label":"Sprint Duration:","btn_start":"Start Trainer","btn_restart":"Restart","btn_next":"Next","btn_check":"Submit","btn_clear":"Clear","score_label":"Solved:","accuracy_label":"Accuracy:","streak_label":"Streak:","timer_label":"Time:","input_placeholder":"Answer...","feedback_correct":"Correct! Great mental speed!","feedback_wrong":"Incorrect! The right answer is:","chain_title":"Operations Chain:","results_title":"Training Summary","stats_total":"Total Tasks:","stats_correct":"Correct:","stats_errors":"Mistakes:","stats_time":"Time Spent:","stats_avg_speed":"Average Speed per Task:","mark_5":"Excellent (A)","mark_4":"Good (B)","mark_3":"Satisfactory (C)","mark_2":"Needs Practice (D)","footer_copy":"© Ұстаз Лаб — Educational Web Application 'Mental Math'","footer_catalog":"Apps Catalog","footer_home":"Home"}};
+
+    // Экспортируемый генератор арифметических примеров и цепочек
+    const MentalMathEngine = (() => {
+      'use strict';
+
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function nonZero(min, max) {
+        let v = 0;
+        let limit = 0;
+        while (v === 0 && limit < 50) {
+          v = randInt(min, max);
+          limit++;
+        }
+        return v === 0 ? 1 : v;
+      }
+
+      // Генерация одного стандартного примера
+      function generateEquation(options) {
+        const grade = parseInt(options.grade || '4', 10);
+        const maxRange = parseInt(options.maxRange || '100', 10);
+        const allowedOps = (options.ops && options.ops.length > 0) ? options.ops : ['+', '-'];
+        const op = allowedOps[randInt(0, allowedOps.length - 1)];
+
+        let a = 0;
+        let b = 0;
+        let answer = 0;
+        let questionText = '';
+        let stepHint = '';
+
+        if (op === '+') {
+          if (maxRange <= 10) {
+            a = randInt(1, 9);
+            b = randInt(1, 10 - a);
+          } else if (maxRange <= 20) {
+            a = randInt(2, 18);
+            b = randInt(1, Math.min(18, 20 - a));
+          } else if (maxRange <= 100) {
+            a = randInt(10, 85);
+            b = randInt(5, maxRange - a);
+          } else {
+            a = randInt(100, 750);
+            b = randInt(50, maxRange - a);
+          }
+          answer = a + b;
+          questionText = a + ' + ' + b + ' =';
+          stepHint = a + ' + ' + b + ' = ' + answer;
+
+        } else if (op === '-') {
+          if (maxRange <= 10) {
+            a = randInt(2, 10);
+            b = randInt(1, a);
+          } else if (maxRange <= 20) {
+            a = randInt(5, 20);
+            b = randInt(1, a);
+          } else if (maxRange <= 100) {
+            a = randInt(15, 100);
+            b = randInt(2, a);
+          } else {
+            a = randInt(100, 1000);
+            b = randInt(10, a);
+          }
+          answer = a - b;
+          questionText = a + ' − ' + b + ' =';
+          stepHint = a + ' − ' + b + ' = ' + answer;
+
+        } else if (op === '*') {
+          if (grade <= 2 || maxRange <= 20) {
+            a = randInt(2, 5);
+            b = randInt(2, 5);
+          } else if (maxRange <= 100) {
+            a = randInt(2, 9);
+            b = randInt(2, 9);
+          } else {
+            // Для 5-9 классов
+            a = randInt(11, 25);
+            b = randInt(3, 9);
+          }
+          answer = a * b;
+          questionText = a + ' × ' + b + ' =';
+          stepHint = a + ' × ' + b + ' = ' + answer;
+
+        } else if (op === '/') {
+          // Деление строго без остатка и без деления на ноль!
+          let divisor = 2;
+          let quotient = 2;
+
+          if (grade <= 2 || maxRange <= 20) {
+            divisor = randInt(2, 5);
+            quotient = randInt(2, 4);
+          } else if (maxRange <= 100) {
+            divisor = randInt(2, 9);
+            quotient = randInt(2, 9);
+          } else {
+            divisor = randInt(3, 12);
+            quotient = randInt(10, 25);
+          }
+
+          const dividend = divisor * quotient;
+          answer = quotient;
+          questionText = dividend + ' ÷ ' + divisor + ' =';
+          stepHint = dividend + ' ÷ ' + divisor + ' = ' + answer + ' (так как ' + divisor + ' × ' + answer + ' = ' + dividend + ')';
+        }
+
+        return {
+          op,
+          questionText,
+          answer,
+          stepHint
+        };
+      }
+
+      // Генерация математической цепочки
+      function generateChain(options) {
+        const stepsCount = options.chainLength || 3;
+        const maxRange = parseInt(options.maxRange || '100', 10);
+        let currentVal = randInt(4, Math.min(25, maxRange / 2));
+        const initialVal = currentVal;
+        const chainSteps = [];
+
+        for (let i = 0; i < stepsCount; i++) {
+          const ops = ['+', '-', '*', '/'];
+          const candidateOps = [];
+
+          if (currentVal + 15 <= maxRange) candidateOps.push('+');
+          if (currentVal > 5) candidateOps.push('-');
+          if (currentVal * 2 <= maxRange && currentVal < 20) candidateOps.push('*');
+
+          // Делители текущего числа
+          const divisors = [];
+          for (let d = 2; d <= 9; d++) {
+            if (currentVal % d === 0) divisors.push(d);
+          }
+          if (divisors.length > 0) candidateOps.push('/');
+
+          const op = candidateOps.length > 0 ? candidateOps[randInt(0, candidateOps.length - 1)] : '+';
+
+          if (op === '+') {
+            const addVal = randInt(2, Math.min(15, maxRange - currentVal));
+            chainSteps.push({ op: '+', num: addVal, display: '+ ' + addVal });
+            currentVal += addVal;
+          } else if (op === '-') {
+            const subVal = randInt(1, Math.min(12, currentVal - 1));
+            chainSteps.push({ op: '-', num: subVal, display: '− ' + subVal });
+            currentVal -= subVal;
+          } else if (op === '*') {
+            const mulVal = randInt(2, 3);
+            chainSteps.push({ op: '*', num: mulVal, display: '× ' + mulVal });
+            currentVal *= mulVal;
+          } else {
+            const divVal = divisors[randInt(0, divisors.length - 1)];
+            chainSteps.push({ op: '/', num: divVal, display: '÷ ' + divVal });
+            currentVal = currentVal / divVal;
+          }
+        }
+
+        return {
+          initialVal,
+          chainSteps,
+          answer: currentVal
+        };
+      }
+
+      return {
+        randInt,
+        nonZero,
+        generateEquation,
+        generateChain
+      };
+    })();
+
+    window.MentalMathEngine = MentalMathEngine;
+
+    // Главный UI-контроллер
+    (() => {
+      'use strict';
+
+      let currentLang = 'ru';
+      let currentTab = 'standard'; // 'standard' | 'chain' | 'sprint' | 'zen'
+      let currentTask = null;
+      let userEnteredText = '';
+
+      // Метрики
+      let totalCount = 0;
+      let correctCount = 0;
+      let errorCount = 0;
+      let streakCount = 0;
+      let targetTasksTotal = 10;
+      let sessionStartTime = null;
+      let taskStartTime = null;
+      let totalTaskTimesMs = 0;
+
+      // Таймер
+      let timerInterval = null;
+      let sprintSecondsLeft = 60;
+
+      // Синтезатор звука
+      const SoundFX = {
+        ctx: null,
+        enabled: true,
+        init() {
+          if (!this.ctx && typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext)) {
+            try {
+              this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+            } catch (e) {}
+          }
+        },
+        playTone(freq, duration, type = 'sine', gainVal = 0.1) {
+          if (!this.enabled) return;
+          this.init();
+          if (!this.ctx) return;
+          try {
+            if (this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+            }
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+            gain.gain.setValueAtTime(gainVal, this.ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start();
+            osc.stop(this.ctx.currentTime + duration);
+          } catch (e) {}
+        },
+        correct() {
+          this.playTone(523.25, 0.08, 'triangle', 0.12);
+          setTimeout(() => this.playTone(659.25, 0.1, 'triangle', 0.12), 80);
+          setTimeout(() => this.playTone(783.99, 0.18, 'triangle', 0.15), 160);
+        },
+        wrong() {
+          this.playTone(320, 0.1, 'sawtooth', 0.08);
+          setTimeout(() => this.playTone(280, 0.18, 'sawtooth', 0.08), 100);
+        },
+        click() {
+          this.playTone(850, 0.03, 'sine', 0.04);
+        }
+      };
+
+      // Получение выбранных операций
+      function getSelectedOps() {
+        const ops = [];
+        document.querySelectorAll('.op-toggle-btn.active').forEach(b => {
+          ops.push(b.getAttribute('data-op'));
+        });
+        return ops.length > 0 ? ops : ['+', '-'];
+      }
+
+      function getOptions() {
+        return {
+          grade: document.getElementById('selectGrade').value,
+          maxRange: document.getElementById('selectRange').value,
+          difficulty: document.getElementById('selectDifficulty').value,
+          ops: getSelectedOps()
+        };
+      }
+
+      // Старт новой тренировки
+      function startNewSession() {
+        totalCount = 0;
+        correctCount = 0;
+        errorCount = 0;
+        streakCount = 0;
+        totalTaskTimesMs = 0;
+        sessionStartTime = Date.now();
+
+        targetTasksTotal = parseInt(document.getElementById('selectCount').value, 10);
+        updateMetricsDisplay();
+        hideFeedback();
+
+        document.getElementById('summaryCard').style.display = 'none';
+        document.getElementById('equationWrap').style.display = 'flex';
+        document.getElementById('numpadContainer').style.display = 'grid';
+
+        if (currentTab === 'sprint') {
+          sprintSecondsLeft = parseInt(document.getElementById('selectSprintTime').value, 10);
+          startSprintTimer();
+        } else if (currentTab === 'zen') {
+          stopTimer();
+          document.getElementById('metricTimer').style.display = 'none';
+        } else {
+          startStopwatch();
+        }
+
+        nextQuestion();
+      }
+
+      // Генерация следующего вопроса
+      function nextQuestion() {
+        if (currentTab !== 'sprint' && currentTab !== 'zen' && totalCount >= targetTasksTotal && targetTasksTotal < 900) {
+          finishSession();
+          return;
+        }
+
+        userEnteredText = '';
+        updateAnswerSlot();
+        hideFeedback();
+        taskStartTime = Date.now();
+
+        const opts = getOptions();
+        const chainTrack = document.getElementById('chainTrack');
+        const eqText = document.getElementById('equationQuestionText');
+
+        if (currentTab === 'chain') {
+          chainTrack.style.display = 'flex';
+          const chain = MentalMathEngine.generateChain(opts);
+          currentTask = chain;
+
+          chainTrack.innerHTML = '';
+          const startNode = document.createElement('div');
+          startNode.className = 'chain-node';
+          startNode.textContent = chain.initialVal;
+          chainTrack.appendChild(startNode);
+
+          chain.chainSteps.forEach(step => {
+            const arr = document.createElement('span');
+            arr.className = 'chain-arrow';
+            arr.innerHTML = '<i class="fa fa-arrow-right"></i>';
+            const node = document.createElement('div');
+            node.className = 'chain-node';
+            node.textContent = step.display;
+            chainTrack.appendChild(arr);
+            chainTrack.appendChild(node);
+          });
+
+          eqText.textContent = '? =';
+
+        } else {
+          chainTrack.style.display = 'none';
+          const eq = MentalMathEngine.generateEquation(opts);
+          currentTask = eq;
+          eqText.textContent = eq.questionText;
+        }
+      }
+
+      // Ввод ответа
+      function handleNumpadKey(key) {
+        if (!currentTask) return;
+
+        if (key === 'clear') {
+          userEnteredText = '';
+          updateAnswerSlot();
+          return;
+        }
+
+        if (key === 'enter') {
+          checkAnswer();
+          return;
+        }
+
+        // Цифры 0-9
+        if (/^[0-9]$/.test(key)) {
+          if (userEnteredText.length < 5) {
+            userEnteredText += key;
+            SoundFX.click();
+            updateAnswerSlot();
+          }
+        }
+      }
+
+      function updateAnswerSlot() {
+        const slot = document.getElementById('answerSlot');
+        slot.className = 'answer-slot-box';
+        slot.textContent = userEnteredText !== '' ? userEnteredText : '?';
+      }
+
+      // Проверка ответа
+      function checkAnswer() {
+        if (userEnteredText === '' || !currentTask) return;
+
+        const enteredVal = parseInt(userEnteredText, 10);
+        const expectedVal = currentTask.answer;
+        const slot = document.getElementById('answerSlot');
+
+        const isOk = (enteredVal === expectedVal);
+        totalCount++;
+
+        const timeSpentTask = Date.now() - (taskStartTime || Date.now());
+        totalTaskTimesMs += timeSpentTask;
+
+        if (isOk) {
+          correctCount++;
+          streakCount++;
+          slot.className = 'answer-slot-box correct';
+          showFeedback('success', I18N[currentLang].feedback_correct);
+          SoundFX.correct();
+
+          setTimeout(() => {
+            nextQuestion();
+          }, 450);
+
+        } else {
+          errorCount++;
+          streakCount = 0;
+          slot.className = 'answer-slot-box wrong';
+          const hint = currentTask.stepHint || (currentTask.questionText + ' ' + expectedVal);
+          showFeedback('error', I18N[currentLang].feedback_wrong + ' ' + expectedVal + '<br><small style="font-size:0.85rem; font-weight:500;">' + hint + '</small>');
+          SoundFX.wrong();
+
+          setTimeout(() => {
+            nextQuestion();
+          }, 1400);
+        }
+
+        updateMetricsDisplay();
+      }
+
+      function updateMetricsDisplay() {
+        document.getElementById('valScore').textContent = correctCount;
+        document.getElementById('valStreak').textContent = streakCount;
+      }
+
+      function showFeedback(type, htmlContent) {
+        const p = document.getElementById('feedbackPanel');
+        p.className = 'feedback-panel ' + type;
+        p.innerHTML = htmlContent;
+      }
+
+      function hideFeedback() {
+        const p = document.getElementById('feedbackPanel');
+        p.className = 'feedback-panel';
+        p.style.display = 'none';
+      }
+
+      // Таймеры
+      function startStopwatch() {
+        stopTimer();
+        document.getElementById('metricTimer').style.display = 'flex';
+        timerInterval = setInterval(() => {
+          const sec = Math.floor((Date.now() - sessionStartTime) / 1000);
+          const m = Math.floor(sec / 60);
+          const s = sec % 60;
+          document.getElementById('valTimer').textContent =
+            (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+        }, 500);
+      }
+
+      function startSprintTimer() {
+        stopTimer();
+        document.getElementById('metricTimer').style.display = 'flex';
+        updateSprintTimerDisplay();
+        timerInterval = setInterval(() => {
+          sprintSecondsLeft--;
+          updateSprintTimerDisplay();
+          if (sprintSecondsLeft <= 0) {
+            stopTimer();
+            finishSession();
+          }
+        }, 1000);
+      }
+
+      function updateSprintTimerDisplay() {
+        const m = Math.floor(sprintSecondsLeft / 60);
+        const s = sprintSecondsLeft % 60;
+        document.getElementById('valTimer').textContent =
+          (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      // Завершение сессии и показ итогов
+      function finishSession() {
+        stopTimer();
+        document.getElementById('equationWrap').style.display = 'none';
+        document.getElementById('numpadContainer').style.display = 'none';
+        document.getElementById('chainTrack').style.display = 'none';
+        hideFeedback();
+
+        const summaryCard = document.getElementById('summaryCard');
+        summaryCard.style.display = 'flex';
+
+        const total = totalCount;
+        const correct = correctCount;
+        const errors = errorCount;
+        const avgSec = total > 0 ? (totalTaskTimesMs / total / 1000).toFixed(1) : '0';
+
+        document.getElementById('sumTotal').textContent = total;
+        document.getElementById('sumCorrect').textContent = correct;
+        document.getElementById('sumErrors').textContent = errors;
+        document.getElementById('sumSpeed').textContent = avgSec + ' с';
+
+        const pct = total > 0 ? (correct / total) * 100 : 0;
+        const badge = document.getElementById('sumMarkBadge');
+
+        if (pct >= 85) {
+          badge.textContent = I18N[currentLang].mark_5;
+          badge.style.color = '#059669';
+        } else if (pct >= 70) {
+          badge.textContent = I18N[currentLang].mark_4;
+          badge.style.color = '#2563EB';
+        } else if (pct >= 50) {
+          badge.textContent = I18N[currentLang].mark_3;
+          badge.style.color = '#D97706';
+        } else {
+          badge.textContent = I18N[currentLang].mark_2;
+          badge.style.color = '#DC2626';
+        }
+      }
+
+      // Переключение вкладок
+      function switchTab(tab) {
+        currentTab = tab;
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+        });
+
+        const grpCount = document.getElementById('groupCount');
+        const grpSprint = document.getElementById('groupSprintTime');
+
+        if (tab === 'sprint') {
+          grpCount.style.display = 'none';
+          grpSprint.style.display = 'block';
+        } else {
+          grpCount.style.display = 'block';
+          grpSprint.style.display = 'none';
+        }
+
+        startNewSession();
+      }
+
+      document.querySelectorAll('.mode-btn[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      // Чекбоксы операций
+      document.querySelectorAll('.op-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('active');
+          // Не давать выключить все
+          if (document.querySelectorAll('.op-toggle-btn.active').length === 0) {
+            btn.classList.add('active');
+          }
+          startNewSession();
+        });
+      });
+
+      // События кнопок клавиатуры
+      document.querySelectorAll('.numpad-key[data-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          handleNumpadKey(btn.getAttribute('data-key'));
+        });
+      });
+
+      document.getElementById('btnSubmitAnswer').addEventListener('click', () => {
+        handleNumpadKey('enter');
+      });
+
+      // Физическая клавиатура
+      window.addEventListener('keydown', (e) => {
+        if (e.key >= '0' && e.key <= '9') {
+          handleNumpadKey(e.key);
+        } else if (e.key === 'Backspace') {
+          handleNumpadKey('clear');
+        } else if (e.key === 'Enter') {
+          handleNumpadKey('enter');
+        }
+      });
+
+      // Кнопки перезапуска
+      document.getElementById('btnRestart').addEventListener('click', startNewSession);
+      document.getElementById('btnSummaryRestart').addEventListener('click', startNewSession);
+
+      // Изменение селектов
+      ['selectGrade', 'selectRange', 'selectDifficulty', 'selectCount', 'selectSprintTime'].forEach(id => {
+        document.getElementById(id).addEventListener('change', startNewSession);
+      });
+
+      // Язык
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[lang] && I18N[lang][key]) {
+            el.textContent = I18N[lang][key];
+          }
+        });
+
+        startNewSession();
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      // Звук
+      document.getElementById('btnSoundToggle').addEventListener('click', () => {
+        SoundFX.enabled = !SoundFX.enabled;
+        const icon = document.getElementById('soundIcon');
+        icon.className = SoundFX.enabled ? 'fa fa-volume-high' : 'fa fa-volume-xmark';
+      });
+
+      // Полный экран
+      document.getElementById('btnFullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // Старт
+      startNewSession();
+
+    })();
+  </script>
+</body>
+</html>

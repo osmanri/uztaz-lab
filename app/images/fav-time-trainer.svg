@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C00AE"/>
+      <stop offset="62%" stop-color="#6300CA"/>
+      <stop offset="100%" stop-color="#1300F6"/>
+    </linearGradient>
+  </defs>
+  <!-- Squircle Base -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#brandGrad)"/>
+
+  <!-- Clock Dial -->
+  <circle cx="32" cy="32" r="22" fill="#ffffff" stroke="#EA580C" stroke-width="2"/>
+  
+  <!-- Hour Marks -->
+  <line x1="32" y1="13" x2="32" y2="17" stroke="#6300CA" stroke-width="2" stroke-linecap="round"/>
+  <line x1="51" y1="32" x2="47" y2="32" stroke="#6300CA" stroke-width="2" stroke-linecap="round"/>
+  <line x1="32" y1="51" x2="32" y2="47" stroke="#6300CA" stroke-width="2" stroke-linecap="round"/>
+  <line x1="13" y1="32" x2="17" y2="32" stroke="#6300CA" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Hour Hand pointing to 10 (approx -60 deg from 12 -> 300 deg) -->
+  <line x1="32" y1="32" x2="23" y2="24" stroke="#9C00AE" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Minute Hand pointing to 2 (approx 60 deg -> 10 past) -->
+  <line x1="32" y1="32" x2="44" y2="20" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Center Cap -->
+  <circle cx="32" cy="32" r="3" fill="#1300F6"/>
+  <circle cx="32" cy="32" r="1.2" fill="#ffffff"/>
+</svg>

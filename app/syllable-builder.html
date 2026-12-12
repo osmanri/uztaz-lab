@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Собери слово по слогам — Тренажёр чтения для начальной школы | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивный игровой тренажёр чтения по слогам для 1–2 классов: сборка слов из слоговых карточек, деление на слоги, поиск пропущенных слогов, озвучивание и словари на русском и казахском языках.">
+  <meta name="keywords" content="собери слово по слогам, чтение по слогам 1 класс, деление на слоги, буынға бөлу, сөз құрау, тренажер чтения онлайн, интерактивная доска чтение, ұстаз лаб обучение">
+  <link rel="canonical" href="https://ustazlab.kz/app/syllable-builder.html">
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Собери слово по слогам — Тренажёр чтения для начальной школы">
+  <meta property="og:description" content="Увлекательное составление слов по слогам с озвучкой, эталонным словарным делением и крупными интерактивными плитками.">
+  <meta property="og:url" content="https://ustazlab.kz/app/syllable-builder.html">
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-syllable-builder.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ҰСТАЗ ЛАБ DESIGN SYSTEM: LIGHT THEME FOR PRIMARY READING (6–10 Y.O.)
+       ========================================================================== */
+    :root {
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #B500C9 0%, #7500EE 62%, #2A17FF 100%);
+      --brand-accent: #EA580C;
+      --brand-accent-hover: #F97316;
+
+      --bg-body: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-highlight: #FAF5FF;
+
+      --border-color: #E2E8F0;
+      --border-accent: rgba(99, 0, 202, 0.25);
+      --border-active: #9C00AE;
+
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --text-brand: #6300CA;
+
+      --color-success: #10B981;
+      --color-success-bg: #ECFDF5;
+      --color-error: #EF4444;
+      --color-error-bg: #FEF2F2;
+      --color-warning: #F59E0B;
+      --color-warning-bg: #FFFBEB;
+
+      --tile-purple: #8B5CF6;
+      --tile-orange: #F97316;
+      --tile-emerald: #10B981;
+      --tile-blue: #0284C7;
+      --tile-pink: #EC4899;
+
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-heading: 'Oswald', sans-serif;
+      --font-mono: 'Fira Code', monospace;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-tile: 0 6px 16px rgba(99, 0, 202, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* ШАПКА */
+    .app-header {
+      background: var(--brand-gradient);
+      box-shadow: 0 4px 20px rgba(99, 0, 202, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.65rem 1.25rem;
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-catalog-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-catalog-back:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .app-branding {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .app-logo-icon {
+      color: #FFD700;
+      font-size: 1.35rem;
+    }
+
+    .app-title {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .app-subtitle {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 400;
+    }
+
+    /* РЕЖИМЫ (4 ВКЛАДКИ) */
+    .mode-switch-bar {
+      display: flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 0.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      gap: 0.25rem;
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+
+    .mode-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.8);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+    }
+
+    .icon-action-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .icon-action-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* ОСНОВНАЯ РАЗМЕТКА */
+    .app-main {
+      flex: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 1.25rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .app-main {
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
+      }
+      .sidebar-pane, .main-pane, .card {
+        min-width: 0;
+      }
+      .mode-switch-bar {
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .mode-switch-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .header-container {
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+      .header-right {
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+    }
+
+    /* ЛЕВАЯ КОЛОНКА НАСТРОЕК */
+    .sidebar-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-title i {
+      color: var(--brand-purple);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .form-select:focus {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.12);
+    }
+
+    .btn-sidebar-tool {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    .btn-sidebar-tool:hover {
+      background: var(--bg-highlight);
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+    }
+
+    .btn-action-main {
+      width: 100%;
+      background: var(--brand-gradient);
+      color: #ffffff;
+      border: none;
+      padding: 0.8rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      box-shadow: 0 4px 14px rgba(99, 0, 202, 0.3);
+      transition: all 0.2s;
+    }
+
+    .btn-action-main:hover {
+      background: var(--brand-gradient-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(99, 0, 202, 0.4);
+    }
+
+    /* ПРАВАЯ ИГРОВАЯ ОБЛАСТЬ */
+    .workspace-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* БАННЕР СТАТУСА И ОЧКОВ */
+    .status-banner {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+      flex-wrap: wrap;
+    }
+
+    .status-metric {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .metric-value {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--brand-purple);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-icon-tag {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .btn-icon-tag:hover {
+      background: var(--bg-highlight);
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+    }
+
+    /* ИГРОВОЙ ЭКРАН */
+    .stage-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.8rem;
+      min-height: 440px;
+      position: relative;
+    }
+
+    .task-instruction-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .hint-bubble-card {
+      background: #FAF5FF;
+      border: 1.5px solid rgba(99, 0, 202, 0.2);
+      border-radius: var(--radius-full);
+      padding: 0.5rem 1.4rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--brand-purple);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ЦЕЛЕВОЙ СЛОТ ДЛЯ СОСТАВЛЕНИЯ СЛОВА */
+    .word-assembly-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      min-height: 84px;
+      padding: 0.5rem 1rem;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      border: 2px dashed #CBD5E1;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    .assembly-slot {
+      min-width: 72px;
+      height: 68px;
+      padding: 0 1rem;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 2.5px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--brand-purple);
+      text-transform: uppercase;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s;
+    }
+
+    .assembly-slot.empty {
+      background: #FFFFFF;
+      border-style: dashed;
+      color: #CBD5E1;
+      font-size: 1.5rem;
+    }
+
+    .assembly-slot.correct {
+      border-color: var(--color-success);
+      background: var(--color-success-bg);
+      color: var(--color-success);
+    }
+
+    .assembly-slot.wrong {
+      border-color: var(--color-error);
+      background: var(--color-error-bg);
+      color: var(--color-error);
+      animation: shake 0.4s;
+    }
+
+    /* ДОСТУПНЫЕ ПЛИТКИ СЛОГОВ (POOL) */
+    .syllables-pool {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    .syllable-tile {
+      min-width: 76px;
+      height: 68px;
+      padding: 0 1.25rem;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 2.5px solid var(--brand-purple);
+      color: var(--brand-purple);
+      font-family: var(--font-heading);
+      font-size: 2.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: var(--shadow-tile);
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .syllable-tile:hover {
+      transform: translateY(-4px) scale(1.05);
+      background: var(--brand-purple);
+      color: #ffffff;
+    }
+
+    .syllable-tile:active {
+      transform: translateY(1px);
+    }
+
+    .syllable-tile.used {
+      opacity: 0.35;
+      pointer-events: none;
+      border-color: #CBD5E1;
+      color: #94A3B8;
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* ВАРИАНТЫ ДЕЛЕНИЯ / МНОЖЕСТВЕННЫЙ ВЫБОР (ДЛЯ РЕЖИМОВ 2, 3, 4) */
+    .choice-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    .choice-card-btn {
+      background: #FFFFFF;
+      border: 2.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .choice-card-btn:hover {
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-tile);
+    }
+
+    .choice-card-btn.correct {
+      background: var(--color-success-bg);
+      border-color: var(--color-success);
+      color: var(--color-success);
+    }
+
+    .choice-card-btn.wrong {
+      background: var(--color-error-bg);
+      border-color: var(--color-error);
+      color: var(--color-error);
+      animation: shake 0.4s;
+    }
+
+    /* БАННЕР ОБРАТНОЙ СВЯЗИ */
+    .feedback-banner {
+      padding: 0.8rem 1.4rem;
+      border-radius: var(--radius-sm);
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      text-align: center;
+      justify-content: center;
+      animation: fadeIn 0.3s;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    .feedback-banner.success {
+      display: flex;
+      background: var(--color-success-bg);
+      color: var(--color-success);
+      border: 1.5px solid var(--color-success);
+    }
+
+    .feedback-banner.error {
+      display: flex;
+      background: var(--color-error-bg);
+      color: var(--color-error);
+      border: 1.5px solid var(--color-error);
+    }
+
+    /* МОДАЛЬНОЕ ОКНО СОБСТВЕННЫХ СЛОВ УЧИТЕЛЯ */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      max-width: 540px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .modal-title {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .modal-textarea {
+      width: 100%;
+      height: 120px;
+      padding: 0.85rem;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      resize: vertical;
+    }
+
+    .modal-textarea:focus {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.12);
+    }
+
+    .modal-buttons-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    /* АНИМАЦИИ */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ФУТЕР ПРИЛОЖЕНИЯ */
+    .app-footer {
+      background: #0f172a;
+      color: #94a3b8;
+      border-top: 1px solid #1e293b;
+      padding: 1rem 0;
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+
+    .footer-copy {
+      color: #cbd5e1;
+    }
+
+    .footer-link {
+      color: #c084fc;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <header class="app-header no-print">
+    <div class="header-container">
+      <div class="header-left">
+        <a href="/for-teachers/app" class="btn-catalog-back" title="Вернуться в каталог приложений">
+          <i class="fa fa-chevron-left"></i>
+          <span data-i18n="back_catalog">Каталог</span>
+        </a>
+        <div class="app-branding">
+          <div class="app-title-wrap">
+            <i class="fa fa-puzzle-piece app-logo-icon"></i>
+            <h1 class="app-title" data-i18n="app_title">Собери слово по слогам</h1>
+          </div>
+          <span class="app-subtitle" data-i18n="app_subtitle">Интерактивный тренажёр чтения и слогового анализа для начальной школы</span>
+        </div>
+      </div>
+
+      <!-- ПЕРЕКЛЮЧАТЕЛЬ 4 РЕЖИМОВ -->
+      <div class="mode-switch-bar">
+        <button class="mode-btn active" data-tab="build" id="tabBtnBuild">
+          <i class="fa fa-cubes"></i>
+          <span data-i18n="tab_build">Собери слово</span>
+        </button>
+        <button class="mode-btn" data-tab="split" id="tabBtnSplit">
+          <i class="fa fa-scissors"></i>
+          <span data-i18n="tab_split">Раздели на слоги</span>
+        </button>
+        <button class="mode-btn" data-tab="missing" id="tabBtnMissing">
+          <i class="fa fa-magnifying-glass"></i>
+          <span data-i18n="tab_missing">Пропущенный слог</span>
+        </button>
+        <button class="mode-btn" data-tab="count" id="tabBtnCount">
+          <i class="fa fa-arrow-down-1-9"></i>
+          <span data-i18n="tab_count">Сколько слогов?</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <!-- ЯЗЫКОВОЙ ПЕРЕКЛЮЧАТЕЛЬ -->
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kz">KZ</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button class="icon-action-btn" id="btnSoundToggle" title="Звук">
+          <i class="fa fa-volume-high" id="soundIcon"></i>
+        </button>
+
+        <button class="icon-action-btn" id="btnFullscreen" title="Полноэкранный режим">
+          <i class="fa fa-expand"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОСНОВНАЯ ОБЛАСТЬ -->
+  <main class="app-main">
+
+    <!-- ЛЕВАЯ КОЛОНКА НАСТРОЕК -->
+    <aside class="sidebar-pane no-print">
+      <div class="card">
+        <div class="card-title">
+          <i class="fa fa-sliders"></i>
+          <span data-i18n="settings_title">Параметры урока</span>
+        </div>
+
+        <!-- ТЕМАТИЧЕСКИЙ НАБОР -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="topic_label">Тематический набор:</label>
+          <select class="form-select" id="selectTopic">
+            <option value="all" selected data-i18n="topic_all">Все темы (случайный микс)</option>
+            <option value="animals" data-i18n="topic_animals">Животные и птицы</option>
+            <option value="school" data-i18n="topic_school">Школа и учёба</option>
+            <option value="nature" data-i18n="topic_nature">Природа и растения</option>
+            <option value="family" data-i18n="topic_family">Семья и дом</option>
+            <option value="food" data-i18n="topic_food">Еда и фрукты</option>
+            <option value="custom" data-i18n="topic_custom">Свой список учителя</option>
+          </select>
+        </div>
+
+        <!-- ФИЛЬТР ПО ЧИСЛУ СЛОГОВ -->
+        <div class="form-group">
+          <label class="form-label" data-i18n="syllable_filter_label">Количество слогов:</label>
+          <select class="form-select" id="selectSyllableCount">
+            <option value="all" selected data-i18n="syllables_all">Любое (2, 3 или 4 слога)</option>
+            <option value="2" data-i18n="syllables_2">Только 2 слога (простые)</option>
+            <option value="3" data-i18n="syllables_3">Только 3 слога (средние)</option>
+            <option value="4" data-i18n="syllables_4">4 слога (повышенная сложность)</option>
+          </select>
+        </div>
+
+        <!-- КНОПКА ДОБАВЛЕНИЯ СВОИХ СЛОВ -->
+        <button class="btn-sidebar-tool" id="btnOpenCustomModal" style="margin-bottom: 0.8rem;">
+          <i class="fa fa-plus-circle" style="color: var(--brand-purple);"></i>
+          <span data-i18n="btn_custom_words">Добавить свои слова...</span>
+        </button>
+
+        <!-- КНОПКА СЛЕДУЮЩЕГО СЛОВА -->
+        <button class="btn-action-main" id="btnNextWord">
+          <i class="fa fa-forward-step"></i>
+          <span data-i18n="btn_next_word">Следующее слово</span>
+        </button>
+      </div>
+
+      <!-- ПОДСКАЗКА МЕТОДИСТА -->
+      <div class="card" style="font-size:0.85rem; color:var(--text-muted); background:var(--bg-subtle);">
+        <i class="fa fa-lightbulb" style="color:var(--brand-purple); margin-right:4px;"></i>
+        <span>В приложении используются <strong>проверенные словарные записи</strong> слогоделения без искажений. Поддерживается озвучивание браузером на русском, казахском и английском языках!</span>
+      </div>
+    </aside>
+
+    <!-- ПРАВАЯ ИГРОВАЯ ОБЛАСТЬ -->
+    <section class="workspace-pane">
+
+      <!-- ПАНЕЛЬ СТАТИСТИКИ -->
+      <div class="status-banner">
+        <div class="status-metric">
+          <i class="fa fa-star" style="color:#F59E0B;"></i>
+          <span data-i18n="score_label">Собрано слов:</span>
+          <span class="metric-value" id="valScore">0</span>
+        </div>
+        <div class="status-metric">
+          <i class="fa fa-fire" style="color:var(--brand-accent);"></i>
+          <span data-i18n="streak_label">Серия:</span>
+          <span class="metric-value" id="valStreak">0</span>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn-icon-tag" id="btnSpeakWord" title="Озвучить слово">
+            <i class="fa fa-volume-high" style="color:var(--brand-purple);"></i>
+            <span data-i18n="btn_listen">Озвучить</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ИГРОВАЯ СЦЕНА -->
+      <div class="stage-card">
+
+        <!-- ТЕКСТ ПОДСКАЗКИ / ПРЕДМЕТА -->
+        <div class="hint-bubble-card" id="wordHintBubble">
+          <span id="wordHintText">🐕 Собака</span>
+        </div>
+
+        <!-- ИНСТРУКЦИЯ К ТЕКУЩЕМУ РЕЖИМУ -->
+        <div class="task-instruction-text" id="taskInstructionText" data-i18n="prompt_build">
+          Нажимайте на слоги по порядку, чтобы составить слово:
+        </div>
+
+        <!-- ОБЛАСТЬ 1: СЛОТЫ СОБРАННОГО СЛОВА (ДЛЯ РЕЖИМА "СОБЕРИ СЛОВО") -->
+        <div class="word-assembly-line" id="assemblyLine"></div>
+
+        <!-- ОБЛАСТЬ 2: ДОСТУПНЫЕ ПЛИТКИ СЛОГОВ -->
+        <div class="syllables-pool" id="syllablesPool"></div>
+
+        <!-- ОБЛАСТЬ 3: КАРТОЧКИ ВЫБОРА (ДЛЯ РЕЖИМОВ 2, 3, 4) -->
+        <div class="choice-cards-grid" id="choiceCardsGrid" style="display: none;"></div>
+
+        <!-- СООБЩЕНИЕ ОБ УСПЕХЕ ИЛИ ОШИБКЕ -->
+        <div class="feedback-banner" id="feedbackBanner"></div>
+
+      </div>
+
+    </section>
+  </main>
+
+  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ВВОДА СВОИХ СЛОВ УЧИТЕЛЕМ -->
+  <div class="modal-overlay" id="customWordsModal">
+    <div class="modal-card">
+      <div class="modal-title">
+        <i class="fa fa-pen-to-square" style="color:var(--brand-purple);"></i>
+        <span data-i18n="modal_custom_title">Пользовательский словарь учителя</span>
+      </div>
+      <p style="font-size:0.88rem; color:var(--text-muted);" data-i18n="modal_custom_desc">
+        Введите слова через запятую. Слоги разделяйте дефисом (например: ма-ма, ка-ран-даш, ра-ду-га):
+      </p>
+      <textarea class="modal-textarea" id="customWordsTextarea" placeholder="ма-ма, шко-ла, ка-ран-даш, ра-ду-га, ба-ра-бан"></textarea>
+      <div class="modal-buttons-row">
+        <button class="btn-sidebar-tool" id="btnCloseCustomModal" style="width:auto;" data-i18n="btn_close">Закрыть</button>
+        <button class="btn-action-main" id="btnSaveCustomWords" style="width:auto;" data-i18n="btn_save_words">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ФУТЕР (ЕДИНЫЙ СТАНДАРТ ҰСТАЗ ЛАБ) -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy" data-i18n="footer_copy">© Ұстаз Лаб — Образовательное веб-приложение «Собери слово по слогам»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> <span data-i18n="footer_catalog">Каталог приложений</span></a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> <span data-i18n="footer_home">Главная</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- СКРИПТ ПРИЛОЖЕНИЯ -->
+  <script>
+    const I18N = {"ru":{"back_catalog":"Каталог","app_title":"Собери слово по слогам","app_subtitle":"Интерактивный тренажёр чтения и слогового анализа для начальной школы","tab_build":"Собери слово","tab_split":"Раздели на слоги","tab_missing":"Пропущенный слог","tab_count":"Сколько слогов?","settings_title":"Параметры урока","topic_label":"Тематический набор:","topic_all":"Все темы (случайный микс)","topic_animals":"Животные и птицы","topic_school":"Школа и учёба","topic_nature":"Природа и растения","topic_family":"Семья и дом","topic_food":"Еда и фрукты","topic_custom":"Свой список учителя","syllable_filter_label":"Количество слогов:","syllables_all":"Любое (2, 3 или 4 слога)","syllables_2":"Только 2 слога (простые)","syllables_3":"Только 3 слога (средние)","syllables_4":"4 слога (повышенная сложность)","btn_custom_words":"Добавить свои слова...","btn_next_word":"Следующее слово","btn_listen":"Озвучить слово","btn_hint":"Подсказка","score_label":"Собрано слов:","streak_label":"Серия:","prompt_build":"Нажимайте на слоги по порядку, чтобы составить слово:","prompt_split":"Выберите правильное деление слова на слоги:","prompt_missing":"Какой слог пропущен в слове?","prompt_count":"Сколько слогов в этом слове?","feedback_correct":"Молодец! Слово собрано верно!","feedback_wrong":"Не совсем так. Попробуй ещё раз!","modal_custom_title":"Пользовательский словарь учителя","modal_custom_desc":"Введите слова через запятую. Слоги разделяйте дефисом (например: ма-ма, ка-ран-даш, ра-ду-га):","btn_save_words":"Сохранить и применить","btn_close":"Закрыть","footer_copy":"© Ұстаз Лаб — Образовательное веб-приложение «Собери слово по слогам»","footer_catalog":"Каталог приложений","footer_home":"Главная"},"kz":{"back_catalog":"Каталог","app_title":"Буыннан сөз құра","app_subtitle":"Бастауыш сыныптарға арналған оқу және буынға бөлу тренажёры","tab_build":"Сөз құра","tab_split":"Буынға бөл","tab_missing":"Түсіп қалған буын","tab_count":"Қанша буын?","settings_title":"Сабақ баптаулары","topic_label":"Тақырыптық жинақ:","topic_all":"Барлық тақырыптар (аралас)","topic_animals":"Жануарлар мен құстар","topic_school":"Мектеп және оқу","topic_nature":"Табиғат және өсімдіктер","topic_family":"Отбасы және үй","topic_food":"Тағам мен жемістер","topic_custom":"Мұғалімнің өз сөздері","syllable_filter_label":"Буын саны:","syllables_all":"Кез келген (2, 3 немесе 4 буын)","syllables_2":"Тек 2 буын (жеңіл)","syllables_3":"Тек 3 буын (орташа)","syllables_4":"4 буын (күрделі)","btn_custom_words":"Өз сөздеріңізді қосу...","btn_next_word":"Келесі сөз","btn_listen":"Сөзді тыңдау","btn_hint":"Көмек","score_label":"Құралған сөздер:","streak_label":"Серия:","prompt_build":"Сөз құрау үшін буындарды ретімен басыңыз:","prompt_split":"Сөздің дұрыс буынға бөлінуін таңдаңыз:","prompt_missing":"Сөзде қандай буын түсіп қалған?","prompt_count":"Бұл сөзде неше буын бар?","feedback_correct":"Жарайсың! Сөз дұрыс құралды!","feedback_wrong":"Қате. Қайтадан байқап көр!","modal_custom_title":"Мұғалімнің өз сөздігі","modal_custom_desc":"Сөздерді үтір арқылы енгізіңіз. Буындарды дефиспен бөліңіз (мысалы: ба-ла, мек-теп, ба-ла-бақ-ша):","btn_save_words":"Сақтау және қолдану","btn_close":"Жабу","footer_copy":"© Ұстаз Лаб — Образовательное веб-приложение «Собери слово по слогам»","footer_catalog":"Каталог приложений","footer_home":"Главная"},"en":{"back_catalog":"Catalog","app_title":"Syllable Builder","app_subtitle":"Interactive Reading & Syllable Segmentation Trainer for Primary School","tab_build":"Build Word","tab_split":"Split Syllables","tab_missing":"Missing Syllable","tab_count":"Count Syllables","settings_title":"Lesson Settings","topic_label":"Word Topic:","topic_all":"All Topics (Mixed)","topic_animals":"Animals & Birds","topic_school":"School & Study","topic_nature":"Nature & Plants","topic_family":"Family & Home","topic_food":"Food & Fruits","topic_custom":"Teacher Custom List","syllable_filter_label":"Syllable Count:","syllables_all":"Any Count (2, 3 or 4)","syllables_2":"2 Syllables (Easy)","syllables_3":"3 Syllables (Medium)","syllables_4":"4 Syllables (Advanced)","btn_custom_words":"Add Custom Words...","btn_next_word":"Next Word","btn_listen":"Speak Word","btn_hint":"Hint","score_label":"Words Completed:","streak_label":"Streak:","prompt_build":"Tap the syllables in order to assemble the word:","prompt_split":"Choose the correct syllable segmentation:","prompt_missing":"Which syllable is missing in the word?","prompt_count":"How many syllables are in this word?","feedback_correct":"Great job! Word assembled correctly!","feedback_wrong":"Not quite. Try again!","modal_custom_title":"Teacher Custom Vocabulary","modal_custom_desc":"Enter words separated by commas. Hyphenate syllables (e.g., wa-ter, kan-ga-roo, el-e-phant):","btn_save_words":"Save & Apply","btn_close":"Close","footer_copy":"© Ұстаз Лаб — Educational Web Application 'Syllable Builder'","footer_catalog":"Apps Catalog","footer_home":"Home"}};
+    const DICTIONARIES = {"ru":[{"word":"мама","syllables":["ма","ма"],"topic":"family","hint":"👩 Родная мама"},{"word":"папа","syllables":["па","па"],"topic":"family","hint":"👨 Любимый папа"},{"word":"рыба","syllables":["ры","ба"],"topic":"animals","hint":"🐟 Плавает в воде"},{"word":"лиса","syllables":["ли","са"],"topic":"animals","hint":"🦊 Рыжая плутовка"},{"word":"заяц","syllables":["за","яц"],"topic":"animals","hint":"🐰 Длинные уши"},{"word":"парта","syllables":["пар","та"],"topic":"school","hint":"🪑 Школьный стол"},{"word":"книга","syllables":["кни","га"],"topic":"school","hint":"📖 Источник знаний"},{"word":"ручка","syllables":["руч","ка"],"topic":"school","hint":"🖊️ Пишет в тетради"},{"word":"пенал","syllables":["пе","нал"],"topic":"school","hint":"✏️ Домик для карандашей"},{"word":"школа","syllables":["шко","ла"],"topic":"school","hint":"🏫 Место учебы"},{"word":"солнце","syllables":["солн","це"],"topic":"nature","hint":"☀️ Светит на небе"},{"word":"река","syllables":["ре","ка"],"topic":"nature","hint":"🌊 Течет вдаль"},{"word":"ветер","syllables":["ве","тер"],"topic":"nature","hint":"💨 Дует в кронах деревьев"},{"word":"каша","syllables":["ка","ша"],"topic":"food","hint":"🥣 Полезный завтрак"},{"word":"груша","syllables":["гру","ша"],"topic":"food","hint":"🍐 Сладкий фрукт"},{"word":"банан","syllables":["ба","нан"],"topic":"food","hint":"🍌 Жёлтый и сладкий"},{"word":"собака","syllables":["со","ба","ка"],"topic":"animals","hint":"🐶 Верный друг человека"},{"word":"корова","syllables":["ко","ро","ва"],"topic":"animals","hint":"🐄 Дает полезное молоко"},{"word":"медведь","syllables":["мед","ведь"],"topic":"animals","hint":"🐻 Хозяин леса"},{"word":"воробей","syllables":["во","ро","бей"],"topic":"animals","hint":"🐦 Маленькая шустрая птичка"},{"word":"учитель","syllables":["у","чи","тель"],"topic":"school","hint":"🧑‍🏫 Учит детей в школе"},{"word":"ромашка","syllables":["ро","маш","ка"],"topic":"nature","hint":"🌼 Цветок с белыми лепестками"},{"word":"яблоко","syllables":["яб","ло","ко"],"topic":"food","hint":"🍎 Сочный плод на яблоне"},{"word":"молоко","syllables":["мо","ло","ко"],"topic":"food","hint":"🥛 Белый полезный напиток"},{"word":"малина","syllables":["ма","ли","на"],"topic":"food","hint":"🫐 Сладкая лесная ягода"},{"word":"береза","syllables":["бе","ре","за"],"topic":"nature","hint":"🌳 Белоствольное дерево"},{"word":"бабушка","syllables":["ба","буш","ка"],"topic":"family","hint":"👵 Печет вкусные пирожки"},{"word":"дедушка","syllables":["де","душ","ка"],"topic":"family","hint":"👴 Мудрый и добрый"},{"word":"черепаха","syllables":["че","ре","па","ха"],"topic":"animals","hint":"🐢 Носит панцирь на спине"},{"word":"земляника","syllables":["зем","ля","ни","ка"],"topic":"food","hint":"🍓 Ароматная лесная ягода"},{"word":"буратино","syllables":["бу","ра","ти","но"],"topic":"school","hint":"🪵 Сказочный деревянный мальчик"},{"word":"велосипед","syllables":["ве","ло","си","пед"],"topic":"family","hint":"🚲 Двухколесный транспорт"}],"kz":[{"word":"ана","syllables":["а","на"],"topic":"family","hint":"👩 Аяулы ана"},{"word":"әке","syllables":["ә","ке"],"topic":"family","hint":"👨 Ардақты әке"},{"word":"ата","syllables":["а","та"],"topic":"family","hint":"👴 Ақсақал ата"},{"word":"әже","syllables":["ә","же"],"topic":"family","hint":"👵 Мейірімді әже"},{"word":"бала","syllables":["ба","ла"],"topic":"family","hint":"🧒 Кішкентай бала"},{"word":"кітап","syllables":["кі","тап"],"topic":"school","hint":"📖 Білім қайнары"},{"word":"қалам","syllables":["қа","лам"],"topic":"school","hint":"🖊️ Жазу құралы"},{"word":"парта","syllables":["пар","та"],"topic":"school","hint":"🪑 Оқушы үстелі"},{"word":"сынып","syllables":["сы","нып"],"topic":"school","hint":"🏫 Оқу сыныбы"},{"word":"мектеп","syllables":["мек","теп"],"topic":"school","hint":"🏫 Алтын ұя мектеп"},{"word":"дәптер","syllables":["дәп","тер"],"topic":"school","hint":"📓 Жазу дәптері"},{"word":"жылқы","syllables":["жыл","қы"],"topic":"animals","hint":"🐎 Жүйрік жануар"},{"word":"сиыр","syllables":["си","ыр"],"topic":"animals","hint":"🐄 Сүт беретін мал"},{"word":"қоян","syllables":["қо","ян"],"topic":"animals","hint":"🐰 Қорқақ аң"},{"word":"балық","syllables":["ба","лық"],"topic":"animals","hint":"🐟 Суда жүзеді"},{"word":"түлкі","syllables":["түл","кі"],"topic":"animals","hint":"🦊 Қу аң"},{"word":"орман","syllables":["ор","ман"],"topic":"nature","hint":"🌲 Ағаштар мекені"},{"word":"бұлақ","syllables":["бұ","лақ"],"topic":"nature","hint":"💧 Мөлдір таза су"},{"word":"алма","syllables":["ал","ма"],"topic":"food","hint":"🍎 Тәтті қызыл жеміс"},{"word":"айран","syllables":["ай","ран"],"topic":"food","hint":"🥛 Ұлттық пайдалы сусын"},{"word":"оқушы","syllables":["о","қу","шы"],"topic":"school","hint":"🎒 Сабақ оқитын бала"},{"word":"қоңырау","syllables":["қо","ңы","рау"],"topic":"school","hint":"🔔 Үзіліске шақырады"},{"word":"бауырсақ","syllables":["бау","ыр","сақ"],"topic":"food","hint":"🥖 Дәмді ұлттық тағам"},{"word":"шаңырақ","syllables":["ша","ңы","рақ"],"topic":"family","hint":"⛺ Киіз үйдің төбесі"},{"word":"қарлығаш","syllables":["қар","лы","ғаш"],"topic":"animals","hint":"🕊️ Киелі құс"},{"word":"көбелек","syllables":["кө","бе","лек"],"topic":"nature","hint":"🦋 Әдемі қанатты жәндік"},{"word":"айдаһар","syllables":["ай","да","һар"],"topic":"nature","hint":"🐉 Ертегі кейіпкері"},{"word":"балабақша","syllables":["ба","ла","бақ","ша"],"topic":"school","hint":"🧸 Бүлдіршіндер мекені"},{"word":"құлыншағым","syllables":["құ","лын","ша","ғым"],"topic":"family","hint":"🐴 Еркелету сөзі"}],"en":[{"word":"tiger","syllables":["ti","ger"],"topic":"animals","hint":"🐅 Big wild cat"},{"word":"rabbit","syllables":["rab","bit"],"topic":"animals","hint":"🐰 Cute animal with long ears"},{"word":"pencil","syllables":["pen","cil"],"topic":"school","hint":"✏️ Used for writing"},{"word":"teacher","syllables":["teach","er"],"topic":"school","hint":"🧑‍🏫 Guides students"},{"word":"apple","syllables":["ap","ple"],"topic":"food","hint":"🍎 Sweet crisp fruit"},{"word":"banana","syllables":["ba","nan","a"],"topic":"food","hint":"🍌 Yellow fruit"},{"word":"elephant","syllables":["el","e","phant"],"topic":"animals","hint":"🐘 Huge gentle giant"},{"word":"computer","syllables":["com","pu","ter"],"topic":"school","hint":"💻 Smart electronic device"},{"word":"watermelon","syllables":["wa","ter","mel","on"],"topic":"food","hint":"🍉 Refreshing summer berry"}]};
+    window.DICTIONARIES = DICTIONARIES;
+
+    // Экспортируемый модуль слогового процессора
+    const SyllableProcessor = (() => {
+      'use strict';
+
+      // Парсинг пользовательских слов вида "ма-ма, ка-ран-даш"
+      function parseCustomWords(input) {
+        if (!input) return [];
+        const raw = input.split(/[,\n;]+/);
+        const results = [];
+
+        raw.forEach(entry => {
+          const clean = entry.trim();
+          if (!clean) return;
+          const parts = clean.split('-').map(s => s.trim().toLowerCase()).filter(Boolean);
+          if (parts.length >= 2) {
+            results.push({
+              word: parts.join(''),
+              syllables: parts,
+              topic: 'custom',
+              hint: parts.join('-')
+            });
+          }
+        });
+        return results;
+      }
+
+      // Генерация дистракторов (неправильных вариантов слогов)
+      function getDistractorSyllables(allWords, count, excludeSyllables) {
+        const pool = new Set();
+        allWords.forEach(w => {
+          w.syllables.forEach(s => {
+            if (!excludeSyllables.includes(s.toLowerCase())) {
+              pool.add(s.toLowerCase());
+            }
+          });
+        });
+
+        const arr = Array.from(pool);
+        const shuffled = [...arr].sort(() => Math.random() - 0.5);
+        return shuffled.slice(0, count);
+      }
+
+      // Генерация неправильных вариантов деления слова на слоги
+      function getDistractorSplits(wordObj) {
+        const letters = wordObj.word;
+        const correctSplit = wordObj.syllables.join('-');
+        const candidates = new Set();
+
+        // 1. Сдвиг границы
+        if (letters.length >= 4) {
+          const p1 = letters.slice(0, 1) + '-' + letters.slice(1);
+          if (p1 !== correctSplit) candidates.add(p1);
+
+          const mid = Math.floor(letters.length / 2);
+          const p2 = letters.slice(0, mid) + '-' + letters.slice(mid);
+          if (p2 !== correctSplit) candidates.add(p2);
+
+          const p3 = letters.slice(0, 2) + '-' + letters.slice(2, -1) + '-' + letters.slice(-1);
+          if (p3 !== correctSplit) candidates.add(p3);
+        }
+
+        while (candidates.size < 2) {
+          candidates.add(letters.slice(0, -2) + '-' + letters.slice(-2));
+        }
+
+        const res = Array.from(candidates).filter(c => c !== correctSplit).slice(0, 2);
+        return res;
+      }
+
+      return {
+        parseCustomWords,
+        getDistractorSyllables,
+        getDistractorSplits
+      };
+    })();
+
+    window.SyllableProcessor = SyllableProcessor;
+
+    // Главный UI-контроллер
+    (() => {
+      'use strict';
+
+      let currentLang = 'ru';
+      let currentTab = 'build'; // 'build' | 'split' | 'missing' | 'count'
+      let customDictionary = [];
+      let currentWordObj = null;
+      let assembledSyllables = [];
+      let scoreCount = 0;
+      let streakCount = 0;
+
+      // Синтезатор звуков
+      const SoundFX = {
+        ctx: null,
+        enabled: true,
+        init() {
+          if (!this.ctx && typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext)) {
+            try {
+              this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+            } catch (e) {}
+          }
+        },
+        playTone(freq, duration, type = 'sine', gainVal = 0.1) {
+          if (!this.enabled) return;
+          this.init();
+          if (!this.ctx) return;
+          try {
+            if (this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+            }
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+            gain.gain.setValueAtTime(gainVal, this.ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start();
+            osc.stop(this.ctx.currentTime + duration);
+          } catch (e) {}
+        },
+        correct() {
+          this.playTone(523.25, 0.1, 'triangle', 0.12);
+          setTimeout(() => this.playTone(659.25, 0.15, 'triangle', 0.12), 100);
+          setTimeout(() => this.playTone(783.99, 0.25, 'triangle', 0.15), 200);
+        },
+        wrong() {
+          this.playTone(330, 0.12, 'sawtooth', 0.08);
+          setTimeout(() => this.playTone(293.66, 0.2, 'sawtooth', 0.08), 120);
+        },
+        click() {
+          this.playTone(800, 0.04, 'sine', 0.05);
+        }
+      };
+
+      // Браузерное озвучивание слова (Web Speech API)
+      function speakWord(text) {
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.rate = 0.85; // Чуть медленнее для первоклассников
+          if (currentLang === 'kz') utterance.lang = 'kk-KZ';
+          else if (currentLang === 'en') utterance.lang = 'en-US';
+          else utterance.lang = 'ru-RU';
+          window.speechSynthesis.speak(utterance);
+        } catch (e) {}
+      }
+
+      // Получение фильтрованного пула слов
+      function getFilteredWords() {
+        const topic = document.getElementById('selectTopic').value;
+        const sylCount = document.getElementById('selectSyllableCount').value;
+
+        let basePool = DICTIONARIES[currentLang] || DICTIONARIES['ru'];
+        if (topic === 'custom') {
+          basePool = customDictionary.length > 0 ? customDictionary : basePool;
+        } else if (topic !== 'all') {
+          basePool = basePool.filter(w => w.topic === topic);
+        }
+
+        if (sylCount !== 'all') {
+          const req = parseInt(sylCount, 10);
+          basePool = basePool.filter(w => w.syllables.length === req);
+        }
+
+        if (!basePool || basePool.length === 0) {
+          basePool = DICTIONARIES[currentLang] || DICTIONARIES['ru'];
+        }
+        return basePool;
+      }
+
+      // Выбор случайного нового слова
+      function pickRandomWord() {
+        const pool = getFilteredWords();
+        let next = pool[Math.floor(Math.random() * pool.length)];
+        let tries = 0;
+        while (currentWordObj && next.word === currentWordObj.word && pool.length > 1 && tries < 10) {
+          next = pool[Math.floor(Math.random() * pool.length)];
+          tries++;
+        }
+        currentWordObj = next;
+        renderActiveGame();
+      }
+
+      // Отрисовка активного режима
+      function renderActiveGame() {
+        if (!currentWordObj) return;
+
+        hideFeedback();
+        document.getElementById('wordHintText').textContent = currentWordObj.hint || currentWordObj.word;
+
+        const assemblyLine = document.getElementById('assemblyLine');
+        const syllablesPool = document.getElementById('syllablesPool');
+        const choiceCardsGrid = document.getElementById('choiceCardsGrid');
+        const taskInstructionText = document.getElementById('taskInstructionText');
+
+        assemblyLine.innerHTML = '';
+        syllablesPool.innerHTML = '';
+        choiceCardsGrid.innerHTML = '';
+
+        if (currentTab === 'build') {
+          // РЕЖИМ 1: СОБЕРИ СЛОВО
+          assemblyLine.style.display = 'flex';
+          syllablesPool.style.display = 'flex';
+          choiceCardsGrid.style.display = 'none';
+          taskInstructionText.textContent = I18N[currentLang].prompt_build;
+
+          assembledSyllables = [];
+          const targetCount = currentWordObj.syllables.length;
+
+          // Создаем пустые слоты
+          for (let i = 0; i < targetCount; i++) {
+            const slot = document.createElement('div');
+            slot.className = 'assembly-slot empty';
+            slot.id = 'slot_' + i;
+            slot.textContent = '___';
+            // Клик на слот сбрасывает последнюю букву
+            slot.addEventListener('click', () => {
+              if (assembledSyllables.length > 0) {
+                resetLastSyllable();
+              }
+            });
+            assemblyLine.appendChild(slot);
+          }
+
+          // Перемешиваем слоги слова
+          const shuffledSyllables = [...currentWordObj.syllables]
+            .map((s, idx) => ({ text: s, origIdx: idx }))
+            .sort(() => Math.random() - 0.5);
+
+          shuffledSyllables.forEach((item, poolIdx) => {
+            const tile = document.createElement('div');
+            tile.className = 'syllable-tile';
+            tile.id = 'poolTile_' + poolIdx;
+            tile.textContent = item.text.toUpperCase();
+            tile.addEventListener('click', () => {
+              handleSyllableTileClick(item.text, poolIdx);
+            });
+            syllablesPool.appendChild(tile);
+          });
+
+        } else if (currentTab === 'split') {
+          // РЕЖИМ 2: РАЗДЕЛИ НА СЛОГИ
+          assemblyLine.style.display = 'none';
+          syllablesPool.style.display = 'none';
+          choiceCardsGrid.style.display = 'grid';
+          taskInstructionText.textContent = I18N[currentLang].prompt_split + ' ' + currentWordObj.word.toUpperCase();
+
+          const correctOption = currentWordObj.syllables.join(' · ').toUpperCase();
+          const distractors = SyllableProcessor.getDistractorSplits(currentWordObj).map(d => d.replace(/-/g, ' · ').toUpperCase());
+          const allOptions = [correctOption, ...distractors].sort(() => Math.random() - 0.5);
+
+          allOptions.forEach(opt => {
+            const card = document.createElement('button');
+            card.className = 'choice-card-btn';
+            card.textContent = opt;
+            card.addEventListener('click', () => {
+              if (opt === correctOption) {
+                card.classList.add('correct');
+                handleSuccess();
+              } else {
+                card.classList.add('wrong');
+                handleFailure();
+              }
+            });
+            choiceCardsGrid.appendChild(card);
+          });
+
+        } else if (currentTab === 'missing') {
+          // РЕЖИМ 3: ПРОПУЩЕННЫЙ СЛОГ
+          assemblyLine.style.display = 'flex';
+          syllablesPool.style.display = 'none';
+          choiceCardsGrid.style.display = 'grid';
+          taskInstructionText.textContent = I18N[currentLang].prompt_missing;
+
+          const missingIdx = Math.floor(Math.random() * currentWordObj.syllables.length);
+          const correctSyllable = currentWordObj.syllables[missingIdx];
+
+          currentWordObj.syllables.forEach((s, idx) => {
+            const slot = document.createElement('div');
+            if (idx === missingIdx) {
+              slot.className = 'assembly-slot empty';
+              slot.textContent = '?';
+            } else {
+              slot.className = 'assembly-slot';
+              slot.textContent = s.toUpperCase();
+            }
+            assemblyLine.appendChild(slot);
+          });
+
+          // Генерируем 3 варианта ответа
+          const poolWords = getFilteredWords();
+          const distractors = SyllableProcessor.getDistractorSyllables(poolWords, 2, [correctSyllable]);
+          const options = [correctSyllable, ...distractors].sort(() => Math.random() - 0.5);
+
+          options.forEach(opt => {
+            const card = document.createElement('button');
+            card.className = 'choice-card-btn';
+            card.textContent = opt.toUpperCase();
+            card.addEventListener('click', () => {
+              if (opt.toLowerCase() === correctSyllable.toLowerCase()) {
+                card.classList.add('correct');
+                const qSlot = assemblyLine.querySelector('.assembly-slot.empty');
+                if (qSlot) {
+                  qSlot.className = 'assembly-slot correct';
+                  qSlot.textContent = opt.toUpperCase();
+                }
+                handleSuccess();
+              } else {
+                card.classList.add('wrong');
+                handleFailure();
+              }
+            });
+            choiceCardsGrid.appendChild(card);
+          });
+
+        } else if (currentTab === 'count') {
+          // РЕЖИМ 4: СКОЛЬКО СЛОГОВ?
+          assemblyLine.style.display = 'flex';
+          syllablesPool.style.display = 'none';
+          choiceCardsGrid.style.display = 'grid';
+          taskInstructionText.textContent = I18N[currentLang].prompt_count;
+
+          const wholeWordSlot = document.createElement('div');
+          wholeWordSlot.className = 'assembly-slot';
+          wholeWordSlot.style.minWidth = '220px';
+          wholeWordSlot.textContent = currentWordObj.word.toUpperCase();
+          assemblyLine.appendChild(wholeWordSlot);
+
+          const correctCount = currentWordObj.syllables.length;
+          const options = [1, 2, 3, 4];
+
+          options.forEach(opt => {
+            const card = document.createElement('button');
+            card.className = 'choice-card-btn';
+            card.textContent = opt + ' ' + (currentLang === 'kz' ? 'буын' : (currentLang === 'en' ? 'syllables' : 'слога'));
+            card.addEventListener('click', () => {
+              if (opt === correctCount) {
+                card.classList.add('correct');
+                handleSuccess();
+              } else {
+                card.classList.add('wrong');
+                handleFailure();
+              }
+            });
+            choiceCardsGrid.appendChild(card);
+          });
+        }
+      }
+
+      // Клик по плитке слога в режиме "Собери слово"
+      function handleSyllableTileClick(syllableText, poolIdx) {
+        const targetCount = currentWordObj.syllables.length;
+        if (assembledSyllables.length >= targetCount) return;
+
+        SoundFX.click();
+        const currentSlotIdx = assembledSyllables.length;
+        const slot = document.getElementById('slot_' + currentSlotIdx);
+        const tile = document.getElementById('poolTile_' + poolIdx);
+
+        if (slot) {
+          slot.className = 'assembly-slot';
+          slot.textContent = syllableText.toUpperCase();
+        }
+
+        if (tile) {
+          tile.classList.add('used');
+        }
+
+        assembledSyllables.push({ text: syllableText, poolIdx });
+
+        // Если собраны все слоты - проверяем слово
+        if (assembledSyllables.length === targetCount) {
+          checkAssembledWord();
+        }
+      }
+
+      // Отмена последнего выбранного слога
+      function resetLastSyllable() {
+        if (assembledSyllables.length === 0) return;
+        const last = assembledSyllables.pop();
+        const slotIdx = assembledSyllables.length;
+        const slot = document.getElementById('slot_' + slotIdx);
+        const tile = document.getElementById('poolTile_' + last.poolIdx);
+
+        if (slot) {
+          slot.className = 'assembly-slot empty';
+          slot.textContent = '___';
+        }
+        if (tile) {
+          tile.classList.remove('used');
+        }
+        hideFeedback();
+      }
+
+      // Проверка собранного слова
+      function checkAssembledWord() {
+        const userWord = assembledSyllables.map(s => s.text).join('').toLowerCase();
+        const correctWord = currentWordObj.syllables.join('').toLowerCase();
+
+        if (userWord === correctWord) {
+          document.querySelectorAll('.assembly-slot').forEach(s => s.classList.add('correct'));
+          handleSuccess();
+        } else {
+          document.querySelectorAll('.assembly-slot').forEach(s => s.classList.add('wrong'));
+          handleFailure();
+          setTimeout(() => {
+            // Сброс неправильной попытки
+            while (assembledSyllables.length > 0) {
+              resetLastSyllable();
+            }
+          }, 800);
+        }
+      }
+
+      function handleSuccess() {
+        scoreCount++;
+        streakCount++;
+        document.getElementById('valScore').textContent = scoreCount;
+        document.getElementById('valStreak').textContent = streakCount;
+        showFeedback('success', I18N[currentLang].feedback_correct);
+        SoundFX.correct();
+        speakWord(currentWordObj.word);
+
+        setTimeout(() => {
+          pickRandomWord();
+        }, 1300);
+      }
+
+      function handleFailure() {
+        streakCount = 0;
+        document.getElementById('valStreak').textContent = streakCount;
+        showFeedback('error', I18N[currentLang].feedback_wrong);
+        SoundFX.wrong();
+      }
+
+      function showFeedback(type, text) {
+        const banner = document.getElementById('feedbackBanner');
+        banner.className = 'feedback-banner ' + type;
+        banner.innerHTML = (type === 'success' ? '<i class="fa fa-circle-check"></i> ' : '<i class="fa fa-triangle-exclamation"></i> ') + text;
+      }
+
+      function hideFeedback() {
+        const banner = document.getElementById('feedbackBanner');
+        banner.className = 'feedback-banner';
+        banner.style.display = 'none';
+      }
+
+      // Переключение вкладок
+      function switchTab(tab) {
+        currentTab = tab;
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+        });
+        renderActiveGame();
+      }
+
+      document.querySelectorAll('.mode-btn[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      // Переключение языка
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[lang] && I18N[lang][key]) {
+            el.textContent = I18N[lang][key];
+          }
+        });
+
+        pickRandomWord();
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      // Модальное окно пользовательских слов учителя
+      const modal = document.getElementById('customWordsModal');
+      document.getElementById('btnOpenCustomModal').addEventListener('click', () => {
+        modal.style.display = 'flex';
+      });
+
+      document.getElementById('btnCloseCustomModal').addEventListener('click', () => {
+        modal.style.display = 'none';
+      });
+
+      document.getElementById('btnSaveCustomWords').addEventListener('click', () => {
+        const val = document.getElementById('customWordsTextarea').value;
+        const parsed = SyllableProcessor.parseCustomWords(val);
+        if (parsed.length > 0) {
+          customDictionary = parsed;
+          document.getElementById('selectTopic').value = 'custom';
+          modal.style.display = 'none';
+          pickRandomWord();
+          alert('Сохранено ' + parsed.length + ' слов в пользовательский словарь!');
+        } else {
+          alert('Пожалуйста, введите слова через дефис (например: ма-ма, ка-ран-даш)');
+        }
+      });
+
+      // Кнопки тулбара
+      document.getElementById('btnNextWord').addEventListener('click', pickRandomWord);
+      document.getElementById('btnSpeakWord').addEventListener('click', () => {
+        if (currentWordObj) speakWord(currentWordObj.word);
+      });
+
+      // Переключатель звука
+      document.getElementById('btnSoundToggle').addEventListener('click', () => {
+        SoundFX.enabled = !SoundFX.enabled;
+        const icon = document.getElementById('soundIcon');
+        icon.className = SoundFX.enabled ? 'fa fa-volume-high' : 'fa fa-volume-xmark';
+      });
+
+      // Фильтры
+      document.getElementById('selectTopic').addEventListener('change', pickRandomWord);
+      document.getElementById('selectSyllableCount').addEventListener('change', pickRandomWord);
+
+      // Полный экран
+      document.getElementById('btnFullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // Старт
+      pickRandomWord();
+
+    })();
+  </script>
+</body>
+</html>

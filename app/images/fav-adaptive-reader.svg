@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="luGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C00AE" />
+      <stop offset="62%" stop-color="#6300CA" />
+      <stop offset="100%" stop-color="#1300F6" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#luGrad)" />
+  <g fill="#ffffff" filter="url(#shadow)">
+    <!-- Eye outline -->
+    <path d="M12 32c5-8 12-12 20-12s15 4 20 12c-5 8-12 12-20 12s-15-4-20-12z" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="32" cy="32" r="6" fill="#FBBF24"/>
+    <circle cx="34" cy="30" r="2" fill="#ffffff"/>
+    <!-- Typography "Aa" indicator in bottom right -->
+    <rect x="36" y="38" width="18" height="14" rx="3" fill="#EA580C"/>
+    <text x="45" y="49" font-family="'Inter', sans-serif" font-weight="900" font-size="10" fill="#ffffff" text-anchor="middle">Aa</text>
+  </g>
+</svg>

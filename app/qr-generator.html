@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор QR-кодов для уроков и школы онлайн | Ұстаз Лаб</title>
+  <meta name="description" content="Бесплатный автономный генератор QR-кодов для учителей: ссылки, текст, Wi-Fi, vCard контакты, email и SMS. Настройка цвета, скачивание PNG и векторов SVG без регистрации.">
+  <meta name="keywords" content="генератор qr кодов онлайн, qr код для урока, сделать qr код для школы, генератор qr wifi, qr код на интерактивную доску, скачать qr код svg png">
+  <link rel="canonical" href="https://ustazlab.kz/app/qr-generator.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Генератор QR-кодов для уроков и школы онлайн | Ұстаз Лаб">
+  <meta property="og:description" content="Бесплатный генератор QR-кодов для учителей: ссылки, текст, Wi-Fi, контакты, файлы PNG и SVG без регистрации.">
+  <meta property="og:url" content="https://ustazlab.kz/app/qr-generator.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_qr-generator.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Генератор QR-кодов для уроков онлайн | Ұстаз Лаб">
+  <meta name="twitter:description" content="Быстрое создание QR-кодов для ссылок, заданий, текстов и Wi-Fi прямо в браузере!">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_qr-generator.jpg">
+
+  <!-- Schema.org WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Генератор QR-кодов для урока",
+    "url": "https://ustazlab.kz/app/qr-generator.html",
+    "description": "Бесплатный интерактивный веб-сервис генерации QR-кодов для учителей: ссылки, учебные материалы, Wi-Fi и карточки контактов.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KZT"
+    },
+    "creator": {
+      "@type": "EducationalOrganization",
+      "name": "Ұстаз Лаб",
+      "url": "https://ustazlab.kz/"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-qr-generator.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-btn: linear-gradient(44.2deg, #9C00AE 0%, #5800D4 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #870097 0%, #4d00b0 62%, #0e00be 100%);
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --color-text: #0f172a;
+      --color-muted: #64748b;
+      --color-bg: #f8fafc;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px rgba(99, 0, 202, 0.08);
+      --shadow-preview: 0 12px 30px rgba(15, 23, 42, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    main { flex: 1; }
+
+    /* Верхняя панель */
+    .app-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .app-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(156, 0, 174, 0.08);
+      color: var(--brand-purple);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .app-title-gradient {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* Карточки интерфейса */
+    .qr-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      margin-bottom: 24px;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .qr-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .qr-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .qr-card-title i {
+      color: var(--brand-purple);
+    }
+
+    /* Вкладки типов QR-кодов */
+    .qr-type-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 6px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .qr-type-btn {
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .qr-type-btn:hover {
+      color: #0f172a;
+    }
+
+    .qr-type-btn.active {
+      background: #ffffff;
+      color: var(--brand-purple);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+    }
+
+    /* Формы ввода */
+    .form-label {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .form-control, .form-select {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.12);
+      outline: none;
+    }
+
+    /* Пресеты цветов */
+    .color-presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .color-preset-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .color-preset-pill:hover {
+      border-color: var(--brand-purple);
+      transform: translateY(-1px);
+    }
+
+    .color-preset-pill.active {
+      border-color: var(--brand-purple);
+      background: rgba(99, 0, 202, 0.05);
+      color: var(--brand-purple);
+    }
+
+    .preset-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.15);
+    }
+
+    /* Предупреждение о контрасте */
+    .contrast-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-top: 8px;
+    }
+
+    .contrast-badge.good {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .contrast-badge.warning {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    /* Правая панель: Предпросмотр */
+    .preview-sticky-wrap {
+      position: sticky;
+      top: 20px;
+    }
+
+    .qr-preview-box {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-preview);
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 380px;
+    }
+
+    .qr-canvas-holder {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      border: 1px solid #f1f5f9;
+      max-width: 100%;
+    }
+
+    #qrCanvas {
+      max-width: 100%;
+      height: auto !important;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .qr-status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #059669;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-top: 14px;
+    }
+
+    .qr-status-indicator.error {
+      color: #dc2626;
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    /* Кнопки действий */
+    .btn-brand-generate {
+      background: var(--brand-gradient-btn);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(99, 0, 202, 0.25);
+      transition: all 0.2s ease;
+      width: 100%;
+    }
+
+    .btn-brand-generate:hover {
+      background: var(--brand-gradient-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .download-buttons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-action-outline {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-action-outline:hover {
+      background: #f8fafc;
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+    }
+
+    /* Образовательные подсказки */
+    .edu-tip-card {
+      background: #faf5ff;
+      border: 1px solid #f3e8ff;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 24px;
+    }
+
+    .edu-tip-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--brand-purple);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .edu-tip-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+
+    .edu-tip-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .edu-tip-list li i {
+      color: var(--brand-purple);
+      margin-top: 3px;
+    }
+
+    /* Всплывающий тост */
+    .custom-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 9999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .custom-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Печать (@media print) */
+    .print-only-sheet { display: none; }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .app-header,
+      .qr-card,
+      .btn,
+      .download-buttons-grid,
+      .edu-tip-card,
+      .qr-status-indicator {
+        display: none !important;
+      }
+
+      .print-only-sheet {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        min-height: 80vh !important;
+        padding: 40px !important;
+      }
+
+      .print-only-sheet h2 {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+      }
+
+      .print-only-sheet p {
+        font-size: 1rem;
+        color: #475569;
+        margin-bottom: 24px;
+        max-width: 500px;
+      }
+
+      .print-only-sheet img {
+        width: 320px;
+        height: 320px;
+        border: 2px solid #000000;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+
+      .print-only-sheet .print-url-info {
+        font-family: monospace;
+        font-size: 0.95rem;
+        background: #f1f5f9;
+        padding: 8px 16px;
+        border-radius: 6px;
+        word-break: break-all;
+        max-width: 500px;
+      }
+    }
+
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container,
+      .app-footer > div {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ВЕРХНЯЯ ШАПКА -->
+  <header class="app-header">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <a href="/for-teachers/app" class="text-decoration-none">
+          <span class="app-brand-badge">
+            <i class="fas fa-graduation-cap"></i> Ұстаз Лаб
+          </span>
+        </a>
+        <div>
+          <h1 class="h5 m-0 fw-bold">
+            <span class="app-title-gradient">Генератор QR-кодов</span>
+          </h1>
+          <div class="small text-muted d-none d-sm-block">Создавайте QR-коды для уроков, заданий, ссылок и Wi-Fi</div>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <a href="/for-teachers/app" class="btn btn-sm btn-outline-secondary">
+          <i class="fas fa-arrow-left"></i> В каталог
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="container py-4">
+    <div class="row g-4">
+      
+      <!-- ЛЕВАЯ КОЛОНКА: ВВОД ДАННЫХ И НАСТРОЙКИ -->
+      <div class="col-lg-7">
+        
+        <!-- КАРТОЧКА 1: ТИП И СОДЕРЖИМОЕ -->
+        <div class="qr-card">
+          <div class="qr-card-title">
+            <i class="fas fa-qrcode"></i> Выберите тип данных
+          </div>
+
+          <!-- Вкладки типов -->
+          <div class="qr-type-tabs" role="tablist">
+            <button type="button" class="qr-type-btn active" data-type="url" onclick="switchQrType('url')">
+              <i class="fas fa-link"></i> Ссылка
+            </button>
+            <button type="button" class="qr-type-btn" data-type="text" onclick="switchQrType('text')">
+              <i class="fas fa-align-left"></i> Текст
+            </button>
+            <button type="button" class="qr-type-btn" data-type="wifi" onclick="switchQrType('wifi')">
+              <i class="fas fa-wifi"></i> Wi-Fi
+            </button>
+            <button type="button" class="qr-type-btn" data-type="vcard" onclick="switchQrType('vcard')">
+              <i class="fas fa-address-card"></i> Контакт
+            </button>
+            <button type="button" class="qr-type-btn" data-type="email" onclick="switchQrType('email')">
+              <i class="fas fa-envelope"></i> Email
+            </button>
+            <button type="button" class="qr-type-btn" data-type="phone" onclick="switchQrType('phone')">
+              <i class="fas fa-phone"></i> Телефон
+            </button>
+            <button type="button" class="qr-type-btn" data-type="sms" onclick="switchQrType('sms')">
+              <i class="fas fa-comment-dots"></i> SMS
+            </button>
+          </div>
+
+          <!-- ФОРМЫ ДЛЯ КАЖДОГО ТИПА -->
+          
+          <!-- 1. Ссылка (URL) -->
+          <div class="qr-type-form" id="formUrl">
+            <div class="mb-3">
+              <label for="inputUrl" class="form-label">Ссылка на сайт, онлайн-тест или видео:</label>
+              <input type="url" class="form-control" id="inputUrl" placeholder="https://ustazlab.kz/for-teachers/app" value="https://ustazlab.kz/for-teachers/app" oninput="onDataChanged()">
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+              <span class="small text-muted align-self-center">Примеры:</span>
+              <button type="button" class="btn btn-sm btn-light border py-0 px-2 small" onclick="setUrlExample('https://ustazlab.kz')">ustazlab.kz</button>
+              <button type="button" class="btn btn-sm btn-light border py-0 px-2 small" onclick="setUrlExample('https://forms.google.com')">Google Forms</button>
+              <button type="button" class="btn btn-sm btn-light border py-0 px-2 small" onclick="setUrlExample('https://youtube.com')">YouTube</button>
+            </div>
+          </div>
+
+          <!-- 2. Текст -->
+          <div class="qr-type-form" id="formText" style="display: none;">
+            <div class="mb-2">
+              <label for="inputText" class="form-label">Текст задания, цитата или пояснение:</label>
+              <textarea class="form-control" id="inputText" rows="4" placeholder="Введите любой текст на русском, казахском или английском языке..." oninput="onDataChanged()"></textarea>
+            </div>
+            <div class="d-flex justify-content-between small text-muted">
+              <span id="textCharCounter">Символов: 0</span>
+              <span id="textLengthWarning" class="text-warning fw-semibold" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i> Длинный текст увеличивает плотность QR-кода
+              </span>
+            </div>
+          </div>
+
+          <!-- 3. Wi-Fi -->
+          <div class="qr-type-form" id="formWifi" style="display: none;">
+            <div class="mb-3">
+              <label for="wifiSsid" class="form-label">Название сети (SSID):</label>
+              <input type="text" class="form-control" id="wifiSsid" placeholder="School_Class_101" oninput="onDataChanged()">
+            </div>
+            <div class="mb-3">
+              <label for="wifiPassword" class="form-label">Пароль:</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="wifiPassword" placeholder="Пароль сети" oninput="onDataChanged()">
+                <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('wifiPassword')">
+                  <i class="fas fa-eye" id="wifiPasswordEye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <label for="wifiEncryption" class="form-label">Тип защиты:</label>
+                <select class="form-select" id="wifiEncryption" onchange="onDataChanged()">
+                  <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">Без пароля (Открытая)</option>
+                </select>
+              </div>
+              <div class="col-sm-6 d-flex align-items-end">
+                <div class="form-check pb-2">
+                  <input class="form-check-input" type="checkbox" id="wifiHidden" onchange="onDataChanged()">
+                  <label class="form-check-label small fw-semibold" for="wifiHidden">
+                    Скрытая сеть
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Контакт (vCard) -->
+          <div class="qr-type-form" id="formVcard" style="display: none;">
+            <div class="row g-2 mb-2">
+              <div class="col-sm-6">
+                <label for="vcardFirstName" class="form-label">Имя:</label>
+                <input type="text" class="form-control" id="vcardFirstName" placeholder="Алексей" oninput="onDataChanged()">
+              </div>
+              <div class="col-sm-6">
+                <label for="vcardLastName" class="form-label">Фамилия:</label>
+                <input type="text" class="form-control" id="vcardLastName" placeholder="Смирнов" oninput="onDataChanged()">
+              </div>
+            </div>
+            <div class="mb-2">
+              <label for="vcardOrg" class="form-label">Школа / Организация:</label>
+              <input type="text" class="form-control" id="vcardOrg" placeholder="Школа-лицей Ұстаз Лаб" oninput="onDataChanged()">
+            </div>
+            <div class="row g-2 mb-2">
+              <div class="col-sm-6">
+                <label for="vcardPhone" class="form-label">Телефон:</label>
+                <input type="tel" class="form-control" id="vcardPhone" placeholder="+7 701 123 45 67" oninput="onDataChanged()">
+              </div>
+              <div class="col-sm-6">
+                <label for="vcardEmail" class="form-label">Email:</label>
+                <input type="email" class="form-control" id="vcardEmail" placeholder="teacher@ustazlab.kz" oninput="onDataChanged()">
+              </div>
+            </div>
+            <div class="mb-1">
+              <label for="vcardUrl" class="form-label">Сайт:</label>
+              <input type="url" class="form-control" id="vcardUrl" placeholder="https://ustazlab.kz" oninput="onDataChanged()">
+            </div>
+          </div>
+
+          <!-- 5. Email -->
+          <div class="qr-type-form" id="formEmail" style="display: none;">
+            <div class="mb-2">
+              <label for="emailTo" class="form-label">Кому (Email):</label>
+              <input type="email" class="form-control" id="emailTo" placeholder="teacher@ustazlab.kz" oninput="onDataChanged()">
+            </div>
+            <div class="mb-2">
+              <label for="emailSubject" class="form-label">Тема письма:</label>
+              <input type="text" class="form-control" id="emailSubject" placeholder="Вопрос по домашнему заданию" oninput="onDataChanged()">
+            </div>
+            <div class="mb-1">
+              <label for="emailBody" class="form-label">Текст письма:</label>
+              <textarea class="form-control" id="emailBody" rows="3" placeholder="Здравствуйте, отправляю выполненный проект..." oninput="onDataChanged()"></textarea>
+            </div>
+          </div>
+
+          <!-- 6. Телефон -->
+          <div class="qr-type-form" id="formPhone" style="display: none;">
+            <div class="mb-2">
+              <label for="phoneTel" class="form-label">Номер телефона для вызова:</label>
+              <input type="tel" class="form-control" id="phoneTel" placeholder="+7 701 000 00 00" oninput="onDataChanged()">
+            </div>
+            <div class="small text-muted">При сканировании телефон предложит сразу набрать этот номер.</div>
+          </div>
+
+          <!-- 7. SMS -->
+          <div class="qr-type-form" id="formSms" style="display: none;">
+            <div class="mb-2">
+              <label for="smsPhone" class="form-label">Номер телефона получателя:</label>
+              <input type="tel" class="form-control" id="smsPhone" placeholder="+7 701 000 00 00" oninput="onDataChanged()">
+            </div>
+            <div class="mb-1">
+              <label for="smsMessage" class="form-label">Текст сообщения:</label>
+              <textarea class="form-control" id="smsMessage" rows="3" placeholder="Команда 1 готова к защите проекта" oninput="onDataChanged()"></textarea>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- КАРТОЧКА 2: НАСТРОЙКИ ВНЕШНЕГО ВИДА -->
+        <div class="qr-card">
+          <div class="qr-card-title">
+            <i class="fas fa-palette"></i> Внешний вид и параметры
+          </div>
+
+          <!-- Цветовые пресеты -->
+          <label class="form-label">Готовые цветовые схемы:</label>
+          <div class="color-presets-row">
+            <button type="button" class="color-preset-pill active" onclick="applyColorPreset('#000000', '#ffffff', this)">
+              <span class="preset-swatch" style="background: #000000;"></span> Классический
+            </button>
+            <button type="button" class="color-preset-pill" onclick="applyColorPreset('#6300CA', '#ffffff', this)">
+              <span class="preset-swatch" style="background: #6300CA;"></span> Фиолетовый Ұстаз Лаб
+            </button>
+            <button type="button" class="color-preset-pill" onclick="applyColorPreset('#9C00AE', '#ffffff', this)">
+              <span class="preset-swatch" style="background: #9C00AE;"></span> Маджента Ұстаз Лаб
+            </button>
+            <button type="button" class="color-preset-pill" onclick="applyColorPreset('#1300F6', '#ffffff', this)">
+              <span class="preset-swatch" style="background: #1300F6;"></span> Ультрамарин
+            </button>
+            <button type="button" class="color-preset-pill" onclick="applyColorPreset('#065f46', '#f0fdf4', this)">
+              <span class="preset-swatch" style="background: #065f46;"></span> Изумрудный
+            </button>
+            <button type="button" class="color-preset-pill" onclick="applyColorPreset('#ffffff', '#0f172a', this)">
+              <span class="preset-swatch" style="background: #0f172a;"></span> Тёмный
+            </button>
+          </div>
+
+          <!-- Точные пикеры цветов -->
+          <div class="row g-3 mb-3">
+            <div class="col-sm-6">
+              <label for="colorQr" class="form-label">Цвет модулей (QR):</label>
+              <div class="d-flex align-items-center gap-2">
+                <input type="color" class="form-control form-control-color" id="colorQr" value="#000000" onchange="onColorCustomChanged()">
+                <span class="small font-monospace text-muted" id="colorQrHex">#000000</span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <label for="colorBg" class="form-label">Цвет фона:</label>
+              <div class="d-flex align-items-center gap-2">
+                <input type="color" class="form-control form-control-color" id="colorBg" value="#ffffff" onchange="onColorCustomChanged()">
+                <span class="small font-monospace text-muted" id="colorBgHex">#ffffff</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Контрастный индикатор -->
+          <div id="contrastNotice" class="contrast-badge good mb-3">
+            <i class="fas fa-check-circle"></i> <span id="contrastText">Контраст: 21:1 (Отличный)</span>
+          </div>
+
+          <!-- Параметры генератора (Размер, Коррекция, Поля) -->
+          <div class="row g-3">
+            <div class="col-sm-4">
+              <label for="qrSizeSelect" class="form-label">Размер PNG:</label>
+              <select class="form-select" id="qrSizeSelect" onchange="renderQrCode()">
+                <option value="256">256 × 256 px</option>
+                <option value="384">384 × 384 px</option>
+                <option value="512" selected>512 × 512 px</option>
+                <option value="768">768 × 768 px</option>
+                <option value="1024">1024 × 1024 px</option>
+              </select>
+            </div>
+            <div class="col-sm-4">
+              <label for="qrEcLevel" class="form-label">Коррекция ошибок:</label>
+              <select class="form-select" id="qrEcLevel" onchange="renderQrCode()">
+                <option value="L">L — 7% (простой)</option>
+                <option value="M" selected>M — 15% (стандарт)</option>
+                <option value="Q">Q — 25% (высокая)</option>
+                <option value="H">H — 30% (максимум)</option>
+              </select>
+            </div>
+            <div class="col-sm-4">
+              <label for="qrQuietZone" class="form-label">Свободное поле:</label>
+              <select class="form-select" id="qrQuietZone" onchange="renderQrCode()">
+                <option value="true" selected>Есть отступ (рекомендовано)</option>
+                <option value="false">Без отступа</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ПРАВАЯ КОЛОНКА: ПРЕДПРОСМОТР И ДЕЙСТВИЯ -->
+      <div class="col-lg-5">
+        <div class="preview-sticky-wrap">
+          
+          <div class="qr-preview-box">
+            <div class="qr-canvas-holder">
+              <canvas id="qrCanvas" width="512" height="512"></canvas>
+            </div>
+
+            <div class="qr-status-indicator" id="qrStatusBadge">
+              <i class="fas fa-check-circle"></i> Готов к сканированию
+            </div>
+          </div>
+
+          <!-- Главная кнопка генерации -->
+          <button type="button" class="btn-brand-generate mb-2" onclick="renderQrCode()">
+            <i class="fas fa-sync-alt"></i> Создать QR-код
+          </button>
+
+          <!-- Кнопки скачивания и экспорта -->
+          <div class="download-buttons-grid">
+            <button type="button" class="btn-action-outline" onclick="downloadPng()">
+              <i class="fas fa-file-image text-primary"></i> Скачать PNG
+            </button>
+            <button type="button" class="btn-action-outline" onclick="downloadSvg()">
+              <i class="fas fa-bezier-curve text-success"></i> Скачать SVG
+            </button>
+            <button type="button" class="btn-action-outline" onclick="copyRawData()">
+              <i class="fas fa-copy text-secondary"></i> Скопировать данные
+            </button>
+            <button type="button" class="btn-action-outline" onclick="copyImageToClipboard()">
+              <i class="fas fa-paste text-info"></i> Скопировать фото
+            </button>
+          </div>
+
+          <button type="button" class="btn btn-outline-dark w-100 mt-2" onclick="window.print()">
+            <i class="fas fa-print me-1"></i> Распечатать QR-код для урока
+          </button>
+
+          <!-- ОБРАЗОВАТЕЛЬНЫЕ ПОДСКАЗКИ ДЛЯ УЧИТЕЛЯ -->
+          <div class="edu-tip-card">
+            <div class="edu-tip-title">
+              <i class="fas fa-lightbulb"></i> Как использовать QR-код на уроке
+            </div>
+            <ul class="edu-tip-list">
+              <li>
+                <i class="fas fa-chalkboard"></i>
+                <span><strong>На интерактивной доске:</strong> ученики сканируют код камерой телефона и мгновенно переходят к опросу или тесту.</span>
+              </li>
+              <li>
+                <i class="fas fa-file-alt"></i>
+                <span><strong>В раздаточных материалах:</strong> добавьте QR-код со ссылкой на видеоурок, аудиозапись или подсказку к задаче.</span>
+              </li>
+              <li>
+                <i class="fas fa-wifi"></i>
+                <span><strong>В кабинете:</strong> распечатайте QR-код для быстрого подключения к учебной сети Wi-Fi без диктовки пароля.</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ПЕЧАТНЫЙ ЛИСТ (ТОЛЬКО ПРИ ПЕЧАТИ) -->
+  <div class="print-only-sheet">
+    <h2>Отсканируйте QR-код для урока</h2>
+    <p id="printTitleMeta">Интерактивные материалы Ұстаз Лаб (ustazlab.kz)</p>
+    <img id="printQrImage" alt="QR-код для урока">
+    <div class="print-url-info" id="printRawData"></div>
+  </div>
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Генератор QR-кодов»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ТОСТ УВЕДОМЛЕНИЙ -->
+  <div id="appToast" class="custom-toast">
+    <i class="fas fa-check-circle text-success fs-5"></i>
+    <span id="toastMessage">Готово!</span>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- АВТОНОМНЫЙ ДВИЖОК ГЕНЕРАЦИИ QR-КОДОВ (MIT LICENSE)            -->
+  <!-- ============================================================== -->
+  <script>
+    /*---------------------------------------------------------------------
+      QRCode for JavaScript
+      Copyright (c) 2009 Kazuhiko Arase
+      Licensed under the MIT license: http://www.opensource.org/licenses/mit-license.php
+    ---------------------------------------------------------------------*/
+    function createQRCodeGenerator() {
+      var QRCode = function(typeNumber, errorCorrectionLevel) {
+        this.typeNumber = typeNumber;
+        this.errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+        this.modules = null;
+        this.moduleCount = 0;
+        this.dataCache = null;
+        this.dataList = [];
+      };
+
+      var proto = QRCode.prototype;
+
+      proto.addData = function(data) {
+        var newData = new QR8bitByte(data);
+        this.dataList.push(newData);
+        this.dataCache = null;
+      };
+
+      proto.isDark = function(row, col) {
+        if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+          throw new Error(row + "," + col);
+        }
+        return this.modules[row][col];
+      };
+
+      proto.getModuleCount = function() {
+        return this.moduleCount;
+      };
+
+      proto.make = function() {
+        if (this.typeNumber < 1) {
+          var typeNumber = 1;
+          for (; typeNumber < 40; typeNumber++) {
+            var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectionLevel);
+            var buffer = new QRBitBuffer();
+            var totalDataCount = 0;
+            for (var i = 0; i < rsBlocks.length; i++) {
+              totalDataCount += rsBlocks[i].dataCount;
+            }
+            for (var i = 0; i < this.dataList.length; i++) {
+              var data = this.dataList[i];
+              buffer.put(data.mode, 4);
+              buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber));
+              data.write(buffer);
+            }
+            if (buffer.getLengthInBits() <= totalDataCount * 8) break;
+          }
+          this.typeNumber = typeNumber;
+        }
+        this.makeImpl(false, this.getBestMaskPattern());
+      };
+
+      proto.makeImpl = function(test, maskPattern) {
+        this.moduleCount = this.typeNumber * 4 + 17;
+        this.modules = new Array(this.moduleCount);
+        for (var row = 0; row < this.moduleCount; row++) {
+          this.modules[row] = new Array(this.moduleCount);
+          for (var col = 0; col < this.moduleCount; col++) {
+            this.modules[row][col] = null;
+          }
+        }
+        this.setupPositionProbePattern(0, 0);
+        this.setupPositionProbePattern(this.moduleCount - 7, 0);
+        this.setupPositionProbePattern(0, this.moduleCount - 7);
+        this.setupPositionAdjustPattern();
+        this.setupTimingPattern();
+        this.setupTypeInfo(test, maskPattern);
+        if (this.typeNumber >= 7) {
+          this.setupTypeNumber(test);
+        }
+        if (this.dataCache == null) {
+          this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectionLevel, this.dataList);
+        }
+        this.mapData(this.dataCache, maskPattern);
+      };
+
+      proto.setupPositionProbePattern = function(row, col) {
+        for (var r = -1; r <= 7; r++) {
+          if (row + r <= -1 || this.moduleCount <= row + r) continue;
+          for (var c = -1; c <= 7; c++) {
+            if (col + c <= -1 || this.moduleCount <= col + c) continue;
+            if ((0 <= r && r <= 6 && (c == 0 || c == 6)) ||
+                (0 <= c && c <= 6 && (r == 0 || r == 6)) ||
+                (2 <= r && r <= 4 && 2 <= c && c <= 4)) {
+              this.modules[row + r][col + c] = true;
+            } else {
+              this.modules[row + r][col + c] = false;
+            }
+          }
+        }
+      };
+
+      proto.getBestMaskPattern = function() {
+        var minLostPoint = 0;
+        var pattern = 0;
+        for (var i = 0; i < 8; i++) {
+          this.makeImpl(true, i);
+          var lostPoint = QRUtil.getLostPoint(this);
+          if (i == 0 || minLostPoint > lostPoint) {
+            minLostPoint = lostPoint;
+            pattern = i;
+          }
+        }
+        return pattern;
+      };
+
+      proto.setupTimingPattern = function() {
+        for (var r = 8; r < this.moduleCount - 8; r++) {
+          if (this.modules[r][6] != null) continue;
+          this.modules[r][6] = (r % 2 == 0);
+        }
+        for (var c = 8; c < this.moduleCount - 8; c++) {
+          if (this.modules[6][c] != null) continue;
+          this.modules[6][c] = (c % 2 == 0);
+        }
+      };
+
+      proto.setupPositionAdjustPattern = function() {
+        var pos = QRUtil.getPatternPosition(this.typeNumber);
+        for (var i = 0; i < pos.length; i++) {
+          for (var j = 0; j < pos.length; j++) {
+            var row = pos[i];
+            var col = pos[j];
+            if (this.modules[row][col] != null) continue;
+            for (var r = -2; r <= 2; r++) {
+              for (var c = -2; c <= 2; c++) {
+                if (r == -2 || r == 2 || c == -2 || c == 2 || (r == 0 && c == 0)) {
+                  this.modules[row + r][col + c] = true;
+                } else {
+                  this.modules[row + r][col + c] = false;
+                }
+              }
+            }
+          }
+        }
+      };
+
+      proto.setupTypeNumber = function(test) {
+        var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        for (var i = 0; i < 18; i++) {
+          var mod = (!test && ((bits >> i) & 1) == 1);
+          this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+        }
+        for (var i = 0; i < 18; i++) {
+          var mod = (!test && ((bits >> i) & 1) == 1);
+          this.modules[i % 3 + this.moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+        }
+      };
+
+      proto.setupTypeInfo = function(test, maskPattern) {
+        var data = (this.errorCorrectionLevel << 3) | maskPattern;
+        var bits = QRUtil.getBCHTypeInfo(data);
+        for (var i = 0; i < 15; i++) {
+          var mod = (!test && ((bits >> i) & 1) == 1);
+          if (i < 6) {
+            this.modules[i][8] = mod;
+          } else if (i < 8) {
+            this.modules[i + 1][8] = mod;
+          } else {
+            this.modules[this.moduleCount - 15 + i][8] = mod;
+          }
+        }
+        for (var i = 0; i < 15; i++) {
+          var mod = (!test && ((bits >> i) & 1) == 1);
+          if (i < 8) {
+            this.modules[8][this.moduleCount - i - 1] = mod;
+          } else if (i < 9) {
+            this.modules[8][15 - i - 1 + 1] = mod;
+          } else {
+            this.modules[8][15 - i - 1] = mod;
+          }
+        }
+        this.modules[this.moduleCount - 8][8] = (!test);
+      };
+
+      proto.mapData = function(data, maskPattern) {
+        var inc = -1;
+        var row = this.moduleCount - 1;
+        var bitIndex = 7;
+        var byteIndex = 0;
+        var maskFunction = QRUtil.getMaskFunction(maskPattern);
+        for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+          if (col == 6) col--;
+          while (true) {
+            for (var c = 0; c < 2; c++) {
+              if (this.modules[row][col - c] == null) {
+                var dark = false;
+                if (byteIndex < data.length) {
+                  dark = (((data[byteIndex] >>> bitIndex) & 1) == 1);
+                }
+                var mask = maskFunction(row, col - c);
+                if (mask) dark = !dark;
+                this.modules[row][col - c] = dark;
+                bitIndex--;
+                if (bitIndex == -1) {
+                  byteIndex++;
+                  bitIndex = 7;
+                }
+              }
+            }
+            row += inc;
+            if (row < 0 || this.moduleCount <= row) {
+              row -= inc;
+              inc = -inc;
+              break;
+            }
+          }
+        }
+      };
+
+      QRCode.createData = function(typeNumber, errorCorrectionLevel, dataList) {
+        var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+        var buffer = new QRBitBuffer();
+        for (var i = 0; i < dataList.length; i++) {
+          var data = dataList[i];
+          buffer.put(data.mode, 4);
+          buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber));
+          data.write(buffer);
+        }
+        var totalDataCount = 0;
+        for (var i = 0; i < rsBlocks.length; i++) {
+          totalDataCount += rsBlocks[i].dataCount;
+        }
+        if (buffer.getLengthInBits() > totalDataCount * 8) {
+          throw new Error("Текст слишком длинный для выбранного уровня коррекции. (" + buffer.getLengthInBits() + ">" + (totalDataCount * 8) + ")");
+        }
+        if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+          buffer.put(0, 4);
+        }
+        while (buffer.getLengthInBits() % 8 != 0) {
+          buffer.putBit(false);
+        }
+        while (true) {
+          if (buffer.getLengthInBits() >= totalDataCount * 8) break;
+          buffer.put(0xec, 8);
+          if (buffer.getLengthInBits() >= totalDataCount * 8) break;
+          buffer.put(0x11, 8);
+        }
+        return QRCode.createBytes(buffer, rsBlocks);
+      };
+
+      QRCode.createBytes = function(buffer, rsBlocks) {
+        var offset = 0;
+        var maxDcCount = 0;
+        var maxEcCount = 0;
+        var dcdata = new Array(rsBlocks.length);
+        var ecdata = new Array(rsBlocks.length);
+        for (var r = 0; r < rsBlocks.length; r++) {
+          var dcCount = rsBlocks[r].dataCount;
+          var ecCount = rsBlocks[r].totalCount - dcCount;
+          maxDcCount = Math.max(maxDcCount, dcCount);
+          maxEcCount = Math.max(maxEcCount, ecCount);
+          dcdata[r] = new Array(dcCount);
+          for (var i = 0; i < dcdata[r].length; i++) {
+            dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+          }
+          offset += dcCount;
+          var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+          var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+          var modPoly = rawPoly.mod(rsPoly);
+          ecdata[r] = new Array(rsPoly.getLength() - 1);
+          for (var i = 0; i < ecdata[r].length; i++) {
+            var modIndex = i + modPoly.getLength() - ecdata[r].length;
+            ecdata[r][i] = (modIndex >= 0) ? modPoly.get(modIndex) : 0;
+          }
+        }
+        var totalCodeCount = 0;
+        for (var i = 0; i < rsBlocks.length; i++) {
+          totalCodeCount += rsBlocks[i].totalCount;
+        }
+        var data = new Array(totalCodeCount);
+        var index = 0;
+        for (var i = 0; i < maxDcCount; i++) {
+          for (var r = 0; r < rsBlocks.length; r++) {
+            if (i < dcdata[r].length) {
+              data[index++] = dcdata[r][i];
+            }
+          }
+        }
+        for (var i = 0; i < maxEcCount; i++) {
+          for (var r = 0; r < rsBlocks.length; r++) {
+            if (i < ecdata[r].length) {
+              data[index++] = ecdata[r][i];
+            }
+          }
+        }
+        return data;
+      };
+
+      var QRMode = { MODE_NUMBER: 1 << 0, MODE_ALPHA_NUM: 1 << 1, MODE_8BIT_BYTE: 1 << 2, MODE_KANJI: 1 << 3 };
+      var QRErrorCorrectionLevel = { L: 1, M: 0, Q: 3, H: 2 };
+      var QRMaskPattern = { PATTERN000: 0, PATTERN001: 1, PATTERN010: 2, PATTERN011: 3, PATTERN100: 4, PATTERN101: 5, PATTERN110: 6, PATTERN111: 7 };
+
+      var QRUtil = {
+        PATTERN_POSITION_TABLE: [
+          [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+          [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50], [6, 30, 54],
+          [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70],
+          [6, 26, 50, 74], [6, 30, 54, 78], [6, 30, 56, 82], [6, 30, 58, 86],
+          [6, 34, 62, 90], [6, 28, 50, 72, 94], [6, 26, 50, 74, 98],
+          [6, 30, 54, 78, 102], [6, 28, 54, 80, 106], [6, 32, 58, 84, 110],
+          [6, 30, 58, 86, 114], [6, 34, 62, 90, 118], [6, 26, 50, 74, 98, 122],
+          [6, 30, 54, 78, 102, 126], [6, 26, 52, 78, 104, 130], [6, 30, 56, 82, 108, 134],
+          [6, 34, 60, 86, 112, 138], [6, 30, 58, 86, 114, 142], [6, 34, 62, 90, 118, 146],
+          [6, 30, 54, 78, 102, 126, 150], [6, 24, 50, 76, 102, 128, 154],
+          [6, 28, 54, 80, 106, 132, 158], [6, 32, 58, 84, 110, 136, 162],
+          [6, 26, 54, 82, 110, 138, 166], [6, 30, 58, 86, 114, 142, 170]
+        ],
+        G15: (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+        G18: (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+        G15_MASK: (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1),
+        getBCHTypeInfo: function(data) {
+          var d = data << 10;
+          while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15)));
+          }
+          return ((data << 10) | d) ^ QRUtil.G15_MASK;
+        },
+        getBCHTypeNumber: function(data) {
+          var d = data << 12;
+          while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18)));
+          }
+          return (data << 12) | d;
+        },
+        getBCHDigit: function(data) {
+          var digit = 0;
+          while (data != 0) {
+            digit++;
+            data >>>= 1;
+          }
+          return digit;
+        },
+        getPatternPosition: function(typeNumber) {
+          return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+        },
+        getMaskFunction: function(maskPattern) {
+          switch (maskPattern) {
+            case QRMaskPattern.PATTERN000: return function(i, j) { return (i + j) % 2 == 0; };
+            case QRMaskPattern.PATTERN001: return function(i, j) { return i % 2 == 0; };
+            case QRMaskPattern.PATTERN010: return function(i, j) { return j % 3 == 0; };
+            case QRMaskPattern.PATTERN011: return function(i, j) { return (i + j) % 3 == 0; };
+            case QRMaskPattern.PATTERN100: return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3)) % 2 == 0; };
+            case QRMaskPattern.PATTERN101: return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+            case QRMaskPattern.PATTERN110: return function(i, j) { return ((i * j) % 2 + (i * j) % 3) % 2 == 0; };
+            case QRMaskPattern.PATTERN111: return function(i, j) { return ((i * j) % 3 + (i + j) % 2) % 2 == 0; };
+            default: throw new Error("bad maskPattern:" + maskPattern);
+          }
+        },
+        getErrorCorrectPolynomial: function(errorCorrectLength) {
+          var a = new QRPolynomial([1], 0);
+          for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0));
+          }
+          return a;
+        },
+        getLengthInBits: function(mode, type) {
+          if (1 <= type && type < 10) {
+            switch (mode) {
+              case QRMode.MODE_NUMBER: return 10;
+              case QRMode.MODE_ALPHA_NUM: return 9;
+              case QRMode.MODE_8BIT_BYTE: return 8;
+              case QRMode.MODE_KANJI: return 8;
+              default: throw new Error("mode:" + mode);
+            }
+          } else if (type < 27) {
+            switch (mode) {
+              case QRMode.MODE_NUMBER: return 12;
+              case QRMode.MODE_ALPHA_NUM: return 11;
+              case QRMode.MODE_8BIT_BYTE: return 16;
+              case QRMode.MODE_KANJI: return 10;
+              default: throw new Error("mode:" + mode);
+            }
+          } else if (type < 41) {
+            switch (mode) {
+              case QRMode.MODE_NUMBER: return 14;
+              case QRMode.MODE_ALPHA_NUM: return 13;
+              case QRMode.MODE_8BIT_BYTE: return 16;
+              case QRMode.MODE_KANJI: return 12;
+              default: throw new Error("mode:" + mode);
+            }
+          } else {
+            throw new Error("type:" + type);
+          }
+        },
+        getLostPoint: function(qrcode) {
+          var moduleCount = qrcode.getModuleCount();
+          var lostPoint = 0;
+          for (var row = 0; row < moduleCount; row++) {
+            for (var col = 0; col < moduleCount; col++) {
+              var sameCount = 0;
+              var dark = qrcode.isDark(row, col);
+              for (var r = -1; r <= 1; r++) {
+                if (row + r < 0 || moduleCount <= row + r) continue;
+                for (var c = -1; c <= 1; c++) {
+                  if (col + c < 0 || moduleCount <= col + c) continue;
+                  if (r == 0 && c == 0) continue;
+                  if (dark == qrcode.isDark(row + r, col + c)) sameCount++;
+                }
+              }
+              if (sameCount > 5) lostPoint += (3 + sameCount - 5);
+            }
+          }
+          for (var row = 0; row < moduleCount - 1; row++) {
+            for (var col = 0; col < moduleCount - 1; col++) {
+              var count = 0;
+              if (qrcode.isDark(row, col)) count++;
+              if (qrcode.isDark(row + 1, col)) count++;
+              if (qrcode.isDark(row, col + 1)) count++;
+              if (qrcode.isDark(row + 1, col + 1)) count++;
+              if (count == 0 || count == 4) lostPoint += 3;
+            }
+          }
+          for (var row = 0; row < moduleCount; row++) {
+            for (var col = 0; col < moduleCount - 6; col++) {
+              if (qrcode.isDark(row, col) &&
+                  !qrcode.isDark(row, col + 1) &&
+                  qrcode.isDark(row, col + 2) &&
+                  qrcode.isDark(row, col + 3) &&
+                  qrcode.isDark(row, col + 4) &&
+                  !qrcode.isDark(row, col + 5) &&
+                  qrcode.isDark(row, col + 6)) {
+                lostPoint += 40;
+              }
+            }
+          }
+          for (var col = 0; col < moduleCount; col++) {
+            for (var row = 0; row < moduleCount - 6; row++) {
+              if (qrcode.isDark(row, col) &&
+                  !qrcode.isDark(row + 1, col) &&
+                  qrcode.isDark(row + 2, col) &&
+                  qrcode.isDark(row + 3, col) &&
+                  qrcode.isDark(row + 4, col) &&
+                  !qrcode.isDark(row + 5, col) &&
+                  qrcode.isDark(row + 6, col)) {
+                lostPoint += 40;
+              }
+            }
+          }
+          var darkCount = 0;
+          for (var col = 0; col < moduleCount; col++) {
+            for (var row = 0; row < moduleCount; row++) {
+              if (qrcode.isDark(row, col)) darkCount++;
+            }
+          }
+          var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+          lostPoint += ratio * 10;
+          return lostPoint;
+        }
+      };
+
+      var QRMath = {
+        glog: function(n) {
+          if (n < 1) throw new Error("glog(" + n + ")");
+          return QRMath.LOG_TABLE[n];
+        },
+        gexp: function(n) {
+          while (n < 0) n += 255;
+          while (n >= 256) n -= 255;
+          return QRMath.EXP_TABLE[n];
+        },
+        EXP_TABLE: new Array(256),
+        LOG_TABLE: new Array(256)
+      };
+
+      for (var i = 0; i < 8; i++) QRMath.EXP_TABLE[i] = 1 << i;
+      for (var i = 8; i < 256; i++) QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4] ^ QRMath.EXP_TABLE[i - 5] ^ QRMath.EXP_TABLE[i - 6] ^ QRMath.EXP_TABLE[i - 8];
+      for (var i = 0; i < 255; i++) QRMath.LOG_TABLE[QRMath.EXP_TABLE[i]] = i;
+
+      function QRPolynomial(num, shift) {
+        if (num.length == undefined) throw new Error(num.length + "/" + shift);
+        var offset = 0;
+        while (offset < num.length && num[offset] == 0) offset++;
+        this.num = new Array(num.length - offset + shift);
+        for (var i = 0; i < num.length - offset; i++) this.num[i] = num[i + offset];
+      }
+
+      QRPolynomial.prototype = {
+        get: function(index) { return this.num[index]; },
+        getLength: function() { return this.num.length; },
+        multiply: function(e) {
+          var num = new Array(this.getLength() + e.getLength() - 1);
+          for (var i = 0; i < this.getLength(); i++) {
+            for (var j = 0; j < e.getLength(); j++) {
+              num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i)) + QRMath.glog(e.get(j)));
+            }
+          }
+          return new QRPolynomial(num, 0);
+        },
+        mod: function(e) {
+          if (this.getLength() - e.getLength() < 0) return this;
+          var ratio = QRMath.glog(this.get(0)) - QRMath.glog(e.get(0));
+          var num = new Array(this.getLength());
+          for (var i = 0; i < this.getLength(); i++) num[i] = this.get(i);
+          for (var i = 0; i < e.getLength(); i++) {
+            num[i] ^= QRMath.gexp(QRMath.glog(e.get(i)) + ratio);
+          }
+          return new QRPolynomial(num, 0).mod(e);
+        }
+      };
+
+      function QRRSBlock(totalCount, dataCount) {
+        this.totalCount = totalCount;
+        this.dataCount = dataCount;
+      }
+
+      QRRSBlock.RS_BLOCK_TABLE = [
+        [1, 26, 19], [1, 26, 16], [1, 26, 13], [1, 26, 9],
+        [1, 44, 34], [1, 44, 28], [1, 44, 22], [1, 44, 16],
+        [1, 70, 55], [1, 70, 44], [2, 35, 17], [2, 35, 13],
+        [1, 100, 80], [2, 50, 32], [2, 50, 24], [4, 25, 9],
+        [1, 134, 108], [2, 67, 43], [2, 33, 15, 2, 34, 16], [2, 33, 11, 2, 34, 12],
+        [2, 86, 68], [4, 43, 27], [4, 43, 19], [4, 43, 15],
+        [2, 98, 78], [4, 49, 31], [2, 32, 14, 4, 33, 15], [4, 39, 13, 1, 40, 14],
+        [2, 121, 97], [2, 60, 38, 2, 61, 39], [4, 40, 18, 2, 41, 19], [4, 40, 14, 2, 41, 15],
+        [2, 146, 116], [3, 58, 36, 2, 59, 37], [4, 36, 16, 4, 37, 17], [4, 36, 12, 4, 37, 13],
+        [2, 86, 68, 2, 87, 69], [4, 69, 43, 1, 70, 44], [6, 43, 19, 2, 44, 20], [6, 43, 15, 2, 44, 16]
+      ];
+
+      QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+        var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectionLevel);
+        if (rsBlock == undefined) {
+          throw new Error("Недопустимый блок @ typeNumber:" + typeNumber + "/errorCorrectionLevel:" + errorCorrectionLevel);
+        }
+        var length = rsBlock.length / 3;
+        var list = [];
+        for (var i = 0; i < length; i++) {
+          var count = rsBlock[i * 3 + 0];
+          var totalCount = rsBlock[i * 3 + 1];
+          var dataCount = rsBlock[i * 3 + 2];
+          for (var j = 0; j < count; j++) list.push(new QRRSBlock(totalCount, dataCount));
+        }
+        return list;
+      };
+
+      QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+        switch (errorCorrectionLevel) {
+          case QRErrorCorrectionLevel.L: return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+          case QRErrorCorrectionLevel.M: return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+          case QRErrorCorrectionLevel.Q: return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+          case QRErrorCorrectionLevel.H: return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+          default: return undefined;
+        }
+      };
+
+      function QRBitBuffer() {
+        this.buffer = [];
+        this.length = 0;
+      }
+
+      QRBitBuffer.prototype = {
+        get: function(index) {
+          var bufIndex = Math.floor(index / 8);
+          return ((this.buffer[bufIndex] >>> (7 - index % 8)) & 1) == 1;
+        },
+        put: function(num, length) {
+          for (var i = 0; i < length; i++) {
+            this.putBit(((num >>> (length - i - 1)) & 1) == 1);
+          }
+        },
+        getLengthInBits: function() { return this.length; },
+        putBit: function(bit) {
+          var bufIndex = Math.floor(this.length / 8);
+          if (this.buffer.length <= bufIndex) this.buffer.push(0);
+          if (bit) this.buffer[bufIndex] |= (0x80 >>> (this.length % 8));
+          this.length++;
+        }
+      };
+
+      function QR8bitByte(data) {
+        this.mode = QRMode.MODE_8BIT_BYTE;
+        this.data = data;
+        this.parsedData = [];
+        // Полная поддержка UTF-8 (русский, казахский, спецсимволы)
+        for (var i = 0, l = this.data.length; i < l; i++) {
+          var byteArray = [];
+          var code = this.data.charCodeAt(i);
+          if (code > 0x10000) {
+            byteArray[0] = 0xF0 | ((code & 0x1C0000) >>> 18);
+            byteArray[1] = 0x80 | ((code & 0x3F000) >>> 12);
+            byteArray[2] = 0x80 | ((code & 0xFC0) >>> 6);
+            byteArray[3] = 0x80 | (code & 0x3F);
+          } else if (code > 0x800) {
+            byteArray[0] = 0xE0 | ((code & 0xF000) >>> 12);
+            byteArray[1] = 0x80 | ((code & 0xFC0) >>> 6);
+            byteArray[2] = 0x80 | (code & 0x3F);
+          } else if (code > 0x7F) {
+            byteArray[0] = 0xC0 | ((code & 0x7C0) >>> 6);
+            byteArray[1] = 0x80 | (code & 0x3F);
+          } else {
+            byteArray[0] = code;
+          }
+          this.parsedData.push(byteArray);
+        }
+        this.parsedData = Array.prototype.concat.apply([], this.parsedData);
+      }
+
+      QR8bitByte.prototype = {
+        getLength: function() { return this.parsedData.length; },
+        write: function(buffer) {
+          for (var i = 0, l = this.parsedData.length; i < l; i++) {
+            buffer.put(this.parsedData[i], 8);
+          }
+        }
+      };
+
+      return function(typeNumber, errorCorrectionLevel) {
+        return new QRCode(typeNumber, errorCorrectionLevel);
+      };
+    }
+
+    const qrcodeEngine = createQRCodeGenerator();
+
+    // ==============================================================
+    // ЛОГИКА ПРИЛОЖЕНИЯ
+    // ==============================================================
+    let currentType = 'url';
+    let currentRawString = '';
+    let currentQrInstance = null;
+
+    // Сохраненные данные форм по типам (чтобы не терялись при переключении)
+    const formDataState = {
+      url: 'https://ustazlab.kz/for-teachers/app',
+      text: '',
+      wifi: { ssid: '', password: '', encryption: 'WPA', hidden: false },
+      vcard: { firstName: '', lastName: '', org: '', phone: '', email: '', url: '' },
+      email: { to: '', subject: '', body: '' },
+      phone: '',
+      sms: { phone: '', message: '' }
+    };
+
+    function switchQrType(type) {
+      currentType = type;
+
+      // Обновляем визуальные вкладки
+      document.querySelectorAll('.qr-type-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-type') === type);
+      });
+
+      // Переключаем форму
+      document.querySelectorAll('.qr-type-form').forEach(f => f.style.display = 'none');
+      const activeForm = document.getElementById('form' + capitalize(type));
+      if (activeForm) activeForm.style.display = 'block';
+
+      renderQrCode();
+    }
+
+    function capitalize(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function setUrlExample(url) {
+      document.getElementById('inputUrl').value = url;
+      onDataChanged();
+    }
+
+    function togglePasswordVisibility(id) {
+      const field = document.getElementById(id);
+      const eye = document.getElementById(id + 'Eye');
+      if (field.type === 'password') {
+        field.type = 'text';
+        eye.className = 'fas fa-eye-slash';
+      } else {
+        field.type = 'password';
+        eye.className = 'fas fa-eye';
+      }
+    }
+
+    function onDataChanged() {
+      // Обновляем счетчик для текста
+      if (currentType === 'text') {
+        const val = document.getElementById('inputText').value;
+        const len = val.length;
+        document.getElementById('textCharCounter').innerText = `Символов: ${len}`;
+        document.getElementById('textLengthWarning').style.display = (len > 300) ? 'inline' : 'none';
+      }
+
+      renderQrCode();
+    }
+
+    // --- ФОРМИРОВАНИЕ СЫРЫХ ДАННЫХ ДЛЯ QR-КОДА ---
+    function buildRawData() {
+      if (currentType === 'url') {
+        const url = (document.getElementById('inputUrl').value || '').trim();
+        formDataState.url = url;
+        return url;
+
+      } else if (currentType === 'text') {
+        const text = document.getElementById('inputText').value || '';
+        formDataState.text = text;
+        return text;
+
+      } else if (currentType === 'wifi') {
+        const ssid = (document.getElementById('wifiSsid').value || '').trim();
+        const pass = document.getElementById('wifiPassword').value || '';
+        const enc = document.getElementById('wifiEncryption').value;
+        const hidden = document.getElementById('wifiHidden').checked;
+
+        formDataState.wifi = { ssid, password: pass, encryption: enc, hidden };
+        if (!ssid) return '';
+
+        // Стандарт: WIFI:T:WPA;S:ssid;P:pass;H:true;;
+        const escSsid = escapeWifi(ssid);
+        const escPass = escapeWifi(pass);
+        let wifiStr = `WIFI:T:${enc};S:${escSsid};`;
+        if (enc !== 'nopass' && pass) {
+          wifiStr += `P:${escPass};`;
+        }
+        if (hidden) {
+          wifiStr += `H:true;`;
+        }
+        wifiStr += `;`;
+        return wifiStr;
+
+      } else if (currentType === 'vcard') {
+        const fn = (document.getElementById('vcardFirstName').value || '').trim();
+        const ln = (document.getElementById('vcardLastName').value || '').trim();
+        const org = (document.getElementById('vcardOrg').value || '').trim();
+        const phone = (document.getElementById('vcardPhone').value || '').trim();
+        const email = (document.getElementById('vcardEmail').value || '').trim();
+        const url = (document.getElementById('vcardUrl').value || '').trim();
+
+        formDataState.vcard = { firstName: fn, lastName: ln, org, phone, email, url };
+
+        if (!fn && !ln && !org && !phone && !email) return '';
+
+        const fullName = `${fn} ${ln}`.trim() || org;
+        let vcard = 'BEGIN:VCARD\nVERSION:3.0\n';
+        vcard += `N:${escapeVcard(ln)};${escapeVcard(fn)};;;\n`;
+        vcard += `FN:${escapeVcard(fullName)}\n`;
+        if (org) vcard += `ORG:${escapeVcard(org)}\n`;
+        if (phone) vcard += `TEL;TYPE=CELL:${phone}\n`;
+        if (email) vcard += `EMAIL;TYPE=WORK:${email}\n`;
+        if (url) vcard += `URL:${url}\n`;
+        vcard += 'END:VCARD';
+        return vcard;
+
+      } else if (currentType === 'email') {
+        const to = (document.getElementById('emailTo').value || '').trim();
+        const sub = (document.getElementById('emailSubject').value || '').trim();
+        const body = (document.getElementById('emailBody').value || '').trim();
+
+        formDataState.email = { to, subject: sub, body };
+        if (!to) return '';
+
+        const params = [];
+        if (sub) params.push(`subject=${encodeURIComponent(sub)}`);
+        if (body) params.push(`body=${encodeURIComponent(body)}`);
+        return `mailto:${to}` + (params.length ? `?${params.join('&')}` : '');
+
+      } else if (currentType === 'phone') {
+        const phone = (document.getElementById('phoneTel').value || '').trim();
+        formDataState.phone = phone;
+        if (!phone) return '';
+        // Удаляем пробелы и скобки для tel ссылки
+        const cleanPhone = phone.replace(/[\s()-]/g, '');
+        return `tel:${cleanPhone}`;
+
+      } else if (currentType === 'sms') {
+        const phone = (document.getElementById('smsPhone').value || '').trim();
+        const msg = (document.getElementById('smsMessage').value || '').trim();
+
+        formDataState.sms = { phone, message: msg };
+        if (!phone) return '';
+        const cleanPhone = phone.replace(/[\s()-]/g, '');
+        return `SMSTO:${cleanPhone}:${msg}`;
+      }
+
+      return '';
+    }
+
+    function escapeWifi(str) {
+      return str.replace(/([\\;,:"])/g, '\\$1');
+    }
+
+    function escapeVcard(str) {
+      return str.replace(/([\\;,])/g, '\\$1').replace(/\n/g, '\\n');
+    }
+
+    // --- ОТРИСОВКА QR-КОДА НА CANVAS ---
+    function renderQrCode() {
+      const rawData = buildRawData();
+      currentRawString = rawData;
+
+      const canvas = document.getElementById('qrCanvas');
+      const ctx = canvas.getContext('2d');
+      const statusBadge = document.getElementById('qrStatusBadge');
+      const ecLevel = document.getElementById('qrEcLevel').value;
+      const targetSize = parseInt(document.getElementById('qrSizeSelect').value) || 512;
+      const hasQuietZone = document.getElementById('qrQuietZone').value === 'true';
+      const colorQr = document.getElementById('colorQr').value;
+      const colorBg = document.getElementById('colorBg').value;
+
+      canvas.width = targetSize;
+      canvas.height = targetSize;
+
+      // Проверка на пустые данные
+      if (!rawData || !rawData.trim()) {
+        ctx.fillStyle = colorBg;
+        ctx.fillRect(0, 0, targetSize, targetSize);
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "600 16px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("Введите данные для генерации", targetSize / 2, targetSize / 2);
+
+        statusBadge.className = 'qr-status-indicator error';
+        statusBadge.innerHTML = '<i class="fas fa-exclamation-circle"></i> Заполните форму слева';
+        currentQrInstance = null;
+        updatePrintSheet(null);
+        return;
+      }
+
+      try {
+        // typeNumber = 0 означает авто-подбор минимальной версии QR от 1 до 40
+        const qr = qrcodeEngine(0, ecLevel);
+        qr.addData(rawData);
+        qr.make();
+        currentQrInstance = qr;
+
+        const moduleCount = qr.getModuleCount();
+        const margin = hasQuietZone ? 4 : 0;
+        const totalModules = moduleCount + margin * 2;
+        const cellSize = targetSize / totalModules;
+
+        // Рисуем фон
+        ctx.fillStyle = colorBg;
+        ctx.fillRect(0, 0, targetSize, targetSize);
+
+        // Рисуем модули без зазоров
+        ctx.fillStyle = colorQr;
+        for (let r = 0; r < moduleCount; r++) {
+          for (let c = 0; c < moduleCount; c++) {
+            if (qr.isDark(r, c)) {
+              // Использование округления для пиксельной четкости
+              const x = Math.round((c + margin) * cellSize);
+              const y = Math.round((r + margin) * cellSize);
+              const w = Math.round((c + margin + 1) * cellSize) - x;
+              const h = Math.round((r + margin + 1) * cellSize) - y;
+              ctx.fillRect(x, y, w, h);
+            }
+          }
+        }
+
+        statusBadge.className = 'qr-status-indicator';
+        statusBadge.innerHTML = `<i class="fas fa-check-circle"></i> Готов к сканированию (v${qr.typeNumber})`;
+
+        updatePrintSheet(canvas.toDataURL('image/png'));
+        updateContrastRatio();
+
+      } catch (err) {
+        ctx.fillStyle = colorBg;
+        ctx.fillRect(0, 0, targetSize, targetSize);
+        ctx.fillStyle = "#dc2626";
+        ctx.font = "600 15px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("Ошибка: слишком много данных", targetSize / 2, targetSize / 2 - 12);
+        ctx.fillStyle = "#64748b";
+        ctx.font = "13px Inter, sans-serif";
+        ctx.fillText("Уменьшите длину или снизьте коррекцию ошибок", targetSize / 2, targetSize / 2 + 14);
+
+        statusBadge.className = 'qr-status-indicator error';
+        statusBadge.innerHTML = `<i class="fas fa-times-circle"></i> Данные переполнены`;
+        currentQrInstance = null;
+        updatePrintSheet(null);
+      }
+    }
+
+    // --- ПРОВЕРКА КОНТРАСТА (WCAG 2.1) ---
+    function updateContrastRatio() {
+      const colorQr = document.getElementById('colorQr').value;
+      const colorBg = document.getElementById('colorBg').value;
+
+      const lum1 = getLuminance(colorQr);
+      const lum2 = getLuminance(colorBg);
+      const brightest = Math.max(lum1, lum2);
+      const darkest = Math.min(lum1, lum2);
+      const ratio = (brightest + 0.05) / (darkest + 0.05);
+      const ratioRounded = Math.round(ratio * 10) / 10;
+
+      const badge = document.getElementById('contrastNotice');
+      const text = document.getElementById('contrastText');
+
+      if (ratio >= 3.0) {
+        badge.className = 'contrast-badge good mb-3';
+        text.innerText = `Контраст: ${ratioRounded}:1 (Отличная считываемость)`;
+      } else {
+        badge.className = 'contrast-badge warning mb-3';
+        text.innerText = `Контраст: ${ratioRounded}:1 (Низкий! Сканеры могут плохо читать)`;
+      }
+    }
+
+    function getLuminance(hex) {
+      const rgb = hexToRgb(hex);
+      const a = [rgb.r, rgb.g, rgb.b].map(v => {
+        v /= 255;
+        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      });
+      return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+    }
+
+    function hexToRgb(hex) {
+      hex = hex.replace('#', '');
+      if (hex.length === 3) {
+        hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
+      }
+      return {
+        r: parseInt(hex.substring(0, 2), 16),
+        g: parseInt(hex.substring(2, 4), 16),
+        b: parseInt(hex.substring(4, 6), 16)
+      };
+    }
+
+    // --- ПРЕСЕТЫ ЦВЕТОВ ---
+    function applyColorPreset(qrColor, bgColor, btn) {
+      document.querySelectorAll('.color-preset-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.getElementById('colorQr').value = qrColor;
+      document.getElementById('colorBg').value = bgColor;
+      document.getElementById('colorQrHex').innerText = qrColor;
+      document.getElementById('colorBgHex').innerText = bgColor;
+
+      renderQrCode();
+    }
+
+    function onColorCustomChanged() {
+      document.querySelectorAll('.color-preset-pill').forEach(b => b.classList.remove('active'));
+      document.getElementById('colorQrHex').innerText = document.getElementById('colorQr').value;
+      document.getElementById('colorBgHex').innerText = document.getElementById('colorBg').value;
+      renderQrCode();
+    }
+
+    // --- ЭКСПОРТ: СКАЧИВАНИЕ PNG ---
+    function downloadPng() {
+      if (!currentQrInstance) {
+        showToast("Сначала введите данные для QR-кода");
+        return;
+      }
+      const canvas = document.getElementById('qrCanvas');
+      const size = canvas.width;
+      const link = document.createElement('a');
+      link.download = `qrcode-ustazlab-${size}x${size}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast("✓ PNG успешно скачан (" + size + "×" + size + " px)");
+    }
+
+    // --- ЭКСПОРТ: СКАЧИВАНИЕ SVG ---
+    function downloadSvg() {
+      if (!currentQrInstance) {
+        showToast("Сначала введите данные для QR-кода");
+        return;
+      }
+
+      const qr = currentQrInstance;
+      const moduleCount = qr.getModuleCount();
+      const hasQuietZone = document.getElementById('qrQuietZone').value === 'true';
+      const margin = hasQuietZone ? 4 : 0;
+      const totalModules = moduleCount + margin * 2;
+      const targetSize = parseInt(document.getElementById('qrSizeSelect').value) || 512;
+      const colorQr = document.getElementById('colorQr').value;
+      const colorBg = document.getElementById('colorBg').value;
+
+      let pathD = '';
+      for (let r = 0; r < moduleCount; r++) {
+        for (let c = 0; c < moduleCount; c++) {
+          if (qr.isDark(r, c)) {
+            pathD += `M${c + margin},${r + margin}h1v1h-1z `;
+          }
+        }
+      }
+
+      const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalModules} ${totalModules}" width="${targetSize}" height="${targetSize}">
+  <rect width="100%" height="100%" fill="${colorBg}"/>
+  <path fill="${colorQr}" d="${pathD}"/>
+</svg>`;
+
+      const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.download = `qrcode-ustazlab.svg`;
+      link.href = url;
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast("✓ Векторный SVG успешно скачан");
+    }
+
+    // --- КОПИРОВАНИЕ В БУФЕР ОБМЕНА ---
+    function copyRawData() {
+      if (!currentRawString) {
+        showToast("Нет данных для копирования");
+        return;
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(currentRawString).then(() => {
+          showToast("✓ Данные скопированы в буфер!");
+        }).catch(() => fallbackCopy(currentRawString));
+      } else {
+        fallbackCopy(currentRawString);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast("✓ Данные скопированы!");
+      } catch (e) {
+        alert("Не удалось скопировать. Пожалуйста, выделите текст вручную.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyImageToClipboard() {
+      const canvas = document.getElementById('qrCanvas');
+      if (!currentQrInstance || !canvas) {
+        showToast("Сначала создайте QR-код");
+        return;
+      }
+
+      if (navigator.clipboard && window.ClipboardItem) {
+        canvas.toBlob(blob => {
+          if (!blob) return;
+          const item = new ClipboardItem({ 'image/png': blob });
+          navigator.clipboard.write([item]).then(() => {
+            showToast("✓ Изображение QR скопировано в буфер обмена!");
+          }).catch(() => {
+            showToast("Копирование изображений не поддерживается вашим браузером. Используйте «Скачать PNG».");
+          });
+        });
+      } else {
+        showToast("Ваш браузер не поддерживает прямое копирование картинок. Нажмите «Скачать PNG».");
+      }
+    }
+
+    // --- ОБНОВЛЕНИЕ ПЕЧАТНОГО БЛАНКА ---
+    function updatePrintSheet(dataUrl) {
+      const img = document.getElementById('printQrImage');
+      const rawTextEl = document.getElementById('printRawData');
+      if (dataUrl) {
+        img.src = dataUrl;
+        img.style.display = 'block';
+        rawTextEl.innerText = currentRawString;
+      } else {
+        img.style.display = 'none';
+        rawTextEl.innerText = '';
+      }
+    }
+
+    // --- ВСПЛЫВАЮЩИЙ TOAST ---
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('appToast');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.innerText = message;
+      toast.classList.add('show');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // --- ПЕРВОНАЧАЛЬНАЯ ИНИЦИАЛИЗАЦИЯ ---
+    document.addEventListener('DOMContentLoaded', () => {
+      renderQrCode();
+    });
+  </script>
+</body>
+</html>

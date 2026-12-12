@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C00AE"/>
+      <stop offset="62%" stop-color="#6300CA"/>
+      <stop offset="100%" stop-color="#1300F6"/>
+    </linearGradient>
+  </defs>
+  <!-- Squircle Base -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#brandGrad)"/>
+  
+  <!-- Lightning Brain / Math Flash Icon -->
+  <path d="M34,8 L18,32 L30,32 L26,56 L46,26 L34,26 Z" fill="#FFD700" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Small Math Symbols orbiting -->
+  <!-- Plus -->
+  <text x="14" y="22" font-family="'Inter', sans-serif" font-weight="900" font-size="10" fill="#ffffff" text-anchor="middle">+</text>
+  <!-- Minus -->
+  <text x="50" y="22" font-family="'Inter', sans-serif" font-weight="900" font-size="12" fill="#ffffff" text-anchor="middle">−</text>
+  <!-- Multiply -->
+  <text x="14" y="48" font-family="'Inter', sans-serif" font-weight="900" font-size="10" fill="#ffffff" text-anchor="middle">×</text>
+  <!-- Divide -->
+  <text x="50" y="48" font-family="'Inter', sans-serif" font-weight="900" font-size="10" fill="#ffffff" text-anchor="middle">÷</text>
+</svg>

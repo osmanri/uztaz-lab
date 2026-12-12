@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Облако слов онлайн для уроков | Ұстаз Лаб</title>
+  <meta name="description" content="Бесплатный генератор облака слов (Word Cloud) для учителей: анализ ответов учеников, мозговой штурм, рефлексия, поддержка казахского, русского и английского языков, экспорт в SVG и PNG.">
+  <meta name="keywords" content="облако слов онлайн, генератор облака слов, word cloud на русском, word cloud қазақша, визуализация текста для урока, анализ ответов учащихся, облако тегов">
+  <link rel="canonical" href="https://ustazlab.kz/app/word-cloud.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Облако слов онлайн для уроков | Ұстаз Лаб">
+  <meta property="og:description" content="Превращайте ответы учеников и учебные тексты в наглядную визуализацию ключевых понятий.">
+  <meta property="og:url" content="https://ustazlab.kz/app/word-cloud.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_word-cloud.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Облако слов для уроков | Ұстаз Лаб">
+  <meta name="twitter:description" content="Бесплатный интерактивный генератор облака слов с гибкими настройками, фильтрацией стоп-слов и экспортом в векторном качестве.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_word-cloud.jpg">
+
+  <!-- Schema.org WebApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Облако слов для уроков",
+    "url": "https://ustazlab.kz/app/word-cloud.html",
+    "description": "Интерактивный генератор облака слов для анализа текстов, рефлексии и мозгового штурма на уроках с поддержкой казахского, русского и английского языков.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KZT"
+    },
+    "creator": {
+      "@type": "EducationalOrganization",
+      "name": "Ұстаз Лаб",
+      "url": "https://ustazlab.kz/"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="images/fav-word-cloud.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --brand-gradient-btn: linear-gradient(44.2deg, #9C00AE 0%, #5800D4 62%, #1300F6 100%);
+      --brand-gradient-hover: linear-gradient(44.2deg, #870097 0%, #4d00b0 62%, #0e00be 100%);
+      --brand-magenta: #9C00AE;
+      --brand-purple: #6300CA;
+      --brand-blue: #1300F6;
+      --color-text: #0f172a;
+      --color-muted: #64748b;
+      --color-bg: #f8fafc;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(99, 0, 202, 0.08);
+      --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    main { flex: 1; }
+
+    /* Шапка сайта */
+    .app-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .app-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(156, 0, 174, 0.08);
+      color: var(--brand-purple);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .app-title-gradient {
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* Кнопки Ұстаз Лаб */
+    .btn-ustazlab-primary {
+      background: var(--brand-gradient-btn);
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-ustazlab-primary:hover {
+      background: var(--brand-gradient-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(99, 0, 202, 0.25);
+    }
+
+    .btn-ustazlab-outline {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-ustazlab-outline:hover {
+      border-color: var(--brand-purple);
+      color: var(--brand-purple);
+      background: rgba(156, 0, 174, 0.04);
+    }
+
+    /* Карточки */
+    .lu-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .lu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .lu-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1e293b;
+    }
+
+    /* Блок визуализации облака */
+    .cloud-canvas-wrapper {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 480px;
+    }
+
+    .cloud-canvas-wrapper.theme-dark {
+      background: #0f172a !important;
+      border-color: #334155 !important;
+    }
+
+    .cloud-canvas-wrapper.theme-light-purple {
+      background: #faf5ff !important;
+      border-color: #e9d5ff !important;
+    }
+
+    .cloud-svg {
+      width: 100%;
+      height: 100%;
+      min-height: 460px;
+      display: block;
+      user-select: none;
+    }
+
+    .cloud-word-item {
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .cloud-word-item:hover {
+      opacity: 0.82;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+    }
+
+    .cloud-word-item.highlighted {
+      filter: drop-shadow(0 0 10px #9C00AE) drop-shadow(0 0 20px #1300F6);
+      font-weight: 800 !important;
+    }
+
+    /* Всплывающая подсказка слова */
+    .cloud-tooltip {
+      position: absolute;
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      pointer-events: none;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      transform: translate(-50%, -120%);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    /* Статистические плашки */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .stat-pill.primary {
+      background: rgba(99, 0, 202, 0.08);
+      color: var(--brand-purple);
+    }
+
+    /* Теги стоп-слов */
+    .stop-word-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .stop-word-tag .btn-remove-tag {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      padding: 0;
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .stop-word-tag .btn-remove-tag:hover {
+      color: #ef4444;
+    }
+
+    /* Таблица слов */
+    .table-words th {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #64748b;
+      font-weight: 700;
+      background: #f8fafc;
+    }
+
+    .table-words td {
+      vertical-align: middle;
+      font-size: 0.9rem;
+    }
+
+    /* Печать A4 */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 10mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .app-header,
+      .no-print,
+      .btn,
+      .form-control,
+      .stats-bar,
+      .table-responsive {
+        display: none !important;
+      }
+
+      .cloud-print-header {
+        display: block !important;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 10px;
+        margin-bottom: 16px;
+      }
+
+      .cloud-canvas-wrapper {
+        border: none !important;
+        box-shadow: none !important;
+        min-height: auto !important;
+        width: 100% !important;
+      }
+
+      .cloud-svg {
+        min-height: 520px !important;
+      }
+    }
+
+    /* Нижние кнопки навигации */
+    .outside-buttons-wrapper {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+    .outside-buttons-wrapper .btn {
+      min-width: 170px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm, 8px);
+    }
+
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка сайта Ұстаз Лаб -->
+  <header class="app-header no-print">
+    <div class="container-fluid px-3 px-md-4">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-3">
+          <a href="/for-teachers/app" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-2" title="Вернуться в каталог приложений">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span class="d-none d-sm-inline">Каталог</span>
+          </a>
+          <div>
+            <div class="d-flex align-items-center gap-2">
+              <h1 class="h5 mb-0 fw-bold app-title-gradient">Облако слов</h1>
+              <span class="app-brand-badge d-none d-md-inline-flex">Ұстаз Лаб EdTech</span>
+            </div>
+            <p class="small text-muted mb-0">Превращайте ответы учеников и учебные тексты в наглядную визуализацию</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <button id="btnExportPng" class="btn btn-sm btn-ustazlab-outline" title="Скачать изображение PNG">
+            <i class="fa-solid fa-image"></i>
+            <span class="d-none d-sm-inline">PNG</span>
+          </button>
+          <button id="btnExportSvg" class="btn btn-sm btn-ustazlab-outline" title="Скачать векторный файл SVG">
+            <i class="fa-solid fa-bezier-curve"></i>
+            <span class="d-none d-sm-inline">SVG</span>
+          </button>
+          <button id="btnPrintCloud" class="btn btn-sm btn-ustazlab-outline" title="Распечатать облако">
+            <i class="fa-solid fa-print"></i>
+            <span class="d-none d-sm-inline">Печать</span>
+          </button>
+          <button id="btnExportJson" class="btn btn-sm btn-ustazlab-outline" title="Экспорт проекта в JSON">
+            <i class="fa-solid fa-file-export"></i>
+            <span class="d-none d-md-inline">JSON</span>
+          </button>
+          <label class="btn btn-sm btn-ustazlab-outline mb-0" title="Загрузить JSON проект">
+            <i class="fa-solid fa-file-import"></i>
+            <span class="d-none d-md-inline">Импорт</span>
+            <input type="file" id="inputImportJson" accept=".json,application/json" style="display: none;">
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Заголовок при печати -->
+  <div class="cloud-print-header d-none px-4 pt-3">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h2 class="h4 fw-bold mb-1">Облако ключевых слов урока</h2>
+        <div class="text-muted small" id="printMetaInfo">Ұстаз Лаб Образовательные технологии</div>
+      </div>
+      <div class="text-end text-muted small">
+        <div id="printDate"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container-fluid px-3 px-md-4 py-4">
+    <div class="row g-4">
+
+      <!-- ============================================== -->
+      <!-- ЛЕВАЯ КОЛОНКА: ВВОД ТЕКСТА И НАСТРОЙКИ         -->
+      <!-- ============================================== -->
+      <div class="col-lg-5 no-print">
+
+        <!-- Ввод текста -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h2 class="lu-card-title">
+              <i class="fa-solid fa-align-left text-primary"></i>
+              <span>Исходный текст</span>
+            </h2>
+            <div class="d-flex gap-2">
+              <button id="btnLoadDemo" class="btn btn-sm btn-outline-primary" title="Загрузить учебный пример">
+                <i class="fa-solid fa-lightbulb me-1"></i>Демо
+              </button>
+              <label class="btn btn-sm btn-outline-secondary mb-0" title="Загрузить текстовый файл .txt">
+                <i class="fa-solid fa-upload me-1"></i>.txt
+                <input type="file" id="inputFileTxt" accept=".txt,text/plain" style="display: none;">
+              </label>
+              <button id="btnClearText" class="btn btn-sm btn-outline-danger" title="Очистить текст">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <textarea id="rawTextInput" class="form-control" rows="8" placeholder="Вставьте сюда текст для анализа, ответы учащихся, ассоциации через запятую или ключевые понятия темы..."></textarea>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center small text-muted">
+            <span id="charCountLabel">Символов: 0</span>
+            <span id="wordCountLabel">Слов: 0</span>
+          </div>
+        </div>
+
+        <!-- Настройки обработки текста -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h3 class="lu-card-title">
+              <i class="fa-solid fa-sliders text-primary"></i>
+              <span>Параметры фильтрации</span>
+            </h3>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-sm-6">
+              <label class="form-label small fw-bold text-muted mb-1">Мин. длина слова:</label>
+              <div class="input-group input-group-sm">
+                <input type="number" id="minLenInput" class="form-control" value="3" min="1" max="10">
+                <span class="input-group-text">букв</span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label small fw-bold text-muted mb-1">Количество слов в облаке:</label>
+              <select id="maxWordsSelect" class="form-select form-select-sm">
+                <option value="30">Топ 30 слов</option>
+                <option value="50" selected>Топ 50 слов</option>
+                <option value="75">Топ 75 слов</option>
+                <option value="100">Топ 100 слов</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-12">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="checkIgnoreCase" checked>
+                <label class="form-check-label small" for="checkIgnoreCase">Игнорировать регистр (приводить к нижнему)</label>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="checkShowFreq">
+                <label class="form-check-label small" for="checkShowFreq">Показывать число повторений рядом со словом</label>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="checkFilterStopWords" checked>
+                <label class="form-check-label small" for="checkFilterStopWords">Исключать стоп-слова (предлоги, союзы, местоимения)</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Языки стоп-слов -->
+          <div id="stopWordsLangBlock" class="p-3 bg-light rounded-3 mb-3 border">
+            <label class="form-label small fw-bold text-muted mb-2">Языковые словари стоп-слов:</label>
+            <div class="d-flex flex-wrap gap-3 mb-3">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="swLangRu" checked>
+                <label class="form-check-label small" for="swLangRu">Русский</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="swLangKz" checked>
+                <label class="form-check-label small" for="swLangKz">Казахский</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="swLangEn" checked>
+                <label class="form-check-label small" for="swLangEn">Английский</label>
+              </div>
+            </div>
+
+            <label class="form-label small fw-bold text-muted mb-1">Добавить своё стоп-слово:</label>
+            <div class="input-group input-group-sm mb-2">
+              <input type="text" id="customStopWordInput" class="form-control" placeholder="Например: урок, класс">
+              <button id="btnAddCustomStopWord" class="btn btn-outline-secondary" type="button">Добавить</button>
+            </div>
+
+            <div id="customStopWordsContainer" class="d-flex flex-wrap gap-1" style="max-height: 80px; overflow-y: auto;"></div>
+          </div>
+        </div>
+
+        <!-- Настройки дизайна -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <h3 class="lu-card-title">
+              <i class="fa-solid fa-palette text-primary"></i>
+              <span>Оформление облака</span>
+            </h3>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-sm-6">
+              <label class="form-label small fw-bold text-muted mb-1">Цветовая палитра:</label>
+              <select id="paletteSelect" class="form-select form-select-sm">
+                <option value="brand" selected>Ұстаз Лаб Фирменная</option>
+                <option value="vibrant">Яркая (контрастная)</option>
+                <option value="pastel">Пастельная</option>
+                <option value="monochrome">Монохромная (чернила)</option>
+              </select>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label small fw-bold text-muted mb-1">Фон:</label>
+              <select id="bgThemeSelect" class="form-select form-select-sm">
+                <option value="white" selected>Белый</option>
+                <option value="light-purple">Светло-лавандовый</option>
+                <option value="dark">Тёмный графит</option>
+              </select>
+            </div>
+
+            <div class="col-sm-6">
+              <label class="form-label small fw-bold text-muted mb-1">Расположение:</label>
+              <select id="layoutModeSelect" class="form-select form-select-sm">
+                <option value="compact" selected>Компактное облако</option>
+                <option value="spacious">Свободное облако</option>
+                <option value="horizontal">Горизонтальное</option>
+              </select>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label small fw-bold text-muted mb-1">Шрифт:</label>
+              <select id="fontSelect" class="form-select form-select-sm">
+                <option value="Inter" selected>Inter</option>
+                <option value="Roboto">Roboto</option>
+                <option value="JetBrains Mono">JetBrains Mono</option>
+                <option value="Georgia">Georgia</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button id="btnBuildCloud" class="btn-ustazlab-primary flex-grow-1">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Построить облако</span>
+            </button>
+            <button id="btnReshuffleCloud" class="btn btn-ustazlab-outline" title="Перегенерировать расположение слов">
+              <i class="fa-solid fa-shuffle"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ============================================== -->
+      <!-- ПРАВАЯ КОЛОНКА: ИНТЕРАКТИВНОЕ ОБЛАКО СЛОВ     -->
+      <!-- ============================================== -->
+      <div class="col-lg-7">
+
+        <div class="lu-card p-3">
+          <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+            <h3 class="lu-card-title mb-0">
+              <i class="fa-solid fa-cloud text-primary"></i>
+              <span>Визуализация облака</span>
+            </h3>
+            <div class="d-flex gap-2">
+              <button id="btnFullscreenCloud" class="btn btn-sm btn-outline-secondary" title="Полноэкранный режим для доски">
+                <i class="fa-solid fa-expand"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Контейнер SVG облака -->
+          <div id="cloudWrapper" class="cloud-canvas-wrapper theme-white">
+            <div id="cloudPlaceholder" class="text-center py-5 text-muted">
+              <i class="fa-solid fa-cloud fa-3x mb-3 text-secondary opacity-50"></i>
+              <h5>Облако ещё не построено</h5>
+              <p class="small">Введите текст слева и нажмите «Построить облако»</p>
+            </div>
+            <svg id="cloudSvg" class="cloud-svg d-none" viewBox="0 0 900 560" preserveAspectRatio="xMidYMid meet"></svg>
+            <div id="cloudTooltip" class="cloud-tooltip d-none"></div>
+          </div>
+
+          <!-- Статистическая строка -->
+          <div class="stats-bar">
+            <div class="stat-pill primary">
+              <i class="fa-solid fa-spell-check"></i>
+              <span id="statTotalWords">Всего слов: 0</span>
+            </div>
+            <div class="stat-pill">
+              <i class="fa-solid fa-fingerprint"></i>
+              <span id="statUniqueWords">Уникальных: 0</span>
+            </div>
+            <div class="stat-pill">
+              <i class="fa-solid fa-filter"></i>
+              <span id="statFilteredWords">В облаке: 0</span>
+            </div>
+            <div class="stat-pill">
+              <i class="fa-solid fa-trophy text-warning"></i>
+              <span id="statTopWord">Топ слово: —</span>
+            </div>
+            <div class="stat-pill">
+              <i class="fa-solid fa-ban text-danger"></i>
+              <span id="statStopWordsCount">Исключено стоп-слов: 0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Таблица частотности слов -->
+        <div class="lu-card">
+          <div class="lu-card-header">
+            <div class="d-flex align-items-center gap-2">
+              <h3 class="lu-card-title mb-0">
+                <i class="fa-solid fa-table-list text-primary"></i>
+                <span>Частотный словарь набора</span>
+              </h3>
+              <span id="tableCountBadge" class="badge bg-secondary rounded-pill">0</span>
+            </div>
+            <div class="d-flex gap-2">
+              <button id="btnCopyFrequencies" class="btn btn-sm btn-ustazlab-outline" title="Скопировать список в буфер обмена">
+                <i class="fa-solid fa-copy me-1"></i>Копировать список
+              </button>
+            </div>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-md-7">
+              <div class="input-group input-group-sm">
+                <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input type="text" id="filterTableInput" class="form-control" placeholder="Поиск слова в списке...">
+              </div>
+            </div>
+            <div class="col-md-5">
+              <select id="sortTableSelect" class="form-select form-select-sm">
+                <option value="freq-desc" selected>По частоте (убывание)</option>
+                <option value="freq-asc">По частоте (возрастание)</option>
+                <option value="alpha-asc">По алфавиту (А-Я / A-Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-responsive" style="max-height: 380px; overflow-y: auto;">
+            <table class="table table-hover table-words mb-0">
+              <thead>
+                <tr>
+                  <th style="width: 50px;">#</th>
+                  <th>Слово</th>
+                  <th style="width: 110px;">Повторений</th>
+                  <th style="width: 100px;">Доля</th>
+                  <th style="width: 120px;" class="text-end">Действие</th>
+                </tr>
+              </thead>
+              <tbody id="wordsTableBody">
+                <tr>
+                  <td colspan="5" class="text-center py-4 text-muted">Нет данных</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Облако слов»</span>
+      <div class="footer-links d-flex align-items-center gap-3">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // СТОП-СЛОВА ДЛЯ РУССКОГО, КАЗАХСКОГО И АНГЛИЙСКОГО
+      // ==========================================
+      const STOP_WORDS_RU = new Set([
+        'и', 'в', 'не', 'на', 'я', 'с', 'что', 'а', 'по', 'он', 'она', 'они', 'оно', 'мы', 'вы',
+        'как', 'это', 'но', 'к', 'у', 'же', 'за', 'от', 'о', 'из', 'из-за', 'то', 'да', 'так',
+        'его', 'ее', 'их', 'мне', 'тебе', 'ему', 'ей', 'нам', 'вам', 'им', 'был', 'была', 'были',
+        'было', 'быть', 'есть', 'вот', 'здесь', 'там', 'где', 'куда', 'когда', 'почему', 'зачем',
+        'для', 'до', 'при', 'под', 'над', 'через', 'между', 'без', 'бы', 'ли', 'или', 'если',
+        'уже', 'еще', 'ещё', 'только', 'даже', 'очень', 'все', 'всё', 'весь', 'вся', 'всех',
+        'чем', 'кто', 'кем', 'ком', 'свой', 'своя', 'свои', 'свое', 'своё', 'после', 'перед',
+        'сам', 'сама', 'сами', 'само', 'можно', 'нужно', 'надо', 'также', 'тоже', 'лишь'
+      ]);
+
+      const STOP_WORDS_KZ = new Set([
+        'және', 'мен', 'бен', 'пен', 'да', 'де', 'та', 'те', 'үшін', 'туралы', 'бойынша', 'сияқты',
+        'бұл', 'сол', 'осы', 'ол', 'біз', 'сіз', 'сен', 'олар', 'біздің', 'сіздің', 'сенің', 'оның',
+        'деп', 'екен', 'болды', 'бар', 'жоқ', 'емес', 'бір', 'екі', 'өте', 'көп', 'аз', 'не',
+        'қалай', 'қайда', 'қайсы', 'қай', 'қашан', 'неге', 'неліктен', 'бірақ', 'әрі', 'яғни',
+        'тіпті', 'тағы', 'дейін', 'кейін', 'соң', 'арқылы', 'қатар', 'бірге', 'қарағанда',
+        'болып', 'болады', 'болу', 'етіп', 'етеді', 'ету', 'жатыр', 'отыр', 'тұр', 'жүр',
+        'өзі', 'өз', 'өзінің', 'әр', 'әрбір', 'ешқандай', 'ешбір', 'кейбір', 'қандай'
+      ]);
+
+      const STOP_WORDS_EN = new Set([
+        'the', 'be', 'to', 'of', 'and', 'a', 'in', 'that', 'have', 'i', 'it', 'for', 'not', 'on',
+        'with', 'he', 'as', 'you', 'do', 'at', 'this', 'but', 'his', 'by', 'from', 'they', 'we',
+        'say', 'her', 'she', 'or', 'an', 'will', 'my', 'one', 'all', 'would', 'there', 'their',
+        'what', 'so', 'up', 'out', 'if', 'about', 'who', 'get', 'which', 'go', 'me', 'when',
+        'make', 'can', 'like', 'time', 'no', 'just', 'him', 'know', 'take', 'people', 'into',
+        'year', 'your', 'good', 'some', 'could', 'them', 'see', 'other', 'than', 'then', 'now',
+        'look', 'only', 'come', 'its', 'over', 'think', 'also', 'back', 'after', 'use', 'two',
+        'how', 'our', 'work', 'first', 'well', 'way', 'even', 'new', 'want', 'because', 'any',
+        'these', 'give', 'day', 'most', 'us', 'is', 'are', 'was', 'were', 'been', 'has', 'had'
+      ]);
+
+      // Демонстрационный образовательный текст
+      const DEMO_TEXT = `Бүгінгі сабақта біз алгоритмдер, бағдарламалау және цифрлық технологиялар туралы маңызды білім алдық. 
+Алгоритм — бұл орындаушыға арналған нақты әрекеттер тізбегі. 
+Бағдарламалау өте қызықты әрі пайдалы процесс. Оқушылар өз идеяларын ұсынды, креативті ойлауды дамытты. 
+Компьютер және ақпарат біздің өмірімізде маңызды орын алады. 
+Алгоритмдер, бағдарламалау, ақпарат, компьютер, логика, креативтілік, білім, сабақ, нәтиже, жоба.
+Сабақ өте жақсы өтті, алгоритм тақырыбы толық меңгерілді. 
+Бағдарламалау бойынша жаңа жоба басталды. Білім, білім және тағы да білім!
+Инновация, мектеп, ұстаз, оқушы, ынтымақтастық, болашақ, цифрлық дағдылар.
+Жасанды интеллект, робототехника, код, бағдарлама, қауіпсіздік, желі.`;
+
+      // Цветовые палитры
+      const PALETTES = {
+        brand: ['#9C00AE', '#6300CA', '#1300F6', '#0284c7', '#7c3aed', '#c026d3', '#2563eb', '#06b6d4'],
+        vibrant: ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16'],
+        pastel: ['#a855f7', '#60a5fa', '#34d399', '#f472b6', '#fb923c', '#38bdf8', '#818cf8', '#fb7185'],
+        monochrome: ['#0f172a', '#1e293b', '#334155', '#475569', '#64748b', '#0284c7', '#0369a1']
+      };
+
+      // Состояние приложения
+      const STATE = {
+        rawText: '',
+        ignoreCase: true,
+        showFreq: false,
+        filterStopWords: true,
+        swLangs: { ru: true, kz: true, en: true },
+        customStopWords: [],
+        minLen: 3,
+        maxWords: 50,
+        palette: 'brand',
+        bgTheme: 'white',
+        layoutMode: 'compact', // 'compact', 'spacious', 'horizontal'
+        font: 'Inter',
+        excludedWords: new Set(),
+        activeWord: null,
+        processedWords: [], // { word, count, percent }
+        placedCloudItems: [], // { word, count, x, y, fontSize, rotate, color }
+        tableFilter: '',
+        tableSort: 'freq-desc'
+      };
+
+      const STORAGE_KEY = 'ustazlab_word_cloud_v1';
+
+      // ==========================================
+      // ОБРАБОТКА ТЕКСТА
+      // ==========================================
+      function getActiveStopWordsSet() {
+        const set = new Set();
+        if (!STATE.filterStopWords) return set;
+
+        if (STATE.swLangs.ru) STOP_WORDS_RU.forEach(w => set.add(w));
+        if (STATE.swLangs.kz) STOP_WORDS_KZ.forEach(w => set.add(w));
+        if (STATE.swLangs.en) STOP_WORDS_EN.forEach(w => set.add(w));
+
+        STATE.customStopWords.forEach(w => {
+          set.add(w.toLocaleLowerCase('kk'));
+        });
+
+        return set;
+      }
+
+      function analyzeText(text) {
+        if (!text) {
+          return { total: 0, unique: 0, stopCount: 0, filtered: [] };
+        }
+
+        // Извлекаем слова из Unicode-символов
+        const tokens = text.match(/\p{L}+/gu) || [];
+        const stopSet = getActiveStopWordsSet();
+        const freqMap = new Map();
+
+        let total = 0;
+        let stopCount = 0;
+
+        tokens.forEach(rawToken => {
+          total++;
+          const word = STATE.ignoreCase ? rawToken.toLocaleLowerCase('kk') : rawToken;
+          const lower = word.toLocaleLowerCase('kk');
+
+          if (word.length < STATE.minLen) {
+            return;
+          }
+
+          if (stopSet.has(lower) || stopSet.has(word)) {
+            stopCount++;
+            return;
+          }
+
+          if (STATE.excludedWords.has(lower) || STATE.excludedWords.has(word)) {
+            return;
+          }
+
+          freqMap.set(word, (freqMap.get(word) || 0) + 1);
+        });
+
+        const sorted = Array.from(freqMap.entries())
+          .map(([word, count]) => ({
+            word,
+            count,
+            percent: total > 0 ? ((count / total) * 100).toFixed(1) : '0.0'
+          }))
+          .sort((a, b) => b.count - a.count);
+
+        return {
+          total,
+          unique: freqMap.size,
+          stopCount,
+          filtered: sorted
+        };
+      }
+
+      // ==========================================
+      // АЛГОРИТМ РАЗМЕЩЕНИЯ СЛОВ В ОБЛАКЕ (SPIRAL PACKING)
+      // ==========================================
+      function boxesIntersect(a, b) {
+        return !(
+          a.x + a.w <= b.x ||
+          b.x + b.w <= a.x ||
+          a.y + a.h <= b.y ||
+          b.y + b.h <= a.y
+        );
+      }
+
+      function layoutWordCloud(words, width = 900, height = 560) {
+        if (!words || words.length === 0) return [];
+
+        const topWords = words.slice(0, STATE.maxWords);
+        const maxFreq = topWords[0].count;
+        const minFreq = topWords[topWords.length - 1].count;
+        const freqRange = Math.max(1, maxFreq - minFreq);
+
+        // Границы шрифтов в зависимости от количества слов
+        const minFontSize = 14;
+        const maxFontSize = topWords.length <= 25 ? 78 : (topWords.length <= 50 ? 64 : 52);
+
+        const paletteColors = PALETTES[STATE.palette] || PALETTES.brand;
+        const placed = [];
+
+        const centerX = width / 2;
+        const centerY = height / 2;
+
+        // Настройки спирали под режим
+        let spiralA = 2.0;
+        let padding = 4;
+        let maxTheta = 350;
+
+        if (STATE.layoutMode === 'spacious') {
+          spiralA = 3.2;
+          padding = 7;
+          maxTheta = 400;
+        } else if (STATE.layoutMode === 'horizontal') {
+          spiralA = 2.4;
+          padding = 4;
+        }
+
+        topWords.forEach((item, index) => {
+          // Вычисление размера шрифта
+          const norm = (item.count - minFreq) / freqRange;
+          const fontSize = Math.round(minFontSize + norm * (maxFontSize - minFontSize));
+
+          // Определение ориентации
+          let rotate = 0;
+          if (STATE.layoutMode !== 'horizontal') {
+            // Первые 2-3 слова горизонтальные, остальные могут быть вертикальными
+            if (index > 2 && Math.random() < 0.22) {
+              rotate = 90;
+            }
+          }
+
+          // Оценка габаритов слова
+          const charFactor = STATE.font === 'JetBrains Mono' ? 0.65 : 0.60;
+          const textW = Math.round(item.word.length * fontSize * charFactor);
+          const textH = Math.round(fontSize * 0.92);
+
+          const boxW = (rotate === 90 ? textH : textW) + padding * 2;
+          const boxH = (rotate === 90 ? textW : textH) + padding * 2;
+
+          let placedItem = null;
+
+          // Шаг угла спирали
+          const stepTheta = 0.12;
+          const aspect = height / width;
+
+          for (let theta = 0; theta < maxTheta; theta += stepTheta) {
+            const r = spiralA * theta;
+            const x = Math.round(centerX + r * Math.cos(theta) - boxW / 2);
+            const y = Math.round(centerY + (r * aspect) * Math.sin(theta) - boxH / 2);
+
+            // Проверка выхода за границы холста
+            if (x < 8 || x + boxW > width - 8 || y < 8 || y + boxH > height - 8) {
+              continue;
+            }
+
+            const candidateBox = { x, y, w: boxW, h: boxH };
+
+            let collision = false;
+            for (const p of placed) {
+              if (boxesIntersect(candidateBox, p.box)) {
+                collision = true;
+                break;
+              }
+            }
+
+            if (!collision) {
+              const color = paletteColors[index % paletteColors.length];
+              placedItem = {
+                word: item.word,
+                count: item.count,
+                percent: item.percent,
+                fontSize,
+                rotate,
+                color,
+                box: candidateBox,
+                x: x + padding,
+                y: y + padding + (rotate === 90 ? 0 : textH)
+              };
+              break;
+            }
+          }
+
+          if (placedItem) {
+            placed.push(placedItem);
+          }
+        });
+
+        return placed;
+      }
+
+      // ==========================================
+      // РЕНДЕР SVG ОБЛАКА И ИНТЕРАКТИВНОСТЬ
+      // ==========================================
+      function renderCloudSvg(placedItems) {
+        const svg = document.getElementById('cloudSvg');
+        const placeholder = document.getElementById('cloudPlaceholder');
+        const wrapper = document.getElementById('cloudWrapper');
+        const tooltip = document.getElementById('cloudTooltip');
+
+        // Цвет фона обёртки
+        wrapper.className = `cloud-canvas-wrapper theme-${STATE.bgTheme}`;
+
+        if (!placedItems || placedItems.length === 0) {
+          svg.classList.add('d-none');
+          placeholder.classList.remove('d-none');
+          return;
+        }
+
+        placeholder.classList.add('d-none');
+        svg.classList.remove('d-none');
+        svg.innerHTML = '';
+
+        // Фон SVG
+        const bgRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        bgRect.setAttribute('width', '900');
+        bgRect.setAttribute('height', '560');
+        let bgFill = '#ffffff';
+        if (STATE.bgTheme === 'dark') bgFill = '#0f172a';
+        if (STATE.bgTheme === 'light-purple') bgFill = '#faf5ff';
+        bgRect.setAttribute('fill', bgFill);
+        svg.appendChild(bgRect);
+
+        placedItems.forEach(item => {
+          const textEl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          textEl.setAttribute('class', 'cloud-word-item');
+          textEl.setAttribute('font-family', STATE.font + ', sans-serif');
+          textEl.setAttribute('font-size', item.fontSize);
+          textEl.setAttribute('font-weight', item.fontSize >= 36 ? '800' : (item.fontSize >= 24 ? '700' : '600'));
+          textEl.setAttribute('fill', item.color);
+          textEl.dataset.word = item.word;
+          textEl.dataset.count = item.count;
+          textEl.dataset.percent = item.percent;
+
+          const displayText = STATE.showFreq ? `${item.word} (${item.count})` : item.word;
+          textEl.textContent = displayText;
+
+          if (item.rotate === 90) {
+            textEl.setAttribute('transform', `translate(${item.x}, ${item.y}) rotate(90)`);
+          } else {
+            textEl.setAttribute('x', item.x);
+            textEl.setAttribute('y', item.y);
+          }
+
+          // Наведение курсора: тултип
+          textEl.addEventListener('mouseenter', function (e) {
+            tooltip.innerHTML = `<strong>${item.word}</strong>: ${item.count} раз (${item.percent}%)`;
+            tooltip.classList.remove('d-none');
+            positionTooltip(e, wrapper, tooltip);
+          });
+
+          textEl.addEventListener('mousemove', function (e) {
+            positionTooltip(e, wrapper, tooltip);
+          });
+
+          textEl.addEventListener('mouseleave', function () {
+            tooltip.classList.add('d-none');
+          });
+
+          // Клик: подсветка в облаке и фильтр в таблице
+          textEl.addEventListener('click', function () {
+            highlightWord(item.word);
+          });
+
+          svg.appendChild(textEl);
+        });
+      }
+
+      function positionTooltip(event, container, tooltip) {
+        const rect = container.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        tooltip.style.left = `${x}px`;
+        tooltip.style.top = `${y}px`;
+      }
+
+      function highlightWord(word) {
+        STATE.activeWord = (STATE.activeWord === word) ? null : word;
+
+        document.querySelectorAll('#cloudSvg .cloud-word-item').forEach(el => {
+          if (STATE.activeWord && el.dataset.word === STATE.activeWord) {
+            el.classList.add('highlighted');
+          } else {
+            el.classList.remove('highlighted');
+          }
+        });
+
+        // Фильтруем таблицу частот
+        const filterInput = document.getElementById('filterTableInput');
+        filterInput.value = STATE.activeWord || '';
+        renderWordsTable();
+      }
+
+      // ==========================================
+      // ТАБЛИЦА ЧАСТОТ И СТАТИСТИКА
+      // ==========================================
+      function updateStats(analysis) {
+        document.getElementById('statTotalWords').textContent = `Всего слов: ${analysis.total}`;
+        document.getElementById('statUniqueWords').textContent = `Уникальных: ${analysis.unique}`;
+        document.getElementById('statFilteredWords').textContent = `В облаке: ${STATE.placedCloudItems.length}`;
+
+        const top = analysis.filtered[0];
+        document.getElementById('statTopWord').textContent = top ? `Топ: ${top.word} (${top.count})` : 'Топ: —';
+        document.getElementById('statStopWordsCount').textContent = `Исключено стоп-слов: ${analysis.stopCount}`;
+
+        document.getElementById('charCountLabel').textContent = `Символов: ${STATE.rawText.length}`;
+        document.getElementById('wordCountLabel').textContent = `Слов: ${analysis.total}`;
+      }
+
+      function renderWordsTable() {
+        const tbody = document.getElementById('wordsTableBody');
+        const badge = document.getElementById('tableCountBadge');
+
+        let list = [...STATE.processedWords];
+
+        // Фильтр по поисковой строке
+        const search = document.getElementById('filterTableInput').value.trim().toLowerCase();
+        if (search) {
+          list = list.filter(item => item.word.toLowerCase().includes(search));
+        }
+
+        // Сортировка
+        const sortType = document.getElementById('sortTableSelect').value;
+        if (sortType === 'freq-desc') {
+          list.sort((a, b) => b.count - a.count);
+        } else if (sortType === 'freq-asc') {
+          list.sort((a, b) => a.count - b.count);
+        } else if (sortType === 'alpha-asc') {
+          list.sort((a, b) => a.word.localeCompare(b.word, 'ru'));
+        }
+
+        badge.textContent = list.length;
+
+        if (list.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5" class="text-center py-4 text-muted">
+                ${STATE.processedWords.length === 0 ? 'Слова не проанализированы' : 'Ничего не найдено по запросу'}
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = list.map((item, index) => {
+          const isExcluded = STATE.excludedWords.has(item.word.toLowerCase());
+          const isHighlighted = STATE.activeWord && STATE.activeWord.toLowerCase() === item.word.toLowerCase();
+          return `
+            <tr class="${isHighlighted ? 'table-primary fw-bold' : ''}" style="${isExcluded ? 'opacity: 0.5; text-decoration: line-through;' : ''}">
+              <td>${index + 1}</td>
+              <td>
+                <span class="fw-bold" style="cursor: pointer;" onclick="window.Ұстаз Лаб_Cloud.clickTableWord('${item.word}')">
+                  ${item.word}
+                </span>
+              </td>
+              <td><span class="badge bg-light text-dark border">${item.count}</span></td>
+              <td><span class="small text-muted">${item.percent}%</span></td>
+              <td class="text-end">
+                <button class="btn btn-sm ${isExcluded ? 'btn-outline-success' : 'btn-outline-danger'} py-0 px-2"
+                        title="${isExcluded ? 'Вернуть в облако' : 'Исключить из облака'}"
+                        onclick="window.Ұстаз Лаб_Cloud.toggleExcludeWord('${item.word}')">
+                  <i class="fa-solid ${isExcluded ? 'fa-rotate-left' : 'fa-ban'}"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // ==========================================
+      // ПОЛЬЗОВАТЕЛЬСКИЕ СТОП-СЛОВА
+      // ==========================================
+      function renderCustomStopWords() {
+        const container = document.getElementById('customStopWordsContainer');
+        if (STATE.customStopWords.length === 0) {
+          container.innerHTML = '<span class="small text-muted">Пользовательских стоп-слов нет</span>';
+          return;
+        }
+
+        container.innerHTML = STATE.customStopWords.map((word, idx) => `
+          <span class="stop-word-tag">
+            <span>${word}</span>
+            <button type="button" class="btn-remove-tag" data-idx="${idx}" title="Удалить">×</button>
+          </span>
+        `).join('');
+
+        container.querySelectorAll('.btn-remove-tag').forEach(btn => {
+          btn.onclick = () => {
+            const idx = parseInt(btn.dataset.idx);
+            STATE.customStopWords.splice(idx, 1);
+            saveToLocalStorage();
+            renderCustomStopWords();
+            runCloudGeneration();
+          };
+        });
+      }
+
+      // ==========================================
+      // ЭКСПОРТ (PNG, SVG, PRINT, JSON, COPY)
+      // ==========================================
+      function exportSvg() {
+        const svg = document.getElementById('cloudSvg');
+        if (!svg || svg.classList.contains('d-none')) {
+          alert('Сначала постройте облако слов!');
+          return;
+        }
+
+        const clone = svg.cloneNode(true);
+        clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        const serializer = new XMLSerializer();
+        const svgStr = '<?xml version="1.0" standalone="no"?>\r\n' + serializer.serializeToString(clone);
+
+        const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'word_cloud_ustazlab.svg';
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function exportPng() {
+        const svg = document.getElementById('cloudSvg');
+        if (!svg || svg.classList.contains('d-none')) {
+          alert('Сначала постройте облако слов!');
+          return;
+        }
+
+        const clone = svg.cloneNode(true);
+        clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        const serializer = new XMLSerializer();
+        const svgStr = serializer.serializeToString(clone);
+
+        const img = new Image();
+        const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          // Высокое разрешение для печати и презентаций: 2x (1800 x 1120)
+          canvas.width = 1800;
+          canvas.height = 1120;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, 1800, 1120);
+
+          URL.revokeObjectURL(url);
+
+          const pngUrl = canvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = pngUrl;
+          a.download = 'word_cloud_ustazlab.png';
+          a.click();
+        };
+        img.src = url;
+      }
+
+      function exportJson() {
+        const payload = {
+          version: '1.0',
+          app: 'Ұстаз Лаб_Word_Cloud',
+          created: new Date().toISOString(),
+          rawText: STATE.rawText,
+          settings: {
+            ignoreCase: STATE.ignoreCase,
+            showFreq: STATE.showFreq,
+            filterStopWords: STATE.filterStopWords,
+            swLangs: STATE.swLangs,
+            minLen: STATE.minLen,
+            maxWords: STATE.maxWords,
+            palette: STATE.palette,
+            bgTheme: STATE.bgTheme,
+            layoutMode: STATE.layoutMode,
+            font: STATE.font
+          },
+          customStopWords: STATE.customStopWords
+        };
+
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'word_cloud_project.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function importJson(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (!data || typeof data !== 'object') {
+              throw new Error('Файл не содержит валидный JSON объект.');
+            }
+
+            if (typeof data.rawText === 'string') {
+              STATE.rawText = data.rawText;
+              document.getElementById('rawTextInput').value = STATE.rawText;
+            }
+
+            if (data.settings) {
+              const s = data.settings;
+              if (s.ignoreCase !== undefined) STATE.ignoreCase = !!s.ignoreCase;
+              if (s.showFreq !== undefined) STATE.showFreq = !!s.showFreq;
+              if (s.filterStopWords !== undefined) STATE.filterStopWords = !!s.filterStopWords;
+              if (s.swLangs) STATE.swLangs = s.swLangs;
+              if (s.minLen) STATE.minLen = Number(s.minLen);
+              if (s.maxWords) STATE.maxWords = Number(s.maxWords);
+              if (s.palette) STATE.palette = s.palette;
+              if (s.bgTheme) STATE.bgTheme = s.bgTheme;
+              if (s.layoutMode) STATE.layoutMode = s.layoutMode;
+              if (s.font) STATE.font = s.font;
+            }
+
+            if (Array.isArray(data.customStopWords)) {
+              STATE.customStopWords = data.customStopWords.map(String);
+            }
+
+            syncUIWithState();
+            saveToLocalStorage();
+            renderCustomStopWords();
+            runCloudGeneration();
+            alert('Проект облака слов успешно загружен!');
+          } catch (err) {
+            alert('Ошибка чтения JSON: ' + err.message);
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function copyFrequenciesList() {
+        if (STATE.processedWords.length === 0) {
+          alert('Список слов пуст!');
+          return;
+        }
+
+        const lines = STATE.processedWords.map(item => `${item.word}: ${item.count} (${item.percent}%)`);
+        const textToCopy = lines.join('\n');
+
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          alert('Частотный список слов скопирован в буфер обмена!');
+        }).catch(err => {
+          console.error('Copy failed:', err);
+        });
+      }
+
+      // ==========================================
+      // ЛОКАЛЬНОЕ ХРАНЕНИЕ (LOCAL STORAGE)
+      // ==========================================
+      function saveToLocalStorage() {
+        try {
+          const data = {
+            rawText: STATE.rawText,
+            ignoreCase: STATE.ignoreCase,
+            showFreq: STATE.showFreq,
+            filterStopWords: STATE.filterStopWords,
+            swLangs: STATE.swLangs,
+            customStopWords: STATE.customStopWords,
+            minLen: STATE.minLen,
+            maxWords: STATE.maxWords,
+            palette: STATE.palette,
+            bgTheme: STATE.bgTheme,
+            layoutMode: STATE.layoutMode,
+            font: STATE.font
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+          console.warn('LocalStorage save failed:', e);
+        }
+      }
+
+      function loadFromLocalStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const data = JSON.parse(raw);
+            if (data && typeof data === 'object') {
+              STATE.rawText = data.rawText || '';
+              if (data.ignoreCase !== undefined) STATE.ignoreCase = data.ignoreCase;
+              if (data.showFreq !== undefined) STATE.showFreq = data.showFreq;
+              if (data.filterStopWords !== undefined) STATE.filterStopWords = data.filterStopWords;
+              if (data.swLangs) STATE.swLangs = data.swLangs;
+              if (data.customStopWords) STATE.customStopWords = data.customStopWords;
+              if (data.minLen) STATE.minLen = data.minLen;
+              if (data.maxWords) STATE.maxWords = data.maxWords;
+              if (data.palette) STATE.palette = data.palette;
+              if (data.bgTheme) STATE.bgTheme = data.bgTheme;
+              if (data.layoutMode) STATE.layoutMode = data.layoutMode;
+              if (data.font) STATE.font = data.font;
+              return true;
+            }
+          }
+        } catch (e) {
+          console.warn('LocalStorage load failed:', e);
+        }
+        return false;
+      }
+
+      function syncUIWithState() {
+        document.getElementById('rawTextInput').value = STATE.rawText;
+        document.getElementById('checkIgnoreCase').checked = STATE.ignoreCase;
+        document.getElementById('checkShowFreq').checked = STATE.showFreq;
+        document.getElementById('checkFilterStopWords').checked = STATE.filterStopWords;
+        document.getElementById('swLangRu').checked = STATE.swLangs.ru;
+        document.getElementById('swLangKz').checked = STATE.swLangs.kz;
+        document.getElementById('swLangEn').checked = STATE.swLangs.en;
+        document.getElementById('minLenInput').value = STATE.minLen;
+        document.getElementById('maxWordsSelect').value = STATE.maxWords;
+        document.getElementById('paletteSelect').value = STATE.palette;
+        document.getElementById('bgThemeSelect').value = STATE.bgTheme;
+        document.getElementById('layoutModeSelect').value = STATE.layoutMode;
+        document.getElementById('fontSelect').value = STATE.font;
+      }
+
+      // ==========================================
+      // ОСНОВНОЙ ЦИКЛ ГЕНЕРАЦИИ ОБЛАКА
+      // ==========================================
+      function runCloudGeneration() {
+        const text = document.getElementById('rawTextInput').value;
+        STATE.rawText = text;
+
+        const analysis = analyzeText(text);
+        STATE.processedWords = analysis.filtered;
+
+        const placed = layoutWordCloud(analysis.filtered);
+        STATE.placedCloudItems = placed;
+
+        renderCloudSvg(placed);
+        updateStats(analysis);
+        renderWordsTable();
+        saveToLocalStorage();
+      }
+
+      // Глобальный интерфейс для вызова из встроенных атрибутов таблицы
+      window.Ұстаз Лаб_Cloud = {
+        clickTableWord: function (word) {
+          highlightWord(word);
+        },
+        toggleExcludeWord: function (word) {
+          const lower = word.toLowerCase();
+          if (STATE.excludedWords.has(lower)) {
+            STATE.excludedWords.delete(lower);
+          } else {
+            STATE.excludedWords.add(lower);
+          }
+          runCloudGeneration();
+        }
+      };
+
+      // ==========================================
+      // ИНИЦИАЛИЗАЦИЯ И СЛУШАТЕЛИ СОБЫТИЙ
+      // ==========================================
+      function init() {
+        if (!loadFromLocalStorage() || !STATE.rawText) {
+          STATE.rawText = DEMO_TEXT;
+        }
+
+        syncUIWithState();
+        renderCustomStopWords();
+        runCloudGeneration();
+
+        // Живой подсчет символов при наборе
+        document.getElementById('rawTextInput').addEventListener('input', function (e) {
+          STATE.rawText = e.target.value;
+          document.getElementById('charCountLabel').textContent = `Символов: ${STATE.rawText.length}`;
+          const matches = STATE.rawText.match(/\p{L}+/gu) || [];
+          document.getElementById('wordCountLabel').textContent = `Слов: ${matches.length}`;
+        });
+
+        // Кнопка «Построить облако»
+        document.getElementById('btnBuildCloud').onclick = runCloudGeneration;
+
+        // Кнопка «Перегенерировать»
+        document.getElementById('btnReshuffleCloud').onclick = () => {
+          runCloudGeneration();
+        };
+
+        // Демо-набор
+        document.getElementById('btnLoadDemo').onclick = () => {
+          document.getElementById('rawTextInput').value = DEMO_TEXT;
+          STATE.rawText = DEMO_TEXT;
+          runCloudGeneration();
+        };
+
+        // Очистить текст
+        document.getElementById('btnClearText').onclick = () => {
+          if (confirm('Очистить поле ввода?')) {
+            document.getElementById('rawTextInput').value = '';
+            STATE.rawText = '';
+            runCloudGeneration();
+          }
+        };
+
+        // Загрузка .txt файла
+        document.getElementById('inputFileTxt').addEventListener('change', function (e) {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            document.getElementById('rawTextInput').value = ev.target.result;
+            STATE.rawText = ev.target.result;
+            runCloudGeneration();
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        // Настройки фильтрации
+        document.getElementById('checkIgnoreCase').onchange = (e) => {
+          STATE.ignoreCase = e.target.checked;
+          runCloudGeneration();
+        };
+        document.getElementById('checkShowFreq').onchange = (e) => {
+          STATE.showFreq = e.target.checked;
+          renderCloudSvg(STATE.placedCloudItems);
+        };
+        document.getElementById('checkFilterStopWords').onchange = (e) => {
+          STATE.filterStopWords = e.target.checked;
+          document.getElementById('stopWordsLangBlock').style.display = e.target.checked ? 'block' : 'none';
+          runCloudGeneration();
+        };
+
+        document.getElementById('swLangRu').onchange = (e) => {
+          STATE.swLangs.ru = e.target.checked;
+          runCloudGeneration();
+        };
+        document.getElementById('swLangKz').onchange = (e) => {
+          STATE.swLangs.kz = e.target.checked;
+          runCloudGeneration();
+        };
+        document.getElementById('swLangEn').onchange = (e) => {
+          STATE.swLangs.en = e.target.checked;
+          runCloudGeneration();
+        };
+
+        document.getElementById('minLenInput').onchange = (e) => {
+          const val = Math.max(1, parseInt(e.target.value) || 1);
+          STATE.minLen = val;
+          e.target.value = val;
+          runCloudGeneration();
+        };
+        document.getElementById('maxWordsSelect').onchange = (e) => {
+          STATE.maxWords = parseInt(e.target.value);
+          runCloudGeneration();
+        };
+
+        // Добавление кастомного стоп-слова
+        document.getElementById('btnAddCustomStopWord').onclick = addCustomStopWord;
+        document.getElementById('customStopWordInput').addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addCustomStopWord();
+          }
+        });
+
+        function addCustomStopWord() {
+          const input = document.getElementById('customStopWordInput');
+          const val = input.value.trim().toLowerCase();
+          if (val && !STATE.customStopWords.includes(val)) {
+            STATE.customStopWords.push(val);
+            input.value = '';
+            renderCustomStopWords();
+            runCloudGeneration();
+          }
+        }
+
+        // Дизайн облака
+        document.getElementById('paletteSelect').onchange = (e) => {
+          STATE.palette = e.target.value;
+          runCloudGeneration();
+        };
+        document.getElementById('bgThemeSelect').onchange = (e) => {
+          STATE.bgTheme = e.target.value;
+          renderCloudSvg(STATE.placedCloudItems);
+        };
+        document.getElementById('layoutModeSelect').onchange = (e) => {
+          STATE.layoutMode = e.target.value;
+          runCloudGeneration();
+        };
+        document.getElementById('fontSelect').onchange = (e) => {
+          STATE.font = e.target.value;
+          runCloudGeneration();
+        };
+
+        // Полноэкранный режим
+        document.getElementById('btnFullscreenCloud').onclick = () => {
+          const el = document.getElementById('cloudWrapper');
+          if (!document.fullscreenElement) {
+            if (el.requestFullscreen) el.requestFullscreen();
+          } else {
+            if (document.exitFullscreen) document.exitFullscreen();
+          }
+        };
+
+        // Поиск и сортировка в таблице
+        document.getElementById('filterTableInput').addEventListener('input', renderWordsTable);
+        document.getElementById('sortTableSelect').onchange = renderWordsTable;
+
+        // Экспорт и копирование
+        document.getElementById('btnExportPng').onclick = exportPng;
+        document.getElementById('btnExportSvg').onclick = exportSvg;
+        document.getElementById('btnExportJson').onclick = exportJson;
+        document.getElementById('inputImportJson').onchange = importJson;
+        document.getElementById('btnCopyFrequencies').onclick = copyFrequenciesList;
+        document.getElementById('btnPrintCloud').onclick = () => {
+          document.getElementById('printDate').textContent = new Date().toLocaleDateString('ru-RU');
+          window.print();
+        };
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>

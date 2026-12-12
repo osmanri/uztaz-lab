@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>window.dataLayer=[];window.gtag=function(){};</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Match — Интерактивный тренажёр сопоставления | Ұстаз Лаб</title>
+  <meta name="description" content="Интерактивный тренажёр сопоставления слов, переводов, определений, формул и изображений для школы. 5 игровых режимов, библиотека наборов, конструктор упражнений, работа офлайн.">
+  <link rel="canonical" href="https://ustazlab.kz/app/word-match.html">
+
+  <!-- Open Graph Tags -->
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
+  <meta property="og:title" content="Word Match — Интерактивный тренажёр сопоставления | Ұстаз Лаб">
+  <meta property="og:description" content="Интерактивный тренажёр сопоставления слов, переводов, определений, формул и изображений для школы: 5 игровых режимов и библиотека наборов.">
+  <meta property="og:url" content="https://ustazlab.kz/app/word-match.html">
+  <meta property="og:image" content="https://ustazlab.kz/images/screenshot_word-match.jpg">
+
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Word Match — Интерактивный тренажёр сопоставления | Ұстаз Лаб">
+  <meta name="twitter:description" content="Интерактивный тренажёр сопоставления слов, переводов, определений, формул и изображений для уроков.">
+  <meta name="twitter:image" content="https://ustazlab.kz/images/screenshot_word-match.jpg">
+    <link rel="icon" type="image/svg+xml" href="images/fav-word-match.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --brand-magenta: #9C00AE;
+      --brand-violet: #6300CA;
+      --brand-blue: #1300F6;
+      --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
+      --accent-orange: #EA580C;
+      --accent-orange-hover: #C2410C;
+      --accent-orange-light: #FFEDD5;
+      
+      --success: #10B981;
+      --success-light: #D1FAE5;
+      --danger: #EF4444;
+      --danger-light: #FEE2E2;
+      --warning: #F59E0B;
+      
+      --bg: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --border-hover: #CBD5E1;
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      
+      --shadow: 0 4px 6px -1px rgba(99, 0, 202, 0.08), 0 2px 4px -2px rgba(19, 0, 246, 0.05);
+      --shadow-lg: 0 12px 28px -4px rgba(99, 0, 202, 0.15), 0 6px 12px -3px rgba(156, 0, 174, 0.08);
+      --shadow-brand: 0 8px 20px -2px rgba(99, 0, 202, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* Header */
+    header {
+      background: var(--brand-gradient);
+      color: white;
+      padding: 1.15rem 1.5rem;
+      box-shadow: 0 6px 20px rgba(99, 0, 202, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-lg);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      backdrop-filter: blur(8px);
+    }
+    .header-title h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .header-title p {
+      font-size: 0.85rem;
+      color: #E0E7FF;
+      margin-top: 2px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.15rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-brand {
+      background: var(--brand-gradient);
+      color: white;
+      box-shadow: var(--shadow-brand);
+    }
+    .btn-brand:hover {
+      box-shadow: 0 10px 24px -2px rgba(99, 0, 202, 0.5);
+      filter: brightness(1.08);
+    }
+    .btn-accent {
+      background: var(--accent-orange);
+      color: white;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+    }
+    .btn-accent:hover { background: var(--accent-orange-hover); }
+    .btn-outline {
+      background: white;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      background: #F1F5F9;
+      border-color: var(--border-hover);
+    }
+    .btn-header {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: white;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+    }
+    .btn-header:hover { background: rgba(255, 255, 255, 0.3); }
+    .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.82rem; border-radius: var(--radius-sm); }
+
+    /* Lang Switcher */
+    .lang-switcher {
+      display: flex;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: white;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: white;
+      color: var(--brand-violet);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Sub-header Mode Selector */
+    .modes-bar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      position: sticky;
+      top: 72px;
+      z-index: 40;
+    }
+    .modes-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0.4rem 1rem;
+      gap: 0.5rem;
+    }
+    .modes-container::-webkit-scrollbar { display: none; }
+    .mode-tab-btn {
+      padding: 0.65rem 1.1rem;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-radius: var(--radius-md);
+      transition: all 0.2s;
+    }
+    .mode-tab-btn:hover {
+      background: #F1F5F9;
+      color: var(--brand-violet);
+    }
+    .mode-tab-btn.active {
+      background: linear-gradient(135deg, rgba(156, 0, 174, 0.1), rgba(99, 0, 202, 0.15));
+      color: var(--brand-violet);
+      border-color: rgba(99, 0, 202, 0.3);
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem 1rem;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Layout Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--brand-violet);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Active Set & Game HUD Bar */
+    .game-hud {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .hud-set-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .hud-set-category {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brand-violet);
+      background: rgba(99, 0, 202, 0.08);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-sm);
+    }
+    .hud-metrics {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .metric-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .metric-val {
+      font-family: "Inter", monospace;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--brand-violet);
+    }
+
+    /* Game Play Area */
+    .game-board-container {
+      position: relative;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      min-height: 480px;
+      box-shadow: var(--shadow);
+    }
+
+    /* MODE A: Two Column Click Cards */
+    .columns-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      position: relative;
+    }
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .col-header {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.25rem;
+      text-align: center;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .match-card {
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 72px;
+      position: relative;
+    }
+    .match-card:hover:not(.matched):not(.disabled) {
+      border-color: var(--brand-violet);
+      background: #FAF5FF;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(99, 0, 202, 0.12);
+    }
+    .match-card.selected {
+      border-color: var(--brand-violet);
+      background: #F3E8FF;
+      color: var(--brand-violet);
+      box-shadow: 0 0 0 3px rgba(99, 0, 202, 0.25);
+      transform: scale(1.02);
+    }
+    .match-card.matched {
+      background: var(--success-light);
+      border-color: var(--success);
+      color: #065F46;
+      cursor: default;
+      opacity: 0.85;
+      transform: none !important;
+    }
+    .match-card.matched::after {
+      content: "✓";
+      position: absolute;
+      right: 12px;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--success);
+    }
+    .match-card.wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: #991B1B;
+      animation: shake 0.4s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    /* MODE B: Drag and Drop */
+    .drag-target-zone {
+      border: 2px dashed #CBD5E1;
+      background: #F8FAFC;
+      border-radius: var(--radius-md);
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+      transition: all 0.2s;
+    }
+    .drag-target-zone.drag-over {
+      border-color: var(--brand-violet);
+      background: #FAF5FF;
+    }
+    .draggable-item {
+      cursor: grab;
+      user-select: none;
+    }
+    .draggable-item:active { cursor: grabbing; }
+
+    /* MODE C: SVG Connecting Lines Canvas */
+    .line-canvas-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .conn-line {
+      stroke-width: 4;
+      stroke-linecap: round;
+      transition: stroke 0.2s, stroke-width 0.2s;
+    }
+    .conn-line.active-drag {
+      stroke: var(--brand-violet);
+      stroke-dasharray: 6 4;
+    }
+    .conn-line.matched {
+      stroke: var(--success);
+    }
+
+    /* MODE D: Memory Flip Cards */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1rem;
+      perspective: 1000px;
+    }
+    .memory-card {
+      height: 130px;
+      cursor: pointer;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.4s;
+    }
+    .memory-card.flipped {
+      transform: rotateY(180deg);
+    }
+    .memory-card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+    .memory-card-back {
+      background: var(--brand-gradient);
+      color: white;
+      font-size: 1.8rem;
+    }
+    .memory-card-front {
+      background: white;
+      color: var(--text);
+      border: 2px solid var(--border);
+      transform: rotateY(180deg);
+    }
+    .memory-card.matched .memory-card-front {
+      background: var(--success-light);
+      border-color: var(--success);
+      color: #065F46;
+    }
+
+    /* MODE E: Multiple Choice Quiz */
+    .choice-game-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .choice-prompt-card {
+      background: linear-gradient(135deg, rgba(156, 0, 174, 0.08), rgba(99, 0, 202, 0.12));
+      border: 2px solid rgba(99, 0, 202, 0.2);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .choice-prompt-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--brand-violet);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 0.5rem;
+    }
+    .choice-prompt-word {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .choice-options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .choice-btn {
+      padding: 1.25rem 1.5rem;
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .choice-btn:hover {
+      border-color: var(--brand-violet);
+      background: #FAF5FF;
+      transform: translateY(-2px);
+    }
+
+    /* End Screen Modal / Overlay */
+    .end-screen {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+    .end-screen.show { display: flex; animation: fadeIn 0.3s ease; }
+    .end-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      max-width: 560px;
+      width: 100%;
+      padding: 2.25rem 2rem;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .end-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--brand-gradient);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      margin: 0 auto 1rem;
+      box-shadow: var(--shadow-brand);
+    }
+    .end-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+    .end-metric-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 0.5rem;
+    }
+    .end-metric-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .end-metric-val {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--brand-violet);
+      margin-top: 0.2rem;
+    }
+
+    /* Sets Library Grid */
+    .sets-filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .filter-chip {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-lg);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .filter-chip.active {
+      background: var(--brand-violet);
+      color: white;
+      border-color: var(--brand-violet);
+    }
+
+    .sets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+    .set-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .set-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(99, 0, 202, 0.4);
+    }
+    .set-card.active-set {
+      border: 2px solid var(--brand-violet);
+      background: #FAF5FF;
+    }
+    .set-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+    }
+    .set-icon {
+      font-size: 2rem;
+      width: 52px;
+      height: 52px;
+      background: rgba(99, 0, 202, 0.08);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .set-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+    .set-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 1rem;
+    }
+
+    /* Custom Builder Tab */
+    .builder-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+    .builder-table th, .builder-table td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .builder-input {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+    }
+    .builder-input:focus {
+      outline: none;
+      border-color: var(--brand-violet);
+    }
+
+    /* Settings Panel */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .setting-item {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+    .setting-header {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--brand-violet);
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Footer */
+    footer {
+      background: white;
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1rem;
+      margin-top: auto;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Print Styles */
+    @media print {
+      header, .modes-bar, .header-actions, .btn, footer, .no-print {
+        display: none !important;
+      }
+      body { background: white; color: black; }
+      main { max-width: 100%; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
+
+    /* Подвал приложения Ұстаз Лаб */
+    .app-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 16px 0;
+      margin-top: auto;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .app-footer .footer-copy {
+      font-weight: 500;
+    }
+    .app-footer .footer-link {
+      color: #6300CA;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s ease;
+    }
+    .app-footer .footer-link:hover {
+      color: #9C00AE;
+      text-decoration: underline;
+    }
+    @media (max-width: 576px) {
+      .app-footer .container,
+      .app-footer > div {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo-area">
+        <span class="brand-badge">Ұстаз Лаб</span>
+        <div class="header-title">
+          <h1>⚡ Word Match</h1>
+          <p data-i18n="appSubtitle">Интерактивный тренажёр сопоставления слов, терминов и формул</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-header no-print" id="btnFullscreen" title="Полноэкранный режим">
+          ⛶ <span data-i18n="fullscreenBtn">На весь экран</span>
+        </button>
+        <button class="btn btn-header no-print" id="btnPrintA4" title="Печать листа заданий A4">
+          🖨️ <span data-i18n="printBtn">Печать A4</span>
+        </button>
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kz">KZ</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation / Modes Bar -->
+  <nav class="modes-bar no-print">
+    <div class="modes-container">
+      <button class="mode-tab-btn active" data-tab="game">
+        🎮 <span data-i18n="tabGame">Тренажёр сопоставления</span>
+      </button>
+      <button class="mode-tab-btn" data-tab="library">
+        📚 <span data-i18n="tabLibrary">Библиотека наборов (12)</span>
+      </button>
+      <button class="mode-tab-btn" data-tab="builder">
+        🛠️ <span data-i18n="tabBuilder">Конструктор наборов</span>
+      </button>
+      <button class="mode-tab-btn" data-tab="errors">
+        🔄 <span data-i18n="tabErrors">Повторение ошибок</span>
+      </button>
+      <button class="mode-tab-btn" data-tab="settings">
+        ⚙️ <span data-i18n="tabSettings">Настройки игры</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main>
+
+    <!-- TAB 1: GAME BOARD -->
+    <div id="tab-game" class="tab-pane active">
+      
+      <!-- HUD Bar -->
+      <div class="game-hud">
+        <div class="hud-left">
+          <div>
+            <div class="hud-set-title" id="hudSetTitle">English A1 — Базовые слова</div>
+            <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.25rem;">
+              <span class="hud-set-category" id="hudSetCategory">Английский язык</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted);" id="hudPairCount">8 пар</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode selector pills inside game -->
+        <div style="display: flex; gap: 0.4rem; background: #F1F5F9; padding: 3px; border-radius: var(--radius-md);" class="no-print">
+          <button class="btn btn-sm btn-outline active-mode" data-mode="cards" title="Режим А: Карточки">🎴 Карточки</button>
+          <button class="btn btn-sm btn-outline" data-mode="drag" title="Режим B: Перетаскивание">🖐️ Drag & Drop</button>
+          <button class="btn btn-sm btn-outline" data-mode="lines" title="Режим C: Соединение линиями">〰️ Линии</button>
+          <button class="btn btn-sm btn-outline" data-mode="memory" title="Режим D: Память">🧠 Мемори</button>
+          <button class="btn btn-sm btn-outline" data-mode="choice" title="Режим E: Тест">🎯 Тест</button>
+        </div>
+
+        <div class="hud-metrics">
+          <div class="metric-pill">
+            <span style="color: var(--success);">✓</span>
+            <span data-i18n="matchedLabel">Собрано:</span>
+            <span class="metric-val" id="hudMatched">0 / 8</span>
+          </div>
+          <div class="metric-pill">
+            <span style="color: var(--danger);">✗</span>
+            <span data-i18n="errorsLabel">Ошибок:</span>
+            <span class="metric-val" id="hudErrors" style="color: var(--danger);">0</span>
+          </div>
+          <div class="metric-pill">
+            <span>⏱️</span>
+            <span class="metric-val" id="hudTimer">00:00</span>
+          </div>
+          <button class="btn btn-sm btn-outline" id="btnRestartGame" title="Перезапустить упражнение">🔄</button>
+        </div>
+      </div>
+
+      <!-- Interactive Game Board Container -->
+      <div class="game-board-container" id="gameBoardContainer">
+        <!-- Connecting SVG Canvas for Line Mode -->
+        <svg class="line-canvas-svg" id="lineCanvasSvg"></svg>
+
+        <!-- Dynamic Game Containers for 5 Modes -->
+        <div id="gameModeContent">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TAB 2: SETS LIBRARY -->
+    <div id="tab-library" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>📚 <span data-i18n="libTitle">Библиотека готовых наборов</span></span>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-sm btn-brand" id="btnExportAllJson">📁 Экспорт JSON</button>
+            <button class="btn btn-sm btn-outline" id="btnImportJson">📥 Импорт JSON</button>
+            <input type="file" id="jsonFileInput" accept=".json" style="display: none;">
+          </div>
+        </div>
+
+        <!-- Filter chips -->
+        <div class="sets-filter-bar">
+          <button class="filter-chip active" data-cat="all">Все предметы</button>
+          <button class="filter-chip" data-cat="english">English</button>
+          <button class="filter-chip" data-cat="kazakh">Қазақ тілі</button>
+          <button class="filter-chip" data-cat="russian">Русский язык</button>
+          <button class="filter-chip" data-cat="cs">Информатика</button>
+          <button class="filter-chip" data-cat="biology">Биология</button>
+          <button class="filter-chip" data-cat="physics">Физика</button>
+          <button class="filter-chip" data-cat="math">Математика</button>
+          <button class="filter-chip" data-cat="custom">Мои наборы</button>
+        </div>
+
+        <div class="sets-grid" id="setsGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: CUSTOM SET BUILDER -->
+    <div id="tab-builder" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>🛠️ <span data-i18n="builderTitle">Конструктор собственных наборов</span></span>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-sm btn-accent" id="btnSaveSet">💾 Сохранить набор</button>
+            <button class="btn btn-sm btn-outline" id="btnExportCurrentCsv">📄 Экспорт в CSV</button>
+            <button class="btn btn-sm btn-outline" id="btnNewSet">➕ Новый набор</button>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+          <div>
+            <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">Название набора:</label>
+            <input type="text" id="builderTitleInput" class="builder-input" value="Мой новый набор">
+          </div>
+          <div>
+            <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">Категория / Предмет:</label>
+            <select id="builderCategorySelect" class="builder-input">
+              <option value="english">Английский язык</option>
+              <option value="kazakh">Қазақ тілі</option>
+              <option value="russian">Русский язык</option>
+              <option value="cs">Информатика</option>
+              <option value="biology">Биология</option>
+              <option value="physics">Физика</option>
+              <option value="math">Математика</option>
+              <option value="other">Другое</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+          <div>
+            <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">Заголовок левой колонки:</label>
+            <input type="text" id="builderColLeft" class="builder-input" value="Слово / Понятие">
+          </div>
+          <div>
+            <label style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">Заголовок правой колонки:</label>
+            <input type="text" id="builderColRight" class="builder-input" value="Перевод / Определение">
+          </div>
+        </div>
+
+        <!-- Pairs Table -->
+        <div style="overflow-x: auto;">
+          <table class="builder-table" id="builderPairsTable">
+            <thead>
+              <tr>
+                <th style="width: 50px;">#</th>
+                <th>Элемент A (Слева)</th>
+                <th>Элемент B (Справа)</th>
+                <th>Подсказка (необязательно)</th>
+                <th style="width: 100px;">Действия</th>
+              </tr>
+            </thead>
+            <tbody id="builderPairsTbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top: 1rem; display: flex; gap: 0.75rem;">
+          <button class="btn btn-outline" id="btnAddPairRow">➕ Добавить пару</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ERROR REVISION -->
+    <div id="tab-errors" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>🔄 <span data-i18n="errorReviewTitle">Повторение ошибок</span></span>
+          <button class="btn btn-sm btn-brand" id="btnStartErrorReview">🎯 Тренировать только ошибки</button>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;" data-i18n="errorReviewSub">
+          Здесь накапливаются пары, в которых вы допускали неточности во время тренировок. Закрепите проблемный материал!
+        </p>
+
+        <div id="errorStatsContainer">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: SETTINGS -->
+    <div id="tab-settings" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>⚙️ <span data-i18n="settingsTitle">Настройки игры</span></span>
+          <button class="btn btn-sm btn-outline" id="btnResetSettings">Сбросить настройки</button>
+        </div>
+
+        <div class="settings-grid">
+          <div class="setting-item">
+            <div class="setting-header">
+              <span>Количество пар в раунде</span>
+              <span id="setNumPairsLabel" style="font-weight: 800;">8</span>
+            </div>
+            <select id="settingNumPairs" class="builder-input">
+              <option value="4">4 пары (Быстро)</option>
+              <option value="6">6 пар</option>
+              <option value="8" selected>8 пар (Стандарт)</option>
+              <option value="10">10 пар</option>
+              <option value="12">12 пар</option>
+              <option value="15">15 пар</option>
+              <option value="20">20 пар (Максимум)</option>
+            </select>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-header">
+              <span>Звуковые эффекты</span>
+              <input type="checkbox" id="settingSound" checked style="width: 20px; height: 20px; cursor: pointer;">
+            </div>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">Синтезированные сигналы при правильном и ошибочном ответе (Web Audio API).</p>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-header">
+              <span>Таймер раунда</span>
+              <input type="checkbox" id="settingTimer" checked style="width: 20px; height: 20px; cursor: pointer;">
+            </div>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">Отсчёт затраченного времени на решение упражнения.</p>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-header">
+              <span>Перемешивание вариантов</span>
+              <input type="checkbox" id="settingShuffle" checked style="width: 20px; height: 20px; cursor: pointer;">
+            </div>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">Случайный порядок карточек в правом столбце при каждом запуске.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- End Game Modal -->
+  <div class="end-screen" id="endScreenModal">
+    <div class="end-card">
+      <div class="end-badge">🏆</div>
+      <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--text);" id="endTitle">Отличная работа!</h2>
+      <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 0.25rem;" id="endSubtitle">Все пары успешно сопоставлены!</p>
+
+      <div class="end-metrics-grid">
+        <div class="end-metric-box">
+          <div class="end-metric-label">Собрано пар</div>
+          <div class="end-metric-val" id="endMatchedVal">8</div>
+        </div>
+        <div class="end-metric-box">
+          <div class="end-metric-label">Ошибок</div>
+          <div class="end-metric-val" id="endErrorsVal" style="color: var(--danger);">0</div>
+        </div>
+        <div class="end-metric-box">
+          <div class="end-metric-label">Точность</div>
+          <div class="end-metric-val" id="endAccuracyVal">100%</div>
+        </div>
+        <div class="end-metric-box">
+          <div class="end-metric-label">Время</div>
+          <div class="end-metric-val" id="endTimeVal">00:24</div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+        <button class="btn btn-brand" id="btnEndPlayAgain">🔄 Играть снова</button>
+        <button class="btn btn-accent" id="btnEndReviewErrors" style="display:none;">🎯 Повторить ошибки</button>
+        <button class="btn btn-outline" id="btnEndCopyStats">📋 Скопировать отчёт</button>
+        <button class="btn btn-outline" id="btnEndClose">✕ Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
+  <footer class="app-footer no-print">
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Word Match»</span>
+      <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
+        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT LOGIC -->
+  <script>
+    // --- LOCALIZATION ---
+    const I18N = {
+      ru: {
+        appSubtitle: "Интерактивный тренажёр сопоставления слов, терминов и формул",
+        fullscreenBtn: "На весь экран",
+        printBtn: "Печать A4",
+        tabGame: "Тренажёр сопоставления",
+        tabLibrary: "Библиотека наборов (12)",
+        tabBuilder: "Конструктор наборов",
+        tabErrors: "Повторение ошибок",
+        tabSettings: "Настройки игры",
+        matchedLabel: "Собрано:",
+        errorsLabel: "Ошибок:",
+        libTitle: "Библиотека готовых наборов",
+        builderTitle: "Конструктор собственных наборов",
+        errorReviewTitle: "Повторение ошибок",
+        errorReviewSub: "Здесь накапливаются пары, в которых вы допускали неточности во время тренировок. Закрепите проблемный материал!",
+        settingsTitle: "Настройки игры",
+        footerText: "Автономный образовательный тренажёр сопоставления. Поддерживает работу без интернета на смартфонах, планшетах и интерактивных досках."
+      },
+      kz: {
+        appSubtitle: "Сөздерді, терминдер мен формулаларды сәйкестендіру тренажеры",
+        fullscreenBtn: "Толық экран",
+        printBtn: "A4 басып шығару",
+        tabGame: "Сәйкестендіру жаттықтырғышы",
+        tabLibrary: "Жинақтар кітапханасы (12)",
+        tabBuilder: "Жинақ құрастырушысы",
+        tabErrors: "Қателермен жұмыс",
+        tabSettings: "Ойын баптаулары",
+        matchedLabel: "Жиналды:",
+        errorsLabel: "Қателер:",
+        libTitle: "Дайын жинақтар кітапханасы",
+        builderTitle: "Өз жинағыңды құрастыру",
+        errorReviewTitle: "Қателермен жұмыс",
+        errorReviewSub: "Мұнда жаттығу кезінде қателескен жұптар жинақталады. Түсінбеген сөздерді бекітіңіз!",
+        settingsTitle: "Ойын параметрлері",
+        footerText: "Автономды білім беру тренажеры. Интернетсіз смартфондарда, планшеттерде және интерактивті тақталарда жұмыс істейді."
+      },
+      en: {
+        appSubtitle: "Interactive matching trainer for vocabulary, terms, and formulas",
+        fullscreenBtn: "Fullscreen",
+        printBtn: "Print A4",
+        tabGame: "Matching Trainer",
+        tabLibrary: "Sets Library (12)",
+        tabBuilder: "Set Builder",
+        tabErrors: "Error Review",
+        tabSettings: "Game Settings",
+        matchedLabel: "Matched:",
+        errorsLabel: "Errors:",
+        libTitle: "Predefined Sets Library",
+        builderTitle: "Custom Set Builder",
+        errorReviewTitle: "Error Review",
+        errorReviewSub: "Cards where mistakes occurred accumulate here. Focus on your weaker pairs!",
+        settingsTitle: "Game Settings",
+        footerText: "Offline educational matching simulator. Operates seamlessly without internet on phones, tablets, and smartboards."
+      }
+    };
+
+    // --- 12 COMPREHENSIVE PREDEFINED DATA SETS ---
+    const DEFAULT_SETS = [
+      {
+        id: "en_a1",
+        title: "English A1 — Базовые слова",
+        category: "english",
+        icon: "🇬🇧",
+        desc: "Фундаментальный словарный запас для начинающих: дом, семья, базовые действия.",
+        colLeft: "English",
+        colRight: "Русский",
+        pairs: [
+          { left: "Apple", right: "Яблоко", hint: "Фрукт" },
+          { left: "Book", right: "Книга", hint: "Для чтения" },
+          { left: "House", right: "Дом", hint: "Здание" },
+          { left: "Friend", right: "Друг", hint: "Близкий человек" },
+          { left: "Water", right: "Вода", hint: "Напиток" },
+          { left: "School", right: "Школа", hint: "Учебное заведение" },
+          { left: "Family", right: "Семья", hint: "Родные люди" },
+          { left: "Sun", right: "Солнце", hint: "Звезда" },
+          { left: "Bread", right: "Хлеб", hint: "Еда" },
+          { left: "Time", right: "Время", hint: "Часы" }
+        ]
+      },
+      {
+        id: "en_a2",
+        title: "English A2 — Повседневная лексика",
+        category: "english",
+        icon: "🗣️",
+        desc: "Лексика для повседневного общения, путешествий и покупок.",
+        colLeft: "English",
+        colRight: "Русский",
+        pairs: [
+          { left: "Airport", right: "Аэропорт" },
+          { left: "Medicine", right: "Лекарство" },
+          { left: "Weather", right: "Погода" },
+          { left: "Ticket", right: "Билет" },
+          { left: "Journey", right: "Путешествие" },
+          { left: "Neighbor", right: "Сосед" },
+          { left: "Breakfast", right: "Завтрак" },
+          { left: "Schedule", right: "Расписание" },
+          { left: "Luggage", right: "Багаж" },
+          { left: "Receipt", right: "Чек / Квитанция" }
+        ]
+      },
+      {
+        id: "en_b1",
+        title: "English B1 — Продвинутая лексика",
+        category: "english",
+        icon: "🎓",
+        desc: "Абстрактные понятия, деловое общение и дискуссии.",
+        colLeft: "English",
+        colRight: "Русский",
+        pairs: [
+          { left: "Environment", right: "Окружающая среда" },
+          { left: "Opportunity", right: "Возможность" },
+          { left: "Achievement", right: "Достижение" },
+          { left: "Challenge", right: "Вызов / Сложная задача" },
+          { left: "Confidence", right: "Уверенность" },
+          { left: "Development", right: "Развитие" },
+          { left: "Experience", right: "Опыт" },
+          { left: "Improvement", right: "Улучшение" },
+          { left: "Responsibility", right: "Ответственность" },
+          { left: "Sustainable", right: "Устойчивый / Экологичный" }
+        ]
+      },
+      {
+        id: "en_verbs",
+        title: "English — Неправильные глаголы",
+        category: "english",
+        icon: "⚡",
+        desc: "Три формы ключевых неправильных глаголов английского языка.",
+        colLeft: "Infinitive (V1)",
+        colRight: "Past Simple (V2) / V3",
+        pairs: [
+          { left: "Begin", right: "Began (begun)" },
+          { left: "Break", right: "Broke (broken)" },
+          { left: "Choose", right: "Chose (chosen)" },
+          { left: "Fly", right: "Flew (flown)" },
+          { left: "Grow", right: "Grew (grown)" },
+          { left: "Know", right: "Knew (known)" },
+          { left: "Speak", right: "Spoke (spoken)" },
+          { left: "Take", right: "Took (taken)" },
+          { left: "Write", right: "Wrote (written)" },
+          { left: "Think", right: "Thought (thought)" }
+        ]
+      },
+      {
+        id: "en_phrasal",
+        title: "English — Phrasal Verbs",
+        category: "english",
+        icon: "🧩",
+        desc: "Популярные фразовые глаголы английского языка.",
+        colLeft: "Phrasal Verb",
+        colRight: "Значение (RU)",
+        pairs: [
+          { left: "Give up", right: "Сдаваться / Бросать" },
+          { left: "Look for", right: "Искать" },
+          { left: "Find out", right: "Выяснять / Узнавать" },
+          { left: "Turn on", right: "Включать" },
+          { left: "Turn off", right: "Выключать" },
+          { left: "Put off", right: "Откладывать на потом" },
+          { left: "Carry on", right: "Продолжать" },
+          { left: "Run out of", right: "Заканчиваться (о ресурсе)" },
+          { left: "Look after", right: "Присматривать / Заботиться" },
+          { left: "Break down", right: "Ломаться (о механизме)" }
+        ]
+      },
+      {
+        id: "en_class",
+        title: "English — Classroom Vocabulary",
+        category: "english",
+        icon: "🏫",
+        desc: "Лексика школьного урока и взаимодействия в классе.",
+        colLeft: "Classroom Word",
+        colRight: "Перевод",
+        pairs: [
+          { left: "Blackboard", right: "Классная доска" },
+          { left: "Textbook", right: "Учебник" },
+          { left: "Assignment", right: "Задание" },
+          { left: "Desk", right: "Парта" },
+          { left: "Timetable", right: "Расписание уроков" },
+          { left: "Eraser", right: "Ластик" },
+          { left: "Notebook", right: "Тетрадь" },
+          { left: "Ruler", right: "Линейка" },
+          { left: "Break", right: "Перемена" },
+          { left: "Grade", right: "Оценка" }
+        ]
+      },
+      {
+        id: "kz_basic",
+        title: "Қазақ тілі — Базовая лексика",
+        category: "kazakh",
+        icon: "🇰🇿",
+        desc: "Қазақ тілінің күнделікті тұрмыстық негізгі сөздері мен аудармасы.",
+        colLeft: "Қазақша",
+        colRight: "Русский",
+        pairs: [
+          { left: "Мектеп", right: "Школа" },
+          { left: "Кітап", right: "Книга" },
+          { left: "Ұстаз", right: "Учитель" },
+          { left: "Дос", right: "Друг" },
+          { left: "Отан", right: "Родина" },
+          { left: "Шаңырақ", right: "Семейный очаг" },
+          { left: "Дәптер", right: "Тетрадь" },
+          { left: "Қалам", right: "Ручка" },
+          { left: "Көктем", right: "Весна" },
+          { left: "Ғылым", right: "Наука" }
+        ]
+      },
+      {
+        id: "ru_terms",
+        title: "Русский язык — Части речи и термины",
+        category: "russian",
+        icon: "📖",
+        desc: "Морфология и синтаксис: термин и его определение.",
+        colLeft: "Термин",
+        colRight: "Определение / Вопрос",
+        pairs: [
+          { left: "Имя существительное", right: "Обозначает предмет (Кто? Что?)" },
+          { left: "Имя прилагательное", right: "Обозначает признак предмета (Какой? Чей?)" },
+          { left: "Глагол", right: "Обозначает действие (Что делать?)" },
+          { left: "Имя числительное", right: "Обозначает число или порядок (Сколько?)" },
+          { left: "Местоимение", right: "Указывает на предмет, не называя его" },
+          { left: "Наречие", right: "Обозначает признак действия (Как? Где? Куда?)" },
+          { left: "Подлежащее", right: "Главный член предложения (Кто? Что?)" },
+          { left: "Сказуемое", right: "Главный член предложения (Что делает?)" },
+          { left: "Определение", right: "Второстепенный член предложения (Какой?)" },
+          { left: "Обстоятельство", right: "Второстепенный член (Где? Куда? Откуда? Как?)" }
+        ]
+      },
+      {
+        id: "cs_terms",
+        title: "Информатика — Основные понятия",
+        category: "cs",
+        icon: "💻",
+        desc: "Базовые структуры данных, алгоритмы и архитектура ЭВМ.",
+        colLeft: "Термин",
+        colRight: "Определение",
+        pairs: [
+          { left: "Алгоритм", right: "Четкая последовательность команд" },
+          { left: "Бит", right: "Наименьшая единица измерения информации" },
+          { left: "Байт", right: "Единица данных, равная 8 битам" },
+          { left: "Процессор (CPU)", right: "Устройство обработки инструкций и данных" },
+          { left: "ОЗУ (RAM)", right: "Энергозависимая оперативная память" },
+          { left: "Массив", right: "Упорядоченный набор однотипных элементов" },
+          { left: "Пиксель", right: "Наименьший элемент цифрового растрового изображения" },
+          { left: "Компилятор", right: "Переводчик кода программы в машинный язык" },
+          { left: "Интерфейс", right: "Способ взаимодействия пользователя с системой" },
+          { left: "База данных", right: "Структурированное хранилище информации" }
+        ]
+      },
+      {
+        id: "bio_cells",
+        title: "Биология — Органоиды клетки",
+        category: "biology",
+        icon: "🔬",
+        desc: "Строение клетки: органоид и его ключевая функция.",
+        colLeft: "Органоид",
+        colRight: "Функция в клетке",
+        pairs: [
+          { left: "Ядро", right: "Хранение и репликация ДНК" },
+          { left: "Митохондрия", right: "Клеточное дыхание и синтез АТФ" },
+          { left: "Хлоропласт", right: "Фотосинтез (только у растений)" },
+          { left: "Рибосома", right: "Синтез полипептидных цепочек (белков)" },
+          { left: "Аппарат Гольджи", right: "Модификация, сортировка и секреция веществ" },
+          { left: "Клеточная стенка", right: "Жесткая целлюлозная опора у растений" },
+          { left: "Центральная вакуоль", right: "Поддержание тургорного давления" },
+          { left: "Лизосома", right: "Внутриклеточное расщепление биополимеров" },
+          { left: "Плазматическая мембрана", right: "Избирательный барьер и транспорт" },
+          { left: "Эндоплазматическая сеть", right: "Транспорт и синтез липидов/белков" }
+        ]
+      },
+      {
+        id: "phys_units",
+        title: "Физика — Величины и единицы СИ",
+        category: "physics",
+        icon: "📐",
+        desc: "Физическая величина и её основная единица измерения в СИ.",
+        colLeft: "Физическая величина",
+        colRight: "Единица измерения СИ",
+        pairs: [
+          { left: "Сила (F)", right: "Ньютон (Н)" },
+          { left: "Давление (p)", right: "Паскаль (Па)" },
+          { left: "Работа и энергия (A, E)", right: "Джоуль (Дж)" },
+          { left: "Мощность (N, P)", right: "Ватт (Вт)" },
+          { left: "Электрический заряд (q)", right: "Кулон (Кл)" },
+          { left: "Сила тока (I)", right: "Ампер (А)" },
+          { left: "Электрическое напряжение (U)", right: "Вольт (В)" },
+          { left: "Электрическое сопротивление (R)", right: "Ом (Ом)" },
+          { left: "Частота колебаний (ν)", right: "Герц (Гц)" },
+          { left: "Температура (T)", right: "Кельвин (К)" }
+        ]
+      },
+      {
+        id: "math_formulas",
+        title: "Математика — Формулы и названия",
+        category: "math",
+        icon: "🔢",
+        desc: "Геометрические формулы и формулы сокращенного умножения.",
+        colLeft: "Формула",
+        colRight: "Название / Понятие",
+        pairs: [
+          { left: "a² + b² = c²", right: "Теорема Пифагора" },
+          { left: "S = πr²", right: "Площадь круга" },
+          { left: "C = 2πr", right: "Длина окружности" },
+          { left: "S = (a · h) / 2", right: "Площадь треугольника" },
+          { left: "(a + b)² = a² + 2ab + b²", right: "Квадрат суммы" },
+          { left: "a² - b² = (a - b)(a + b)", right: "Разность квадратов" },
+          { left: "V = a · b · c", right: "Объем прямоугольного параллелепипеда" },
+          { left: "D = b² - 4ac", right: "Дискриминант квадратного уравнения" },
+          { left: "sin²α + cos²α = 1", right: "Основное тригонометрическое тождество" },
+          { left: "y = kx + b", right: "Линейная функция" }
+        ]
+      }
+    ];
+
+    // --- APPLICATION STATE ---
+    const STATE = {
+      lang: 'ru',
+      activeTab: 'game',
+      activeMode: 'cards', // 'cards', 'drag', 'lines', 'memory', 'choice'
+      currentSetId: 'en_a1',
+      customSets: [],
+      errorRegistry: {}, // key: "left|right", val: { left, right, errors: number, setName: string }
+      
+      // Active Game Session
+      gamePairs: [],
+      matchedPairs: new Set(),
+      selectedLeft: null,
+      selectedRight: null,
+      errorsCount: 0,
+      matchedCount: 0,
+      startTime: 0,
+      timerInterval: null,
+      elapsedSeconds: 0,
+      isReviewingErrors: false,
+      
+      // Memory mode state
+      memoryFlipped: [],
+      
+      // Choice mode state
+      choiceCurrentIndex: 0,
+      
+      // Drag/Line mode state
+      draggingElement: null,
+      connectingStartCard: null,
+      activeLineSvg: null,
+      
+      // Settings
+      settings: {
+        numPairs: 8,
+        sound: true,
+        timer: true,
+        shuffle: true
+      }
+    };
+
+    // --- STORAGE ---
+    const STORAGE_KEY = 'ustazlab_word_match_v1';
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.lang) STATE.lang = parsed.lang;
+          if (parsed.customSets) STATE.customSets = parsed.customSets;
+          if (parsed.errorRegistry) STATE.errorRegistry = parsed.errorRegistry;
+          if (parsed.settings) Object.assign(STATE.settings, parsed.settings);
+        }
+      } catch (e) {
+        console.warn('Storage load error', e);
+      }
+    }
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lang: STATE.lang,
+          customSets: STATE.customSets,
+          errorRegistry: STATE.errorRegistry,
+          settings: STATE.settings
+        }));
+      } catch (e) {
+        console.warn('Storage save error', e);
+      }
+    }
+
+    // --- AUDIO FEEDBACK (Web Audio API synthesis) ---
+    let audioCtx = null;
+    function playBeep(type) {
+      if (!STATE.settings.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+        if (type === 'success') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.1); // E5
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now); // A3
+          osc.frequency.exponentialRampToValueAtTime(146.83, now + 0.15); // D3
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.25);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    // --- INITIALIZATION ---
+    document.addEventListener('DOMContentLoaded', () => {
+      loadStorage();
+      setupLocalization();
+      setupTabs();
+      setupGameModeButtons();
+      setupSetsLibrary();
+      setupCustomBuilder();
+      setupErrorRevision();
+      setupSettings();
+      setupModalAndActions();
+
+      // Launch default set
+      loadSetAndStartGame(STATE.currentSetId);
+    });
+
+    // --- LOCALIZATION HANDLER ---
+    function setupLocalization() {
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+      setLanguage(STATE.lang);
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      STATE.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
+      });
+
+      renderSetsGrid();
+      saveStorage();
+    }
+
+    // --- TABS CONTROLLER ---
+    function setupTabs() {
+      document.querySelectorAll('.mode-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-tab');
+          switchTab(tab);
+        });
+      });
+    }
+
+    function switchTab(tab) {
+      STATE.activeTab = tab;
+      document.querySelectorAll('.mode-tab-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+      });
+      document.querySelectorAll('.tab-pane').forEach(p => {
+        p.classList.toggle('active', p.id === 'tab-' + tab);
+      });
+
+      if (tab === 'library') renderSetsGrid();
+      if (tab === 'errors') renderErrorRevision();
+    }
+
+    function setupGameModeButtons() {
+      document.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('active-mode', 'btn-brand'));
+          btn.classList.add('active-mode', 'btn-brand');
+          STATE.activeMode = btn.getAttribute('data-mode');
+          restartCurrentGame();
+        });
+      });
+    }
+
+    // --- GET ACTIVE SET ---
+    function getActiveSet() {
+      const all = DEFAULT_SETS.concat(STATE.customSets);
+      return all.find(s => s.id === STATE.currentSetId) || DEFAULT_SETS[0];
+    }
+
+    // --- GAME ENGINE ---
+    function loadSetAndStartGame(setId, errorSubset = null) {
+      STATE.currentSetId = setId;
+      const set = getActiveSet();
+
+      document.getElementById('hudSetTitle').innerText = set.title;
+      document.getElementById('hudSetCategory').innerText = set.category.toUpperCase();
+
+      // Filter pairs
+      let sourcePairs = errorSubset ? errorSubset : [...set.pairs];
+      if (STATE.settings.shuffle) {
+        sourcePairs.sort(() => Math.random() - 0.5);
+      }
+      
+      const maxCount = Math.min(sourcePairs.length, parseInt(STATE.settings.numPairs) || 8);
+      STATE.gamePairs = sourcePairs.slice(0, maxCount);
+
+      document.getElementById('hudPairCount').innerText = `${STATE.gamePairs.length} пар`;
+      restartCurrentGame();
+    }
+
+    function restartCurrentGame() {
+      // Clear line SVG
+      const svg = document.getElementById('lineCanvasSvg');
+      svg.innerHTML = '';
+
+      STATE.matchedPairs.clear();
+      STATE.selectedLeft = null;
+      STATE.selectedRight = null;
+      STATE.errorsCount = 0;
+      STATE.matchedCount = 0;
+      STATE.elapsedSeconds = 0;
+      STATE.memoryFlipped = [];
+      STATE.choiceCurrentIndex = 0;
+
+      updateHud();
+      startTimer();
+      renderActiveMode();
+    }
+
+    function startTimer() {
+      if (STATE.timerInterval) clearInterval(STATE.timerInterval);
+      STATE.startTime = Date.now();
+      const timerEl = document.getElementById('hudTimer');
+
+      if (!STATE.settings.timer) {
+        timerEl.innerText = '--:--';
+        return;
+      }
+
+      STATE.timerInterval = setInterval(() => {
+        STATE.elapsedSeconds = Math.floor((Date.now() - STATE.startTime) / 1000);
+        const mins = String(Math.floor(STATE.elapsedSeconds / 60)).padStart(2, '0');
+        const secs = String(STATE.elapsedSeconds % 60).padStart(2, '0');
+        timerEl.innerText = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    function updateHud() {
+      document.getElementById('hudMatched').innerText = `${STATE.matchedCount} / ${STATE.gamePairs.length}`;
+      document.getElementById('hudErrors').innerText = STATE.errorsCount;
+    }
+
+    function checkGameVictory() {
+      if (STATE.matchedCount >= STATE.gamePairs.length) {
+        if (STATE.timerInterval) clearInterval(STATE.timerInterval);
+        playBeep('success');
+        showEndScreen();
+      }
+    }
+
+    // --- RENDER 5 GAMEPLAY MODES ---
+    function renderActiveMode() {
+      const container = document.getElementById('gameModeContent');
+      container.innerHTML = '';
+      const set = getActiveSet();
+
+      if (STATE.activeMode === 'cards') {
+        renderModeCards(container, set);
+      } else if (STATE.activeMode === 'drag') {
+        renderModeDrag(container, set);
+      } else if (STATE.activeMode === 'lines') {
+        renderModeLines(container, set);
+      } else if (STATE.activeMode === 'memory') {
+        renderModeMemory(container);
+      } else if (STATE.activeMode === 'choice') {
+        renderModeChoice(container);
+      }
+    }
+
+    // --- MODE A: TWO COLUMN CLICK CARDS ---
+    function renderModeCards(container, set) {
+      const leftItems = STATE.gamePairs.map((p, i) => ({ text: p.left, pairIdx: i, hint: p.hint }));
+      const rightItems = STATE.gamePairs.map((p, i) => ({ text: p.right, pairIdx: i, hint: p.hint }));
+      
+      // Shuffle columns
+      leftItems.sort(() => Math.random() - 0.5);
+      rightItems.sort(() => Math.random() - 0.5);
+
+      container.innerHTML = `
+        <div class="columns-grid">
+          <div class="match-col" id="colLeft">
+            <div class="col-header">${set.colLeft || 'Колонка A'}</div>
+          </div>
+          <div class="match-col" id="colRight">
+            <div class="col-header">${set.colRight || 'Колонка B'}</div>
+          </div>
+        </div>
+      `;
+
+      const colL = document.getElementById('colLeft');
+      const colR = document.getElementById('colRight');
+
+      leftItems.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'match-card';
+        div.innerText = item.text;
+        div.setAttribute('data-side', 'left');
+        div.setAttribute('data-idx', item.pairIdx);
+        div.addEventListener('click', () => handleCardClick(div, 'left', item.pairIdx));
+        colL.appendChild(div);
+      });
+
+      rightItems.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'match-card';
+        div.innerText = item.text;
+        div.setAttribute('data-side', 'right');
+        div.setAttribute('data-idx', item.pairIdx);
+        div.addEventListener('click', () => handleCardClick(div, 'right', item.pairIdx));
+        colR.appendChild(div);
+      });
+    }
+
+    function handleCardClick(card, side, pairIdx) {
+      if (card.classList.contains('matched')) return;
+
+      if (side === 'left') {
+        document.querySelectorAll('#colLeft .match-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        STATE.selectedLeft = { el: card, idx: pairIdx };
+      } else {
+        document.querySelectorAll('#colRight .match-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        STATE.selectedRight = { el: card, idx: pairIdx };
+      }
+
+      // Check if both selected
+      if (STATE.selectedLeft && STATE.selectedRight) {
+        if (STATE.selectedLeft.idx === STATE.selectedRight.idx) {
+          // Success Match
+          playBeep('success');
+          STATE.selectedLeft.el.className = 'match-card matched';
+          STATE.selectedRight.el.className = 'match-card matched';
+          STATE.matchedCount++;
+          STATE.matchedPairs.add(STATE.selectedLeft.idx);
+          STATE.selectedLeft = null;
+          STATE.selectedRight = null;
+          updateHud();
+          checkGameVictory();
+        } else {
+          // Error Mismatch
+          playBeep('error');
+          STATE.errorsCount++;
+          recordPairError(STATE.selectedLeft.idx);
+          const leftEl = STATE.selectedLeft.el;
+          const rightEl = STATE.selectedRight.el;
+          leftEl.classList.add('wrong');
+          rightEl.classList.add('wrong');
+          setTimeout(() => {
+            leftEl.classList.remove('wrong', 'selected');
+            rightEl.classList.remove('wrong', 'selected');
+          }, 600);
+          STATE.selectedLeft = null;
+          STATE.selectedRight = null;
+          updateHud();
+        }
+      }
+    }
+
+    // --- MODE B: DRAG AND DROP ---
+    function renderModeDrag(container, set) {
+      const leftItems = STATE.gamePairs.map((p, i) => ({ text: p.left, pairIdx: i }));
+      const rightItems = STATE.gamePairs.map((p, i) => ({ text: p.right, pairIdx: i }));
+      leftItems.sort(() => Math.random() - 0.5);
+      rightItems.sort(() => Math.random() - 0.5);
+
+      container.innerHTML = `
+        <div class="columns-grid">
+          <div class="match-col" id="dragColLeft">
+            <div class="col-header">${set.colLeft || 'Перетащите отсюда'}</div>
+          </div>
+          <div class="match-col" id="dragColRight">
+            <div class="col-header">${set.colRight || 'Целевая колонка'}</div>
+          </div>
+        </div>
+      `;
+
+      const cL = document.getElementById('dragColLeft');
+      const cR = document.getElementById('dragColRight');
+
+      leftItems.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'match-card draggable-item';
+        div.innerText = item.text;
+        div.draggable = true;
+        div.setAttribute('data-idx', item.pairIdx);
+
+        div.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', item.pairIdx);
+          div.classList.add('selected');
+        });
+        div.addEventListener('dragend', () => div.classList.remove('selected'));
+
+        cL.appendChild(div);
+      });
+
+      rightItems.forEach(item => {
+        const zone = document.createElement('div');
+        zone.className = 'drag-target-zone';
+        zone.setAttribute('data-idx', item.pairIdx);
+        zone.innerHTML = `<div class="match-card" style="width:100%; border:none; box-shadow:none;">${item.text}</div>`;
+
+        zone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          zone.classList.add('drag-over');
+        });
+        zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('drag-over');
+          const draggedIdx = parseInt(e.dataTransfer.getData('text/plain'));
+          if (draggedIdx === item.pairIdx) {
+            playBeep('success');
+            zone.className = 'match-card matched';
+            const matchedLeft = document.querySelector(`#dragColLeft .draggable-item[data-idx="${draggedIdx}"]`);
+            if (matchedLeft) matchedLeft.className = 'match-card matched';
+            STATE.matchedCount++;
+            updateHud();
+            checkGameVictory();
+          } else {
+            playBeep('error');
+            STATE.errorsCount++;
+            recordPairError(draggedIdx);
+            zone.classList.add('wrong');
+            setTimeout(() => zone.classList.remove('wrong'), 500);
+            updateHud();
+          }
+        });
+
+        cR.appendChild(zone);
+      });
+    }
+
+    // --- MODE C: SVG CONNECTING LINES ---
+    function renderModeLines(container, set) {
+      renderModeCards(container, set);
+      const svg = document.getElementById('lineCanvasSvg');
+      svg.innerHTML = '';
+
+      // Re-route click handling to draw connecting SVG lines
+      let firstEl = null;
+
+      document.querySelectorAll('#gameBoardContainer .match-card').forEach(card => {
+        card.onclick = (e) => {
+          if (card.classList.contains('matched')) return;
+          if (!firstEl) {
+            firstEl = card;
+            card.classList.add('selected');
+          } else {
+            if (firstEl.getAttribute('data-side') === card.getAttribute('data-side')) {
+              firstEl.classList.remove('selected');
+              firstEl = card;
+              card.classList.add('selected');
+              return;
+            }
+
+            const idx1 = parseInt(firstEl.getAttribute('data-idx'));
+            const idx2 = parseInt(card.getAttribute('data-idx'));
+
+            if (idx1 === idx2) {
+              playBeep('success');
+              firstEl.className = 'match-card matched';
+              card.className = 'match-card matched';
+
+              // Draw SVG line connecting cards
+              drawLineBetweenCards(firstEl, card);
+
+              STATE.matchedCount++;
+              updateHud();
+              checkGameVictory();
+            } else {
+              playBeep('error');
+              STATE.errorsCount++;
+              recordPairError(idx1);
+              firstEl.classList.add('wrong');
+              card.classList.add('wrong');
+              const el1 = firstEl;
+              const el2 = card;
+              setTimeout(() => {
+                el1.classList.remove('wrong', 'selected');
+                el2.classList.remove('wrong', 'selected');
+              }, 500);
+            }
+            firstEl = null;
+          }
+        };
+      });
+    }
+
+    function drawLineBetweenCards(el1, el2) {
+      const board = document.getElementById('gameBoardContainer').getBoundingClientRect();
+      const r1 = el1.getBoundingClientRect();
+      const r2 = el2.getBoundingClientRect();
+
+      const x1 = (r1.left + r1.right) / 2 - board.left;
+      const y1 = (r1.top + r1.bottom) / 2 - board.top;
+      const x2 = (r2.left + r2.right) / 2 - board.left;
+      const y2 = (r2.top + r2.bottom) / 2 - board.top;
+
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', x1);
+      line.setAttribute('y1', y1);
+      line.setAttribute('x2', x2);
+      line.setAttribute('y2', y2);
+      line.setAttribute('class', 'conn-line matched');
+      document.getElementById('lineCanvasSvg').appendChild(line);
+    }
+
+    // --- MODE D: MEMORY FLIP CARDS ---
+    function renderModeMemory(container) {
+      const cards = [];
+      STATE.gamePairs.forEach((p, idx) => {
+        cards.push({ id: idx, side: 'A', text: p.left });
+        cards.push({ id: idx, side: 'B', text: p.right });
+      });
+      cards.sort(() => Math.random() - 0.5);
+
+      container.innerHTML = '<div class="memory-grid" id="memoryGrid"></div>';
+      const grid = document.getElementById('memoryGrid');
+
+      cards.forEach(c => {
+        const cardDiv = document.createElement('div');
+        cardDiv.className = 'memory-card';
+        cardDiv.setAttribute('data-pair-id', c.id);
+        cardDiv.innerHTML = `
+          <div class="memory-card-face memory-card-back">⚡</div>
+          <div class="memory-card-face memory-card-front">${c.text}</div>
+        `;
+
+        cardDiv.addEventListener('click', () => {
+          if (cardDiv.classList.contains('flipped') || cardDiv.classList.contains('matched') || STATE.memoryFlipped.length >= 2) return;
+          cardDiv.classList.add('flipped');
+          STATE.memoryFlipped.push({ el: cardDiv, id: c.id });
+
+          if (STATE.memoryFlipped.length === 2) {
+            const [c1, c2] = STATE.memoryFlipped;
+            if (c1.id === c2.id) {
+              playBeep('success');
+              c1.el.classList.add('matched');
+              c2.el.classList.add('matched');
+              STATE.matchedCount++;
+              STATE.memoryFlipped = [];
+              updateHud();
+              checkGameVictory();
+            } else {
+              playBeep('error');
+              STATE.errorsCount++;
+              recordPairError(c1.id);
+              setTimeout(() => {
+                c1.el.classList.remove('flipped');
+                c2.el.classList.remove('flipped');
+                STATE.memoryFlipped = [];
+              }, 900);
+              updateHud();
+            }
+          }
+        });
+
+        grid.appendChild(cardDiv);
+      });
+    }
+
+    // --- MODE E: MULTIPLE CHOICE QUIZ ---
+    function renderModeChoice(container) {
+      if (STATE.choiceCurrentIndex >= STATE.gamePairs.length) {
+        checkGameVictory();
+        return;
+      }
+
+      const currentPair = STATE.gamePairs[STATE.choiceCurrentIndex];
+
+      // Form 4 options: 1 correct, 3 distractors
+      const distractors = STATE.gamePairs
+        .filter((_, idx) => idx !== STATE.choiceCurrentIndex)
+        .map(p => p.right)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      
+      const options = [currentPair.right, ...distractors].sort(() => Math.random() - 0.5);
+
+      container.innerHTML = `
+        <div class="choice-game-wrap">
+          <div class="choice-prompt-card">
+            <div class="choice-prompt-title">Вопрос ${STATE.choiceCurrentIndex + 1} из ${STATE.gamePairs.length}</div>
+            <div class="choice-prompt-word">${currentPair.left}</div>
+          </div>
+          <div class="choice-options-grid" id="choiceOpts"></div>
+        </div>
+      `;
+
+      const optsBox = document.getElementById('choiceOpts');
+      options.forEach(optText => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.innerText = optText;
+        btn.onclick = () => {
+          if (optText === currentPair.right) {
+            playBeep('success');
+            btn.style.background = 'var(--success-light)';
+            btn.style.borderColor = 'var(--success)';
+            STATE.matchedCount++;
+            updateHud();
+            setTimeout(() => {
+              STATE.choiceCurrentIndex++;
+              renderActiveMode();
+            }, 400);
+          } else {
+            playBeep('error');
+            STATE.errorsCount++;
+            recordPairError(STATE.choiceCurrentIndex);
+            btn.style.background = 'var(--danger-light)';
+            btn.style.borderColor = 'var(--danger)';
+            updateHud();
+          }
+        };
+        optsBox.appendChild(btn);
+      });
+    }
+
+    // --- ERROR TRACKING ---
+    function recordPairError(pairIdx) {
+      const p = STATE.gamePairs[pairIdx];
+      if (!p) return;
+      const key = `${p.left}|${p.right}`;
+      if (!STATE.errorRegistry[key]) {
+        STATE.errorRegistry[key] = {
+          left: p.left,
+          right: p.right,
+          setName: getActiveSet().title,
+          errors: 0
+        };
+      }
+      STATE.errorRegistry[key].errors++;
+      saveStorage();
+    }
+
+    // --- END SCREEN SUMMARY ---
+    function showEndScreen() {
+      const modal = document.getElementById('endScreenModal');
+      modal.classList.add('show');
+
+      const totalAttempts = STATE.matchedCount + STATE.errorsCount;
+      const accuracy = totalAttempts > 0 ? Math.round((STATE.matchedCount / totalAttempts) * 100) : 100;
+
+      document.getElementById('endMatchedVal').innerText = STATE.matchedCount;
+      document.getElementById('endErrorsVal').innerText = STATE.errorsCount;
+      document.getElementById('endAccuracyVal').innerText = `${accuracy}%`;
+      
+      const mins = String(Math.floor(STATE.elapsedSeconds / 60)).padStart(2, '0');
+      const secs = String(STATE.elapsedSeconds % 60).padStart(2, '0');
+      document.getElementById('endTimeVal').innerText = `${mins}:${secs}`;
+
+      const errBtn = document.getElementById('btnEndReviewErrors');
+      errBtn.style.display = STATE.errorsCount > 0 ? 'inline-flex' : 'none';
+    }
+
+    function setupModalAndActions() {
+      document.getElementById('btnRestartGame').addEventListener('click', restartCurrentGame);
+      document.getElementById('btnEndPlayAgain').addEventListener('click', () => {
+        document.getElementById('endScreenModal').classList.remove('show');
+        restartCurrentGame();
+      });
+      document.getElementById('btnEndClose').addEventListener('click', () => {
+        document.getElementById('endScreenModal').classList.remove('show');
+      });
+
+      document.getElementById('btnEndReviewErrors').addEventListener('click', () => {
+        document.getElementById('endScreenModal').classList.remove('show');
+        startErrorReviewFromGame();
+      });
+
+      document.getElementById('btnEndCopyStats').addEventListener('click', () => {
+        const text = `[Ұстаз Лаб - Word Match]\nНабор: ${getActiveSet().title}\nСобрано пар: ${STATE.matchedCount}\nОшибок: ${STATE.errorsCount}\nВремя: ${document.getElementById('endTimeVal').innerText}\nТочность: ${document.getElementById('endAccuracyVal').innerText}`;
+        navigator.clipboard.writeText(text).then(() => {
+          alert('Статистика скопирована в буфер обмена!');
+        });
+      });
+
+      // Fullscreen toggle
+      document.getElementById('btnFullscreen').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // Print A4
+      document.getElementById('btnPrintA4').addEventListener('click', () => {
+        window.print();
+      });
+    }
+
+    function startErrorReviewFromGame() {
+      const errorKeys = Object.keys(STATE.errorRegistry);
+      if (errorKeys.length === 0) {
+        alert('Ошибок нет! Отличная память!');
+        return;
+      }
+      const errorPairs = errorKeys.map(k => ({
+        left: STATE.errorRegistry[k].left,
+        right: STATE.errorRegistry[k].right
+      }));
+      loadSetAndStartGame(STATE.currentSetId, errorPairs);
+    }
+
+    // --- TAB 2: SETS LIBRARY ---
+    function setupSetsLibrary() {
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          renderSetsGrid(chip.getAttribute('data-cat'));
+        });
+      });
+
+      // JSON export & import
+      document.getElementById('btnExportAllJson').addEventListener('click', () => {
+        const data = {
+          version: "1.0",
+          exportedAt: new Date().toISOString(),
+          customSets: STATE.customSets
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'word_match_sets.json';
+        a.click();
+      });
+
+      const fileInput = document.getElementById('jsonFileInput');
+      document.getElementById('btnImportJson').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (Array.isArray(parsed.customSets)) {
+              STATE.customSets = STATE.customSets.concat(parsed.customSets);
+              saveStorage();
+              renderSetsGrid();
+              alert(`Успешно импортировано наборов: ${parsed.customSets.length}`);
+            } else {
+              alert('Ошибка формата файла JSON!');
+            }
+          } catch (err) {
+            alert('Не удалось прочитать JSON: ' + err.message);
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    function renderSetsGrid(catFilter = 'all') {
+      const grid = document.getElementById('setsGrid');
+      grid.innerHTML = '';
+
+      const all = DEFAULT_SETS.concat(STATE.customSets);
+      const filtered = all.filter(s => {
+        if (catFilter === 'all') return true;
+        if (catFilter === 'custom') return STATE.customSets.some(cs => cs.id === s.id);
+        return s.category === catFilter;
+      });
+
+      filtered.forEach(s => {
+        const card = document.createElement('div');
+        card.className = 'set-card' + (s.id === STATE.currentSetId ? ' active-set' : '');
+        card.innerHTML = `
+          <div>
+            <div class="set-top">
+              <div class="set-icon">${s.icon || '📖'}</div>
+              <span class="hud-set-category">${s.pairs.length} пар</span>
+            </div>
+            <div class="set-title">${s.title}</div>
+            <div class="set-desc">${s.desc || 'Образовательный набор для сопоставления.'}</div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">${s.colLeft || 'A'} ➔ ${s.colRight || 'B'}</span>
+            <button class="btn btn-sm btn-brand">Выбрать</button>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          loadSetAndStartGame(s.id);
+          switchTab('game');
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    // --- TAB 3: CUSTOM SET BUILDER ---
+    let currentBuilderPairs = [];
+
+    function setupCustomBuilder() {
+      document.getElementById('btnAddPairRow').addEventListener('click', () => {
+        addBuilderPairRow('', '', '');
+      });
+
+      document.getElementById('btnNewSet').addEventListener('click', () => {
+        document.getElementById('builderTitleInput').value = 'Новый набор';
+        document.getElementById('builderPairsTbody').innerHTML = '';
+        currentBuilderPairs = [];
+        for (let i = 0; i < 4; i++) addBuilderPairRow('', '', '');
+      });
+
+      document.getElementById('btnSaveSet').addEventListener('click', saveCustomSet);
+
+      document.getElementById('btnExportCurrentCsv').addEventListener('click', () => {
+        let csv = 'Left,Right,Hint\n';
+        document.querySelectorAll('#builderPairsTbody tr').forEach(tr => {
+          const l = tr.querySelector('.in-left').value.trim();
+          const r = tr.querySelector('.in-right').value.trim();
+          const h = tr.querySelector('.in-hint').value.trim();
+          if (l && r) csv += `"${l}","${r}","${h}"\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'word_match_set.csv';
+        a.click();
+      });
+
+      // Initial rows
+      for (let i = 0; i < 4; i++) addBuilderPairRow('', '', '');
+    }
+
+    function addBuilderPairRow(left = '', right = '', hint = '') {
+      const tbody = document.getElementById('builderPairsTbody');
+      const rowIdx = tbody.children.length + 1;
+      const tr = document.createElement('tr');
+
+      tr.innerHTML = `
+        <td style="font-weight:700; color:var(--text-muted);">${rowIdx}</td>
+        <td><input type="text" class="builder-input in-left" value="${left}" placeholder="Слово / Понятие"></td>
+        <td><input type="text" class="builder-input in-right" value="${right}" placeholder="Перевод / Определение"></td>
+        <td><input type="text" class="builder-input in-hint" value="${hint}" placeholder="Подсказка"></td>
+        <td>
+          <button class="btn btn-sm btn-outline btn-del-row" style="color:var(--danger);">🗑️</button>
+        </td>
+      `;
+
+      tr.querySelector('.btn-del-row').addEventListener('click', () => {
+        tr.remove();
+      });
+
+      tbody.appendChild(tr);
+    }
+
+    function saveCustomSet() {
+      const title = document.getElementById('builderTitleInput').value.trim() || 'Пользовательский набор';
+      const cat = document.getElementById('builderCategorySelect').value;
+      const colL = document.getElementById('builderColLeft').value.trim() || 'Колонка A';
+      const colR = document.getElementById('builderColRight').value.trim() || 'Колонка B';
+
+      const pairs = [];
+      document.querySelectorAll('#builderPairsTbody tr').forEach(tr => {
+        const l = tr.querySelector('.in-left').value.trim();
+        const r = tr.querySelector('.in-right').value.trim();
+        const h = tr.querySelector('.in-hint').value.trim();
+        if (l && r) {
+          pairs.push({ left: l, right: r, hint: h });
+        }
+      });
+
+      if (pairs.length < 2) {
+        alert('Заполните минимум 2 пары для создания набора!');
+        return;
+      }
+
+      const newSet = {
+        id: 'custom_' + Date.now(),
+        title,
+        category: cat,
+        icon: '✏️',
+        desc: 'Пользовательский набор упражнений.',
+        colLeft: colL,
+        colRight: colR,
+        pairs
+      };
+
+      STATE.customSets.push(newSet);
+      saveStorage();
+      alert('Набор успешно сохранен!');
+      loadSetAndStartGame(newSet.id);
+      switchTab('game');
+    }
+
+    // --- TAB 4: ERROR REVISION ---
+    function setupErrorRevision() {
+      document.getElementById('btnStartErrorReview').addEventListener('click', startErrorReviewFromGame);
+    }
+
+    function renderErrorRevision() {
+      const box = document.getElementById('errorStatsContainer');
+      box.innerHTML = '';
+
+      const keys = Object.keys(STATE.errorRegistry);
+      if (keys.length === 0) {
+        box.innerHTML = `
+          <div style="text-align:center; padding:2.5rem; color:var(--text-muted);">
+            <div style="font-size:3rem; margin-bottom:0.5rem;">🎉</div>
+            <div style="font-size:1.15rem; font-weight:800; color:var(--text);">Журнал ошибок пуст!</div>
+            <p>Вы ещё не совершили ошибок или все проблемные пары успешно закреплены.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = `
+        <table class="builder-table">
+          <thead>
+            <tr>
+              <th>Слово / Термин</th>
+              <th>Соответствие</th>
+              <th>Набор</th>
+              <th style="width:120px;">Число ошибок</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      keys.forEach(k => {
+        const item = STATE.errorRegistry[k];
+        html += `
+          <tr>
+            <td><strong>${item.left}</strong></td>
+            <td>${item.right}</td>
+            <td><span class="hud-set-category">${item.setName}</span></td>
+            <td><span style="color:var(--danger); font-weight:800;">${item.errors}</span></td>
+          </tr>
+        `;
+      });
+
+      html += '</tbody></table>';
+      box.innerHTML = html;
+    }
+
+    // --- TAB 5: SETTINGS ---
+    function setupSettings() {
+      const numPairsEl = document.getElementById('settingNumPairs');
+      const soundEl = document.getElementById('settingSound');
+      const timerEl = document.getElementById('settingTimer');
+      const shuffleEl = document.getElementById('settingShuffle');
+
+      numPairsEl.value = STATE.settings.numPairs;
+      document.getElementById('setNumPairsLabel').innerText = STATE.settings.numPairs;
+      soundEl.checked = STATE.settings.sound;
+      timerEl.checked = STATE.settings.timer;
+      shuffleEl.checked = STATE.settings.shuffle;
+
+      numPairsEl.addEventListener('change', (e) => {
+        STATE.settings.numPairs = parseInt(e.target.value);
+        document.getElementById('setNumPairsLabel').innerText = STATE.settings.numPairs;
+        saveStorage();
+        restartCurrentGame();
+      });
+
+      soundEl.addEventListener('change', (e) => {
+        STATE.settings.sound = e.target.checked;
+        saveStorage();
+      });
+
+      timerEl.addEventListener('change', (e) => {
+        STATE.settings.timer = e.target.checked;
+        saveStorage();
+        startTimer();
+      });
+
+      shuffleEl.addEventListener('change', (e) => {
+        STATE.settings.shuffle = e.target.checked;
+        saveStorage();
+      });
+
+      document.getElementById('btnResetSettings').addEventListener('click', () => {
+        STATE.settings = { numPairs: 8, sound: true, timer: true, shuffle: true };
+        numPairsEl.value = 8;
+        document.getElementById('setNumPairsLabel').innerText = '8';
+        soundEl.checked = true;
+        timerEl.checked = true;
+        shuffleEl.checked = true;
+        saveStorage();
+        restartCurrentGame();
+      });
+    }
+
+  </script>
+</body>
+</html>
