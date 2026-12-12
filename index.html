@@ -49,10 +49,10 @@
     <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
 
     <!-- Modern Clean CSS Design System (Grid / Flexbox / CSS Variables) -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=6">
+    <link rel="stylesheet" href="/assets/css/main.css?v=9">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/animata.css?v=6">
-<link rel="stylesheet" href="/assets/css/school.css?v=6">
+<link rel="stylesheet" href="/assets/css/animata.css?v=9">
+<link rel="stylesheet" href="/assets/css/school.css?v=9">
 </head>
 <body>
 
@@ -75,6 +75,7 @@
                     <li class="nav-item active"><a href="/" class="nav-link">Главная</a></li>
                     <li class="nav-item"><a href="/for-teachers/app" class="nav-link">Инструменты</a></li>
                     <li class="nav-item"><a href="/pricing" class="nav-link">Тарифы</a></li>
+                    <li class="nav-item"><a href="/ai" class="nav-link">ИИ-помощник</a></li>
                     <li class="nav-item"><a href="/for-teachers/seminar-webinar" class="nav-link">Обучение</a></li>
                     <li class="nav-item"><a href="/home/about" class="nav-link">О платформе</a></li>
                     <li class="nav-item"><a href="/contacts" class="nav-link">Контакты</a></li>
@@ -125,6 +126,7 @@
             <a href="/" class="active">Главная</a>
             <a href="/for-teachers/app" class="">Инструменты</a>
             <a href="/pricing" class="">Тарифы</a>
+            <a href="/ai" class="">ИИ-помощник</a>
             <a href="/for-teachers/seminar-webinar" class="">Обучение</a>
             <a href="/home/about" class="">О платформе</a>
             <a href="/contacts" class="">Контакты</a>
@@ -156,7 +158,7 @@
 <h1 style="margin: 20px 0 18px;" aria-label="Готовьте быстрее уроки, аттестацию, конкурсы и открытые уроки">Готовьте быстрее <span class="az-slot" aria-hidden="true" data-words="уроки|аттестацию|конкурсы|открытые уроки"></span></h1>
 <p style="font-size: 18px; line-height: 1.6; color: var(--color-text-muted); max-width: 720px; margin: 0 auto 32px;">Более 60 готовых интерактивных инструментов для урока, помощь с аттестацией и конкурсами и цифровые материалы на заказ — всё в одном месте и на русском языке.</p>
 <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-<a href="/for-teachers/app" class="btn btn-primary"><i class="fa fa-rocket"></i> Открыть инструменты бесплатно</a>
+<a href="/for-teachers/app" class="btn btn-slide"><span>Открыть инструменты бесплатно</span><i aria-hidden="true">→</i></a>
 <a href="/order" class="btn btn-secondary"><i class="fa fa-pen-ruler"></i> Заказать материал</a></div>
 <div class="az-stats"><div class="az-stat"><b data-count="60" data-suffix="+">0</b><span>инструментов</span></div><div class="az-stat"><b data-count="12" data-suffix="">0</b><span>предметов</span></div><div class="az-stat"><b>0 ₸</b><span>чтобы начать</span></div></div>
 </div></section>
@@ -196,7 +198,7 @@
 <section class="section cork" id="plans"><div class="container">
 <div class="section-header reveal-init"><span class="badge-pill badge-accent section-tag">Тарифы</span><h2>Начните бесплатно, расширяйте по мере необходимости</h2><p>Бесплатный каталог останется бесплатным. Платные возможности запускаем поэтапно — оставьте заявку на ранний доступ.</p></div>
 <div class="showcase-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center;">
-<div class="showcase-card reveal-init"><h3 class="showcase-title">Бесплатно</h3><p class="showcase-text">Все инструменты каталога без регистрации. Для ежедневной работы на уроке.</p><div class="showcase-action"><a href="/for-teachers/app" style="color: var(--color-accent);">Открыть каталог <i class="fa fa-angle-right"></i></a></div></div><div class="showcase-card reveal-init"><span class="stamp">скоро</span><h3 class="showcase-title">Учитель Pro</h3><p class="showcase-text">Расширенные возможности для подготовки к урокам и аттестации. Условия раннего доступа смотрите на странице тарифов.</p><div class="showcase-action"><a href="/pricing" style="color: var(--color-accent);">Условия и цены <i class="fa fa-angle-right"></i></a></div></div><div class="showcase-card reveal-init"><h3 class="showcase-title">Лицензия для школ</h3><p class="showcase-text">Единый доступ для всех учителей школы и счёт для бухгалтерии.</p><div class="showcase-action"><a href="/pricing#schools" style="color: var(--color-accent);">Подробнее <i class="fa fa-angle-right"></i></a></div></div>
+<div class="showcase-card reveal-init"><h3 class="showcase-title">Бесплатно</h3><p class="showcase-text">Все инструменты каталога без регистрации. Для ежедневной работы на уроке.</p><div class="showcase-action"><a href="/for-teachers/app" style="color: var(--color-accent);">Открыть каталог <i class="fa fa-angle-right"></i></a></div></div><div class="showcase-card reveal-init"><span class="stamp">по коду</span><h3 class="showcase-title">Учитель Pro</h3><p class="showcase-text">ИИ-помощник без дневного лимита: планы уроков, тесты, самоанализ для аттестации. Три материала в день бесплатно.</p><div class="showcase-action"><a href="/ai" style="color: var(--color-accent);">Попробовать помощника <i class="fa fa-angle-right"></i></a></div></div><div class="showcase-card reveal-init"><h3 class="showcase-title">Лицензия для школ</h3><p class="showcase-text">Единый доступ для всех учителей школы и счёт для бухгалтерии.</p><div class="showcase-action"><a href="/pricing#schools" style="color: var(--color-accent);">Подробнее <i class="fa fa-angle-right"></i></a></div></div>
 </div></div></section>
 
 <section class="lead-section" id="lead-form"><div class="container"><div class="lead-grid">
@@ -270,6 +272,8 @@
                 <ul class="footer-links luxury-nav-links">
                     <li><a href="/for-teachers/app"><i class="fa fa-chevron-right"></i> Каталог инструментов</a></li>
                     <li><a href="/pricing"><i class="fa fa-chevron-right"></i> Тарифы и ранний доступ</a></li>
+                    <li><a href="/ai"><i class="fa fa-chevron-right"></i> ИИ-помощник</a></li>
+                    <li><a href="/attestation"><i class="fa fa-chevron-right"></i> Подготовка к аттестации</a></li>
                     <li><a href="/pricing#schools"><i class="fa fa-chevron-right"></i> Лицензия для школ</a></li>
                     <li><a href="/home/about"><i class="fa fa-chevron-right"></i> О платформе</a></li>
                 </ul>
@@ -349,6 +353,6 @@
 <!-- Modern Vanilla JS -->
 <script src="/assets/js/app.js" defer></script>
 
-<script src="/assets/js/animata.js?v=6" defer></script>
+<script src="/assets/js/animata.js?v=9" defer></script>
 </body>
 </html>

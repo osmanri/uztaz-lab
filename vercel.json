@@ -3,12 +3,25 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/api/send-lead.php", "destination": "/api/send-lead" }
+    {
+      "source": "/api/send-lead.php",
+      "destination": "/api/send-lead"
+    }
   ],
   "headers": [
     {
       "source": "/(images|assets)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
     }
-  ]
+  ],
+  "functions": {
+    "api/ai.js": {
+      "maxDuration": 60
+    }
+  }
 }
