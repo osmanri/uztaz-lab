@@ -106,12 +106,12 @@ export async function POST(request) {
 
   // Free users go to the free Gemini tier when it is configured; Pro users get Claude when it is configured.
   const useClaude = claudeKey && (isPro || !hasFree);
+  const ctx = { deadline: Date.now() + 52000, model: "claude", trace: [], t0: Date.now() };
   try {
-    const ctx = { deadline: Date.now() + 52000, model: "claude" };
     const text = useClaude ? await askClaude(claudeKey, prompt, isPro) : await askFree({ geminiKey, openrouterKey }, prompt, isPro, ctx);
     return json({ status: "success", text, pro: isPro, model: ctx.model });
   } catch (error) {
-    if (error instanceof AiError) return json({ status: "error", message: error.message }, error.http);
+    if (error instanceof AiError) return json({ status: "error", message: error.message, trace: ctx.trace }, error.http);
     return json({ status: "error", message: "Не удалось получить ответ. Попробуйте ещё раз." }, 502);
   }
 }
@@ -169,6 +169,7 @@ async function askGemini(apiKey, prompt, isPro, ctx) {
       signal: slot(ctx),
     }).catch(() => null);
     console.log(`ai gemini ${model} ${res ? res.status : "timeout"}`);
+    ctx.trace.push(`${model}:${res ? res.status : "timeout"}:${Date.now() - ctx.t0}ms`);
     if (!res) { busy = true; continue; }
     if (res.status === 429 || res.status >= 500) { busy = true; continue; }
     if (!res.ok) { misconfigured = true; continue; }
@@ -232,6 +233,7 @@ async function askOpenRouter(apiKey, prompt, isPro, ctx) {
       signal: slot(ctx),
     }).catch(() => null);
     console.log(`ai openrouter ${model} ${res ? res.status : "timeout"}`);
+    ctx.trace.push(`${model}:${res ? res.status : "timeout"}:${Date.now() - ctx.t0}ms`);
     if (!res) { busy = true; continue; }
     if (res.status === 429 || res.status >= 500) { busy = true; continue; }
     if (!res.ok) { misconfigured = true; continue; }
