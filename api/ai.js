@@ -240,6 +240,8 @@ async function askOpenRouter(apiKey, prompt, isPro, ctx) {
     const data = await res.json().catch(() => ({}));
     const text = String(data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || "").trim();
     if (text) { ctx.model = model; return text; }
+    const ch = data.choices && data.choices[0];
+    ctx.trace.push(`empty:${(data.error && JSON.stringify(data.error).slice(0, 160)) || (ch && ch.finish_reason) || "no-choices"}:${ch && ch.message ? Object.keys(ch.message).join("+") : ""}`);
     busy = true;
   }
   if (busy) throw new AiError("Бесплатный ИИ сейчас перегружен. Попробуйте через минуту.", 429);
