@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         toast.innerHTML = `
             <div class="lead-toast-icon ${isError ? 'error' : ''}">
-                <i class="fa-solid ${isError ? 'fa-triangle-exclamation' : 'fa-check'}"></i>
+                <i class="fas ${isError ? 'fa-exclamation-triangle' : 'fa-check'}"></i>
             </div>
             <div style="flex: 1;">
                 <div class="lead-toast-title">${title}</div>
@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (submitBtn) {
                     submitBtn.disabled = true;
-                    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Отправка заявки...';
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка заявки...';
                 }
 
                 const formData = new FormData(form);
@@ -266,7 +266,17 @@ document.addEventListener('DOMContentLoaded', () => {
                         body: formData
                     });
 
-                    const data = await res.json();
+                    let data = null;
+                    try { data = await res.json(); } catch (_) { data = null; }
+
+                    if (!data) {
+                        const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+                        showLeadToast('Заявка не отправлена', local
+                            ? 'На локальной копии сайта отправка форм не работает. Проверьте форму на uztaz-lab.vercel.app.'
+                            : 'Сервер не ответил (код ' + res.status + '). Напишите нам в WhatsApp: +7 (705) 179-98-48', true);
+                        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origBtnHtml; }
+                        return;
+                    }
 
                     if (res.ok && data.status === 'success') {
                         if (typeof gtag === 'function') {
@@ -283,7 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
 
                         if (submitBtn) {
-                            submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Заявка отправлена!';
+                            submitBtn.innerHTML = '<i class="fas fa-check"></i> Заявка отправлена!';
                             setTimeout(() => {
                                 submitBtn.disabled = false;
                                 submitBtn.innerHTML = origBtnHtml;
@@ -298,7 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 } catch (err) {
                     console.error('Lead submission error:', err);
-                    showLeadToast('Связь с сервером', 'Произошла ошибка при отправке. Напишите нам напрямую в WhatsApp: +7 (705) 179-98-48', true);
+                    showLeadToast('Нет связи', 'Похоже, пропал интернет. Попробуйте ещё раз или напишите нам в WhatsApp: +7 (705) 179-98-48', true);
                     if (submitBtn) {
                         submitBtn.disabled = false;
                         submitBtn.innerHTML = origBtnHtml;
