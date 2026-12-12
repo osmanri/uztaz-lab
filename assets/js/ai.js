@@ -129,10 +129,37 @@
       .then(function () { setBusy(false); showLimit(); });
   }
 
+  // Fields depend on the mode: source text for adapt/translate, optional topic for a substitute lesson
+  var MODES = {
+    adapt: { source: true, topic: false, notes: 'Тип трудности: например, трудности чтения, внимания, мелкой моторики, плохо понимает язык обучения' },
+    translate: { source: true, topic: false, lang: 'На какой язык перевести', notes: 'Необязательно: что важно сохранить' },
+    zamena: { source: false, topic: 'opt', notes: 'Сколько минут, уровень класса, что можно использовать' }
+  };
+  var taskSel = document.getElementById('aiTask');
+  function applyMode() {
+    var m = MODES[taskSel.value] || {};
+    var srcL = document.getElementById('aiSourceL'), topicL = document.getElementById('aiTopicL'), topic = document.getElementById('aiTopic');
+    srcL.hidden = !m.source;
+    document.getElementById('aiSource').required = !!m.source;
+    topicL.hidden = m.topic === false;
+    topic.required = !MODES[taskSel.value];
+    document.getElementById('aiTopicOpt').hidden = m.topic !== 'opt';
+    document.getElementById('aiGoalsL').hidden = !!MODES[taskSel.value];
+    form.subject.required = taskSel.value !== 'translate';
+    document.getElementById('aiLangL').textContent = m.lang || 'Язык';
+    document.getElementById('aiNotes').placeholder = m.notes || 'Длительность урока, групповая работа, уровень класса, что уже проходили...';
+  }
+  taskSel.addEventListener('change', applyMode);
+  applyMode();
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var data = {};
     new FormData(form).forEach(function (v, k) { data[k] = v; });
+    // fields hidden for this mode are not sent
+    if (document.getElementById('aiSourceL').hidden) delete data.source;
+    if (document.getElementById('aiTopicL').hidden) delete data.topic;
+    if (document.getElementById('aiGoalsL').hidden) delete data.goals;
     lastText = '';
     run(data);
   });
