@@ -321,13 +321,20 @@ main{overflow-x:clip}
  .nav-link{padding:8px 10px;font-size:14.5px}
 }
 @media (min-width:861px){.logo-tagline{display:none}}
-@media (min-width:861px) and (max-width:1180px){
- .header-messengers{display:none!important}
- .nav-link{padding:7px 7px;font-size:14px}
+@media (min-width:861px) {
+ .site-header>.container{max-width:1480px}
 }
-@media (min-width:861px) and (max-width:980px){
- .nav-link{padding:6px 5px;font-size:13px}
- .header-actions .btn-primary{padding:8px 12px}
+@media (min-width:861px) and (max-width:1460px) {
+ .header-messengers{display:none!important}
+ .nav-link{padding:7px;font-size:14px}
+}
+@media (min-width:861px) and (max-width:1240px) {
+ .main-nav{display:none}
+ .mobile-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px}
+ .header-messengers{display:flex!important}
+}
+@media (max-width:355px) {
+ .site-header .brand-logo img{max-width:45vw}
 }
 
 /* "new" block on the home page */

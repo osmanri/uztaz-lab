@@ -1,3 +1,5 @@
+import { gradeStats } from './score-model.js';
+import { grid, tr } from './score-grid.js';
 /* Whole-school SOR/SOCh report: the table is parsed and counted in the browser, names never leave it.
    Only the summary numbers (no names) go to the server for the pedagogical council text. */
 (function () {
@@ -5,55 +7,42 @@
   if (!$('scGo')) return;
   var T = function (x) { return window.UL_I18N && UL_I18N.t ? UL_I18N.t(x) : x; };
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  function pct(a, b) { return b ? Math.round(a / b * 1000) / 10 : 0; }
   function err(t) { $('scErr').textContent = t || ''; $('scErr').hidden = !t; }
   try { $('scCode').value = localStorage.getItem('ai_code') || ''; } catch (e) {}
-  var rep = null, aiText = '';
+  var rep = null;
 
-  function mark(p, t) { return p >= t[2] ? 5 : p >= t[1] ? 4 : p >= t[0] ? 3 : 2; }
+
+  const read = grid('sc', function () {
+    rep = null;
+    $('scRes').hidden = true;
+    $('scText').replaceChildren();
+    $('scOut').replaceChildren();
+    err('');
+  });
   function normClass(c) { return c.replace(/\s+/g, '').replace(/[«»"']/g, '').toUpperCase(); }
   function classKey(c) { var m = /^(\d+)(.*)$/.exec(c); return m ? m[1].padStart(2, '0') + m[2] : c; }
 
   function compute() {
-    var mode = $('scMode').value, max = parseFloat($('scMax').value);
-    var t = [+$('scT3').value, +$('scT4').value, +$('scT5').value];
-    var lines = $('scData').value.split('\n');
-    if (mode === 'points' && !(max > 0)) return { err: T('Укажите максимальный балл.') };
-    var groups = {}, rows = 0;
-    for (var i = 0; i < lines.length; i++) {
-      var line = lines[i].trim();
-      if (!line) continue;
-      var c = line.split(/\t|;|\|/).map(function (x) { return x.trim(); }).filter(function (x, k, a) { return x !== '' || k < 2; });
-      if (c.length < 3) { if (rows === 0) continue; return { err: T('Строка') + ' ' + (i + 1) + ': ' + T('нужны минимум три столбца: класс, предмет, балл.') }; }
-      var v = parseFloat(c[c.length - 1].replace(',', '.'));
-      if (isNaN(v)) { if (rows === 0) continue; return { err: T('Строка') + ' ' + (i + 1) + ': ' + T('в последнем столбце не число.') }; }
-      var cls = normClass(c[0]), subj = c[1], name = c.length > 3 ? c.slice(2, -1).join(' ') : '';
-      var m, p = null;
-      if (mode === 'points') {
-        if (v > max || v < 0) return { err: T('Строка') + ' ' + (i + 1) + ': ' + T('балл вне диапазона 0 – максимум.') };
-        p = v / max * 100; m = mark(p, t);
-      } else {
-        m = Math.round(v);
-        if (m < 2 || m > 5) return { err: T('Строка') + ' ' + (i + 1) + ': ' + T('оценка вне диапазона 2–5.') };
-      }
+    const result = read();
+    if (!result) return null;
+    const {mode, n: rows} = result;
+    const groups = Object.create(null);
+    for (const item of result.rows) {
+      if (item.absent) continue;
+      const cls = normClass(item.cls), subj = item.subj, name = item.name, m = item.mark;
       var key = cls + '\u0001' + subj;
       var g = groups[key] || (groups[key] = { cls: cls, subj: subj, n: 0, g: { 2: 0, 3: 0, 4: 0, 5: 0 }, two: [] });
-      g.n++; g.g[m]++; rows++;
+      g.n++; g.g[m]++;
       if (m === 2) g.two.push(name || '');
     }
-    if (!rows) return { err: T('Вставьте таблицу: класс, предмет, фамилия (можно без неё), балл.') };
     var list = Object.keys(groups).map(function (k) { return fin(groups[k]); });
     list.sort(function (a, b) { return classKey(a.cls) < classKey(b.cls) ? -1 : classKey(a.cls) > classKey(b.cls) ? 1 : a.subj < b.subj ? -1 : 1; });
-    var all = { n: 0, g: { 2: 0, 3: 0, 4: 0, 5: 0 }, two: [] };
-    list.forEach(function (x) { all.n += x.n; [2, 3, 4, 5].forEach(function (k) { all.g[k] += x.g[k]; }); });
-    return { rows: rows, list: list, all: fin(all), mode: mode };
+    const all = { ...gradeStats(result.g, result.n), avg: result.avgMark };
+    return { absent: result.absent, rows, list, all, mode };
   }
-  function fin(g) {
-    g.usp = pct(g.g[3] + g.g[4] + g.g[5], g.n);
-    g.kach = pct(g.g[4] + g.g[5], g.n);
-    g.sou = Math.round((g.g[5] + 0.64 * g.g[4] + 0.36 * g.g[3] + 0.16 * g.g[2]) / g.n * 1000) / 10;
-    g.avg = Math.round((2 * g.g[2] + 3 * g.g[3] + 4 * g.g[4] + 5 * g.g[5]) / g.n * 100) / 100;
-    return g;
+  function fin(group) {
+    const stats = gradeStats(group.g, group.n);
+    return { ...group, ...stats, avg: stats.avgMark };
   }
 
   function cellClass(g, all) { return g.kach < all.kach - 10 ? 'sc-low' : g.kach > all.kach + 10 ? 'sc-high' : ''; }
@@ -69,12 +58,11 @@
   }
 
   function twosHtml(r) {
-    var byClass = {}, cnt = 0, named = false;
+    var byClass = Object.create(null), cnt = 0;
     r.list.forEach(function (g) {
       if (!g.two.length) return;
       (byClass[g.cls] = byClass[g.cls] || []).push({ subj: g.subj, names: g.two });
       cnt += g.two.length;
-      g.two.forEach(function (n) { if (n) named = true; });
     });
     if (!cnt) return '<p class="sc-good">' + T('Учеников с «2» нет.') + '</p>';
     var h = '<h4>' + T('Ученики с «2»') + ': ' + cnt + '</h4><ul class="sc-twos">';
@@ -106,14 +94,13 @@
   $('scGo').addEventListener('click', function () {
     err('');
     var r = compute();
-    if (r.err) { err(r.err); return; }
-    rep = r; aiText = '';
+    if (!r) return;
+    rep = r;
     $('scRes').hidden = false;
-    $('scOut').innerHTML = tableHtml(r) + highlights(r) + twosHtml(r);
+    $('scOut').innerHTML = '<p>' + tr('Пропущено по отсутствию', 'Келмегендер саны') + ' — ' + r.absent + '</p>' + tableHtml(r) + highlights(r) + twosHtml(r);
     $('scText').innerHTML = '';
     $('scRes').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  $('scMode').addEventListener('change', function () { $('scMaxL').hidden = this.value !== 'points'; });
 
   function md(text) {
     var html = '', list = false;
@@ -129,7 +116,8 @@
 
   $('scAi').addEventListener('click', function () {
     if (!rep) return;
-    var b = this, old = b.textContent;
+    var b = this, old = b.textContent, requested = rep;
+    const lang = $('scLang').value;
     err('');
     b.disabled = true; b.textContent = T('Пишу справку… до минуты');
     var code = $('scCode').value.trim();
@@ -138,13 +126,14 @@
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ task: 'schoolreport', subject: '', grade: '', topic: 'Итоги ' + $('scKind').value + ' ' + $('scPeriod').value, notes: summary(rep), lang: $('scLang').value, code: code })
     }).then(function (r) { return r.json(); }).then(function (res) {
+      if (requested !== rep || lang !== $('scLang').value) return;
       if (res.status !== 'success') { err(res.message || T('Не удалось получить текст.')); return; }
-      aiText = res.text; $('scText').innerHTML = md(res.text);
-    }).catch(function () { err(T('Нет связи с сервером.')); }).then(function () { b.disabled = false; b.textContent = old; });
+       $('scText').innerHTML = md(res.text);
+    }).catch(function () { if (requested === rep) err(T('Нет связи с сервером.')); }).then(function () { b.disabled = false; b.textContent = old; });
   });
 
   function docHtml() {
-    var title = esc('Сводный отчёт по итогам ' + $('scKind').value + ' ' + $('scPeriod').value);
+    var title = esc(tr('Сводный отчёт по итогам ', 'Жиынтық есеп ') + $('scKind').value + ' ' + $('scPeriod').value);
     return { title: title, html: '<h3>' + title + '</h3>' + $('scOut').innerHTML + $('scText').innerHTML };
   }
   $('scWord').addEventListener('click', function () {

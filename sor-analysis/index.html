@@ -54,7 +54,8 @@
     <link rel="stylesheet" href="/assets/css/main.css?v=29">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/animata.css?v=29">
-<link rel="stylesheet" href="/assets/css/school.css?v=32">
+<link rel="stylesheet" href="/assets/css/school.css?v=33">
+<link rel="stylesheet" href="/assets/css/score-grid.css?v=1">
 </head>
 <body>
 
@@ -159,7 +160,7 @@
 <!-- Основной контент страницы -->
 <main class="site-content" id="mainContent">
 <section class="section board"><div class="container">
-<div class="section-header"><span class="badge-pill badge-accent section-tag">Отчёт</span><h1>Анализ СОР и СОЧ за минуту</h1><p>Вставьте баллы учеников. Успеваемость, качество знаний, СОУ и уровни посчитаются сразу, без ИИ и без ошибок в цифрах. Потом ИИ напишет текст анализа, а вы скачаете его в Word.</p></div>
+<div class="section-header"><span class="badge-pill badge-accent section-tag">Отчёт</span><h1>Анализ СОР и СОЧ за минуту</h1><p data-kk="Балдарды кестеге енгізіңіз немесе Excel-ден қойыңыз. Әр бағаны тексеріп, есепті Word форматында жүктеңіз.">Введите результаты в таблицу или вставьте их из Excel. Проверьте оценки и скачайте отчёт в Word.</p></div>
 <div class="qz-wrap">
  <div class="qz-main">
   <div class="an-grid">
@@ -169,17 +170,17 @@
    <label class="ai-l">Период или раздел<input id="anPeriod" maxlength="80" placeholder="за 2 четверть"></label>
   </div>
   <div class="an-grid">
-   <label class="ai-l">Что вставляете<select id="anMode"><option value="points">Баллы</option><option value="marks">Готовые оценки 2–5</option></select></label>
+   <label class="ai-l"><span data-kk="Енгізу тәсілі">Способ ввода</span><select id="anMode"><option value="points">Баллы</option><option value="marks">Готовые оценки 2–5</option></select></label>
    <label class="ai-l" id="anMaxL">Максимальный балл<input id="anMax" type="number" min="1" max="200" value="20"></label>
   </div>
-  <label class="ai-l">Результаты учеников<textarea id="anScores" rows="8" placeholder="Баллы учеников, по одному в строке или через пробел.&#10;Можно вставить колонку из журнала: «Иванов А. 15»"></textarea></label>
+  <div class="sg" data-noi18n id="anSheet"></div>
   <details class="an-scale" id="anScale"><summary>Шкала перевода в оценку</summary>
    <p>По умолчанию: «3» от 40%, «4» от 65%, «5» от 85%. Если в вашей школе другая шкала, исправьте.</p>
    <div class="an-grid"><label class="ai-l">«3» от, %<input id="anT3" type="number" value="40"></label><label class="ai-l">«4» от, %<input id="anT4" type="number" value="65"></label><label class="ai-l">«5» от, %<input id="anT5" type="number" value="85"></label></div>
   </details>
   <label class="ai-l">Какие задания или цели вызвали трудности <span class="ai-o">для текста анализа</span><textarea id="anHard" rows="3" maxlength="600" placeholder="Например: задание 4 (текстовая задача на движение), цель 7.2.1.3 — половина класса не перевела условие в уравнение"></textarea></label>
   <button type="button" class="btn btn-slide" id="anGo"><span>Посчитать</span><i aria-hidden="true">→</i></button>
-  <p class="qz-err" id="anErr" hidden></p>
+  <p class="qz-err" id="anErr" role="alert" hidden></p>
  </div>
  <aside class="qz-ai">
   <h3>Что считается</h3>
@@ -191,7 +192,7 @@
  <h3>Результаты</h3>
  <div id="anNums"></div>
  <div class="qz-actions"><label class="ai-l an-inline">Язык текста<select id="anLang"><option value="ru">Русский</option><option value="kk">Қазақша</option></select></label><label class="ai-l an-inline">Код Pro<input id="anCode" maxlength="60" placeholder="если есть"></label></div>
- <div class="qz-actions"><button type="button" class="ai-btn" id="anAi">Написать текст анализа</button><button type="button" class="ai-btn" id="anWord">Скачать в Word</button></div>
+ <div class="qz-actions"><button type="button" class="ai-btn" id="anAi">Написать текст анализа</button><button type="button" class="ai-btn" id="anWord">Скачать в Word</button><button type="button" class="ai-btn" id="anCsv" data-kk="Аты-жөнсіз CSV">CSV без имён</button></div>
  <div class="ai-out an-text" id="anText" data-noi18n></div>
  <p class="qz-hint">Текст — черновик. Проверьте выводы и план коррекции перед сдачей.</p>
 </div>
@@ -203,16 +204,16 @@
   <div class="an-grid">
    <label class="ai-l">Вид работы<select id="scKind"><option>СОЧ</option><option>СОР</option></select></label>
    <label class="ai-l">Период<input id="scPeriod" maxlength="80" placeholder="за 2 четверть 2026-2027"></label>
-   <label class="ai-l">Что вставляете<select id="scMode"><option value="points">Баллы</option><option value="marks">Готовые оценки 2–5</option></select></label>
+   <label class="ai-l"><span data-kk="Енгізу тәсілі">Способ ввода</span><select id="scMode"><option value="points">Баллы</option><option value="marks">Готовые оценки 2–5</option></select></label>
    <label class="ai-l" id="scMaxL">Максимальный балл<input id="scMax" type="number" min="1" max="200" value="20"></label>
   </div>
-  <label class="ai-l">Таблица результатов<textarea id="scData" rows="9" placeholder="7А;Математика;Иванов Айдар;15&#10;7А;Математика;Омарова Дина;9&#10;7Б;Математика;Сериков Нурлан;18&#10;Столбцы: класс, предмет, фамилия (можно без неё), балл. Разделитель: Tab (из Excel), точка с запятой или |."></textarea></label>
-  <details class="an-scale"><summary>Шкала перевода в оценку</summary>
+  <div class="sg" data-noi18n id="scSheet"></div>
+  <details class="an-scale" id="scScale"><summary>Шкала перевода в оценку</summary>
    <p>Как в анализе одного класса: «3» от 40%, «4» от 65%, «5» от 85%. Для готовых оценок шкала не нужна.</p>
    <div class="an-grid"><label class="ai-l">«3» от, %<input id="scT3" type="number" value="40"></label><label class="ai-l">«4» от, %<input id="scT4" type="number" value="65"></label><label class="ai-l">«5» от, %<input id="scT5" type="number" value="85"></label></div>
   </details>
   <button type="button" class="btn btn-slide" id="scGo"><span>Собрать отчёт</span><i aria-hidden="true">→</i></button>
-  <p class="qz-err" id="scErr" hidden></p>
+  <p class="qz-err" id="scErr" role="alert" hidden></p>
  </div>
  <aside class="qz-ai">
   <h3>Что вы получите</h3>
@@ -354,7 +355,7 @@
 <script src="/assets/js/app.js" defer></script>
 
 <script src="/assets/js/animata.js?v=29" defer></script>
-<script src="/assets/js/analysis.js?v=29" defer></script>
-<script src="/assets/js/school-report.js?v=2" defer></script>
+<script type="module" src="/assets/js/analysis.js?v=30"></script>
+<script type="module" src="/assets/js/school-report.js?v=3"></script>
 </body>
 </html>
