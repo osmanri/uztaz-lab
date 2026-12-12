@@ -86,6 +86,13 @@
     revise.hidden = !!isError || !lastText;
   }
 
+  function setOrderLink(d) {
+    var msg = 'Хочу заказать готовый материал: ' + (d.subject || '') + (d.grade ? ', ' + d.grade + ' класс' : '') + ', тема: ' + (d.topic || '');
+    document.getElementById('aiOrder').href = 'https://t.me/grossmate?text=' + encodeURIComponent(msg);
+    document.getElementById('aiOrder').target = '_blank';
+    document.getElementById('aiOrder').rel = 'noopener noreferrer';
+  }
+
   function setBusy(on) {
     btn.disabled = on;
     btn.classList.toggle('is-busy', on);
@@ -109,10 +116,11 @@
       .then(function (r) { return r.json().catch(function () { return { status: 'error', message: 'Сервер вернул неожиданный ответ.' }; }); })
       .then(function (res) {
         if (res.status === 'success') {
-          lastText = res.text;
+          lastText = res.text + (res.pro ? '' : '\n\nСделано в «Ұстаз Лаб» — ustazlab.kz');
           lastData = data;
           if (!res.pro) bump();
-          show(render(res.text), false);
+          show(render(lastText), false);
+          setOrderLink(data);
         } else {
           show('<p>' + esc(res.message || 'Не удалось подготовить материал.') + '</p>', true);
         }
@@ -135,7 +143,7 @@
     if (!ask || !lastData || !lastText) return;
     var data = {};
     Object.keys(lastData).forEach(function (k) { data[k] = lastData[k]; });
-    data.previous = lastText;
+    data.previous = lastText.replace(/\n\nСделано в «Ұстаз Лаб» — ustazlab\.kz$/, '');
     data.revise = ask;
     data.code = codeInput.value;
     reviseText.value = '';
@@ -149,6 +157,19 @@
     var b = this;
     function done() { var t = b.textContent; b.textContent = 'Скопировано'; setTimeout(function () { b.textContent = t; }, 1600); }
     if (navigator.clipboard) navigator.clipboard.writeText(lastText).then(done);
+  });
+  // Word opens an HTML file saved as .doc, so no library is needed
+  document.getElementById('aiWord').addEventListener('click', function () {
+    var name = ((lastData && lastData.topic) || 'material').replace(/[^\wа-яёәіңғүұқөһ -]/gi, '').trim().replace(/\s+/g, '_').slice(0, 50) || 'material';
+    var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>' + esc(name) + '</title>' +
+      '<style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #666;padding:4px;vertical-align:top;font-size:10pt}th{background:#e9efe6}h4{font-size:14pt;margin:14pt 0 4pt}</style></head><body>' + out.innerHTML + '</body></html>';
+    var blob = new Blob(['﻿', html], { type: 'application/msword' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name + '.doc';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   });
   document.getElementById('aiPrint').addEventListener('click', function () { window.print(); });
 })();
