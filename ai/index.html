@@ -49,10 +49,10 @@
     <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
 
     <!-- Modern Clean CSS Design System (Grid / Flexbox / CSS Variables) -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=14">
+    <link rel="stylesheet" href="/assets/css/main.css?v=15">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/animata.css?v=14">
-<link rel="stylesheet" href="/assets/css/school.css?v=14">
+<link rel="stylesheet" href="/assets/css/animata.css?v=15">
+<link rel="stylesheet" href="/assets/css/school.css?v=15">
 </head>
 <body>
 
@@ -172,6 +172,7 @@
    <label class="ai-l ai-s">Класс<input name="grade" maxlength="20" placeholder="7"></label>
   </div>
   <label class="ai-l">Тема<input name="topic" maxlength="200" placeholder="Например: Линейные уравнения" required></label>
+  <label class="ai-l">Цели обучения <span class="ai-o">коды по программе, если есть</span><input name="goals" maxlength="400" placeholder="Например: 7.2.1.3, 7.2.1.4"></label>
   <label class="ai-l">Пожелания <span class="ai-o">необязательно</span><textarea name="notes" rows="3" maxlength="800" placeholder="Длительность урока, групповая работа, уровень класса, что уже проходили..."></textarea></label>
   <div class="ai-row ai-row-end">
    <label class="ai-l">Язык
@@ -184,6 +185,7 @@
  <div class="ai-result" id="aiResult" aria-live="polite">
   <div class="ai-empty" id="aiEmpty"><b>Здесь появится материал</b><span>Это черновик. Проверьте формулировки целей по учебной программе и добавьте свои примеры.</span></div>
   <div class="ai-out" id="aiOut" hidden></div>
+  <div class="ai-revise" id="aiRevise" hidden><input id="aiReviseText" maxlength="600" placeholder="Что изменить? Например: предложи другой метод для начала урока"><button type="button" class="ai-btn" id="aiReviseGo">Доработать</button></div>
   <div class="ai-tools" id="aiTools" hidden><button type="button" class="ai-btn" id="aiCopy">Скопировать</button><button type="button" class="ai-btn" id="aiPrint">Печать</button></div>
  </div>
 </div>
@@ -318,7 +320,7 @@
 <!-- Modern Vanilla JS -->
 <script src="/assets/js/app.js" defer></script>
 
-<script src="/assets/js/animata.js?v=14" defer></script>
-<script src="/assets/js/ai.js?v=14" defer></script>
+<script src="/assets/js/animata.js?v=15" defer></script>
+<script src="/assets/js/ai.js?v=15" defer></script>
 </body>
 </html>

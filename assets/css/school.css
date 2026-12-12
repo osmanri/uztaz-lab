@@ -212,3 +212,11 @@ main{overflow-x:clip}
 .btn-whatsapp{background:linear-gradient(135deg,#17936a,#0e7468)!important}
 .btn-telegram{background:linear-gradient(135deg,#1d8fc7,#12709f)!important}
 .catalog-format-tag{color:#a8481b!important}
+.ai-tablewrap{overflow-x:auto;margin:6px 0 14px}
+.ai-out table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.5}
+.ai-out th,.ai-out td{border:1px solid #cdd8cf;padding:8px 10px;vertical-align:top;text-align:left}
+.ai-out th{background:#e9efe6;color:#16302a;font-weight:700}
+.ai-revise{display:flex;gap:10px;margin-top:14px}
+.ai-revise input{flex:1;min-width:0;padding:11px 12px;font:inherit;border:1.5px solid #cdd8cf;border-radius:8px;background:#fff;color:#16302a}
+.ai-revise[hidden]{display:none!important}
+.ai-wrap{grid-template-columns:minmax(0,400px) minmax(0,1fr)}
