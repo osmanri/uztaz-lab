@@ -1,6 +1,6 @@
 // Vercel Function: AI assistant for teachers (lesson plans, tests, attestation texts).
 // Env vars in Vercel: GEMINI_API_KEY (free tier, used for free users), ANTHROPIC_API_KEY (Claude, used for Pro users),
-// AI_PRO_CODES (comma-separated access codes for paid users), GEMINI_MODEL (optional).
+// AI_PRO_CODES (comma-separated access codes for paid users), GEMINI_MODELS (optional, comma-separated).
 import Anthropic from "@anthropic-ai/sdk";
 
 const MODEL = "claude-opus-5-5";
@@ -51,7 +51,9 @@ function limited(key, max, windowMs) {
 export async function POST(request) {
   const claudeKey = process.env.ANTHROPIC_API_KEY;
   const geminiKey = process.env.GEMINI_API_KEY;
-  if (!claudeKey && !geminiKey) {
+  const openrouterKey = process.env.OPENROUTER_API_KEY;
+  const hasFree = Boolean(geminiKey || openrouterKey);
+  if (!claudeKey && !hasFree) {
     return json({ status: "error", message: "ИИ-помощник ещё не подключён. Напишите нам в Telegram — подключим." }, 503);
   }
 
@@ -103,9 +105,9 @@ export async function POST(request) {
     .join("\n");
 
   // Free users go to the free Gemini tier when it is configured; Pro users get Claude when it is configured.
-  const useClaude = claudeKey && (isPro || !geminiKey);
+  const useClaude = claudeKey && (isPro || !hasFree);
   try {
-    const text = useClaude ? await askClaude(claudeKey, prompt, isPro) : await askGemini(geminiKey, prompt, isPro);
+    const text = useClaude ? await askClaude(claudeKey, prompt, isPro) : await askFree({ geminiKey, openrouterKey }, prompt, isPro);
     return json({ status: "success", text, pro: isPro });
   } catch (error) {
     if (error instanceof AiError) return json({ status: "error", message: error.message }, error.http);
@@ -144,32 +146,92 @@ async function askClaude(apiKey, prompt, isPro) {
   }
 }
 
-// Free tier of the Google Gemini API (plain REST, no SDK). Model can be changed with GEMINI_MODEL.
+// Free tier of the Google Gemini API (plain REST, no SDK).
+// Free limits are counted per model, so we try several models in order and move on when one is busy or unavailable.
+// Change the list with GEMINI_MODELS (comma-separated model ids).
+const GEMINI_CHAIN = "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash-lite";
+
 async function askGemini(apiKey, prompt, isPro) {
-  const model = process.env.GEMINI_MODEL || "gemini-4-hydrogen";
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: SYSTEM }] },
-      contents: [{ role: "user", parts: [{ text: prompt }] }],
-      generationConfig: { maxOutputTokens: isPro ? 8000 : 6000 },
-    }),
-  }).catch(() => null);
-  if (!res) throw new AiError("Нет связи с ИИ. Попробуйте ещё раз.");
-  if (res.status === 429) throw new AiError("Бесплатный ИИ сейчас перегружен. Попробуйте через минуту.", 429);
-  if (res.status === 400 || res.status === 403 || res.status === 404) throw new AiError("Ошибка настройки ИИ-помощника. Сообщите нам.", 500);
-  if (!res.ok) throw new AiError("Не удалось получить ответ. Попробуйте ещё раз.");
-  const data = await res.json().catch(() => ({}));
-  const cand = data.candidates && data.candidates[0];
-  if (!cand) throw new AiError("Не получилось подготовить этот материал. Переформулируйте тему.", 422);
-  const text = ((cand.content && cand.content.parts) || [])
-    .filter((p) => p.text && !p.thought)
-    .map((p) => p.text)
-    .join("\n")
-    .trim();
-  if (!text) throw new AiError("Пустой ответ. Попробуйте ещё раз.");
-  return text;
+  const models = (process.env.GEMINI_MODELS || process.env.GEMINI_MODEL || GEMINI_CHAIN).split(",").map((m) => m.trim()).filter(Boolean);
+  let busy = false;
+  let misconfigured = false;
+  for (const model of models) {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM }] },
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { maxOutputTokens: isPro ? 8000 : 6000 },
+      }),
+    }).catch(() => null);
+    if (!res) { busy = true; continue; }
+    if (res.status === 429 || res.status >= 500) { busy = true; continue; }
+    if (!res.ok) { misconfigured = true; continue; }
+    const data = await res.json().catch(() => ({}));
+    const cand = data.candidates && data.candidates[0];
+    const text = ((cand && cand.content && cand.content.parts) || [])
+      .filter((p) => p.text && !p.thought)
+      .map((p) => p.text)
+      .join("\n")
+      .trim();
+    if (text) return text;
+    if (!cand) throw new AiError("Не получилось подготовить этот материал. Переформулируйте тему.", 422);
+  }
+  if (busy) throw new AiError("Бесплатный ИИ сейчас перегружен. Попробуйте через минуту.", 429);
+  if (misconfigured) throw new AiError("Ошибка настройки ИИ-помощника. Сообщите нам.", 500);
+  throw new AiError("Пустой ответ. Попробуйте ещё раз.");
+}
+
+// Free providers are tried in the order from FREE_ORDER (default "openrouter,gemini"); a provider without a key is skipped.
+// A provider that fails or is busy hands over to the next one.
+async function askFree(keys, prompt, isPro) {
+  const order = (process.env.FREE_ORDER || "openrouter,gemini").split(",").map((s) => s.trim());
+  let last = null;
+  for (const name of order) {
+    try {
+      if (name === "openrouter" && keys.openrouterKey) return await askOpenRouter(keys.openrouterKey, prompt, isPro);
+      if (name === "gemini" && keys.geminiKey) return await askGemini(keys.geminiKey, prompt, isPro);
+    } catch (error) {
+      if (!(error instanceof AiError)) throw error;
+      last = error;
+      if (error.http === 422) throw error;
+    }
+  }
+  throw last || new AiError("Не удалось получить ответ. Попробуйте ещё раз.");
+}
+
+// OpenRouter free models (ids end with ":free"). Change the list with OPENROUTER_MODELS.
+const OPENROUTER_CHAIN = "meta/muse-ember-1.1:free,nvidia/nemotron-3-ultra-550b-a55b:free,google/gemma-4-31b-it:free";
+
+async function askOpenRouter(apiKey, prompt, isPro) {
+  const models = (process.env.OPENROUTER_MODELS || OPENROUTER_CHAIN).split(",").map((m) => m.trim()).filter(Boolean);
+  let busy = false;
+  let misconfigured = false;
+  for (const model of models) {
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify({
+        model,
+        max_tokens: isPro ? 6000 : 4000,
+        messages: [
+          { role: "system", content: SYSTEM },
+          { role: "user", content: prompt },
+        ],
+      }),
+    }).catch(() => null);
+    if (!res) { busy = true; continue; }
+    if (res.status === 429 || res.status >= 500) { busy = true; continue; }
+    if (!res.ok) { misconfigured = true; continue; }
+    const data = await res.json().catch(() => ({}));
+    const text = String(data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || "").trim();
+    if (text) return text;
+    busy = true;
+  }
+  if (busy) throw new AiError("Бесплатный ИИ сейчас перегружен. Попробуйте через минуту.", 429);
+  if (misconfigured) throw new AiError("Ошибка настройки ИИ-помощника. Сообщите нам.", 500);
+  throw new AiError("Пустой ответ. Попробуйте ещё раз.");
 }
 
 export function GET() {

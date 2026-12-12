@@ -212,3 +212,6 @@ main{overflow-x:clip}
 .btn-whatsapp{background:linear-gradient(135deg,#17936a,#0e7468)!important}
 .btn-telegram{background:linear-gradient(135deg,#1d8fc7,#12709f)!important}
 .catalog-format-tag{color:#a8481b!important}
+/* stamp sits on the card edge and never touches the title */
+.showcase-card .stamp{top:-18px;right:14px;font-size:20px;padding:0 9px}
+.showcase-card:has(.stamp){padding-top:52px!important}
