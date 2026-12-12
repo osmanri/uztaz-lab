@@ -202,7 +202,7 @@ async function askFree(keys, prompt, isPro) {
 }
 
 // OpenRouter free models (ids end with ":free"). Change the list with OPENROUTER_MODELS.
-const OPENROUTER_CHAIN = "meta/muse-ember-1.1:free,nvidia/nemotron-3-ultra-550b-a55b:free,google/gemma-4-31b-it:free";
+const OPENROUTER_CHAIN = "google/gemma-4-31b-it:free,nvidia/nemotron-3-ultra-550b-a55b:free,google/gemma-4-26b-a4b-it:free";
 
 async function askOpenRouter(apiKey, prompt, isPro) {
   const models = (process.env.OPENROUTER_MODELS || OPENROUTER_CHAIN).split(",").map((m) => m.trim()).filter(Boolean);
@@ -214,7 +214,8 @@ async function askOpenRouter(apiKey, prompt, isPro) {
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
         model,
-        max_tokens: isPro ? 6000 : 4000,
+        max_tokens: isPro ? 8000 : 6000,
+        reasoning: { effort: "low" },
         messages: [
           { role: "system", content: SYSTEM },
           { role: "user", content: prompt },

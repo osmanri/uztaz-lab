@@ -14,7 +14,7 @@ const prompt = [
 ].join("\n");
 const system = "Ты — методист-помощник для учителей школ Казахстана. Пиши практичные материалы, которые учитель может сразу использовать. Пиши на языке, который выбрал учитель.";
 
-const openrouter = (process.env.OPENROUTER_MODELS || "meta/muse-ember-1.1:free,nvidia/nemotron-3-ultra-550b-a55b:free,google/gemma-4-31b-it:free").split(",");
+const openrouter = (process.env.OPENROUTER_MODELS || "google/gemma-4-31b-it:free,nvidia/nemotron-3-ultra-550b-a55b:free,google/gemma-4-26b-a4b-it:free,meta/muse-ember-1.1:free").split(",");
 const gemini = (process.env.GEMINI_MODELS || "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash-lite").split(",");
 
 async function viaOpenRouter(model) {
