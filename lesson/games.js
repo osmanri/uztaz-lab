@@ -15,7 +15,13 @@ export function games() {
     ${btn('flashMode', t('Карточки', 'Карточкалар'))}${btn('sprintMode', t('Спринт · 60 с', 'Спринт · 60 с'))}
     ${btn('pairMode', t('Найди пару', 'Жұбын тап'))}</div>
     <div class="actions">${btn('paperTest', t('Бумажный тест', 'Қағаз тест'))}
-    ${btn('sendQuiz', t('В конструктор ссылок', 'Сілтеме құрастырушыға'))}</div></article>`;
+    ${btn('sendQuiz', t('В конструктор ссылок', 'Сілтеме құрастырушыға'))}</div><p id="gameMsg" role="alert"></p></article>`;
+  const warn = (msg) => {
+    $('gameMsg').textContent = msg;
+    notify(msg);
+    $('questions').focus();
+    $('gameMsg').scrollIntoView({ block: 'center' });
+  };
   const fromQuiz = read('quizToGame', null, 'sessionStorage');
   if (fromQuiz) {
     $('questions').value = fromQuiz;
@@ -68,12 +74,13 @@ export function games() {
   };
   for (const mode of ['quizMode', 'flashMode', 'sprintMode', 'pairMode', 'paperTest', 'sendQuiz'])
     $(mode).onclick = () => {
+      $('gameMsg').textContent = '';
       const list = questions(value('questions'));
       if (!list)
-        return notify(
+        return warn(
           t(
-            'Проверьте каждую строку. Нужен вопрос и от 2 до 4 разных вариантов через |.',
-            'Әр жолды тексеріңіз. Сұрақ және | арқылы 2–4 әртүрлі нұсқа енгізіңіз.',
+            'Сначала добавьте вопросы: нажмите «Пример», вставьте свои или соберите их из документа. В каждой строке нужен вопрос и от 2 до 4 разных вариантов через |.',
+            'Алдымен сұрақтар қосыңыз: «Үлгі» батырмасын басыңыз, өз сұрақтарыңызды қойыңыз немесе құжаттан жасаңыз. Әр жолда сұрақ және | арқылы 2–4 әртүрлі нұсқа болуы керек.',
           ),
         );
       const qs = list.map(mix);
