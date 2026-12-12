@@ -74,4 +74,18 @@ function select(fromTab) {
   if (fromTab === true) $('lesson').scrollIntoView();
 }
 window.addEventListener('hashchange', () => select(true));
+// The site-wide smooth-scroll script (assets/js/app.js) cancels every "#..." link and only scrolls,
+// so the hash never changes and the tab never switches. Handle the tab links here, before it sees the click.
+$('nav').addEventListener(
+  'click',
+  (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (location.hash === link.getAttribute('href')) select(true);
+    else location.hash = link.getAttribute('href');
+  },
+  true,
+);
 select();
