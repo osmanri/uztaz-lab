@@ -13,6 +13,7 @@
   var codeInput = document.getElementById('aiCode');
   var lastText = '';
   var lastData = null;
+  var lastId = null;
 
   try { codeInput.value = localStorage.getItem('ai_code') || ''; } catch (e) {}
 
@@ -34,48 +35,7 @@
   showLimit();
   codeInput.addEventListener('input', showLimit);
 
-  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  function inline(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
-  function cells(line) {
-    var t = line.trim().replace(/^\|/, '').replace(/\|$/, '');
-    return t.split('|').map(function (c) { return c.trim(); });
-  }
-  function isSep(line) { return /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$/.test(line.trim()); }
-
-  function render(md) {
-    var lines = md.split('\n');
-    var html = '', list = false, i = 0;
-    function closeList() { if (list) { html += '</ul>'; list = false; } }
-    while (i < lines.length) {
-      var l = lines[i].trim();
-      // table: a header row followed by a separator row
-      if (l.charAt(0) === '|' && i + 1 < lines.length && isSep(lines[i + 1])) {
-        closeList();
-        var head = cells(l);
-        html += '<div class="ai-tablewrap"><table><thead><tr>' + head.map(function (c) { return '<th>' + inline(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
-        i += 2;
-        while (i < lines.length && lines[i].trim().charAt(0) === '|') {
-          html += '<tr>' + cells(lines[i]).map(function (c) { return '<td>' + inline(c).replace(/ • /g, '<br>• ') + '</td>'; }).join('') + '</tr>';
-          i++;
-        }
-        html += '</tbody></table></div>';
-        continue;
-      }
-      var li = /^[-*•]\s+(.*)/.exec(l) || /^\d+[.)]\s+(.*)/.exec(l);
-      if (li) {
-        if (!list) { html += '<ul>'; list = true; }
-        html += '<li>' + inline(li[1]) + '</li>';
-      } else {
-        closeList();
-        var h = /^#{1,4}\s+(.*)/.exec(l);
-        if (h) html += '<h4>' + inline(h[1]) + '</h4>';
-        else if (l) html += '<p>' + inline(l) + '</p>';
-      }
-      i++;
-    }
-    closeList();
-    return html;
-  }
+  var esc = ULLib.esc, render = ULLib.render;
 
   function show(html, isError) {
     empty.hidden = true;
@@ -130,6 +90,9 @@
           lastText = plainMath(lastText);
           show(render(lastText), false);
           setOrderLink(data);
+          lastId = ULLib.save({ id: data.revise ? lastId : null, task: data.task, subject: data.subject, grade: data.grade, topic: data.topic || (data.source || '').slice(0, 60), text: lastText });
+          var sv = document.getElementById('aiSaved');
+          if (sv) sv.hidden = false;
         } else {
           show('<p>' + esc(res.message || 'Не удалось подготовить материал.') + '</p>', true);
         }
@@ -144,17 +107,28 @@
     translate: { source: true, topic: false, lang: 'На какой язык перевести', notes: 'Необязательно: что важно сохранить' },
     zamena: { source: false, topic: 'opt', notes: 'Сколько минут, уровень класса, что можно использовать' }
   };
+  // School documents: no subject or goals, the topic field is reused as "who / what about"
+  var DOCS = {
+    parents: { label: 'Кому и о чём', ph: 'Например: родителям 5 «Б» о подготовке к СОЧ', notes: 'Что важно сообщить: даты, просьбы, тон (мягкий или строгий)' },
+    character: { label: 'Ученик', ph: 'Например: Айдар, 7 класс (без фамилии)', notes: 'Успеваемость, интересы, сильные стороны, над чем работать, поведение' },
+    protocol: { label: 'Тема собрания', ph: 'Например: Итоги 2 четверти, подготовка к СОЧ', notes: 'Повестка, кто выступал, принятые решения, сколько человек присутствовало' },
+    report: { label: 'Класс и четверть', ph: 'Например: 6 «А», 2 четверть', notes: 'Успеваемость, посещаемость, мероприятия, проблемы, планы на следующую четверть' }
+  };
   var taskSel = document.getElementById('aiTask');
   function applyMode() {
-    var m = MODES[taskSel.value] || {};
+    var v = taskSel.value, m = MODES[v] || DOCS[v] || {}, doc = DOCS[v];
     var srcL = document.getElementById('aiSourceL'), topicL = document.getElementById('aiTopicL'), topic = document.getElementById('aiTopic');
     srcL.hidden = !m.source;
     document.getElementById('aiSource').required = !!m.source;
     topicL.hidden = m.topic === false;
-    topic.required = !MODES[taskSel.value];
+    topic.required = !MODES[v];
+    topicL.firstChild.nodeValue = (doc ? doc.label : 'Тема') + ' ';
+    topic.placeholder = doc ? doc.ph : 'Например: Линейные уравнения';
     document.getElementById('aiTopicOpt').hidden = m.topic !== 'opt';
-    document.getElementById('aiGoalsL').hidden = !!MODES[taskSel.value];
-    form.subject.required = taskSel.value !== 'translate';
+    document.getElementById('aiGoalsL').hidden = !!MODES[v] || !!doc;
+    document.getElementById('aiSubjL').hidden = !!doc;
+    document.getElementById('aiPrivacy').hidden = !doc;
+    form.subject.required = v !== 'translate' && !doc;
     document.getElementById('aiLangL').textContent = m.lang || 'Язык';
     document.getElementById('aiNotes').placeholder = m.notes || 'Длительность урока, групповая работа, уровень класса, что уже проходили...';
   }
@@ -170,6 +144,7 @@
     if (document.getElementById('aiTopicL').hidden) delete data.topic;
     if (document.getElementById('aiGoalsL').hidden) delete data.goals;
     lastText = '';
+    lastId = null;
     run(data);
   });
 
@@ -196,16 +171,10 @@
   });
   // Word opens an HTML file saved as .doc, so no library is needed
   document.getElementById('aiWord').addEventListener('click', function () {
-    var name = ((lastData && lastData.topic) || 'material').replace(/[^\wа-яёәіңғүұқөһ -]/gi, '').trim().replace(/\s+/g, '_').slice(0, 50) || 'material';
-    var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>' + esc(name) + '</title>' +
-      '<style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #666;padding:4px;vertical-align:top;font-size:10pt}th{background:#e9efe6}h4{font-size:14pt;margin:14pt 0 4pt}</style></head><body>' + out.innerHTML + '</body></html>';
-    var blob = new Blob(['﻿', html], { type: 'application/msword' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = name + '.doc';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    ULLib.wordDownload((lastData && lastData.topic) || 'material', out.innerHTML);
+  });
+  document.getElementById('aiShare').addEventListener('click', function () {
+    if (lastText) ULLib.shareFlow({ task: lastData.task, subject: lastData.subject, grade: lastData.grade, topic: lastData.topic, text: lastText }, this);
   });
   document.getElementById('aiPrint').addEventListener('click', function () { window.print(); });
 })();

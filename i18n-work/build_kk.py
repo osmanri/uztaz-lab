@@ -46,6 +46,12 @@ try:
     U.update(extra)
 except FileNotFoundError:
     pass
+import os as _os
+if _os.path.exists(W + 'kk_new.txt'):
+    for _l in open(W + 'kk_new.txt', encoding='utf-8'):
+        _l = _l.rstrip(chr(10))
+        if chr(9) in _l and not _l.startswith('#'):
+            _a, _b = _l.split(chr(9), 1); U[_a] = _b
 pat = []
 for line in open(W + 'kk_patterns.txt', encoding='utf-8'):
     line = line.rstrip('\n')

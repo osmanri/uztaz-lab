@@ -12,7 +12,7 @@
   var INLINE = /^(A|B|STRONG|I|EM|SPAN|BR|SMALL|U|MARK|SUP|SUB|S|ABBR|TIME|IMG|LABEL)$/;
   var SKIP = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|PRE|CODE|TEMPLATE|IFRAME|CANVAS)$/;
   var CYR = /[А-Яа-яЁё]/;
-  var ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'data-label'];
+  var ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'data-label', 'label'];
   var norm = function (s) { return String(s).replace(/\s+/g, ' ').trim(); };
 
   function inlineOnly(el) {
@@ -31,7 +31,7 @@
   // Обход: вызывает onUnit(el,key) для цельных строчных блоков,
   // onText(node,key) для отдельных текстовых узлов, onAttr(el,attr,key).
   function walk(root, onUnit, onText, onAttr) {
-    if (!root || root.nodeType !== 1 || skipped(root)) return;
+    if (!root || root.nodeType !== 1 || (skipped(root) && root.tagName !== 'TEXTAREA')) return;
     if (root.closest && root.closest('[data-noi18n]')) return;
     (function visit(el) {
       if (el.tagName !== 'TEXTAREA' && skipped(el)) return;
@@ -145,5 +145,5 @@
   if (lang !== 'kk') return;
   document.documentElement.lang = 'kk';
   // Словарь подгружается синхронно, чтобы перевод прошёл до остальных скриптов
-  document.write('<script src="/assets/js/' + (IS_APP ? 'kk-app' : 'kk') + '.js?v=32"><\/script>');
+  document.write('<script src="/assets/js/' + (IS_APP ? 'kk-app' : 'kk') + '.js?v=35"><\/script>');
 })();
