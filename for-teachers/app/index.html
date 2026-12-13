@@ -137,6 +137,24 @@
 <link rel="stylesheet" href="/assets/css/animata.css?v=29">
 <link rel="stylesheet" href="/assets/css/school.css?v=32">
 <style>html:lang(kk) .lesson-ru,html:not(:lang(kk)) .lesson-kk{display:none!important}</style>
+<style>
+.catalog-actions{margin:0 0 20px;display:grid;gap:10px}
+.catalog-actions-title{margin:0;font-weight:700;color:var(--color-heading,#1f3d36)}
+.catalog-action{display:flex;gap:12px;align-items:center;padding:12px 14px;border:2px solid #1F5C4D;border-radius:12px;background:#fff;color:inherit;text-decoration:none}
+.catalog-action:hover,.catalog-action:focus-visible{background:#f1f7f4}
+.catalog-action i{font-size:20px;color:#1F5C4D;width:24px;text-align:center}
+.catalog-action b{display:block}
+.catalog-action small{display:block;color:var(--color-text-muted,#5b6b66)}
+.hero-search{display:flex;gap:8px;align-items:center;max-width:560px;margin:0 0 18px;padding:6px 6px 6px 16px;background:#fff;border:2px solid #1F5C4D;border-radius:14px}
+.hero-search i{color:#1F5C4D}
+.hero-search input{flex:1;min-width:0;border:0;outline:0;font-size:16px;background:transparent;padding:8px 0}
+.hero-search .btn{padding:10px 16px;white-space:nowrap}
+@media (max-width:768px){
+#main-content .page-hero-subtitle,.page-hero .page-hero-subtitle{display:none}
+.page-hero-actions a[href="#custom-app-order"]{display:none}
+#apps-catalog .section-header .section-subtitle{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -268,6 +286,11 @@
                     Готовые автономные веб-приложения, разработанные лабораторией Ұстаз Лаб для интерактивных досок, проекторов и компьютеров. Запускайте прямо в браузере на весь экран и вовлекайте каждого ученика!
                 </p>
 
+                <form class="hero-search" id="heroSearch" role="search">
+                    <i class="fa fa-search" aria-hidden="true"></i>
+                    <input type="search" id="heroSearchInput" placeholder="Что нужно? Группы, таймер, СОР, тест…" aria-label="Найти инструмент или раздел" autocomplete="off">
+                    <button type="submit" class="btn btn-primary">Найти</button>
+                </form>
                 <div class="page-hero-actions">
                     <a class="btn btn-primary" href="/lesson#board" data-noi18n><i class="fa fa-book-open"></i><span class="lesson-ru">Экран урока</span><span class="lesson-kk">Сабақ экраны</span></a>
 <a href="#apps-catalog" class="btn btn-primary">
@@ -312,7 +335,7 @@
                     <path d="M35 230v-6m-3 3h6" stroke="#1F5C4D" stroke-width="1.2" opacity="0.3"/>
                     <path d="M345 230v-6m-3 3h6" stroke="#E8743B" stroke-width="1.2" opacity="0.3"/>
                     <text x="35" y="245" fill="#E8743B" font-size="9" font-family="monospace" letter-spacing="1" opacity="0.45">GAME // ENGINE.HTML5</text>
-                    <text x="250" y="25" fill="#1F5C4D" font-size="9" font-family="monospace" letter-spacing="1" opacity="0.45">APPS // 45_TOOLSET</text>
+                    <text x="250" y="25" fill="#1F5C4D" font-size="9" font-family="monospace" letter-spacing="1" opacity="0.45">APPS // 47_TOOLSET</text>
 
                     <!-- Изометрическое Колесо Фортуны / Рандомайзер -->
                     <!-- Нижняя часть цилиндра барабана -->
@@ -369,7 +392,7 @@
                     <g transform="translate(40, 50)">
                         <rect width="140" height="28" rx="14" fill="#ffffff" stroke="#E8743B" stroke-width="1.4" filter="drop-shadow(0 2px 8px rgba(232,116,59, 0.16))"/>
                         <circle cx="16" cy="14" r="4" fill="#E8743B"/>
-                        <text x="28" y="18" fill="#16302A" font-size="11" font-weight="700" font-family="system-ui, sans-serif">45 Мини-сервис</text>
+                        <text x="28" y="18" fill="#16302A" font-size="11" font-weight="700" font-family="system-ui, sans-serif">47 Мини-сервис</text>
                     </g>
 
                     <!-- Правый бейдж: Автономно 100% -->
@@ -588,7 +611,7 @@
             <div class="catalog-status-bar">
                 <div class="catalog-count-pill">
                     <i class="fa fa-check-circle" aria-hidden="true"></i>
-                    <span>Найдено инструментов: <strong id="catalogFoundCount">45</strong> из 45</span>
+                    <span>Найдено инструментов: <strong id="catalogFoundCount">47</strong> из 47</span>
                 </div>
                 <button type="button" id="catalogResetBtn" class="catalog-reset-btn" style="display: none;" title="Сбросить поиск и все фильтры">
                     <i class="fa fa-redo-alt" aria-hidden="true"></i> Сбросить фильтры
@@ -2962,7 +2985,7 @@
 <!-- ==============================================================================
      ИЗОЛИРОВАННЫЙ СКРИПТ ПОИСКА И МНОГОКРИТЕРИАЛЬНОЙ ФИЛЬТРАЦИИ КАТАЛОГА
      ============================================================================== -->
-<script src="/assets/js/i18n.js?v=41"></script>
+<script src="/assets/js/i18n.js?v=42"></script>
 <script>
 (() => {
     'use strict';
@@ -2984,7 +3007,86 @@
         if (!cards.length) return;
 
         function normalizeText(str) {
-            return (str || '').toLowerCase().trim();
+            return (str || '').toLowerCase().replace(/ё/g, 'е').trim();
+        }
+
+        // ---- Search that understands what a teacher types ----
+        // Words that carry no meaning in a request.
+        const STOP = new Set('и в во на по для с со к ко из от до о об а не как что мне хочу нужно надо сделать создать найти онлайн бесплатно урок уроке урока для мен және үшін жасау керек'.split(' '));
+        // Groups of stems that mean the same thing (RU and KK).
+        const SYN = [
+            ['групп', 'команд', 'топқа', 'топтар', 'бөлу', 'раздел', 'делен', 'жеребь'],
+            ['выбрать', 'выбор', 'выбер', 'кого', 'таңда', 'колес', 'рулет', 'случайн', 'кездейсоқ'],
+            ['тест', 'викторин', 'квиз', 'опрос', 'сұрақ'],
+            ['кроссворд', 'сөзжұмбақ'],
+            ['таймер', 'секундомер', 'отсчет', 'уақыт'],
+            ['карточк', 'карточкалар', 'флешкарт', 'flashcard'],
+            ['дроб', 'бөлшек'],
+            ['пример', 'мысал'],
+            ['облак', 'бұлт'],
+            ['qr', 'кьюар', 'куар'],
+            ['печат', 'распечат', 'басып', 'print'],
+        ];
+        // Latin keyboard layout typed instead of Cyrillic (e.g. "nfqvth" -> "таймер").
+        const LAT = "qwertyuiop[]asdfghjkl;'zxcvbnm,.`";
+        const CYR = 'йцукенгшщзхъфывапролджэячсмитьбюё';
+        function fromLatin(word) {
+            if (!/^[a-z\[\];',.`]+$/.test(word)) return '';
+            return word.split('').map(ch => CYR[LAT.indexOf(ch)] || ch).join('');
+        }
+        const LETTER = 'a-zа-яәіңғүұқөһ0-9';
+        // Three-letter words and abbreviations (КСП, СОР, ҚМЖ) match only as a whole word, so "ксп" no longer finds "экспорт".
+        function wordRe(stem, whole) {
+            const esc = stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            return new RegExp('(^|[^' + LETTER + '])' + esc + (whole ? '(?![' + LETTER + '])' : ''), 'i');
+        }
+        function stemOf(word) {
+            return word.length >= 6 ? word.slice(0, word.length - 2) : word;
+        }
+        function variants(word) {
+            const list = [word];
+            const lat = fromLatin(word);
+            if (lat) list.push(lat);
+            for (const w of list.slice()) {
+                const stem = stemOf(w);
+                for (const group of SYN) {
+                    if (group.some(g => g.startsWith(stem) || stem.startsWith(g))) list.push(...group);
+                }
+            }
+            return [...new Set(list)].map(v => {
+                const whole = v.length <= 3;
+                return wordRe(whole ? v : stemOf(v), whole);
+            });
+        }
+        function queryTerms(query) {
+            return query.split(/[\s,.;:!?«»"()]+/).filter(w => w && !STOP.has(w)).map(variants);
+        }
+
+        // Sections of the site that do the job directly; shown above the cards.
+        const ACTIONS = [
+            { keys: ['сор', 'соч', 'бжб', 'тжб', 'суммативн', 'соу', 'успеваемост', 'качеств', 'отчет', 'анализ'], icon: 'table', title: 'Анализ СОР и СОЧ', text: 'Таблица результатов, успеваемость, качество знаний и отчёт в Word', href: '/sor-analysis' },
+            { keys: ['ксп', 'кмж', 'қмж', 'план', 'поурочн', 'краткосроч', 'конспект', 'жоспар', 'комплект'], icon: 'layer-group', title: 'План урока и ҚМЖ', text: 'Комплект к уроку: план, слайды, рабочий лист и тесты с ответами', href: '/lesson#bundle' },
+            { keys: ['групп', 'команд', 'топқа', 'топ', 'бөлу', 'раздел', 'делен'], icon: 'users', title: 'Разделить класс на группы', text: 'Экран урока: введите число учеников и команд, список имён не обязателен', href: '/lesson#board' },
+            { keys: ['выбрать', 'выбор', 'выбер', 'кого', 'таңда', 'спросить'], icon: 'hand-pointer', title: 'Выбрать ученика', text: 'Экран урока: случайный выбор без повторов', href: '/lesson#board' },
+            { keys: ['таймер', 'уақыт', 'секундомер'], icon: 'stopwatch', title: 'Таймер на экран', text: 'Экран урока: 1, 3, 5, 10 или 15 минут', href: '/lesson#board' },
+            { keys: ['тест', 'викторин', 'квиз', 'опрос', 'сұрақ'], icon: 'link', title: 'Сделать тест со ссылкой', text: 'Свои вопросы, вопросы от ИИ или из документа, ссылка для учеников', href: '/constructor' },
+            { keys: ['фото', 'сканер', 'бланк', 'провер', 'тексер'], icon: 'camera', title: 'Проверка бланков по фото', text: 'Наши бланки с ответами A–D: печать, фото, оценки в таблицу', href: '/lesson#scan' },
+            { keys: ['игр', 'ойын'], icon: 'gamepad', title: 'Игры по своим вопросам', text: 'Викторина, карточки, спринт и «Найди пару» по одному списку вопросов', href: '/lesson#game' },
+            { keys: ['аттестац', 'портфолио', 'самоанализ'], icon: 'award', title: 'Аттестация', text: 'Самоанализ и документы для аттестации', href: '/attestation' },
+        ];
+        const actionsBox = document.createElement('div');
+        actionsBox.id = 'catalogActions';
+        actionsBox.className = 'catalog-actions';
+        actionsBox.hidden = true;
+        if (grid) grid.parentNode.insertBefore(actionsBox, grid);
+        function showActions(query) {
+            const words = query.split(/[\s,.;:!?«»"()]+/).filter(Boolean).flatMap(w => [w, fromLatin(w)]).filter(Boolean);
+            const found = query ? ACTIONS.filter(a => a.keys.some(k =>
+                words.some(w => k.length <= 3 ? w === k : (w.startsWith(k) || (w.length >= 4 && k.startsWith(w)))))) : [];
+            actionsBox.hidden = !found.length;
+            actionsBox.innerHTML = found.length ? '<p class="catalog-actions-title">Сразу перейти</p>' + found.slice(0, 3).map(a =>
+                '<a class="catalog-action" href="' + a.href + '"><i class="fa fa-' + a.icon + '" aria-hidden="true"></i><span><b>' + a.title + '</b><small>' + a.text + '</small></span></a>').join('') : '';
+            return found.length;
         }
 
         function applyFilters() {
@@ -3010,19 +3112,23 @@
                 chip.classList.toggle('active', chipSub === selectedSubject);
             });
 
-            // Разбивка поисковой фразы на отдельные термины для точного совпадения всех слов
-            const terms = query ? query.split(/\s+/).filter(Boolean) : [];
+            // Each word of the request becomes a set of variants: synonyms, both languages, wrong keyboard layout
+            const terms = query ? queryTerms(query) : [];
+            const actionCount = showActions(query);
 
             let visibleCount = 0;
 
             cards.forEach(card => {
-                const cardSearch = ((card.getAttribute('data-search') || '') + ' ' + card.textContent).toLowerCase();
+                const cardSearch = normalizeText((card.getAttribute('data-search') || '') + ' ' + card.textContent);
+                const cardTitle = normalizeText((card.querySelector('h3') || {}).textContent || '');
                 const cardSubjects = (card.getAttribute('data-subjects') || '').split(',');
                 const cardFormats = (card.getAttribute('data-formats') || '').split(',');
                 const cardTasks = (card.getAttribute('data-tasks') || '').split(',');
 
                 // Поиск: совпадение всех введённых слов в мета-строке приложения
-                const matchesSearch = terms.length === 0 || terms.every(term => cardSearch.includes(term));
+                const matchesSearch = terms.length === 0 || terms.every(term => term.some(re => re.test(cardSearch)));
+                // Title matches go first
+                card.style.order = terms.length ? String(-terms.filter(term => term.some(re => re.test(cardTitle))).length) : '';
 
                 // Фильтры: логическое И между категориями (Subject && Format && Task)
                 const matchesSubject = selectedSubject === 'all' || cardSubjects.includes(selectedSubject);
@@ -3052,7 +3158,7 @@
 
             // Переключение между сеткой и блоком пустого результата
             if (visibleCount === 0) {
-                if (emptyState) emptyState.style.display = 'block';
+                if (emptyState) emptyState.style.display = actionCount ? 'none' : 'block';
                 if (grid) grid.style.display = 'none';
             } else {
                 if (emptyState) emptyState.style.display = 'none';
@@ -3067,6 +3173,19 @@
             if (taskSelect) taskSelect.value = 'all';
             applyFilters();
             if (searchInput) searchInput.focus();
+        }
+
+        const heroForm = document.getElementById('heroSearch');
+        if (heroForm && searchInput) {
+            const heroInput = document.getElementById('heroSearchInput');
+            const jump = () => {
+                searchInput.value = heroInput.value;
+                applyFilters();
+                const target = !actionsBox.hidden ? actionsBox : (grid && grid.style.display !== 'none' ? grid : document.querySelector('.catalog-toolbar'));
+                const top = target.getBoundingClientRect().top + window.pageYOffset - 90;
+                window.scrollTo({ top: top, behavior: 'smooth' });
+            };
+            heroForm.addEventListener('submit', (e) => { e.preventDefault(); jump(); heroInput.blur(); });
         }
 
         // События ввода и изменений
@@ -3229,7 +3348,7 @@
                         Нужен материал под вашу тему?
                     </h2>
                     <p style="font-size: 15px; color: #D6CDB4; line-height: 1.6; margin-bottom: 24px;">
-                        ИИ-помощник составит план урока, ҚМЖ, тест или задания для СОР за минуту, а конструктор сделает викторину для класса со ссылкой для учеников. Бесплатно 3 материала в день.
+                        ИИ-помощник составит план урока, ҚМЖ, тест или задания для СОР за минуту, а конструктор сделает викторину для класса со ссылкой для учеников. Бесплатно 6 материалов в сутки.
                     </p>
                     <div style="display: flex; gap: 14px; flex-wrap: wrap;">
                         <a href="/ai" class="btn btn-primary"><i class="fa fa-magic"></i> Открыть ИИ-помощник</a>

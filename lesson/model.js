@@ -82,9 +82,16 @@ export function matching(records, ctx) {
       (eq(r, 'grade') || (ctx.topic.trim() && eq(r, 'topic') && norm(r.parallel) === norm(ctx.grade))),
   );
 }
-export function weakTopics(tasks, goals) {
-  return tasks
-    .map((task, i) => ({ ...task, number: i + 1, goal: goals[i]?.trim() || '' }))
-    .filter((t) => t.percent < 100)
+// Below this share of points a task is worth revisiting. Anything above is only "the lowest result", not a weak topic.
+export const REVIEW_BELOW = 70;
+function numbered(tasks, goals) {
+  return tasks.map((task, i) => ({ ...task, number: i + 1, goal: goals[i]?.trim() || '' }));
+}
+export function weakTopics(tasks, goals, below = REVIEW_BELOW) {
+  return numbered(tasks, goals)
+    .filter((t) => t.percent < below)
     .sort((a, b) => a.percent - b.percent);
+}
+export function lowestTask(tasks, goals) {
+  return numbered(tasks, goals).sort((a, b) => a.percent - b.percent)[0] || null;
 }

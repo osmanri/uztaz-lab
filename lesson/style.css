@@ -651,3 +651,15 @@ body:has(dialog[open]) {
     color: black;
   }
 }
+#lesson .stale {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-left: 4px solid #e0b33a;
+  background: #fff6dc;
+  border-radius: 6px;
+  color: #5b4300;
+  font-size: 14px;
+}
+#lesson .stale[hidden] {
+  display: none;
+}

@@ -85,18 +85,18 @@ export function games() {
         );
       const qs = list.map(mix);
       if (mode === 'sendQuiz') {
-        if (qs.length > 5 || qs.some((q) => q.q.length > 200 || q.o.some((o) => o.length > 120)))
-          return notify(
+        if (qs.some((q) => q.q.length > 200 || q.o.some((o) => o.length > 120)))
+          return warn(
             t(
-              'Для ссылки выберите до 5 вопросов по 200 знаков с ответами до 120 знаков.',
-              'Сілтеме үшін 200 таңбадан 5 сұраққа дейін, жауаптары 120 таңбаға дейін таңдаңыз.',
+              'Для ссылки вопрос должен быть до 200 знаков, ответ до 120 знаков. Сократите длинные строки.',
+              'Сілтеме үшін сұрақ 200 таңбаға дейін, жауап 120 таңбаға дейін болуы керек. Ұзын жолдарды қысқартыңыз.',
             ),
           );
         if (write('gameToQuiz', { title: value('topic'), qs }, 'sessionStorage'))
           location.assign('/constructor');
       } else if (mode === 'paperTest') {
         if (qs.length > 10)
-          return notify(
+          return warn(
             t('Выберите до 10 вопросов для одного бланка.', 'Бір параққа 10 сұраққа дейін таңдаңыз.'),
           );
         if (

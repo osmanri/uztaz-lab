@@ -1,7 +1,11 @@
 // Vercel Function: AI assistant for teachers (lesson plans, tests, attestation texts).
 // Env vars in Vercel: GEMINI_API_KEY (free tier, used for free users), ANTHROPIC_API_KEY (Claude, used for Pro users),
 // AI_PRO_CODES (comma-separated access codes for paid users), GEMINI_MODELS (optional, comma-separated).
-import { codeValid, limited } from "./_store.js";
+import { codeValid, hit } from "./_store.js";
+
+// One source for the limits the pages show.
+const FREE_PER_DAY = 6;
+const PRO_PER_HOUR = 60;
 import Anthropic from "@anthropic-ai/sdk";
 
 const MODEL = process.env.ANTHROPIC_MODEL || "claude-opus-5-5";
@@ -135,13 +139,16 @@ export async function POST(request) {
   if (code && !isPro) return json({ status: "error", message: "Код доступа не найден. Проверьте код или напишите нам." }, 403);
 
   const ip = (request.headers.get("x-forwarded-for") || "anon").split(",")[0].trim();
-  if (isPro ? await limited("pro:" + code, 60, 3600) : await limited("free:" + ip, 6, 24 * 3600)) {
+  const quota = isPro ? await hit("pro:" + code, PRO_PER_HOUR, 3600) : await hit("free:" + ip, FREE_PER_DAY, 24 * 3600);
+  if (quota.over) {
     return json(
       {
         status: "limit",
+        left: 0,
+        pro: isPro,
         message: isPro
-          ? "Достигнут часовой лимит Pro (60 материалов). Попробуйте через час."
-          : "Бесплатный лимит на сегодня исчерпан. Подключите Pro и работайте без ограничений.",
+          ? `Достигнут часовой лимит Pro (${PRO_PER_HOUR} материалов). Попробуйте через час.`
+          : `Бесплатные ${FREE_PER_DAY} материалов за сутки закончились. Лимит считается по подключению к интернету: в школьной сети его могут расходовать коллеги. С кодом Pro доступно до ${PRO_PER_HOUR} материалов в час.`,
       },
       429,
     );
@@ -169,7 +176,7 @@ export async function POST(request) {
   const ctx = { deadline: Date.now() + 52000, model: "claude", trace: [], t0: Date.now() };
   try {
     const text = useClaude ? await askClaude(claudeKey, prompt, isPro) : await askFree({ geminiKey, openrouterKey }, prompt, isPro, ctx);
-    return json({ status: "success", text, pro: isPro, model: ctx.model });
+    return json({ status: "success", text, pro: isPro, left: quota.left, max: isPro ? PRO_PER_HOUR : FREE_PER_DAY, model: ctx.model });
   } catch (error) {
     console.log("ai failed", JSON.stringify(ctx.trace));
     if (error instanceof AiError) return json({ status: "error", message: error.message }, error.http);

@@ -1,5 +1,5 @@
 import { grid, tr } from './score-grid.js?v=3';
-import {weakTopics} from '/lesson/model.js';
+import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=2';
 /* SOR/SOCh results analysis: all numbers are computed here, the AI only writes the text around them. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -57,6 +57,14 @@ import {weakTopics} from '/lesson/model.js';
     return t;
   }
 
+  // Only tasks below the threshold are called weak; a strong class just gets its lowest result.
+  function focusText(s) {
+    if (!s.tasks?.length) return '';
+    const targets=weakTopics(s.tasks,s.goals);
+    if (targets.length) return tr('Нужно повторить (ниже '+REVIEW_BELOW+'% баллов): ', 'Қайталау керек ('+REVIEW_BELOW+'% ұпайдан төмен): ') + targets.slice(0,3).map(taskLine).join('; ') + tr('. Причину уточните по работам.', '. Себебін жұмыстардан нақтылаңыз.');
+    const low=lowestTask(s.tasks,s.goals);
+    return tr('Все задания выполнены не ниже '+REVIEW_BELOW+'%. Самый низкий результат: ', 'Барлық тапсырма '+REVIEW_BELOW+'% және одан жоғары орындалды. Ең төмен нәтиже: ') + taskLine(low) + '.';
+  }
   function taskLine(item) { return '№' + item.number + (item.goal ? ' (' + item.goal + ')' : '') + ' — ' + dc(item.percent) + '%'; }
   function err(t) { $('anErr').textContent = t || ''; $('anErr').hidden = !t; }
 
@@ -70,15 +78,17 @@ import {weakTopics} from '/lesson/model.js';
     $('anRes').hidden = false;
     $('anNums').innerHTML = table(s) + bars(s);
     $('anText').innerHTML = '';
-    const targets=weakTopics(s.tasks,s.goals);
-    $('anFocus').textContent=targets.length ? tr('Начать с заданий: ', 'Алдымен мына тапсырмалар: ') + targets.slice(0,3).map(taskLine).join('; ') : '';
+    $('anFocus').textContent=focusText(s);
     $('anRes').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   $('anRemedy').addEventListener('click',()=>{
     if(!stats)return;
     const targets=weakTopics(stats.tasks,stats.goals).slice(0,3);
-    const notes=targets.map(item=>tr('Слабое задание ','Әлсіз тапсырма ')+taskLine(item));
+    const low=lowestTask(stats.tasks,stats.goals);
+    const notes=targets.length
+      ? targets.map(item=>tr('Нужно повторить: задание ','Қайталау керек: тапсырма ')+taskLine(item))
+      : low ? [tr('Повторять обязательно нечего. Самый низкий результат: задание ','Міндетті қайталау жоқ. Ең төмен нәтиже: тапсырма ')+taskLine(low)] : [];
     const hard=$('anHard').value.trim();
     if(hard) notes.unshift(hard);
     const draft={

@@ -237,7 +237,11 @@ export function planner(transfer) {
   function show(r) {
     const out = $('result-' + r.task);
     out.dataset.id = r.id;
-    out.innerHTML = `<div class="result"><small>${esc(r.date)} · ${names[r.task]}</small><h2>${esc(title(r))}</h2>
+    out.dataset.ctx = [r.grade, r.subject, r.topic].map((v) => norm(v || '')).join('|');
+    out.innerHTML = `<p class="stale" role="status" hidden>${t(
+      'Этот материал подготовлен для данных из заголовка ниже. Поля сверху изменились: чтобы получить материал для новых данных, нажмите кнопку ИИ ещё раз. Этот материал сохранён в истории.',
+      'Бұл материал төмендегі тақырыптағы деректерге дайындалған. Жоғарыдағы өрістер өзгерді: жаңа деректерге материал алу үшін ЖИ батырмасын қайта басыңыз. Бұл материал тарихта сақталған.',
+    )}</p><div class="result"><small>${esc(r.date)} · ${names[r.task]}</small><h2>${esc(title(r))}</h2>
     ${r.task === 'bridge' ? `<details><summary>${t('Заметка', 'Жазба')}</summary>${esc(r.note)}</details>` : ''}
     <p>${hint}</p><div class="actions">${btn('word-' + r.task, 'Word')}${btn('save-' + r.task, t('В мои материалы', 'Материалдарыма қосу'))}
     ${r.task === 'bridge' ? btn('use-in-plan', t('Учесть в комплекте', 'Жинақта ескеру')) : ''}
@@ -397,6 +401,9 @@ export function planner(transfer) {
   for (const task of ['bundle', 'week'])
     $('sample-' + task).onclick = () => {
       const r = { ...sample(task), date: localDate(), start: value('start') || start, id: recordId() };
+      // The sample belongs to its own class and topic: show them in the fields too.
+      for (const k of ['grade', 'subject', 'topic']) $(k).value = r[k];
+      write('context', context());
       update(r);
       refresh();
       show(r);

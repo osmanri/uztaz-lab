@@ -11,9 +11,30 @@
   function limit() { return proOk ? PRO_MAX : FREE_MAX; }
   function count() { return list.querySelectorAll('.qz-q').length; }
   function updCount() {
-    document.getElementById('qzCount').textContent = count() + ' из ' + limit();
+    document.getElementById('qzCount').textContent = count() + L(' из ', ' / ') + limit();
   }
   function showErr(t) { errEl.textContent = t; errEl.hidden = !t; }
+  var KK = document.documentElement.lang === 'kk';
+  function L(ru, kk) { return KK ? kk : ru; }
+  // A question with no text and no options is an unused draft: it must not take a slot.
+  function isBlank(d) {
+    return !d.querySelector('.qz-qt').value.trim() && ![].some.call(d.querySelectorAll('.qz-ot'), function (x) { return x.value.trim(); });
+  }
+  function dropBlanks() {
+    list.querySelectorAll('.qz-q').forEach(function (d) { if (isBlank(d)) d.remove(); });
+    renumber();
+  }
+  // Adds as many questions as fit and says plainly how many did not.
+  function addMany(qs) {
+    dropBlanks();
+    var room = Math.max(0, limit() - count()), added = qs.slice(0, room);
+    added.forEach(addQ);
+    var lost = qs.length - added.length;
+    if (lost) showErr(L('Добавлено ' + added.length + ' из ' + qs.length + ' вопросов. В бесплатной викторине до ' + FREE_MAX + ' вопросов, с кодом Pro до ' + PRO_MAX + '. Остальные ' + lost + ' не добавлены: удалите лишние или введите код Pro и повторите.',
+      added.length + ' / ' + qs.length + ' сұрақ қосылды. Тегін викторинада ' + FREE_MAX + ' сұраққа дейін, Pro кодымен ' + PRO_MAX + ' сұраққа дейін. Қалған ' + lost + ' сұрақ қосылмады.'));
+    if (!count()) addQ();
+    return added.length;
+  }
 
   function addQ(q) {
     if (count() >= limit()) { showErr('Достигнут лимит вопросов: ' + limit() + (proOk ? '' : '. Введите код Pro, чтобы добавить больше.')); return; }
@@ -64,7 +85,7 @@
 
   function checkCode() {
     var code = codeEl.value.trim();
-    if (!code) { proOk = false; return Promise.resolve(); }
+    if (!code) { proOk = false; updCount(); return Promise.resolve(); }
     return fetch('/api/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code }) })
       .then(function (r) { return r.json(); })
       .then(function (j) { proOk = !!(j && j.valid); document.getElementById('qzHint').textContent = proOk ? 'Режим Pro: до ' + PRO_MAX + ' вопросов, без подписи платформы.' : (j && j.configured === false ? 'Проверка кодов ещё не настроена, действует бесплатный лимит.' : 'Код не найден. Действует бесплатный лимит.'); })
@@ -76,9 +97,23 @@
   document.getElementById('qzAdd').addEventListener('click', function () { addQ(); });
 
   document.getElementById('qzMake').addEventListener('click', function () {
+    dropBlanks();
+    var bad = [];
+    list.querySelectorAll('.qz-q').forEach(function (d, i) {
+      var q = d.querySelector('.qz-qt').value.trim();
+      var opts = [].map.call(d.querySelectorAll('.qz-ot'), function (x) { return x.value.trim(); });
+      var cEl = d.querySelector('input[type=radio]:checked');
+      if (!q || !opts[cEl ? +cEl.value : 0] || opts.filter(Boolean).length < 2) bad.push(i + 1);
+    });
+    if (bad.length) {
+      showErr(L('Не заполнены вопросы № ' + bad.join(', ') + ': нужен текст вопроса, отмеченный верный ответ и ещё хотя бы один вариант. Заполните или удалите их, ссылка пока не создана.',
+        bad.join(', ') + ' сұрақтар толық емес: сұрақ мәтіні, белгіленген дұрыс жауап және тағы бір нұсқа керек. Сілтеме әлі жасалған жоқ.'));
+      document.getElementById('qzResult').hidden = true;
+      return;
+    }
     var qs = collect();
     var title = document.getElementById('qzTitle').value.trim() || 'Викторина';
-    if (!qs.length) { showErr('Добавьте хотя бы один вопрос с текстом и двумя вариантами ответа.'); return; }
+    if (!qs.length) { showErr(L('Добавьте хотя бы один вопрос с текстом и двумя вариантами ответа.', 'Мәтіні және екі жауап нұсқасы бар кемінде бір сұрақ қосыңыз.')); return; }
     showErr('');
     var link = location.origin + '/play#d=' + enc({ t: title, q: qs, p: proOk ? 1 : 0 });
     document.getElementById('qzResult').hidden = false;
@@ -107,10 +142,10 @@
     btn.textContent = 'Придумываю…';
     fetch('/api/ai', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ task: 'quiz', subject: subj, topic: topic, grade: document.getElementById('qzGrade').value, notes: 'Количество вопросов: ' + document.getElementById('qzN').value, code: codeEl.value.trim() })
+      body: JSON.stringify({ task: 'quiz', subject: subj, topic: topic, grade: document.getElementById('qzGrade').value, notes: 'Количество вопросов: ' + Math.max(1, Math.min(+document.getElementById('qzN').value || 5, limit() - [].filter.call(list.querySelectorAll('.qz-q'), function (d) { return !isBlank(d); }).length)), code: codeEl.value.trim() })
     }).then(function (r) { return r.json(); }).then(function (res) {
       if (res.status !== 'success') { showErr(res.message || 'Не удалось получить вопросы.'); return; }
-      var added = 0;
+      var got = [];
       res.text.split('\n').forEach(function (line) {
         var p = line.replace(/^\s*\d+[.)]\s*/, '').split('|').map(function (x) { return x.trim(); });
         if (p.length >= 3 && p[0] && p[1]) {
@@ -118,10 +153,11 @@
           // shuffle so the right answer is not always first; remember where it went
           var right = opts[0];
           for (var i = opts.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = opts[i]; opts[i] = opts[j]; opts[j] = t; }
-          if (count() < limit()) { addQ({ q: p[0], o: opts, c: opts.indexOf(right) }); added++; }
+          got.push({ q: p[0], o: opts, c: opts.indexOf(right) });
         }
       });
-      if (!added) showErr('ИИ ответил в неожиданном формате. Попробуйте ещё раз.');
+      var added = got.length ? addMany(got) : 0;
+      if (!got.length) showErr('ИИ ответил в неожиданном формате. Попробуйте ещё раз.');
       else if (!document.getElementById('qzTitle').value) document.getElementById('qzTitle').value = topic;
     }).catch(function () { showErr('Нет связи с сервером.'); }).then(function () { btn.disabled = false; btn.textContent = old; });
   });
@@ -137,14 +173,12 @@
       location.assign('/lesson#game');
     }catch{showErr(document.documentElement.lang==='kk'?'Браузерде дерек сақтауға рұқсат беріңіз.':'Разрешите хранение данных в браузере.')}
   };
-  try {
-    const imported=JSON.parse(sessionStorage.getItem('ul_gameToQuiz'));
-    if(imported?.qs?.length && imported.qs.length<=FREE_MAX){
-      document.getElementById('qzTitle').value=imported.title;
-      imported.qs.forEach(addQ);
-      sessionStorage.removeItem('ul_gameToQuiz');
-    }
-  }catch{}
+  let imported=null;
+  try { imported=JSON.parse(sessionStorage.getItem('ul_gameToQuiz')); sessionStorage.removeItem('ul_gameToQuiz'); } catch {}
   if(!count())addQ();
-  checkCode();
+  checkCode().then(()=>{
+    if(!imported?.qs?.length)return;
+    if(imported.title)document.getElementById('qzTitle').value=imported.title;
+    addMany(imported.qs);
+  });
 })();

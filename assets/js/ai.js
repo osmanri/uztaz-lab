@@ -1,6 +1,8 @@
 /* AI assistant page: sends the form to /api/ai, renders a small safe subset of markdown (headings, lists, tables). */
 (function () {
-  var FREE_PER_DAY = 3;
+  // Must match api/ai.js. The server counts per internet connection for 24 hours and reports what is left.
+  var FREE_PER_DAY = 6, PRO_PER_HOUR = 60;
+  var proState = '';
   var form = document.getElementById('aiForm');
   if (!form) return;
   var out = document.getElementById('aiOut');
@@ -24,16 +26,40 @@
       return d.day === today() ? d.n : 0;
     } catch (e) { return 0; }
   }
-  function bump() {
-    try { localStorage.setItem('ai_used', JSON.stringify({ day: today(), n: used() + 1 })); } catch (e) {}
+  function bump(left) {
+    var n = typeof left === 'number' ? FREE_PER_DAY - left : used() + 1;
+    try { localStorage.setItem('ai_used', JSON.stringify({ day: today(), n: n })); } catch (e) {}
   }
   function showLimit() {
-    if (codeInput.value.trim()) { limitEl.textContent = 'Режим Pro'; return; }
+    if (codeInput.value.trim()) {
+      limitEl.textContent = proState === 'ok' ? 'Код Pro подтверждён · до ' + PRO_PER_HOUR + ' материалов в час'
+        : proState === 'bad' ? 'Код Pro не найден. Проверьте код или очистите поле'
+        : proState === 'offline' ? 'Код Pro не удалось проверить сейчас. Его проверят при отправке'
+        : 'Код Pro проверяется…';
+      return;
+    }
     var left = Math.max(0, FREE_PER_DAY - used());
-    limitEl.textContent = 'Бесплатно сегодня осталось: ' + left + ' из ' + FREE_PER_DAY;
+    limitEl.textContent = 'Бесплатно осталось: ' + left + ' из ' + FREE_PER_DAY + ' за сутки';
+    limitEl.title = 'Лимит считается по подключению к интернету. В школьной сети его могут расходовать коллеги.';
+  }
+  // Pro is shown only after the server confirms the code.
+  var verifyTimer;
+  function verifyCode() {
+    var code = codeInput.value.trim();
+    proState = '';
+    showLimit();
+    if (!code) return;
+    clearTimeout(verifyTimer);
+    verifyTimer = setTimeout(function () {
+      fetch('/api/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (codeInput.value.trim() === code) { proState = j && j.valid ? 'ok' : 'bad'; showLimit(); } })
+        .catch(function () { if (codeInput.value.trim() === code) { proState = 'offline'; showLimit(); } });
+    }, 500);
   }
   showLimit();
-  codeInput.addEventListener('input', showLimit);
+  verifyCode();
+  codeInput.addEventListener('input', verifyCode);
 
   var esc = ULLib.esc, render = ULLib.render;
 
@@ -71,7 +97,7 @@
   function run(data) {
     var code = (data.code || '').trim();
     if (!code && used() >= FREE_PER_DAY) {
-      show('<p>Бесплатные материалы на сегодня закончились. Завтра лимит обновится, а с кодом Pro можно работать без ограничений.</p>', true);
+      show('<p>Бесплатные ' + FREE_PER_DAY + ' материалов за сутки закончились. Лимит обновится через сутки после первого запроса. С кодом Pro доступно до ' + PRO_PER_HOUR + ' материалов в час.</p>', true);
       return;
     }
     try { localStorage.setItem('ai_code', code); } catch (err) {}
@@ -86,7 +112,7 @@
         if (res.status === 'success') {
           lastText = res.text + (res.pro ? '' : '\n\nСделано в «Ұстаз Лаб» — uztaz-lab.vercel.app');
           lastData = data;
-          if (!res.pro) bump();
+          if (res.pro) proState = 'ok'; else bump(res.left);
           lastText = plainMath(lastText);
           show(render(lastText), false);
           setOrderLink(data);
@@ -94,6 +120,7 @@
           var sv = document.getElementById('aiSaved');
           if (sv) sv.hidden = false;
         } else {
+          if (res.status === 'limit' && !res.pro) bump(0);
           show('<p>' + esc(res.message || 'Не удалось подготовить материал.') + '</p>', true);
         }
       })

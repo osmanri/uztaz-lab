@@ -15,14 +15,14 @@ async function cmd(...args) {
   return (await r.json()).result;
 }
 
-// Counts a hit; returns true when the limit is exceeded. Falls back to memory when storage is down.
+// Counts a hit; returns whether the limit is exceeded and how many hits are left. Falls back to memory when storage is down.
 const mem = new Map();
-export async function limited(key, max, windowSec) {
+export async function hit(key, max, windowSec) {
   if (configured()) {
     try {
       const n = await cmd("INCR", "rl:" + key);
       if (n === 1) await cmd("EXPIRE", "rl:" + key, windowSec);
-      return n > max;
+      return { over: n > max, left: Math.max(0, max - n) };
     } catch {
       /* fall through to memory */
     }
@@ -31,12 +31,15 @@ export async function limited(key, max, windowSec) {
   const arr = (mem.get(key) || []).filter((t) => now - t < windowSec * 1000);
   if (arr.length >= max) {
     mem.set(key, arr);
-    return true;
+    return { over: true, left: 0 };
   }
   arr.push(now);
   mem.set(key, arr);
   if (mem.size > 5000) mem.clear();
-  return false;
+  return { over: false, left: max - arr.length };
+}
+export async function limited(key, max, windowSec) {
+  return (await hit(key, max, windowSec)).over;
 }
 
 const envCodes = () => (process.env.AI_PRO_CODES || "").split(",").map((s) => s.trim()).filter(Boolean);

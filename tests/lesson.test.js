@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { groups, localDate, matching, mix, parseBlocks, questions, weakTopics } from '../lesson/model.js';
+import { groups, localDate, lowestTask, matching, mix, parseBlocks, questions, weakTopics } from '../lesson/model.js';
 import { detect, grade, locate, projector } from '../lesson/omr.js';
 
 test('only suggest parallel notes for the same subject and topic', () => {
@@ -32,14 +32,23 @@ test('every question has a unique answer after shuffling', () => {
   }
 });
 test('focus on weaker goals without including pupil names', () => {
-  const results = weakTopics([{ percent: 100 }, { percent: 76 }, { percent: 20 }], ['a', 'b', 'c']);
+  const tasks = [{ percent: 100 }, { percent: 76 }, { percent: 20 }, { percent: 55 }];
+  const results = weakTopics(tasks, ['a', 'b', 'c', 'd']);
   assert.deepEqual(
     results.map((r) => [r.number, r.goal]),
     [
       [3, 'c'],
-      [2, 'b'],
+      [4, 'd'],
     ],
   );
+  assert.deepEqual(weakTopics(tasks, [], 100).map((r) => r.number), [3, 4, 2]);
+});
+
+test('a good class has no weak topic, only a lowest result', () => {
+  const tasks = [{ percent: 99 }, { percent: 85 }];
+  assert.equal(weakTopics(tasks, ['a', 'b']).length, 0);
+  assert.deepEqual([lowestTask(tasks, ['a', 'b']).number, lowestTask(tasks, ['a', 'b']).goal], [2, 'b']);
+  assert.equal(lowestTask([], []), null);
 });
 
 test('detect printed corners, ignore ambiguous rows and require teacher review', () => {

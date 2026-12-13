@@ -1,5 +1,6 @@
 import { $, value, lang, t, context, read, write, formatDate } from './common.js';
 import { planner } from './planner.js';
+import { norm } from './model.js';
 import { games } from './games.js';
 import { board } from './board.js';
 import { scanner } from './scan.js';
@@ -53,17 +54,24 @@ if (transfer) {
 }
 $('context').oninput = (e) => {
   if (e.target.id === 'pro') return;
-  // Do not leave old class materials on screen after switching contexts.
-  for (const task of ['bridge', 'bundle', 'week']) $('result-' + task).replaceChildren();
+  // Keep the material on screen while the teacher types; just say when it belongs to other class data.
   if (e.target.id === 'grade') $('parallel').value = '';
+  const now = ['grade', 'subject', 'topic'].map((k) => norm(value(k))).join('|');
+  for (const task of ['bridge', 'bundle', 'week']) {
+    const out = $('result-' + task),
+      note = out.querySelector('.stale');
+    if (note) note.hidden = out.dataset.ctx === now;
+  }
   write('context', context());
   refresh();
 };
 games();
 const stopAudio = board();
 scanner();
+// A first-time visitor has no lesson to look back on yet: start with a ready lesson set and its sample.
+const start = transfer || read('planner', []).length ? 'memory' : 'bundle';
 function select(fromTab) {
-  const key = Object.keys(tabs).find((k) => k === location.hash.slice(1) && k !== 'sor') || 'memory';
+  const key = Object.keys(tabs).find((k) => k === location.hash.slice(1) && k !== 'sor') || start;
   for (const id in tabs) {
     $(id).hidden = id !== key;
     $('to-' + id).setAttribute('aria-current', id === key ? 'page' : 'false');
