@@ -1,6 +1,7 @@
 /* Every button gets the Animata button that matches what it does (see an-buttons.css).
    Site pages are mapped by their own classes and ids; the tools by class names and words in the label.
-   Buttons drawn later (results, dialogs, new rows) are mapped as they appear. */
+   Buttons drawn later (results, dialogs, new rows) are mapped as they appear.
+   The effects (AI particles, ripple dot, icon ripple) follow Animata (animata.design, MIT License, (c) Animata). */
 (function () {
   'use strict';
   if (window.ULAnButtons) return;
