@@ -2,7 +2,7 @@ import { $, value, lang, t, context, read, write, formatDate } from './common.js
 import { planner } from './planner.js?v=3';
 import { norm } from './model.js';
 import { games } from './games.js';
-import { board } from './board.js?v=2';
+import { board } from './board.js?v=3';
 import { scanner } from './scan.js?v=2';
 
 document.documentElement.lang = lang;

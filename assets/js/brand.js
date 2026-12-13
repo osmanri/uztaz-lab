@@ -1,3 +1,11 @@
+/* Tools use the same Animata buttons as the site: the shared library maps each button to its purpose. */
+(function () {
+  if (document.querySelector('link[href*="an-buttons.css"]')) return;
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/css/an-buttons.css?v=1';
+  document.head.appendChild(l);
+  var s = document.createElement('script'); s.src = '/assets/js/an-buttons.js?v=1'; s.defer = true;
+  document.head.appendChild(s);
+})();
 /* CSV for Excel in Kazakhstan and Russia: the tools write ordinary comma CSV; ulExcelCsv turns it into what Excel opens
    correctly on a double click: a UTF-8 BOM (otherwise Cyrillic turns into garbage), ";" between columns (the regional list
    separator; with "," everything lands in one column), a decimal comma in numbers, CRLF line ends. */

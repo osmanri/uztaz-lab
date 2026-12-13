@@ -130,6 +130,7 @@ export function board() {
     stream = null;
     $('meter').value = 0;
     $('noise').textContent = name;
+    window.ULIconRipple?.($('noise'), false);
     if (panel.hidden) panel.classList.remove('wide');
   }
   $('noise').onclick = async () => {
@@ -143,6 +144,7 @@ export function board() {
         buffer = new Float32Array(512);
       audio.createMediaStreamSource(stream).connect(meter);
       $('noise').textContent = t('Выключить микрофон', 'Микрофонды өшіру');
+      window.ULIconRipple?.($('noise'), true);
       function tick() {
         meter.getFloatTimeDomainData(buffer);
         $('meter').value = Math.min(1, Math.sqrt(buffer.reduce((s, x) => s + x * x, 0) / buffer.length) * 8);

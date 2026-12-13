@@ -162,6 +162,7 @@ export function dictate(id, target) {
     );
   speech.onend = () => {
     b.textContent = label;
+    window.ULIconRipple?.(b, false);
     listening = false;
   };
   b.onclick = () => {
@@ -172,5 +173,6 @@ export function dictate(id, target) {
     speech.start();
     listening = true;
     b.textContent = t('Остановить', 'Тоқтату');
+    window.ULIconRipple?.(b, true);
   };
 }
