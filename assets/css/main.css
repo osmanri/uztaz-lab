@@ -2184,7 +2184,7 @@ form input[type="tel"]:hover,
 form input[type="email"]:hover,
 form select:hover,
 form textarea:hover {
-    border-color: #6B7A74 !important;
+    border-color: #525252 !important;
     background-color: #ffffff !important;
 }
 
@@ -2644,7 +2644,7 @@ form textarea:focus {
 }
 
 .luxury-copyright {
-    color: #9AA79F;
+    color: #737373;
     white-space: nowrap;
 }
 
@@ -4272,7 +4272,7 @@ input[type="password"]:hover,
 input[type="url"]:hover,
 select:hover,
 textarea:hover {
-    border-color: #6B7A74 !important;
+    border-color: #525252 !important;
     background-color: #ffffff !important;
 }
 
