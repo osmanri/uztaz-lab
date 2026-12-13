@@ -182,7 +182,7 @@
       var g = self.g, top = self.y, cx = x;
       r.cells.forEach(function (c) {
         var left = x + cw.slice(0, c.x).reduce(function (a, b) { return a + b; }, 0);
-        if (c.head) { g.fillStyle = '#E9EFE6'; g.fillRect(left * PT, top * PT, c.w * PT, r.h * PT); }
+        if (c.head) { g.fillStyle = '#eef2f7'; g.fillRect(left * PT, top * PT, c.w * PT, r.h * PT); }
         g.strokeStyle = '#666'; g.lineWidth = 0.6 * PT; g.strokeRect(left * PT, top * PT, c.w * PT, r.h * PT);
         self.y = top + pad - s * 0.1;
         c.ms.forEach(function (m) {

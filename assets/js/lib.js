@@ -171,7 +171,7 @@
     if (window.ULDocx) return window.ULDocx.download(name, html);
     name = (name || 'material').replace(/[^\wа-яёәіңғүұқөһ -]/gi, '').trim().replace(/\s+/g, '_').slice(0, 50) || 'material';
     var doc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>' + esc(name) + '</title>' +
-      '<style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #666;padding:4px;vertical-align:top;font-size:10pt}th{background:#e9efe6}h4{font-size:14pt;margin:14pt 0 4pt}</style></head><body>' + html + '</body></html>';
+      '<style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #666;padding:4px;vertical-align:top;font-size:10pt}th{background:#eef2f7}h4{font-size:14pt;margin:14pt 0 4pt}</style></head><body>' + html + '</body></html>';
     var blob = new Blob(['﻿', doc], { type: 'application/msword' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = name + '.doc';
@@ -312,7 +312,7 @@
     document.body.appendChild(f);
     var d = f.contentDocument;
     d.open();
-    d.write('<!doctype html><meta charset="utf-8"><title>' + esc(title) + '</title><style>body{font:12pt/1.45 Calibri,Arial,sans-serif;margin:16mm;color:#111}h1,h2,h3,h4{color:#000;margin:14px 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #666;padding:4px 6px;vertical-align:top;text-align:left}th{background:#E9EFE6}thead{display:table-header-group}tr{break-inside:avoid}</style>' + html);
+    d.write('<!doctype html><meta charset="utf-8"><title>' + esc(title) + '</title><style>body{font:12pt/1.45 Calibri,Arial,sans-serif;margin:16mm;color:#111}h1,h2,h3,h4{color:#000;margin:14px 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #666;padding:4px 6px;vertical-align:top;text-align:left}th{background:#eef2f7}thead{display:table-header-group}tr{break-inside:avoid}</style>' + html);
     d.close();
     setTimeout(function () { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function () { f.remove(); }, 60000); }, 200);
   }

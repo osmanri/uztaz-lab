@@ -2627,7 +2627,7 @@ form textarea:focus {
 /* 3. Luxury Dark Bottom Bar */
 .site-footer .footer-bottom.luxury-dark-bottom {
     background: #0b0f19;
-    background: linear-gradient(90deg, #0F1F1B 0%, #111827 50%, #0F1F1B 100%);
+    background: linear-gradient(90deg, #1e3a8a 0%, #111827 50%, #1e3a8a 100%);
     padding: 18px 0;
     font-size: 13px;
     border-top: 1px solid rgba(82,82,82, 0.25);
@@ -5269,7 +5269,7 @@ textarea:focus {
 
 .app-guide-badge {
     background: rgba(147,197,253, 0.2);
-    color: #ff944d;
+    color: #2563eb;
     font-size: 11px;
     font-weight: 700;
     padding: 2px 8px;

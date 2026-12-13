@@ -61,7 +61,7 @@ window.ulExcelCsv = function (text) {
       d.setAttribute('aria-labelledby', 'ulcT');
       d.style.cssText = 'max-width:min(420px,92vw);border:0;border-radius:16px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#000';
       d.innerHTML = '<p id="ulcT" style="margin:0 0 16px;font-weight:600"></p><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">' +
-        '<button type="button" data-v="0" style="min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #b9cbc3;background:#fff;color:#000;font:inherit;cursor:pointer"></button>' +
+        '<button type="button" data-v="0" style="min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#000;font:inherit;cursor:pointer"></button>' +
         '<button type="button" data-v="1" style="min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#b3261e;color:#fff;font:inherit;font-weight:600;cursor:pointer"></button></div>';
       d.querySelector('p').textContent = text;
       d.querySelector('[data-v="0"]').textContent = k ? 'Болдырмау' : 'Отмена';
