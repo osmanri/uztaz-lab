@@ -201,7 +201,7 @@ export function planner(transfer) {
             r,
             i,
           ) => `<div class="row entry"><button data-open="${i}">${esc(title(r))}<small>${esc(r.date)} · ${names[r.task]}</small></button>
-      <button data-delete="${i}" aria-label="${t('Удалить', 'Жою')}">×</button></div>`,
+      <button data-delete="${i}" class="entry-del" aria-label="${esc(t('Удалить из истории', 'Тарихтан жою') + ': ' + title(r))}" title="${t('Удалить из истории', 'Тарихтан жою')}">${window.ULIcon ? window.ULIcon('trash') : '×'}</button></div>`,
         )
         .join('') ||
       `<p>${t('Здесь появятся сохранённые карточки, комплекты и планы.', 'Сақталған карточкалар, жинақтар мен жоспарлар осы жерде болады.')}</p>`;

@@ -7,7 +7,7 @@
   var listEl = $('myList'), emptyEl = $('myEmpty'), barEl = $('myBar'), viewEl = $('myView'), outEl = $('myOut');
   var bannerEl = $('myBanner');
   var T = function (x) { return window.UL_I18N && UL_I18N.t ? UL_I18N.t(x) : x; };
-  var cur = null;       // the item that is open now (saved or shared)
+  var cur = null, kv = { has: false, html: function () { return ''; }, text: function () { return ''; }, name: function (n) { return n; } };       // the item that is open now (saved or shared)
   var curSaved = false; // false for a material that came by a link and is not stored yet
 
   function fmt(ts) { try { return new Date(ts).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } }
@@ -53,6 +53,7 @@
     cur = x; curSaved = saved;
     $('myViewTitle').textContent = L.title(x);
     outEl.innerHTML = L.render(x.text);
+    kv = L.keyView(outEl);
     viewEl.hidden = false;
     $('myNote').value = x.note || '';
     $('myNote').parentNode.hidden = !saved;
@@ -62,14 +63,10 @@
   function close() { viewEl.hidden = true; cur = null; }
   $('myClose').addEventListener('click', close);
 
-  $('myCopy').addEventListener('click', function () { var b = this; if (cur) L.copyText(cur.text).then(function () { flash(b, T('Скопировано')); }); });
-  $('myWord').addEventListener('click', function () { if (cur) L.wordDownload(L.title(cur), outEl.innerHTML); });
-  $('myPrint').addEventListener('click', function () {
-    var w = window.open('', '_blank');
-    if (!w) return;
-    w.document.write('<!doctype html><meta charset="utf-8"><title>' + L.esc(L.title(cur)) + '</title><style>body{font:14px/1.5 Calibri,Arial,sans-serif;margin:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #666;padding:4px;vertical-align:top}h4{margin:14px 0 4px}</style>' + outEl.innerHTML);
-    w.document.close(); w.focus(); setTimeout(function () { w.print(); }, 250);
-  });
+  // copy, Word, PDF and print take only what the tab shows: without answers unless the teacher chose "Ответы учителю"
+  $('myCopy').addEventListener('click', function () { var b = this; if (cur) L.copyText(kv.has ? kv.text() : cur.text).then(function () { flash(b, T('Скопировано')); }); });
+  $('myWord').addEventListener('click', function () { if (cur) L.wordDownload(kv.name(L.title(cur)), kv.html()); });
+  $('myPrint').addEventListener('click', function () { if (cur) L.printHtml(kv.name(L.title(cur)), kv.html()); });
   $('myShare').addEventListener('click', function () { if (cur) L.shareFlow(cur, this); });
   $('myDel').addEventListener('click', function () {
     if (!cur || !curSaved) return;

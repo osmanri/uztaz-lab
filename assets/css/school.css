@@ -219,7 +219,8 @@ main{overflow-x:clip}
 .ai-revise{display:flex;gap:10px;margin-top:14px}
 .ai-revise input{flex:1;min-width:0;padding:11px 12px;font:inherit;border:1.5px solid #cdd8cf;border-radius:8px;background:#fff;color:#16302a}
 .ai-revise[hidden]{display:none!important}
-.ai-wrap{grid-template-columns:minmax(0,400px) minmax(0,1fr)}
+/* only on wide screens: below 860px the form and the result stand one under the other (this rule used to squeeze the result to 0 px on phones) */
+@media(min-width:861px){.ai-wrap{grid-template-columns:minmax(0,400px) minmax(0,1fr)}}
 
 /* schools + packs */
 .sch-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;align-items:start;margin-top:14px}

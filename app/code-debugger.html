@@ -1480,7 +1480,7 @@
             <span data-i18n="select_type_label">Категория ошибки:</span> <strong id="selectedTypeDisplay">не
               выбрана</strong>
           </div>
-          <button class="btn-primary-action" id="btnCheckFind" disabled>
+          <button class="btn-primary-action" id="btnCheckFind" disabled title="Сначала выберите строку с ошибкой и тип ошибки">
             <i class="fa fa-check"></i>
             <span data-i18n="btn_check_find">Проверить найденную ошибку</span>
           </button>
@@ -2018,6 +2018,7 @@ _err_text = _stderr.getvalue()
 
         // Навигация
         prevTaskBtn.disabled = currentTaskIndex === 0;
+        prevTaskBtn.title = prevTaskBtn.disabled ? (/^k/.test(currentLang) ? 'Бұл бірінші тапсырма' : 'Это первое задание') : '';
         nextTaskBtn.disabled = currentTaskIndex === APP_DATA.tasks.length - 1;
         taskCounterPill.textContent = I18N[currentLang].task_counter
           .replace('{current}', currentTaskIndex + 1)
@@ -2070,6 +2071,7 @@ _err_text = _stderr.getvalue()
 
       function checkFindReady() {
         btnCheckFind.disabled = !(selectedLine && selectedCategory);
+        btnCheckFind.title = btnCheckFind.disabled ? (/^k/.test(currentLang) ? 'Алдымен қате жолды және қате түрін таңдаңыз' : 'Сначала выберите строку с ошибкой и тип ошибки') : '';
       }
 
       // Клик по категориям ошибки
@@ -2482,7 +2484,8 @@ _err_text = _stderr.getvalue()
 
       // 9. Сброс прогресса и полный экран
       document.getElementById('resetProgressBtn').addEventListener('click', () => {
-        if (confirm(I18N[currentLang].confirm_reset)) {
+        ulConfirm(I18N[currentLang].confirm_reset).then(function (ok) {
+ if (!ok) return;
           xpScore = 0;
           streak = 0;
           solvedTasks.clear();
@@ -2491,7 +2494,7 @@ _err_text = _stderr.getvalue()
           localStorage.removeItem(STORAGE_KEY);
           updateScoreUI();
           renderCurrentTask();
-        }
+        });
       });
 
       document.getElementById('fullscreenBtn').addEventListener('click', () => {
@@ -2520,8 +2523,8 @@ _err_text = _stderr.getvalue()
 
     })();
   </script>
-<script src="/assets/js/i18n.js?v=45"></script>
-<script src="/assets/js/brand.js?v=2" defer></script>
+<script src="/assets/js/i18n.js?v=48"></script>
+<script src="/assets/js/brand.js?v=4" defer></script>
 </body>
 
 </html>

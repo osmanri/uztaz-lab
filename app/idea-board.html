@@ -1344,12 +1344,12 @@
       renderBoard();
     }
 
-    function deleteColumn(colId) {
+    async function deleteColumn(colId) {
       if (boardState.columns.length <= 1) {
         alert("На доске должна оставаться хотя бы одна колонка.");
         return;
       }
-      if (!confirm("Удалить эту колонку? Заметки из неё будут перемещены в первую колонку.")) return;
+      if (!(await ulConfirm("Удалить эту колонку? Заметки из неё будут перемещены в первую колонку."))) return;
 
       const remainingCols = boardState.columns.filter(c => c.id !== colId);
       const fallbackColId = remainingCols[0].id;
@@ -1408,11 +1408,12 @@
 
     // 3. Очистка доски
     function confirmClearBoard() {
-      if (confirm("Вы уверены, что хотите полностью очистить все заметки на доске?")) {
+      ulConfirm("Вы уверены, что хотите полностью очистить все заметки на доске?").then(function (ok) {
+ if (!ok) return;
         boardState.notes = [];
         saveStateToStorage();
         renderBoard();
-      }
+      });
     }
 
     // 4. Полноэкранный режим
@@ -1571,7 +1572,7 @@
     // --- ПЕРВОНАЧАЛЬНЫЙ СТАРТ ---
     document.addEventListener('DOMContentLoaded', initBoard);
   </script>
-<script src="/assets/js/i18n.js?v=45"></script>
-<script src="/assets/js/brand.js?v=2" defer></script>
+<script src="/assets/js/i18n.js?v=48"></script>
+<script src="/assets/js/brand.js?v=4" defer></script>
 </body>
 </html>

@@ -722,7 +722,7 @@
               </div>
             </div>
             <div class="col-md-5">
-              <select id="sortTableSelect" class="form-select form-select-sm">
+              <select id="sortTableSelect" class="form-select form-select-sm" aria-label="Сортировка таблицы слов">
                 <option value="freq-desc" selected>По частоте (убывание)</option>
                 <option value="freq-asc">По частоте (возрастание)</option>
                 <option value="alpha-asc">По алфавиту (А-Я / A-Z)</option>
@@ -1536,11 +1536,12 @@
 
         // Очистить текст
         document.getElementById('btnClearText').onclick = () => {
-          if (confirm('Очистить поле ввода?')) {
+          ulConfirm('Очистить поле ввода?').then(function (ok) {
+ if (!ok) return;
             document.getElementById('rawTextInput').value = '';
             STATE.rawText = '';
             runCloudGeneration();
-          }
+          });
         };
 
         // Загрузка .txt файла
@@ -1663,7 +1664,7 @@
       document.addEventListener('DOMContentLoaded', init);
     })();
   </script>
-<script src="/assets/js/i18n.js?v=45"></script>
-<script src="/assets/js/brand.js?v=2" defer></script>
+<script src="/assets/js/i18n.js?v=48"></script>
+<script src="/assets/js/brand.js?v=4" defer></script>
 </body>
 </html>

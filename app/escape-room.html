@@ -1251,7 +1251,7 @@
 
         <div style="display:flex; align-items:center; gap:8px;">
           <span style="font-size:12.5px; color:var(--text-muted);" id="lblDiffLobby">Сложность:</span>
-          <select class="form-control" style="width:auto; padding:5px 10px; font-size:12px;" id="lobbyDifficultySelect" onchange="App.setDifficulty(this.value)">
+          <select class="form-control" style="width:auto; padding:5px 10px; font-size:12px;" aria-labelledby="lblDiffLobby" id="lobbyDifficultySelect" onchange="App.setDifficulty(this.value)">
             <option value="easy">Жеңіл / Легкий (15 мин)</option>
             <option value="medium" selected>Орташа / Средний (10 мин)</option>
             <option value="hard">Қиын / Сложный (7 мин)</option>
@@ -4323,7 +4323,7 @@
       App.init();
     });
   </script>
-<script src="/assets/js/i18n.js?v=45"></script>
-<script src="/assets/js/brand.js?v=2" defer></script>
+<script src="/assets/js/i18n.js?v=48"></script>
+<script src="/assets/js/brand.js?v=4" defer></script>
 </body>
 </html>

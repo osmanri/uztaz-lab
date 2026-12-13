@@ -3138,7 +3138,7 @@
         STATE.experiments.forEach(row => {
           csv += `${row.id},${row.light},${row.co2},${row.temp},${row.water},${row.chl},${row.rate},${row.limiting}\n`;
         });
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const blob = new Blob([ulExcelCsv(csv)], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -3352,7 +3352,7 @@
       document.getElementById('quizScore').innerText = score;
     }
   </script>
-<script src="/assets/js/i18n.js?v=45"></script>
-<script src="/assets/js/brand.js?v=2" defer></script>
+<script src="/assets/js/i18n.js?v=48"></script>
+<script src="/assets/js/brand.js?v=4" defer></script>
 </body>
 </html>

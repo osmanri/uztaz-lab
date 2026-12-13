@@ -197,3 +197,22 @@ dialog.profile::backdrop { background: rgba(10, 25, 20, .45); }
 .pl-go:active{transform:translateY(5px);box-shadow:0 0 0 #1d6b3e}
 .pl-go:focus-visible{outline:3px solid #2161bc;outline-offset:3px}
 @media (prefers-reduced-motion: reduce){.pl-go{transition:none}}
+/* Materials with answers (/my, /ai): the student view hides the key, the key view shows only the key */
+.ul-keybar{margin:6px 0 12px}
+.ul-keybar .view-note{margin:6px 0 0}
+.ul-view-student>[data-part=key]{display:none!important}
+.ul-view-key>:not([data-part=key]){display:none!important}
+/* Touch targets found by the button audit: at least 44 px where a finger presses, at least 24 px for links in lines of text */
+.luxury-social-squircle{width:44px!important;height:44px!important}
+.breadcrumb a{display:inline-flex;align-items:center;min-height:32px}
+a[href^="tel:"]:not([class]),.legal-req a{display:inline-block;padding:4px 0;min-height:24px}
+#lesson .entry .entry-del{min-width:44px;min-height:44px;display:inline-grid;place-items:center;color:#b3261e}
+#lesson .entry .entry-del .ui-ico{width:18px;height:18px}
+details>summary{min-height:32px}
+#lesson details>summary{display:inline-flex;align-items:center;min-height:44px}
+.sg .sg-btn{min-width:30px;min-height:32px}
+@media (pointer:coarse){.sg .sg-btn{min-width:44px;min-height:44px}}
+/* the office map on /contacts: zoom buttons and the popup close button big enough for a finger */
+.leaflet-bar a{width:44px!important;height:44px!important;line-height:44px!important;font-size:22px!important}
+.leaflet-container a.leaflet-popup-close-button{width:36px!important;height:36px!important;font-size:24px!important;line-height:34px!important}
+.footer-legal-menu a{display:inline-flex;align-items:center;min-height:32px}

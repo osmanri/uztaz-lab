@@ -1973,6 +1973,7 @@
               itemRow.className = 'sequence-item';
               const select = document.createElement('select');
               select.className = 'sequence-order-select';
+              select.setAttribute('aria-label', (window.UL_I18N && UL_I18N.lang === 'kk' ? 'Реттік нөмір: ' : 'Порядковый номер: ') + (item.text || ''));
               select.innerHTML = '<option value="">?</option>' + q.items.map((_, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '</option>').join('');
               select.addEventListener('change', () => {
                 userAnswers[q.id][item.id] = select.value;
@@ -2307,7 +2308,7 @@
 
     })();
   </script>
-<script src="/assets/js/i18n.js?v=45"></script>
-<script src="/assets/js/brand.js?v=2" defer></script>
+<script src="/assets/js/i18n.js?v=48"></script>
+<script src="/assets/js/brand.js?v=4" defer></script>
 </body>
 </html>

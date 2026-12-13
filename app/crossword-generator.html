@@ -2199,7 +2199,8 @@
 
         // Демо-набор
         document.getElementById('btnLoadDemoSet').onclick = () => {
-          if (confirm('Загрузить демонстрационный набор «Информатика»? Текущие слова будут заменены.')) {
+          ulConfirm('Загрузить демонстрационный набор «Информатика»? Текущие слова будут заменены.').then(function (ok) {
+ if (!ok) return;
             STATE.words = JSON.parse(JSON.stringify(DEMO_WORDS));
             STATE.title = 'Информатика: Основные понятия';
             STATE.subject = 'Информатика';
@@ -2210,31 +2211,33 @@
             saveToLocalStorage();
             renderWordsList();
             triggerBuildCrossword();
-          }
+          });
         };
 
         // Очистить все слова
         document.getElementById('btnClearAllWords').onclick = () => {
-          if (confirm('Вы уверены, что хотите удалить все слова из набора?')) {
+          ulConfirm('Вы уверены, что хотите удалить все слова из набора?').then(function (ok) {
+ if (!ok) return;
             STATE.words = [];
             saveToLocalStorage();
             renderWordsList();
             document.getElementById('editorGridPlaceholder').classList.remove('d-none');
             document.getElementById('editorGridContainer').classList.add('d-none');
-          }
+          });
         };
 
         // Инструменты ученика
         document.getElementById('btnCheckStudentAnswers').onclick = checkStudentAnswers;
         document.getElementById('btnClearStudentInputs').onclick = () => {
-          if (confirm('Очистить все введенные вами ответы?')) {
+          ulConfirm('Очистить все введенные вами ответы?').then(function (ok) {
+ if (!ok) return;
             STATE.studentAnswers = {};
             document.querySelectorAll('#studentGridContainer .cw-input').forEach(inp => inp.value = '');
             document.querySelectorAll('#studentGridContainer .cw-cell').forEach(td => {
               td.classList.remove('cell-correct', 'cell-error');
             });
             document.getElementById('studentScoreBadge').classList.add('d-none');
-          }
+          });
         };
 
         // Полноэкранный режим
@@ -2462,7 +2465,7 @@
       document.addEventListener('DOMContentLoaded', init);
     })();
   </script>
-<script src="/assets/js/i18n.js?v=45"></script>
-<script src="/assets/js/brand.js?v=2" defer></script>
+<script src="/assets/js/i18n.js?v=48"></script>
+<script src="/assets/js/brand.js?v=4" defer></script>
 </body>
 </html>

@@ -1884,11 +1884,12 @@
 
         // Очистить все
         document.getElementById('btnClearAll').onclick = () => {
-          if (confirm(I18N[STATE.lang].confirmClear)) {
+          ulConfirm(I18N[STATE.lang].confirmClear).then(function (ok) {
+ if (!ok) return;
             STATE.problems = [];
             renderAllViews();
             saveToLocalStorage();
-          }
+          });
         };
 
         // Ученик: проверка и повтор
@@ -1926,7 +1927,7 @@
       document.addEventListener('DOMContentLoaded', init);
     })();
   </script>
-<script src="/assets/js/i18n.js?v=45"></script>
-<script src="/assets/js/brand.js?v=2" defer></script>
+<script src="/assets/js/i18n.js?v=48"></script>
+<script src="/assets/js/brand.js?v=4" defer></script>
 </body>
 </html>

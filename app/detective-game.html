@@ -5275,14 +5275,14 @@ class DetectiveGameApp {
   }
 
   exportResultsCsv() {
-    let csv = "CaseId,CaseTitle,Score,Status,Date\\n";
+    let csv = "CaseId,CaseTitle,Score,Status,Date\n";
     this.solvedHistory.forEach(h => {
       const c = this.getAllCases().find(item => item.id === h.caseId);
       const title = c ? this.getCaseTitle(c).replace(/,/g, ' ') : h.caseId;
-      csv += `"${h.caseId}","${title}",${h.score},"${h.isSuccess ? 'Solved' : 'Partial'}",${h.date}\\n`;
+      csv += `"${h.caseId}","${title}",${h.score},"${h.isSuccess ? 'Solved' : 'Partial'}",${h.date}\n`;
     });
 
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob([ulExcelCsv(csv)], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -5470,7 +5470,7 @@ if (typeof module !== "undefined") {
     }
   });
   </script>
-<script src="/assets/js/i18n.js?v=45"></script>
-<script src="/assets/js/brand.js?v=2" defer></script>
+<script src="/assets/js/i18n.js?v=48"></script>
+<script src="/assets/js/brand.js?v=4" defer></script>
 </body>
 </html>

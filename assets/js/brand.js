@@ -1,3 +1,124 @@
+/* CSV for Excel in Kazakhstan and Russia: the tools write ordinary comma CSV; ulExcelCsv turns it into what Excel opens
+   correctly on a double click: a UTF-8 BOM (otherwise Cyrillic turns into garbage), ";" between columns (the regional list
+   separator; with "," everything lands in one column), a decimal comma in numbers, CRLF line ends. */
+window.ulExcelCsv = function (text) {
+  text = String(text).replace(/^\ufeff/, '');
+  var rows = [], row = [], cell = '', q = false, i, ch;
+  for (i = 0; i < text.length; i++) {
+    ch = text[i];
+    if (q) {
+      if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') q = false;
+      else cell += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cell); cell = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); rows.push(row); row = []; cell = '';
+    } else cell += ch;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return '\ufeff' + rows.map(function (r) {
+    return r.map(function (v) {
+      if (/^-?\d+\.\d+$/.test(v)) v = v.replace('.', ',');
+      return /[;"\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+    }).join(';');
+  }).join('\r\n') + '\r\n';
+};
+/* One confirmation window for all tools, instead of the browser's confirm(): it is translated, it names the action on
+   its buttons, it works in messenger browsers that hide system dialogs, and Esc or a tap outside means "Отмена".
+   ulConfirm(message, {ok}) resolves true or false. */
+(function () {
+  var KK = {
+    'Удалить эту карточку из набора?': 'Бұл карточканы жинақтан жою керек пе?',
+    'Вы уверены, что хотите очистить весь набор?': 'Бүкіл жинақты тазалау керек пе?',
+    'Загрузить демонстрационный набор «Информатика»? Текущие слова будут заменены.': '«Информатика» үлгі жинағын жүктеу керек пе? Қазіргі сөздер ауыстырылады.',
+    'Вы уверены, что хотите удалить все слова из набора?': 'Жинақтағы барлық сөзді жою керек пе?',
+    'Очистить все введенные вами ответы?': 'Енгізген барлық жауабыңызды тазалау керек пе?',
+    'У вас уже есть работа. Хотите сменить её?': 'Сізде жұмыс бар. Оны ауыстырғыңыз келе ме?',
+    'Вы уверены, что хотите уволиться?': 'Жұмыстан шығуды растайсыз ба?',
+    'Снять депозит досрочно? Потеряете накопленные проценты!': 'Депозитті мерзімінен бұрын алу керек пе? Жинақталған пайыздар жоғалады!',
+    'Удалить эту колонку? Заметки из неё будут перемещены в первую колонку.': 'Бұл бағанды жою керек пе? Ондағы жазбалар бірінші бағанға ауыстырылады.',
+    'Вы уверены, что хотите полностью очистить все заметки на доске?': 'Тақтадағы барлық жазбаны толық тазалау керек пе?',
+    'Завершить текущую битву и перейти к итогам?': 'Қазіргі шайқасты аяқтап, қорытындыға өту керек пе?',
+    'Сбросить накопленную статистику?': 'Жиналған статистиканы нөлдеу керек пе?',
+    'Очистить поле ввода?': 'Енгізу өрісін тазалау керек пе?'
+  };
+  function kk() { return document.documentElement.lang === 'kk' || (window.UL_I18N && window.UL_I18N.lang === 'kk'); }
+  window.ulConfirm = function (message, o) {
+    o = o || {};
+    var k = kk(), text = k && KK[message] ? KK[message] : message;
+    return new Promise(function (done) {
+      var d = document.createElement('dialog');
+      d.setAttribute('aria-labelledby', 'ulcT');
+      d.style.cssText = 'max-width:min(420px,92vw);border:0;border-radius:16px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#16302a';
+      d.innerHTML = '<p id="ulcT" style="margin:0 0 16px;font-weight:600"></p><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">' +
+        '<button type="button" data-v="0" style="min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #b9cbc3;background:#fff;color:#16302a;font:inherit;cursor:pointer"></button>' +
+        '<button type="button" data-v="1" style="min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#b3261e;color:#fff;font:inherit;font-weight:600;cursor:pointer"></button></div>';
+      d.querySelector('p').textContent = text;
+      d.querySelector('[data-v="0"]').textContent = k ? 'Болдырмау' : 'Отмена';
+      d.querySelector('[data-v="1"]').textContent = o.ok || (k ? 'Иә, жалғастыру' : 'Да, продолжить');
+      var opener = document.activeElement, finished = false;
+      // the answer is given here, not in the dialog's "close" event, which some pages never receive
+      function finish(v) {
+        if (finished) return;
+        finished = true;
+        if (d.open) d.close();
+        d.remove();
+        if (opener && opener.focus) opener.focus();
+        done(v);
+      }
+      d.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('button[data-v]');
+        if (b) finish(b.getAttribute('data-v') === '1');
+        else if (e.target === d) finish(false);
+      });
+      d.addEventListener('cancel', function (e) { e.preventDefault(); finish(false); });   // Esc
+      d.addEventListener('close', function () { finish(false); });
+      document.body.appendChild(d);
+      if (d.showModal) { d.showModal(); d.querySelector('[data-v="0"]').focus(); }
+      else { d.remove(); done(window.confirm(text)); }   // very old browsers: the system window
+    });
+  };
+})();
+/* Shared fixes for all tools, found by the button audit:
+   - a label written right before its field is tied to it, so the field has a name for screen readers and a tap on the label focuses it;
+   - on touch screens the small header buttons (language, sound, full screen, print) get a 44 px target; with a mouse at least 24 px;
+   - on screens up to 400 px rows of buttons wrap instead of running off the right edge. */
+(function () {
+  function labels() {
+    Array.prototype.forEach.call(document.querySelectorAll('label:not([for])'), function (l, i) {
+      var f = l.nextElementSibling;
+      if (!f || !/^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName) || f.type === 'hidden' || l.querySelector('input,select,textarea')) return;
+      if (!f.id) f.id = 'ul-f-' + i;
+      l.htmlFor = f.id;
+    });
+  }
+  // a close button that shows only "✕" or "×" is read aloud as "multiplication sign"; it gets the name "Закрыть"
+  function closeNames() {
+    Array.prototype.forEach.call(document.querySelectorAll('button:not([aria-label])'), function (b) {
+      if (/^[✕×✖xX]$/.test(b.textContent.trim()) && !b.querySelector('img,svg')) b.setAttribute('aria-label', 'Закрыть');
+    });
+  }
+  var css = '@media (pointer:coarse){' +
+      '.lang-btn,.lang-switch,.icon-action-btn,.icon-header-btn,.icon-ctrl-btn,.btn-icon,.btn-sm,.theme-swatch,.modal-close-btn,.step-delete-btn,#btnLangRu,#btnLangKz,#btnLangKk,#btnLangEn,.btn-outline-secondary,.btn-problem-action,.btn-icon-action,.math-key-btn,.hud-btn,.stepper-btn,.btn-tool,.note-action-btn,.btn-fav-star,.tool-btn,.icon-btn,.numpad-key,.key-btn,.term-clear-btn,.cat-pill{min-height:44px!important;min-width:44px!important}' +
+      '.footer-link{display:inline-flex!important;align-items:center;min-height:44px}}' +
+    '.app-header a,header nav a,.breadcrumbs a,.breadcrumb a,.footer-links a{display:inline-flex;align-items:center;min-height:24px}' +
+    '@media (pointer:coarse){.footer-links a{min-height:44px}.modal-close-btn{min-width:44px!important;min-height:44px!important}}' +
+    '@media (pointer:fine){.lang-btn,.lang-switch,.btn-sm,.footer-link,.step-delete-btn,.modal-close-btn,.cat-pill,.note-action-btn,.term-clear-btn{min-height:24px;min-width:24px}.footer-link{display:inline-flex;align-items:center}}' +
+    '@media (max-width:400px){body>main,body>header,body>section,body>div{min-width:0!important;max-width:100%!important}' +
+      '.lang-switcher,.header-right,.toolbar-group,.strip-actions-group,.mode-pill-toggle,.form-selectors-wrap,.tab-group,.d-flex,.sentence-strip-card,.controls-panel-card,.app-header{flex-wrap:wrap}.header-right,.toolbar-group,.strip-actions-group,.form-selectors-wrap,.toolbar-row{min-width:0;max-width:100%}.reading-grid{grid-template-columns:minmax(0,1fr)!important}.reading-grid>*{min-width:0;max-width:100%}.game-board{grid-template-columns:repeat(4,minmax(0,1fr))!important}.game-board .cell{min-width:0;padding:12px 4px}.toolbar-group>*,.form-selectors-wrap>*,.form-group-inline,.form-group-inline>*,.ui-select,.ui-input{min-width:0!important;max-width:100%!important}table.tf-table{display:block;max-width:100%;overflow-x:auto}}';
+  function add() {
+    labels();
+    closeNames();
+    if (document.getElementById('ulFix')) return;
+    var st = document.createElement('style');
+    st.id = 'ulFix';
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+})();
 /* A quiet brand line at the end of every tool: the mark plus a link back to the catalog.
    It sits in the normal page flow, so it never covers the tool. Hidden in print and with ?embed=1. */
 (function () {

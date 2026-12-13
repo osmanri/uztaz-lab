@@ -2080,9 +2080,9 @@
             showMonthlyReport(reportData);
         }
 
-        function applyForJob(jobId) {
+        async function applyForJob(jobId) {
             if (gameState.currentJob) {
-                if (!confirm('У вас уже есть работа. Хотите сменить её?')) {
+                if (!(await ulConfirm('У вас уже есть работа. Хотите сменить её?'))) {
                     return;
                 }
             }
@@ -2098,11 +2098,12 @@
         function quitJob() {
             if (!gameState.currentJob) return;
             
-            if (confirm('Вы уверены, что хотите уволиться?')) {
+            ulConfirm('Вы уверены, что хотите уволиться?').then(function (ok) {
+ if (!ok) return;
                 gameState.currentJob = null;
                 showNotification('👋 Уволились с работы');
                 updateUI();
-            }
+            });
         }
 
         function enrollCourse(courseId) {
@@ -2191,12 +2192,13 @@
             const deposit = gameState.deposits[index];
             if (!deposit) return;
             
-            if (confirm('Снять депозит досрочно? Потеряете накопленные проценты!')) {
+            ulConfirm('Снять депозит досрочно? Потеряете накопленные проценты!').then(function (ok) {
+ if (!ok) return;
                 gameState.balance += deposit.amount;
                 gameState.deposits.splice(index, 1);
                 showNotification(`💰 Снят депозит: ${formatMoney(deposit.amount)}₸`);
                 updateUI();
-            }
+            });
         }
 
         function buyItem(itemId) {
@@ -2403,7 +2405,7 @@
             updateUI();
         });
     </script>
-<script src="/assets/js/i18n.js?v=45"></script>
-<script src="/assets/js/brand.js?v=2" defer></script>
+<script src="/assets/js/i18n.js?v=48"></script>
+<script src="/assets/js/brand.js?v=4" defer></script>
 </body>
 </html>

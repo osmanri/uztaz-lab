@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru-RU" dir="ltr">
+<head>
+    <script>window.dataLayer=[];window.gtag=function(){};</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конструктор СОР и СОЧ: задания, дескрипторы, варианты А и Б | Ұстаз Лаб</title>
+    
+        <meta name="description" content="Составьте СОР или СОЧ в таблице: цели обучения, критерии, задания, дескрипторы и баллы. Вариант Б, проверка ответов и баллов, лист ученика без ответов и ответы учителю в Word и PDF.">
+    
+        
+    
+    <!-- Geo Meta Tags (Локальное SEO для Атырау и Атырауской области, Казахстан) -->
+    <meta name="geo.region" content="KZ-ATY">
+    <meta name="geo.placename" content="Атырау">
+    <meta name="geo.position" content="47.1167;51.8833">
+    <meta name="ICBM" content="47.1167, 51.8833">
+
+    <meta name="robots" content="index, follow">
+
+        <link rel="canonical" href="https://uztaz-lab.vercel.app/sor-builder">
+    
+    <!-- Open Graph Tags -->
+                            <meta property="og:locale" content="ru_RU">
+                                    <meta property="og:type" content="website">
+                                    <meta property="og:site_name" content="Ұстаз Лаб — Платформа для учителей">
+                                    <meta property="og:title" content="Конструктор СОР и СОЧ: задания, дескрипторы, варианты А и Б | Ұстаз Лаб">
+                                    <meta property="og:description" content="Составьте СОР или СОЧ в таблице: цели обучения, критерии, задания, дескрипторы и баллы. Вариант Б, проверка ответов и баллов, лист ученика без ответов и ответы учителю в Word и PDF.">
+                                    <meta property="og:url" content="https://uztaz-lab.vercel.app/sor-builder">
+                                    <meta property="og:image" content="https://uztaz-lab.vercel.app/images/og-card.jpg">
+                        
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Конструктор СОР и СОЧ: задания, дескрипторы, варианты А и Б | Ұстаз Лаб">
+    <meta name="twitter:description" content="Составьте СОР или СОЧ в таблице: цели обучения, критерии, задания, дескрипторы и баллы. Вариант Б, проверка ответов и баллов, лист ученика без ответов и ответы учителю в Word и PDF.">
+    <meta name="twitter:image" content="https://uztaz-lab.vercel.app/images/og-card.jpg">
+
+    <!-- Schema.org JSON-LD -->
+    
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png?v=2">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="preload" href="/assets/fonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
+
+    <!-- Modern Clean CSS Design System (Grid / Flexbox / CSS Variables) -->
+    <link rel="stylesheet" href="/assets/css/main.css?v=29">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/animata.css?v=30">
+<link rel="stylesheet" href="/assets/css/school.css?v=34">
+<link rel="stylesheet" href="/assets/css/sor-builder.css?v=2">
+<link rel="stylesheet" href="/assets/css/shell.css?v=12">
+<style>
+.sor-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.sor-pick{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #ced9d4;color:#17342d;text-decoration:none;font-size:16px}
+.sor-pick .ui-ico{width:26px;height:26px;color:#1F5C4D}
+.sor-pick.on{border:2px solid #1F5C4D;background:#eef6f1}
+.sor-pick small{color:#516860;font-size:13.5px}
+.sor-pick:focus-visible{outline:3px solid #2161bc;outline-offset:2px}
+@media(max-width:560px){.sor-choice{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- Липкая (Sticky) Шапка с мягким размытием фона -->
+<header class="site-header" id="siteHeader">
+    <div class="container">
+        <div class="header-inner">
+            <!-- Логотип (UP.kz) -->
+            <a href="/" class="brand-logo" aria-label="Ұстаз Лаб Главная">
+                <img src="/images/logo.svg?v=2" alt="Ustaz Lab — платформа для учителей" width="179" height="44" style="height: 44px; width: auto; object-fit: contain;">
+                <div class="logo-tagline">
+                    <span class="logo-name">Ұстаз Лаб</span>
+                    <span>Платформа для учителей</span>
+                </div>
+            </a>
+
+            <!-- Десктоп-навигация -->
+            <nav class="main-nav" role="navigation" aria-label="Главное меню">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="/" class="nav-link"><i class="fa fa-sun" aria-hidden="true"></i>Сегодня</a></li>
+                    <li class="nav-item"><a href="/my" class="nav-link"><i class="fa fa-folder-open" aria-hidden="true"></i>Мои материалы</a></li>
+                    <li class="nav-item"><a href="/for-teachers/app" class="nav-link"><i class="fa fa-th-large" aria-hidden="true"></i>Все инструменты</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="/for-teachers/app#search" class="hdr-icon hdr-search"><i class="fa fa-search" aria-hidden="true"></i><span>Найти</span></a>
+                <a href="/for-teachers/help" class="hdr-icon hdr-help"><i class="fa fa-question-circle" aria-hidden="true"></i><span>Помощь</span></a>
+                <button type="button" class="hdr-icon" data-profile aria-haspopup="dialog"><i class="fa fa-user-circle" aria-hidden="true"></i><span>Профиль</span></button>
+            </div>
+        </div>
+    </div>
+</header>
+<nav class="tabbar" aria-label="Разделы"><a href="/"><i class="fa fa-sun" aria-hidden="true"></i><span>Сегодня</span></a><a href="/my"><i class="fa fa-folder-open" aria-hidden="true"></i><span>Материалы</span></a><a href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i><span>Инструменты</span></a></nav>
+
+<!-- Основной контент страницы -->
+<main class="site-content" id="mainContent">
+<section class="section board"><div class="container">
+<div class="section-header"><span class="badge-pill badge-accent section-tag">СОР и СОЧ</span><h1>Конструктор СОР и СОЧ</h1><p>Заполните таблицу заданий: цель обучения, критерий, задание, ответ, дескрипторы и баллы. Вариант Б, проверка и два листа — для ученика без ответов и для учителя с ответами — готовятся здесь же.</p></div>
+<div class="sor-choice" role="group" aria-label="Что нужно сделать">
+ <a class="sor-pick on" href="#sbSubj" aria-current="true"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2.5h9l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 20V4Q4 2.5 5 2.5zM14 3v5h5M12 11v6m-3-3h6"/></svg><span class="ui-txt"><b>Составить работу</b><small>Задания в двух вариантах, баллы, дескрипторы и ключ</small></span></a>
+ <a class="sor-pick" href="/sor-analysis"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v2h8V3M8 12l3 3 5-6"/></svg><span class="ui-txt"><b>Проверить готовую</b><small>Вставьте баллы и узнайте, что повторить</small></span></a>
+</div>
+<div class="qz-main sb-main">
+<div class="sb-bar">
+ <label class="ai-l sb-works">Мои работы<select id="sbWorks" data-noi18n></select></label>
+ <div class="sb-bar-acts">
+  <button type="button" class="ai-btn" id="sbNew" data-action="new-work"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span class="ui-lbl">Новая работа</span></button>
+  <button type="button" class="ai-btn" id="sbExample"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/></svg><span class="ui-lbl">Открыть пример</span></button>
+  <button type="button" class="ai-btn" id="sbDup"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg><span class="ui-lbl">Создать копию работы</span></button>
+  <button type="button" class="ai-btn" id="sbDelWork" data-ui="delete"><span class="ui-lbl">Удалить работу</span></button>
+ </div>
+ <p class="sb-saved" id="sbSaved" role="status" aria-live="polite"></p>
+</div>
+<div class="sb-meta">
+ <label class="ai-l">Вид<select id="sbKind"><option value="СОР">СОР</option><option value="СОЧ">СОЧ</option></select></label>
+ <label class="ai-l">Предмет<input id="sbSubj" maxlength="80" placeholder="математика" autocomplete="off"></label>
+ <label class="ai-l">Класс<input id="sbGrade" maxlength="20" placeholder="5" autocomplete="off"></label>
+ <label class="ai-l" id="sbSectionL">Раздел <input id="sbSection" maxlength="120" placeholder="Обыкновенные дроби" autocomplete="off"></label>
+ <label class="ai-l">Время, мин<input id="sbMin" type="number" min="5" max="240" step="5" inputmode="numeric"></label>
+</div>
+<div class="sb-ai">
+ <label class="ai-l sb-ai-n">Заданий<select id="sbAiN"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
+ <button type="button" class="ai-btn" id="sbAiWork" data-ai>Составить задания с ИИ</button>
+ <p class="qz-hint">ИИ получает только предмет, класс и раздел. Результат — черновик: ответы ИИ отмечаются жёлтым, пока вы их не проверите.</p>
+</div>
+<div class="sb-table-wrap">
+<table class="sb-table" id="sbRows">
+ <caption class="sb-cap"><span>Задания работы:</span> <span id="sbCount">0</span> · <span>всего баллов:</span> <b id="sbTotal">0</b></caption>
+ <colgroup><col class="c-goal"><col class="c-level"><col class="c-crit"><col class="c-task"><col class="c-ans"><col class="c-desc"></colgroup>
+ <thead><tr><th scope="col">Цель обучения</th><th scope="col">Уровень мыслительных навыков</th><th scope="col">Критерий оценивания</th><th scope="col">Задание</th><th scope="col">Ответ</th><th scope="col">Дескрипторы и баллы</th></tr></thead>
+</table>
+</div>
+<button type="button" class="ai-btn sb-add" id="sbAdd"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span class="ui-lbl">Добавить задание</span></button>
+
+<h2 class="sb-h">Вариант Б</h2>
+<div class="qz-actions sb-b">
+ <button type="button" class="btn btn-primary" id="sbMakeB"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10M7 20h10M4 8l3-4 3 4M14 16l3 4 3-4M7 4v16M17 4v16"/></svg><span class="ui-lbl">Создать вариант Б</span></button>
+ <button type="button" class="ai-btn" id="sbAiB" data-ai>Вариант Б с ИИ</button>
+</div>
+<p class="qz-hint">«Создать вариант Б» меняет числа в заданиях и сам вычисляет ответы к примерам. Задания со словами и ответы, которые нельзя вычислить, отмечаются жёлтым: впишите их сами или используйте ИИ.</p>
+<p class="sb-msg" id="sbBMsg" role="status" aria-live="polite"></p>
+
+<h2 class="sb-h">Проверка</h2>
+<button type="button" class="ai-btn" id="sbCheck" data-action="check-work"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1zM8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2M9 14l2 2 4-4"/></svg><span class="ui-lbl">Проверить работу</span></button>
+<div class="sb-issues" id="sbIssues" aria-live="polite"><p class="qz-hint">Проверка сверяет задания, ответы, дескрипторы и баллы обоих вариантов и ищет ответы, видимые ученику.</p></div>
+
+<h2 class="sb-h">Листы для печати</h2>
+<div class="view-tabs sb-tabs" id="sbTabs" role="tablist" aria-label="Какой лист показать">
+ <button type="button" role="tab" aria-selected="true" aria-controls="sbPreviewWrap" data-view="A"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>Ученик, вариант А</button>
+ <button type="button" role="tab" aria-selected="false" aria-controls="sbPreviewWrap" data-view="B"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>Ученик, вариант Б</button>
+ <button type="button" role="tab" aria-selected="false" aria-controls="sbPreviewWrap" data-view="key" data-key><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-3 3 3 3m-6 0 2 2"/></svg>Ответы учителю</button>
+</div>
+<p class="view-note" id="sbViewNote"></p>
+<div class="qz-actions sb-exp">
+ <button type="button" class="ai-btn" id="sbWord">Скачать в Word</button>
+ <button type="button" class="ai-btn" id="sbPrint">Распечатать</button>
+</div>
+<div class="sb-paper" id="sbPreviewWrap" role="tabpanel" aria-label="Лист ученика" tabindex="0"><div class="sb-doc" id="sbPreview" data-noi18n></div></div>
+
+<h2 class="sb-h">После работы</h2>
+<button type="button" class="ai-btn ui-next" id="sbToCheck" data-action="to-check"><span class="ui-lbl">Проверить результаты класса</span></button>
+<p class="qz-hint">Откроется анализ СОР и СОЧ с этими заданиями, баллами и целями: останется ввести баллы учеников.</p>
+<p class="qz-hint">Работы хранятся только в этом браузере. Чтобы перенести работу на другой компьютер, скачайте её в Word.</p>
+</div>
+</div></section>
+</main><!-- /#mainContent -->
+
+<!-- Финальный Luxury-футер -->
+<footer class="site-footer luxury-footer" id="siteFooter">
+    <!-- Фирменная градиентная полоса брендбука USTAZLAB.KZ -->
+    <div class="footer-brand-stripe" aria-hidden="true"></div>
+
+    <div class="container">
+        <div class="footer-top luxury-footer-grid">
+            <!-- Колонка 1: Белая бренд-карточка Ұстаз Лаб -->
+            <div class="luxury-brand-card">
+                <div class="luxury-card-header">
+                    <a href="/" class="luxury-card-brand" aria-label="Ұстаз Лаб Главная">
+                        <img src="/images/logo.svg?v=2" alt="Ұстаз Лаб — платформа для учителей" width="155" height="38" class="luxury-logo-img">
+                    </a>
+                    <span class="luxury-badge">Платформа для учителей</span>
+                </div>
+
+                <p class="luxury-about-text">Платформа для учителей: готовые инструменты для урока, помощь с аттестацией и конкурсами, цифровые материалы на заказ.</p>
+
+                <!-- Кнопки соцсетей (Squircle 42x42px, border-radius 12px) -->
+                <div class="luxury-socials">
+                    <a href="https://wa.me/+77783907486" target="_blank" rel="noopener noreferrer" class="luxury-social-squircle" title="WhatsApp" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://t.me/grossmate" target="_blank" rel="noopener noreferrer" class="luxury-social-squircle" title="Telegram" aria-label="Telegram">
+                        <i class="fab fa-telegram-plane"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Колонки 2, 3 и 4: свободно на точечном фоне БЕЗ карточек -->
+            <!-- Колонка 2: Платформа -->
+            <div class="footer-col open-footer-col">
+                <h3 class="footer-title">Платформа</h3>
+                <ul class="footer-links luxury-nav-links">
+                    <li><a href="/for-teachers/app"><i class="fa fa-chevron-right"></i> Каталог инструментов</a></li>
+                    <li><a href="/pricing"><i class="fa fa-chevron-right"></i> Тарифы и ранний доступ</a></li>
+                    <li><a href="/ai"><i class="fa fa-chevron-right"></i> ИИ-помощник</a></li>
+                    <li><a href="/attestation"><i class="fa fa-chevron-right"></i> Подготовка к аттестации</a></li>
+                    <li><a href="/schools"><i class="fa fa-chevron-right"></i> Для школ</a></li>
+                    <li><a href="/packs"><i class="fa fa-chevron-right"></i> Методические пакеты</a></li>
+                    <li><a href="/constructor"><i class="fa fa-chevron-right"></i> Конструктор викторин</a></li>
+                    <li><a href="/sor-builder"><i class="fa fa-chevron-right"></i> Конструктор СОР и СОЧ</a></li>
+                    <li><a href="/sor-analysis"><i class="fa fa-chevron-right"></i> Анализ СОР и СОЧ</a></li>
+                    <li><a href="/pricing#schools"><i class="fa fa-chevron-right"></i> Лицензия для школ</a></li>
+                    <li><a href="/home/about"><i class="fa fa-chevron-right"></i> О платформе</a></li>
+                </ul>
+            </div>
+
+            <!-- Колонка 3: Учителям -->
+            <div class="footer-col open-footer-col">
+                <h3 class="footer-title">Учителям</h3>
+                <ul class="footer-links luxury-nav-links">
+                    <li><a href="/order"><i class="fa fa-chevron-right"></i> Заказать материал</a></li>
+                    <li><a href="/for-teachers/help"><i class="fa fa-chevron-right"></i> Упаковка авторской методики</a></li>
+                    <li><a href="/for-teachers/seminar-webinar"><i class="fa fa-chevron-right"></i> Семинары и вебинары</a></li>
+                </ul>
+                <a href="https://t.me/grossmate" target="_blank" rel="noopener noreferrer" class="luxury-it-capsule">
+                    <span class="capsule-icon"><i class="fab fa-telegram-plane"></i></span>
+                    <span class="capsule-text">Написать в Telegram</span>
+                </a>
+            </div>
+
+            <!-- Колонка 4: Контакты в Атырау -->
+            <div class="footer-col open-footer-col">
+                <h3 class="footer-title">Контакты</h3>
+                
+                <!-- Крупный выразительный телефон шрифтом Oswald -->
+                <a href="tel:+77783907486" class="luxury-phone-number">
+                    +7 778 390-74-86
+                </a>
+
+                <div class="footer-contacts-list luxury-contacts-list">
+                    <div class="footer-contact-item">
+                        <i class="fa fa-map-marker-alt"></i>
+                        <span>г. Атырау</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fa fa-clock"></i>
+                        <span>Пн – Пт: 09:00 – 18:00</span>
+                    </div>
+                </div>
+
+                <!-- Аккуратная стильная кнопка с иконкой локации -->
+                <a href="/contacts" class="luxury-map-btn">
+                    <i class="fa fa-map-marker-alt"></i>
+                    <span>Открыть на карте / Маршрут</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Luxury Dark Bottom Bar -->
+    <div class="footer-bottom luxury-dark-bottom">
+        <div class="container">
+            <div class="footer-bottom-inner">
+                <div class="luxury-copyright">
+                    <strong class="brand-name">Ұстаз Лаб</strong> - Платформа для учителей &copy; 2026. Все права защищены
+                </div>
+                <nav class="footer-legal-menu luxury-legal-links" aria-label="Юридическая информация">
+                    <a href="/home/pay">Онлайн-оплата услуг</a>
+                    <span class="legal-bullet" aria-hidden="true">•</span>
+                    <a href="/home/offer">Договор-оферта</a>
+                    <span class="legal-bullet" aria-hidden="true">•</span>
+                    <a href="/home/privacy-policy">Политика конфиденциальности</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Floating Scroll-to-Top Button -->
+<button id="scrollToTopBtn" class="scroll-to-top" aria-label="Прокрутить наверх">
+    <i class="fa fa-chevron-up"></i>
+</button>
+
+<!-- Modern Vanilla JS -->
+<script src="/assets/js/i18n.js?v=48"></script>
+<script src="/assets/js/app.js?v=2" defer></script>
+
+<script src="/assets/js/animata.js?v=29" defer></script>
+<script src="/assets/js/pdf.js?v=3" defer></script>
+<script src="/assets/js/docx.js?v=3"></script>
+<script src="/assets/js/shell.js?v=12" defer></script>
+<script type="module" src="/assets/js/sor-builder.js?v=2"></script>
+</body>
+</html>

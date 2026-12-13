@@ -31,6 +31,13 @@
     return Promise.resolve();
   };
   window.ULToast = toast;
+  // Form labels written next to their field (not around it) are tied to it: screen readers name the field, a tap on the label focuses it
+  Array.prototype.forEach.call(document.querySelectorAll('label.form-label:not([for])'), function (l, i) {
+    var f = l.nextElementSibling;
+    if (!f || !/^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName) || f.type === 'hidden' || l.querySelector('input,select,textarea')) return;
+    if (!f.id) f.id = 'ul-field-' + i;
+    l.htmlFor = f.id;
+  });
 
   // ---------- Profile ----------
   var LINKS = [
@@ -216,7 +223,10 @@
     trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13q.1 1 1 1h8q.9 0 1-1l1-13M10 11v6M14 11v6"/>',
     key: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/>',
     student: '<path d="M6 2.5h8l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4Q5 2.5 6 2.5zM14 3v5h5M8.5 13h7M8.5 17h5"/>',
-    next: '<path d="M4 12h15m-6-6 6 6-6 6"/>'
+    next: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+    up: '<path d="M12 19V5m-6 6 6-6 6 6"/>',
+    down2: '<path d="M12 5v14m-6-6 6 6 6-6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>'
   };
   function svg(id) { return '<svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">' + P[id] + '</svg>'; }
   function docIcon(kind) {
@@ -268,22 +278,26 @@
       b.classList.add('ui-act', a[2] === 'word' ? 'ui-file' : 'ui-outline');
       if (b.classList.contains('small')) b.classList.add('ui-small');
       paint(b, a);
-      if (a[1] === 'print' && !b.classList.contains('small') && !(b.previousElementSibling && b.previousElementSibling.getAttribute('data-ui') === 'save-pdf')) addPdf(b);
+      if (a[1] === 'download-word') addPdf(b);
       return;
     }
   }
-  // PDF comes from the browser's own print window ("Save as PDF"); there is no PDF file generator here, so the row says so.
-  function addPdf(printBtn) {
+  // "Скачать PDF": the same content as the Word button next to it, saved at once as a PDF file (no print window).
+  function addPdf(wordBtn) {
+    if (!window.ULPdf || wordBtn.classList.contains('small') || (wordBtn.nextElementSibling && wordBtn.nextElementSibling.getAttribute('data-ui') === 'download-pdf')) return;
     var p = document.createElement('button');
     p.type = 'button';
     p.className = 'ui-act ui-file';
-    p.setAttribute('data-ui', 'save-pdf');
-    p.setAttribute('data-action', 'save-pdf');
+    p.setAttribute('data-ui', 'download-pdf');
+    p.setAttribute('data-action', 'download-pdf');
     p.setAttribute('data-noi18n', '');
-    p.innerHTML = docIcon('pdf') + '<span class="ui-txt"><b>' + esc(T('Сохранить PDF', 'PDF сақтау')) + '</b><small>' + esc(T('В окне печати выберите «Сохранить как PDF»', 'Басып шығару терезесінде «PDF ретінде сақтау» таңдаңыз')) + '</small></span>' + svg('down').replace('ui-ico', 'ui-ico ui-arr');
-    p.addEventListener('click', function () { printBtn.click(); });
-    var wordBtn = printBtn.parentNode.querySelector('[data-ui="download-word"]');
-    if (wordBtn) wordBtn.after(p); else printBtn.parentNode.insertBefore(p, printBtn);
+    p.innerHTML = docIcon('pdf') + '<span class="ui-txt"><b>' + esc(T('Скачать PDF', 'PDF жүктеу')) + '</b><small>' + esc(T('Готово к печати', 'Басып шығаруға дайын')) + '</small></span>' + svg('down').replace('ui-ico', 'ui-ico ui-arr');
+    p.addEventListener('click', function () {
+      if (!window.ULDocx) return;
+      ULDocx.toPdf = true;
+      try { wordBtn.click(); } finally { ULDocx.toPdf = false; }
+    });
+    wordBtn.after(p);
   }
   function scan(root) {
     if (!root.querySelectorAll) return;
@@ -323,7 +337,7 @@
       b.setAttribute('data-state', 'done'); n.textContent = text.done || idle;
       b._ulT = setTimeout(function () { b.removeAttribute('data-state'); n.textContent = idle; b.style.minWidth = ''; }, 2200);
       return res;
-    }, function (e) {
+    }).catch(function (e) {   // also catches "false" from the task, thrown just above
       b.setAttribute('data-state', 'fail'); n.textContent = text.fail || T('Не получилось. Повторить', 'Болмады. Қайталау');
       if (text.onFail) text.onFail(e);
     }).then(function (r) { b.removeAttribute('aria-busy'); b.disabled = false; return r; });

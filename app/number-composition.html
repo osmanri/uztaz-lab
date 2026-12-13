@@ -897,6 +897,12 @@
         max-width: 100%;
       }
     }
+    /* phones 320-400 px: the roof and the floors follow the screen width instead of a fixed 340-380 px */
+    @media (max-width: 400px) {
+      .roof-triangle { border-left-width: calc(50vw - 16px) !important; border-right-width: calc(50vw - 16px) !important; }
+      .roof-triangle-inner { border-left-width: calc(50vw - 28px) !important; border-right-width: calc(50vw - 28px) !important; }
+      .house-body { width: 100% !important; max-width: 100% !important; }
+    }
   </style>
 </head>
 <body>
@@ -1094,7 +1100,7 @@
           <button class="key-btn" data-key="0">0</button>
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
-          <button class="key-btn backspace" data-key="backspace">
+          <button class="key-btn backspace" data-key="backspace" aria-label="Стереть последнюю цифру" title="Стереть последнюю цифру">
             <i class="fa fa-delete-left"></i>
           </button>
           <button class="key-btn enter-btn" id="keypadBtnCheck">
@@ -1661,7 +1667,7 @@
 
     })();
   </script>
-<script src="/assets/js/i18n.js?v=45"></script>
-<script src="/assets/js/brand.js?v=2" defer></script>
+<script src="/assets/js/i18n.js?v=48"></script>
+<script src="/assets/js/brand.js?v=4" defer></script>
 </body>
 </html>

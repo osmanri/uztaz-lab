@@ -1317,9 +1317,9 @@
       showToast("✓ Карточка продублирована");
     }
 
-    function deleteCard(id, e) {
+    async function deleteCard(id, e) {
       if (e) e.stopPropagation();
-      if (!confirm("Удалить эту карточку из набора?")) return;
+      if (!(await ulConfirm("Удалить эту карточку из набора?"))) return;
 
       deckData.cards = deckData.cards.filter(c => c.id !== id);
       if (currentEditingCardId === id) resetCardForm();
@@ -1368,12 +1368,13 @@
     }
 
     function confirmResetDeck() {
-      if (confirm("Вы уверены, что хотите очистить весь набор?")) {
+      ulConfirm("Вы уверены, что хотите очистить весь набор?").then(function (ok) {
+ if (!ok) return;
         deckData.cards = [];
         saveDeckToStorage();
         resetCardForm();
         renderDeckCardsList();
-      }
+      });
     }
 
     // --- ОТРИСОВКА СПИСКА КАРТОЧЕК В ЛЕВОЙ КОЛОНКЕ ---
@@ -1746,7 +1747,7 @@
     // --- ПЕРВОНАЧАЛЬНАЯ ИНИЦИАЛИЗАЦИЯ ---
     document.addEventListener('DOMContentLoaded', initCardConstructor);
   </script>
-<script src="/assets/js/i18n.js?v=45"></script>
-<script src="/assets/js/brand.js?v=2" defer></script>
+<script src="/assets/js/i18n.js?v=48"></script>
+<script src="/assets/js/brand.js?v=4" defer></script>
 </body>
 </html>

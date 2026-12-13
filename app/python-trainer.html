@@ -1726,6 +1726,7 @@ _err_text = _stderr.getvalue()
 
         // Навигация
         prevTaskBtn.disabled = currentTaskIndex === 0;
+        prevTaskBtn.title = prevTaskBtn.disabled ? (/^k/.test(currentLang) ? 'Бұл бірінші тапсырма' : 'Это первое задание') : '';
         nextTaskBtn.disabled = currentTaskIndex === APP_DATA.tasks.length - 1;
         taskCounterPill.textContent = I18N[currentLang].task_counter
           .replace('{current}', currentTaskIndex + 1)
@@ -2018,12 +2019,13 @@ _err_text = _stderr.getvalue()
 
       // Сброс прогресса
       resetProgressBtn.addEventListener('click', () => {
-        if (confirm(I18N[currentLang].confirm_reset)) {
+        ulConfirm(I18N[currentLang].confirm_reset).then(function (ok) {
+ if (!ok) return;
           solvedTasks.clear();
           localStorage.removeItem(STORAGE_KEY);
           updateProgressUI();
           renderCurrentTask();
-        }
+        });
       });
 
       // Полный экран
@@ -2068,7 +2070,7 @@ _err_text = _stderr.getvalue()
 
     })();
   </script>
-<script src="/assets/js/i18n.js?v=45"></script>
-<script src="/assets/js/brand.js?v=2" defer></script>
+<script src="/assets/js/i18n.js?v=48"></script>
+<script src="/assets/js/brand.js?v=4" defer></script>
 </body>
 </html>

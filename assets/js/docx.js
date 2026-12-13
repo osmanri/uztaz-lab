@@ -57,22 +57,36 @@
   var BLOCK = /^(P|DIV|SECTION|ARTICLE|HEADER|FOOTER|MAIN|ASIDE|H1|H2|H3|H4|H5|H6|UL|OL|LI|TABLE|BLOCKQUOTE|PRE|DETAILS|FIGURE)$/;
   function hasBlock(el) { for (var i = 0; i < el.children.length; i++) if (BLOCK.test(el.children[i].tagName)) return true; return false; }
 
+  // Widths come from <col data-w="…"> when the page gives them (in any units, as shares), otherwise equal.
+  // Header rows (thead, or leading rows of th) repeat on every page; a row is never split between pages;
+  // colspan becomes a merged cell.
   function table(t) {
     var rows = Array.prototype.filter.call(t.querySelectorAll('tr'), function (r) { return r.closest('table') === t; });
-    var cols = rows.reduce(function (m, r) { return Math.max(m, r.cells.length); }, 1);
-    var w = Math.floor(9600 / cols);
-    var out = '<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>' +
+    var span = function (c) { return Math.max(1, Math.min(20, +c.getAttribute('colspan') || 1)); };
+    var cols = rows.reduce(function (m, r) { return Math.max(m, Array.prototype.reduce.call(r.cells, function (s, c) { return s + span(c); }, 0)); }, 1);
+    var shares = Array.prototype.map.call(t.querySelectorAll('col'), function (c) { return +c.getAttribute('data-w') || 0; });
+    if (shares.length !== cols || shares.some(function (v) { return !(v > 0); })) shares = new Array(cols + 1).join('1').split('').map(Number);
+    var sum = shares.reduce(function (s, v) { return s + v; }, 0), TOTAL = 9600;
+    var widths = shares.map(function (v) { return Math.round(TOTAL * v / sum); });
+    var out = '<w:tbl><w:tblPr><w:tblW w:w="' + TOTAL + '" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders>' +
       ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(function (b) { return '<w:' + b + ' w:val="single" w:sz="4" w:color="666666"/>'; }).join('') +
       '</w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' +
-      new Array(cols + 1).join('<w:gridCol w:w="' + w + '"/>') + '</w:tblGrid>';
+      widths.map(function (w) { return '<w:gridCol w:w="' + w + '"/>'; }).join('') + '</w:tblGrid>';
+    var heading = true;
     rows.forEach(function (r) {
-      out += '<w:tr>';
-      for (var i = 0; i < cols; i++) {
-        var c = r.cells[i], head = c && c.tagName === 'TH';
-        var body = c ? blocks(c) : '';
-        if (!/<w:p[ >]/.test(body)) body = '<w:p>' + (c ? runs(c, { b: head }) : '') + '</w:p>';
-        out += '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + (head ? '<w:shd w:val="clear" w:color="auto" w:fill="E9EFE6"/>' : '') + '</w:tcPr>' + body + '</w:tc>';
-      }
+      var cells = Array.prototype.slice.call(r.cells);
+      heading = heading && (r.parentNode.tagName === 'THEAD' || (cells.length > 0 && cells.every(function (c) { return c.tagName === 'TH'; })));
+      out += '<w:tr><w:trPr><w:cantSplit/>' + (heading ? '<w:tblHeader/>' : '') + '</w:trPr>';
+      var at = 0;
+      cells.forEach(function (c) {
+        if (at >= cols) return;
+        var n = Math.min(span(c), cols - at), w = widths.slice(at, at + n).reduce(function (s, v) { return s + v; }, 0), head = c.tagName === 'TH';
+        at += n;
+        var body = head && !hasBlock(c) ? '' : blocks(c);   // a plain header cell is one bold paragraph
+        if (!/<w:p[ >]/.test(body)) body = '<w:p>' + runs(c, { b: head }) + '</w:p>';
+        out += '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + (n > 1 ? '<w:gridSpan w:val="' + n + '"/>' : '') + (head ? '<w:shd w:val="clear" w:color="auto" w:fill="E9EFE6"/>' : '') + '</w:tcPr>' + body + '</w:tc>';
+      });
+      for (; at < cols; at++) out += '<w:tc><w:tcPr><w:tcW w:w="' + widths[at] + '" w:type="dxa"/></w:tcPr><w:p/></w:tc>';
       out += '</w:tr>';
     });
     return out + '</w:tbl><w:p/>';
@@ -133,6 +147,8 @@
   }
   // Starts the download. Returns the file name, so the page can say what was saved.
   function download(name, html, title) {
+    // The "Скачать PDF" row asks the same button for its content: then the file is a PDF, not a Word file
+    if (window.ULDocx.toPdf && window.ULPdf) { window.ULDocx.toPdf = false; return window.ULPdf.download(name, html, title); }
     var blob = build(title === undefined ? '' : title, html), a = document.createElement('a'), file = fileName(name);
     a.href = URL.createObjectURL(blob); a.download = file;
     document.body.appendChild(a); a.click();

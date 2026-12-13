@@ -3297,10 +3297,9 @@
           ['Best Streak', this.bestStreak],
           ['Mistakes In Pool', this.mistakesPool.length]
         ];
-        const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(e => e.join(',')).join('\n');
-        const encodedUri = encodeURI(csvContent);
+        const csv = rows.map(e => e.join(',')).join('\n');
         const link = document.createElement('a');
-        link.setAttribute('href', encodedUri);
+        link.setAttribute('href', URL.createObjectURL(new Blob([ulExcelCsv(csv)], { type: 'text/csv;charset=utf-8;' })));
         link.setAttribute('download', 'grammar_trainer_stats.csv');
         document.body.appendChild(link);
         link.click();
@@ -3461,7 +3460,7 @@
       App.init();
     });
   </script>
-<script src="/assets/js/i18n.js?v=45"></script>
-<script src="/assets/js/brand.js?v=2" defer></script>
+<script src="/assets/js/i18n.js?v=48"></script>
+<script src="/assets/js/brand.js?v=4" defer></script>
 </body>
 </html>

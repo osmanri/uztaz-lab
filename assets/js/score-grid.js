@@ -342,6 +342,24 @@ export function grid(prefix, onChange) {
       }
     } catch {}
   }
+  // /sor-analysis#work: the work made in the СОР/СОЧ constructor brings its tasks, points and goals
+  if (!school && location.hash==='#work') {
+    try {
+      const w=JSON.parse(sessionStorage.getItem('ul_sorWork'));
+      if (w && Array.isArray(w.maxima) && w.maxima.length>=1 && w.maxima.length<=taskMax.length &&
+          w.maxima.every(n=>Number.isInteger(n) && n>0 && n<=100)) {
+        count=w.maxima.length;
+        w.maxima.forEach((m,i)=>{taskMax[i]=m;});
+        (w.goals||[]).forEach((g,i)=>{ if(i<goals.length) goals[i]=String(g||'').slice(0,80); });
+        mode.value=previousMode='tasks';
+        el('Subj').value=String(w.subject||'').slice(0,80);
+        el('Grade').value=String(w.grade||'').slice(0,20);
+        el('Period').value=String(w.period||'').slice(0,80);
+        if (w.kind==='СОР' || w.kind==='СОЧ') el('Kind').value=w.kind;
+        sessionStorage.removeItem('ul_sorWork');
+      }
+    } catch {}
+  }
   configure();
   replace(imported || Array.from({length:5}, () => []));
   return () => {

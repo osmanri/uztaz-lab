@@ -3095,11 +3095,12 @@
     // --- TAB 5: STATS VIEW ---
     function setupStatsView() {
       document.getElementById('btnResetStats').addEventListener('click', () => {
-        if (confirm('Сбросить накопленную статистику?')) {
+        ulConfirm('Сбросить накопленную статистику?').then(function (ok) {
+ if (!ok) return;
           STATE.stats = { totalCompleted: 0, totalCorrect: 0, totalErrors: 0 };
           saveStorage();
           updateStatsDisplay();
-        }
+        });
       });
 
       document.getElementById('btnExportStatsCsv').addEventListener('click', () => {
@@ -3107,7 +3108,7 @@
         csv += `TotalCompleted,${STATE.stats.totalCompleted}\n`;
         csv += `TotalCorrect,${STATE.stats.totalCorrect}\n`;
         csv += `TotalErrors,${STATE.stats.totalErrors}\n`;
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const blob = new Blob([ulExcelCsv(csv)], { type: 'text/csv;charset=utf-8;' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
         a.download = 'sentence_builder_stats.csv';
@@ -3154,7 +3155,7 @@
     }
 
   </script>
-<script src="/assets/js/i18n.js?v=45"></script>
-<script src="/assets/js/brand.js?v=2" defer></script>
+<script src="/assets/js/i18n.js?v=48"></script>
+<script src="/assets/js/brand.js?v=4" defer></script>
 </body>
 </html>

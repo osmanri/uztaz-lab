@@ -1,5 +1,5 @@
 import { $, value, lang, t, context, read, write, formatDate } from './common.js';
-import { planner } from './planner.js';
+import { planner } from './planner.js?v=2';
 import { norm } from './model.js';
 import { games } from './games.js';
 import { board } from './board.js';

@@ -61,13 +61,17 @@
   verifyCode();
   codeInput.addEventListener('input', verifyCode);
 
-  var esc = ULLib.esc, render = ULLib.render;
+  var esc = ULLib.esc, render = ULLib.render, kv = null;
 
   function show(html, isError) {
     empty.hidden = true;
     out.hidden = false;
     out.className = 'ai-out' + (isError ? ' ai-err' : '');
     out.innerHTML = html;
+    // a new text: the answer tabs of the previous material go away until keyView() looks at this one
+    var bar = out.previousElementSibling;
+    if (bar && bar.classList.contains('ul-keybar')) bar.remove();
+    kv = null;
     tools.hidden = !!isError || !lastText;
     revise.hidden = !!isError || !lastText;
   }
@@ -118,6 +122,7 @@
           if (res.pro) proState = 'ok'; else bump(res.left);
           lastText = plainMath(lastText);
           show(render(lastText), false);
+          kv = ULLib.keyView(out);
           setOrderLink(data);
           lastId = ULLib.save({ id: data.revise ? lastId : null, task: data.task, subject: data.subject, grade: data.grade, topic: data.topic || (data.source || '').slice(0, 60), text: lastText });
           var sv = document.getElementById('aiSaved');
@@ -166,6 +171,7 @@
     document.getElementById('aiGoalsL').hidden = !!MODES[v] || !!doc;
     document.getElementById('aiSubjL').hidden = !!doc;
     document.getElementById('aiPrivacy').hidden = !doc;
+    var sorNote = document.getElementById('aiSorNote'); if (sorNote) sorNote.hidden = v !== 'sor';
     form.subject.required = v !== 'translate' && !doc;
     document.getElementById('aiLangL').textContent = m.lang || 'Язык';
     document.getElementById('aiNotes').placeholder = m.notes || 'Длительность урока, групповая работа, уровень класса, что уже проходили...';
@@ -205,14 +211,19 @@
   document.getElementById('aiCopy').addEventListener('click', function () {
     var b = this;
     function done() { var t = b.textContent; b.textContent = 'Скопировано'; setTimeout(function () { b.textContent = t; }, 1600); }
-    if (navigator.clipboard) navigator.clipboard.writeText(lastText).then(done);
+    ULLib.copyText(kv && kv.has ? kv.text() : lastText).then(done);
   });
   // Word opens an HTML file saved as .doc, so no library is needed
   document.getElementById('aiWord').addEventListener('click', function () {
-    ULLib.wordDownload((lastData && lastData.topic) || 'material', out.innerHTML);
+    var name = (lastData && lastData.topic) || 'material';
+    ULLib.wordDownload(kv ? kv.name(name) : name, kv ? kv.html() : out.innerHTML);
   });
   document.getElementById('aiShare').addEventListener('click', function () {
     if (lastText) ULLib.shareFlow({ task: lastData.task, subject: lastData.subject, grade: lastData.grade, topic: lastData.topic, text: lastText }, this);
   });
-  document.getElementById('aiPrint').addEventListener('click', function () { window.print(); });
+  // prints only the material, and without answers unless "Ответы учителю" is chosen
+  document.getElementById('aiPrint').addEventListener('click', function () {
+    var name = (lastData && lastData.topic) || 'material';
+    ULLib.printHtml(kv ? kv.name(name) : name, kv ? kv.html() : out.innerHTML);
+  });
 })();
