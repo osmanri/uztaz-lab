@@ -12,7 +12,7 @@
   text-decoration: none; cursor: pointer;
 }
 .hdr-icon i { font-size: 19px; color: #000; }
-.hdr-icon:hover, .hdr-icon:focus-visible { background: rgba(38, 38, 38, .08); }
+.hdr-icon:hover, .hdr-icon:focus-visible { background: rgba(37,99,235, .08); }
 .hdr-icon:focus-visible, .tabbar a:focus-visible, .act:focus-visible { outline: 3px solid #737373; outline-offset: 2px; }
 .header-actions { display: flex; align-items: center; gap: 6px; }
 
@@ -32,7 +32,7 @@
     border-radius: 12px; color: #585858; font-size: 12px; font-weight: 700; text-decoration: none;
   }
   .tabbar a i { font-size: 21px; }
-  .tabbar a[aria-current="page"] { color: #000; background: rgba(38, 38, 38, .09); }
+  .tabbar a[aria-current="page"] { color: #000; background: rgba(37,99,235, .09); }
   body.has-tabbar { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   body.has-tabbar #scrollToTopBtn, body.has-tabbar .scroll-top-btn { bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
 }
@@ -48,7 +48,7 @@ dialog.profile::backdrop { background: rgba(10, 25, 20, .45); }
 .profile-in { padding: 20px 20px 16px; }
 .profile-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .profile-head h2 { margin: 0; font-size: 22px; }
-.profile-close { width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgba(38, 38, 38, .08); font-size: 20px; cursor: pointer; }
+.profile-close { width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgba(37,99,235, .08); font-size: 20px; cursor: pointer; }
 .profile section { padding: 14px 0; border-top: 1px solid rgba(23, 23, 23, .1); }
 .profile section:first-of-type { border-top: 0; }
 .profile h3 { margin: 0 0 8px; font-size: 15px; }
@@ -60,11 +60,11 @@ dialog.profile::backdrop { background: rgba(10, 25, 20, .45); }
 .profile .status.warn { color: #8a5a00; }
 .profile .status.err { color: #a8261b; }
 .profile-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.profile-links a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px; border-radius: 10px; color: inherit; text-decoration: none; font-size: 14px; font-weight: 600; background: rgba(38, 38, 38, .05); }
+.profile-links a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px; border-radius: 10px; color: inherit; text-decoration: none; font-size: 14px; font-weight: 600; background: rgba(37,99,235, .05); }
 .profile-links a i { color: #000; width: 18px; text-align: center; }
 .profile .logout { width: 100%; min-height: 48px; border: 1.5px solid #c9472f; border-radius: 12px; background: #fff; color: #a8261b; font: inherit; font-weight: 700; cursor: pointer; }
-.profile .pbtn { min-height: 44px; padding: 8px 14px; border: 1.5px solid #262626; border-radius: 10px; background: #fff; color: #000; font: inherit; font-weight: 700; cursor: pointer; }
-.profile .pbtn.primary { background: #262626; color: #fff; }
+.profile .pbtn { min-height: 44px; padding: 8px 14px; border: 1.5px solid #2563eb; border-radius: 10px; background: #fff; color: #000; font: inherit; font-weight: 700; cursor: pointer; }
+.profile .pbtn.primary { background: #2563eb; color: #fff; }
 
 /* ---------- Actions: one look on every page ----------
    Outline icon + visible label; files are rows with a coloured document and a tray arrow. Brand green #262626. */
@@ -94,8 +94,8 @@ dialog.profile::backdrop { background: rgba(10, 25, 20, .45); }
 /* The containers that hold these actions wrap them in a tidy grid */
 .ai-tools, .my-tools, .qz-actions, .att-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
 /* Primary next step: filled brand green, light text. Pages mark it with .ui-main */
-.ui-main { background: #262626 !important; color: #fff !important; border: 0 !important; min-height: 54px; font-size: 17px !important; }
-.ui-main:hover { background: #171717 !important; }
+.ui-main { background: #2563eb !important; color: #fff !important; border: 0 !important; min-height: 54px; font-size: 17px !important; }
+.ui-main:hover { background: #1d4ed8 !important; }
 @media (max-width: 560px) {
   .ui-outline { flex: 1 1 calc(50% - 8px); justify-content: center; flex-direction: column; gap: 5px; min-height: 68px; text-align: center; }
   .ui-outline .ui-txt { align-items: center; }
@@ -125,8 +125,8 @@ dialog.profile::backdrop { background: rgba(10, 25, 20, .45); }
 .ui-status{position:relative}
 .ui-status[data-state=busy]::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:ui-spin .8s linear infinite}
 .ui-status[data-state=busy] .ui-ico{display:none}
-.ui-status[data-state=done]{border-color:#262626!important;color:#000}
-.ui-main.ui-status[data-state=done],.ui-status.ui-main[data-state=done]{background:#262626;color:#fff}
+.ui-status[data-state=done]{border-color:#2563eb!important;color:#000}
+.ui-main.ui-status[data-state=done],.ui-status.ui-main[data-state=done]{background:#2563eb;color:#fff}
 .ui-status[data-state=done]::before{content:"";width:16px;height:9px;flex:none;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translateY(-2px);animation:ui-pop .18s ease-out}
 .ui-status[data-state=fail]{border-color:#b3261e!important;color:#b3261e;background:#fff5f4}
 @keyframes ui-spin{to{transform:rotate(360deg)}}
@@ -135,7 +135,7 @@ dialog.profile::backdrop { background: rgba(10, 25, 20, .45); }
 .ui-ai-ready .ui-ico{color:currentColor;width:20px;height:20px;flex:none}
 .ui-ai-ready{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .ui-ai-ready[aria-busy=true] .ui-ico{color:#262626}
-.ui-ai-ready[aria-busy=true]{position:relative;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#262626,#a3a3a3,#2161bc,#262626) border-box!important;background-size:100% 100%,300% 100%!important;border:2px solid transparent!important;color:#000!important;animation:ui-flow 1.6s linear infinite;opacity:1!important}
+.ui-ai-ready[aria-busy=true]{position:relative;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#2563eb,#a3a3a3,#2161bc,#2563eb) border-box!important;background-size:100% 100%,300% 100%!important;border:2px solid transparent!important;color:#000!important;animation:ui-flow 1.6s linear infinite;opacity:1!important}
 .ui-ai-ready[aria-busy=true] .ui-ico{animation:ui-twinkle 1.2s ease-in-out infinite}
 .ui-cancel{margin-left:8px}
 @keyframes ui-flow{to{background-position:0 0,300% 0}}
@@ -166,7 +166,7 @@ dialog.profile::backdrop { background: rgba(10, 25, 20, .45); }
 .ui-switch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;background:none;border:0;cursor:pointer;font:inherit;color:inherit}
 .ui-switch-track{position:relative;width:46px;height:28px;flex:none;border-radius:14px;background:#8a9a94;transition:background .16s}
 .ui-switch-track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .16s}
-.ui-switch[aria-checked=true] .ui-switch-track{background:#262626}
+.ui-switch[aria-checked=true] .ui-switch-track{background:#2563eb}
 .ui-switch[aria-checked=true] .ui-switch-track::after{transform:translateX(18px)}
 .ui-switch:focus-visible{outline:3px solid #2161bc;outline-offset:2px;border-radius:8px}
 /* Key part hidden from the student view */
@@ -188,7 +188,7 @@ dialog.profile::backdrop { background: rgba(10, 25, 20, .45); }
 .ui-act[data-ui=delete]:hover{background:#fff5f4}
 /* Student quiz: Ripple on answer choices only, Duolingo-style depth on the game start only */
 .pl-opt{position:relative;overflow:hidden}
-.pl-ripple{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:rgba(38,38,38,.28);pointer-events:none;animation:pl-ripple .45s ease-out forwards}
+.pl-ripple{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:rgba(37,99,235,.28);pointer-events:none;animation:pl-ripple .45s ease-out forwards}
 @keyframes pl-ripple{to{transform:scale(18);opacity:0}}
 .pl-mark{display:block;margin-top:4px;font-size:13.5px}
 .pl-said{min-height:1.4em;margin:10px 0 0;font-weight:700}

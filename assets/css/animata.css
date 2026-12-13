@@ -2,7 +2,7 @@
 :root{
   --font-heading:'Source Serif 4','Tiempos Headline','Iowan Old Style',Georgia,serif;
   --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --az-ease:cubic-bezier(.22,1,.36,1);--az-a:#525252;--az-b:#262626;--az-c:#404040;
+  --az-ease:cubic-bezier(.22,1,.36,1);--az-a:#0ea5e9;--az-b:#2563eb;--az-c:#1d4ed8;
 }
 /* ---- type ---- */
 h1,h2,h3,h4,.hero-title,.page-hero-title,.showcase-title,.course-title,.footer-title{font-family:var(--font-heading)!important;font-weight:600;letter-spacing:-.015em;text-transform:none}
@@ -10,9 +10,9 @@ h1,.hero-title,.page-hero-title{letter-spacing:-.02em;line-height:1.14}
 .luxury-phone-number{font-family:var(--font-mono)!important}
 .logo-tagline span:last-child{font-family:var(--font-mono);font-size:10.5px}
 /* gradient text -> plain ink with a marker stroke (no gradient) */
-.text-gradient{background:linear-gradient(transparent 62%,rgba(163,163,163,.7) 62%)!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;color:#000!important;animation:none!important;padding:0 .1em;border-radius:3px}
+.text-gradient{background:linear-gradient(transparent 62%,rgba(147,197,253,.7) 62%)!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;color:#000!important;animation:none!important;padding:0 .1em;border-radius:3px}
 /* labels: flat paper sticker, no animation */
-.badge-pill{background:#ffffff!important;border:1.5px dashed rgba(38,38,38,.45)!important;color:#000!important;font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.01em;box-shadow:none!important;animation:none!important}
+.badge-pill{background:#ffffff!important;border:1.5px dashed rgba(37,99,235,.45)!important;color:#000!important;font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.01em;box-shadow:none!important;animation:none!important}
 .badge-pill i{color:#404040}
 .luxury-badge{font-family:var(--font-mono);font-size:11px}
 /* progress */

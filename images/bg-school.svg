@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
   <!-- Ұстаз Лаб background: school doodles in thin gray lines, drawn for this site. Tiles seamlessly. -->
-  <g fill="none" stroke="#d6d6d6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#c5d6f0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <!-- pencil -->
     <g transform="translate(28 30) rotate(-35)">
       <rect x="0" y="0" width="46" height="10" rx="1.5"/>
@@ -16,7 +16,7 @@
       <ellipse rx="26" ry="10"/>
       <ellipse rx="26" ry="10" transform="rotate(60)"/>
       <ellipse rx="26" ry="10" transform="rotate(-60)"/>
-      <circle r="2.6" fill="#d6d6d6"/>
+      <circle r="2.6" fill="#c5d6f0"/>
     </g>
     <!-- ruler -->
     <g transform="translate(40 150) rotate(12)">
@@ -51,7 +51,7 @@
       <circle cx="10" cy="10" r="3"/><circle cx="18" cy="10" r="3"/><circle cx="30" cy="20" r="3"/>
     </g>
   </g>
-  <g fill="#d0d0d0" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-style="italic">
+  <g fill="#bfd2ee" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-style="italic">
     <text x="108" y="84">π</text>
     <text x="236" y="116">x²</text>
     <text x="118" y="200">√9</text>

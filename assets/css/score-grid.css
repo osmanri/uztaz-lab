@@ -16,7 +16,7 @@
 .sg table { width:100%; border-collapse:separate; border-spacing:0; font-variant-numeric:tabular-nums; }
 .sg tr { background:white; }
 .sg tr:nth-child(even) { background:#f6f9f4; }
-.sg th { position:sticky; top:0; z-index:1; background:#262626; color:#fdfdfd; font-size:13px; padding:9px 5px; text-align:center; white-space:nowrap; }
+.sg th { position:sticky; top:0; z-index:1; background:#2563eb; color:#fdfdfd; font-size:13px; padding:9px 5px; text-align:center; white-space:nowrap; }
 .sg td { text-align:center; padding:3px; border-bottom:1px solid #e8e8e8; }
 .sg td:first-child { padding:0 7px; color:#707070; }
 .sg td input { padding:7px; border:1px solid #dadada; border-radius:6px; font-size:15px; min-width:100px; }
@@ -52,7 +52,7 @@
 }
 .sg-controls { white-space:nowrap; }
 .sg [data-do=absence] { padding:4px 7px; font-size:13px; vertical-align:middle; }
-.sg [data-do=absence][aria-pressed=true] { background:#262626; color:white; }
+.sg [data-do=absence][aria-pressed=true] { background:#2563eb; color:white; }
 .sg [data-do=remove] { vertical-align:middle; }
 .sg-btn:disabled { opacity:.55; cursor:default; }
 

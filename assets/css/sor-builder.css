@@ -33,7 +33,7 @@
 .sb-acts{float:right;display:flex;flex-wrap:wrap;gap:4px}
 .sb-a{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:4px 10px;border-radius:10px;border:1px solid #d5d5d5;background:#fff;color:#000;font:inherit;font-size:13px;cursor:pointer}
 .sb-a .ui-ico{width:16px;height:16px}
-.sb-a:hover:not(:disabled){background:#f3f3f3;border-color:#262626}
+.sb-a:hover:not(:disabled){background:#f3f3f3;border-color:#2563eb}
 .sb-a:active:not(:disabled){transform:translateY(1px)}
 .sb-a:disabled{opacity:.4;cursor:default}
 .sb-a:focus-visible,.sb-x:focus-visible,.sb-suggest:focus-visible{outline:3px solid #2161bc;outline-offset:2px}
@@ -42,7 +42,7 @@
 .sb-f{display:block;margin:0 0 6px;border-radius:9px}
 .sb-mini{display:block;font-size:12px;font-weight:600;color:#636363;margin:0 0 2px}
 .sb-f input,.sb-f textarea,.sb-f select{display:block;width:100%;box-sizing:border-box;min-height:40px;padding:7px 8px;border:1px solid #cdcdcd;border-radius:9px;background:#fff;font:inherit;font-size:14.5px;line-height:1.35;color:#000;resize:vertical}
-.sb-f input:focus,.sb-f textarea:focus,.sb-f select:focus{outline:none;border-color:#262626;box-shadow:0 0 0 3px rgba(38,38,38,.18)}
+.sb-f input:focus,.sb-f textarea:focus,.sb-f select:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.18)}
 .sb-main .sb-review input,.sb-main .sb-review textarea{background-color:#fff3c4!important;border:2px solid #c99700}
 .sb-review::after{content:"Проверьте";display:block;font-size:12px;color:#7a5a00;margin-top:2px}
 html[lang=kk] .sb-review::after{content:"Тексеріңіз"}
@@ -54,7 +54,7 @@ html[lang=kk] .sb-review::after{content:"Тексеріңіз"}
 .sb-x .ui-ico{width:17px;height:17px}
 .sb-x:hover:not(:disabled){background:#fdecea}
 .sb-x:disabled{opacity:.35;cursor:default}
-.sb-suggest{display:block;width:100%;min-height:36px;margin:-2px 0 8px;padding:4px 8px;border:1px dashed #262626;border-radius:9px;background:#f3f3f3;color:#000;font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+.sb-suggest{display:block;width:100%;min-height:36px;margin:-2px 0 8px;padding:4px 8px;border:1px dashed #2563eb;border-radius:9px;background:#f3f3f3;color:#000;font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer}
 .sb-suggest:hover{background:#eaeaea}
 .sb-add{margin:4px 0 8px}
 .sb-h{font-size:20px;margin:26px 0 10px}

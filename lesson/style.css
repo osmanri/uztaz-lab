@@ -2,7 +2,7 @@
    Всё привязано к .lesson-top / #lesson / служебным блокам, чтобы не трогать шапку и подвал сайта. */
 :root {
   --ls-ink: #000;
-  --ls-green: #262626;
+  --ls-green: #2563eb;
   --ls-muted: #525252;
   --ls-line: #d4d4d4;
   --ls-paper: #ffffff;
@@ -313,7 +313,7 @@
 
 /* подсказки и списки */
 .tip {
-  background: #f4f4f5;
+  background: #eff6ff;
   color: #404040;
   padding: 14px 16px;
   border-radius: 8px;
@@ -428,7 +428,7 @@ th {
 #show,
 #board:fullscreen,
 #board.wide {
-  background: #262626;
+  background: #1e3a8a;
   color: var(--ls-chalk);
 }
 #lesson article.lesson-board {
@@ -674,12 +674,12 @@ body:has(dialog[open]) {
   color: #525252;
 }
 .lesson-tabs a:hover {
-  border-color: #262626;
+  border-color: #2563eb;
 }
 .lesson-tabs a[aria-current='page'],
 .lesson-tabs a[aria-current='page'] i {
-  background: #262626;
-  border-color: #262626;
+  background: #2563eb;
+  border-color: #2563eb;
   color: #fff;
 }
 .lesson-tabs a[aria-current='page'] i {
@@ -709,5 +709,5 @@ body:has(dialog[open]) {
   box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.4);
 }
 #lesson .pairs button.q {
-  background: #f4f4f5;
+  background: #eff6ff;
 }
