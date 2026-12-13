@@ -140,12 +140,8 @@ import { grid, tr } from './score-grid.js?v=3';
   $('scWord').addEventListener('click', function () {
     if (!rep) return;
     var d = docHtml();
-    var doc = '<html><head><meta charset="utf-8"><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #666;padding:3px 5px;font-size:10pt}th{background:#e9efe6}h4{font-size:12pt;margin:10pt 0 3pt}</style></head><body>' + d.html + '</body></html>';
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['\ufeff', doc], { type: 'application/msword' }));
-    a.download = 'svodnyj-otchet-' + new Date().toISOString().slice(0, 10) + '.doc';
-    document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    var file = window.ULDocx.download('svodnyj-otchet-' + new Date().toISOString().slice(0, 10), d.html);
+    if (window.ULToast) window.ULToast(tr('Начато скачивание: ', 'Жүктеу басталды: ') + file);
   });
   $('scPrint').addEventListener('click', function () {
     if (!rep) return;

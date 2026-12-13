@@ -172,13 +172,8 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=2';
   $('anWord').addEventListener('click', function () {
     if (!stats) return;
     var title = tr('Анализ ', 'Талдау ') + $('anKind').value + ' ' + $('anPeriod').value + ', ' + $('anSubj').value + ' ' + $('anGrade').value;
-    var html = '<html><head><meta charset="utf-8"><style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt}table{border-collapse:collapse}td{border:1px solid #666;padding:4px 8px}h4{font-size:13pt;margin:12pt 0 4pt}.an-bars{display:none}</style></head><body><h3>' + esc(title) + '</h3>' +
-      $('anNums').querySelector('table').outerHTML + $('anText').innerHTML + '</body></html>';
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['﻿', html], { type: 'application/msword' }));
-    a.download = title.replace(/[^\wа-яёәіңғүұқөһ -]/gi, '').trim().replace(/\s+/g, '_').slice(0, 60) + '.doc';
-    document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    var file = window.ULDocx.download(title, $('anNums').querySelector('table').outerHTML + $('anText').innerHTML, title);
+    if (window.ULToast) window.ULToast(tr('Начато скачивание: ', 'Жүктеу басталды: ') + file);
   });
 
 

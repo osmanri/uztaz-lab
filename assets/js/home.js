@@ -25,7 +25,7 @@
     $('tdContinueTopic').textContent = topic;
     $('tdContinueMeta').textContent = [src.subject, src.grade ? src.grade + ' ' + T('класс', 'сынып') : '', last && last.date ? last.date : ''].filter(Boolean).join(' · ');
     $('tdContinue').hidden = false;
-  }
+  } else $('tdSample').hidden = false;
 
   // Tools: pinned (stars from the catalog, first 3) and recently opened
   var POPULAR = [

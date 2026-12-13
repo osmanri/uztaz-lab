@@ -24,19 +24,18 @@ h1,.hero-title,.page-hero-title{letter-spacing:-.02em;line-height:1.14}
 /* PRIMARY = Animata "get started": static pill, arrow in a circle, colours swap on hover */
 .btn-primary:not(.btn-sm){display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:6px 6px 6px 26px;min-height:52px;border:0!important;border-radius:999px;
   background:var(--az-b)!important;color:#fdf6dd!important;box-shadow:none;font-weight:600}
-.btn-primary:not(.btn-sm)>i{display:none}
-.btn-primary:not(.btn-sm)::after{content:"→";flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:19px;line-height:1;
+.btn-primary:not(.btn-sm):not(:has(>i)):not(:has(>svg))::after{content:"→";flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:19px;line-height:1;
   background:#f5c242;color:var(--az-b);transition:background-color .25s,color .25s,transform .45s var(--az-ease)}
 .btn-primary:not(.btn-sm):hover{background:#f5c242!important;color:var(--az-b)!important}
-.btn-primary:not(.btn-sm):hover::after{background:var(--az-b);color:#f5c242;transform:translateX(3px) rotate(-45deg)}
+.btn-primary:not(.btn-sm):not(:has(>i)):not(:has(>svg)):hover::after{background:var(--az-b);color:#f5c242;transform:translateX(3px) rotate(-45deg)}
 /* header CTA = Animata "duolingo": solid with a ledge, presses down */
 .btn-sm.btn-primary{background:#2a7a63!important;border:0!important;color:#fff!important;border-radius:12px;box-shadow:0 4px 0 #14423a;transition:transform .12s,box-shadow .12s,filter .2s}
 .btn-sm.btn-primary:hover{filter:brightness(1.08)}
 .btn-sm.btn-primary:active{transform:translateY(4px);box-shadow:0 0 0 #14423a}
 /* SECONDARY = Animata "arrow button": arrow panel slides over the label */
 .btn-secondary{overflow:hidden;border:2px solid var(--az-b)!important;color:var(--az-b)!important;background:#fffdf6!important;border-radius:999px}
-.btn-secondary::before{content:"→";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;line-height:1;background:var(--az-b);color:#fdf6dd;transform:translateX(-101%);transition:transform .4s var(--az-ease)}
-.btn-secondary:hover::before{transform:translateX(0)}
+.btn-secondary::before{content:none;display:none;position:absolute;inset:0;display:grid;place-items:center;font-size:22px;line-height:1;background:var(--az-b);color:#fdf6dd;transform:translateX(-101%);transition:transform .4s var(--az-ease)}
+.btn-secondary:hover{background:#eef6f1!important}
 /* hero button: slide-arrow (static; the text slides and an arrow comes in on hover) */
 .btn-slide{position:relative;display:inline-flex!important;align-items:center;overflow:hidden;min-height:54px;padding:0 34px!important;border:2px solid #16302a!important;border-radius:14px!important;background:var(--az-b)!important;color:#fdf6dd!important;font-weight:600;box-shadow:4px 4px 0 #f5c242;transition:box-shadow .25s var(--az-ease),transform .25s var(--az-ease),background .25s}
 .btn-slide>span{display:block;transition:transform .35s var(--az-ease)}
@@ -69,3 +68,4 @@ h1,.hero-title,.page-hero-title{letter-spacing:-.02em;line-height:1.14}
 .az-stat b{display:block;font-family:var(--font-heading);font-size:38px;line-height:1;font-weight:700;color:var(--color-heading,#16302a);font-variant-numeric:tabular-nums}
 .az-stat span{font-family:var(--font-mono);font-size:12px;color:var(--color-text-muted,#6b7a74)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.az-fade{opacity:1;transform:none}}
+.btn-primary:not(.btn-sm):has(>i),.btn-primary:not(.btn-sm):has(>svg){padding:10px 26px}

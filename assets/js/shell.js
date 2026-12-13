@@ -50,7 +50,7 @@
     dlg.setAttribute('aria-labelledby', 'profileTitle');
     dlg.innerHTML =
       '<div class="profile-in">' +
-      '<div class="profile-head"><h2 id="profileTitle">' + T('Профиль', 'Профиль') + '</h2><button type="button" class="profile-close" aria-label="' + T('Закрыть', 'Жабу') + '">×</button></div>' +
+      '<div class="profile-head"><h2 id="profileTitle">' + T('Профиль', 'Профиль') + '</h2><button type="button" class="profile-close" aria-label="' + T('Закрыть', 'Жабу') + '">' + svg('close') + '</button></div>' +
       '<section><h3>' + T('Подписка Pro', 'Pro жазылымы') + '</h3>' +
       '<p>' + T('Без кода: все инструменты и 6 материалов ИИ в сутки. С кодом Pro: до 60 материалов в час.', 'Кодсыз: барлық құралдар және тәулігіне 6 ЖИ материалы. Pro кодымен: сағатына 60 материалға дейін.') + '</p>' +
       '<div class="row"><input type="text" id="pfCode" maxlength="60" autocomplete="off" placeholder="' + T('Код доступа', 'Қол жеткізу коды') + '" aria-label="' + T('Код Pro', 'Pro коды') + '"><button type="button" class="pbtn primary" id="pfCheck">' + T('Проверить', 'Тексеру') + '</button></div>' +
@@ -62,7 +62,7 @@
       '<section><h3>' + T('Разделы', 'Бөлімдер') + '</h3><div class="profile-links">' +
       LINKS.map(function (l) { return '<a href="' + l[0] + '"><i class="fa fa-' + l[1] + '" aria-hidden="true"></i>' + esc(l[2]) + '</a>'; }).join('') +
       '</div></section>' +
-      '<section><button type="button" class="logout" id="pfLogout">' + T('Выйти из аккаунта', 'Аккаунттан шығу') + '</button>' +
+      '<section><button type="button" class="logout" id="pfLogout" data-action="logout">' + svg('logout') + '<span>' + T('Выйти из аккаунта', 'Аккаунттан шығу') + '</span></button>' +
       '<p style="margin:8px 0 0">' + T('Код Pro будет удалён с этого устройства. Ваши материалы останутся.', 'Pro коды осы құрылғыдан өшіріледі. Материалдарыңыз сақталады.') + '</p></section>' +
       '</div>';
     document.body.appendChild(dlg);
@@ -74,8 +74,6 @@
     function syncCode() {
       var code = get('ai_code');
       $('pfCode').value = code;
-      $('pfLogout').disabled = !code;
-      $('pfLogout').style.opacity = code ? '1' : '.5';
       if (!code) status('pfStatus', '', T('Код не введён. Работает бесплатный доступ.', 'Код енгізілмеген. Тегін қолжетімділік жұмыс істейді.'));
     }
     $('pfCheck').onclick = function () {
@@ -92,10 +90,23 @@
         .catch(function () { status('pfStatus', 'err', T('Нет связи. Попробуйте ещё раз.', 'Байланыс жоқ. Қайталап көріңіз.')); });
     };
     $('pfLogout').onclick = function () {
-      if (!confirm(T('Удалить код Pro с этого устройства? Материалы останутся.', 'Pro кодын осы құрылғыдан өшіру керек пе? Материалдар сақталады.'))) return;
-      set('ai_code', '');
-      syncCode();
-      status('pfStatus', 'ok', T('Вы вышли. Код Pro удалён с этого устройства.', 'Сіз шықтыңыз. Pro коды осы құрылғыдан өшірілді.'));
+      ULSheet.open(T('Выйти из аккаунта?', 'Аккаунттан шығасыз ба?'), T('Код Pro будет удалён с этого устройства. Уроки и материалы останутся в этом браузере.', 'Pro коды осы құрылғыдан өшіріледі. Сабақтар мен материалдар осы браузерде қалады.'), [
+        { icon: 'back', label: T('Остаться в профиле', 'Профильде қалу'), run: function (say, d) { d.close(); } },
+        { icon: 'logout', label: T('Выйти из аккаунта', 'Аккаунттан шығу'), danger: true, run: function (say, d) {
+          set('ai_code', '');
+          d.close();
+          syncCode();
+          status('pfStatus', 'ok', T('Вы вышли. Код Pro удалён с этого устройства.', 'Сіз шықтыңыз. Pro коды осы құрылғыдан өшірілді.'));
+        } },
+        // On someone else's computer the teacher's lessons should not stay behind
+        { icon: 'logout', label: T('Выйти и удалить мои данные', 'Шығу және деректерімді өшіру'), note: T('Для чужого компьютера: уроки, материалы и избранное будут удалены из этого браузера. Отменить нельзя.', 'Бөгде компьютер үшін: сабақтар, материалдар және таңдаулылар осы браузерден өшіріледі. Қайтару мүмкін емес.'), danger: true, run: function (say, d) {
+          try { Object.keys(localStorage).forEach(function (k) { if (/^ul_/.test(k) && k !== 'ul_lang') localStorage.removeItem(k); }); sessionStorage.clear(); } catch (e) {}
+          set('ai_code', '');
+          d.close();
+          syncCode();
+          status('pfStatus', 'ok', T('Вы вышли. Данные удалены из этого браузера.', 'Сіз шықтыңыз. Деректер осы браузерден өшірілді.'));
+        } }
+      ]);
     };
     // Copy of the teacher's data: every ul_* key of this site. The Pro code is not included.
     $('pfExport').onclick = function () {
@@ -124,44 +135,142 @@
     };
     syncCode();
   }
-  // ---------- Icon buttons: recognisable pictures with a short label under them ----------
-  var ICONS = [
-    [/^(Скачать в Word|Word|Word-қа жүктеу)$/, 'word', 'Word', 'Word'],
-    [/^(Печать|Басып шығару)$/, 'print', 'Печать', 'Басып шығару'],
-    [/^(Поделиться с коллегой|Поделиться|Әріптесімен бөлісу|Бөлісу)$/, 'share', 'Поделиться', 'Бөлісу'],
-    [/^(Скопировать|Көшіру)$/, 'copy', 'Копировать', 'Көшіру'],
-    [/^(В мои материалы|Материалдарыма|Менің материалдарыма)$/, 'save', 'Сохранить', 'Сақтау'],
-    [/^(В WhatsApp|WhatsApp)$/, 'wa', 'WhatsApp', 'WhatsApp'],
-    [/^Telegram$/, 'tg', 'Telegram', 'Telegram']
+  // ---------- Sheet: a panel with a list of choices (a bottom sheet on the phone) ----------
+  // rows: {icon, label, note, danger, run(feedback)}; run may return a promise; the panel stays open for feedback.
+  var sheet, opener;
+  window.ULSheet = {
+    open: function (title, lead, rows) {
+      opener = document.activeElement;
+      if (!sheet) {
+        sheet = document.createElement('dialog');
+        sheet.className = 'profile ui-sheet';
+        sheet.setAttribute('aria-labelledby', 'uiSheetTitle');
+        sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
+        sheet.addEventListener('close', function () { if (opener && opener.focus) opener.focus(); });
+        document.body.appendChild(sheet);
+      }
+      sheet.innerHTML = '<div class="profile-in"><div class="profile-head"><h2 id="uiSheetTitle"></h2><button type="button" class="profile-close" aria-label="' + T('Закрыть', 'Жабу') + '">' + svg('close') + '</button></div>' +
+        (lead ? '<p class="ui-lead"></p>' : '') + '<div class="ui-rows"></div><div class="status" role="status" aria-live="polite"></div></div>';
+      sheet.querySelector('h2').textContent = title;
+      if (lead) sheet.querySelector('.ui-lead').textContent = lead;
+      sheet.querySelector('.profile-close').onclick = function () { sheet.close(); };
+      var fb = sheet.querySelector('.status');
+      function feedback(msg, cls) { fb.className = 'status ' + (cls || ''); fb.textContent = msg; }
+      rows.forEach(function (r) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ui-row' + (r.danger ? ' danger' : '');
+        b.innerHTML = (r.doc ? docIcon(r.doc) : svg(r.icon)) + '<span class="ui-txt"><b></b>' + (r.note ? '<small></small>' : '') + '</span>';
+        if (r.danger) b.setAttribute('data-danger', '');
+        b.querySelector('b').textContent = r.label;
+        if (r.note) b.querySelector('small').textContent = r.note;
+        b.onclick = function () { feedback(''); var res = r.run(feedback, sheet); if (res && res.then) { b.disabled = true; res.then(function () { b.disabled = false; }, function () { b.disabled = false; }); } };
+        sheet.querySelector('.ui-rows').appendChild(b);
+      });
+      if (sheet.showModal) { if (!sheet.open) sheet.showModal(); } else sheet.setAttribute('open', '');
+      return { close: function () { sheet.close(); }, feedback: feedback };
+    }
+  };
+  // Share a link: first say what the recipient gets, then the system menu only on an explicit tap.
+  window.ULShareSheet = function (opts) {
+    var rows = [];
+    if (navigator.share) rows.push({ icon: 'share', label: T('Выбрать приложение', 'Қолданбаны таңдау'), note: T('Откроется меню отправки этого устройства', 'Осы құрылғының жіберу мәзірі ашылады'), run: function (say) {
+      return Promise.resolve(opts.url()).then(function (u) { return navigator.share({ title: opts.title, text: opts.title, url: u }); })
+        .then(function () { say(T('Передано в выбранное приложение.', 'Таңдалған қолданбаға жіберілді.'), 'ok'); }, function (e) { if (e && e.name !== 'AbortError') say(T('Не открылось. Скопируйте ссылку ниже.', 'Ашылмады. Төмендегі сілтемені көшіріңіз.'), 'err'); });
+    } });
+    rows.push({ icon: 'link', label: T('Скопировать ссылку', 'Сілтемені көшіру'), note: T('Вставьте её в чат или письмо', 'Оны чатқа немесе хатқа қойыңыз'), run: function (say) {
+      return Promise.resolve(opts.url()).then(function (u) {
+        if (!navigator.clipboard) throw u;
+        return navigator.clipboard.writeText(u).then(function () { say(T('Ссылка скопирована.', 'Сілтеме көшірілді.'), 'ok'); }, function () { throw u; });
+      }).catch(function (u) { if (typeof u === 'string') window.prompt(T('Скопируйте ссылку', 'Сілтемені көшіріңіз'), u); else say(T('Не удалось создать ссылку. Попробуйте ещё раз.', 'Сілтеме жасалмады. Қайталап көріңіз.'), 'err'); });
+    } });
+    if (opts.word) rows.push({ doc: 'word', label: T('Скачать Word', 'Word жүктеу'), note: T('Прикрепите файл в чате вручную', 'Файлды чатқа өзіңіз тіркеңіз'), run: function (say) { var f = opts.word(); say(T('Начато скачивание: ', 'Жүктеу басталды: ') + (f || ''), 'ok'); } });
+    return ULSheet.open(T('Поделиться', 'Бөлісу'), opts.lead || '', rows);
+  };
+
+  // ---------- One set of actions for the whole site ----------
+  // Outline icons (one stroke style), a visible label, a stable data-action key. Files are rows: coloured
+  // document, action, one-line note, tray arrow. Old ids and handlers stay as they are.
+  var P = {
+    down: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/>',
+    share: '<path d="M8 9H5.5A1.5 1.5 0 0 0 4 10.5v10A1.5 1.5 0 0 0 5.5 22h13a1.5 1.5 0 0 0 1.5-1.5v-10A1.5 1.5 0 0 0 18.5 9H16M12 15V2m-4.2 4.3L12 2l4.2 4.3"/>',
+    print: '<path d="M6 9V3h12v6M6 17H4q-2 0-2-2v-4q0-2 2-2h16q2 0 2 2v4q0 2-2 2h-2M6 14h12v7H6zM17.8 11.5h.5"/>',
+    copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8q0 2 2 2"/>',
+    folderPlus: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 11v6m-3-3h6"/>',
+    present: '<rect x="2.5" y="3.5" width="19" height="14" rx="2"/><path d="M12 18v3M8 21h8"/><path d="M10 7.5v6l5-3z" fill="currentColor" stroke-width="1.3"/>',
+    edit: '<path d="m4 16 12-12q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4"/>',
+    logout: '<path d="M10 3H5Q3 3 3 5v14q0 2 2 2h5m-1-9h12m-5-5 5 5-5 5"/>',
+    close: '<path d="m6 6 12 12M6 18 18 6"/>',
+    back: '<path d="M20 12H4m7-7-7 7 7 7"/>',
+    link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4"/>',
+    table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+    chat: '<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5z"/>'
+  };
+  function svg(id) { return '<svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">' + P[id] + '</svg>'; }
+  function docIcon(kind) {
+    var w = kind === 'word';
+    return '<svg class="ui-doc" aria-hidden="true" viewBox="0 0 44 48"><path d="M11 2H29L41 14V42Q41 46 37 46H11Q7 46 7 42V6Q7 2 11 2" fill="' + (w ? '#dbeaff' : '#ffe6e1') + '"/><path d="M29 2v8q0 4 4 4h8" fill="' + (w ? '#91baf6' : '#ffb7ae') + '"/><rect x="1" y="16" width="' + (w ? 29 : 35) + '" height="26" rx="5" fill="' + (w ? '#195bba' : '#b92e26') + '"/><text x="' + (w ? 15.5 : 18.5) + '" y="' + (w ? 35.3 : 33.5) + '" fill="white" font-family="Arial,sans-serif" font-size="' + (w ? 18 : 13) + '" font-weight="bold" text-anchor="middle">' + (w ? 'W' : 'PDF') + '</text></svg>';
+  }
+  window.ULIcon = svg;
+  // [pattern of the old label, key, icon, label RU, label KK, note RU, note KK]
+  var ACTIONS = [
+    [/^(Скачать в Word|Word|Word-қа жүктеу|Скачать Word|Word жүктеу)$/, 'download-word', 'word', 'Скачать Word', 'Word жүктеу', 'Можно редактировать', 'Өзгертуге болады'],
+    [/^(Печать|Басып шығару|Распечатать)$/, 'print', 'print', 'Распечатать', 'Басып шығару'],
+    [/^(Поделиться с коллегой|Поделиться|Әріптесімен бөлісу|Бөлісу)$/, 'share', 'share', 'Поделиться', 'Бөлісу'],
+    [/^(Скопировать|Көшіру|Скопировать текст|Мәтінді көшіру)$/, 'copy-text', 'copy', 'Скопировать текст', 'Мәтінді көшіру'],
+    [/^(В мои материалы|Материалдарыма|Менің материалдарыма|Материалдарыма қосу)$/, 'save-library', 'folderPlus', 'В мои материалы', 'Материалдарыма қосу'],
+    [/^(В WhatsApp|WhatsApp)$/, 'send-whatsapp', 'chat', 'WhatsApp', 'WhatsApp'],
+    [/^Telegram$/, 'send-telegram', 'chat', 'Telegram', 'Telegram'],
+    [/^(На экран|Экранға|Показать классу|Сыныпқа көрсету)$/, 'present', 'present', 'Показать классу', 'Сыныпқа көрсету'],
+    [/^(Изменить|Өзгерту)$/, 'edit', 'edit', 'Изменить', 'Өзгерту'],
+    [/^(CSV без имён|Аты-жөнсіз CSV)$/, 'download-csv', 'table', 'Скачать CSV', 'CSV жүктеу', 'Таблица без имён', 'Аты-жөнсіз кесте']
   ];
-  var FA = { wa: 'fab fa-whatsapp', tg: 'fab fa-telegram-plane' };
+  function label(b, html) {
+    b.innerHTML = html;
+  }
+  function paint(b, a, text) {
+    var file = a[2] === 'word';
+    var name = text || T(a[3], a[4]);
+    if (file) label(b, docIcon('word') + '<span class="ui-txt"><b>' + esc(name) + '</b><small>' + esc(T(a[5], a[6])) + '</small></span>' + svg('down').replace('ui-ico', 'ui-ico ui-arr'));
+    else if (a[5]) label(b, svg(a[2]) + '<span class="ui-txt"><b>' + esc(name) + '</b><small>' + esc(T(a[5], a[6])) + '</small></span>');
+    else label(b, svg(a[2]) + '<span class="ui-txt">' + esc(name) + '</span>');
+  }
   function decorate(b) {
-    if ((b.classList.contains('act') && b.querySelector('.ico')) || b.closest('.site-header, .tabbar, dialog.profile, .site-footer')) return;
+    if (b.closest('.site-header, .tabbar, dialog.profile, .site-footer')) return;
+    var key = b.getAttribute('data-ui');
     var text = b.textContent.replace(/\s+/g, ' ').trim();
-    for (var i = 0; i < ICONS.length; i++) {
-      if (!ICONS[i][0].test(text)) continue;
-      var kind = ICONS[i][1];
-      b.classList.add('act');
-      b.title = text;
+    if (key) {
+      if (b.querySelector('.ui-ico, .ui-doc')) return;
+      // A handler replaced the whole label (for example "Скопировано"): keep the icon, show the new words
+      var a0 = ACTIONS.filter(function (x) { return x[1] === key; })[0];
+      if (a0) paint(b, a0, ACTIONS.some(function (x) { return x[0].test(text); }) ? '' : text);
+      return;
+    }
+    for (var i = 0; i < ACTIONS.length; i++) {
+      var a = ACTIONS[i];
+      if (!a[0].test(text)) continue;
+      b.setAttribute('data-ui', a[1]);
+      if (!b.hasAttribute('data-action')) b.setAttribute('data-action', a[1]);
       b.setAttribute('data-noi18n', '');
-      b.innerHTML = '<span class="ico ico-' + kind + '" aria-hidden="true">' + (FA[kind] ? '<i class="' + FA[kind] + '"></i>' : '') + '</span><span>' + esc(T(ICONS[i][2], ICONS[i][3])) + '</span>';
-      if (kind === 'print' && !b.classList.contains('small') && !(b.previousElementSibling && b.previousElementSibling.classList.contains('act-pdf'))) addPdf(b);
+      b.classList.add('ui-act', a[2] === 'word' ? 'ui-file' : 'ui-outline');
+      if (b.classList.contains('small')) b.classList.add('ui-small');
+      paint(b, a);
+      if (a[1] === 'print' && !b.classList.contains('small') && !(b.previousElementSibling && b.previousElementSibling.getAttribute('data-ui') === 'save-pdf')) addPdf(b);
       return;
     }
   }
-  // PDF: the browser's print window, where "Save as PDF" is one of the printers
+  // PDF comes from the browser's own print window ("Save as PDF"); there is no PDF file generator here, so the row says so.
   function addPdf(printBtn) {
     var p = document.createElement('button');
     p.type = 'button';
-    p.className = 'act act-pdf';
+    p.className = 'ui-act ui-file';
+    p.setAttribute('data-ui', 'save-pdf');
+    p.setAttribute('data-action', 'save-pdf');
     p.setAttribute('data-noi18n', '');
-    p.title = T('Сохранить как PDF', 'PDF ретінде сақтау');
-    p.innerHTML = '<span class="ico ico-pdf" aria-hidden="true"></span><span>PDF</span>';
-    p.addEventListener('click', function () {
-      toast(T('В окне печати выберите «Сохранить как PDF».', 'Басып шығару терезесінде «PDF ретінде сақтау» таңдаңыз.'));
-      setTimeout(function () { printBtn.click(); }, 700);
-    });
-    printBtn.parentNode.insertBefore(p, printBtn);
+    p.innerHTML = docIcon('pdf') + '<span class="ui-txt"><b>' + esc(T('Сохранить PDF', 'PDF сақтау')) + '</b><small>' + esc(T('В окне печати выберите «Сохранить как PDF»', 'Басып шығару терезесінде «PDF ретінде сақтау» таңдаңыз')) + '</small></span>' + svg('down').replace('ui-ico', 'ui-ico ui-arr');
+    p.addEventListener('click', function () { printBtn.click(); });
+    var wordBtn = printBtn.parentNode.querySelector('[data-ui="download-word"]');
+    if (wordBtn) wordBtn.after(p); else printBtn.parentNode.insertBefore(p, printBtn);
   }
   function scan(root) {
     if (!root.querySelectorAll) return;
@@ -170,8 +279,12 @@
   var main = document.querySelector('main') || document.body;
   scan(main);
   new MutationObserver(function (list) {
-    list.forEach(function (m) { if (m.target.matches && m.target.matches('button.act, a.act')) decorate(m.target); Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) { if (n.matches('button, a.ai-btn')) decorate(n); scan(n); } }); });
-  }).observe(main, { childList: true, subtree: true });
+    list.forEach(function (m) {
+      var t = m.target.nodeType === 1 ? m.target.closest('[data-ui]') : null;
+      if (t) decorate(t);
+      Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) { if (n.matches('button, a.ai-btn')) decorate(n); scan(n); } });
+    });
+  }).observe(main, { childList: true, subtree: true, characterData: true });
 
   function openProfile() {
     if (!dlg) build();

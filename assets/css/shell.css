@@ -66,42 +66,56 @@ dialog.profile::backdrop { background: rgba(10, 25, 20, .45); }
 .profile .pbtn { min-height: 44px; padding: 8px 14px; border: 1.5px solid #1F5C4D; border-radius: 10px; background: #fff; color: #1F5C4D; font: inherit; font-weight: 700; cursor: pointer; }
 .profile .pbtn.primary { background: #1F5C4D; color: #fff; }
 
-/* ---------- Action icons, iPhone style: icon on top, label under it ---------- */
-.act {
-  display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 5px;
-  min-width: 72px; min-height: 64px; padding: 8px 6px; border: 0; border-radius: 14px; background: transparent;
-  color: #16302a; font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.15; text-align: center;
-  text-decoration: none; cursor: pointer; vertical-align: top;
-}
-.act:hover { background: rgba(31, 92, 77, .07); }
-.act:disabled { opacity: .45; cursor: default; }
-.act .ico { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; flex: none; }
-.acts { display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-start; }
-/* Word: blue square with a white W */
-.ico-word { background: #185abd; color: #fff; font: 800 20px/1 Arial, sans-serif; }
-.ico-word::before { content: "W"; }
-/* PDF: red document with a folded corner */
-.ico-pdf { background: no-repeat center/30px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 2h13l7 7v19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z' fill='%23e0261b'/%3E%3Cpath d='M20 2v5a2 2 0 0 0 2 2h5z' fill='%23ff8a80'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='8' font-weight='700' fill='%23fff' text-anchor='middle'%3EPDF%3C/text%3E%3C/svg%3E"); }
-/* Print: printer */
-.ico-print { background: no-repeat center/30px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%2316302a' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M9 11V4h14v7'/%3E%3Crect x='3' y='11' width='26' height='12' rx='3'/%3E%3Crect x='9' y='19' width='14' height='9' fill='%23fff'/%3E%3Ccircle cx='24' cy='15' r='1' fill='%2316302a'/%3E%3C/svg%3E"); }
-/* Share: square with an arrow up, as on iPhone */
-.ico-share { background: no-repeat center/28px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23007aff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 12H8a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V14a2 2 0 0 0-2-2h-3'/%3E%3Cpath d='M16 20V3M10.5 8.5 16 3l5.5 5.5'/%3E%3C/svg%3E"); }
-/* Copy: two sheets */
-.ico-copy { background: no-repeat center/28px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%2316302a' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='10' y='10' width='17' height='19' rx='3' fill='%23fff'/%3E%3Cpath d='M22 6V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v17a2 2 0 0 0 2 2h1'/%3E%3C/svg%3E"); }
-/* Save to my materials: folder */
-.ico-save { background: no-repeat center/30px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 8a2 2 0 0 1 2-2h7l3 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z' fill='%23f5b83d'/%3E%3Cpath d='M3 12h26v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z' fill='%23fcd06b'/%3E%3C/svg%3E"); }
-/* Show on screen: display */
-.ico-screen { background: no-repeat center/30px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%2316302a' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='26' height='17' rx='2' fill='%23e8f1ee'/%3E%3Cpath d='M12 28h8M16 22v6'/%3E%3C/svg%3E"); }
-/* WhatsApp and Telegram keep their brand colours */
-.ico-wa { background: #25d366; color: #fff; font-size: 21px; }
-.ico-tg { background: #229ed9; color: #fff; font-size: 19px; }
+/* ---------- Actions: one look on every page ----------
+   Outline icon + visible label; files are rows with a coloured document and a tray arrow. Brand green #1F5C4D. */
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-/* Pages with their own button frames: the icon buttons stay flat */
-#lesson .act, .ai-tools .act, .qz-actions .act, .att-actions .act { border: 0 !important; background: transparent !important; box-shadow: none !important; min-height: 64px; padding: 8px 6px !important; color: #16302a !important; }
-#lesson .act:hover, .ai-tools .act:hover, .qz-actions .act:hover { background: rgba(31, 92, 77, .07) !important; }
-#lesson .act.small { min-width: 56px; min-height: 52px; font-size: 11.5px; }
-#lesson .act.small .ico { width: 28px; height: 28px; background-size: 24px; }
-/* Each picture sits on its own tile, like an iPhone app icon, so it reads on light and dark backgrounds */
-.ico-print, .ico-copy, .ico-share, .ico-screen, .ico-pdf, .ico-save { background-color: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .18); }
-.ico-word, .ico-wa, .ico-tg { box-shadow: 0 1px 3px rgba(0, 0, 0, .18); }
-#lesson .act, .ai-tools .act, .qz-actions .act, .att-actions .act { color: inherit !important; }
+.ui-ico { width: 22px; height: 22px; flex: none; }
+.ui-doc { width: 40px; height: 44px; flex: none; }
+.ui-act {
+  display: inline-flex !important; align-items: center; justify-content: flex-start; gap: 10px;
+  min-height: 48px; padding: 10px 14px !important; border-radius: 12px !important;
+  font: inherit; font-size: 15px !important; font-weight: 650 !important; line-height: 1.25; text-align: left;
+  cursor: pointer; text-decoration: none; transition: background-color .15s, border-color .15s; box-shadow: none !important;
+}
+.ui-act:active { transform: scale(.985); }
+.ui-act:focus-visible { outline: 3px solid #2161bc !important; outline-offset: 2px; }
+.ui-act:disabled { opacity: .5; cursor: default; }
+.ui-outline { background: #fff !important; color: #17342d !important; border: 1px solid #ced9d4 !important; }
+.ui-outline .ui-ico { color: #1F5C4D; }
+.ui-outline:hover { background: #f2faf4 !important; }
+.ui-file { flex: 1 1 100%; width: 100%; min-height: 70px; background: #fff !important; color: #17342d !important; border: 1px solid #dbe4e0 !important; padding: 10px 12px !important; gap: 14px; }
+.ui-file:hover { background: #f2faf4 !important; }
+.ui-file .ui-arr { margin-left: auto; color: #496159; }
+.ui-txt { display: flex; flex-direction: column; min-width: 0; }
+.ui-txt b { font-weight: 650; }
+.ui-txt small { font-weight: 440; font-size: 13.5px; color: #516860; margin-top: 2px; }
+.ui-small { min-height: 44px; padding: 6px 10px !important; font-size: 14px !important; }
+.ui-small .ui-ico { width: 19px; height: 19px; }
+/* The containers that hold these actions wrap them in a tidy grid */
+.ai-tools, .my-tools, .qz-actions, .att-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+/* Primary next step: filled brand green, light text. Pages mark it with .ui-main */
+.ui-main { background: #1F5C4D !important; color: #fff !important; border: 0 !important; min-height: 54px; font-size: 17px !important; }
+.ui-main:hover { background: #124639 !important; }
+@media (max-width: 560px) {
+  .ui-outline { flex: 1 1 calc(50% - 8px); justify-content: center; flex-direction: column; gap: 5px; min-height: 68px; text-align: center; }
+  .ui-outline .ui-txt { align-items: center; }
+  .ui-outline.ui-small { flex: 0 0 auto; flex-direction: row; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .ui-act { transition: none; } .ui-act:active { transform: none; } }
+/* Sheet rows and the profile's sign-out */
+.profile-close { display: grid; place-items: center; color: #17342d; }
+.profile-close .ui-ico { width: 22px; height: 22px; }
+.ui-lead { margin: 0 0 10px !important; color: #4b5c57; font-size: 15px; }
+.ui-rows { display: flex; flex-direction: column; }
+.ui-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 12px 8px; border: 0; border-radius: 12px; background: transparent; color: #17342d; font: inherit; font-size: 16px; font-weight: 650; text-align: left; cursor: pointer; }
+.ui-row + .ui-row { border-top: 1px solid #e8eeeb; border-radius: 0; }
+.ui-row:hover { background: #f2faf4; }
+.ui-row:focus-visible { outline: 3px solid #2161bc; outline-offset: 2px; }
+.ui-row > .ui-ico { color: #1F5C4D; width: 24px; height: 24px; }
+.ui-row.danger, .ui-row.danger > .ui-ico { color: #b32821; }
+.profile .logout { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.profile .logout .ui-ico { width: 22px; height: 22px; }
+@media (max-width: 560px) {
+  dialog.profile { inset: auto 0 0 0; margin: 0; width: 100%; max-width: 100%; border-radius: 22px 22px 0 0; max-height: 88dvh; overflow: auto; }
+  .profile-in { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+}

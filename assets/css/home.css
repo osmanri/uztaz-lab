@@ -58,3 +58,11 @@
   .td-lists { grid-template-columns: 1fr; }
   .td-demo .btn { width: 100%; }
 }
+.td-go { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; background: #1F5C4D; color: #fff; font-weight: 700; font-size: 15px; }
+.td-sample { border-color: #cfd8d3; }
+@media (max-width: 560px) {
+  .td-continue { flex-wrap: wrap; }
+  .td-continue-txt { flex-basis: calc(100% - 60px); }
+  .td-go { flex-basis: 100%; justify-content: center; }
+}
+@media (max-width: 560px) { .td-continue-txt b { white-space: normal; } }

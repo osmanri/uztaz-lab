@@ -126,7 +126,8 @@
     return pack(x).then(function (p) { return location.origin + '/my#s=' + p; });
   }
 
-  function wordDownload(name, html) {
+  function wordDownload(name, html) {
+    if (window.ULDocx) return window.ULDocx.download(name, html);
     name = (name || 'material').replace(/[^\wа-яёәіңғүұқөһ -]/gi, '').trim().replace(/\s+/g, '_').slice(0, 50) || 'material';
     var doc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>' + esc(name) + '</title>' +
       '<style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #666;padding:4px;vertical-align:top;font-size:10pt}th{background:#e9efe6}h4{font-size:14pt;margin:14pt 0 4pt}</style></head><body>' + html + '</body></html>';
@@ -149,6 +150,16 @@
 
   // copy the share link; if the browser refuses, show it so it can be copied by hand
   function shareFlow(x, btn) {
+    // The site-wide share panel: what the colleague gets, then the system menu or a copied link.
+    if (window.ULShareSheet) {
+      var kk = document.documentElement.lang === 'kk';
+      return window.ULShareSheet({
+        title: title(x),
+        lead: kk ? 'Әріптесіңіз осы материалдың көшірмесін алады. Сіздің жазбаларыңыз жіберілмейді.' : 'Коллега получит копию этого материала. Ваши заметки не передаются.',
+        url: function () { return shareUrl(x); },
+        word: function () { return wordDownload(title(x), render(x.text)); }
+      });
+    }
     var t = btn.getAttribute('data-t') || btn.textContent; btn.setAttribute('data-t', t);
     var T = function (x) { return window.UL_I18N && UL_I18N.t ? UL_I18N.t(x) : x; };
     function say(m) { btn.textContent = T(m); setTimeout(function () { btn.textContent = t; }, 2200); }

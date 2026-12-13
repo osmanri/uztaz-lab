@@ -142,6 +142,11 @@
     report: { label: 'Класс и четверть', ph: 'Например: 6 «А», 2 четверть', notes: 'Успеваемость, посещаемость, мероприятия, проблемы, планы на следующую четверть' }
   };
   var taskSel = document.getElementById('aiTask');
+  // /ai?task=sor opens the form with that material already chosen
+  (function () {
+    var want = new URLSearchParams(location.search).get('task');
+    if (want && taskSel.querySelector('option[value="' + want.replace(/[^a-z_]/g, '') + '"]')) taskSel.value = want;
+  })();
   function applyMode() {
     var v = taskSel.value, m = MODES[v] || DOCS[v] || {}, doc = DOCS[v];
     var srcL = document.getElementById('aiSourceL'), topicL = document.getElementById('aiTopicL'), topic = document.getElementById('aiTopic');

@@ -50,9 +50,9 @@
     <!-- Modern Clean CSS Design System (Grid / Flexbox / CSS Variables) -->
     <link rel="stylesheet" href="/assets/css/main.css?v=29">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/animata.css?v=29">
+<link rel="stylesheet" href="/assets/css/animata.css?v=30">
 <link rel="stylesheet" href="/assets/css/school.css?v=32">
-<link rel="stylesheet" href="/assets/css/shell.css?v=3">
+<link rel="stylesheet" href="/assets/css/shell.css?v=5">
 </head>
 <body>
 
@@ -145,6 +145,14 @@
   <div class="seg" data-name="level"><label><input type="radio" name="level" value="Редко"><span>Редко</span></label><label><input type="radio" name="level" value="Иногда"><span>Иногда</span></label><label><input type="radio" name="level" value="Каждую неделю"><span>Каждую неделю</span></label></div>
  </div>
 
+ <div class="box">
+  <h2>Часть 1. Первый клик</h2>
+  <p style="margin:0 0 6px;color:#4b5c57">Ведущий читает задачу вслух, не называя кнопок, и записывает, куда человек нажал первым. Сравнивайте прежний и новый экран на одинаковых материалах.</p>
+  <label class="q" for="pVersion">Какой экран проверяем</label>
+  <select id="pVersion"><option value="Новый">Новый экран</option><option value="Прежний">Прежний экран</option></select>
+ </div>
+ <div id="pFirst"></div>
+ <div class="box"><h2 style="margin:0">Часть 2. Задания целиком</h2></div>
  <div id="pTasks"></div>
 
  <div class="box">
@@ -162,6 +170,7 @@
  </div>
 
  <button type="button" class="send" id="pSend">Отправить ответы</button>
+ <button type="button" class="open" id="pCsv" style="margin-top:10px">Скачать таблицу результатов (CSV)</button>
  <div class="msg" id="pMsg" role="status"></div>
  <p style="margin-top:12px;color:#6b7a74;font-size:14px">Ответы сохраняются в этом браузере, пока вы их не отправите. Мы не собираем имена, оценки учеников и тексты ваших документов.</p>
 </div>
@@ -282,11 +291,11 @@
 </button>
 
 <!-- Modern Vanilla JS -->
-<script src="/assets/js/i18n.js?v=43"></script>
+<script src="/assets/js/i18n.js?v=44"></script>
 <script src="/assets/js/app.js?v=2" defer></script>
 
 <script src="/assets/js/animata.js?v=29" defer></script>
-<script src="/assets/js/shell.js?v=2" defer></script>
-<script src="/assets/js/pilot.js?v=1" defer></script>
+<script src="/assets/js/shell.js?v=7" defer></script>
+<script src="/assets/js/pilot.js?v=2" defer></script>
 </body>
 </html>

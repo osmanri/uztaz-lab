@@ -23,6 +23,11 @@ export async function POST(request) {
   for (const [k, label] of [["device", "Устройство"], ["lang", "Язык"], ["subject", "Предмет"], ["level", "Опыт с цифровыми сервисами"], ["version", "Версия"], ["rating", "Оценка"]]) {
     if (about[k]) lines.push(`${label}: ${clean(about[k], 80)}`);
   }
+  const first = Array.isArray(body?.first) ? body.first.slice(0, 10) : [];
+  for (const f of first) {
+    const parts = [f.click && `первый клик: ${clean(f.click, 120)}`, f.ok && `верно: ${clean(f.ok, 5)}`, f.sec && `${clean(f.sec, 5)} с`, f.back && `возвраты: ${clean(f.back, 12)}`, f.hint && `подсказка: ${clean(f.hint, 5)}`].filter(Boolean).join(" · ");
+    if (parts) lines.push(`К${clean(f.n, 3)}. ${clean(f.title, 90)}: ${parts}`);
+  }
   for (const t of tasks) {
     const parts = [clean(t.result, 40), clean(t.time, 30), clean(t.note, 400)].filter(Boolean).join(" · ");
     if (parts) lines.push(`${clean(t.n, 4)}. ${clean(t.title, 80)}: ${parts}`);
@@ -30,7 +35,7 @@ export async function POST(request) {
   for (const [k, label] of [["hard", "Мешало"], ["good", "Понравилось"], ["wish", "Хочу добавить"], ["pay", "Готовность платить"]]) {
     if (about[k]) lines.push(`${label}: ${clean(about[k], 800)}`);
   }
-  if (lines.length < 3) return json({ status: "error", message: "Ответьте хотя бы на один вопрос." }, 400);
+  if (lines.length < 2) return json({ status: "error", message: "Ответьте хотя бы на один вопрос." }, 400);
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;

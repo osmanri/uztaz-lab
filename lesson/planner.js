@@ -92,18 +92,18 @@ export function planner(transfer) {
       ${btn('voice', '<i class="fas fa-microphone"></i> ' + t('Диктовать', 'Дауыспен енгізу'))}</div>
     <p>${t('Записи остаются в этом браузере. Диктовку может обрабатывать сервис браузера.', 'Жазбалар осы браузерде қалады. Дыбысты браузер қызметі өңдеуі мүмкін.')} ${sendHint}</p>
     <div class="actions">${btn('quick', t('Сохранить и получить карточки', 'Сақтап, карточкаларды алу'), 'primary')}
-      ${btn('bridgeAI', t('ИИ · разобрать ошибку', 'ЖИ · қатені талдау'))}</div>${result('bridge')}</article>
+      ${btn('bridgeAI', t('Разобрать ошибку', 'Қатені талдау'))}</div>${result('bridge')}</article>
     <article><div class="row"><h2>${t('История уроков', 'Сабақтар тарихы')}</h2><input type="search" id="search" placeholder="${t('Класс, тема или дата', 'Сынып, тақырып не күн')}"></div><div id="history"></div></article>`;
   $('bundle').innerHTML = `<article><h2>${names.bundle}</h2>
     <p>${t('По одной теме получите ҚМЖ, слайды, рабочий лист, задания трёх уровней, игру, тесты и ключи.', 'Бір тақырыптан ҚМЖ, слайдтар, жұмыс парағы, үш деңгейлі тапсырмалар, ойын, тесттер мен жауаптар алыңыз.')}</p>
     <label>${names.goals}<textarea id="goals" maxlength="400" rows="2" placeholder="${t('Укажите коды из программы, если они известны', 'Бағдарлама кодтары белгілі болса, енгізіңіз')}"></textarea></label>
     <label>${t('Особенности урока', 'Сабақ ерекшеліктері')}<textarea id="wishes" maxlength="600" rows="2"></textarea></label>
     <label>${t('Учесть прошлый урок', 'Өткен сабақты ескеру')}<select id="previous"></select></label>
-    <p>${sendHint}</p><div class="actions">${btn('bundleAI', t('ИИ · собрать комплект', 'ЖИ · жинақ жасау'), 'primary')}${btn('sample-bundle', t('Готовый урок · дроби', 'Дайын сабақ · бөлшектер'))}</div>${result('bundle')}</article>`;
+    <p>${sendHint}</p><div class="actions">${btn('bundleAI', t('Создать комплект урока', 'Сабақ жинағын жасау'), 'primary')}${btn('sample-bundle', t('Посмотреть пример · дроби', 'Үлгіні көру · бөлшектер'))}</div>${result('bundle')}</article>`;
   $('week').innerHTML = `<article><h2>${t('Пять учебных дней', 'Бес оқу күні')}</h2>
     <label>${t('Первый день', 'Бірінші күн')}<input type="date" id="start" value="${start}"></label>
     <label>${t('Подтемы по порядку · необязательно', 'Ретімен бес тақырыпша · міндетті емес')}<textarea id="schedule" rows="5" maxlength="1200"></textarea></label>
-    <p>${sendHint}</p><div class="actions">${btn('weekAI', t('ИИ · подготовить неделю', 'ЖИ · аптаны дайындау'), 'primary')}${btn('sample-week', t('Готовая неделя · дроби', 'Дайын апта · бөлшектер'))}</div>${result('week')}</article>`;
+    <p>${sendHint}</p><div class="actions">${btn('weekAI', t('Подготовить неделю', 'Аптаны дайындау'), 'primary')}${btn('sample-week', t('Посмотреть пример недели', 'Апта үлгісін көру'))}</div>${result('week')}</article>`;
   const draft = read('notedraft', '');
   $('note').value = transfer?.note || draft;
 
@@ -408,6 +408,9 @@ export function planner(transfer) {
       refresh();
       show(r);
     };
+  // /lesson?sample=bundle#bundle: the finished example opens at once (link from the home page)
+  const wanted = new URLSearchParams(location.search).get('sample');
+  if (wanted === 'bundle' || wanted === 'week') setTimeout(() => $('sample-' + wanted).click(), 0);
   $('quick').onclick = () => create('bridge', true);
   for (const k in panels) $(k + 'AI').onclick = () => create(k);
   refresh();
