@@ -1,9 +1,9 @@
 import { $, value, lang, t, context, read, write, formatDate } from './common.js';
-import { planner } from './planner.js?v=2';
+import { planner } from './planner.js?v=3';
 import { norm } from './model.js';
 import { games } from './games.js';
-import { board } from './board.js';
-import { scanner } from './scan.js';
+import { board } from './board.js?v=2';
+import { scanner } from './scan.js?v=2';
 
 document.documentElement.lang = lang;
 document.title = t('Мой урок', 'Менің сабағым') + ' | Ұстаз Лаб';

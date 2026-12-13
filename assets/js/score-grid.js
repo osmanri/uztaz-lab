@@ -1,4 +1,4 @@
-import { clipboard, evaluate, settingsError, summarize } from './score-model.js?v=2';
+import { clipboard, evaluate, settingsError, summarize } from './score-model.js?v=3';
 
 const $ = id => document.getElementById(id);
 const dc = v => String(v).replace('.', ',');
@@ -88,7 +88,7 @@ export function grid(prefix, onChange) {
       ...(isMarks() ? [] : ['%', gradeLabel]), ''];
     find('thead').innerHTML = '<tr>' + headers.map(h => '<th scope="col">' + h + '</th>').join('') + '</tr>';
     config.innerHTML = isTasks() ? `
-      <label>${tr('Заданий','Тапсырмалар')} <select>${taskMax.slice(1).map((_, i) => '<option>' + (i+2) + '</option>').join('')}</select></label>
+      <label>${tr('Заданий','Тапсырмалар')} <select>${taskMax.map((_, i) => '<option>' + (i+1) + '</option>').join('')}</select></label>
       <span>${tr('Максимум','Ең жоғары бал')}</span>
       ${taskMax.slice(0,count).map((_, i) => '<label>№' + (i+1) + ' <input type="number" min="1" max="200"></label>').join('')}
       <b></b>` : '';
@@ -205,7 +205,7 @@ export function grid(prefix, onChange) {
         output.innerHTML = '<b>' + item.mark + '</b>';
       }
     }
-    const totals = message ? null : summarize(rows, maxima);
+    const totals = message ? null : summarize(rows, maxima, isTasks());
     state = totals && { ...totals, rows, t: scale, mode: isMarks() ? 'marks' : 'points', maxima };
     notice.textContent = message;
     live.innerHTML = state ? [
@@ -347,7 +347,7 @@ export function grid(prefix, onChange) {
     try {
       const w=JSON.parse(sessionStorage.getItem('ul_sorWork'));
       if (w && Array.isArray(w.maxima) && w.maxima.length>=1 && w.maxima.length<=taskMax.length &&
-          w.maxima.every(n=>Number.isInteger(n) && n>0 && n<=100)) {
+          w.maxima.every(n=>Number.isInteger(n) && n>0 && n<=200) && w.maxima.reduce((sum, n) => sum + n, 0) <= 200) {
         count=w.maxima.length;
         w.maxima.forEach((m,i)=>{taskMax[i]=m;});
         (w.goals||[]).forEach((g,i)=>{ if(i<goals.length) goals[i]=String(g||'').slice(0,80); });
@@ -359,6 +359,28 @@ export function grid(prefix, onChange) {
         sessionStorage.removeItem('ul_sorWork');
       }
     } catch {}
+  }
+  const meta = ['Subj','Grade','Kind','Period','Max','T3','T4','T5','Hard'].filter(k => el(k));
+  // The explicit snapshot handles form state, including translated select labels.
+  // Disable automatic form restoration so it cannot overwrite this state on reload.
+  mode.autocomplete = 'off';
+  for (const k of meta) el(k).autocomplete = 'off';
+  const saved = window.UL_I18N?.draft?.('grid-' + prefix, () => ({
+    mode: mode.value, count, taskMax, goals, drafts, rows: data(),
+    meta: meta.map(k => [k, el(k).tagName === 'SELECT' ? el(k).selectedIndex : el(k).value])
+  }));
+  if (!imported && saved && Array.isArray(saved.rows) && saved.rows.length <= limit) {
+    for (const [k, v] of saved.meta) {
+      if (!meta.includes(k)) continue;
+      if (el(k).tagName === 'SELECT') el(k).selectedIndex = v;
+      else el(k).value = v;
+    }
+    mode.value = previousMode = saved.mode;
+    count = saved.count;
+    saved.taskMax.forEach((v,i) => taskMax[i] = v);
+    saved.goals.forEach((v,i) => goals[i] = v);
+    Object.assign(drafts, saved.drafts);
+    imported = saved.rows;
   }
   configure();
   replace(imported || Array.from({length:5}, () => []));

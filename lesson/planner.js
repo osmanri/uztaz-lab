@@ -66,8 +66,14 @@ function label(r, k) {
   }
   return [k === 'retry' ? r.grade : k === 'before' ? r.parallel : '', names[k]].filter(Boolean).join(' · ');
 }
+function printablePart(r, k) {
+  if (!r.parts.quiz || (k !== 'quiz' && k !== 'key')) return r.parts[k];
+  const sheet = ULLib.gameSheet(r.parts.quiz, document.documentElement.lang === 'kk');
+  if (!sheet) return r.parts[k];
+  return k === 'quiz' ? sheet.student : r.parts.key + '\n\n' + sheet.teacher;
+}
 function asText(r) {
-  return ['## ' + title(r), ...groups[r.task].map((k) => '## ' + label(r, k) + '\n' + r.parts[k])].join(
+  return ['## ' + title(r), ...groups[r.task].map((k) => '## ' + label(r, k) + '\n' + printablePart(r, k))].join(
     '\n\n',
   );
 }
@@ -252,7 +258,7 @@ export function planner(transfer) {
     let view = hasKey ? 'student' : 'all';
     const icon = (id) => (window.ULIcon ? window.ULIcon(id) : '');
     const partsFor = () => groups[r.task].filter((k) => (view === 'student' ? k !== 'key' : view === 'key' ? k === 'key' : true));
-    const textFor = () => ['## ' + title(r) + (view === 'key' ? ' · ' + t('Ответы учителю', 'Мұғалімге жауаптар') : ''), ...partsFor().map((k) => '## ' + label(r, k) + '\n' + r.parts[k])].join('\n\n');
+    const textFor = () => ['## ' + title(r) + (view === 'key' ? ' · ' + t('Ответы учителю', 'Мұғалімге жауаптар') : ''), ...partsFor().map((k) => '## ' + label(r, k) + '\n' + printablePart(r, k))].join('\n\n');
     out.dataset.id = r.id;
     out.dataset.ctx = [r.grade, r.subject, r.topic].map((v) => norm(v || '')).join('|');
     out.innerHTML = `<p class="stale" role="status" hidden>${t(
@@ -276,7 +282,7 @@ export function planner(transfer) {
       ${k.startsWith('day') ? btn('make-' + k, t('Собрать урок', 'Сабақ жасау'), 'ui-next') : ''}
       ${btn('edit-' + k, t('Изменить', 'Өзгерту'), 'small')}
       ${btn('print-' + k, t('Печать', 'Басып шығару'), 'small')}</div></div>
-      <div class="content">${render(r.parts[k])}</div></div>`,
+      <div class="content">${render(printablePart(r, k))}</div></div>`,
       )
       .join('')}</div>`;
     const find = (id) => out.querySelector('#' + id);
@@ -360,7 +366,11 @@ export function planner(transfer) {
             notify(t('Не удалось сохранить. Текст остался в поле, попробуйте ещё раз.', 'Сақталмады. Мәтін өрісте қалды, қайталап көріңіз.'));
             return;
           }
-          content.innerHTML = render(r.parts[k]);
+          content.innerHTML = render(printablePart(r, k));
+          if (k === 'quiz') {
+            const key = out.querySelector('[data-part="key"] .content');
+            if (key) key.innerHTML = render(printablePart(r, 'key'));
+          }
           refresh();
           lb.textContent = t('Сохранено', 'Сақталды');
           setTimeout(() => {
@@ -370,7 +380,7 @@ export function planner(transfer) {
         }
       };
       find('print-' + k).onclick = () =>
-        print(`<h2>${esc(title(r))}</h2><h3>${esc(label(r, k))}</h3>` + render(r.parts[k]));
+        print(`<h2>${esc(title(r))}</h2><h3>${esc(label(r, k))}</h3>` + render(printablePart(r, k)));
       if (find('show-' + k))
         find('show-' + k).onclick = () =>
           display(k === 'slides' ? r.parts[k].split(/\n+/) : [r.parts[k]], r.topic);

@@ -1073,7 +1073,20 @@
       .trainer-card { padding: 22px 18px; }
     }
   </style>
-<style id="ul-mobile-fix">@media(max-width:600px){.header-inner{flex-wrap:wrap}.header-nav{width:100%;max-width:100%;overflow-x:auto;scrollbar-width:none}}</style>
+<style id="ul-mobile-fix">
+  @media screen and (max-width: 1280px) {
+    .header-inner { flex-wrap: wrap; height: auto; padding-block: 10px; gap: 10px; }
+    .header-nav { order: 3; flex: 1 0 100%; justify-content: center; flex-wrap: wrap; }
+    .header-controls { flex-wrap: wrap; }
+    .header-nav .nav-btn { min-height: 40px; padding: 7px 10px; }
+    .brand-group { min-width: 0; }
+  }
+  @media screen and (max-width: 640px) {
+    .app-header { position: static; }
+    .header-inner { justify-content: center; }
+    .header-nav .nav-btn { flex: 1 1 125px; justify-content: center; }
+  }
+</style>
 </head>
 <body>
 

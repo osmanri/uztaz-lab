@@ -166,20 +166,15 @@ document.addEventListener('DOMContentLoaded', () => {
             let digits = val.replace(/\D/g, '');
             if (!digits) return '';
 
-            // Handle typing into prefilled +7
-            if (digits.startsWith('78') && digits.length > 2) {
-                digits = '7' + digits.substring(2);
-            } else if (digits.startsWith('77') && digits.length > 11) {
-                digits = digits.substring(1);
-            } else if (digits.startsWith('8')) {
-                digits = '7' + digits.substring(1);
-            } else if (digits.length === 10 && digits.startsWith('7')) {
+            // A formatted +7 already contains the country code, even after deletion.
+            if (!val.trim().startsWith('+') && digits.length === 10) {
                 digits = '7' + digits;
+            } else if (digits.startsWith('8')) {
+                digits = '7' + digits.slice(1);
             } else if (!digits.startsWith('7')) {
                 digits = '7' + digits;
             }
-
-            digits = digits.substring(0, 11);
+            if (digits.length > 11) return val;
 
             let res = '+7';
             if (digits.length > 1) {
@@ -199,25 +194,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function onPhoneInput(e) {
             const input = e.target;
-            const formatted = formatPhoneNumber(input.value);
+            const raw = input.value;
+            const caret = input.selectionStart;
+            const digitsBefore = raw.slice(0, caret).replace(/\D/g, '').length;
+            if (e.inputType?.startsWith('delete') && !raw.startsWith('+7')) return;
+            const formatted = formatPhoneNumber(raw);
+            if (raw === formatted) return;
             input.value = formatted;
-        }
-
-        function onPhoneKeyDown(e) {
-            const input = e.target;
-            // Allow clearing field easily
-            if (e.key === 'Backspace') {
-                const digits = input.value.replace(/\D/g, '');
-                if (digits.length <= 1) {
-                    input.value = '';
+            if (caret !== null && caret < raw.length) {
+                // Keep the caret next to the edited digit when spacing changes.
+                let pos = 0, remaining = digitsBefore;
+                while (pos < formatted.length && remaining) {
+                    if (/\d/.test(formatted[pos++])) remaining--;
                 }
+                input.setSelectionRange(pos, pos);
             }
         }
 
         phoneInputs.forEach(input => {
             input.removeEventListener('input', onPhoneInput);
             input.addEventListener('input', onPhoneInput);
-            input.addEventListener('keydown', onPhoneKeyDown);
         });
     }
 

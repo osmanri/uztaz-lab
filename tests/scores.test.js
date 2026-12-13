@@ -64,3 +64,9 @@ test('school input skips only a known header and keeps an invalid first score', 
   assert.deepEqual(clipboard('Класс;Предмет;Балл\n7А;Алгебра;12',true,1,0),[['7А','Алгебра','','12']]);
   assert.deepEqual(clipboard('7А;Физика;Тест;?\n7Б;Физика;15',true,1,0)[0],['7А','Физика','Тест','?']);
 });
+
+test('UL-16: distinguish a single task from a total score', () => {
+  const rows = ['0','10','20','Н'].map(result);
+  assert.deepEqual(summarize(rows, [20], true).tasks, [{max:20,percent:50,zero:1}]);
+  assert.deepEqual(summarize(rows, [20], false).tasks, []);
+});

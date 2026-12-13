@@ -108,12 +108,20 @@
           status('pfStatus', 'ok', T('Вы вышли. Код Pro удалён с этого устройства.', 'Сіз шықтыңыз. Pro коды осы құрылғыдан өшірілді.'));
         } },
         // On someone else's computer the teacher's lessons should not stay behind
-        { icon: 'logout', label: T('Выйти и удалить мои данные', 'Шығу және деректерімді өшіру'), note: T('Для чужого компьютера: уроки, материалы и избранное будут удалены из этого браузера. Отменить нельзя.', 'Бөгде компьютер үшін: сабақтар, материалдар және таңдаулылар осы браузерден өшіріледі. Қайтару мүмкін емес.'), danger: true, run: function (say, d) {
-          try { Object.keys(localStorage).forEach(function (k) { if (/^ul_/.test(k) && k !== 'ul_lang') localStorage.removeItem(k); }); sessionStorage.clear(); } catch (e) {}
-          set('ai_code', '');
-          d.close();
-          syncCode();
-          status('pfStatus', 'ok', T('Вы вышли. Данные удалены из этого браузера.', 'Сіз шықтыңыз. Деректер осы браузерден өшірілді.'));
+        { icon: 'logout', label: T('Выйти и удалить мои данные', 'Шығу және деректерімді өшіру'), note: T('На этом компьютере удалятся уроки, работы, заметки, данные тренажёров и избранное. Отменить нельзя.', 'Осы браузерден сабақтар, жұмыстар, жазбалар, жаттығу деректері және таңдаулылар өшіріледі. Қайтару мүмкін емес.'), danger: true, run: function (say, d) {
+          try {
+            Object.keys(localStorage).forEach(function (k) {
+              if (k !== 'ul_lang' && (/^(ul_|ustazlab_|code_debugger_edit_|python_code_)/.test(k) ||
+                  k === 'economicSimulatorSave' || k === 'ai_code')) localStorage.removeItem(k);
+            });
+            sessionStorage.clear();
+          } catch (e) {
+            say(T('Не удалось полностью удалить данные. Очистите данные сайта в браузере.', 'Деректер толық өшірілмеді. Браузердегі сайт деректерін тазалаңыз.'));
+            return;
+          }
+          // Discard pending saves and remove open materials, including notes kept in memory.
+          window.dispatchEvent(new Event('ul:clear-data'));
+          location.replace(location.pathname);
         } }
       ]);
     };

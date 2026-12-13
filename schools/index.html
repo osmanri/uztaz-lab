@@ -98,8 +98,9 @@
 <div class="sch-grid">
  <div class="sch-calc">
   <h3>Сколько это стоит</h3>
-  <label class="ai-l">Число учителей в школе<input type="number" id="schN" min="1" max="500" value="30"></label>
-  <div class="sch-price"><span id="schPrice">100 000 ₸</span><small>в год, ориентировочно</small></div>
+  <label class="ai-l">Число учителей в школе<input type="number" id="schN" required aria-describedby="schError" min="1" max="500" value="30"></label>
+  <p id="schError" hidden role="alert"></p>
+  <div class="sch-price" aria-live="polite"><span id="schPrice">100 000 ₸</span><small>в год, ориентировочно</small></div>
   <p class="sch-note">Точную стоимость назовём после заявки. Для малокомплектных школ и сетей школ действуют отдельные условия.</p>
   <a class="btn btn-slide" href="#school-form"><span>Запросить предложение</span><i aria-hidden="true">→</i></a>
  </div>
@@ -256,16 +257,24 @@
 </button>
 
 <!-- Modern Vanilla JS -->
-<script src="/assets/js/i18n.js?v=48"></script>
-<script src="/assets/js/app.js?v=2" defer></script>
+<script src="/assets/js/i18n.js?v=49"></script>
+<script src="/assets/js/app.js?v=3" defer></script>
 
 <script src="/assets/js/animata.js?v=29" defer></script>
 <script>
 (function(){var n=document.getElementById('schN'),o=document.getElementById('schPrice');if(!n)return;
 function price(c){if(c<=20)return 50000;if(c<=50)return 100000;if(c<=100)return 150000;return 200000}
-function f(){var c=Math.max(1,parseInt(n.value,10)||1);o.textContent=(c>100?'от ':'')+price(c).toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' \u20b8'}
+function f(){
+  var c=n.valueAsNumber, valid=n.validity.valid && Number.isInteger(c);
+  var error=document.getElementById('schError');
+  n.setAttribute('aria-invalid', String(!valid));
+  error.hidden=valid;
+  error.textContent=valid ? '' : (document.documentElement.lang==='kk' ? '1 мен 500 аралығындағы бүтін санды енгізіңіз.' : 'Введите целое число от 1 до 500.');
+  o.parentElement.style.display=valid ? '' : 'none';
+  o.textContent=valid ? (c>100?(document.documentElement.lang==='kk'?'':'от '):'')+price(c).toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' ₸'+(c>100&&document.documentElement.lang==='kk'?' бастап':'') : '';
+}
 n.addEventListener('input',f);f()})();
 </script>
-<script src="/assets/js/shell.js?v=12" defer></script>
+<script src="/assets/js/shell.js?v=13" defer></script>
 </body>
 </html>

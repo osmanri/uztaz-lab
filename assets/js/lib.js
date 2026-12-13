@@ -15,9 +15,42 @@
   function cells(line) { return line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(function (c) { return c.trim(); }); }
   function isSep(line) { return /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$/.test(line.trim()); }
 
+  // Game input is "question | correct | distractors". A printable copy has its
+  // own stable order, so the key still matches when the two sheets are saved separately.
+  function gameSheet(raw, kk) {
+    const questions = [], keys = [];
+    for (const line of raw.split(/\r?\n/)) {
+      if (!line.trim()) continue;
+      const [question, ...options] = line.trim().replace(/^\||\|$/g, '').split('|').map(v => v.trim());
+      if (!question || options.length < 2 || options.length > 4 || options.some(x => !x)) return null;
+      const n = questions.length + 1;
+      const correct = options.shift();
+      const pos = (n + 1) % (options.length + 1);
+      options.splice(pos, 0, correct);
+      const letters = 'ABCD';
+      questions.push('**' + n + '. ' + question + '**\n' + options.map((x,i) => letters[i] + ') ' + x).join('\n'));
+      keys.push('№' + n + '. ' + letters[pos] + ') ' + correct);
+    }
+    if (!keys.length) return null;
+    return { student: questions.join('\n\n'), teacher: (kk ? 'Ойын сұрақтарының жауаптары' : 'Ответы к игре') + '\n' + keys.join('\n') };
+  }
+  // Convert older library entries at read time, keeping the saved text intact.
+  function printableLesson(md) {
+    let answers = '';
+    const text = md.replace(/^(## (Вопросы для игры|Ойын сұрақтары)[ \t]*\r?\n)([\s\S]*?)(?=^## |(?![\s\S]))/gm,
+      (all, heading, label, rows) => {
+        const kk = label === 'Ойын сұрақтары';
+        const sheet = gameSheet(rows, kk);
+        if (!sheet) return all;
+        answers = '\n\n## ' + (kk ? 'Мұғалімге' : 'Для учителя') + '\n' + sheet.teacher;
+        return heading + sheet.student + '\n\n';
+      });
+    return text + answers;
+  }
+
   // Small safe markdown subset: headings, lists, tables
   function render(md) {
-    var lines = String(md).split('\n');
+    var lines = printableLesson(String(md)).split('\n');
     var html = '', list = false, i = 0;
     function closeList() { if (list) { html += '</ul>'; list = false; } }
     while (i < lines.length) {
@@ -34,15 +67,23 @@
         html += '</tbody></table></div>';
         continue;
       }
+      var h = /^(#{1,6})\s+(.*)/.exec(l);
       var li = /^[-*•]\s+(.*)/.exec(l) || /^\d+[.)]\s+(.*)/.exec(l);
-      if (li) {
+      var body = h ? h[2] : li ? li[1] : l;
+      // Inline keys belong only to their own line. Keep the preceding question visible.
+      var key = /(?:^|\s)(?:\*\*)?(?:(?:правильный\s+)?ответ|решение|(?:дұрыс\s+)?жауап(?:ы)?|шешуі)(?:\*\*)?\s*[:=](?:\*\*)?\s*(?=[^_\s])/iu.exec(body);
+      var question = key ? body.slice(0, key.index).trim() : body;
+      if (li && question) {
         if (!list) { html += '<ul>'; list = true; }
-        html += '<li>' + inline(li[1]) + '</li>';
+        html += '<li>' + inline(question) + '</li>';
       } else {
         closeList();
-        var h = /^#{1,4}\s+(.*)/.exec(l);
-        if (h) html += '<h4>' + inline(h[1]) + '</h4>';
-        else if (l) html += '<p>' + inline(l) + '</p>';
+        if (h && question) html += '<h4 data-depth="' + h[1].length + '">' + inline(question) + '</h4>';
+        else if (question) html += '<p>' + inline(question) + '</p>';
+      }
+      if (key) {
+        closeList();
+        html += '<p data-inline-key>' + inline(body.slice(key.index).trim()) + '</p>';
       }
       i++;
     }
@@ -170,19 +211,25 @@
 
   // ---- answers stay with the teacher
   // A section is the teacher's when its heading names answers, a key or a scoring scheme. "Ответьте…" is a task, not a key.
-  var KEY_RE = /^(для учителя|ответы|ответ\s*[:.]?$|ответ к |ключ|схема выставлени|правильные ответы|решени[ея]\b|мұғалімге|жауаптар|жауап\s*[:.]?$|кілт|балл қою)/i;
-  function headText(el) {
-    if (/^H[1-6]$/.test(el.tagName)) return el.textContent.trim();
-    var b = el.tagName === 'P' && el.firstElementChild;
-    if (b && /^(B|STRONG)$/.test(b.tagName) && el.textContent.trim().indexOf(b.textContent.trim()) === 0 && b.textContent.trim().length >= el.textContent.trim().length * 0.6) return el.textContent.trim();
-    return null;
-  }
+  var KEY_RE = /^(?:для учителя|ответы|ответ(?: к)?|ключ(?:и)?|схема (?:выставления|оценивания)|правильные ответы|решени[ея]|мұғалімге|жауаптар(?:ы)?|жауап|шешуі|кілт|балл қою)(?=$|[\s.:–—-])/iu;
   function markKey(root) {
-    var on = false, n = 0;
+    var depth = 0, n = 0;
     Array.prototype.forEach.call(root.children, function (el) {
-      var h = headText(el);
-      if (h !== null) on = KEY_RE.test(h.replace(/^[#\s\d.)]+/, ''));
-      if (on) { el.setAttribute('data-part', 'key'); n++; } else el.removeAttribute('data-part');
+      var heading = /^H[1-6]$/.test(el.tagName);
+      var level = heading ? Number(el.dataset.depth || el.tagName[1]) : 0;
+      var label = el.textContent.trim().replace(/^[#\s\d.)]+/, '');
+      var inlineKey = el.hasAttribute('data-inline-key');
+      var bold = el.tagName === 'P' && el.firstElementChild;
+      var standalone = bold && /^(B|STRONG)$/.test(bold.tagName) &&
+        bold.textContent.trim() === el.textContent.trim();
+      var plainKey = el.tagName === 'P' && /^(?:ответы|ключ|решение|жауаптар|шешуі)\s*:?$/iu.test(label);
+      // Subheadings such as "Задание 1" must not end a teacher section.
+      if (!inlineKey && (!depth || (level && level <= depth))) {
+        if ((heading || standalone || plainKey) && KEY_RE.test(label)) depth = level || 1;
+        else if (heading) depth = 0;
+      }
+      if (depth || inlineKey) { el.setAttribute('data-part', 'key'); n++; }
+      else el.removeAttribute('data-part');
     });
     return n;
   }
@@ -271,7 +318,7 @@
   }
 
   window.ULLib = {
-    keyView: keyView, markKey: markKey, printHtml: printHtml, blockText: blockText,
+    gameSheet: gameSheet, keyView: keyView, markKey: markKey, printHtml: printHtml, blockText: blockText,
     shareFlow: shareFlow,
     render: render, esc: esc, all: all, save: save, get: get, remove: remove, setNote: setNote, store: store,
     title: title, label: label, labels: LABELS, shareUrl: shareUrl, unpack: unpack, wordDownload: wordDownload, copyText: copyText

@@ -89,3 +89,59 @@ test('AI lines are parsed strictly', () => {
   assert.equal(t.length, 1);
   assert.equal(t[0].descriptors.length, 2);
 });
+
+test('UL-05/06: only a complete, unambiguous expression may validate a key', () => {
+  for (const [expr, correct, wrong] of [
+    ['2 + 3 × 4', '14', '12'], ['10 - 2 + 3', '11', '5'],
+    ['-3 + 5', '2', '8'], ['−3 + 5', '2', '8'], ['-2^2 + 1', '-3', '5'],
+    ['(-2)^2 + 1', '5', '-3'], ['1/2 + 1/3', '5/6', '1/3']
+  ]) {
+    const task = 'Вычислите: ' + expr;
+    assert.equal(findExample(task, correct).matches, true, expr);
+    assert.equal(findExample(task, wrong).matches, false, expr);
+    assert.equal(variantB({ textA: task, answerA: wrong }).computed, false);
+  }
+  assert.equal(findExample('Задание 1: 2 + 3 × 4', '12').matches, false);
+  assert.equal(findExample('2 + 3 и 5 + 6', '11'), null);
+  assert.equal(findExample('x + 2 + 3', '5'), null);
+  assert.equal(findExample('1/0 + 2 + 3', '5'), null);
+});
+test('UL-07/08: flag unknown keys and short inline answers without matching an operand', () => {
+  const w = example();
+  const task = w.tasks[0];
+  function issues(textA, answerA) {
+    Object.assign(task, { textA, answerA });
+    return check(w).filter(p => p.task === 0 && p.field.endsWith('A'));
+  }
+  assert.equal(issues('Вычислите 2 + 2', 'банан')[0].level, 'warn');
+  assert.equal(issues('Сформулируйте правило', 'Своими словами')[0].level, 'warn');
+  assert.equal(issues('Вычислите 2 + 2. Ответ: 4', '4')[0].field, 'textA');
+  assert.ok(!studentHtml(w, 'A').includes('Ответ: 4'));
+  assert.equal(task.textA, 'Вычислите 2 + 2. Ответ: 4');
+  assert.equal(issues('Есептеңіз: 5 × 2. Жауап: 10', '10')[0].field, 'textA');
+  assert.deepEqual(issues('Вычислите 4 + 0', '4'), []);
+  assert.deepEqual(issues('Задание 4: 2 + 2', '4'), []);
+});
+test('UL-18: invalid points and duration require correction', () => {
+  const w = example();
+  w.minutes = 300;
+  w.tasks[0].descriptors[0].points = 1.5;
+  assert.equal(total(w), 8.5);
+  for (const field of ['minutes', 'p0']) assert.ok(check(w).some(p => p.field === field && p.level === 'error'));
+});
+
+test('UL-34: Kazakh sample retains goals, keys and points for both variants', () => {
+  const ru = example(), kk = example('kk');
+  kk.tasks.forEach((t,i) => {
+    assert.equal(t.goal.split(' ')[0], ru.tasks[i].goal.split(' ')[0]);
+    assert.equal(t.answerA, ru.tasks[i].answerA);
+    assert.ok(t.descriptors.every(d => d.text));
+    Object.assign(t, variantB(t,i+1));
+    assert.equal(t.answerB, variantB(ru.tasks[i],i+1).answerB);
+  });
+  assert.equal(total(kk), total(ru));
+  assert.deepEqual(check(kk), []);
+  assert.ok(studentHtml(kk, 'B').includes('Есептеңіз'));
+  assert.ok(!studentHtml(kk, 'A').includes('Вычислите'));
+  assert.equal(example().section,'Обыкновенные дроби');
+});

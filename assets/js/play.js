@@ -63,13 +63,18 @@
           setTimeout(function () { w.remove(); }, 450);
         }
         var k = +b.dataset.k, right = q.c;
-        if (k === right) score++;
+        // Old links may still have two identical options. Accept either copy.
+        const label = (v) => String(v).trim().normalize('NFC').replace(/\s+/g, ' ');
+        const correct = (idx) => idx === right || label(q.o[idx]) === label(q.o[right]);
+        if (correct(k)) score++;
+        card.querySelector('.pl-top span:last-child').textContent = 'Верно: ' + score;
+        card.querySelector('.att-fill').style.width = ((i + 1) / quiz.q.length * 100) + '%';
         card.querySelectorAll('.pl-opt').forEach(function (x) {
           x.disabled = true;
-          if (+x.dataset.k === right) { x.classList.add('ok'); x.insertAdjacentHTML('beforeend', '<b class="pl-mark">✓ Верный ответ</b>'); }
+          if (correct(+x.dataset.k)) { x.classList.add('ok'); x.insertAdjacentHTML('beforeend', '<b class="pl-mark">✓ Верный ответ</b>'); }
           else if (x === b) { x.classList.add('bad'); x.insertAdjacentHTML('beforeend', '<b class="pl-mark">✗ Ваш ответ</b>'); }
         });
-        card.querySelector('.pl-said').textContent = k === right ? 'Верно!' : 'Неверно. Правильный ответ отмечен.';
+        card.querySelector('.pl-said').textContent = correct(k) ? 'Верно!' : 'Неверно. Правильный ответ отмечен.';
         document.getElementById('plNext').hidden = false;
         document.getElementById('plNext').focus();
       });

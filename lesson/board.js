@@ -72,9 +72,12 @@ export function board() {
     if (!$('size').reportValidity()) return [];
     return Array.from({ length: +value('size') }, (_, i) => '№' + (i + 1));
   }
-  let queue = [];
-  for (const id of ['size', 'names'])
+  let queue = [], teams = [];
+  for (const id of ['size', 'names', 'groups'])
     $(id).oninput = () => {
+      teams = [];
+      $('teams').replaceChildren();
+      if (id === 'groups') return;
       queue = [];
       $('picked').textContent = '';
     };
@@ -87,18 +90,36 @@ export function board() {
       list = shuffle(students());
     if (!count || !$('groups').reportValidity() || count > list.length)
       return notify(t('Проверьте число групп.', 'Топ санын тексеріңіз.'));
-    $('teams').innerHTML = Array.from(
-      { length: count },
-      (_, i) => `<div>
-      <h3>${t('Команда', 'Топ')} ${i + 1}</h3>${esc(list.filter((_, j) => j % count === i).join(', '))}
-      <div class="actions">${btn('minus' + i, '−')}<b id="points${i}">0</b>${btn('plus' + i, '+')}</div></div>`,
-    ).join('');
-    for (let i = 0; i < count; i++) {
+    teams = Array.from({length: count}, (_, i) => list.filter((_, j) => j % count === i).join(', '));
+    renderTeams();
+  };
+  function renderTeams(scores = []) {
+    $('teams').innerHTML = teams.map((members, i) => `<div>
+      <h3>${t('Команда', 'Топ')} ${i + 1}</h3>${esc(members)}
+      <div class="actions">${btn('minus' + i, '−')}<b id="points${i}">${Number(scores[i]) || 0}</b>${btn('plus' + i, '+')}</div></div>`).join('');
+    teams.forEach((_, i) => {
       const score = $('points' + i);
       $('plus' + i).onclick = () => score.textContent++;
       $('minus' + i).onclick = () => (score.textContent = Math.max(0, score.textContent - 1));
-    }
-  };
+    });
+  }
+  const fields = ['names', 'instruction', 'size', 'groups'];
+  const saved = window.UL_I18N?.draft?.('board', () => ({
+    fields: fields.map(id => $(id).value), teams, queue, picked: $('picked').textContent,
+    scores: teams.map((_, i) => Number($('points' + i).textContent)),
+    minutes, left, deadline: timer ? deadline : null
+  }));
+  if (saved) {
+    fields.forEach((id, i) => $(id).value = saved.fields[i]);
+    teams = saved.teams;
+    queue = saved.queue;
+    $('picked').textContent = saved.picked;
+    renderTeams(saved.scores);
+    minutes = saved.minutes;
+    left = saved.deadline ? Math.max(0, saved.deadline - Date.now()) : saved.left;
+    draw();
+    if (saved.deadline && left) $('timer').click();
+  }
   let stream, audio, raf;
   const name = $('noise').textContent;
   function stopAudio() {

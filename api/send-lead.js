@@ -36,6 +36,8 @@ export async function POST(request) {
     "📩 Новая заявка — Ұстаз Лаб",
     `Имя: ${name}`,
     `Телефон: ${phone}`,
+    form.get("email") ? "Email: " + clean(form.get("email"), 254) : "",
+    form.get("subject") ? "Предмет: " + clean(form.get("subject"), 200) : "",
     form.get("type") ? `Тема: ${clean(form.get("type"), 200)}` : "",
     form.get("comment") ? `Комментарий: ${clean(form.get("comment"), 1500)}` : "",
     form.get("source") ? `Форма: ${clean(form.get("source"), 200)}` : "",

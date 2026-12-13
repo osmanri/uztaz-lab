@@ -923,6 +923,13 @@
       }
     }
   </style>
+<style>
+  .filter-selectors, .filter-group, .filter-select { min-width: 0; max-width: 100%; }
+  @media screen and (max-width: 560px) {
+    .filter-selectors, .filter-group { width: 100%; flex-direction: column; align-items: stretch; gap: 6px; }
+    .filter-select { width: 100%; max-width: 100% !important; }
+  }
+</style>
 </head>
 <body>
 
@@ -940,7 +947,7 @@
       </a>
 
       <div class="header-controls">
-        <div class="lang-switcher">
+        <div class="lang-switcher" data-site-languages>
           <button class="lang-btn active" data-lang="ru">RU</button>
           <button class="lang-btn" data-lang="kz">KZ</button>
         </div>
@@ -1536,6 +1543,56 @@
             explanation: 'Папирус изготавливали из речного тростника, а не из древесины.'
           }
         ]
+      },
+      {
+        id: 'kz_3_snow_leopard', lang: 'kz', grade: 3, topic: 'animals',
+        title: 'Қар барысы — биік таудың тұрғыны',
+        body: [
+          'Қазақстанда қар барысы Тянь-Шань мен Алтайдың биік тауларында мекендейді. Оны ілбіс деп те атайды.',
+          'Қалың сұр жүніндегі қара дақтар ілбістің жартастар арасында көзге түспеуіне көмектеседі. Жүн басқан жалпақ табандары қалың қарға батпай жүруге ыңғайлы.',
+          'Ілбіс бір жартастан екіншісіне секіргенде ұзын құйрығымен тепе-теңдігін сақтайды. Аязды түнде ұйықтағанда үлпілдек құйрығымен тұмсығы мен аяқтарын жабады.',
+          'Қар барысы — сирек кездесетін жыртқыш. Ол Қазақстанның Қызыл кітабына енгізілген және мемлекет қорғауында.'
+        ],
+        questions: [
+          { id:'q1', type:'single', prompt:'Ілбіс Қазақстанның қай тауларында мекендейді?',
+            options:['Орал мен Мұғалжарда','Тянь-Шань мен Алтайда','Альпіде','Кавказда'], correct:1,
+            hint:'Бірінші сөйлемді оқыңыз.', explanation:'Мәтінде Тянь-Шань мен Алтай аталған.' },
+          { id:'q2', type:'multiple', prompt:'Құйрығы ілбіске қалай көмектеседі? Екі жауапты таңдаңыз.',
+            options:['Секіргенде тепе-теңдігін сақтайды','Қарды қазады','Суықта тұмсығы мен аяқтарын жабады','Су тасиды'], correct:[0,2],
+            hint:'Ілбіс секіргенде және ұйықтағанда не істейді?', explanation:'Құйрығы тепе-теңдікті сақтауға және жылынуға көмектеседі.' },
+          { id:'q3', type:'true_false', prompt:'Мәтінге сүйеніп, тұжырымдарды бағалаңыз.',
+            statements:[{text:'Қара дақтар жартастар арасында жасырынуға көмектеседі.',isTrue:true},
+              {text:'Ілбістің табандары жіңішке әрі жүнсіз.',isTrue:false},{text:'Қар барысы Қазақстанның Қызыл кітабына енгізілген.',isTrue:true}],
+            hint:'Екінші және соңғы абзацтарды оқыңыз.', explanation:'Ілбістің табандары жалпақ, оларды жүн басқан.' },
+          { id:'q4', type:'single', prompt:'Соңғы абзацтың негізгі ойы қандай?',
+            options:['Тауда қыс ұзақ болады','Ілбіс жақсы жүзеді','Сирек кездесетін ілбісті қорғау керек'], correct:2,
+            hint:'Қызыл кітапқа қандай жануарлар енгізіледі?', explanation:'Қар барысы сирек кездесетіндіктен қорғауға алынған.' }
+        ]
+      },
+      {
+        id: 'kz_4_paper', lang: 'kz', grade: 4, topic: 'science',
+        title: 'Қағаз парағы қалай пайда болды?',
+        body: [
+          'Бүгін біз дәптерге жазып, кітап оқимыз. Қағаз жасалмаған заманда адамдар жазуды тасқа қашап, саз тақташаларға түсірген.',
+          'Ежелгі Мысырда папирус өсімдігінің сабағынан жазуға арналған парақ жасаған. Басқа елдерде арнайы өңделген мал терісінен пергамент дайындаған.',
+          'Ежелгі Қытайда Цай Лунь қағаз жасау тәсілін жетілдірді. Ол ағаш қабығы мен өсімдік талшықтарын суға салып ұсақтады. Қоймалжың қоспаны бамбук елекпен сүзді.',
+          'Електе қалған дымқыл қабатты нығыздап, күнге кептірді. Осылайша жұқа парақ шықты. Уақыт өте келе қағаз жасау тәсілі Ұлы Жібек жолы арқылы басқа елдерге тарады.'
+        ],
+        questions: [
+          {id:'q1',type:'single',prompt:'Қытайда қағаз жасау тәсілін кім жетілдірді?',
+            options:['Архимед','Цай Лунь','Ибн Сина'],correct:1,hint:'Үшінші абзацты оқыңыз.',explanation:'Мәтінде Цай Луньның еңбегі суреттелген.'},
+          {id:'q2',type:'multiple',prompt:'Адамдар қағазға дейін неге жазған? Барлық дұрыс жауапты таңдаңыз.',
+            options:['Тас пен саз тақташаларға','Папирусқа','Пластикке','Пергаментке'],correct:[0,1,3],
+            hint:'Алғашқы екі абзацты қараңыз.',explanation:'Мәтінде тас, саз, папирус және пергамент аталған.'},
+          {id:'q3',type:'sequence',prompt:'Қағаз жасау қадамдарын ретімен орналастырыңыз.',
+            items:[{id:'p1',text:'Талшықтарды суда ұсақтау',order:1},{id:'p2',text:'Қоспаны елекпен сүзу',order:2},
+              {id:'p3',text:'Дымқыл қабатты нығыздау',order:3},{id:'p4',text:'Парақты күнге кептіру',order:4}],
+            hint:'Соңғы екі абзацтағы әрекеттерге назар аударыңыз.',explanation:'Ұсақтау, сүзу, нығыздау, кептіру.'},
+          {id:'q4',type:'true_false',prompt:'Тұжырымдардың дұрыстығын анықтаңыз.',
+            statements:[{text:'Пергаментті мал терісінен жасаған.',isTrue:true},{text:'Қағаз жасау тәсілі Ұлы Жібек жолы арқылы тараған.',isTrue:true},
+              {text:'Папирусты қарағай ағашынан жасаған.',isTrue:false}],
+            hint:'Ежелгі Мысырда қандай өсімдік пайдаланылды?',explanation:'Мысырда папирус өсімдігінің сабағын пайдаланған.'}
+        ]
       }
     ];
 
@@ -1826,7 +1883,7 @@
 
         titleEl.textContent = story.title;
         bodyEl.innerHTML = story.body.map(p => '<p>' + p + '</p>').join('');
-        badgeText.textContent = story.grade + ' ' + (currentLang === 'kz' ? 'сынып' : 'класс') + ' • ' + story.topic;
+        badgeText.textContent = story.grade + ' ' + (currentLang === 'kz' ? 'сынып' : 'класс') + ' • ' + (Array.from(document.getElementById('selectTopic').options).find(o => o.value === story.topic)?.textContent || story.topic);
 
         renderQuestions(story.questions);
         updateProgress();
@@ -2158,7 +2215,8 @@
       function applyLanguage(lang) {
         currentLang = lang;
         document.querySelectorAll('.lang-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+          btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
         });
 
         document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -2243,14 +2301,17 @@
           modal.style.display = 'none';
           document.getElementById('selectGrade').value = grade;
           currentGrade = grade;
-          applyLanguage(lang);
+          currentTopic = 'all';
+          document.getElementById('selectTopic').value = currentTopic;
+          if (lang !== currentLang) UL_I18N.set(lang === 'kz' ? 'kk' : 'ru');
+          else applyLanguage(lang);
         });
       }
 
       // Инициализация событий
       function initEvents() {
         document.querySelectorAll('.lang-btn').forEach(btn => {
-          btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+          btn.addEventListener('click', () => UL_I18N.set(btn.dataset.lang === 'kz' ? 'kk' : 'ru'));
         });
 
         document.getElementById('selectGrade').addEventListener('change', (e) => {
@@ -2303,12 +2364,19 @@
       }
 
       // Старт
-      initEvents();
-      populateStorySelect();
+      document.addEventListener('DOMContentLoaded', () => {
+        initEvents();
+        const filter = UL_I18N.draft('reading', () => ({grade:currentGrade, topic:currentTopic}));
+        if (filter) {
+          document.getElementById('selectGrade').value = currentGrade = filter.grade;
+          document.getElementById('selectTopic').value = currentTopic = filter.topic;
+        }
+        applyLanguage(UL_I18N.lang === 'kk' ? 'kz' : 'ru');
+      });
 
     })();
   </script>
-<script src="/assets/js/i18n.js?v=48"></script>
+<script src="/assets/js/i18n.js?v=49"></script>
 <script src="/assets/js/brand.js?v=4" defer></script>
 </body>
 </html>

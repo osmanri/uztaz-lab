@@ -855,6 +855,20 @@
       .tab-section { display: block !important; }
     }
   </style>
+<style>
+  @media screen {
+    .prob-table { display: block; max-width: 100%; overflow-x: auto; }
+    .header-container > div { min-width: 0; flex-wrap: wrap; }
+    .app-title-gradient { overflow-wrap: anywhere; }
+  }
+  .grid-2col > *, .charts-grid > * { min-width: 0; }
+  .grid-2col canvas, .charts-grid canvas { max-width: 100%; }
+  @media screen and (max-width: 600px) {
+    .grid-2col, .charts-grid { grid-template-columns: minmax(0, 1fr); }
+    .lu-card-title { overflow-wrap: anywhere; min-width: 0; }
+    .grid-2col input[type=range] { min-width: 0; }
+  }
+</style>
 </head>
 <body>
 

@@ -5,17 +5,22 @@
 import {
   newWork, newTask, example, check, variantB, findExample, format, points, total, LEVELS,
   studentHtml, teacherHtml, parseVariantLines, parseWorkLines, uid,
-} from './sor-model.js?v=1';
+} from './sor-model.js?v=3';
 
 const $ = (id) => document.getElementById(id);
 const KK = document.documentElement.lang === 'kk';
-const T = (ru) => (KK && window.UL_I18N && UL_I18N.t ? UL_I18N.t(ru) : ru);
+const T = (ru, kk) => KK && kk ? kk : (KK && window.UL_I18N && UL_I18N.t ? UL_I18N.t(ru) : ru);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const icon = (id) => (window.ULIcon ? window.ULIcon(id) : '');
 const KEY = 'ul_sor_works', CUR = 'ul_sor_current';
 
-function readAll() { try { const a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } }
-function writeAll(list) { try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 30))); return true; } catch { return false; } }
+function storedWorks() {
+  const list = JSON.parse(localStorage.getItem(KEY) || '[]');
+  if (!Array.isArray(list)) throw new Error('Invalid work list');
+  return list;
+}
+function readAll() { try { return storedWorks(); } catch { return []; } }
+function writeAll(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch { return false; } }
 function normalize(w) {
   const base = newWork();
   w = { ...base, ...w };
@@ -23,10 +28,19 @@ function normalize(w) {
   return w;
 }
 
-let work, view = 'A', saveTimer;
+let work, view = 'A', saveTimer, cleared = false;
+window.addEventListener('ul:clear-data', () => {
+  cleared = true;
+  clearTimeout(saveTimer);
+});
+window.addEventListener('pagehide', () => {
+  if (saveTimer && !cleared) save(true);
+});
 
 function init() {
-  const all = readAll(), cur = localStorage.getItem(CUR);
+  const all = readAll();
+  let cur;
+  try { cur = localStorage.getItem(CUR); } catch {}
   work = normalize(all.find((w) => w.id === cur) || all[0] || newWork());
   fillMeta();
   drawWorks();
@@ -34,18 +48,28 @@ function init() {
   bind();
   setupTabs();
   preview();
-  if (new URLSearchParams(location.search).get('example') && !work.tasks.some((t) => t.textA)) loadExample();
+  if (new URLSearchParams(location.search).get('example') && empty(work)) loadExample();
 }
 
 // ---------- saving ----------
 function save(now) {
+  if (cleared) return false;
+  if (!now) staleCheck();
   clearTimeout(saveTimer);
   const run = () => {
+    saveTimer = null;
     work.updated = Date.now();
-    const list = readAll().filter((w) => w.id !== work.id);
-    if (empty(work) && list.length === readAll().length) { $('sbSaved').textContent = ''; drawWorks(); return true; }   // an untouched new work is not stored
+    let stored;
+    try { stored = storedWorks(); }
+    catch {
+      $('sbSaved').className = 'sb-saved err';
+      $('sbSaved').textContent = T('Не удалось прочитать сохранённые работы. Скачайте копию в Word.', 'Сақталған жұмыстарды оқу мүмкін болмады. Көшірмесін Word пішімінде жүктеңіз.');
+      return false;
+    }
+    const list = stored.filter((w) => w.id !== work.id);
+    if (empty(work) && list.length === stored.length) { $('sbSaved').textContent = ''; drawWorks(); return true; }   // an untouched new work is not stored
     const ok = writeAll([work, ...list]);
-    try { localStorage.setItem(CUR, work.id); } catch {}
+    if (ok) { try { localStorage.setItem(CUR, work.id); } catch {} }
     const s = $('sbSaved');
     s.textContent = ok ? T('Сохранено на этом устройстве') : T('Не сохранилось: в браузере нет места. Скачайте Word, чтобы не потерять работу.');
     s.className = 'sb-saved ' + (ok ? 'ok' : 'err');
@@ -57,7 +81,21 @@ function save(now) {
   $('sbSaved').className = 'sb-saved';
   saveTimer = setTimeout(run, 500);
 }
-function empty(w) { return !w.subject.trim() && !w.section.trim() && !w.tasks.some((t) => t.textA.trim() || t.goal.trim() || t.criterion.trim()); }
+function blankTask(t) {
+  return ![t.textA, t.textB, t.answerA, t.answerB, t.goal, t.criterion].some((v) => v.trim()) &&
+    t.level === 'Применение' && t.descriptors.length === 1 &&
+    !t.descriptors[0].text.trim() && t.descriptors[0].points === 1;
+}
+function empty(w) {
+  return w.kind === 'СОР' && !w.grade.trim() && !w.subject.trim() && !w.section.trim() &&
+    w.minutes === 20 && w.tasks.length === 1 && blankTask(w.tasks[0]);
+}
+function persistBeforeLeaving() {
+  if (save(true)) return true;
+  $('sbSaved').scrollIntoView({ block: 'center' });
+  say($('sbSaved').textContent);
+  return false;
+}
 function title(w) { return [T(w.kind), w.subject, w.grade, w.section].filter(Boolean).join(' · ') || T('Новая работа'); }
 function drawWorks() {
   const sel = $('sbWorks'), list = readAll();
@@ -128,7 +166,7 @@ function draw(focus) {
 const before = {};
 function bind() {
   for (const [id, k] of [['sbKind', 'kind'], ['sbSubj', 'subject'], ['sbGrade', 'grade'], ['sbSection', 'section'], ['sbMin', 'minutes']]) {
-    $(id).addEventListener('input', () => { work[k] = k === 'minutes' ? Math.max(0, Math.min(240, +$(id).value || 0)) : $(id).value; if (k === 'kind') sectionLabel(); save(); preview(); });
+    $(id).addEventListener('input', () => { work[k] = k === 'minutes' ? Number($(id).value) : $(id).value; if (k === 'kind') sectionLabel(); save(); preview(); });
   }
   const rows = $('sbRows');
   rows.addEventListener('focusin', (e) => { const el = e.target; if (el.dataset.f === 'textA' || el.dataset.f === 'textB') before[el.dataset.i + el.dataset.f] = el.value; });
@@ -137,10 +175,10 @@ function bind() {
     if (!t) return;
     const f = el.dataset.f;
     if (f === 'd') t.descriptors[+el.dataset.j].text = el.value;
-    else if (f === 'p') { t.descriptors[+el.dataset.j].points = Math.max(0, Math.min(20, Math.round(+el.value || 0))); el.closest('tbody').querySelector('.sb-sum').textContent = points(t) + ' ' + T('балл.'); $('sbTotal').textContent = total(work); }
+    else if (f === 'p') { t.descriptors[+el.dataset.j].points = Number(el.value); el.closest('tbody').querySelector('.sb-sum').textContent = points(t) + ' ' + T('балл.'); $('sbTotal').textContent = total(work); }
     else t[f] = el.value;
     if (t.review[f === 'd' ? 'd' + el.dataset.j : f]) { delete t.review[f === 'd' ? 'd' + el.dataset.j : f]; el.closest('.sb-f').classList.remove('sb-review'); }
-    save(); preview(); staleCheck();
+    save(); preview();
   });
   rows.addEventListener('change', (e) => {
     const el = e.target, f = el.dataset.f;
@@ -201,23 +239,24 @@ function bind() {
     save(); draw(`[data-i="${work.tasks.length - 1}"][data-f=goal]`); preview();
   });
   $('sbNew').addEventListener('click', () => {
-    save(true);
+    if (!persistBeforeLeaving()) return;
     work = newWork(); fillMeta(); draw(); save(true); preview();
     $('sbSubj').focus();
     say(T('Начата новая работа. Предыдущая сохранена в списке «Мои работы».'));
   });
   $('sbExample').addEventListener('click', loadExample);
   $('sbDup').addEventListener('click', () => {
-    save(true);
+    if (!persistBeforeLeaving()) return;
     work = normalize({ ...JSON.parse(JSON.stringify(work)), id: uid() });
     work.section = (work.section ? work.section + ' ' : '') + T('(копия)');
-    fillMeta(); draw(); save(true); preview();
+    fillMeta(); draw(); preview();
+    if (!persistBeforeLeaving()) return;
     say(T('Создана копия работы. Исходная работа осталась в списке.'));
   });
   $('sbWorks').addEventListener('change', () => {
     const w = readAll().find((x) => x.id === $('sbWorks').value);
     if (!w) return;
-    save(true);
+    if (!persistBeforeLeaving()) return;
     work = normalize(w); fillMeta(); draw(); preview(); drawWorks();
     try { localStorage.setItem(CUR, work.id); } catch {}
     say(T('Открыта работа') + ': ' + title(work));
@@ -225,7 +264,12 @@ function bind() {
   $('sbDelWork').addEventListener('click', () => {
     window.ULConfirm({ title: T('Удалить работу?'), lead: title(work), confirm: T('Удалить с этого устройства'), note: T('Вернуть её будет нельзя') }).then((yes) => {
       if (!yes) return;
-      writeAll(readAll().filter((w) => w.id !== work.id));
+      try {
+        if (!writeAll(storedWorks().filter((w) => w.id !== work.id))) throw new Error('Storage unavailable');
+      } catch {
+        say(T('Не удалось удалить работу.', 'Жұмысты өшіру мүмкін болмады.'));
+        return;
+      }
       const rest = readAll();
       work = normalize(rest[0] || newWork());
       fillMeta(); draw(); save(true); preview();
@@ -236,7 +280,7 @@ function bind() {
   $('sbAiB').addEventListener('click', aiB);
   $('sbAiWork').addEventListener('click', aiWork);
   // errors turn the button red with their number, a clean work turns it green
-  $('sbCheck').addEventListener('click', (e) => window.ULStatus(e.currentTarget, { busy: T('Проверяем…'), done: T('Ошибок нет'), get fail() { return T('Найдено ошибок') + ': ' + lastProblems.errors; } }, () => runCheck(true).errors === 0));
+  $('sbCheck').addEventListener('click', (e) => window.ULStatus(e.currentTarget, { busy: T('Проверяем…'), get done() { return lastProblems.list.length ? T('Есть замечания', 'Ескертулер бар') : T('Ошибок нет'); }, get fail() { return T('Найдено ошибок') + ': ' + lastProblems.errors; } }, () => runCheck(true).errors === 0));
   $('sbIssues').addEventListener('click', (e) => {
     const a = e.target.closest('[data-go]');
     if (!a) return;
@@ -250,7 +294,12 @@ function bind() {
 // after an edit the red "errors found" on the button is no longer true: back to "Проверить работу"
 function staleCheck() {
   const b = $('sbCheck');
-  if (b.dataset.state !== 'fail') return;
+  if ($('sbIssues').querySelector('.sb-sum-line')) {
+    $('sbIssues').textContent = T('Работа изменена. Проверьте её ещё раз.', 'Жұмыс өзгерді. Оны қайта тексеріңіз.');
+    document.querySelectorAll('.sb-err-field').forEach((el) => el.classList.remove('sb-err-field'));
+  }
+  if (!['done', 'fail'].includes(b.dataset.state)) return;
+  clearTimeout(b._ulT);
   b.removeAttribute('data-state'); b.style.minWidth = '';
   const l = b.querySelector('.ui-lbl'); if (l && b.dataset.idle) l.textContent = b.dataset.idle;
 }
@@ -265,8 +314,8 @@ function redrawSuggest(i) {
   }
 }
 function loadExample() {
-  const go = () => { save(true); work = example(); fillMeta(); draw(); save(true); preview(); say(T('Открыт пример: математика, 5 класс, дроби. Нажмите «Создать вариант Б».')); };
-  if (work.tasks.some((t) => t.textA.trim())) {
+  const go = () => { if (!persistBeforeLeaving()) return; work = example(KK ? 'kk' : 'ru'); fillMeta(); draw(); preview(); if (!persistBeforeLeaving()) return; say(T('Открыт пример: математика, 5 класс, дроби. Нажмите «Создать вариант Б».')); };
+  if (work.tasks.some((t) => !blankTask(t))) {
     window.ULSheet.open(T('Открыть пример?'), T('Текущая работа сохранится в списке «Мои работы».'), [
       { icon: 'back', label: T('Отмена'), run: (s, d) => d.close() },
       { icon: 'student', label: T('Открыть пример'), run: (s, d) => { d.close(); go(); } },
@@ -385,12 +434,12 @@ async function aiWork(e) {
       const tasks = parseWorkLines(text);
       if (!tasks.length) { $('sbBMsg').textContent = T('ИИ ответил в неожиданном формате. Попробуйте ещё раз.'); return; }
       tasks.forEach((t) => { t.review = { answerA: 1 }; });
-      work.tasks = mode === 'add' ? work.tasks.filter((t) => t.textA.trim()).concat(tasks) : tasks;
+      work.tasks = mode === 'add' ? work.tasks.filter((t) => !blankTask(t)).concat(tasks) : tasks;
       save(true); draw(); preview(); runCheck(false);
       $('sbBMsg').textContent = T('ИИ составил заданий') + ': ' + tasks.length + '. ' + T('Это черновик: проверьте цели, ответы и баллы. Ответы ИИ отмечены жёлтым.');
     } catch (err) { $('sbBMsg').textContent = err.message; }
   };
-  if (work.tasks.some((t) => t.textA.trim())) {
+  if (work.tasks.some((t) => !blankTask(t))) {
     window.ULSheet.open(T('Заполнить задания с ИИ'), T('В работе уже есть задания.'), [
       { icon: 'plus', label: T('Добавить к моим заданиям'), run: (s, d) => { d.close(); go('add'); } },
       { icon: 'retry', label: T('Заменить все задания'), note: T('Текущие задания будут заменены'), run: (s, d) => { d.close(); go('replace'); } },
@@ -423,7 +472,7 @@ function fieldEl(task, f) {
   return tb.querySelector(`[data-f="${f}"]`);
 }
 function goTo(task, f) {
-  if (+task < 0) { const map = { subject: 'sbSubj', grade: 'sbGrade', section: 'sbSection', tasks: 'sbAdd' }; $(map[f] || 'sbSubj').focus(); return; }
+  if (+task < 0) { const map = { subject: 'sbSubj', grade: 'sbGrade', section: 'sbSection', minutes: 'sbMin', tasks: 'sbAdd' }; $(map[f] || 'sbSubj').focus(); return; }
   const el = fieldEl(+task, f);
   if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); }
 }
@@ -477,8 +526,17 @@ function printHtml(h) {
   setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 60000); }, 200);
 }
 function toCheck() {
+  if (!persistBeforeLeaving()) return;
+  if (work.tasks.some((t) => t.descriptors.some((d) => !Number.isInteger(+d.points) || d.points < 1 || d.points > 20))) {
+    runCheck(true);
+    return;
+  }
   const maxima = work.tasks.map(points);
   if (!work.tasks.length || maxima.some((m) => !m)) { say(T('У каждого задания должен быть балл больше нуля.')); runCheck(true); return; }
+  if (total(work) > 200) {
+    say(T('Для анализа допустимо до 200 баллов за работу.', 'Талдау үшін жұмысқа 200 балға дейін рұқсат етіледі.'));
+    return;
+  }
   if (maxima.length > 10) { say(T('В проверке по заданиям до 10 заданий. Объедините задания или проверяйте по общему баллу.')); return; }
   try {
     sessionStorage.setItem('ul_sorWork', JSON.stringify({ maxima, goals: work.tasks.map((t) => t.goal.slice(0, 80)), subject: work.subject, grade: work.grade, kind: work.kind, period: work.section }));

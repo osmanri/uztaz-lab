@@ -1,5 +1,5 @@
-import { gradeStats } from './score-model.js?v=2';
-import { grid, tr } from './score-grid.js?v=4';
+import { gradeStats } from './score-model.js?v=3';
+import { grid, tr } from './score-grid.js?v=6';
 /* Whole-school SOR/SOCh report: the table is parsed and counted in the browser, names never leave it.
    Only the summary numbers (no names) go to the server for the pedagogical council text. */
 (function () {

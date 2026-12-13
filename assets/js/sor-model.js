@@ -4,7 +4,7 @@
 // ---------- exact numbers: {n, d} with d > 0, reduced ----------
 const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
 export function frac(n, d = 1) {
-  if (!d || !Number.isFinite(n) || !Number.isFinite(d)) return null;
+  if (!d || !Number.isSafeInteger(n) || !Number.isSafeInteger(d)) return null;
   if (d < 0) { n = -n; d = -d; }
   const g = gcd(n, d);
   return { n: n / g, d: d / g };
@@ -46,7 +46,7 @@ export function evaluate(text) {
   function primary() {
     const x = t[p];
     if (x === '(') { p++; const v = expr(0); if (t[p] !== ')') throw 0; p++; return v; }
-    if (x === '-' || x === '−') { p++; const v = primary(); return v && frac(-v.n, v.d); }
+    if (x === '-' || x === '−') { p++; const v = expr(OPS['^']); return v && frac(-v.n, v.d); }
     if (x && /^\d/.test(x)) { p++; return decimal(x); }
     throw 0;
   }
@@ -73,31 +73,52 @@ export function evaluate(text) {
     return p === t.length && ok(v) ? v : null;
   } catch { return null; }
 }
-// Every pure arithmetic example inside a task text, in reading order. A span may start after a space, so in
-// "Задание 1: 2/9 + 5/9" both "1: 2/9 + 5/9" and "2/9 + 5/9" are candidates.
+// Task numbering is metadata. Never use the proposed answer to choose a subexpression.
 export function candidates(text) {
-  const out = [], re = /[\d(][\d\s.,+\-−×·*÷:/^()]*[\d)]/g;
-  let m;
-  while ((m = re.exec(String(text)))) {
-    const raw = m[0], starts = [0];
-    for (let i = 1; i < raw.length; i++) if (/\s/.test(raw[i - 1]) && /[\d(]/.test(raw[i])) starts.push(i);
-    for (const st of starts) {
-      const s = raw.slice(st).trim();
-      if (!/[+\-−×·*÷:/^]/.test(s) || /^\d+\s*\/\s*\d+$/.test(s)) continue;   // needs an operation; one fraction is a number
-      const v = evaluate(s);
-      if (v) out.push({ text: s, value: v });
-    }
+  const source = String(text).replace(/^\s*(?:(?:задание|пример|есеп|тапсырма|№)\s*\d+\s*[:.)]|\d+[.)](?=\s))\s*/iu, '');
+  const out = [];
+  const spans = /(?:[-−]\s*)?[\d(][\d\s.,+\-−×·*÷:/^()]*[\d)]/g;
+  for (const m of source.matchAll(spans)) {
+    const s = m[0].trim();
+    const before = source.slice(0, m.index).trimEnd();
+    const after = source.slice(m.index + m[0].length).trimStart();
+    // A fragment of an equation or an expression containing variables is not a whole task.
+    if (/[=+×·*÷/^]$/.test(before) || /^[+\-−×·*÷:/^]/.test(after) || /^=\s*[\p{L}\d]/u.test(after)) continue;
+    if (/^[-−]/.test(s) && /[\p{L}\d)]$/u.test(before) && !/(?:вычислите|найдите|есептеңіз|табыңыз)$/iu.test(before)) continue;
+    const unsigned = s.replace(/^[-−]\s*/, '');
+    if (!/[+\-−×·*÷:/^]/.test(unsigned) || /^\d+\s*\/\s*\d+$/.test(unsigned)) continue;
+    const value = evaluate(s);
+    if (value) out.push({ text: s, value });
   }
   return out;
 }
-// The example the answer belongs to; without an answer, the longest one.
 export function findExample(text, answer) {
   const c = candidates(text);
-  if (!c.length) return null;
+  if (c.length !== 1) return null;
   const a = answer != null ? parseAnswer(answer) : null;
-  let i = a ? c.findIndex((x) => same(x.value, a)) : -1;
-  if (i < 0) i = c.reduce((best, x, k) => (x.text.length > c[best].text.length ? k : best), 0);
-  return { ...c[i], index: i, matches: !!a && same(c[i].value, a) };
+  return { ...c[0], index: 0, matches: !!a && same(c[0].value, a) };
+}
+
+// A short key such as "4" may also occur in the operands. Require a label for short keys.
+function maskLabeledKey(text, answer) {
+  const key = answer.trim();
+  if (!key) return text;
+  let out = '', from = 0;
+  const markers = /(?:^|[^\p{L}])(?:ответ|жауап(?:ы)?)(?:\s*[:=–—-]\s*|\s+)/giu;
+  for (const m of text.matchAll(markers)) {
+    const tail = text.slice(m.index + m[0].length);
+    if (tail.startsWith(key) && !/^[\p{L}\d]/u.test(tail.slice(key.length))) {
+      const start = m.index + m[0].length;
+      out += text.slice(from, start) + '________';
+      from = start + key.length;
+    }
+  }
+  return out + text.slice(from);
+}
+function answerInTask(text, answer, ex) {
+  const key = answer.trim();
+  if (maskLabeledKey(text, key) !== text) return true;
+  return key.length >= 3 && text.includes(key) && !(ex && ex.text.includes(key));
 }
 // Reads a teacher's answer: "3/4", "0,75", "1 1/2", "-2", "12 см" (the unit is ignored)
 export function parseAnswer(text) {
@@ -216,7 +237,7 @@ export const points = (t) => t.descriptors.reduce((s, d) => s + (Number(d.points
 export const total = (w) => w.tasks.reduce((s, t) => s + points(t), 0);
 
 // A full example: mathematics, grade 5, fractions. Every answer can be checked by the computer.
-export function example() {
+export function example(lang = "ru") {
   const w = newWork();
   Object.assign(w, { kind: 'СОР', subject: 'Математика', grade: '5', section: 'Обыкновенные дроби', minutes: 20 });
   w.tasks = [
@@ -230,6 +251,25 @@ export function example() {
       textA: 'Утром Айдар прочитал 2/7 книги, а вечером ещё 3/14 книги. Какую часть книги он прочитал за день? (2/7 + 3/14)', answerA: '1/2',
       descriptors: [{ text: 'составляет выражение', points: 1 }, { text: 'приводит к общему знаменателю', points: 1 }, { text: 'получает и сокращает ответ', points: 1 }] },
   ].map((t) => ({ ...newTask(), ...t }));
+  if (lang === 'kk') {
+    w.section = 'Жай бөлшектер';
+    const content = [
+      ['5.1.2.13 Бөлімдері бірдей бөлшектерді қосу және азайту', 'Бөлімдері бірдей бөлшектерді қосады',
+        'Есептеңіз: 2/9 + 5/9', ['алымдарын қосып, бөлімін өзгеріссіз қалдырады']],
+      ['5.1.2.14 Бөлімдері әртүрлі бөлшектерді қосу', 'Бөлшектерді ортақ бөлімге келтіріп қосады',
+        'Есептеңіз: 1/4 + 1/6', ['ортақ бөлімді табады', 'бөлшектерді қосып, жауабын жазады']],
+      ['5.1.2.14 Бөлімдері әртүрлі бөлшектерді азайту', 'Бөлімдері әртүрлі бөлшектерді азайтады',
+        'Есептеңіз: 5/6 - 1/4', ['ортақ бөлімге келтіреді', 'азайтып, жауабын жазады']],
+      ['5.1.2.16 Бөлшектерді қосуға берілген есептерді шығару', 'Бөлшектерді қосуға берілген мәтінді есепті шығарады',
+        'Айдар таңертең кітаптың 2/7 бөлігін, кешке тағы 3/14 бөлігін оқыды. Ол бір күнде кітаптың қандай бөлігін оқыды? (2/7 + 3/14)',
+        ['өрнек құрастырады', 'ортақ бөлімге келтіреді', 'жауабын тауып, бөлшекті қысқартады']]
+    ];
+    w.tasks.forEach((task, i) => {
+      const [goal, criterion, textA, descriptions] = content[i];
+      Object.assign(task, {goal, criterion, textA});
+      task.descriptors.forEach((d, j) => { d.text = descriptions[j]; });
+    });
+  }
   return w;
 }
 
@@ -241,6 +281,9 @@ export function check(w, T = (ru) => ru) {
   if (!w.subject.trim()) put('error', -1, 'subject', T('Укажите предмет.'));
   if (!w.grade.trim()) put('error', -1, 'grade', T('Укажите класс.'));
   if (!w.section.trim()) put('warn', -1, 'section', w.kind === 'СОЧ' ? T('Укажите четверть.') : T('Укажите раздел.'));
+  if (w.minutes && (!Number.isInteger(w.minutes) || w.minutes < 5 || w.minutes > 240 || w.minutes % 5)) {
+    put('error', -1, 'minutes', T('Укажите от 5 до 240 минут с шагом 5.', '5 пен 240 аралығында 5-ке еселі минут санын енгізіңіз.'));
+  }
   if (!w.tasks.length) put('error', -1, 'tasks', T('Добавьте хотя бы одно задание.'));
   w.tasks.forEach((t, i) => {
     const n = T('Задание') + ' ' + (i + 1) + ': ';
@@ -254,15 +297,17 @@ export function check(w, T = (ru) => ru) {
     if (!t.descriptors.length) put('error', i, 'descriptors', n + T('нет дескрипторов.'));
     t.descriptors.forEach((d, j) => {
       if (!String(d.text).trim()) put('error', i, 'd' + j, n + T('у дескриптора') + ' ' + (j + 1) + ' ' + T('нет текста.'));
-      if (!(Number(d.points) > 0) || !Number.isInteger(Number(d.points))) put('error', i, 'p' + j, n + T('у дескриптора') + ' ' + (j + 1) + ' ' + T('балл должен быть целым числом больше нуля.'));
+      if (Number(d.points) > 20) put('error', i, 'p' + j, n + T('За один дескриптор можно поставить до 20 баллов.', 'Бір дескрипторға 20 балға дейін қоюға болады.'));
+      else if (!(Number(d.points) > 0) || !Number.isInteger(Number(d.points))) put('error', i, 'p' + j, n + T('у дескриптора') + ' ' + (j + 1) + ' ' + T('балл должен быть целым числом больше нуля.'));
     });
     for (const v of ['A', 'B']) {
       const text = t['text' + v], ans = t['answer' + v];
       if (!text.trim() || !ans.trim()) continue;
       const ex = findExample(text, ans), val = parseAnswer(ans);
+      if (!ex || !val) put('warn', i, 'answer' + v, n + T('Проверьте ответ вручную', 'Жауапты қолмен тексеріңіз') + ' (' + (v === 'A' ? 'А' : 'Б') + ').');
       if (ex && val && !ex.matches) put('error', i, 'answer' + v, n + T('ответ') + ' ' + (v === 'A' ? 'А' : 'Б') + ' «' + ans + '» ' + T('не совпадает с вычислением') + ' ' + ex.text + ' = ' + format(ex.value, ans) + '.');
       // the answer written inside the task itself would reach the student
-      if (ans.trim().length >= 3 && text.includes(ans.trim()) && !(ex && ex.text.includes(ans.trim()))) put('error', i, 'text' + v, n + T('ответ виден в тексте задания для ученика.'));
+      if (answerInTask(text, ans, ex)) put('error', i, 'text' + v, n + T('уберите ответ из условия задания.', 'тапсырма мәтінінен жауапты алып тастаңыз.'));
     }
     if (t.review && Object.keys(t.review).length) put('warn', i, Object.keys(t.review)[0], n + T('задание изменено, проверьте отмеченные поля.'));
   });
@@ -285,7 +330,7 @@ export function studentHtml(w, v, T = (ru) => ru) {
   return `<h1>${esc(h.what)}</h1><p><b>${esc(h.line)}</b> · ${T('Вариант')} ${V}${w.minutes ? ' · ' + T('Время') + ': ' + esc(w.minutes) + ' ' + T('мин') : ''}</p>
 <p>${T('Фамилия, имя')}: ______________________________ ${T('Дата')}: ____________</p>
 <table><colgroup><col data-w="8"><col data-w="78"><col data-w="14"></colgroup><thead><tr><th>№</th><th>${T('Задание')}</th><th>${T('Балл')}</th></tr></thead><tbody>
-${w.tasks.map((t, i) => `<tr><td>${i + 1}</td><td>${nl(v === 'B' ? t.textB : t.textA)}<br><br>${T('Ответ')}: ________________________________</td><td>${points(t)}</td></tr>`).join('\n')}
+${w.tasks.map((t, i) => `<tr><td>${i + 1}</td><td>${nl(maskLabeledKey(t['text' + v], t['answer' + v]))}<br><br>${T('Ответ')}: ________________________________</td><td>${points(t)}</td></tr>`).join('\n')}
 </tbody></table><p><b>${T('Всего баллов')}: ${total(w)}</b></p>`;
 }
 // The teacher's copy: the scheme of points with goals, levels, criteria and descriptors, and the keys of both variants.

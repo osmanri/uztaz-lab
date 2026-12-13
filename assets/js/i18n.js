@@ -6,7 +6,7 @@
   var KEY = 'ul_lang';
   var qs = /[?&]lang=(kk|ru)\b/.exec(location.search);
   if (qs) { try { localStorage.setItem(KEY, qs[1]); } catch (e) {} }
-  var lang = 'ru';
+  var lang = qs ? qs[1] : 'ru';
   try { lang = localStorage.getItem(KEY) === 'kk' ? 'kk' : 'ru'; } catch (e) {}
 
   var INLINE = /^(A|B|STRONG|I|EM|SPAN|BR|SMALL|U|MARK|SUP|SUB|S|ABBR|TIME|IMG|LABEL)$/;
@@ -112,10 +112,66 @@
     });
   };
 
+  // A one-use snapshot for this tab only. Never copy Pro codes, passwords or files.
+  const draftKey = 'ul_switch_draft';
+  const pageId = location.pathname + location.hash;
+  const fields = () => Array.from(document.querySelectorAll(
+    '.ajax-lead-form [name], #aiForm [name], #qzTitle, #qzSubj, #qzTopic, #qzGrade, #qzN, #schN, #catalogSearchInput, #game #questions, #memory #note, #bundle #wishes'
+  )).filter(el => !['hidden','password','file','submit'].includes(el.type) &&
+    !['lang','code','hp_field','website_hp'].includes(el.name) && el.matches('input,textarea,select'));
+  let saved = {};
+  try {
+    const raw = sessionStorage.getItem(draftKey);
+    if (raw) {
+      sessionStorage.removeItem(draftKey);
+      const d = JSON.parse(raw);
+      if (d.page === pageId && d.lang === lang && d.until > Date.now()) saved = d;
+    }
+  } catch {}
+  api.restoring = !!saved.fields;
+  const collectors = new Map();
+  api.draft = function (name, collect) {
+    collectors.set(name, collect);
+    const value = saved[name];
+    delete saved[name];
+    return value;
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!saved.fields) return;
+    for (const el of fields()) {
+      const item = saved.fields[el.name || el.id];
+      if (!item) continue;
+      if (el.tagName === 'SELECT') el.selectedIndex = item.index;
+      else el.value = item.value;
+      el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', {bubbles:true}));
+    }
+    // Deferred modules consume their snapshots independently of form restoration.
+    delete saved.fields;
+  });
   api.set = function (l) {
-    try { localStorage.setItem(KEY, l); } catch (e) {}
-    var u = location.href.replace(/([?&])lang=(kk|ru)&?/, '$1').replace(/[?&]$/, '');
-    location.href = u;
+    if (l === lang) return;
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => api.set(l), {once:true});
+      return;
+    }
+    const url = new URL(location.href);
+    const d = {page:pageId, lang:l, until:Date.now()+60000, fields:{}};
+    try {
+      for (const el of fields()) {
+        d.fields[el.name || el.id] = el.tagName === 'SELECT' ? {index:el.selectedIndex} : {value:el.value};
+      }
+      collectors.forEach((fn, name) => { d[name] = fn(); });
+      if (collectors.size || Object.keys(d.fields).length) sessionStorage.setItem(draftKey, JSON.stringify(d));
+    } catch {
+      alert(lang === 'kk' ? 'Жоба сақталмады. Деректерді жоғалтпау үшін тіл өзгермеді.' :
+        'Не удалось сохранить черновик. Язык не изменён, чтобы сохранить введённые данные.');
+      return;
+    }
+    try { localStorage.setItem(KEY, l); url.searchParams.delete('lang'); }
+    catch { url.searchParams.set('lang', l); }
+    // Assigning an identical hash URL only scrolls to the anchor.
+    history.replaceState(history.state, '', url);
+    location.reload();
   };
 
   // Переключатель в шапке и в мобильном меню
@@ -132,7 +188,7 @@
     };
     var ha = document.querySelector('.header-actions');
     if (ha) ha.insertBefore(mk('lang-switch-top'), ha.firstChild);
-    else if (IS_APP) {
+    else if (IS_APP && !document.querySelector('[data-site-languages]')) {
       var ab = mk('lang-switch-app');
       ab.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:99999;height:32px;min-width:46px;padding:0 10px;font:700 12px/1 system-ui,sans-serif;letter-spacing:.04em;border:1.5px solid #1f5c4d;border-radius:8px;background:#fffdf6;color:#1f5c4d;cursor:pointer;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)';
       document.body.appendChild(ab);

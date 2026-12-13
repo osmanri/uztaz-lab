@@ -43,7 +43,7 @@ export function gradeStats(g, n) {
   };
 }
 
-export function summarize(rows, maxima) {
+export function summarize(rows, maxima, byTask = maxima.length > 1) {
   const present = rows.filter(r => !r.absent);
   const n = present.length;
   if (!n) return null;
@@ -53,7 +53,7 @@ export function summarize(rows, maxima) {
     ...gradeStats(g, n), absent: rows.length - n,
     lv: { high: g[5], mid: g[3] + g[4], low: g[2] },
     avgP: maxima.length ? Math.round(present.reduce((sum, r) => sum + r.percent, 0) * 10 / n) / 10 : null,
-    tasks: maxima.length > 1 ? maxima.map((max, i) => ({
+    tasks: byTask ? maxima.map((max, i) => ({
       max, percent: Math.round(present.reduce((sum, r) => sum + r.values[i], 0) * 1000 / (n * max)) / 10,
       zero: present.filter(r => r.values[i] === 0).length
     })) : []

@@ -185,4 +185,15 @@ export function scanner() {
     key = /^[A-D]{1,10}$/.test(input) ? input : '';
     $('key').setAttribute('aria-invalid', String(!key && !!input));
   };
+  // Only the confirmed scores cross the language switch. Photos stay in memory.
+  const saved = window.UL_I18N?.draft?.('scan', () => ({ key: $('key').value, rows }));
+  if (saved) {
+    $('key').value = saved.key;
+    $('key').oninput();
+    if (key && Array.isArray(saved.rows) && saved.rows.length <= 200 &&
+        saved.rows.every(row => Array.isArray(row) && row.length === key.length && row.every(n => n === 0 || n === 1))) {
+      rows = saved.rows;
+      batch();
+    }
+  }
 }

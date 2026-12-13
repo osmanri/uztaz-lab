@@ -199,7 +199,7 @@ dialog.profile::backdrop { background: rgba(10, 25, 20, .45); }
 @media (prefers-reduced-motion: reduce){.pl-go{transition:none}}
 /* Materials with answers (/my, /ai): the student view hides the key, the key view shows only the key */
 .ul-keybar{margin:6px 0 12px}
-.ul-keybar .view-note{margin:6px 0 0}
+.ul-keybar .view-note{margin:6px 0 0;background:#fffdf6;color:#24483e;border-radius:8px;padding:8px 12px}
 .ul-view-student>[data-part=key]{display:none!important}
 .ul-view-key>:not([data-part=key]){display:none!important}
 /* Touch targets found by the button audit: at least 44 px where a finger presses, at least 24 px for links in lines of text */

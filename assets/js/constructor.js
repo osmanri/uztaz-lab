@@ -6,6 +6,19 @@
   var codeEl = document.getElementById('qzCode');
   var errEl = document.getElementById('qzErr');
   var proOk = false;
+  var nextId = 0;
+  function invalidate() {
+    var result = document.getElementById('qzResult');
+    if (result.hidden) return;
+    result.hidden = true;
+    document.getElementById('qzLink').value = '';
+    ['qzWa', 'qzTg', 'qzOpen'].forEach(function (id) {
+      document.getElementById(id).removeAttribute('href');
+    });
+  }
+  list.addEventListener('input', invalidate);
+  document.getElementById('qzTitle').addEventListener('input', invalidate);
+  codeEl.addEventListener('input', invalidate);
   try { codeEl.value = localStorage.getItem('ai_code') || ''; } catch (e) {}
 
   function limit() { return proOk ? PRO_MAX : FREE_MAX; }
@@ -36,10 +49,11 @@
     return added.length;
   }
 
-  function addQ(q) {
-    if (count() >= limit()) { showErr('Достигнут лимит вопросов: ' + limit() + (proOk ? '' : '. Введите код Pro, чтобы добавить больше.')); return; }
+  function addQ(q, restoring) {
+    if (restoring !== true && count() >= limit()) { showErr('Достигнут лимит вопросов: ' + limit() + (proOk ? '' : '. Введите код Pro, чтобы добавить больше.')); return; }
     showErr('');
-    var n = count() + 1;
+    invalidate();
+    var n = count() + 1, group = ++nextId;
     var d = document.createElement('div');
     d.className = 'qz-q';
     var o = (q && q.o) || ['', '', '', ''];
@@ -47,12 +61,12 @@
     var h = '<div class="qz-qh"><b>Вопрос ' + n + '</b><button type="button" class="qz-del" aria-label="Удалить вопрос">Удалить</button></div>' +
       '<input class="qz-qt" maxlength="200" placeholder="Текст вопроса" value="">';
     for (var i = 0; i < 4; i++) {
-      h += '<label class="qz-opt"><input type="radio" name="c' + Date.now() + n + '" value="' + i + '"' + (i === c ? ' checked' : '') + '><input class="qz-ot" maxlength="120" placeholder="' + (i === 0 ? 'Верный ответ' : 'Вариант ' + (i + 1)) + '"></label>';
+      h += '<label class="qz-opt"><input type="radio" name="c' + group + '" value="' + i + '"' + (i === c ? ' checked' : '') + '><input class="qz-ot" maxlength="120" placeholder="' + (i === 0 ? 'Верный ответ' : 'Вариант ' + (i + 1)) + '"></label>';
     }
     d.innerHTML = h;
     d.querySelector('.qz-qt').value = (q && q.q) || '';
     d.querySelectorAll('.qz-ot').forEach(function (el, i) { el.value = o[i] || ''; });
-    d.querySelector('.qz-del').addEventListener('click', function () { d.remove(); renumber(); });
+    d.querySelector('.qz-del').addEventListener('click', function () { invalidate(); d.remove(); renumber(); });
     list.appendChild(d);
     updCount();
   }
@@ -70,9 +84,9 @@
       var c = cEl ? +cEl.value : 0;
       if (q && opts[c] && opts.filter(Boolean).length >= 2) {
         // drop empty options but keep the index of the right answer
-        var right = opts[c];
+        var right = opts.slice(0, c).filter(Boolean).length;
         var clean = opts.filter(Boolean);
-        qs.push({ q: q, o: clean, c: clean.indexOf(right) });
+        qs.push({ q: q, o: clean, c: right });
       }
     });
     return qs;
@@ -98,17 +112,30 @@
 
   document.getElementById('qzMake').addEventListener('click', function () {
     dropBlanks();
-    var bad = [];
+    var bad = [], duplicates = [];
     list.querySelectorAll('.qz-q').forEach(function (d, i) {
       var q = d.querySelector('.qz-qt').value.trim();
       var opts = [].map.call(d.querySelectorAll('.qz-ot'), function (x) { return x.value.trim(); });
       var cEl = d.querySelector('input[type=radio]:checked');
+      var labels = opts.filter(Boolean).map(function (x) { return x.normalize('NFC').replace(/\s+/g, ' '); });
+      if (new Set(labels).size !== labels.length) duplicates.push(i + 1);
       if (!q || !opts[cEl ? +cEl.value : 0] || opts.filter(Boolean).length < 2) bad.push(i + 1);
     });
+    if (duplicates.length) {
+      invalidate();
+      showErr(L('Одинаковые варианты ответа в вопросах № ' + duplicates.join(', ') + '. Измените или удалите повторы.',
+        'Жауап нұсқалары қайталанған сұрақтар № ' + duplicates.join(', ') + '. Қайталанған нұсқаларды өзгертіңіз немесе өшіріңіз.'));
+      return;
+    }
     if (bad.length) {
       showErr(L('Не заполнены вопросы № ' + bad.join(', ') + ': нужен текст вопроса, отмеченный верный ответ и ещё хотя бы один вариант. Заполните или удалите их, ссылка пока не создана.',
         bad.join(', ') + ' сұрақтар толық емес: сұрақ мәтіні, белгіленген дұрыс жауап және тағы бір нұсқа керек. Сілтеме әлі жасалған жоқ.'));
       document.getElementById('qzResult').hidden = true;
+      return;
+    }
+    if (count() > limit()) {
+      showErr(L('Черновик восстановлен. Для создания ссылки подтвердите Pro или сократите число вопросов.',
+        'Жоба қалпына келтірілді. Сілтеме жасау үшін Pro кодын растаңыз немесе сұрақ санын азайтыңыз.'));
       return;
     }
     var qs = collect();
@@ -173,6 +200,12 @@
   };
   let imported=null;
   try { imported=JSON.parse(sessionStorage.getItem('ul_gameToQuiz')); sessionStorage.removeItem('ul_gameToQuiz'); } catch {}
+  const saved = window.UL_I18N?.draft?.('quiz', () => Array.from(list.querySelectorAll('.qz-q'), d => ({
+    q:d.querySelector('.qz-qt').value,
+    o:Array.from(d.querySelectorAll('.qz-ot'), el => el.value),
+    c:Number(d.querySelector('input[type=radio]:checked')?.value || 0)
+  })));
+  if (!imported && Array.isArray(saved)) saved.slice(0, PRO_MAX).forEach(q => addQ(q, true));
   if(!count())addQ();
   checkCode().then(()=>{
     if(!imported?.qs?.length)return;
