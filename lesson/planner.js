@@ -47,8 +47,8 @@ const hint = t(
   'Сабақ алдында тапсырмалар мен жауаптарды тексеріңіз.',
 );
 const sendHint = t(
-  'По кнопке «ИИ» поля формы и выбранная заметка отправляются ИИ. Не указывайте личные данные.',
-  '«ЖИ» батырмасы арқылы форма мен таңдалған жазба ЖИ-ге жіберіледі. Жеке дерек енгізбеңіз.',
+  'Кнопки со звёздочкой отправляют поля формы и выбранную заметку ИИ. Не указывайте личные данные.',
+  'Жұлдызшасы бар батырмалар форма мен таңдалған жазбаны ЖИ-ге жібереді. Жеке дерек енгізбеңіз.',
 );
 const result = (k) => `<p role="alert"></p><div id="result-${k}"></div>`;
 const start = localDate(new Date(), (8 - new Date().getDay()) % 7 || 7);
@@ -215,11 +215,22 @@ export function planner(transfer) {
         refresh();
         go(panels[r.task]);
         show(r);
-      } else if (
-        b.dataset.delete &&
-        confirm(t('Удалить запись из истории?', 'Жазбаны тарихтан жою керек пе?'))
-      ) {
+      } else if (b.dataset.delete) {
         const r = history[b.dataset.delete];
+        window
+          .ULConfirm({
+            title: t('Удалить запись?', 'Жазбаны жою керек пе?'),
+            lead: title(r) + ' · ' + names[r.task],
+            confirm: t('Удалить из истории', 'Тарихтан жою'),
+            note: t('Вернуть запись будет нельзя', 'Жазбаны қайтару мүмкін емес'),
+          })
+          .then((yes) => {
+            if (yes) drop(r);
+          });
+      }
+    };
+    function drop(r) {
+      {
         if (
           write(
             'planner',
@@ -236,38 +247,68 @@ export function planner(transfer) {
   $('search').oninput = drawHistory;
   function show(r) {
     const out = $('result-' + r.task);
+    const hasKey = groups[r.task].includes('key');
+    // Student version by default: no answers on screen, in print or in the Word file
+    let view = hasKey ? 'student' : 'all';
+    const icon = (id) => (window.ULIcon ? window.ULIcon(id) : '');
+    const partsFor = () => groups[r.task].filter((k) => (view === 'student' ? k !== 'key' : view === 'key' ? k === 'key' : true));
+    const textFor = () => ['## ' + title(r) + (view === 'key' ? ' · ' + t('Ответы учителю', 'Мұғалімге жауаптар') : ''), ...partsFor().map((k) => '## ' + label(r, k) + '\n' + r.parts[k])].join('\n\n');
     out.dataset.id = r.id;
     out.dataset.ctx = [r.grade, r.subject, r.topic].map((v) => norm(v || '')).join('|');
     out.innerHTML = `<p class="stale" role="status" hidden>${t(
-      'Этот материал подготовлен для данных из заголовка ниже. Поля сверху изменились: чтобы получить материал для новых данных, нажмите кнопку ИИ ещё раз. Этот материал сохранён в истории.',
-      'Бұл материал төмендегі тақырыптағы деректерге дайындалған. Жоғарыдағы өрістер өзгерді: жаңа деректерге материал алу үшін ЖИ батырмасын қайта басыңыз. Бұл материал тарихта сақталған.',
+      'Этот материал подготовлен для данных из заголовка ниже. Поля сверху изменились: чтобы получить материал для новых данных, нажмите кнопку со звёздочкой ещё раз. Этот материал сохранён в истории.',
+      'Бұл материал төмендегі тақырыптағы деректерге дайындалған. Жоғарыдағы өрістер өзгерді: жаңа деректерге материал алу үшін жұлдызшасы бар батырманы қайта басыңыз. Бұл материал тарихта сақталған.',
     )}</p><div class="result"><small>${esc(r.date)} · ${names[r.task]}</small><h2>${esc(title(r))}</h2>
     ${r.task === 'bridge' ? `<details><summary>${t('Заметка', 'Жазба')}</summary>${esc(r.note)}</details>` : ''}
     <p>${hint}</p><div class="actions">${btn('word-' + r.task, 'Word')}${btn('save-' + r.task, t('В мои материалы', 'Материалдарыма қосу'))}
-    ${r.task === 'bridge' ? btn('use-in-plan', t('Учесть в комплекте', 'Жинақта ескеру')) : ''}
+    ${r.task === 'bridge' ? btn('use-in-plan', t('К комплекту урока', 'Сабақ жинағына өту'), 'ui-next') : ''}
     ${r.task === 'bridge' ? btn('reuse', t('Взять заметку за основу', 'Жазбаны негізге алу')) : ''}
     ${r.task === 'week' ? btn('shift', t('Сдвинуть на день', 'Бір күнге жылжыту')) : ''}</div>
+    ${hasKey ? `<div role="tablist" class="view-tabs" aria-label="${t('Чья версия', 'Кімге арналған нұсқа')}">
+      <button type="button" role="tab" aria-selected="true" data-view="student">${icon('student')}<span>${t('Лист ученика', 'Оқушы парағы')}</span></button>
+      <button type="button" role="tab" aria-selected="false" data-view="key" data-key>${icon('key')}<span>${t('Ответы учителю', 'Мұғалімге жауаптар')}</span></button></div>
+      <p class="view-note" role="status"></p>` : ''}
     ${groups[r.task]
       .map(
-        (k) => `<div class="part">
+        (k) => `<div class="part" data-part="${k}">
       <div class="row"><h3>${esc(label(r, k))}</h3><div class="actions">
-      ${k === 'quiz' ? btn('runquiz', t('В игры', 'Ойындарға')) : k === 'key' || k.startsWith('day') ? '' : btn('show-' + k, t('На экран', 'Экранға'), 'small')}
-      ${k.startsWith('day') ? btn('make-' + k, t('Собрать урок', 'Сабақ жасау')) : ''}
+      ${k === 'quiz' ? btn('runquiz', t('Открыть в играх', 'Ойындарда ашу'), 'ui-next') : k === 'key' || k.startsWith('day') ? '' : btn('show-' + k, t('На экран', 'Экранға'), 'small')}
+      ${k.startsWith('day') ? btn('make-' + k, t('Собрать урок', 'Сабақ жасау'), 'ui-next') : ''}
       ${btn('edit-' + k, t('Изменить', 'Өзгерту'), 'small')}
       ${btn('print-' + k, t('Печать', 'Басып шығару'), 'small')}</div></div>
       <div class="content">${render(r.parts[k])}</div></div>`,
       )
       .join('')}</div>`;
     const find = (id) => out.querySelector('#' + id);
-    find('word-' + r.task).onclick = () => wordDownload(title(r), render(asText(r)));
-    find('save-' + r.task).onclick = () => {
-      const id = ULLib.save({ ...r, task: 'other', topic: names[r.task] + ' · ' + r.topic, text: asText(r) });
-      notify(
-        ULLib.get(id)
-          ? t('Сохранено в «Мои материалы»', '«Материалдарыма» сақталды')
-          : t('Нет места', 'Орын жоқ'),
+    find('word-' + r.task).onclick = () =>
+      wordDownload(title(r) + (view === 'key' ? ' ' + t('ответы', 'жауаптар') : ''), render(textFor()));
+    if (hasKey) {
+      const res = out.querySelector('.result'),
+        note = out.querySelector('.view-note');
+      const notes = {
+        student: t('Без ответов. Так получат дети: на экране, в печати и в файле Word.', 'Жауапсыз. Балалар осылай алады: экранда, баспада және Word файлында.'),
+        key: t('Только для вас. Ответы не выводятся на экран класса.', 'Тек сізге. Жауаптар сынып экранына шықпайды.'),
+      };
+      res.classList.add('lesson-view-student');
+      note.textContent = notes.student;
+      window.ULTabs(out.querySelector('.view-tabs'), (tab) => {
+        view = tab.dataset.view;
+        res.classList.toggle('lesson-view-student', view === 'student');
+        res.classList.toggle('lesson-view-key', view === 'key');
+        note.textContent = notes[view];
+      });
+    }
+    find('save-' + r.task).onclick = (e) =>
+      window.ULStatus(
+        e.currentTarget,
+        {
+          busy: t('Сохраняем…', 'Сақталуда…'),
+          done: t('Сохранено', 'Сақталды'),
+          fail: t('Нет места. Повторить', 'Орын жоқ. Қайталау'),
+          onFail: () => notify(t('Не удалось сохранить: в браузере нет места. Удалите старые материалы и повторите.', 'Сақталмады: браузерде орын жоқ. Ескі материалдарды өшіріп, қайталаңыз.')),
+        },
+        () => !!ULLib.get(ULLib.save({ ...r, task: 'other', topic: names[r.task] + ' · ' + r.topic, text: asText(r) })),
       );
-    };
     if (r.task === 'bridge')
       find('use-in-plan').onclick = () => {
         const parallel = r.parallel && norm(value('grade')) === norm(r.parallel);
@@ -297,19 +338,35 @@ export function planner(transfer) {
     for (const k of groups[r.task]) {
       const part = find('edit-' + k).closest('.part'),
         content = part.querySelector('.content');
+      // Edit -> "Сохранить изменения" (check in a circle) -> "Сохранено" only after the write succeeded.
+      // Only the label node and the icon change, never the whole button.
       find('edit-' + k).onclick = (e) => {
+        const b = e.currentTarget,
+          lb = b.querySelector('.ui-txt') || b,
+          ico = () => b.querySelector('.ui-ico');
         const area = content.querySelector('textarea');
         if (!area) {
           content.innerHTML = '<textarea rows="8" maxlength="12000"></textarea>';
           content.firstChild.value = r.parts[k];
+          content.firstChild.setAttribute('aria-label', label(r, k));
           content.firstChild.focus();
-          e.target.textContent = t('Применить', 'Қолдану');
+          lb.textContent = t('Сохранить изменения', 'Өзгерістерді сақтау');
+          if (ico()) ico().outerHTML = icon('check');
         } else if (area.value.trim()) {
+          const before = r.parts[k];
           r.parts[k] = area.value.trim();
+          if (!update(r)) {
+            r.parts[k] = before;
+            notify(t('Не удалось сохранить. Текст остался в поле, попробуйте ещё раз.', 'Сақталмады. Мәтін өрісте қалды, қайталап көріңіз.'));
+            return;
+          }
           content.innerHTML = render(r.parts[k]);
-          update(r);
           refresh();
-          e.target.textContent = t('Изменить', 'Өзгерту');
+          lb.textContent = t('Сохранено', 'Сақталды');
+          setTimeout(() => {
+            lb.textContent = t('Изменить', 'Өзгерту');
+            if (ico()) ico().outerHTML = icon('edit');
+          }, 1600);
         }
       };
       find('print-' + k).onclick = () =>

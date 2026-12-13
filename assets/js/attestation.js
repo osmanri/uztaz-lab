@@ -64,10 +64,13 @@
     update();
   });
   document.getElementById('attReset').addEventListener('click', function () {
-    if (!confirm('Сбросить все отметки?')) return;
-    done = {};
-    try { localStorage.removeItem(KEY); } catch (e) {}
-    list.querySelectorAll('input').forEach(function (i) { i.checked = false; });
-    update();
+    var t = function (x) { return window.UL_I18N && UL_I18N.t ? UL_I18N.t(x) : x; };
+    ULConfirm({ title: t('Сбросить все отметки?'), lead: t('Все галочки в списке документов будут сняты.'), confirm: t('Сбросить отметки'), icon: 'retry', note: t('Вернуть их будет нельзя') }).then(function (yes) {
+      if (!yes) return;
+      done = {};
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      list.querySelectorAll('input').forEach(function (i) { i.checked = false; });
+      update();
+    });
   });
 })();

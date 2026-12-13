@@ -49,7 +49,7 @@ export function formatDate(date, shortMonth = false) {
   return `${date.getDate()} ${shortMonth ? month.slice(0, 3) + '.' : month}, ${KK_DAYS[date.getDay()]}`;
 }
 export const btn = (id, label, style = '') =>
-  `<button type="button" id="${id}" class="${style}">${label}</button>`;
+  `<button type="button" id="${id}" class="${style}"${/AI$/.test(id) ? ' data-ai' : ''}>${label}</button>`;
 export const context = () => ({ subject: value('subject'), grade: value('grade'), topic: value('topic') });
 export const title = (c) => [c.grade, c.subject, c.topic].filter(Boolean).join(' · ');
 export const go = (key) => {
@@ -94,13 +94,13 @@ export function display(pages, caption) {
 }
 
 export async function generate(id, params, accept) {
-  const b = $(id),
-    old = b.textContent;
+  const b = $(id);
   if (b.disabled) return;
   const status = b.parentElement.nextElementSibling;
-  status.textContent = t('Готовим материал… до минуты', 'Материал дайындалуда… бір минутқа дейін');
-  b.disabled = true;
-  b.textContent = t('Готовим…', 'Дайындауда…');
+  status.textContent = t('Обычно до минуты. Введённые данные сохраняются.', 'Әдетте бір минутқа дейін. Енгізілген деректер сақталады.');
+  // AI Button: animated only while the request runs; "Отменить" stays next to it
+  const job = window.ULAi.start(b, t('Готовим материал…', 'Материал дайындалуда…'));
+  const timer = setTimeout(() => job.abort(), 58000);
   try {
     let resp;
     try {
@@ -108,10 +108,11 @@ export async function generate(id, params, accept) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...params, lang, code: value('pro') }),
-        signal: AbortSignal.timeout(58000),
+        signal: job.signal,
       });
       resp = await response.json();
     } catch {
+      if (job.cancelled) throw Error('');
       throw Error(
         t(
           'ИИ недоступен. Проверьте подключение и настройку /api/ai.',
@@ -125,8 +126,8 @@ export async function generate(id, params, accept) {
   } catch (err) {
     status.textContent = err.message;
   } finally {
-    b.disabled = false;
-    b.textContent = old;
+    clearTimeout(timer);
+    job.stop();
   }
 }
 

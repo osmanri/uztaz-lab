@@ -101,12 +101,15 @@
       return;
     }
     try { localStorage.setItem('ai_code', code); } catch (err) {}
-    setBusy(true);
-    show('<p class="ai-wait">Это занимает до минуты. Не закрывайте страницу.</p>', false);
+    // AI Button: animated only while waiting, with "Отменить" next to it
+    var job = window.ULAi ? ULAi.start(btn, 'Готовлю материал…') : null;
+    if (!job) setBusy(true);
+    document.getElementById('aiReviseGo').disabled = true;
+    show('<p class="ai-wait">Это занимает до минуты. Введённые данные сохраняются.</p>', false);
     tools.hidden = true;
     revise.hidden = true;
 
-    fetch('/api/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+    fetch('/api/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: job ? job.signal : undefined })
       .then(function (r) { return r.json().catch(function () { return { status: 'error', message: 'Сервер вернул неожиданный ответ.' }; }); })
       .then(function (res) {
         if (res.status === 'success') {
@@ -124,8 +127,11 @@
           show('<p>' + esc(res.message || 'Не удалось подготовить материал.') + '</p>', true);
         }
       })
-      .catch(function () { show('<p>Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.</p>', true); })
-      .then(function () { setBusy(false); showLimit(); });
+      .catch(function () {
+        if (job && job.cancelled) show('<p>Запрос отменён. Поля формы не изменились, можно отправить снова.</p>', false);
+        else show('<p>Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.</p>', true);
+      })
+      .then(function () { if (job) job.stop(); else setBusy(false); document.getElementById('aiReviseGo').disabled = false; showLimit(); });
   }
 
   // Fields depend on the mode: source text for adapt/translate, optional topic for a substitute lesson

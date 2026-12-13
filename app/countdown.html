@@ -650,6 +650,16 @@
     }
   </style>
 <style id="ul-mobile-fix">@media(max-width:600px){.nav-modes-wrap{flex-wrap:wrap;justify-content:center;max-width:100%}}</style>
+<style>
+.ui-switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;background:none;border:0;cursor:pointer;font:inherit;font-size:14px;color:inherit}
+.ui-switch-track{position:relative;width:46px;height:28px;flex:none;border-radius:14px;background:#8a9a94;transition:background .16s}
+.ui-switch-track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .16s}
+.ui-switch[aria-checked=true] .ui-switch-track{background:#1F5C4D}
+.ui-switch[aria-checked=true] .ui-switch-track::after{transform:translateX(18px)}
+.ui-switch:focus-visible{outline:3px solid #2161bc;outline-offset:2px;border-radius:8px}
+#soundState{min-width:3.6em;text-align:left;font-weight:600}
+@media (prefers-reduced-motion: reduce){.ui-switch-track,.ui-switch-track::after{transition:none}}
+</style>
 </head>
 <body>
 
@@ -669,8 +679,12 @@
 
       <div class="d-flex align-items-center gap-2">
         <!-- Кнопка отключения звука -->
-        <button type="button" class="btn btn-sm btn-outline-secondary" id="soundToggleBtn" onclick="toggleSound()" title="Включить / выключить звук">
-          <i class="fas fa-volume-up" id="soundIcon"></i>
+        <!-- Toggle Switch: a lasting on/off setting with its name and state in words -->
+        <button type="button" class="ui-switch" id="soundToggleBtn" role="switch" aria-checked="true" onclick="toggleSound()">
+          <i class="fas fa-volume-up" id="soundIcon" aria-hidden="true"></i>
+          <span id="soundLbl">Звук таймера</span>
+          <span class="ui-switch-track" aria-hidden="true"></span>
+          <span id="soundState">Вкл.</span>
         </button>
 
         <!-- Полноэкранный режим -->
@@ -1098,13 +1112,11 @@
     function updateSoundIcon() {
       const icon = document.getElementById('soundIcon');
       const btn = document.getElementById('soundToggleBtn');
-      if (config.soundEnabled) {
-        icon.className = 'fas fa-volume-up';
-        btn.classList.replace('btn-outline-danger', 'btn-outline-secondary');
-      } else {
-        icon.className = 'fas fa-volume-mute text-danger';
-        btn.classList.replace('btn-outline-secondary', 'btn-outline-danger');
-      }
+      const W = { ru: ['Звук таймера', 'Вкл.', 'Выкл.'], kk: ['Таймер дыбысы', 'Қосулы', 'Өшірулі'], en: ['Timer sound', 'On', 'Off'] }[currentLang] || ['Звук таймера', 'Вкл.', 'Выкл.'];
+      document.getElementById('soundLbl').textContent = W[0];
+      btn.setAttribute('aria-checked', config.soundEnabled ? 'true' : 'false');
+      icon.className = config.soundEnabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+      document.getElementById('soundState').textContent = config.soundEnabled ? W[1] : W[2];
     }
 
     function testNotificationSound() {
@@ -1487,6 +1499,7 @@
     // --- МУЛЬТИЯЗЫЧНОСТЬ ---
     function setLanguage(lang) {
       currentLang = lang;
+      if (typeof updateSoundIcon === 'function') setTimeout(updateSoundIcon, 0);
       try { localStorage.setItem('lang', lang); } catch(e) {}
       const t = translations[lang] || translations.ru;
 
@@ -1533,7 +1546,7 @@
       setupCurrentInterval();
     });
   </script>
-<script src="/assets/js/i18n.js?v=44"></script>
+<script src="/assets/js/i18n.js?v=45"></script>
 <script src="/assets/js/brand.js?v=2" defer></script>
 </body>
 </html>

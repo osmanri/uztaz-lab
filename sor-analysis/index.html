@@ -56,7 +56,7 @@
 <link rel="stylesheet" href="/assets/css/animata.css?v=30">
 <link rel="stylesheet" href="/assets/css/school.css?v=33">
 <link rel="stylesheet" href="/assets/css/score-grid.css?v=5">
-<link rel="stylesheet" href="/assets/css/shell.css?v=5">
+<link rel="stylesheet" href="/assets/css/shell.css?v=10">
 <style>
 .sor-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
 .sor-pick{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #ced9d4;color:#17342d;text-decoration:none;font-size:16px}
@@ -128,7 +128,7 @@
    <div class="an-grid"><label class="ai-l">«3» от, %<input id="anT3" type="number" value="40"></label><label class="ai-l">«4» от, %<input id="anT4" type="number" value="65"></label><label class="ai-l">«5» от, %<input id="anT5" type="number" value="85"></label></div>
   </details>
   <label class="ai-l">Какие задания или цели вызвали трудности <span class="ai-o">для текста анализа</span><textarea id="anHard" rows="3" maxlength="600" placeholder="Например: задание 4 (текстовая задача на движение), цель 7.2.1.3 — половина класса не перевела условие в уравнение"></textarea></label>
-  <button type="button" class="btn btn-slide" id="anGo"><span>Посчитать</span><i aria-hidden="true">→</i></button>
+  <button type="button" class="btn btn-primary ui-main" id="anGo" data-action="check-results"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v2h8V3M8 12l3 3 5-6"/></svg><span class="ui-lbl">Проверить работы</span></button>
   <p class="qz-err" id="anErr" role="alert" hidden></p>
  </div>
  <aside class="qz-ai">
@@ -141,9 +141,9 @@
  <h3>Результаты</h3>
  <div id="anNums"></div>
  <p id="anFocus" data-noi18n></p>
- <button type="button" class="ai-btn" id="anRemedy" data-kk="Қателермен жұмыс →">Работа над ошибками →</button>
+ <button type="button" class="ai-btn ui-next" id="anRemedy" data-action="to-remedy"><span class="ui-lbl">К работе над ошибками</span></button>
  <div class="qz-actions"><label class="ai-l an-inline">Язык текста<select id="anLang"><option value="ru">Русский</option><option value="kk">Қазақша</option></select></label><label class="ai-l an-inline">Код Pro<input id="anCode" maxlength="60" placeholder="если есть"></label></div>
- <div class="qz-actions"><button type="button" class="ai-btn" id="anAi">Написать текст анализа</button><button type="button" class="ai-btn" id="anWord">Скачать в Word</button><button type="button" class="ai-btn" id="anPrint">Печать</button><button type="button" class="ai-btn" id="anCsv" data-kk="Аты-жөнсіз CSV">CSV без имён</button></div>
+ <div class="qz-actions"><button type="button" class="ai-btn" id="anAi" data-ai>Написать текст анализа</button><button type="button" class="ai-btn" id="anWord">Скачать в Word</button><button type="button" class="ai-btn" id="anPrint">Печать</button><button type="button" class="ai-btn" id="anCsv" data-kk="Аты-жөнсіз CSV">CSV без имён</button></div>
  <div class="ai-out an-text" id="anText" data-noi18n></div>
  <p class="qz-hint">Текст — черновик. Проверьте выводы и план коррекции перед сдачей.</p>
 </div>
@@ -176,7 +176,7 @@
  <h3>Результаты по школе</h3>
  <div id="scOut"></div>
  <div class="qz-actions"><label class="ai-l an-inline">Язык справки<select id="scLang"><option value="ru">Русский</option><option value="kk">Қазақша</option></select></label><label class="ai-l an-inline">Код Pro<input id="scCode" maxlength="60" placeholder="если есть"></label></div>
- <div class="qz-actions"><button type="button" class="ai-btn" id="scAi">Написать справку для педсовета</button><button type="button" class="ai-btn" id="scWord">Скачать в Word</button><button type="button" class="ai-btn" id="scPrint">Печать</button></div>
+ <div class="qz-actions"><button type="button" class="ai-btn" id="scAi" data-ai>Написать справку для педсовета</button><button type="button" class="ai-btn" id="scWord">Скачать в Word</button><button type="button" class="ai-btn" id="scPrint">Печать</button></div>
  <div class="ai-out an-text" id="scText" data-noi18n></div>
  <p class="qz-hint">Справка — черновик. Проверьте выводы и добавьте ответственных и сроки перед педсоветом.</p>
 </div>
@@ -298,13 +298,13 @@
 </button>
 
 <!-- Modern Vanilla JS -->
-<script src="/assets/js/i18n.js?v=44"></script>
+<script src="/assets/js/i18n.js?v=45"></script>
 <script src="/assets/js/app.js?v=2" defer></script>
 
 <script src="/assets/js/animata.js?v=29" defer></script>
 <script src="/assets/js/docx.js?v=1"></script>
-<script type="module" src="/assets/js/analysis.js?v=36"></script>
-<script type="module" src="/assets/js/school-report.js?v=7"></script>
-<script src="/assets/js/shell.js?v=7" defer></script>
+<script type="module" src="/assets/js/analysis.js?v=37"></script>
+<script type="module" src="/assets/js/school-report.js?v=8"></script>
+<script src="/assets/js/shell.js?v=8" defer></script>
 </body>
 </html>

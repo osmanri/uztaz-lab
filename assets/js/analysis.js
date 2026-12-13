@@ -86,18 +86,26 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=2';
   function taskLine(item) { return '№' + item.number + (item.goal ? ' (' + item.goal + ')' : '') + ' — ' + dc(item.percent) + '%'; }
   function err(t) { $('anErr').textContent = t || ''; $('anErr').hidden = !t; }
 
+  // Status Button: "Проверить работы" -> "Проверяем…" -> the real count, or the reason in #anErr
   $('anGo').addEventListener('click', function () {
     err('');
-    var s = read();
-    if (!s) return;
-    if (stats && stats.rows === s.rows) { $('anRes').scrollIntoView({ block: 'start' }); return; }
-    stats = { ...s };
-
-    $('anRes').hidden = false;
-    $('anNums').innerHTML = table(s) + bars(s);
-    $('anText').innerHTML = md(localDraft(s));
-    $('anFocus').textContent=focusText(s);
-    $('anRes').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var s;
+    return ULStatus(this, {
+      busy: tr('Проверяем…', 'Тексерілуде…'),
+      get done() { var n = s ? s.rows.filter(function (r) { return !r.absent; }).length : 0; return tr('Проверено работ: ', 'Тексерілген жұмыс: ') + n; },
+      fail: tr('Не удалось проверить. Повторить', 'Тексеру болмады. Қайталау')
+    }, function () {
+      s = read();
+      if (!s) return false;
+      if (stats && stats.rows === s.rows) { $('anRes').scrollIntoView({ block: 'start' }); return true; }
+      stats = { ...s };
+      $('anRes').hidden = false;
+      $('anNums').innerHTML = table(s) + bars(s);
+      $('anText').innerHTML = md(localDraft(s));
+      $('anFocus').textContent=focusText(s);
+      $('anRes').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return true;
+    });
   });
 
   $('anRemedy').addEventListener('click',()=>{
@@ -149,24 +157,25 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=2';
 
   $('anAi').addEventListener('click', function () {
     if (!stats) return;
-    var b = this, old = b.textContent, requested = stats;
+    var b = this, requested = stats;
     const lang = $('anLang').value;
     var subject = $('anSubj').value.trim();
     if (!subject) { err('Укажите предмет: он нужен для текста анализа.'); return; }
     err('');
-    b.disabled = true; b.textContent = 'Пишу анализ… до минуты';
+    var job = ULAi.start(b, tr('Пишем анализ…', 'Талдау жазылуда…'));
     var code = $('anCode').value.trim();
     try { localStorage.setItem('ai_code', code); } catch (e) {}
     var notes = summary(stats) + ($('anHard').value.trim() ? ' Затруднения по данным учителя: ' + $('anHard').value.trim() : '');
     fetch('/api/ai', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
+      signal: job.signal,
       body: JSON.stringify({ task: 'soch', subject: subject, grade: $('anGrade').value, topic: $('anKind').value + ' ' + $('anPeriod').value, notes: notes, lang: $('anLang').value, code: code })
     }).then(function (r) { return r.json(); }).then(function (res) {
       if (requested !== stats || lang !== $('anLang').value) return;
       if (res.status !== 'success') { err(res.message || 'Не удалось получить текст.'); return; }
 
       $('anText').innerHTML = md(res.text);
-    }).catch(function () { if (requested === stats) err('Нет связи с сервером.'); }).then(function () { b.disabled = false; b.textContent = old; });
+    }).catch(function () { if (requested === stats && !job.cancelled) err('Нет связи с сервером.'); }).then(function () { job.stop(); });
   });
 
   $('anWord').addEventListener('click', function () {

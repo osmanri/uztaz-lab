@@ -117,20 +117,21 @@ import { grid, tr } from './score-grid.js?v=3';
 
   $('scAi').addEventListener('click', function () {
     if (!rep) return;
-    var b = this, old = b.textContent, requested = rep;
+    var b = this, requested = rep;
     const lang = $('scLang').value;
     err('');
-    b.disabled = true; b.textContent = T('Пишу справку… до минуты');
+    var job = ULAi.start(b, T('Пишем справку…'));
     var code = $('scCode').value.trim();
     try { localStorage.setItem('ai_code', code); } catch (e) {}
     fetch('/api/ai', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
+      signal: job.signal,
       body: JSON.stringify({ task: 'schoolreport', subject: '', grade: '', topic: 'Итоги ' + $('scKind').value + ' ' + $('scPeriod').value, notes: summary(rep), lang: $('scLang').value, code: code })
     }).then(function (r) { return r.json(); }).then(function (res) {
       if (requested !== rep || lang !== $('scLang').value) return;
       if (res.status !== 'success') { err(res.message || T('Не удалось получить текст.')); return; }
        $('scText').innerHTML = md(res.text);
-    }).catch(function () { if (requested === rep) err(T('Нет связи с сервером.')); }).then(function () { b.disabled = false; b.textContent = old; });
+    }).catch(function () { if (requested === rep && !job.cancelled) err(T('Нет связи с сервером.')); }).then(function () { job.stop(); });
   });
 
   function docHtml() {

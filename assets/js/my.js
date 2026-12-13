@@ -73,8 +73,13 @@
   $('myShare').addEventListener('click', function () { if (cur) L.shareFlow(cur, this); });
   $('myDel').addEventListener('click', function () {
     if (!cur || !curSaved) return;
-    if (!confirm(T('Удалить этот материал с устройства? Вернуть его будет нельзя.'))) return;
-    L.remove(cur.id); close(); fillTypes(); draw();
+    var item = cur;
+    // Modal: names the material, Cancel first, red only on the confirm row
+    ULConfirm({ title: T('Удалить материал?'), lead: L.title(item), confirm: T('Удалить с этого устройства'), note: T('Вернуть его будет нельзя') }).then(function (yes) {
+      if (!yes) return;
+      L.remove(item.id); close(); fillTypes(); draw();
+      if (window.ULToast) ULToast(T('Материал удалён.'));
+    });
   });
   $('myNote').addEventListener('change', function () { if (cur && curSaved) { L.setNote(cur.id, this.value); cur.note = this.value; draw(); } });
 

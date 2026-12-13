@@ -137,11 +137,9 @@
     var topic = document.getElementById('qzTopic').value.trim();
     if (!subj || !topic) { showErr('Для вопросов от ИИ укажите предмет и тему.'); return; }
     showErr('');
-    btn.disabled = true;
-    var old = btn.textContent;
-    btn.textContent = 'Придумываю…';
+    var job = ULAi.start(btn, document.documentElement.lang === 'kk' ? 'Сұрақтар жасалуда…' : 'Готовим вопросы…');
     fetch('/api/ai', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: job.signal,
       body: JSON.stringify({ task: 'quiz', subject: subj, topic: topic, grade: document.getElementById('qzGrade').value, notes: 'Количество вопросов: ' + Math.max(1, Math.min(+document.getElementById('qzN').value || 5, limit() - [].filter.call(list.querySelectorAll('.qz-q'), function (d) { return !isBlank(d); }).length)), code: codeEl.value.trim() })
     }).then(function (r) { return r.json(); }).then(function (res) {
       if (res.status !== 'success') { showErr(res.message || 'Не удалось получить вопросы.'); return; }
@@ -159,7 +157,7 @@
       var added = got.length ? addMany(got) : 0;
       if (!got.length) showErr('ИИ ответил в неожиданном формате. Попробуйте ещё раз.');
       else if (!document.getElementById('qzTitle').value) document.getElementById('qzTitle').value = topic;
-    }).catch(function () { showErr('Нет связи с сервером.'); }).then(function () { btn.disabled = false; btn.textContent = old; });
+    }).catch(function () { if (!job.cancelled) showErr('Нет связи с сервером.'); }).then(function () { job.stop(); });
   });
 
   const game=document.getElementById('inGame');

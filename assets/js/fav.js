@@ -6,6 +6,8 @@
   function read(k) { try { var a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var favs = read('ul_fav');
+  var tt = function (x) { return window.UL_I18N && UL_I18N.t ? UL_I18N.t(x) : x; };
+  var BM = '<svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
 
   function info(card) {
     var t = card.querySelector('.catalog-card-title'), a = card.querySelector('.catalog-card-actions a');
@@ -19,19 +21,21 @@
   function sync() {
     cards.forEach(function (c) {
       var id = c.getAttribute('data-id'), b = c.querySelector('.fav-btn'), on = isFav(id);
-      if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.firstChild.className = on ? 'fas fa-star' : 'far fa-star'; b.title = on ? 'Убрать из моих инструментов' : 'В мои инструменты'; b.setAttribute('aria-label', b.title); }
+      // Follow-style toggle: the bookmark fills and the words change; a second tap undoes it
+      if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('.ui-lbl').textContent = tt(on ? 'В избранном' : 'В избранное'); b.removeAttribute('title'); }
       c.classList.toggle('fav-hide', onlyFav && !on);
     });
     filterBtn.classList.toggle('on', onlyFav);
     filterBtn.setAttribute('aria-pressed', onlyFav ? 'true' : 'false');
-    filterBtn.textContent = '★ Мои инструменты' + (favs.length ? ' (' + favs.length + ')' : '');
+    filterBtn.innerHTML = BM + '<span>' + tt('Избранное') + (favs.length ? ' (' + favs.length + ')' : '') + '</span>';
   }
 
   cards.forEach(function (c) {
     var wrap = c.querySelector('.catalog-card-image-wrap') || c;
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'fav-btn';
-    b.appendChild(document.createElement('i'));
+    b.setAttribute('data-action', 'favorite'); b.setAttribute('data-noi18n', '');
+    b.innerHTML = BM + '<span class="ui-lbl"></span>';
     b.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
       var it = info(c), id = it.id;
@@ -51,7 +55,7 @@
   });
 
   filterBtn.addEventListener('click', function () {
-    if (!favs.length) { alert((window.UL_I18N ? UL_I18N.t : function (x) { return x; })('Нажмите на звёздочку в углу карточки, чтобы добавить инструмент в «Мои инструменты».')); return; }
+    if (!favs.length) { alert(tt('Нажмите «В избранное» на карточке инструмента, чтобы он появился здесь.')); return; }
     onlyFav = !onlyFav; sync();
   });
   var reset = document.getElementById('catalogResetBtn');

@@ -119,3 +119,81 @@ dialog.profile::backdrop { background: rgba(10, 25, 20, .45); }
   dialog.profile { inset: auto 0 0 0; margin: 0; width: 100%; max-width: 100%; border-radius: 22px 22px 0 0; max-height: 88dvh; overflow: auto; }
   .profile-in { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
 }
+
+/* ===== Animata-style components (adapted, plain CSS) ===== */
+/* Status Button */
+.ui-status{position:relative}
+.ui-status[data-state=busy]::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:ui-spin .8s linear infinite}
+.ui-status[data-state=busy] .ui-ico{display:none}
+.ui-status[data-state=done]{border-color:#1F5C4D!important;color:#1F5C4D}
+.ui-main.ui-status[data-state=done],.ui-status.ui-main[data-state=done]{background:#1F5C4D;color:#fff}
+.ui-status[data-state=done]::before{content:"";width:16px;height:9px;flex:none;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translateY(-2px);animation:ui-pop .18s ease-out}
+.ui-status[data-state=fail]{border-color:#b3261e!important;color:#b3261e;background:#fff5f4}
+@keyframes ui-spin{to{transform:rotate(360deg)}}
+@keyframes ui-pop{from{transform:rotate(-45deg) scale(.4);opacity:0}}
+/* AI Button: still at rest, a moving gradient edge only while waiting */
+.ui-ai-ready .ui-ico{color:currentColor;width:20px;height:20px;flex:none}
+.ui-ai-ready{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.ui-ai-ready[aria-busy=true] .ui-ico{color:#1F5C4D}
+.ui-ai-ready[aria-busy=true]{position:relative;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#1F5C4D,#7cc4a4,#2161bc,#1F5C4D) border-box!important;background-size:100% 100%,300% 100%!important;border:2px solid transparent!important;color:#17342d!important;animation:ui-flow 1.6s linear infinite;opacity:1!important}
+.ui-ai-ready[aria-busy=true] .ui-ico{animation:ui-twinkle 1.2s ease-in-out infinite}
+.ui-cancel{margin-left:8px}
+@keyframes ui-flow{to{background-position:0 0,300% 0}}
+@keyframes ui-twinkle{50%{transform:scale(.8) rotate(20deg);opacity:.6}}
+/* Fluid Tabs */
+.ui-tabs{position:relative;display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:#e9efec;max-width:100%}
+:is(#lesson,body) .ui-tabs [role=tab]{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:none;color:#2d4740;font-weight:600;font-size:15px;line-height:1.2;font-family:inherit;cursor:pointer;white-space:nowrap;box-shadow:none}
+:is(#lesson,body) .ui-tabs [role=tab]:hover{background:none;color:#12352c}
+:is(#lesson,body) .ui-tabs [role=tab][aria-selected=true]{color:#12352c;background:none}
+.ui-tabs [role=tab]:focus-visible{outline:3px solid #2161bc;outline-offset:1px}
+.ui-tabs-mark{position:absolute;z-index:0;top:4px;left:0;bottom:4px;border-radius:10px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.ui-tabs-on .ui-tabs-mark{transition:transform .22s cubic-bezier(.3,.7,.3,1),width .22s}
+.ui-tabs [role=tab] .ui-ico{width:20px;height:20px}
+.ui-tabs [role=tab][data-key] .ui-ico{color:#b07b00}
+@media(max-width:560px){.ui-tabs{display:flex}:is(#lesson,body) .ui-tabs [role=tab]{flex:1;justify-content:center;padding:0 8px;font-size:14px}}
+/* Slide Arrow Button: only the arrow moves */
+.ui-next{display:inline-flex;align-items:center;gap:8px}
+.ui-next-arr{width:18px;height:18px;flex:none;transition:transform .16s ease-out}
+.ui-next:hover .ui-next-arr,.ui-next:focus-visible .ui-next-arr{transform:translateX(4px)}
+/* Follow Button: bookmark fills, label changes */
+.fav-btn .ui-ico{width:20px;height:20px}
+.fav-btn.on .ui-ico{fill:currentColor;animation:ui-bump .18s ease-out}
+@keyframes ui-bump{50%{transform:scale(1.25)}}
+/* Algolia White Button */
+.header-actions .ui-find{border:1px solid #cdd9d3;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.header-actions .ui-find:hover{background:#f4f8f6}
+/* Toggle Switch */
+.ui-switch{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;background:none;border:0;cursor:pointer;font:inherit;color:inherit}
+.ui-switch-track{position:relative;width:46px;height:28px;flex:none;border-radius:14px;background:#8a9a94;transition:background .16s}
+.ui-switch-track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .16s}
+.ui-switch[aria-checked=true] .ui-switch-track{background:#1F5C4D}
+.ui-switch[aria-checked=true] .ui-switch-track::after{transform:translateX(18px)}
+.ui-switch:focus-visible{outline:3px solid #2161bc;outline-offset:2px;border-radius:8px}
+/* Key part hidden from the student view */
+.lesson-view-student .part[data-part=key]{display:none}
+.lesson-view-key .part:not([data-part=key]){display:none}
+@media (prefers-reduced-motion: reduce){
+  .ui-status[data-state=busy]::before,.ui-ai-ready[aria-busy=true],.ui-ai-ready[aria-busy=true] .ui-ico,.fav-btn.on .ui-ico,.ui-status[data-state=done]::before{animation:none}
+  .ui-tabs-on .ui-tabs-mark,.ui-next-arr,.ui-switch-track,.ui-switch-track::after{transition:none}
+}
+/* Follow button on catalog cards: bookmark + words, readable without hover */
+.catalog-card .fav-btn{top:auto;bottom:10px;right:10px;width:auto;height:auto;min-height:44px;padding:0 14px 0 11px;border-radius:22px;gap:6px;font:600 14px/1 inherit;font-family:inherit;color:#2d4740;background:rgba(255,253,246,.96);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.catalog-card .fav-btn.on{color:#1F5C4D;background:#e3f1ea}
+.fav-filter{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.fav-filter .ui-ico{width:18px;height:18px}
+.fav-filter.on .ui-ico{fill:currentColor}
+.view-tabs{margin:14px 0 6px}
+.view-note{margin:0 0 10px;color:#4b5c57;font-size:14.5px}
+.ui-act[data-ui=delete]{color:#a3261f;border-color:#e3b8b4}
+.ui-act[data-ui=delete]:hover{background:#fff5f4}
+/* Student quiz: Ripple on answer choices only, Duolingo-style depth on the game start only */
+.pl-opt{position:relative;overflow:hidden}
+.pl-ripple{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:rgba(31,92,77,.28);pointer-events:none;animation:pl-ripple .45s ease-out forwards}
+@keyframes pl-ripple{to{transform:scale(18);opacity:0}}
+.pl-mark{display:block;margin-top:4px;font-size:13.5px}
+.pl-said{min-height:1.4em;margin:10px 0 0;font-weight:700}
+.pl-go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;margin-top:6px;border:0;border-radius:16px;background:#2f9e5f;color:#fff;font:800 18px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 5px 0 #1d6b3e;transition:transform .08s,box-shadow .08s}
+.pl-go:hover{background:#35ad69}
+.pl-go:active{transform:translateY(5px);box-shadow:0 0 0 #1d6b3e}
+.pl-go:focus-visible{outline:3px solid #2161bc;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.pl-go{transition:none}}

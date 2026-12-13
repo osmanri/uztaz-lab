@@ -33,7 +33,7 @@
   function start() {
     card.innerHTML = '<h1>' + esc(title) + '</h1><p>Вопросов: ' + quiz.q.length + '. Выбирайте ответ, правильный покажем сразу.</p>' +
       '<label class="ai-l">Ваше имя<input id="plName" maxlength="40" placeholder="Например: Айдана"></label>' +
-      '<button type="button" class="btn btn-slide" id="plStart"><span>Начать</span><i aria-hidden="true">→</i></button>' + foot();
+      '<button type="button" class="pl-go" id="plStart"><span>Начать игру</span></button>' + foot();
     document.getElementById('plStart').addEventListener('click', function () {
       window.__plName = document.getElementById('plName').value.trim();
       show();
@@ -47,20 +47,31 @@
       '<div class="att-bar"><div class="att-fill" style="width:' + (i / quiz.q.length * 100) + '%"></div></div>' +
       '<h3 class="pl-q">' + esc(q.q) + '</h3><div class="pl-opts">';
     q.o.forEach(function (o, k) { h += '<button type="button" class="pl-opt" data-k="' + k + '">' + esc(o) + '</button>'; });
-    h += '</div><button type="button" class="btn btn-slide pl-next" id="plNext" hidden><span>' + (i + 1 < quiz.q.length ? 'Дальше' : 'Результат') + '</span><i aria-hidden="true">→</i></button>' + foot();
+    h += '</div><p class="pl-said" role="status" aria-live="polite"></p><button type="button" class="btn btn-slide pl-next" id="plNext" hidden><span>' + (i + 1 < quiz.q.length ? 'Дальше' : 'Результат') + '</span><i aria-hidden="true">→</i></button>' + foot();
     card.innerHTML = h;
     card.querySelectorAll('.pl-opt').forEach(function (b) {
-      b.addEventListener('click', function () {
+      b.addEventListener('click', function (e) {
         if (answered) return;
         answered = true;
+        // Ripple: a short touch response; the result itself is written out below, not left to colour
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          var r = b.getBoundingClientRect(), w = document.createElement('span');
+          w.className = 'pl-ripple';
+          w.style.left = ((e.clientX || r.left + r.width / 2) - r.left) + 'px';
+          w.style.top = ((e.clientY || r.top + r.height / 2) - r.top) + 'px';
+          b.appendChild(w);
+          setTimeout(function () { w.remove(); }, 450);
+        }
         var k = +b.dataset.k, right = q.c;
         if (k === right) score++;
         card.querySelectorAll('.pl-opt').forEach(function (x) {
           x.disabled = true;
-          if (+x.dataset.k === right) x.classList.add('ok');
-          else if (x === b) x.classList.add('bad');
+          if (+x.dataset.k === right) { x.classList.add('ok'); x.insertAdjacentHTML('beforeend', '<b class="pl-mark">✓ Верный ответ</b>'); }
+          else if (x === b) { x.classList.add('bad'); x.insertAdjacentHTML('beforeend', '<b class="pl-mark">✗ Ваш ответ</b>'); }
         });
+        card.querySelector('.pl-said').textContent = k === right ? 'Верно!' : 'Неверно. Правильный ответ отмечен.';
         document.getElementById('plNext').hidden = false;
+        document.getElementById('plNext').focus();
       });
     });
     document.getElementById('plNext').addEventListener('click', function () {

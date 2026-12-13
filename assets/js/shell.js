@@ -79,15 +79,17 @@
     $('pfCheck').onclick = function () {
       var code = $('pfCode').value.trim();
       if (!code) { set('ai_code', ''); syncCode(); return; }
-      status('pfStatus', '', T('Проверяем…', 'Тексерілуде…'));
-      fetch('/api/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code }) })
-        .then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (j && j.valid) { set('ai_code', code); syncCode(); status('pfStatus', 'ok', T('Код Pro подтверждён и сохранён на этом устройстве.', 'Pro коды расталды және осы құрылғыда сақталды.')); }
-          else if (j && j.configured === false) status('pfStatus', 'warn', T('Проверка кодов на сайте ещё не настроена. Напишите нам.', 'Сайтта кодтарды тексеру әлі бапталмаған. Бізге жазыңыз.'));
-          else status('pfStatus', 'err', T('Код не найден. Проверьте его или напишите нам.', 'Код табылмады. Оны тексеріңіз немесе бізге жазыңыз.'));
-        })
-        .catch(function () { status('pfStatus', 'err', T('Нет связи. Попробуйте ещё раз.', 'Байланыс жоқ. Қайталап көріңіз.')); });
+      status('pfStatus', '', '');
+      ULStatus(this, { busy: T('Проверяем…', 'Тексерілуде…'), done: T('Подтверждён', 'Расталды'), fail: T('Повторить', 'Қайталау') }, function () {
+        return fetch('/api/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code }) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (j && j.valid) { set('ai_code', code); syncCode(); status('pfStatus', 'ok', T('Код Pro подтверждён и сохранён на этом устройстве.', 'Pro коды расталды және осы құрылғыда сақталды.')); return true; }
+            if (j && j.configured === false) status('pfStatus', 'warn', T('Проверка кодов на сайте ещё не настроена. Напишите нам.', 'Сайтта кодтарды тексеру әлі бапталмаған. Бізге жазыңыз.'));
+            else status('pfStatus', 'err', T('Код не найден. Проверьте его или напишите нам.', 'Код табылмады. Оны тексеріңіз немесе бізге жазыңыз.'));
+            return false;
+          }, function () { status('pfStatus', 'err', T('Нет связи. Код остался в поле, попробуйте ещё раз.', 'Байланыс жоқ. Код өрісте қалды, қайталап көріңіз.')); return false; });
+      });
     };
     $('pfLogout').onclick = function () {
       ULSheet.open(T('Выйти из аккаунта?', 'Аккаунттан шығасыз ба?'), T('Код Pro будет удалён с этого устройства. Уроки и материалы останутся в этом браузере.', 'Pro коды осы құрылғыдан өшіріледі. Сабақтар мен материалдар осы браузерде қалады.'), [
@@ -204,7 +206,17 @@
     back: '<path d="M20 12H4m7-7-7 7 7 7"/>',
     link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12 18.4"/>',
     table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
-    chat: '<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5z"/>'
+    chat: '<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5z"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16.2 9.5"/>',
+    retry: '<path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/>',
+    spark: '<path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.5l-1.8-5L5 9.7l5.2-1.8zM18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+    stop: '<rect x="5" y="5" width="14" height="14" rx="2"/>',
+    bookmark: '<path d="M6 3h12v18l-6-4.5L6 21z"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13q.1 1 1 1h8q.9 0 1-1l1-13M10 11v6M14 11v6"/>',
+    key: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/>',
+    student: '<path d="M6 2.5h8l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4Q5 2.5 6 2.5zM14 3v5h5M8.5 13h7M8.5 17h5"/>',
+    next: '<path d="M4 12h15m-6-6 6 6-6 6"/>'
   };
   function svg(id) { return '<svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round">' + P[id] + '</svg>'; }
   function docIcon(kind) {
@@ -223,6 +235,7 @@
     [/^Telegram$/, 'send-telegram', 'chat', 'Telegram', 'Telegram'],
     [/^(На экран|Экранға|Показать классу|Сыныпқа көрсету)$/, 'present', 'present', 'Показать классу', 'Сыныпқа көрсету'],
     [/^(Изменить|Өзгерту)$/, 'edit', 'edit', 'Изменить', 'Өзгерту'],
+    [/^(Удалить|Жою)$/, 'delete', 'trash', 'Удалить', 'Жою'],
     [/^(CSV без имён|Аты-жөнсіз CSV)$/, 'download-csv', 'table', 'Скачать CSV', 'CSV жүктеу', 'Таблица без имён', 'Аты-жөнсіз кесте']
   ];
   function label(b, html) {
@@ -275,6 +288,8 @@
   function scan(root) {
     if (!root.querySelectorAll) return;
     Array.prototype.forEach.call(root.querySelectorAll('button, a.ai-btn'), decorate);
+    Array.prototype.forEach.call(root.querySelectorAll('[data-ai]'), function (b) { if (window.ULAiMark) window.ULAiMark(b); });
+    Array.prototype.forEach.call(root.querySelectorAll('.ui-next:not(.ui-next-ok)'), function (a) { a.classList.add('ui-next-ok'); a.insertAdjacentHTML('beforeend', svg('next').replace('ui-ico', 'ui-ico ui-next-arr')); });
   }
   var main = document.querySelector('main') || document.body;
   scan(main);
@@ -285,6 +300,100 @@
       Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) { if (n.matches('button, a.ai-btn')) decorate(n); scan(n); } });
     });
   }).observe(main, { childList: true, subtree: true, characterData: true });
+
+  // ---------- Animata-style components, adapted: label stays in place, no idle glow, reduced motion respected ----------
+  // The label node of a button: update only it, never textContent of the whole button (that wipes the icon).
+  function lblNode(b) {
+    var n = b.querySelector('.ui-lbl') || b.querySelector('.ui-txt b') || b.querySelector('.ui-txt') || b.querySelector(':scope > span');
+    if (!n) { n = document.createElement('span'); n.className = 'ui-lbl'; n.textContent = b.textContent.trim(); b.textContent = ''; b.appendChild(n); }
+    return n;
+  }
+  // Status Button: "Проверить" -> "Проверяем…" -> real result or "Не удалось. Повторить". No double submit, width kept.
+  window.ULStatus = function (b, text, task) {
+    if (b.getAttribute('aria-busy') === 'true') return Promise.resolve();
+    var n = lblNode(b), idle = b.getAttribute('data-idle') || n.textContent;
+    b.setAttribute('data-idle', idle);
+    b.style.minWidth = b.offsetWidth + 'px';
+    b.classList.add('ui-status');
+    b.setAttribute('aria-busy', 'true'); b.setAttribute('data-state', 'busy'); b.disabled = true;
+    n.textContent = text.busy;
+    clearTimeout(b._ulT);
+    return Promise.resolve().then(task).then(function (res) {
+      if (res === false) throw new Error('');
+      b.setAttribute('data-state', 'done'); n.textContent = text.done || idle;
+      b._ulT = setTimeout(function () { b.removeAttribute('data-state'); n.textContent = idle; b.style.minWidth = ''; }, 2200);
+      return res;
+    }, function (e) {
+      b.setAttribute('data-state', 'fail'); n.textContent = text.fail || T('Не получилось. Повторить', 'Болмады. Қайталау');
+      if (text.onFail) text.onFail(e);
+    }).then(function (r) { b.removeAttribute('aria-busy'); b.disabled = false; return r; });
+  };
+  // AI Button: names the result before the tap; animates only while the request runs; a cancel stays next to it.
+  window.ULAi = {
+    start: function (b, busy) {
+      var ctrl = window.AbortController ? new AbortController() : null, n = lblNode(b), idle = n.textContent;
+      b.disabled = true; b.setAttribute('aria-busy', 'true'); b.classList.add('ui-ai');
+      n.textContent = busy;
+      var c = document.createElement('button');
+      c.type = 'button'; c.className = 'ui-act ui-outline ui-cancel'; c.setAttribute('data-action', 'cancel-ai');
+      c.innerHTML = svg('stop') + '<span class="ui-txt">' + esc(T('Отменить', 'Болдырмау')) + '</span>';
+      var job = { signal: ctrl ? ctrl.signal : undefined, cancelled: false, abort: function () { if (ctrl) ctrl.abort(); },
+        stop: function () { b.disabled = false; b.removeAttribute('aria-busy'); n.textContent = idle; if (c.parentNode) c.remove(); } };
+      c.onclick = function () { job.cancelled = true; if (ctrl) ctrl.abort(); job.stop(); toast(T('Запрос отменён. Введённые данные сохранены.', 'Сұрау тоқтатылды. Енгізілген деректер сақталды.')); b.focus(); };
+      b.after(c);
+      return job;
+    }
+  };
+  // Mark real generation buttons once: a sparkle icon, no idle animation.
+  function aiMark(b) {
+    if (b.classList.contains('ui-ai-ready')) return;
+    b.classList.add('ui-ai-ready');
+    b.setAttribute('data-action', b.getAttribute('data-action') || 'generate');
+    if (!b.querySelector('.ui-ico')) { var n = lblNode(b); n.insertAdjacentHTML('beforebegin', svg('spark')); }
+  }
+  window.ULAiMark = aiMark;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ai]'), aiMark);
+  // Fluid Tabs: a sliding marker under the chosen tab, both labels always readable, arrows/Home/End on the keyboard.
+  window.ULTabs = function (list, onChange) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role=tab]'));
+    list.classList.add('ui-tabs');
+    var mark = list.querySelector('.ui-tabs-mark') || list.appendChild(Object.assign(document.createElement('span'), { className: 'ui-tabs-mark' }));
+    mark.setAttribute('aria-hidden', 'true');
+    function place(t) { mark.style.width = t.offsetWidth + 'px'; mark.style.transform = 'translateX(' + t.offsetLeft + 'px)'; }
+    function pick(t, focus) {
+      tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
+      place(t); if (focus) t.focus();
+      onChange(t, tabs.indexOf(t));
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(t); });
+      t.addEventListener('keydown', function (e) {
+        var j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (j === undefined) return;
+        e.preventDefault(); pick(tabs[(j + tabs.length) % tabs.length], true);
+      });
+    });
+    var first = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+    tabs.forEach(function (x) { x.tabIndex = x === first ? 0 : -1; });
+    requestAnimationFrame(function () { place(first); list.classList.add('ui-tabs-on'); });
+    window.addEventListener('resize', function () { var s = list.querySelector('[aria-selected=true]'); if (s) place(s); });
+    return { pick: pick };
+  };
+  // Modal for a dangerous step: names the object, red only on the confirm row, Cancel first. Resolves true/false.
+  window.ULConfirm = function (o) {
+    return new Promise(function (done) {
+      var ok = false;
+      var h = ULSheet.open(o.title, o.lead || '', [
+        { icon: 'back', label: o.cancel || T('Отмена', 'Болдырмау'), run: function (say, d) { d.close(); } },
+        { icon: o.icon || 'trash', label: o.confirm, note: o.note || '', danger: true, run: function (say, d) { ok = true; d.close(); } }
+      ]);
+      var d = document.querySelector('dialog.ui-sheet');
+      d.addEventListener('close', function once() { d.removeEventListener('close', once); done(ok); });
+      return h;
+    });
+  };
+  // Algolia White Button: the header "Найти" becomes a calm light button with a magnifier.
+  Array.prototype.forEach.call(document.querySelectorAll('.header-actions a[href*="#search"]'), function (a) { a.classList.add('ui-find'); });
 
   function openProfile() {
     if (!dlg) build();

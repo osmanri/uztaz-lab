@@ -94,14 +94,17 @@
     var data = collect(), b = this;
     var any = data.tasks.some(function (t) { return t.result || t.note; }) || Object.keys(data.about).some(function (k) { return k !== 'version' && data.about[k]; });
     if (!any) { msg('err', 'Ответьте хотя бы на один вопрос.'); return; }
-    b.disabled = true; msg('', 'Отправляем…');
-    fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (j.status === 'success') { msg('ok', 'Спасибо! Ответы отправлены.'); try { localStorage.removeItem(KEY); } catch (e) {} return; }
-        throw new Error(j.message || '');
-      })
-      .catch(function () {
+    msg('', '');
+    // Status Button: success only after the server accepted the answers
+    ULStatus(b, { busy: 'Отправляем…', done: 'Отправлено', fail: 'Не отправлено. Повторить' }, function () {
+      return fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j.status === 'success') { msg('ok', 'Спасибо! Ответы отправлены.'); try { localStorage.removeItem(KEY); } catch (e) {} return true; }
+          throw new Error(j.message || '');
+        });
+    }).then(null, function () {}).then(function () { if ($('pSend').getAttribute('data-state') === 'fail') fail(); });
+    function fail() {
         msg('err', 'Не получилось отправить. Ответы сохранены в этом браузере. Можно отправить их в WhatsApp кнопкой ниже.');
         if (!$('pWa')) {
           var text = 'Отзыв о сайте Ұстаз Лаб\n' + data.tasks.filter(function (t) { return t.result || t.note; }).map(function (t) { return t.n + '. ' + t.title + ': ' + [t.result, t.time, t.note].filter(Boolean).join(' · '); }).join('\n') +
@@ -112,8 +115,7 @@
           a.innerHTML = '<i class="fab fa-whatsapp" aria-hidden="true"></i> Отправить в WhatsApp';
           $('pMsg').after(a);
         }
-      })
-      .then(function () { b.disabled = false; });
+    }
   });
   $('pCsv').addEventListener('click', function () {
     var d = collect(), a = d.about, rows = [['Версия', 'Устройство', 'Язык', 'Предмет', 'Опыт', 'Часть', '№', 'Задача', 'Первый клик', 'Верно', 'Секунд', 'Возвраты', 'Подсказка', 'Результат', 'Время', 'Заметка']];
