@@ -6,7 +6,7 @@
 .sg .sg-hint { margin:8px 0 14px; color:#5e5e5e; font-size:14px; }
 .sg-btn { background:#fff; border:1px solid #c1c1c1; color:#000; border-radius:8px; padding:7px 11px; font-size:13px; line-height:1.4; font-family:inherit; font-weight:600; cursor:pointer; }
 .sg-btn:hover { background:#f2f2f2; }
-.sg .sg-btn:focus-visible, .sg input:focus, .sg select:focus { outline:2px solid #2563eb; outline-offset:-2px; }
+.sg .sg-btn:focus-visible, .sg input:focus, .sg select:focus { outline:2px solid #262626; outline-offset:-2px; }
 .sg [data-do=clear], .sg [data-do=remove] { color:#983f2e; margin-left:auto; }
 .sg [data-do=remove] { border:0; background:transparent; padding:2px 8px; font-size:20px; }
 .sg-config:not(:empty) { padding:10px; margin-bottom:12px; background:#f0f0f0; border-radius:10px; }
@@ -15,8 +15,8 @@
 .sg-scroll { overflow:auto; max-height:385px; border:1px solid #d4d4d4; border-radius:10px; background:white; }
 .sg table { width:100%; border-collapse:separate; border-spacing:0; font-variant-numeric:tabular-nums; }
 .sg tr { background:white; }
-.sg tr:nth-child(even) { background:#f8fafc; }
-.sg th { position:sticky; top:0; z-index:1; background:#2563eb; color:#fdfdfd; font-size:13px; padding:9px 5px; text-align:center; white-space:nowrap; }
+.sg tr:nth-child(even) { background:#fafafa; }
+.sg th { position:sticky; top:0; z-index:1; background:#262626; color:#fdfdfd; font-size:13px; padding:9px 5px; text-align:center; white-space:nowrap; }
 .sg td { text-align:center; padding:3px; border-bottom:1px solid #e8e8e8; }
 .sg td:first-child { padding:0 7px; color:#707070; }
 .sg td input { padding:7px; border:1px solid #dadada; border-radius:6px; font-size:15px; min-width:100px; }
@@ -52,7 +52,7 @@
 }
 .sg-controls { white-space:nowrap; }
 .sg [data-do=absence] { padding:4px 7px; font-size:13px; vertical-align:middle; }
-.sg [data-do=absence][aria-pressed=true] { background:#2563eb; color:white; }
+.sg [data-do=absence][aria-pressed=true] { background:#262626; color:white; }
 .sg [data-do=remove] { vertical-align:middle; }
 .sg-btn:disabled { opacity:.55; cursor:default; }
 

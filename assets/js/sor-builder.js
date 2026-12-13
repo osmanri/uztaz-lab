@@ -5,7 +5,7 @@
 import {
   newWork, newTask, example, check, variantB, findExample, format, points, total, LEVELS,
   studentHtml, teacherHtml, parseVariantLines, parseWorkLines, uid,
-} from './sor-model.js?v=3';
+} from './sor-model.js?v=4';
 
 const $ = (id) => document.getElementById(id);
 const KK = document.documentElement.lang === 'kk';
@@ -521,7 +521,7 @@ function printHtml(h) {
   document.body.appendChild(f);
   const d = f.contentDocument;
   d.open();
-  d.write('<!doctype html><meta charset="utf-8"><title>' + esc(fileTitle()) + '</title><style>body{font:12pt/1.4 Calibri,Arial,sans-serif;margin:16mm}h1{font-size:15pt;color:#000}h2{font-size:13pt;color:#000}table{border-collapse:collapse;width:100%}td,th{border:1px solid #666;padding:4px 6px;vertical-align:top;text-align:left}th{background:#eef2f7}thead{display:table-header-group}tr{break-inside:avoid}</style>' + h);
+  d.write('<!doctype html><meta charset="utf-8"><title>' + esc(fileTitle()) + '</title><style>body{font:12pt/1.4 Calibri,Arial,sans-serif;margin:16mm}h1{font-size:15pt;color:#000}h2{font-size:13pt;color:#000}table{border-collapse:collapse;width:100%}td,th{border:1px solid #666;padding:4px 6px;vertical-align:top;text-align:left}th{background:#eeeeee}thead{display:table-header-group}tr{break-inside:avoid}</style>' + h);
   d.close();
   setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 60000); }, 200);
 }

@@ -2,7 +2,7 @@
    Всё привязано к .lesson-top / #lesson / служебным блокам, чтобы не трогать шапку и подвал сайта. */
 :root {
   --ls-ink: #000;
-  --ls-green: #2563eb;
+  --ls-green: #262626;
   --ls-muted: #525252;
   --ls-line: #d4d4d4;
   --ls-paper: #ffffff;
@@ -81,7 +81,7 @@
   border-radius: 3px;
   padding: clamp(20px, 3vw, 32px);
   margin: 0 0 30px;
-  box-shadow: 0 18px 30px -18px rgba(15,23,42, 0.55);
+  box-shadow: 0 18px 30px -18px rgba(0,0,0, 0.55);
   overflow-wrap: anywhere;
 }
 #lesson article::before,
@@ -93,7 +93,7 @@
   width: 96px;
   height: 24px;
   margin-left: -48px;
-  background: rgba(191,219,254, 0.85);
+  background: rgba(245,245,245, 0.85);
   transform: rotate(-3deg);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
   pointer-events: none;
@@ -313,7 +313,7 @@
 
 /* подсказки и списки */
 .tip {
-  background: #eff6ff;
+  background: #f4f4f5;
   color: #404040;
   padding: 14px 16px;
   border-radius: 8px;
@@ -428,16 +428,16 @@ th {
 #show,
 #board:fullscreen,
 #board.wide {
-  background: #1e3a8a;
+  background: #262626;
   color: var(--ls-chalk);
 }
 #lesson article.lesson-board {
-  border: 14px solid #1d4ed8;
-  border-bottom-color: #1e3a8a;
+  border: 14px solid #404040;
+  border-bottom-color: #262626;
   border-radius: 6px;
   box-shadow:
     inset 0 0 40px rgba(0, 0, 0, 0.35),
-    0 18px 30px -18px rgba(15,23,42, 0.7);
+    0 18px 30px -18px rgba(0,0,0, 0.7);
   overflow: auto;
 }
 #lesson article.lesson-board::before {
@@ -674,12 +674,12 @@ body:has(dialog[open]) {
   color: #525252;
 }
 .lesson-tabs a:hover {
-  border-color: #2563eb;
+  border-color: #262626;
 }
 .lesson-tabs a[aria-current='page'],
 .lesson-tabs a[aria-current='page'] i {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: #262626;
+  border-color: #262626;
   color: #fff;
 }
 .lesson-tabs a[aria-current='page'] i {
@@ -709,5 +709,27 @@ body:has(dialog[open]) {
   box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.4);
 }
 #lesson .pairs button.q {
-  background: #eff6ff;
+  background: #f4f4f5;
 }
+
+/* saved lessons: a row you can see is clickable, with an arrow on the right */
+#lesson .entry button:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 44px 10px 14px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") right 14px center/18px no-repeat;
+  font-family: inherit;
+  font-weight: 600;
+  color: #000;
+  min-height: 52px;
+}
+#lesson .entry button:first-child:hover {
+  background-color: #f4f4f5;
+  border-color: #171717;
+  text-decoration: none;
+}
+#lesson .entry button:first-child small { font-weight: 400; color: #525252; }
+.entry { border-top: 0; }

@@ -1,9 +1,9 @@
 /* Tools use the same Animata buttons as the site: the shared library maps each button to its purpose. */
 (function () {
   if (document.querySelector('link[href*="an-buttons.css"]')) return;
-  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/css/an-buttons.css?v=4';
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/css/an-buttons.css?v=7';
   document.head.appendChild(l);
-  var s = document.createElement('script'); s.src = '/assets/js/an-buttons.js?v=1'; s.defer = true;
+  var s = document.createElement('script'); s.src = '/assets/js/an-buttons.js?v=2'; s.defer = true;
   document.head.appendChild(s);
 })();
 /* CSV for Excel in Kazakhstan and Russia: the tools write ordinary comma CSV; ulExcelCsv turns it into what Excel opens
@@ -61,7 +61,7 @@ window.ulExcelCsv = function (text) {
       d.setAttribute('aria-labelledby', 'ulcT');
       d.style.cssText = 'max-width:min(420px,92vw);border:0;border-radius:16px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#000';
       d.innerHTML = '<p id="ulcT" style="margin:0 0 16px;font-weight:600"></p><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">' +
-        '<button type="button" data-v="0" style="min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#000;font:inherit;cursor:pointer"></button>' +
+        '<button type="button" data-v="0" style="min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #d4d4d4;background:#fff;color:#000;font:inherit;cursor:pointer"></button>' +
         '<button type="button" data-v="1" style="min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#b3261e;color:#fff;font:inherit;font-weight:600;cursor:pointer"></button></div>';
       d.querySelector('p').textContent = text;
       d.querySelector('[data-v="0"]').textContent = k ? 'Болдырмау' : 'Отмена';
@@ -136,9 +136,9 @@ window.ulExcelCsv = function (text) {
     var a = document.createElement('a');
     a.id = 'ulBrand';
     a.href = '/for-teachers/app';
-    a.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 14px;padding:6px 12px;width:max-content;max-width:92%;border-radius:20px;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#000;background:rgba(255,255,255,.92);text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.18)';
+    a.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 14px;padding:6px 12px;width:max-content;max-width:92%;border-radius:20px;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#000;background:rgba(244,241,232,.9);text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.18)';
     var i = document.createElement('img');
-    i.src = '/images/favicon.svg?v=3'; i.alt = ''; i.width = 22; i.height = 22;
+    i.src = '/images/favicon.svg?v=4'; i.alt = ''; i.width = 22; i.height = 22;
     i.style.cssText = 'display:block;width:22px;height:22px;border-radius:6px';
     var t = document.createElement('span');
     t.textContent = 'Ustaz Lab · все инструменты';
