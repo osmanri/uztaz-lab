@@ -65,6 +65,24 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=2';
     const low=lowestTask(s.tasks,s.goals);
     return tr('Все задания выполнены не ниже '+REVIEW_BELOW+'%. Самый низкий результат: ', 'Барлық тапсырма '+REVIEW_BELOW+'% және одан жоғары орындалды. Ең төмен нәтиже: ') + taskLine(low) + '.';
   }
+  // Draft written here from the numbers, without AI: the teacher gets a text even with no free AI requests left.
+  function localDraft(s) {
+    const who = [$('anKind').value, $('anPeriod').value, $('anSubj').value.trim(), $('anGrade').value.trim()].filter(Boolean).join(', ');
+    const lines = [tr('### Анализ результатов', '### Нәтижелерді талдау') + (who ? ': ' + who : ''),
+      tr('Работу писали ', 'Жұмысты жазғандар: ') + s.n + tr(' учащихся', ' оқушы') + (s.absent ? tr(', отсутствовали ', ', келмегендер: ') + s.absent : '') + '.',
+      '- ' + tr('Успеваемость ', 'Үлгерім ') + dc(s.usp) + '%, ' + tr('качество знаний ', 'білім сапасы ') + dc(s.kach) + '%, ' + tr('СОУ ', 'ОДМ ') + dc(s.sou) + '%.',
+      '- ' + tr('Оценки: «5» — ', 'Бағалар: «5» — ') + s.g[5] + ', «4» — ' + s.g[4] + ', «3» — ' + s.g[3] + ', «2» — ' + s.g[2] + '.'];
+    if (s.mode === 'points') lines.push('- ' + tr('Уровни: высокий — ', 'Деңгейлер: жоғары — ') + s.lv.high + tr(', средний — ', ', орта — ') + s.lv.mid + tr(', низкий — ', ', төмен — ') + s.lv.low + '.');
+    const f = focusText(s);
+    if (f) lines.push('- ' + f);
+    const hard = $('anHard').value.trim();
+    if (hard) lines.push('- ' + tr('Затруднения по наблюдению учителя: ', 'Мұғалім байқаған қиындықтар: ') + hard);
+    lines.push(tr('### Что делать дальше', '### Әрі қарай не істеу керек'),
+      '- ' + (s.tasks.length ? tr('Провести работу над ошибками по заданиям из списка для повторения.', 'Қайталау тізіміндегі тапсырмалар бойынша қатемен жұмыс жүргізу.') : tr('Разобрать типичные ошибки по работам учащихся.', 'Оқушы жұмыстарындағы жиі қателерді талдау.')),
+      '- ' + tr('Дать учащимся с низким уровнем задания базового уровня и проверить их через неделю.', 'Төмен деңгейдегі оқушыларға базалық тапсырма беріп, бір аптадан кейін тексеру.'),
+      tr('_Черновик собран по цифрам без ИИ. Кнопка «Написать текст анализа» сделает развёрнутый текст._', '_Жоба ЖИ-сіз сандар бойынша құрылды. «Талдау мәтінін жазу» батырмасы толық мәтін жазады._'));
+    return lines.join(String.fromCharCode(10));
+  }
   function taskLine(item) { return '№' + item.number + (item.goal ? ' (' + item.goal + ')' : '') + ' — ' + dc(item.percent) + '%'; }
   function err(t) { $('anErr').textContent = t || ''; $('anErr').hidden = !t; }
 
@@ -77,7 +95,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=2';
 
     $('anRes').hidden = false;
     $('anNums').innerHTML = table(s) + bars(s);
-    $('anText').innerHTML = '';
+    $('anText').innerHTML = md(localDraft(s));
     $('anFocus').textContent=focusText(s);
     $('anRes').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -102,6 +120,19 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=2';
     }catch{err(tr('Разрешите хранение данных в браузере.','Браузерде дерек сақтауға рұқсат беріңіз.'))}
   });
   if(location.hash==='#scan' && document.querySelector('#anSheet .sg-score')?.value) $('anGo').click();
+  // /sor-analysis?demo=1: a filled example class, so a teacher can try the whole flow at once
+  if (new URLSearchParams(location.search).get('demo') && !document.querySelector('#anSheet .sg-score')?.value) {
+    $('anMode').value = 'tasks';
+    $('anMode').dispatchEvent(new Event('change', { bubbles: true }));
+    const demo = document.querySelector('#anSheet [data-do=demo]');
+    if (demo) {
+      if (!$('anSubj').value) $('anSubj').value = tr('Математика', 'Математика');
+      if (!$('anGrade').value) $('anGrade').value = '7 «А»';
+      if (!$('anPeriod').value) $('anPeriod').value = tr('за 2 четверть', '2-тоқсан');
+      demo.click();
+      setTimeout(() => $('anGo').click(), 50);
+    }
+  }
 
   function md(text) {
     var html = '', list = false;
@@ -110,6 +141,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=2';
       if (/^\s*[-•*]\s+/.test(line)) { if (!list) { html += '<ul>'; list = true; } html += '<li>' + l.replace(/^\s*[-•*]\s+/, '') + '</li>'; return; }
       if (list) { html += '</ul>'; list = false; }
       if (/^#{1,4}\s/.test(line)) html += '<h4>' + l.replace(/^#{1,4}\s/, '') + '</h4>';
+      else if (/^_.+_$/.test(line.trim())) html += '<p class="an-note"><i>' + l.trim().slice(1, -1) + '</i></p>';
       else if (line.trim()) html += '<p>' + l + '</p>';
     });
     return html + (list ? '</ul>' : '');
@@ -149,6 +181,8 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=2';
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   });
 
+
+  $('anPrint').addEventListener('click', function () { if (stats) window.print(); });
 
   $('anCsv').addEventListener('click', function () {
     if (!stats) return;

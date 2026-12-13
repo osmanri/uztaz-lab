@@ -131,6 +131,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/animata.css?v=29">
 <link rel="stylesheet" href="/assets/css/school.css?v=32">
+<link rel="stylesheet" href="/assets/css/shell.css?v=3">
 </head>
 <body>
 
@@ -150,89 +151,21 @@
             <!-- Десктоп-навигация -->
             <nav class="main-nav" role="navigation" aria-label="Главное меню">
                 <ul class="nav-list">
-                    <li class="nav-item"><a href="/" class="nav-link">Главная</a></li>
-                    <li class="nav-item"><a href="/for-teachers/app" class="nav-link">Инструменты</a></li>
-                    <li class="nav-item"><a href="/pricing" class="nav-link">Тарифы</a></li>
-                    <li class="nav-item"><a href="/ai" class="nav-link">ИИ-помощник</a></li>
-                    <li class="nav-item"><a href="/lesson" class="nav-link">Мой урок</a></li>
-                    <li class="nav-item"><a href="/my" class="nav-link">Кабинет</a></li>
-                    <li class="nav-item"><a href="/for-teachers/seminar-webinar" class="nav-link">Обучение</a></li>
-                    <li class="nav-item"><a href="/home/about" class="nav-link">О платформе</a></li>
-                    <li class="nav-item"><a href="/contacts" class="nav-link">Контакты</a></li>
+                    <li class="nav-item"><a href="/" class="nav-link"><i class="fa fa-sun" aria-hidden="true"></i>Сегодня</a></li>
+                    <li class="nav-item"><a href="/my" class="nav-link"><i class="fa fa-folder-open" aria-hidden="true"></i>Мои материалы</a></li>
+                    <li class="nav-item"><a href="/for-teachers/app" class="nav-link"><i class="fa fa-th-large" aria-hidden="true"></i>Все инструменты</a></li>
                 </ul>
             </nav>
 
-            <!-- Правый блок: телефон, мессенджеры и CTA кнопка -->
             <div class="header-actions">
-                <div class="header-messengers">
-                    <a href="tel:+77783907486" class="messenger-btn phone" title="Позвонить: +7 778 390-74-86" aria-label="Позвонить нам">
-                        <i class="fa fa-phone"></i>
-                    </a>
-                    <a href="https://wa.me/+77783907486" target="_blank" rel="noopener noreferrer" class="messenger-btn wa" title="Написать в WhatsApp" aria-label="WhatsApp">
-                        <i class="fab fa-whatsapp"></i>
-                    </a>
-                    <a href="https://t.me/grossmate" target="_blank" rel="noopener noreferrer" class="messenger-btn tg" title="Написать в Telegram" aria-label="Telegram">
-                        <i class="fab fa-telegram-plane"></i>
-                    </a>
-                </div>
-
-                <a href="/order" class="btn btn-primary btn-sm" style="white-space: nowrap;"><i class="fa fa-paper-plane"></i><span>Заказать</span>
-                </a>
-
-                <!-- Кнопка мобильного меню -->
-                <button class="mobile-toggle" aria-label="Открыть навигацию">
-                    <i class="fa fa-bars"></i>
-                </button>
+                <a href="/for-teachers/app#search" class="hdr-icon hdr-search"><i class="fa fa-search" aria-hidden="true"></i><span>Найти</span></a>
+                <a href="/for-teachers/help" class="hdr-icon hdr-help"><i class="fa fa-question-circle" aria-hidden="true"></i><span>Помощь</span></a>
+                <button type="button" class="hdr-icon" data-profile aria-haspopup="dialog"><i class="fa fa-user-circle" aria-hidden="true"></i><span>Профиль</span></button>
             </div>
         </div>
     </div>
 </header>
-
-<!-- Мобильное Меню (Drawer) -->
-<div class="drawer-backdrop"></div>
-<aside class="mobile-drawer" aria-label="Мобильное меню">
-    <div>
-        <div class="drawer-header">
-            <a href="/" class="brand-logo" aria-label="Ұстаз Лаб Главная">
-                <img src="/images/logo.svg?v=2" alt="Ұстаз Лаб — платформа для учителей" width="65" height="38" style="height: 38px; width: auto; object-fit: contain;">
-            </a>
-            <button class="drawer-close" aria-label="Закрыть меню">
-                <i class="fa fa-times"></i>
-            </button>
-        </div>
-
-        <nav class="drawer-nav">
-            <a href="/" class="">Главная</a>
-            <a href="/for-teachers/app" class="">Инструменты</a>
-            <a href="/pricing" class="">Тарифы</a>
-            <a href="/ai" class="">ИИ-помощник</a>
-            <a href="/lesson" class="">Мой урок</a>
-            <a href="/my" class="">Мои материалы</a>
-            <a href="/constructor" class="">Конструктор викторин</a>
-            <a href="/sor-analysis" class="">Анализ СОР и СОЧ</a>
-            <a href="/for-teachers/seminar-webinar" class="">Обучение</a>
-            <a href="/home/about" class="">О платформе</a>
-            <a href="/contacts" class="">Контакты</a>
-            <a href="/order" class="">Заказать</a>
-        </nav>
-    </div>
-
-    <div class="drawer-footer">
-        <a href="tel:+77783907486" class="header-phone" style="justify-content: center;">
-            <i class="fa fa-phone"></i> +7 778 390-74-86
-        </a>
-        <div style="display: flex; gap: 10px; justify-content: center;">
-            <a href="https://wa.me/+77783907486" target="_blank" rel="noopener noreferrer" class="messenger-btn wa" style="width: 44px; height: 44px; font-size: 20px;" aria-label="Написать в WhatsApp" title="Написать в WhatsApp">
-                <i class="fab fa-whatsapp"></i>
-            </a>
-            <a href="https://t.me/grossmate" target="_blank" rel="noopener noreferrer" class="messenger-btn tg" style="width: 44px; height: 44px; font-size: 20px;" aria-label="Написать в Telegram" title="Написать в Telegram">
-                <i class="fab fa-telegram-plane"></i>
-            </a>
-        </div>
-        <a href="/order" class="btn btn-primary" style="width: 100%;"><i class="fa fa-paper-plane"></i> Заказать
-        </a>
-    </div>
-</aside>
+<nav class="tabbar" aria-label="Разделы"><a href="/"><i class="fa fa-sun" aria-hidden="true"></i><span>Сегодня</span></a><a href="/my"><i class="fa fa-folder-open" aria-hidden="true"></i><span>Материалы</span></a><a href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i><span>Инструменты</span></a></nav>
 
 <!-- Основной контент страницы -->
 <main class="site-content" id="mainContent">
@@ -750,9 +683,10 @@
 </button>
 
 <!-- Modern Vanilla JS -->
-<script src="/assets/js/i18n.js?v=42"></script>
+<script src="/assets/js/i18n.js?v=43"></script>
 <script src="/assets/js/app.js?v=2" defer></script>
 
 <script src="/assets/js/animata.js?v=29" defer></script>
+<script src="/assets/js/shell.js?v=2" defer></script>
 </body>
 </html>

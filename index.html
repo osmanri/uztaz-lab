@@ -54,6 +54,8 @@
 <link rel="stylesheet" href="/assets/css/animata.css?v=29">
 <link rel="stylesheet" href="/assets/css/school.css?v=33">
 <style>html:lang(kk) .lesson-ru,html:not(:lang(kk)) .lesson-kk{display:none!important}</style>
+<link rel="stylesheet" href="/assets/css/shell.css?v=3">
+<link rel="stylesheet" href="/assets/css/home.css?v=1">
 </head>
 <body>
 
@@ -73,177 +75,80 @@
             <!-- Десктоп-навигация -->
             <nav class="main-nav" role="navigation" aria-label="Главное меню">
                 <ul class="nav-list">
-                    <li class="nav-item active"><a href="/" class="nav-link">Главная</a></li>
-                    <li class="nav-item"><a href="/for-teachers/app" class="nav-link">Инструменты</a></li>
-                    <li class="nav-item"><a href="/pricing" class="nav-link">Тарифы</a></li>
-                    <li class="nav-item"><a href="/ai" class="nav-link">ИИ-помощник</a></li>
-                    <li class="nav-item"><a href="/lesson" class="nav-link">Мой урок</a></li>
-                    <li class="nav-item"><a href="/my" class="nav-link">Кабинет</a></li>
-                    <li class="nav-item"><a href="/for-teachers/seminar-webinar" class="nav-link">Обучение</a></li>
-                    <li class="nav-item"><a href="/home/about" class="nav-link">О платформе</a></li>
-                    <li class="nav-item"><a href="/contacts" class="nav-link">Контакты</a></li>
+                    <li class="nav-item active"><a href="/" class="nav-link" aria-current="page"><i class="fa fa-sun" aria-hidden="true"></i>Сегодня</a></li>
+                    <li class="nav-item"><a href="/my" class="nav-link"><i class="fa fa-folder-open" aria-hidden="true"></i>Мои материалы</a></li>
+                    <li class="nav-item"><a href="/for-teachers/app" class="nav-link"><i class="fa fa-th-large" aria-hidden="true"></i>Все инструменты</a></li>
                 </ul>
             </nav>
 
-            <!-- Правый блок: телефон, мессенджеры и CTA кнопка -->
             <div class="header-actions">
-                <div class="header-messengers">
-                    <a href="tel:+77783907486" class="messenger-btn phone" title="Позвонить: +7 778 390-74-86" aria-label="Позвонить нам">
-                        <i class="fa fa-phone"></i>
-                    </a>
-                    <a href="https://wa.me/+77783907486" target="_blank" rel="noopener noreferrer" class="messenger-btn wa" title="Написать в WhatsApp" aria-label="WhatsApp">
-                        <i class="fab fa-whatsapp"></i>
-                    </a>
-                    <a href="https://t.me/grossmate" target="_blank" rel="noopener noreferrer" class="messenger-btn tg" title="Написать в Telegram" aria-label="Telegram">
-                        <i class="fab fa-telegram-plane"></i>
-                    </a>
-                </div>
-
-                <a href="/order" class="btn btn-primary btn-sm" style="white-space: nowrap;"><i class="fa fa-paper-plane"></i><span>Заказать</span>
-                </a>
-
-                <!-- Кнопка мобильного меню -->
-                <button class="mobile-toggle" aria-label="Открыть навигацию">
-                    <i class="fa fa-bars"></i>
-                </button>
+                <a href="/for-teachers/app#search" class="hdr-icon hdr-search"><i class="fa fa-search" aria-hidden="true"></i><span>Найти</span></a>
+                <a href="/for-teachers/help" class="hdr-icon hdr-help"><i class="fa fa-question-circle" aria-hidden="true"></i><span>Помощь</span></a>
+                <button type="button" class="hdr-icon" data-profile aria-haspopup="dialog"><i class="fa fa-user-circle" aria-hidden="true"></i><span>Профиль</span></button>
             </div>
         </div>
     </div>
 </header>
-
-<!-- Мобильное Меню (Drawer) -->
-<div class="drawer-backdrop"></div>
-<aside class="mobile-drawer" aria-label="Мобильное меню">
-    <div>
-        <div class="drawer-header">
-            <a href="/" class="brand-logo" aria-label="Ұстаз Лаб Главная">
-                <img src="/images/logo.svg?v=2" alt="Ұстаз Лаб — платформа для учителей" width="65" height="38" style="height: 38px; width: auto; object-fit: contain;">
-            </a>
-            <button class="drawer-close" aria-label="Закрыть меню">
-                <i class="fa fa-times"></i>
-            </button>
-        </div>
-
-        <nav class="drawer-nav">
-            <a href="/" class="active">Главная</a>
-            <a href="/for-teachers/app" class="">Инструменты</a>
-            <a href="/pricing" class="">Тарифы</a>
-            <a href="/ai" class="">ИИ-помощник</a>
-            <a href="/lesson" class="">Мой урок</a>
-            <a href="/my" class="">Мои материалы</a>
-            <a href="/constructor" class="">Конструктор викторин</a>
-            <a href="/sor-analysis" class="">Анализ СОР и СОЧ</a>
-            <a href="/for-teachers/seminar-webinar" class="">Обучение</a>
-            <a href="/home/about" class="">О платформе</a>
-            <a href="/contacts" class="">Контакты</a>
-            <a href="/order" class="">Заказать</a>
-        </nav>
-    </div>
-
-    <div class="drawer-footer">
-        <a href="tel:+77783907486" class="header-phone" style="justify-content: center;">
-            <i class="fa fa-phone"></i> +7 778 390-74-86
-        </a>
-        <div style="display: flex; gap: 10px; justify-content: center;">
-            <a href="https://wa.me/+77783907486" target="_blank" rel="noopener noreferrer" class="messenger-btn wa" style="width: 44px; height: 44px; font-size: 20px;" aria-label="Написать в WhatsApp" title="Написать в WhatsApp">
-                <i class="fab fa-whatsapp"></i>
-            </a>
-            <a href="https://t.me/grossmate" target="_blank" rel="noopener noreferrer" class="messenger-btn tg" style="width: 44px; height: 44px; font-size: 20px;" aria-label="Написать в Telegram" title="Написать в Telegram">
-                <i class="fab fa-telegram-plane"></i>
-            </a>
-        </div>
-        <a href="/order" class="btn btn-primary" style="width: 100%;"><i class="fa fa-paper-plane"></i> Заказать
-        </a>
-    </div>
-</aside>
+<nav class="tabbar" aria-label="Разделы"><a href="/" aria-current="page"><i class="fa fa-sun" aria-hidden="true"></i><span>Сегодня</span></a><a href="/my"><i class="fa fa-folder-open" aria-hidden="true"></i><span>Материалы</span></a><a href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i><span>Инструменты</span></a></nav>
 
 <!-- Основной контент страницы -->
-<main class="site-content" id="mainContent">
-<section class="hero-section" style="padding: 96px 0 72px;"><div class="container" style="text-align:center; max-width: 880px;">
-<span class="badge-pill badge-accent"><i class="fa fa-graduation-cap"></i> Платформа для учителей Казахстана</span>
-<h1 style="margin: 20px 0 18px;" aria-label="Готовьте быстрее уроки, аттестацию, конкурсы и открытые уроки">Готовьте быстрее <span class="az-slot" aria-hidden="true" data-words="уроки|аттестацию|конкурсы|открытые уроки"></span></h1>
-<p style="font-size: 18px; line-height: 1.6; color: var(--color-text-muted); max-width: 720px; margin: 0 auto 32px;">Более 45 готовых интерактивных инструментов для урока, помощь с аттестацией и конкурсами и цифровые материалы на заказ — всё в одном месте и на русском языке.</p>
-<div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-<a class="btn btn-primary" href="/lesson#memory" data-noi18n><i class="fa fa-book-open"></i><span class="lesson-ru">Мой урок</span><span class="lesson-kk">Менің сабағым</span></a>
-<a href="/for-teachers/app" class="btn btn-slide"><span>Открыть инструменты бесплатно</span><i aria-hidden="true">→</i></a>
-<a href="/order" class="btn btn-secondary"><i class="fa fa-pencil-ruler"></i> Заказать материал</a></div>
-<div class="az-stats"><div class="az-stat"><b data-count="45" data-suffix="+">0</b><span>инструментов</span></div><div class="az-stat"><b data-count="12" data-suffix="">0</b><span>предметов</span></div><div class="az-stat"><b>0 ₸</b><span>чтобы начать</span></div></div>
-</div></section>
+<main class="site-content today" id="mainContent">
+<section class="td-top"><div class="container td-wrap">
+ <p class="td-date" id="tdDate">Сегодня</p>
+ <h1 class="td-title">Что делаем сегодня?</h1>
+ <form class="td-search" action="/for-teachers/app" method="get" role="search">
+  <label for="tdQ" class="visually-hidden">Найти инструмент</label>
+  <i class="fa fa-search" aria-hidden="true"></i>
+  <input id="tdQ" name="q" type="search" placeholder="Найти: таймер, СОР, группы, кроссворд…" autocomplete="off" enterkeyhint="search">
+  <button type="submit">Найти</button>
+ </form>
 
-<div class="az-ticker" aria-label="Предметы"><div class="az-ticker-track"><span>Математика</span><span>Физика</span><span>Химия</span><span>Биология</span><span>История</span><span>Информатика</span><span>Казахский язык</span><span>Русский язык</span><span>Английский язык</span><span>География</span><span>Литература</span><span>Начальная школа</span></div></div>
+ <a class="td-continue" id="tdContinue" href="/lesson#memory" hidden>
+  <span class="td-continue-ico" aria-hidden="true"><i class="fa fa-book-open"></i></span>
+  <span class="td-continue-txt"><small>Продолжить урок</small><b id="tdContinueTopic"></b><em id="tdContinueMeta"></em></span>
+  <i class="fa fa-chevron-right" aria-hidden="true"></i>
+ </a>
 
-<section class="section lined" id="new"><div class="container">
-<div class="section-header reveal-init"><span class="badge-pill badge-accent section-tag">Новое</span><h2>Сэкономит вечер уже на этой неделе</h2></div>
-<div class="nw-grid">
- <a class="nw-card nw-hot" href="/sor-analysis"><span class="nw-tag">Конец четверти</span><h3>Анализ СОР и СОЧ</h3><p>Вставьте баллы: успеваемость, качество знаний и СОУ посчитаются сразу, а текст анализа скачается в Word.</p><b>Посчитать →</b></a>
- <a class="nw-card" href="/ai"><span class="nw-tag">ИИ-помощник</span><h3>ҚМЖ, тест или самоанализ</h3><p>Черновик по казахстанской программе за минуту. Есть адаптация для ООП, перевод на казахский и урок на замену.</p><b>Попробовать →</b></a>
- <a class="nw-card" href="/constructor"><span class="nw-tag">Конструктор</span><h3>Викторина по ссылке</h3><p>Соберите вопросы или попросите ИИ, отправьте ссылку в чат класса. Ученики проходят с телефона.</p><b>Собрать →</b></a>
-</div>
-</div></section>
-
-<section class="section board" id="tools"><div class="container">
-<div class="section-header reveal-init"><span class="badge-pill badge-accent section-tag">Каталог</span><h2>Инструменты, которые можно открыть прямо на уроке</h2><p>Откройте в браузере и показывайте классу. Ничего устанавливать не нужно.</p></div>
-<div class="toc-wrap">
- <div class="shots">
-  <a class="shot s1" href="/app/randomizer.html"><img src="/images/screenshot_1_random2-1-1.jpg" alt="Рандомайзер: деление класса на группы" loading="lazy"><span>Рандомайзер для класса</span></a>
-  <a class="shot s2" href="/app/countdown.html"><img src="/images/screenshot_countdown-1.jpg" alt="Таймер обратного отсчёта" loading="lazy"><span>Таймер на урок</span></a>
+ <div class="td-actions">
+  <a class="td-act td-prep" href="/lesson#bundle">
+   <span class="td-ico" aria-hidden="true"><i class="fa fa-pencil-alt"></i></span>
+   <b>Подготовить урок</b>
+   <span>План, задания на трёх уровнях и раздаточный лист по теме</span>
+  </a>
+  <a class="td-act td-run" href="/lesson#board">
+   <span class="td-ico" aria-hidden="true"><i class="fa fa-chalkboard-teacher"></i></span>
+   <b>Провести урок</b>
+   <span>Экран для класса: таймер, выбор ученика, группы, игра</span>
+  </a>
+  <a class="td-act td-check" href="/sor-analysis">
+   <span class="td-ico" aria-hidden="true"><i class="fa fa-clipboard-check"></i></span>
+   <b>Проверить работы</b>
+   <span>Баллы СОР и СОЧ, анализ для педсовета и что повторить</span>
+  </a>
  </div>
- <ol class="toc">
-  <li><a href="/app/randomizer.html"><b>Рандомайзер и деление на группы</b><em>любой предмет</em></a></li>
-  <li><a href="/app/countdown.html"><b>Таймер и обратный отсчёт</b><em>любой предмет</em></a></li>
-  <li><a href="/app/crossword-generator.html"><b>Генератор кроссвордов</b><em>языки, история</em></a></li>
-  <li><a href="/app/periodic-table.html"><b>Таблица Менделеева</b><em>химия</em></a></li>
-  <li><a href="/app/math-task-generator.html"><b>Генератор заданий</b><em>математика</em></a></li>
-  <li><a href="/app/quiz-battle.html"><b>Квиз-батл для класса</b><em>повторение</em></a></li>
- </ol>
-</div>
-<div style="text-align:center;margin-top:34px;"><a href="/for-teachers/app" class="btn btn-primary">Весь каталог</a></div>
+ <p class="td-more"><a href="/lesson#scan"><i class="fa fa-camera" aria-hidden="true"></i> Сфотографировать бланки ответов</a><a href="/constructor"><i class="fa fa-question-circle" aria-hidden="true"></i> Викторина по ссылке</a><a href="/ai"><i class="fa fa-magic" aria-hidden="true"></i> ИИ-помощник</a></p>
 </div></section>
 
-<section class="section lined" id="why"><div class="container">
-<div class="section-header reveal-init"><span class="badge-pill badge-accent section-tag">Зачем это учителю</span><h2>Меньше рутины — больше времени на детей</h2><p>Мы собираем то, что учитель делает каждую неделю, в понятные сервисы.</p></div>
-<div class="notes">
- <ol class="notebook-list">
-  <li><h3>Экономия времени</h3><p>Задания, кроссворды и карточки собираются за минуты, а не вечерами за компьютером.</p></li>
-  <li><h3>Помощь с аттестацией и конкурсами</h3><p>Подскажем, как оформить материалы и портфолио, и сделаем цифровые продукты для конкурсов.</p></li>
-  <li><h3>Урок, который запоминается</h3><p>Игры, викторины и тренажёры повышают интерес и вовлечённость класса.</p></li>
- </ol>
- <aside class="sticky"><h3>Не нашли нужное?</h3><p>Сделаем тренажёр, ЦОР или электронный учебник под вашу методику.</p><a href="/order" class="btn btn-primary">Заказать</a></aside>
-</div></div></section>
+<section class="td-sec"><div class="container td-wrap">
+ <div class="td-demo">
+  <div><b>Первый раз здесь?</b><span>Откройте анализ СОР на готовом примере класса. Ничего вводить не нужно.</span></div>
+  <a class="btn btn-primary" href="/sor-analysis?demo=1">Попробовать на примере</a>
+ </div>
 
-<section class="section cork" id="plans"><div class="container">
-<div class="section-header reveal-init"><span class="badge-pill badge-accent section-tag">Тарифы</span><h2>Начните бесплатно, расширяйте по мере необходимости</h2><p>Бесплатный каталог останется бесплатным. Платные возможности запускаем поэтапно — оставьте заявку на ранний доступ.</p></div>
-<div class="showcase-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center;">
-<div class="showcase-card reveal-init"><h3 class="showcase-title">Бесплатно</h3><p class="showcase-text">Все инструменты каталога без регистрации. Для ежедневной работы на уроке.</p><div class="showcase-action"><a href="/for-teachers/app" style="color: var(--color-accent);">Открыть каталог <i class="fa fa-angle-right"></i></a></div></div><div class="showcase-card reveal-init"><h3 class="showcase-title">Учитель Pro</h3><p class="showcase-text">ИИ-помощник до 60 материалов в час: планы уроков, тесты, самоанализ для аттестации. Без кода 6 материалов в сутки бесплатно.</p><div class="showcase-action"><a href="/ai" style="color: var(--color-accent);">Попробовать помощника <i class="fa fa-angle-right"></i></a></div></div><div class="showcase-card reveal-init"><h3 class="showcase-title">Лицензия для школ</h3><p class="showcase-text">Единый доступ для всех учителей школы и счёт для бухгалтерии.</p><div class="showcase-action"><a href="/pricing#schools" style="color: var(--color-accent);">Подробнее <i class="fa fa-angle-right"></i></a></div></div>
-</div></div></section>
-
-<section class="lead-section" id="lead-form"><div class="container"><div class="lead-grid">
-        <div class="lead-info reveal-init">
-            <span class="section-tag lead-tag">Есть задача?</span>
-            <h2>Расскажите, какой материал вам нужен</h2><p>Оставьте заявку: обсудим, что именно нужно, назовём сроки и стоимость. Первичная консультация бесплатная.</p>
-            <div class="lead-perks"><div class="lead-perk-item"><i class="fa fa-check-circle"></i><span>Подберём готовый инструмент или сделаем новый под вашу тему</span></div><div class="lead-perk-item"><i class="fa fa-check-circle"></i><span>Поможем с материалами для аттестации, конкурсов и открытых уроков</span></div><div class="lead-perk-item"><i class="fa fa-check-circle"></i><span>Работаем с учителями по всему Казахстану, онлайн</span></div></div>
-            <div style="margin-top: 32px;"><div style="font-size: 14px; color: #9AA79F; margin-bottom: 12px;">Быстрая связь в один клик:</div>
-            <div class="lead-contacts-direct">
-                <a href="https://wa.me/+77783907486" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Написать в WhatsApp</a>
-                <a href="https://t.me/grossmate" target="_blank" rel="noopener noreferrer" class="btn btn-telegram"><i class="fab fa-telegram-plane"></i> Написать в Telegram</a>
-            </div></div>
-        </div>
-        <div class="lead-card reveal-init reveal-delay-2"><div class="lead-card-header"><h3>Оставить заявку</h3><p>Мы свяжемся с вами в ближайшее время</p></div><form class="ajax-lead-form" data-source="home-page">
-                    <input type="hidden" name="source" value="Главная страница (home)">
-                    <input type="text" name="website_hp" style="display:none !important;" tabindex="-1" autocomplete="off">
-                    <div class="form-group"><label class="form-label">Ваше имя *</label>
-                        <input type="text" name="name" class="form-control" placeholder="Например: Айгерим Сериковна" required></div>
-                    <div class="form-group"><label class="form-label">Телефон или WhatsApp *</label>
-                        <input type="tel" name="phone" class="form-control phone-mask" placeholder="+7 (___) ___-__-__" required></div>
-                    <div class="form-group"><label class="form-label">Что вас интересует *</label>
-                        <select name="type" class="form-control" required><option value="Заказать интерактивный материал">Заказать интерактивный материал</option><option value="Ранний доступ к тарифу Pro">Ранний доступ к тарифу Pro</option><option value="Лицензия для школы">Лицензия для школы</option><option value="Помощь с аттестацией или конкурсом">Помощь с аттестацией или конкурсом</option><option value="Другой вопрос">Другой вопрос</option></select></div>
-                    <div class="form-group"><label class="form-label">Опишите задачу или пожелания</label>
-                        <textarea name="comment" class="form-control" rows="3" placeholder="Предмет, класс, тема, к какому сроку нужно..."></textarea></div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;"><span>Отправить</span> <i class="fa fa-arrow-right"></i></button>
-                    <div class="form-alert" id="formSuccessAlert"><i class="fa fa-check-circle"></i> Спасибо! Заявка принята, мы свяжемся с вами в ближайшее время.</div>
-                    <p class="form-privacy">Нажимая кнопку, вы соглашаетесь с <a href="/home/privacy-policy" target="_blank">Политикой конфиденциальности</a>.</p>
-                </form></div>
-    </div></div></section>
+ <div class="td-lists">
+  <div class="td-list" id="tdPinnedBox">
+   <h2>Закреплённые</h2>
+   <div class="td-tools" id="tdPinned"></div>
+   <p class="td-hint" id="tdPinnedHint">Нажмите звёздочку у инструмента в каталоге, и он появится здесь.</p>
+  </div>
+  <div class="td-list" id="tdRecentBox">
+   <h2>Недавно открывали</h2>
+   <div class="td-tools" id="tdRecent"></div>
+  </div>
+ </div>
+ <p class="td-all"><a class="btn btn-secondary" href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i> Все инструменты</a></p>
+ <p class="td-note"><i class="fa fa-lock" aria-hidden="true"></i> Бесплатно и без регистрации. Уроки и материалы хранятся только в этом браузере.</p>
+</div></section>
 </main><!-- /#mainContent -->
 
 <!-- Финальный Luxury-футер -->
@@ -361,9 +266,11 @@
 </button>
 
 <!-- Modern Vanilla JS -->
-<script src="/assets/js/i18n.js?v=42"></script>
+<script src="/assets/js/i18n.js?v=43"></script>
 <script src="/assets/js/app.js?v=2" defer></script>
 
 <script src="/assets/js/animata.js?v=29" defer></script>
+<script src="/assets/js/shell.js?v=2" defer></script>
+<script src="/assets/js/home.js?v=2" defer></script>
 </body>
 </html>

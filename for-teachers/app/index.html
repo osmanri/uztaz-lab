@@ -155,6 +155,19 @@
 #apps-catalog .section-header .section-subtitle{display:none}
 }
 </style>
+<link rel="stylesheet" href="/assets/css/shell.css?v=3">
+
+<style>
+.catalog-group-title { grid-column: 1 / -1; margin: 18px 0 -6px; font-size: 22px; color: var(--color-heading, #16302a); }
+.catalog-group-title[hidden] { display: none; }
+.catalog-more-filters { margin: 6px 0 4px; }
+.catalog-more-filters > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: #1F5C4D; }
+.catalog-more-filters[open] > summary { margin-bottom: 10px; }
+@media (max-width: 760px) {
+  .catalog-quick-chips { flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
+  .catalog-quick-chips .catalog-chip { flex: none; }
+}
+</style>
 </head>
 <body>
 
@@ -174,89 +187,21 @@
             <!-- Десктоп-навигация -->
             <nav class="main-nav" role="navigation" aria-label="Главное меню">
                 <ul class="nav-list">
-                    <li class="nav-item"><a href="/" class="nav-link">Главная</a></li>
-                    <li class="nav-item active"><a href="/for-teachers/app" class="nav-link">Инструменты</a></li>
-                    <li class="nav-item"><a href="/pricing" class="nav-link">Тарифы</a></li>
-                    <li class="nav-item"><a href="/ai" class="nav-link">ИИ-помощник</a></li>
-                    <li class="nav-item"><a href="/lesson" class="nav-link">Мой урок</a></li>
-                    <li class="nav-item"><a href="/my" class="nav-link">Кабинет</a></li>
-                    <li class="nav-item"><a href="/for-teachers/seminar-webinar" class="nav-link">Обучение</a></li>
-                    <li class="nav-item"><a href="/home/about" class="nav-link">О платформе</a></li>
-                    <li class="nav-item"><a href="/contacts" class="nav-link">Контакты</a></li>
+                    <li class="nav-item"><a href="/" class="nav-link"><i class="fa fa-sun" aria-hidden="true"></i>Сегодня</a></li>
+                    <li class="nav-item"><a href="/my" class="nav-link"><i class="fa fa-folder-open" aria-hidden="true"></i>Мои материалы</a></li>
+                    <li class="nav-item active"><a href="/for-teachers/app" class="nav-link" aria-current="page"><i class="fa fa-th-large" aria-hidden="true"></i>Все инструменты</a></li>
                 </ul>
             </nav>
 
-            <!-- Правый блок: телефон, мессенджеры и CTA кнопка -->
             <div class="header-actions">
-                <div class="header-messengers">
-                    <a href="tel:+77783907486" class="messenger-btn phone" title="Позвонить: +7 778 390-74-86" aria-label="Позвонить нам">
-                        <i class="fa fa-phone"></i>
-                    </a>
-                    <a href="https://wa.me/+77783907486" target="_blank" rel="noopener noreferrer" class="messenger-btn wa" title="Написать в WhatsApp" aria-label="WhatsApp">
-                        <i class="fab fa-whatsapp"></i>
-                    </a>
-                    <a href="https://t.me/grossmate" target="_blank" rel="noopener noreferrer" class="messenger-btn tg" title="Написать в Telegram" aria-label="Telegram">
-                        <i class="fab fa-telegram-plane"></i>
-                    </a>
-                </div>
-
-                <a href="/order" class="btn btn-primary btn-sm" style="white-space: nowrap;"><i class="fa fa-paper-plane"></i><span>Заказать</span>
-                </a>
-
-                <!-- Кнопка мобильного меню -->
-                <button class="mobile-toggle" aria-label="Открыть навигацию">
-                    <i class="fa fa-bars"></i>
-                </button>
+                <a href="/for-teachers/app#search" class="hdr-icon hdr-search"><i class="fa fa-search" aria-hidden="true"></i><span>Найти</span></a>
+                <a href="/for-teachers/help" class="hdr-icon hdr-help"><i class="fa fa-question-circle" aria-hidden="true"></i><span>Помощь</span></a>
+                <button type="button" class="hdr-icon" data-profile aria-haspopup="dialog"><i class="fa fa-user-circle" aria-hidden="true"></i><span>Профиль</span></button>
             </div>
         </div>
     </div>
 </header>
-
-<!-- Мобильное Меню (Drawer) -->
-<div class="drawer-backdrop"></div>
-<aside class="mobile-drawer" aria-label="Мобильное меню">
-    <div>
-        <div class="drawer-header">
-            <a href="/" class="brand-logo" aria-label="Ұстаз Лаб Главная">
-                <img src="/images/logo.svg?v=2" alt="Ұстаз Лаб — платформа для учителей" width="65" height="38" style="height: 38px; width: auto; object-fit: contain;">
-            </a>
-            <button class="drawer-close" aria-label="Закрыть меню">
-                <i class="fa fa-times"></i>
-            </button>
-        </div>
-
-        <nav class="drawer-nav">
-            <a href="/" class="">Главная</a>
-            <a href="/for-teachers/app" class="active">Инструменты</a>
-            <a href="/pricing" class="">Тарифы</a>
-            <a href="/ai" class="">ИИ-помощник</a>
-            <a href="/lesson" class="">Мой урок</a>
-            <a href="/my" class="">Мои материалы</a>
-            <a href="/constructor" class="">Конструктор викторин</a>
-            <a href="/sor-analysis" class="">Анализ СОР и СОЧ</a>
-            <a href="/for-teachers/seminar-webinar" class="">Обучение</a>
-            <a href="/home/about" class="">О платформе</a>
-            <a href="/contacts" class="">Контакты</a>
-            <a href="/order" class="">Заказать</a>
-        </nav>
-    </div>
-
-    <div class="drawer-footer">
-        <a href="tel:+77783907486" class="header-phone" style="justify-content: center;">
-            <i class="fa fa-phone"></i> +7 778 390-74-86
-        </a>
-        <div style="display: flex; gap: 10px; justify-content: center;">
-            <a href="https://wa.me/+77783907486" target="_blank" rel="noopener noreferrer" class="messenger-btn wa" style="width: 44px; height: 44px; font-size: 20px;" aria-label="Написать в WhatsApp" title="Написать в WhatsApp">
-                <i class="fab fa-whatsapp"></i>
-            </a>
-            <a href="https://t.me/grossmate" target="_blank" rel="noopener noreferrer" class="messenger-btn tg" style="width: 44px; height: 44px; font-size: 20px;" aria-label="Написать в Telegram" title="Написать в Telegram">
-                <i class="fab fa-telegram-plane"></i>
-            </a>
-        </div>
-        <a href="/order" class="btn btn-primary" style="width: 100%;"><i class="fa fa-paper-plane"></i> Заказать
-        </a>
-    </div>
-</aside>
+<nav class="tabbar" aria-label="Разделы"><a href="/"><i class="fa fa-sun" aria-hidden="true"></i><span>Сегодня</span></a><a href="/my"><i class="fa fa-folder-open" aria-hidden="true"></i><span>Материалы</span></a><a href="/for-teachers/app" aria-current="page"><i class="fa fa-th-large" aria-hidden="true"></i><span>Инструменты</span></a></nav>
 
 <!-- Основной контент страницы -->
 <main class="site-content" id="mainContent">
@@ -429,7 +374,7 @@
         </div>
 
         <!-- ПАНЕЛЬ УПРАВЛЕНИЯ БИБЛИОТЕКОЙ: ПОИСК И ФИЛЬТРЫ -->
-        <div class="catalog-toolbar reveal-init">
+        <div class="catalog-toolbar reveal-init" id="search">
             <!-- 1. Строка живого поиска -->
             <div class="catalog-search-wrap">
                 <i class="fa fa-search catalog-search-icon" aria-hidden="true"></i>
@@ -451,7 +396,8 @@
             </div>
 
             <!-- 2. Сетка выпадающих фильтров -->
-            <div class="catalog-filters-grid">
+            <details class="catalog-more-filters"><summary>Ещё фильтры: предмет, формат, задача</summary>
+<div class="catalog-filters-grid">
                 <!-- Фильтр по предметным направлениям -->
                 <div class="catalog-select-group">
                     <label for="catalogSubjectSelect" class="catalog-select-label">
@@ -566,46 +512,23 @@
                                                                         </select>
                 </div>
             </div>
+</details>
 
             <!-- 3. Быстрые чипсы-предметы (Quick Chips) -->
-            <nav class="catalog-quick-chips" aria-label="Быстрый выбор предметной категории">
-                <button type="button" class="catalog-chip active" data-subject="all">
-                    <i class="fa fa-th-large"></i> Все (47)
-                </button>
-                                                            <button type="button" class="catalog-chip" data-subject="math">
-                            <i class="fa fa-calculator"></i> Математика и алгебра (16)
-                        </button>
-                                                                                <button type="button" class="catalog-chip" data-subject="physics">
-                            <i class="fa fa-atom"></i> Физика (4)
-                        </button>
-                                                                                <button type="button" class="catalog-chip" data-subject="chemistry">
-                            <i class="fa fa-flask"></i> Химия (2)
-                        </button>
-                                                                                <button type="button" class="catalog-chip" data-subject="biology">
-                            <i class="fa fa-dna"></i> Биология (4)
-                        </button>
-                                                                                <button type="button" class="catalog-chip" data-subject="geography">
-                            <i class="fa fa-globe-americas"></i> География (2)
-                        </button>
-                                                                                <button type="button" class="catalog-chip" data-subject="history">
-                            <i class="fa fa-landmark"></i> История (6)
-                        </button>
-                                                                                <button type="button" class="catalog-chip" data-subject="languages">
-                            <i class="fa fa-book-open"></i> Языки и литература (9)
-                        </button>
-                                                                                <button type="button" class="catalog-chip" data-subject="informatics">
-                            <i class="fa fa-code"></i> Информатика и программирование (6)
-                        </button>
-                                                                                <button type="button" class="catalog-chip" data-subject="primary">
-                            <i class="fa fa-shapes"></i> Начальная школа (18)
-                        </button>
-                                                                                <button type="button" class="catalog-chip" data-subject="interdisciplinary">
-                            <i class="fa fa-project-diagram"></i> Межпредметные инструменты (11)
-                        </button>
-                                                                                <button type="button" class="catalog-chip" data-subject="universal">
-                            <i class="fa fa-star"></i> Для любого предмета (21)
-                        </button>
-                                                </nav>
+            <nav class="catalog-quick-chips" aria-label="Группы инструментов">
+                <button type="button" class="catalog-chip active" data-group="all"><i class="fa fa-th-large"></i> Все (47)</button>
+                <button type="button" class="catalog-chip" data-group="lesson"><i class="fa fa-chalkboard-teacher"></i> Экран урока (3)</button>
+                <button type="button" class="catalog-chip" data-group="tasks"><i class="fa fa-tasks"></i> Задания для класса (4)</button>
+                <button type="button" class="catalog-chip" data-group="discuss"><i class="fa fa-comments"></i> Обсуждение и ссылки (3)</button>
+                <button type="button" class="catalog-chip" data-group="math"><i class="fa fa-calculator"></i> Математика (8)</button>
+                <button type="button" class="catalog-chip" data-group="science"><i class="fa fa-flask"></i> Физика, химия, биология (7)</button>
+                <button type="button" class="catalog-chip" data-group="lang"><i class="fa fa-book-open"></i> Языки и чтение (3)</button>
+                <button type="button" class="catalog-chip" data-group="history"><i class="fa fa-landmark"></i> История и география (2)</button>
+                <button type="button" class="catalog-chip" data-group="it"><i class="fa fa-code"></i> Информатика и финансы (3)</button>
+                <button type="button" class="catalog-chip" data-group="primary"><i class="fa fa-shapes"></i> Начальная школа (6)</button>
+                <button type="button" class="catalog-chip" data-group="access"><i class="fa fa-universal-access"></i> Доступность и ООП (4)</button>
+                <button type="button" class="catalog-chip" data-group="more"><i class="fa fa-puzzle-piece"></i> Ещё: игры на весь урок (4)</button>
+            </nav>
 
             <!-- 4. Строка статуса и кнопка сброса -->
             <div class="catalog-status-bar">
@@ -623,6 +546,7 @@
         <div id="catalogGrid" class="catalog-grid">
                                             <div class="feature-box card-green no-hover-jump catalog-card" data-title="Рандомайзер чисел и групп"
                      data-id="randomizer"
+                     data-group="lesson" data-order="1"
                      data-subjects="universal"
                      data-formats="generator,game"
                      data-tasks="lesson_management"
@@ -671,6 +595,7 @@
                 </div>
                                             <div class="feature-box card-blue no-hover-jump catalog-card" data-title="Интерактивная карта Казахстана"
                      data-id="kazakhstan-map"
+                     data-group="history" data-order="602"
                      data-subjects="geography,history"
                      data-formats="trainer,visualizer"
                      data-tasks="explanation,practice,assessment"
@@ -719,6 +644,7 @@
                 </div>
                                             <div class="feature-box card-orange no-hover-jump catalog-card" data-title="Колесо фортуны"
                      data-id="spinner"
+                     data-group="lesson" data-order="3"
                      data-subjects="universal"
                      data-formats="generator,game"
                      data-tasks="lesson_management,assessment"
@@ -767,6 +693,7 @@
                 </div>
                                             <div class="feature-box card-orange no-hover-jump catalog-card" data-title="Таймер Pomodoro и обратный отсчет"
                      data-id="countdown"
+                     data-group="lesson" data-order="2"
                      data-subjects="universal"
                      data-formats="timer"
                      data-tasks="lesson_management"
@@ -815,6 +742,7 @@
                 </div>
                                             <div class="feature-box card-purple no-hover-jump catalog-card" data-title="Интерактивная доска идей"
                      data-id="idea-board"
+                     data-group="discuss" data-order="201"
                      data-subjects="universal,interdisciplinary"
                      data-formats="constructor,visualizer"
                      data-tasks="project,lesson_management,research"
@@ -863,6 +791,7 @@
                 </div>
                                             <div class="feature-box card-blue no-hover-jump catalog-card" data-title="Генератор QR-кодов для урока"
                      data-id="qr-generator"
+                     data-group="discuss" data-order="203"
                      data-subjects="universal,informatics"
                      data-formats="generator"
                      data-tasks="lesson_management,project"
@@ -911,6 +840,7 @@
                 </div>
                                             <div class="feature-box card-cyan no-hover-jump catalog-card" data-title="Конструктор учебных карточек"
                      data-id="card-constructor"
+                     data-group="tasks" data-order="101"
                      data-subjects="universal,languages,history,primary"
                      data-formats="constructor,trainer"
                      data-tasks="practice,explanation,assessment"
@@ -959,6 +889,7 @@
                 </div>
                                             <div class="feature-box card-orange no-hover-jump catalog-card" data-title="Генератор кроссвордов"
                      data-id="crossword-generator"
+                     data-group="more" data-order="1001"
                      data-subjects="universal,languages,history,biology,geography"
                      data-formats="generator,game"
                      data-tasks="practice,assessment,logic"
@@ -1007,6 +938,7 @@
                 </div>
                                             <div class="feature-box card-purple no-hover-jump catalog-card" data-title="Облако слов (Word Cloud)"
                      data-id="word-cloud"
+                     data-group="discuss" data-order="202"
                      data-subjects="languages,universal,interdisciplinary"
                      data-formats="visualizer,generator"
                      data-tasks="research,explanation,assessment"
@@ -1055,6 +987,7 @@
                 </div>
                                             <div class="feature-box card-blue no-hover-jump catalog-card" data-title="Генератор математических примеров"
                      data-id="math-examples"
+                     data-group="math" data-order="301"
                      data-subjects="math,primary"
                      data-formats="generator,trainer"
                      data-tasks="practice,assessment"
@@ -1103,6 +1036,7 @@
                 </div>
                                             <div class="feature-box card-cyan no-hover-jump catalog-card" data-title="Координатный тренажёр"
                      data-id="coordinate-trainer"
+                     data-group="math" data-order="305"
                      data-subjects="math"
                      data-formats="trainer,game"
                      data-tasks="practice,logic,assessment"
@@ -1151,6 +1085,7 @@
                 </div>
                                             <div class="feature-box card-warning no-hover-jump catalog-card" data-title="Теорема Пифагора"
                      data-id="pythagorean-theorem"
+                     data-group="math" data-order="307"
                      data-subjects="math"
                      data-formats="laboratory,visualizer,trainer"
                      data-tasks="explanation,research,practice"
@@ -1199,6 +1134,7 @@
                 </div>
                                             <div class="feature-box card-green no-hover-jump catalog-card" data-title="Симулятор теории вероятностей"
                      data-id="probability-simulator"
+                     data-group="math" data-order="308"
                      data-subjects="math,interdisciplinary"
                      data-formats="simulator,laboratory"
                      data-tasks="research,explanation,logic"
@@ -1247,6 +1183,7 @@
                 </div>
                                             <div class="feature-box card-warning no-hover-jump catalog-card" data-title="Визуализация обыкновенных дробей"
                      data-id="fraction-simulator"
+                     data-group="math" data-order="304"
                      data-subjects="math,primary"
                      data-formats="visualizer,trainer"
                      data-tasks="explanation,practice"
@@ -1295,6 +1232,7 @@
                 </div>
                                             <div class="feature-box card-cyan no-hover-jump catalog-card" data-title="Математическое лото"
                      data-id="math-loto"
+                     data-group="primary" data-order="806"
                      data-subjects="math,primary"
                      data-formats="game,trainer"
                      data-tasks="practice,assessment,logic"
@@ -1343,6 +1281,7 @@
                 </div>
                                             <div class="feature-box card-blue no-hover-jump catalog-card" data-title="Графопостроитель математических функций"
                      data-id="function-plotter"
+                     data-group="math" data-order="306"
                      data-subjects="math"
                      data-formats="visualizer"
                      data-tasks="explanation,research,practice"
@@ -1391,6 +1330,7 @@
                 </div>
                                             <div class="feature-box card-blue no-hover-jump catalog-card" data-title="Симулятор движения (Кинематика)"
                      data-id="motion-simulator"
+                     data-group="science" data-order="401"
                      data-subjects="physics,math"
                      data-formats="simulator,laboratory"
                      data-tasks="research,explanation,practice"
@@ -1439,6 +1379,7 @@
                 </div>
                                             <div class="feature-box card-orange no-hover-jump catalog-card" data-title="Виртуальные электрические цепи"
                      data-id="electric-circuits"
+                     data-group="science" data-order="402"
                      data-subjects="physics"
                      data-formats="laboratory,simulator,trainer"
                      data-tasks="research,practice,explanation"
@@ -1487,6 +1428,7 @@
                 </div>
                                             <div class="feature-box card-cyan no-hover-jump catalog-card" data-title="Симулятор линз и геометрической оптики"
                      data-id="lens-simulator"
+                     data-group="science" data-order="403"
                      data-subjects="physics"
                      data-formats="simulator,laboratory,visualizer"
                      data-tasks="explanation,research,practice"
@@ -1535,6 +1477,7 @@
                 </div>
                                             <div class="feature-box card-purple no-hover-jump catalog-card" data-title="Интерактивная таблица Менделеева"
                      data-id="periodic-table"
+                     data-group="science" data-order="404"
                      data-subjects="chemistry"
                      data-formats="visualizer,trainer,quiz"
                      data-tasks="explanation,research,assessment"
@@ -1583,6 +1526,7 @@
                 </div>
                                             <div class="feature-box card-green no-hover-jump catalog-card" data-title="Конструктор молекул и химических связей"
                      data-id="molecule-constructor"
+                     data-group="science" data-order="405"
                      data-subjects="chemistry"
                      data-formats="constructor,laboratory,trainer"
                      data-tasks="practice,logic,explanation"
@@ -1631,6 +1575,7 @@
                 </div>
                                             <div class="feature-box card-green no-hover-jump catalog-card" data-title="Симулятор фотосинтеза"
                      data-id="photosynthesis-simulator"
+                     data-group="science" data-order="406"
                      data-subjects="biology"
                      data-formats="simulator,laboratory"
                      data-tasks="research,explanation,logic"
@@ -1679,6 +1624,7 @@
                 </div>
                                             <div class="feature-box card-cyan no-hover-jump catalog-card" data-title="Строение клетки (Цитология)"
                      data-id="cell-structure"
+                     data-group="science" data-order="407"
                      data-subjects="biology,primary"
                      data-formats="visualizer,trainer,quiz"
                      data-tasks="explanation,research,assessment"
@@ -1727,6 +1673,7 @@
                 </div>
                                             <div class="feature-box card-blue no-hover-jump catalog-card" data-title="Word Match (Тренажёр парных понятий)"
                      data-id="word-match"
+                     data-group="tasks" data-order="102"
                      data-subjects="languages,universal,primary"
                      data-formats="game,trainer,constructor"
                      data-tasks="practice,assessment,logic"
@@ -1775,6 +1722,7 @@
                 </div>
                                             <div class="feature-box card-purple no-hover-jump catalog-card" data-title="Sentence Builder (Конструктор предложений)"
                      data-id="sentence-builder"
+                     data-group="lang" data-order="503"
                      data-subjects="languages"
                      data-formats="trainer,game,constructor"
                      data-tasks="practice,logic,assessment"
@@ -1823,6 +1771,7 @@
                 </div>
                                             <div class="feature-box card-warning no-hover-jump catalog-card" data-title="Grammar Trainer (Грамматический спринт)"
                      data-id="grammar-trainer"
+                     data-group="lang" data-order="502"
                      data-subjects="languages"
                      data-formats="trainer,quiz"
                      data-tasks="practice,assessment"
@@ -1871,6 +1820,7 @@
                 </div>
                                             <div class="feature-box card-orange no-hover-jump catalog-card" data-title="History Timeline (Хронологическая лента)"
                      data-id="history-timeline"
+                     data-group="history" data-order="601"
                      data-subjects="history,interdisciplinary"
                      data-formats="visualizer,trainer,constructor"
                      data-tasks="explanation,research,assessment"
@@ -1919,6 +1869,7 @@
                 </div>
                                             <div class="feature-box card-purple no-hover-jump catalog-card" data-title="Escape Room (Образовательный квест)"
                      data-id="escape-room"
+                     data-group="more" data-order="1002"
                      data-subjects="universal,informatics,math,history"
                      data-formats="quest,game,constructor"
                      data-tasks="logic,project,practice"
@@ -1967,6 +1918,7 @@
                 </div>
                                             <div class="feature-box card-green no-hover-jump catalog-card" data-title="Конструктор настольных игр"
                      data-id="board-game"
+                     data-group="more" data-order="1003"
                      data-subjects="universal,interdisciplinary,primary"
                      data-formats="game,constructor"
                      data-tasks="practice,assessment,lesson_management"
@@ -2015,6 +1967,7 @@
                 </div>
                                             <div class="feature-box card-orange no-hover-jump catalog-card" data-title="Quiz Battle (Интеллектуальная битва)"
                      data-id="quiz-battle"
+                     data-group="tasks" data-order="103"
                      data-subjects="universal,interdisciplinary,informatics"
                      data-formats="quiz,game,constructor"
                      data-tasks="assessment,practice,logic"
@@ -2063,6 +2016,7 @@
                 </div>
                                             <div class="feature-box card-blue no-hover-jump catalog-card" data-title="Образовательный детектив (Detective Game)"
                      data-id="detective-game"
+                     data-group="more" data-order="1004"
                      data-subjects="universal,interdisciplinary,history,biology,physics"
                      data-formats="game,quest,constructor"
                      data-tasks="logic,research,project"
@@ -2111,6 +2065,7 @@
                 </div>
                                             <div class="feature-box card-cyan no-hover-jump catalog-card" data-title="Экономический симулятор"
                      data-id="economic-simulator"
+                     data-group="it" data-order="703"
                      data-subjects="interdisciplinary,universal"
                      data-formats="simulator,game"
                      data-tasks="practice,logic,project"
@@ -2159,6 +2114,7 @@
                 </div>
                                             <div class="feature-box card-blue no-hover-jump catalog-card" data-title="Тренажёр Python"
                      data-id="python-trainer"
+                     data-group="it" data-order="701"
                      data-subjects="informatics,universal"
                      data-formats="trainer,laboratory,simulator"
                      data-tasks="practice,logic,assessment"
@@ -2207,6 +2163,7 @@
                 </div>
                                             <div class="feature-box card-orange no-hover-jump catalog-card" data-title="Найди ошибку в коде (Code Debugger)"
                      data-id="code-debugger"
+                     data-group="it" data-order="702"
                      data-subjects="informatics"
                      data-formats="trainer,game"
                      data-tasks="logic,practice,assessment"
@@ -2255,6 +2212,7 @@
                 </div>
                                             <div class="feature-box card-cyan no-hover-jump catalog-card" data-title="Тренажёр уравнений"
                      data-id="equation-trainer"
+                     data-group="math" data-order="303"
                      data-subjects="math"
                      data-formats="trainer,visualizer"
                      data-tasks="explanation,practice,logic"
@@ -2303,6 +2261,7 @@
                 </div>
                                             <div class="feature-box card-purple no-hover-jump catalog-card" data-title="Генератор математических задач и бланков"
                      data-id="math-task-generator"
+                     data-group="math" data-order="302"
                      data-subjects="math,primary"
                      data-formats="generator,constructor"
                      data-tasks="assessment,practice,lesson_management"
@@ -2351,6 +2310,7 @@
                 </div>
                                             <div class="feature-box card-green no-hover-jump catalog-card" data-title="Состав числа"
                      data-id="number-composition"
+                     data-group="primary" data-order="802"
                      data-subjects="math,primary"
                      data-formats="trainer,visualizer,game"
                      data-tasks="explanation,practice,assessment"
@@ -2399,6 +2359,7 @@
                 </div>
                                             <div class="feature-box card-warning no-hover-jump catalog-card" data-title="Конструктор слогов и слов"
                      data-id="syllable-builder"
+                     data-group="primary" data-order="803"
                      data-subjects="languages,primary"
                      data-formats="trainer,constructor,game"
                      data-tasks="explanation,practice,logic"
@@ -2447,6 +2408,7 @@
                 </div>
                                             <div class="feature-box card-blue no-hover-jump catalog-card" data-title="Устный счёт"
                      data-id="mental-math"
+                     data-group="primary" data-order="801"
                      data-subjects="math,primary"
                      data-formats="trainer,game"
                      data-tasks="practice,assessment,logic"
@@ -2495,6 +2457,7 @@
                 </div>
                                             <div class="feature-box card-cyan no-hover-jump catalog-card" data-title="Учимся определять время"
                      data-id="time-trainer"
+                     data-group="primary" data-order="804"
                      data-subjects="math,primary,universal"
                      data-formats="trainer,visualizer,simulator"
                      data-tasks="explanation,practice,assessment"
@@ -2543,6 +2506,7 @@
                 </div>
                                             <div class="feature-box card-green no-hover-jump catalog-card" data-title="Магазин: учимся считать деньги"
                      data-id="math-shop"
+                     data-group="primary" data-order="805"
                      data-subjects="math,primary,interdisciplinary"
                      data-formats="game,simulator,trainer"
                      data-tasks="practice,logic,project"
@@ -2591,6 +2555,7 @@
                 </div>
                                             <div class="feature-box card-purple no-hover-jump catalog-card" data-title="Читай и понимай"
                      data-id="reading-comprehension"
+                     data-group="lang" data-order="501"
                      data-subjects="languages,primary"
                      data-formats="trainer,quiz"
                      data-tasks="practice,assessment,logic"
@@ -2639,6 +2604,7 @@
                 </div>
                                             <div class="feature-box card-orange no-hover-jump catalog-card" data-title="Визуальное расписание"
                      data-id="visual-schedule"
+                     data-group="access" data-order="903"
                      data-subjects="universal,primary"
                      data-formats="constructor,visualizer,timer"
                      data-tasks="lesson_management,explanation"
@@ -2687,6 +2653,7 @@
                 </div>
                                             <div class="feature-box card-cyan no-hover-jump catalog-card" data-title="Коммуникационная доска AAC"
                      data-id="aac-board"
+                     data-group="access" data-order="904"
                      data-subjects="universal,primary"
                      data-formats="constructor,trainer,visualizer"
                      data-tasks="lesson_management,explanation"
@@ -2735,6 +2702,7 @@
                 </div>
                                             <div class="feature-box card-blue no-hover-jump catalog-card" data-title="Адаптивный читатель"
                      data-id="adaptive-reader"
+                     data-group="access" data-order="902"
                      data-subjects="languages,universal,primary"
                      data-formats="visualizer,trainer"
                      data-tasks="explanation,practice"
@@ -2783,6 +2751,7 @@
                 </div>
                                             <div class="feature-box card-warning no-hover-jump catalog-card" data-title="Конструктор адаптированных заданий"
                      data-id="adapted-task-builder"
+                     data-group="access" data-order="901"
                      data-subjects="universal,primary,interdisciplinary"
                      data-formats="constructor,generator"
                      data-tasks="lesson_management,explanation,practice"
@@ -2831,6 +2800,7 @@
                 </div>
                                             <div class="feature-box card-green no-hover-jump catalog-card" data-title="Генератор дифференцированных заданий"
                      data-id="differentiated-tasks"
+                     data-group="tasks" data-order="104"
                      data-subjects="universal,interdisciplinary,math,informatics"
                      data-formats="generator,constructor"
                      data-tasks="assessment,practice,lesson_management"
@@ -2985,7 +2955,7 @@
 <!-- ==============================================================================
      ИЗОЛИРОВАННЫЙ СКРИПТ ПОИСКА И МНОГОКРИТЕРИАЛЬНОЙ ФИЛЬТРАЦИИ КАТАЛОГА
      ============================================================================== -->
-<script src="/assets/js/i18n.js?v=42"></script>
+<script src="/assets/js/i18n.js?v=43"></script>
 <script>
 (() => {
     'use strict';
@@ -2996,7 +2966,10 @@
         const subjectSelect = document.getElementById('catalogSubjectSelect');
         const formatSelect = document.getElementById('catalogFormatSelect');
         const taskSelect = document.getElementById('catalogTaskSelect');
-        const quickChips = document.querySelectorAll('.catalog-chip[data-subject]');
+        const quickChips = document.querySelectorAll('.catalog-chip[data-group]');
+        let selectedGroup = 'all';
+        const GROUP_NAMES = {"lesson": "Экран урока", "tasks": "Задания для класса", "discuss": "Обсуждение и ссылки", "math": "Математика", "science": "Физика, химия, биология", "lang": "Языки и чтение", "history": "История и география", "it": "Информатика и финансы", "primary": "Начальная школа", "access": "Доступность и ООП", "more": "Ещё: игры на весь урок"};
+        const headings = Object.keys(GROUP_NAMES).map((g, i) => { const h = document.createElement('h3'); h.className = 'catalog-group-title'; h.dataset.group = g; h.style.order = String(i * 100); h.textContent = GROUP_NAMES[g]; return h; });
         const countDisplay = document.getElementById('catalogFoundCount');
         const resetBtn = document.getElementById('catalogResetBtn');
         const emptyResetBtn = document.getElementById('catalogEmptyResetBtn');
@@ -3108,8 +3081,9 @@
 
             // Синхронизация быстрых чипсов с селектом предмета
             quickChips.forEach(chip => {
-                const chipSub = chip.getAttribute('data-subject');
-                chip.classList.toggle('active', chipSub === selectedSubject);
+                const on = chip.getAttribute('data-group') === selectedGroup;
+                chip.classList.toggle('active', on);
+                chip.setAttribute('aria-pressed', on ? 'true' : 'false');
             });
 
             // Each word of the request becomes a set of variants: synonyms, both languages, wrong keyboard layout
@@ -3128,14 +3102,15 @@
                 // Поиск: совпадение всех введённых слов в мета-строке приложения
                 const matchesSearch = terms.length === 0 || terms.every(term => term.some(re => re.test(cardSearch)));
                 // Title matches go first
-                card.style.order = terms.length ? String(-terms.filter(term => term.some(re => re.test(cardTitle))).length) : '';
+                card.style.order = terms.length ? String(-terms.filter(term => term.some(re => re.test(cardTitle))).length) : (card.getAttribute('data-order') || '');
 
                 // Фильтры: логическое И между категориями (Subject && Format && Task)
                 const matchesSubject = selectedSubject === 'all' || cardSubjects.includes(selectedSubject);
                 const matchesFormat = selectedFormat === 'all' || cardFormats.includes(selectedFormat);
                 const matchesTask = selectedTask === 'all' || cardTasks.includes(selectedTask);
 
-                const isVisible = matchesSearch && matchesSubject && matchesFormat && matchesTask;
+                const matchesGroup = selectedGroup === 'all' || card.getAttribute('data-group') === selectedGroup;
+                const isVisible = matchesSearch && matchesSubject && matchesFormat && matchesTask && matchesGroup;
 
                 if (isVisible) {
                     card.classList.remove('is-hidden');
@@ -3151,7 +3126,10 @@
             }
 
             // Показ кнопки «Сбросить фильтры» только при наличии активных фильтров
-            const hasActiveFilter = query.length > 0 || selectedSubject !== 'all' || selectedFormat !== 'all' || selectedTask !== 'all';
+            const hasActiveFilter = query.length > 0 || selectedSubject !== 'all' || selectedFormat !== 'all' || selectedTask !== 'all' || selectedGroup !== 'all';
+            // Headings between groups only in the plain full list
+            const plain = !query.length && selectedSubject === 'all' && selectedFormat === 'all' && selectedTask === 'all';
+            headings.forEach(h => { h.hidden = !plain || !cards.some(c => !c.classList.contains('is-hidden') && c.getAttribute('data-group') === h.dataset.group); });
             if (resetBtn) {
                 resetBtn.style.display = hasActiveFilter ? 'inline-flex' : 'none';
             }
@@ -3171,6 +3149,7 @@
             if (subjectSelect) subjectSelect.value = 'all';
             if (formatSelect) formatSelect.value = 'all';
             if (taskSelect) taskSelect.value = 'all';
+            selectedGroup = 'all';
             applyFilters();
             if (searchInput) searchInput.focus();
         }
@@ -3208,13 +3187,21 @@
         // Клик по быстрым чипсам предметов
         quickChips.forEach(chip => {
             chip.addEventListener('click', () => {
-                const sub = chip.getAttribute('data-subject');
-                if (subjectSelect) {
-                    subjectSelect.value = sub;
-                    applyFilters();
-                }
+                selectedGroup = chip.getAttribute('data-group');
+                applyFilters();
             });
         });
+        if (grid) headings.forEach(h => grid.appendChild(h));
+        // Search from the home page: /for-teachers/app?q=...
+        const startQuery = new URLSearchParams(location.search).get('q');
+        if (startQuery && searchInput) {
+            searchInput.value = startQuery.slice(0, 80);
+            setTimeout(() => {
+                const target = !actionsBox.hidden ? actionsBox : document.getElementById('search');
+                window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 80 });
+            }, 60);
+        }
+        if (location.hash === '#search' && searchInput) setTimeout(() => searchInput.focus(), 80);
 
         // Кнопки сброса
         if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
@@ -3544,5 +3531,6 @@
 <script src="/assets/js/fav.js?v=3" defer></script>
 
 <script src="/assets/js/animata.js?v=29" defer></script>
+<script src="/assets/js/shell.js?v=2" defer></script>
 </body>
 </html>

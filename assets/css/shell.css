@@ -1,0 +1,107 @@
+/* Site shell: three-item menu, icon buttons with labels, phone tab bar, profile panel, and the shared action icons
+   (Word, PDF, print, share). Loaded after style.css on every site page. */
+
+/* ---------- Header ---------- */
+.site-header .main-nav .nav-list { gap: 4px; }
+.site-header .main-nav .nav-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.site-header .main-nav .nav-link i { font-size: 15px; opacity: .85; }
+.hdr-icon {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 52px; min-height: 44px; padding: 4px 6px; border: 0; border-radius: 12px; background: transparent;
+  color: var(--color-heading, #16302a); font: inherit; font-size: 11.5px; font-weight: 700; line-height: 1.1;
+  text-decoration: none; cursor: pointer;
+}
+.hdr-icon i { font-size: 19px; color: #1F5C4D; }
+.hdr-icon:hover, .hdr-icon:focus-visible { background: rgba(31, 92, 77, .08); }
+.hdr-icon:focus-visible, .tabbar a:focus-visible, .act:focus-visible { outline: 3px solid #e0b33a; outline-offset: 2px; }
+.header-actions { display: flex; align-items: center; gap: 6px; }
+
+/* ---------- Phone: top shows name, language, profile; bottom has the three sections ---------- */
+.tabbar { display: none; }
+@media (max-width: 991px) {
+  .site-header .main-nav { display: none; }
+  .hdr-icon.hdr-search, .hdr-icon.hdr-help { display: none; }
+  .tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; display: grid; grid-template-columns: repeat(3, 1fr);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: rgba(253, 251, 245, .97);
+    border-top: 1px solid rgba(22, 48, 42, .12); box-shadow: 0 -4px 18px rgba(0, 0, 0, .06);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .tabbar a {
+    display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 48px; padding: 4px;
+    border-radius: 12px; color: #4b5c57; font-size: 12px; font-weight: 700; text-decoration: none;
+  }
+  .tabbar a i { font-size: 21px; }
+  .tabbar a[aria-current="page"] { color: #1F5C4D; background: rgba(31, 92, 77, .09); }
+  body.has-tabbar { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  body.has-tabbar #scrollToTopBtn, body.has-tabbar .scroll-top-btn { bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+}
+@media print { .tabbar, .site-header { display: none !important; } }
+
+/* ---------- Profile panel ---------- */
+dialog.profile {
+  position: fixed; inset: 0; margin: auto; height: max-content;
+  width: min(440px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; border: 0; border-radius: 18px;
+  background: #fffdf7; color: #16302a; box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+}
+dialog.profile::backdrop { background: rgba(10, 25, 20, .45); }
+.profile-in { padding: 20px 20px 16px; }
+.profile-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.profile-head h2 { margin: 0; font-size: 22px; }
+.profile-close { width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgba(31, 92, 77, .08); font-size: 20px; cursor: pointer; }
+.profile section { padding: 14px 0; border-top: 1px solid rgba(22, 48, 42, .1); }
+.profile section:first-of-type { border-top: 0; }
+.profile h3 { margin: 0 0 8px; font-size: 15px; }
+.profile p { margin: 0 0 10px; font-size: 14px; color: #4b5c57; }
+.profile .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.profile input[type="text"] { flex: 1; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1.5px solid #cfd8d3; border-radius: 10px; font: inherit; font-size: 16px; }
+.profile .status { margin-top: 8px; font-size: 14px; font-weight: 600; }
+.profile .status.ok { color: #1d6b3a; }
+.profile .status.warn { color: #8a5a00; }
+.profile .status.err { color: #a8261b; }
+.profile-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.profile-links a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px; border-radius: 10px; color: inherit; text-decoration: none; font-size: 14px; font-weight: 600; background: rgba(31, 92, 77, .05); }
+.profile-links a i { color: #1F5C4D; width: 18px; text-align: center; }
+.profile .logout { width: 100%; min-height: 48px; border: 1.5px solid #c9472f; border-radius: 12px; background: #fff; color: #a8261b; font: inherit; font-weight: 700; cursor: pointer; }
+.profile .pbtn { min-height: 44px; padding: 8px 14px; border: 1.5px solid #1F5C4D; border-radius: 10px; background: #fff; color: #1F5C4D; font: inherit; font-weight: 700; cursor: pointer; }
+.profile .pbtn.primary { background: #1F5C4D; color: #fff; }
+
+/* ---------- Action icons, iPhone style: icon on top, label under it ---------- */
+.act {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 5px;
+  min-width: 72px; min-height: 64px; padding: 8px 6px; border: 0; border-radius: 14px; background: transparent;
+  color: #16302a; font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.15; text-align: center;
+  text-decoration: none; cursor: pointer; vertical-align: top;
+}
+.act:hover { background: rgba(31, 92, 77, .07); }
+.act:disabled { opacity: .45; cursor: default; }
+.act .ico { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; flex: none; }
+.acts { display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-start; }
+/* Word: blue square with a white W */
+.ico-word { background: #185abd; color: #fff; font: 800 20px/1 Arial, sans-serif; }
+.ico-word::before { content: "W"; }
+/* PDF: red document with a folded corner */
+.ico-pdf { background: no-repeat center/30px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 2h13l7 7v19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z' fill='%23e0261b'/%3E%3Cpath d='M20 2v5a2 2 0 0 0 2 2h5z' fill='%23ff8a80'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='8' font-weight='700' fill='%23fff' text-anchor='middle'%3EPDF%3C/text%3E%3C/svg%3E"); }
+/* Print: printer */
+.ico-print { background: no-repeat center/30px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%2316302a' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M9 11V4h14v7'/%3E%3Crect x='3' y='11' width='26' height='12' rx='3'/%3E%3Crect x='9' y='19' width='14' height='9' fill='%23fff'/%3E%3Ccircle cx='24' cy='15' r='1' fill='%2316302a'/%3E%3C/svg%3E"); }
+/* Share: square with an arrow up, as on iPhone */
+.ico-share { background: no-repeat center/28px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23007aff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 12H8a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V14a2 2 0 0 0-2-2h-3'/%3E%3Cpath d='M16 20V3M10.5 8.5 16 3l5.5 5.5'/%3E%3C/svg%3E"); }
+/* Copy: two sheets */
+.ico-copy { background: no-repeat center/28px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%2316302a' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='10' y='10' width='17' height='19' rx='3' fill='%23fff'/%3E%3Cpath d='M22 6V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v17a2 2 0 0 0 2 2h1'/%3E%3C/svg%3E"); }
+/* Save to my materials: folder */
+.ico-save { background: no-repeat center/30px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 8a2 2 0 0 1 2-2h7l3 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z' fill='%23f5b83d'/%3E%3Cpath d='M3 12h26v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z' fill='%23fcd06b'/%3E%3C/svg%3E"); }
+/* Show on screen: display */
+.ico-screen { background: no-repeat center/30px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%2316302a' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='26' height='17' rx='2' fill='%23e8f1ee'/%3E%3Cpath d='M12 28h8M16 22v6'/%3E%3C/svg%3E"); }
+/* WhatsApp and Telegram keep their brand colours */
+.ico-wa { background: #25d366; color: #fff; font-size: 21px; }
+.ico-tg { background: #229ed9; color: #fff; font-size: 19px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Pages with their own button frames: the icon buttons stay flat */
+#lesson .act, .ai-tools .act, .qz-actions .act, .att-actions .act { border: 0 !important; background: transparent !important; box-shadow: none !important; min-height: 64px; padding: 8px 6px !important; color: #16302a !important; }
+#lesson .act:hover, .ai-tools .act:hover, .qz-actions .act:hover { background: rgba(31, 92, 77, .07) !important; }
+#lesson .act.small { min-width: 56px; min-height: 52px; font-size: 11.5px; }
+#lesson .act.small .ico { width: 28px; height: 28px; background-size: 24px; }
+/* Each picture sits on its own tile, like an iPhone app icon, so it reads on light and dark backgrounds */
+.ico-print, .ico-copy, .ico-share, .ico-screen, .ico-pdf, .ico-save { background-color: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .18); }
+.ico-word, .ico-wa, .ico-tg { box-shadow: 0 1px 3px rgba(0, 0, 0, .18); }
+#lesson .act, .ai-tools .act, .qz-actions .act, .att-actions .act { color: inherit !important; }
