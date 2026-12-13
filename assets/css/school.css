@@ -68,7 +68,7 @@ main{overflow-x:clip}
 .cork .showcase-card:hover{transform:translateY(-4px)}
 .cork .az-glowb{display:none}
 /* no tape, no pins */
-.lead-card::before,.cork .section-header::before,.cork .showcase-card::after,.shot::after,.ai-form::before{content:none!important;display:none!important}
+.lead-card::before,.cork .showcase-card::after,.shot::after,.ai-form::before{content:none!important;display:none!important}
 
 /* footer */
 .site-footer.luxury-footer{background:#f4f4f5!important}
@@ -436,3 +436,32 @@ main{overflow-x:clip}
 .catalog-format-tag{color:#525252!important}
 /* pricing plans: one per row on phones (two columns pushed the Pro card past the screen edge) */
 @media(max-width:600px){.showcase-grid[style*="minmax(260px"]{grid-template-columns:1fr!important}}
+
+/* ===== Blurry Blob from Animata (animata.design, background/blurry-blob, MIT License, (c) Animata):
+   two soft blobs (blue-400 and purple-400, opacity .45, blur-3xl, multiply) that pulse behind headings,
+   so a section with only text on gray is not flat. ===== */
+@keyframes an-pop-blob{0%{transform:scale(1)}33%{transform:scale(1.2)}66%{transform:scale(.8)}100%{transform:scale(1)}}
+:is(.section-header,.page-hero>.container,.td-top,.lead-info){position:relative;isolation:isolate}
+:is(.section-header,.page-hero>.container,.td-top,.lead-info)::before,
+:is(.section-header,.page-hero>.container,.td-top,.lead-info)::after{
+  content:""!important;display:block!important;position:absolute;z-index:-1;width:288px;height:288px;padding:0;border-radius:2px;
+  opacity:.45;mix-blend-mode:multiply;filter:blur(64px);pointer-events:none;animation:an-pop-blob 4s infinite;background:#60a5fa}
+:is(.section-header,.page-hero>.container,.td-top,.lead-info)::before{top:-40px;right:8%;left:auto;bottom:auto}
+:is(.section-header,.page-hero>.container,.td-top,.lead-info)::after{top:10px;left:6%;right:auto;bottom:auto;background:#c084fc;animation-delay:-2s}
+.td-top::before{right:2%}.td-top::after{left:-4%}
+@media (max-width:860px){
+  :is(.section-header,.page-hero>.container,.td-top,.lead-info)::before,
+  :is(.section-header,.page-hero>.container,.td-top,.lead-info)::after{width:180px;height:180px;filter:blur(48px)}
+  :is(.section-header,.page-hero>.container,.td-top,.lead-info)::before{right:-20px}
+  :is(.section-header,.page-hero>.container,.td-top,.lead-info)::after{left:-30px}
+}
+.section,.page-hero,.today,.lead-section{overflow-x:clip}
+@media (prefers-reduced-motion:reduce){:is(.section-header,.page-hero>.container,.td-top,.lead-info)::before,:is(.section-header,.page-hero>.container,.td-top,.lead-info)::after{animation:none}}
+@media print{:is(.section-header,.page-hero>.container,.td-top,.lead-info)::before,:is(.section-header,.page-hero>.container,.td-top,.lead-info)::after{display:none!important}}
+/* plain text blocks lie on a white card with a soft blob, not straight on the gray */
+.section>.container>div:not([class]):has(>p){position:relative;isolation:isolate;overflow:hidden;background:#fff;border:1px solid var(--card-line);border-radius:18px;box-shadow:var(--card-shadow);padding:clamp(20px,4vw,36px)!important}
+.section>.container>div:not([class]):has(>p)::before{content:"";position:absolute;z-index:-1;right:-80px;bottom:-90px;width:240px;height:240px;border-radius:2px;background:#c084fc;opacity:.3;mix-blend-mode:multiply;filter:blur(64px);animation:an-pop-blob 4s infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.section>.container>div:not([class]):has(>p)::before{animation:none}}
+.lined,.nb{background-image:none!important}
+.pricelist,.notebook-list,.toc{background:#fff;border:1px solid var(--card-line);border-radius:18px;box-shadow:var(--card-shadow);padding:clamp(18px,3.5vw,32px)!important}
+.pricelist li+li,.notebook-list li+li{border-top:1px solid #f0f0f0;padding-top:14px}
