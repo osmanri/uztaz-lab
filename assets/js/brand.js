@@ -1,7 +1,7 @@
 /* Tools use the same Animata buttons as the site: the shared library maps each button to its purpose. */
 (function () {
   if (document.querySelector('link[href*="an-buttons.css"]')) return;
-  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/css/an-buttons.css?v=2';
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/css/an-buttons.css?v=4';
   document.head.appendChild(l);
   var s = document.createElement('script'); s.src = '/assets/js/an-buttons.js?v=1'; s.defer = true;
   document.head.appendChild(s);

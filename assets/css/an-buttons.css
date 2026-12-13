@@ -179,48 +179,38 @@ a:hover>.an-start.an-look::after{background:var(--an-arrow-orange) 4px 50%/16px 
   .an-ai-sky,.an-ripple-dot{display:none!important}
 }
 
-/* ===== One palette for all buttons: black for actions, white for tools, the AI gradient as the only colour.
-   Shapes and motion stay as in Animata; only the colours are taken from the site's gray theme. ===== */
-:root{
-  --an-ink:#171717;--an-ink-2:#404040;--an-soft:#f4f4f5;
-  --an-arrow-ink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
-}
-/* Get started: light pill, black circle; on hover the colours swap */
-.an-start.an{background-color:var(--an-soft)!important;color:var(--an-ink)!important;box-shadow:inset 0 0 0 1px #e5e5e5!important}
-.an-start.an::after{background:var(--an-arrow-ink) -20px 50%/16px no-repeat,var(--an-arrow) 4px 50%/16px no-repeat,var(--an-ink)!important}
-.an-start.an:hover:not(:disabled),a:hover>.an-start.an-look{background-color:var(--an-ink)!important;color:#fff!important}
-.an-start.an:hover:not(:disabled)::after,a:hover>.an-start.an-look::after{background:var(--an-arrow-ink) 4px 50%/16px no-repeat,var(--an-arrow) 28px 50%/16px no-repeat,#fff!important}
-/* Slide Arrow: the panel is black */
-.an-slide.an{border-color:#e5e5e5!important}
-.an-slide.an::before{background:var(--an-arrow) right 12px center/16px no-repeat,var(--an-ink)!important}
-/* Status */
-.an-status.an{background-color:var(--an-ink)!important}
-.an-status.an:hover:not(:disabled){background-color:var(--an-ink-2)!important}
-.an-status.an[data-state=done]::before{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 12.5 3 3 5-6'/%3E%3C/svg%3E") center/16px no-repeat!important}
-/* Search: the Algolia ledge in black */
-.an-blue.an{background-image:linear-gradient(90deg,#3f3f46,var(--an-ink))!important;
-  box-shadow:rgba(0,0,0,.25) 0 2px 4px,rgba(0,0,0,.18) 0 7px 13px -3px,#000 0 -3px 0 inset!important}
-.an-blue.an:hover:not(:disabled){box-shadow:rgba(0,0,0,.25) 0 4px 8px,rgba(0,0,0,.18) 0 7px 13px -3px,#000 0 -3px 0 inset!important}
-.an-blue.an:focus{box-shadow:#000 0 0 0 1.5px inset,rgba(0,0,0,.25) 0 2px 4px,#000 0 -3px 0 inset!important}
-.an-blue.an:active:not(:disabled){box-shadow:#000 0 3px 7px inset!important}
-/* Tools: white with a neutral ledge */
-.an-white.an{color:var(--an-ink)!important;background-color:#fff!important;box-shadow:rgba(0,0,0,.12) 0 2px 4px,rgba(0,0,0,.1) 0 7px 13px -3px,#e4e4e7 0 -3px 0 inset!important}
-.an-white.an:hover:not(:disabled){box-shadow:rgba(0,0,0,.14) 0 4px 8px,rgba(0,0,0,.1) 0 7px 13px -3px,#e4e4e7 0 -3px 0 inset!important}
-.an-white.an:focus{box-shadow:#d4d4d8 0 0 0 1.5px inset,rgba(0,0,0,.12) 0 2px 4px,#e4e4e7 0 -3px 0 inset!important}
-.an-white.an:active:not(:disabled){box-shadow:#e4e4e7 0 3px 7px inset!important}
-.an-white.an .ui-ico{color:var(--an-ink)}
-.an-white.an.ui-file .ui-txt small{color:#52525b}
-/* Duolingo: black with a gray top layer */
-.an-duo.an{background-color:var(--an-ink)!important}
-.an-duo.an::before{background:#3f3f46!important}
-/* Shining, Work, Follow: black */
-.an-shine.an{background-color:var(--an-ink)!important;outline-color:rgba(23,23,23,0)!important}
-.an-shine.an:hover:not(:disabled){outline-color:var(--an-ink)!important}
-.an-work.an{background-color:var(--an-ink)!important;color:#fff!important}
-.an-follow.an{background-color:var(--an-ink)!important}
-.an-follow.an.on,.an-follow.an[aria-pressed=true]{background-color:#fff!important;color:var(--an-ink)!important;box-shadow:inset 0 0 0 1.5px var(--an-ink)!important}
-/* Answer choices: white, the black circle fills under the pointer */
-.an-ripple.an{background-color:#fff!important;color:var(--an-ink)!important;box-shadow:inset 0 0 0 1px #e5e5e5!important}
-.an-ripple.an:hover:not(:disabled){color:#fff!important}
-.an-ripple-dot{background:var(--an-ink)}
-.an:focus-visible{outline-color:var(--an-ink)!important}
+/* ===== One family for every button: Animata "Algolia Blue" for what matters (create, save, check, next, start,
+   order, Pro, AI, search) and "Algolia White" for everything else (back, catalog, print, copy, answers,
+   favourites). Same shape and lift for both; what each button does still decides which of the two it gets. ===== */
+:is(.an-start,.an-status,.an-ai,.an-blue,.an-duo,.an-shine,.an-work,.an-white,.an-slide,.an-ripple,.an-follow).an{
+  border:0!important;border-radius:6px!important;outline:0!important;padding:6px 18px!important;min-height:48px!important;
+  font-family:inherit!important;font-weight:600!important;text-transform:none!important;letter-spacing:normal!important;line-height:1.25!important;
+  filter:none!important;overflow:hidden!important;min-width:fit-content;transition:transform .15s,box-shadow .15s!important}
+:is(.an-start,.an-slide,.an-duo,.an-shine,.an-work,.an-ai,.an-ripple).an::before,
+:is(.an-start,.an-slide,.an-duo,.an-shine,.an-work,.an-ai,.an-ripple).an::after{content:none!important;display:none!important}
+.an-ripple-dot{display:none!important}
+/* blue: the important ones */
+:is(.an-start,.an-status,.an-ai,.an-blue,.an-duo,.an-shine,.an-work).an,
+.an-ai.an[aria-busy=true]{color:#fff!important;background:linear-gradient(90deg,#0ea5e9,#2563eb)!important;
+  box-shadow:rgba(45,35,66,.4) 0 2px 4px,rgba(45,35,66,.3) 0 7px 13px -3px,rgba(58,65,111,.5) 0 -3px 0 inset!important}
+:is(.an-start,.an-status,.an-ai,.an-blue,.an-duo,.an-shine,.an-work).an:hover:not(:disabled),a:hover>.an-start.an-look{
+  color:#fff!important;background:linear-gradient(90deg,#0ea5e9,#2563eb)!important;transform:translateY(-2px)!important;
+  box-shadow:rgba(45,35,66,.4) 0 4px 8px,rgba(45,35,66,.3) 0 7px 13px -3px,#3c4fe0 0 -3px 0 inset!important}
+:is(.an-start,.an-status,.an-ai,.an-blue,.an-duo,.an-shine,.an-work).an:active:not(:disabled){transform:translateY(2px)!important;box-shadow:#3c4fe0 0 3px 7px inset!important}
+.an-status.an[data-state=fail]{background:#dc2626!important}
+.an-status.an[data-state=done]::before{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 12.5 3 3 5-6'/%3E%3C/svg%3E") center/16px no-repeat!important}
+.an-ai.an{overflow:visible!important}
+/* white: everything else */
+:is(.an-white,.an-slide,.an-ripple,.an-follow).an{color:#1e293b!important;background:#fcfcfd!important;
+  box-shadow:rgba(45,35,66,.4) 0 2px 4px,rgba(45,35,66,.3) 0 7px 13px -3px,#d6d6e7 0 -3px 0 inset!important}
+:is(.an-white,.an-slide,.an-ripple,.an-follow).an:hover:not(:disabled){color:#1e293b!important;background:#fcfcfd!important;padding:6px 18px!important;transform:translateY(-2px)!important;
+  box-shadow:rgba(45,35,66,.4) 0 4px 8px,rgba(45,35,66,.3) 0 7px 13px -3px,#d6d6e7 0 -3px 0 inset!important}
+:is(.an-white,.an-slide,.an-ripple,.an-follow).an:active:not(:disabled){transform:translateY(2px)!important;box-shadow:#d6d6e7 0 3px 7px inset!important}
+.an-white.an.an-danger,.an-white.an.an-danger .ui-ico{color:#b91c1c!important}
+.an-follow.an.on,.an-follow.an[aria-pressed=true]{color:#2563eb!important;box-shadow:#2563eb 0 0 0 1.5px inset,rgba(45,35,66,.3) 0 2px 4px!important}
+.an-ripple.an.ok{background:#16a34a!important;color:#fff!important}
+.an-ripple.an.bad{background:#dc2626!important;color:#fff!important}
+.an:focus-visible{outline:3px solid #2563eb!important;outline-offset:3px!important}
+.an.an-sm{min-height:40px!important}
+@media (pointer:coarse){.an.an-sm{min-height:44px!important}}
+@media (prefers-reduced-motion:reduce){.an,.an:hover,.an:active{transform:none!important}}
