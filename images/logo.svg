@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 262 64" width="262" height="64" role="img" aria-label="Ustaz Lab">
+<!-- Ustaz Lab logo: a lab flask on a school board, in the gray site colours. -->
 <g>
-  <rect width="64" height="64" rx="15" fill="#a8743f"/>
-  <rect x="5" y="5" width="54" height="47" rx="9" fill="#22423a"/>
-  <rect x="9" y="52.6" width="46" height="4.6" rx="2.3" fill="#74491f"/>
-  <rect x="38" y="50.3" width="9.5" height="3.2" rx="1.6" fill="#f4f1e8"/>
-  <path d="M19 33 H45 L50 41.5 Q52.5 46.5 46.5 46.5 H17.5 Q11.5 46.5 14 41.5 Z" fill="#f5c242" fill-opacity=".9"/>
-  <circle cx="25" cy="40.5" r="2.1" fill="#22423a"/><circle cx="37.5" cy="38.6" r="1.7" fill="#22423a"/><circle cx="31.5" cy="42.6" r="1.2" fill="#22423a"/>
-  <circle cx="30.5" cy="26.5" r="1.9" fill="#f4f1e8"/><circle cx="35.2" cy="22" r="1.4" fill="#f4f1e8"/>
-  <path d="M23.5 10 H40.5 M26 10 V21 L14 41.5 Q11.5 46.5 17.5 46.5 H46.5 Q52.5 46.5 50 41.5 L38 21 V10" fill="none" stroke="#f4f1e8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="64" height="64" rx="15" fill="#3f3f46"/>
+  <rect x="5" y="5" width="54" height="47" rx="9" fill="#18181b"/>
+  <rect x="9" y="52.6" width="46" height="4.6" rx="2.3" fill="#27272a"/>
+  <rect x="38" y="50.3" width="9.5" height="3.2" rx="1.6" fill="#fafafa"/>
+  <path d="M19 33 H45 L50 41.5 Q52.5 46.5 46.5 46.5 H17.5 Q11.5 46.5 14 41.5 Z" fill="#d4d4d4" fill-opacity=".9"/>
+  <circle cx="25" cy="40.5" r="2.1" fill="#18181b"/><circle cx="37.5" cy="38.6" r="1.7" fill="#18181b"/><circle cx="31.5" cy="42.6" r="1.2" fill="#18181b"/>
+  <circle cx="30.5" cy="26.5" r="1.9" fill="#fafafa"/><circle cx="35.2" cy="22" r="1.4" fill="#fafafa"/>
+  <path d="M23.5 10 H40.5 M26 10 V21 L14 41.5 Q11.5 46.5 17.5 46.5 H46.5 Q52.5 46.5 50 41.5 L38 21 V10" fill="none" stroke="#fafafa" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<g transform="translate(76 4)" fill="none" stroke="#1f5c4d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(76 4)" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
 <path transform="translate(0 0)" d="M0 10 V28 Q0 40 9 40 Q18 40 18 28 V10"/>
 <path transform="translate(23.5 0)" d="M13 23 C10 19.5 2.5 19.5 2.5 25 C2.5 30.5 13.5 29.5 13.5 35 C13.5 41 5 41 1.5 37"/>
 <path transform="translate(44.0 0)" d="M5.5 11 V35 Q5.5 40 10.5 40 H12 M0 20 H12"/>
