@@ -130,7 +130,7 @@
     }
     .lang-btn.active {
       background: white;
-      color: #134e4a;
+      color: #000;
       box-shadow: 0 2px 4px rgba(0,0,0,0.15);
     }
 
@@ -202,11 +202,11 @@
       transition: all 0.2s ease;
     }
     .tab-btn:hover {
-      color: var(--primary);
+      color: #000;
       background: #f0fdfa;
     }
     .tab-btn.active {
-      color: var(--primary);
+      color: #000;
       border-bottom-color: var(--primary);
       background: #ccfbf1;
     }
@@ -250,7 +250,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      color: #134e4a;
+      color: #000;
       flex-wrap: wrap;
       gap: 0.5rem;
     }
@@ -370,7 +370,7 @@
     .details-title h3 {
       font-size: 1.3rem;
       font-weight: 800;
-      color: #134e4a;
+      color: #000;
     }
     .details-title .sub-names {
       font-size: 0.82rem;
@@ -390,7 +390,7 @@
       text-transform: uppercase;
       letter-spacing: 0.3px;
     }
-    .tag-plant { background: #d1fae5; color: #065f46; }
+    .tag-plant { background: #d1fae5; color: #000; }
     .tag-animal { background: #fee2e2; color: #991b1b; }
     .tag-both { background: #e0e7ff; color: #3730a3; }
     .tag-energy { background: #fef3c7; color: #92400e; }
@@ -417,7 +417,7 @@
       padding: 0.65rem 0.85rem;
       border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
       font-size: 0.88rem;
-      color: #134e4a;
+      color: #000;
     }
 
     /* Library Tab */
@@ -465,7 +465,7 @@
       color: var(--text-muted);
       transition: all 0.2s;
     }
-    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip:hover { border-color: var(--primary); color: #000; }
     .chip.active { background: #0d9488; color: white; border-color: #0d9488; }
 
     .library-grid {
@@ -509,7 +509,7 @@
     .lib-card-title h4 {
       font-size: 1.05rem;
       font-weight: 700;
-      color: #134e4a;
+      color: #000;
     }
     .lib-card-sub {
       font-size: 0.8rem;
@@ -538,7 +538,7 @@
     }
     .compare-cell-box h3 {
       font-size: 1.15rem;
-      color: #134e4a;
+      color: #000;
       margin-bottom: 0.5rem;
     }
 
@@ -741,7 +741,7 @@
     .quiz-q-num {
       font-size: 0.8rem;
       font-weight: 700;
-      color: var(--primary);
+      color: #000;
       text-transform: uppercase;
       margin-bottom: 0.3rem;
     }
@@ -934,7 +934,7 @@
           <div class="cell-viewer-container" id="cellViewerBox">
             <div class="viewer-toolbar">
               <div class="tool-pill">
-                <span style="font-size: 0.82rem; font-weight: 700; color: #134e4a;" id="viewerCellTitle">Растительная клетка</span>
+                <span style="font-size: 0.82rem; font-weight: 700; color: #000;" id="viewerCellTitle">Растительная клетка</span>
               </div>
               <div class="tool-pill">
                 <button class="btn btn-sm btn-outline" id="btnZoomIn" title="Увеличить">➕</button>
@@ -1050,7 +1050,7 @@
         </div>
 
         <!-- Comparative table -->
-        <h4 style="font-size: 1.05rem; font-weight: 700; color: #134e4a; margin-bottom: 0.75rem;" data-i18n="tableHeader">Сравнительная таблица признаков:</h4>
+        <h4 style="font-size: 1.05rem; font-weight: 700; color: #000; margin-bottom: 0.75rem;" data-i18n="tableHeader">Сравнительная таблица признаков:</h4>
         <div class="diff-table-wrap">
           <table class="diff-table">
             <thead>
@@ -1124,7 +1124,7 @@
           <div class="diff-targets-list" id="diffTargetsList">
             <!-- Badges populated by JS -->
           </div>
-          <div id="diffGameReward" style="display:none; margin-top:0.75rem; color:#065f46; font-weight:700;">
+          <div id="diffGameReward" style="display:none; margin-top:0.75rem; color:#000; font-weight:700;">
             🎉 Поздравляем! Вы успешно выявили все главные структурные отличия растительной и животной клеток!
           </div>
         </div>
@@ -1242,7 +1242,7 @@
       <div class="card">
         <div class="card-title">
           <span>🏆 <span data-i18n="quizTitle">Итоговая викторина: Строение клетки</span></span>
-          <div style="font-size: 0.95rem; font-weight: 700; color: var(--primary);" id="quizScoreBadge">
+          <div style="font-size: 0.95rem; font-weight: 700; color: #000;" id="quizScoreBadge">
             Счёт: <span id="quizScore">0</span> / <span id="quizTotal">20</span>
           </div>
         </div>
@@ -3193,7 +3193,7 @@
       DYSFUNCTION_DATA.forEach((item, idx) => {
         const card = document.createElement('div');
         card.className = 'dysfunction-card' + (idx === 0 ? ' active' : '');
-        card.innerHTML = `<div style="font-weight:700; color:#134e4a;">${item.icon} ${item.name[STATE.lang]}</div>`;
+        card.innerHTML = `<div style="font-weight:700; color:#000;">${item.icon} ${item.name[STATE.lang]}</div>`;
         card.addEventListener('click', () => {
           document.querySelectorAll('.dysfunction-card').forEach(c => c.classList.remove('active'));
           card.classList.add('active');
@@ -3734,11 +3734,11 @@
         if (missedTopics.size > 0) {
           topicsMsg = `<div style="margin-top:0.5rem; color:#991b1b;">Рекомендуем повторить темы: <strong>${Array.from(missedTopics).join(', ')}</strong>.</div>`;
         } else {
-          topicsMsg = `<div style="margin-top:0.5rem; color:#065f46; font-weight:700;">Идеальный результат! Вы блестяще владеете цитологией!</div>`;
+          topicsMsg = `<div style="margin-top:0.5rem; color:#000; font-weight:700;">Идеальный результат! Вы блестяще владеете цитологией!</div>`;
         }
 
         box.innerHTML = `
-          <h3 style="color:#134e4a; font-size:1.2rem;">🏆 Тестирование завершено! Результат: ${score} из ${QUIZ_DATA.length} (${pct}%)</h3>
+          <h3 style="color:#000; font-size:1.2rem;">🏆 Тестирование завершено! Результат: ${score} из ${QUIZ_DATA.length} (${pct}%)</h3>
           ${topicsMsg}
         `;
       }
@@ -3795,7 +3795,7 @@
     }
 
   </script>
-<script src="/assets/js/i18n.js?v=48"></script>
-<script src="/assets/js/brand.js?v=4" defer></script>
+<script src="/assets/js/i18n.js?v=50"></script>
+<script src="/assets/js/brand.js?v=6" defer></script>
 </body>
 </html>

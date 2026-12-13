@@ -312,7 +312,7 @@
     document.body.appendChild(f);
     var d = f.contentDocument;
     d.open();
-    d.write('<!doctype html><meta charset="utf-8"><title>' + esc(title) + '</title><style>body{font:12pt/1.45 Calibri,Arial,sans-serif;margin:16mm;color:#111}h1,h2,h3,h4{color:#1F5C4D;margin:14px 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #666;padding:4px 6px;vertical-align:top;text-align:left}th{background:#E9EFE6}thead{display:table-header-group}tr{break-inside:avoid}</style>' + html);
+    d.write('<!doctype html><meta charset="utf-8"><title>' + esc(title) + '</title><style>body{font:12pt/1.45 Calibri,Arial,sans-serif;margin:16mm;color:#111}h1,h2,h3,h4{color:#000;margin:14px 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #666;padding:4px 6px;vertical-align:top;text-align:left}th{background:#E9EFE6}thead{display:table-header-group}tr{break-inside:avoid}</style>' + html);
     d.close();
     setTimeout(function () { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function () { f.remove(); }, 60000); }, 200);
   }

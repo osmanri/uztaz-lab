@@ -125,7 +125,7 @@
     '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>' +
     [['Title', 36], ['Heading1', 30], ['Heading2', 26], ['Heading3', 24]].map(function (s) {
       return '<w:style w:type="paragraph" w:styleId="' + s[0] + '"><w:name w:val="' + (s[0] === 'Title' ? 'Title' : 'heading ' + s[0].slice(-1)) + '"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/>' +
-        '<w:pPr><w:keepNext/><w:spacing w:before="240" w:after="120"/></w:pPr><w:rPr><w:b/><w:color w:val="1F5C4D"/><w:sz w:val="' + s[1] + '"/></w:rPr></w:style>';
+        '<w:pPr><w:keepNext/><w:spacing w:before="240" w:after="120"/></w:pPr><w:rPr><w:b/><w:color w:val="000000"/><w:sz w:val="' + s[1] + '"/></w:rPr></w:style>';
     }).join('') + '</w:styles>';
 
   function build(title, html) {

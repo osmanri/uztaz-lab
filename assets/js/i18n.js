@@ -190,7 +190,7 @@
     if (ha) ha.insertBefore(mk('lang-switch-top'), ha.firstChild);
     else if (IS_APP && !document.querySelector('[data-site-languages]')) {
       var ab = mk('lang-switch-app');
-      ab.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:99999;height:32px;min-width:46px;padding:0 10px;font:700 12px/1 system-ui,sans-serif;letter-spacing:.04em;border:1.5px solid #1f5c4d;border-radius:8px;background:#fffdf6;color:#1f5c4d;cursor:pointer;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)';
+      ab.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:99999;height:32px;min-width:46px;padding:0 10px;font:700 12px/1 system-ui,sans-serif;letter-spacing:.04em;border:1.5px solid #1f5c4d;border-radius:8px;background:#fffdf6;color:#000;cursor:pointer;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)';
       document.body.appendChild(ab);
     }
     var df = document.querySelector('.drawer-footer');

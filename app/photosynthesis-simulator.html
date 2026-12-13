@@ -129,7 +129,7 @@
     }
     .lang-btn.active {
       background: white;
-      color: #064e3b;
+      color: #000;
       box-shadow: 0 2px 4px rgba(0,0,0,0.15);
     }
 
@@ -191,11 +191,11 @@
       transition: all 0.2s ease;
     }
     .tab-btn:hover {
-      color: var(--primary);
+      color: #000;
       background: #f0fdf4;
     }
     .tab-btn.active {
-      color: var(--primary);
+      color: #000;
       border-bottom-color: var(--primary);
       background: #ecfdf5;
     }
@@ -239,7 +239,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      color: #064e3b;
+      color: #000;
     }
 
     /* Buttons */
@@ -349,7 +349,7 @@
     .metric-value {
       font-size: 1.4rem;
       font-weight: 800;
-      color: #064e3b;
+      color: #000;
     }
     .metric-sub {
       font-size: 0.75rem;
@@ -385,7 +385,7 @@
       padding: 0.15rem 0.5rem;
       border-radius: 4px;
       font-size: 0.9rem;
-      color: #064e3b;
+      color: #000;
     }
     .slider-input {
       width: 100%;
@@ -567,7 +567,7 @@
     .preset-title {
       font-weight: 700;
       font-size: 0.92rem;
-      color: #064e3b;
+      color: #000;
       margin-bottom: 0.25rem;
       display: flex;
       align-items: center;
@@ -615,7 +615,7 @@
     .quiz-q-num {
       font-size: 0.8rem;
       font-weight: 700;
-      color: var(--primary);
+      color: #000;
       text-transform: uppercase;
       margin-bottom: 0.3rem;
     }
@@ -936,7 +936,7 @@
       <!-- Chemical balance & Atoms -->
       <div class="balance-box">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-          <h3 style="color: #064e3b; font-size: 1.15rem;" data-i18n="chemBalanceTitle">⚖️ Химическая основа и закон сохранения атомов</h3>
+          <h3 style="color: #000; font-size: 1.15rem;" data-i18n="chemBalanceTitle">⚖️ Химическая основа и закон сохранения атомов</h3>
           <button class="btn btn-sm btn-outline" id="btnToggleMolecules" data-i18n="toggleMolecules">Показать молекулярные схемы</button>
         </div>
         <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.35rem;" data-i18n="chemBalanceSub">
@@ -959,11 +959,11 @@
             </div>
           </div>
 
-          <div style="font-size: 1.8rem; text-align: center; color: var(--primary);">➔</div>
+          <div style="font-size: 1.8rem; text-align: center; color: #000;">➔</div>
 
           <!-- Products -->
           <div class="balance-side">
-            <h4 style="color: #059669; margin-bottom: 0.5rem;" data-i18n="productsTitle">Конечные продукты</h4>
+            <h4 style="color: #000; margin-bottom: 0.5rem;" data-i18n="productsTitle">Конечные продукты</h4>
             <div style="font-size: 1.1rem; font-weight: 700;">C₆H₁₂O₆ + 6 O₂</div>
             <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">
               • C₆H₁₂O₆ (Глюкоза) — строительный блок и запас крахмала<br>
@@ -1095,7 +1095,7 @@
       <div class="card">
         <div class="card-title">
           <span>🏆 <span data-i18n="quizHeader">Итоговая викторина по теме «Фотосинтез»</span></span>
-          <div style="font-size: 0.9rem; font-weight: 700; color: var(--primary);" id="quizScoreBadge">
+          <div style="font-size: 0.9rem; font-weight: 700; color: #000;" id="quizScoreBadge">
             Счёт: <span id="quizScore">0</span> / <span id="quizTotal">15</span>
           </div>
         </div>
@@ -3352,7 +3352,7 @@
       document.getElementById('quizScore').innerText = score;
     }
   </script>
-<script src="/assets/js/i18n.js?v=48"></script>
-<script src="/assets/js/brand.js?v=4" defer></script>
+<script src="/assets/js/i18n.js?v=50"></script>
+<script src="/assets/js/brand.js?v=6" defer></script>
 </body>
 </html>

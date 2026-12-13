@@ -1,7 +1,7 @@
 /* «Мой урок» — в стиле сайта: доска с мелом, пробковая стена, бумажные карточки.
    Всё привязано к .lesson-top / #lesson / служебным блокам, чтобы не трогать шапку и подвал сайта. */
 :root {
-  --ls-ink: #16302a;
+  --ls-ink: #000;
   --ls-green: #1f5c4d;
   --ls-muted: #5d6d65;
   --ls-line: #cdd8cf;
@@ -61,7 +61,7 @@
   color: var(--ls-ink);
 }
 .lesson-tabs a[aria-current='page'] i {
-  color: var(--ls-green);
+  color: #000;
 }
 
 /* ---------- пробковая стена с бумажными карточками ---------- */
@@ -125,7 +125,7 @@
   font-weight: 600;
 }
 #lesson a {
-  color: var(--ls-green);
+  color: #000;
   font-weight: 650;
 }
 #lesson p,
@@ -152,7 +152,7 @@
   font-family: var(--hand, 'Caveat', cursive);
   font-size: 26px;
   font-weight: 700;
-  color: var(--ls-green);
+  color: #000;
 }
 #lesson #context .row > b::first-letter {
   text-transform: uppercase;
@@ -252,7 +252,7 @@
   border: 1.5px solid var(--ls-green);
   border-radius: 10px;
   background: var(--ls-paper);
-  color: var(--ls-green);
+  color: #000;
   cursor: pointer;
 }
 #lesson input[type='file']::file-selector-button:hover {
@@ -274,7 +274,7 @@
   border: 1.5px solid var(--ls-green);
   border-radius: 10px;
   background: var(--ls-paper);
-  color: var(--ls-green);
+  color: #000;
   cursor: pointer;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -340,7 +340,7 @@
 }
 #lesson .entry button:first-child:hover {
   background: transparent;
-  color: var(--ls-green);
+  color: #000;
   text-decoration: underline;
 }
 .result,
@@ -351,7 +351,7 @@
 }
 .content {
   overflow: auto;
-  color: #23362f;
+  color: #000;
 }
 .content p {
   font-size: 16px;
@@ -462,7 +462,7 @@ th {
   font-size: clamp(22px, 3vw, 38px);
 }
 #lesson .lesson-board textarea::placeholder {
-  color: #a5c2b2;
+  color: #bbbbbb;
 }
 #lesson .lesson-board button {
   background: transparent;

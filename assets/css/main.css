@@ -51,12 +51,12 @@
     --color-bg-card: #ffffff;
 
     /* Текст */
-    --color-text: #2B3A36;
+    --color-text: #000;
     /* Основной текст */
-    --color-text-muted: #6B7A74;
+    --color-text-muted: #595959;
     /* Второстепенный текст */
-    --color-text-light: #9AA79F;
-    --color-heading: #16302A;
+    --color-text-light: #8a8a8a;
+    --color-heading: #000;
     /* Заголовки */
 
     /* Границы и тени */
@@ -108,7 +108,7 @@ html {
 
 body {
     font-family: var(--font-sans);
-    color: var(--color-text);
+    color: #000;
     background-color: var(--color-bg);
     line-height: 1.65;
     overflow-x: clip;
@@ -163,7 +163,7 @@ h4,
 h5,
 h6 {
     font-family: var(--font-heading);
-    color: var(--color-heading);
+    color: #000;
     line-height: 1.2;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -228,7 +228,7 @@ p:last-child {
 
 .btn-secondary {
     background: #ffffff;
-    color: var(--color-heading);
+    color: #000;
     border-color: var(--border-color);
     box-shadow: var(--shadow-sm);
 }
@@ -293,7 +293,7 @@ p:last-child {
     padding: 6px 16px;
     border-radius: var(--border-radius-pill);
     background: rgba(46,139,110, 0.08);
-    color: #2E8B6E;
+    color: #000;
     border: 1px solid rgba(46,139,110, 0.2);
     letter-spacing: 0.02em;
 }
@@ -367,7 +367,7 @@ p:last-child {
     font-size: 28px;
     font-weight: 700;
     letter-spacing: 0.5px;
-    color: var(--color-dark);
+    color: #000;
 }
 
 .logo-symbol strong {
@@ -387,7 +387,7 @@ p:last-child {
 
 .logo-tagline span:first-child {
     font-weight: 700;
-    color: var(--color-primary);
+    color: #000;
     text-transform: uppercase;
     letter-spacing: 0.03em;
 }
@@ -412,7 +412,7 @@ p:last-child {
     font-family: var(--font-sans);
     font-size: 15px;
     font-weight: 500;
-    color: var(--color-heading);
+    color: #000;
     padding: 8px 16px;
     border-radius: var(--border-radius-pill);
     display: flex;
@@ -430,12 +430,12 @@ p:last-child {
 }
 
 .nav-link:hover {
-    color: #2E8B6E;
+    color: #000;
     background: rgba(31,92,77, 0.05);
 }
 
 .nav-item.active>.nav-link {
-    color: #2E8B6E;
+    color: #000;
     background: rgba(31,92,77, 0.08);
     font-weight: 600;
 }
@@ -476,14 +476,14 @@ p:last-child {
     border-radius: var(--border-radius-sm);
     font-size: 14px;
     font-weight: 500;
-    color: var(--color-heading);
+    color: #000;
     transition: var(--transition);
 }
 
 .dropdown-link i {
     font-size: 15px;
     margin-top: 3px;
-    color: var(--color-primary);
+    color: #000;
     width: 18px;
     text-align: center;
 }
@@ -497,7 +497,7 @@ p:last-child {
 
 .dropdown-link:hover {
     background: var(--color-primary-light);
-    color: var(--color-primary);
+    color: #000;
 }
 
 /* Правый блок шапки (Контакты + CTA) */
@@ -513,7 +513,7 @@ p:last-child {
     gap: 8px;
     font-size: 14px;
     font-weight: 600;
-    color: var(--color-heading);
+    color: #000;
     padding: 8px 12px;
     border-radius: var(--border-radius-pill);
     background: var(--color-bg-alt);
@@ -522,11 +522,11 @@ p:last-child {
 
 .header-phone:hover {
     border-color: var(--color-primary);
-    color: var(--color-primary);
+    color: #000;
 }
 
 .header-phone i {
-    color: var(--color-primary);
+    color: #000;
 }
 
 .header-messengers {
@@ -571,7 +571,7 @@ p:last-child {
     cursor: pointer;
     padding: 8px;
     font-size: 22px;
-    color: var(--color-heading);
+    color: #000;
 }
 
 /* ==============================================================================
@@ -643,13 +643,13 @@ p:last-child {
     border-radius: var(--border-radius-sm);
     font-weight: 500;
     font-size: 16px;
-    color: var(--color-heading);
+    color: #000;
 }
 
 .drawer-nav a.active,
 .drawer-nav a:hover {
     background: var(--color-primary-light);
-    color: var(--color-primary);
+    color: #000;
 }
 
 .drawer-submenu {
@@ -685,7 +685,7 @@ p:last-child {
 
 .drawer-submenu a:hover,
 .drawer-submenu a.active {
-    color: var(--color-primary) !important;
+    color: #000 !important;
     background: rgba(31,92,77, 0.06) !important;
 }
 
@@ -740,7 +740,7 @@ p:last-child {
     font-size: clamp(4.5rem, 10vw, 8.5rem);
     font-weight: 800;
     text-transform: uppercase;
-    color: rgba(31,92,77, 0.04);
+    color: rgba(0,0,0,0.04);
     pointer-events: none;
     user-select: none;
     z-index: 0;
@@ -847,7 +847,7 @@ p:last-child {
 }
 
 .section-dark .section-header p {
-    color: #9AA79F;
+    color: #a4a4a4;
 }
 
 .section-dark h2 {
@@ -962,7 +962,7 @@ p:last-child {
     font-size: clamp(2.4rem, 4.5vw, 3.8rem);
     line-height: 1.12;
     margin-bottom: 24px;
-    color: var(--color-heading);
+    color: #000;
     font-weight: 700;
 }
 
@@ -1025,7 +1025,7 @@ p:last-child {
 }
 
 .trust-badge-icon {
-    color: #1F5C4D;
+    color: #000;
     font-size: 14px;
     display: flex;
     align-items: center;
@@ -1037,7 +1037,7 @@ p:last-child {
 }
 
 .trust-highlight {
-    color: var(--color-heading);
+    color: #000;
     font-weight: 600;
 }
 
@@ -1047,7 +1047,7 @@ p:last-child {
     align-items: center;
     gap: 10px;
     margin-bottom: 22px;
-    color: var(--color-primary);
+    color: #000;
 }
 
 .handwritten-note {
@@ -1055,7 +1055,7 @@ p:last-child {
     font-size: 16px;
     font-weight: 600;
     font-style: italic;
-    color: var(--color-primary);
+    color: #000;
     transform: rotate(-2deg);
     display: inline-block;
 }
@@ -1085,7 +1085,7 @@ p:last-child {
     font-family: var(--font-heading);
     font-size: 32px;
     font-weight: 700;
-    color: var(--color-primary);
+    color: #000;
     line-height: 1;
     margin-bottom: 4px;
 }
@@ -1174,7 +1174,7 @@ p:last-child {
     gap: 6px;
     font-size: 11px;
     font-weight: 600;
-    color: #1F5C4D;
+    color: #000;
 }
 
 .status-indicator {
@@ -1308,7 +1308,7 @@ p:last-child {
     gap: 10px;
     font-size: 13px;
     font-weight: 600;
-    color: var(--color-heading);
+    color: #000;
     animation: float 4s ease-in-out infinite;
     z-index: 10;
     pointer-events: none;
@@ -1338,7 +1338,7 @@ p:last-child {
 
 .floating-icon.blue {
     background: rgba(37, 99, 235, 0.12);
-    color: var(--color-primary);
+    color: #000;
 }
 
 .floating-icon.orange {
@@ -1348,7 +1348,7 @@ p:last-child {
 
 .floating-icon.green {
     background: rgba(31,92,77, 0.08);
-    color: #1F5C4D;
+    color: #000;
 }
 
 @keyframes float {
@@ -1420,16 +1420,16 @@ p:last-child {
 }
 
 .breadcrumb a:hover {
-    color: var(--color-primary);
+    color: #000;
 }
 
 .breadcrumb-separator {
     font-size: 10px;
-    color: #9AA79F;
+    color: #a4a4a4;
 }
 
 .breadcrumb-current {
-    color: var(--color-heading);
+    color: #000;
     font-weight: 600;
 }
 
@@ -1441,7 +1441,7 @@ p:last-child {
     font-family: var(--font-heading);
     font-size: clamp(2.2rem, 3.8vw, 3.2rem);
     line-height: 1.15;
-    color: var(--color-heading);
+    color: #000;
     margin-bottom: 18px;
     font-weight: 700;
 }
@@ -1563,7 +1563,7 @@ p:last-child {
 .bento-title {
     font-size: 26px;
     margin-bottom: 14px;
-    color: var(--color-heading);
+    color: #000;
 }
 
 .bento-desc {
@@ -1589,7 +1589,7 @@ p:last-child {
 }
 
 .bento-features li i {
-    color: var(--color-primary);
+    color: #000;
     margin-top: 3px;
     font-size: 15px;
 }
@@ -1648,12 +1648,12 @@ p:last-child {
     font-size: 24px;
     margin-bottom: 22px;
     background: rgba(31,92,77, 0.07) !important;
-    color: #1F5C4D !important;
+    color: #000 !important;
     transition: var(--transition);
 }
 
 .showcase-icon i {
-    color: #1F5C4D !important;
+    color: #000 !important;
 }
 
 .showcase-card:hover .showcase-icon,
@@ -2016,7 +2016,7 @@ p:last-child {
     font-family: var(--font-heading);
     font-size: 38px;
     font-weight: 700;
-    color: var(--color-primary);
+    color: #000;
     opacity: 0.25;
     position: absolute;
     top: 18px;
@@ -2029,7 +2029,7 @@ p:last-child {
     height: 48px;
     border-radius: var(--border-radius-sm);
     background: var(--color-primary-light);
-    color: var(--color-primary);
+    color: #000;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2105,7 +2105,7 @@ p:last-child {
     background: #ffffff;
     border-radius: var(--border-radius-xl);
     padding: 44px;
-    color: var(--color-text);
+    color: #000;
     box-shadow: var(--shadow-xl);
 }
 
@@ -2131,7 +2131,7 @@ p:last-child {
     display: block;
     font-size: 13px;
     font-weight: 600;
-    color: var(--color-heading);
+    color: #000;
     margin-bottom: 6px;
 }
 
@@ -2155,7 +2155,7 @@ form textarea {
     border-radius: var(--border-radius-sm);
     font-size: 14.5px;
     font-family: inherit;
-    color: #16302A !important;
+    color: #000 !important;
     background-color: #F6F1E2 !important;
     transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     box-sizing: border-box;
@@ -2167,7 +2167,7 @@ form textarea {
 .ajax-lead-form textarea::placeholder,
 form input::placeholder,
 form textarea::placeholder {
-    color: #6B7A74 !important;
+    color: #767676 !important;
     opacity: 1;
 }
 
@@ -2215,7 +2215,7 @@ form textarea:focus {
 }
 
 .form-privacy a {
-    color: var(--color-primary);
+    color: #000;
     text-decoration: underline;
 }
 
@@ -2247,7 +2247,7 @@ form textarea:focus {
         radial-gradient(circle at 10% 15%, rgba(46,139,110, 0.05) 0%, transparent 45%),
         radial-gradient(circle at 90% 85%, rgba(47,93,168, 0.05) 0%, transparent 45%);
     background-size: 24px 24px, 100% 100%, 100% 100%;
-    color: #4F5F58;
+    color: #5b5b5b;
     padding-top: 60px;
     font-size: 14px;
     position: relative;
@@ -2325,7 +2325,7 @@ form textarea:focus {
 .luxury-badge {
     font-size: 11px;
     font-weight: 700;
-    color: #1F5C4D;
+    color: #000;
     background: rgba(31,92,77, 0.08);
     border: 1px solid rgba(31,92,77, 0.18);
     padding: 4px 10px;
@@ -2342,7 +2342,7 @@ form textarea:focus {
     gap: 8px;
     font-size: 12px;
     font-weight: 600;
-    color: #0f766e;
+    color: #000;
     background: #f0fdf4;
     border: 1px solid rgba(16, 185, 129, 0.28);
     border-radius: 20px;
@@ -2392,7 +2392,7 @@ form textarea:focus {
 .luxury-about-text {
     font-size: 13.5px;
     line-height: 1.6;
-    color: #6B7A74;
+    color: #767676;
     margin-bottom: 22px;
 }
 
@@ -2411,7 +2411,7 @@ form textarea:focus {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #4F5F58;
+    color: #5b5b5b;
     font-size: 16px;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     text-decoration: none;
@@ -2434,7 +2434,7 @@ form textarea:focus {
     font-family: var(--font-sans);
     font-size: 16px;
     font-weight: 700;
-    color: #16302A;
+    color: #000;
     margin-bottom: 20px;
     letter-spacing: -0.01em;
     position: relative;
@@ -2463,7 +2463,7 @@ form textarea:focus {
 }
 
 .luxury-nav-links a {
-    color: #6B7A74;
+    color: #767676;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -2475,12 +2475,12 @@ form textarea:focus {
 
 .luxury-nav-links a i {
     font-size: 10px;
-    color: #1F5C4D;
+    color: #000;
     transition: transform 0.22s ease, color 0.22s ease;
 }
 
 .luxury-nav-links a:hover {
-    color: #1F5C4D;
+    color: #000;
     transform: translateX(5px);
 }
 
@@ -2499,7 +2499,7 @@ form textarea:focus {
     border-radius: 100px;
     background: #ffffff;
     border: 1px solid rgba(34, 158, 217, 0.28);
-    color: #2B3A36;
+    color: #000;
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
@@ -2543,7 +2543,7 @@ form textarea:focus {
     font-family: var(--font-heading, 'Source Serif 4', sans-serif);
     font-size: 24px;
     font-weight: 700;
-    color: #16302A;
+    color: #000;
     letter-spacing: 0.02em;
     display: inline-block;
     margin-bottom: 16px;
@@ -2552,7 +2552,7 @@ form textarea:focus {
 }
 
 .luxury-phone-number:hover {
-    color: #1F5C4D;
+    color: #000;
     transform: translateX(3px);
 }
 
@@ -2567,26 +2567,26 @@ form textarea:focus {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    color: #4F5F58;
+    color: #5b5b5b;
     font-size: 13.5px;
     line-height: 1.45;
 }
 
 .luxury-contacts-list .footer-contact-item i {
-    color: #1F5C4D;
+    color: #000;
     margin-top: 3px;
     font-size: 14px;
     flex-shrink: 0;
 }
 
 .luxury-contacts-list .footer-contact-item a {
-    color: #4F5F58;
+    color: #5b5b5b;
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
 .luxury-contacts-list .footer-contact-item a:hover {
-    color: #1F5C4D;
+    color: #000;
 }
 
 .luxury-map-btn {
@@ -2599,7 +2599,7 @@ form textarea:focus {
     border-radius: 12px;
     background: #ffffff;
     border: 1px solid rgba(46,139,110, 0.2);
-    color: #16302A;
+    color: #000;
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
@@ -2608,7 +2608,7 @@ form textarea:focus {
 }
 
 .luxury-map-btn i {
-    color: #1F5C4D;
+    color: #000;
     transition: color 0.2s ease;
 }
 
@@ -2631,7 +2631,7 @@ form textarea:focus {
     padding: 18px 0;
     font-size: 13px;
     border-top: 1px solid rgba(46,139,110, 0.25);
-    color: #9AA79F;
+    color: #a4a4a4;
 }
 
 .site-footer .footer-bottom-inner {
@@ -2856,7 +2856,7 @@ form textarea:focus {
 }
 
 .breadcrumb a:hover {
-    color: var(--color-primary);
+    color: #000;
 }
 
 .breadcrumb-separator {
@@ -2865,7 +2865,7 @@ form textarea:focus {
 }
 
 .breadcrumb-current {
-    color: var(--color-heading);
+    color: #000;
     font-weight: 600;
 }
 
@@ -2938,7 +2938,7 @@ form textarea:focus {
     height: 54px;
     border-radius: var(--border-radius-md);
     background: var(--color-primary-light);
-    color: var(--color-primary);
+    color: #000;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3007,7 +3007,7 @@ form textarea:focus {
     display: inline-block;
     font-size: 13px;
     font-weight: 700;
-    color: var(--color-primary);
+    color: #000;
     margin-bottom: 6px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -3057,7 +3057,7 @@ form textarea:focus {
     justify-content: space-between;
     font-weight: 600;
     font-size: 16px;
-    color: var(--color-heading);
+    color: #000;
     user-select: none;
     list-style: none;
 }
@@ -3083,7 +3083,7 @@ form textarea:focus {
 .accordion-item[open] .accordion-icon {
     transform: rotate(180deg);
     background: var(--color-primary-light);
-    color: var(--color-primary);
+    color: #000;
 }
 
 .accordion-body {
@@ -3123,7 +3123,7 @@ form textarea:focus {
 .curriculum-badge {
     font-size: 12px;
     font-weight: 700;
-    color: var(--color-primary);
+    color: #000;
     background: var(--color-primary-light);
     padding: 4px 12px;
     border-radius: var(--border-radius-pill);
@@ -3152,11 +3152,11 @@ form textarea:focus {
     align-items: flex-start;
     gap: 8px;
     font-size: 14px;
-    color: var(--color-text);
+    color: #000;
 }
 
 .curriculum-topics li i {
-    color: var(--color-primary);
+    color: #000;
     margin-top: 4px;
     font-size: 12px;
 }
@@ -3244,7 +3244,7 @@ form textarea:focus {
 .seminar-title {
     font-size: 18.5px;
     font-weight: 700;
-    color: var(--color-heading);
+    color: #000;
     margin-bottom: 12px;
     line-height: 1.35;
 }
@@ -3368,7 +3368,7 @@ form textarea:focus {
 
 .meta-pill.blue {
     background: var(--color-primary-light);
-    color: var(--color-primary);
+    color: #000;
     border-color: rgba(37, 99, 235, 0.2);
 }
 
@@ -3380,7 +3380,7 @@ form textarea:focus {
 
 .meta-pill.green {
     background: rgba(31,92,77, 0.08);
-    color: #1F5C4D;
+    color: #000;
     border-color: rgba(31,92,77, 0.2);
 }
 
@@ -3538,7 +3538,7 @@ form textarea:focus {
         border-radius: 12px;
         background: rgba(31,92,77, 0.08);
         border: 1.5px solid rgba(31,92,77, 0.2);
-        color: var(--color-primary);
+        color: #000;
         font-size: 20px;
         cursor: pointer;
         transition: var(--transition);
@@ -4018,7 +4018,7 @@ form textarea:focus {
     padding: 18px 24px;
     font-size: 16px;
     font-weight: 600;
-    color: var(--color-heading);
+    color: #000;
     cursor: pointer;
     list-style: none;
     user-select: none;
@@ -4034,7 +4034,7 @@ form textarea:focus {
 
 .accordion-icon {
     font-size: 14px;
-    color: var(--color-primary);
+    color: #000;
     transition: transform 0.25s ease;
 }
 
@@ -4062,7 +4062,7 @@ form textarea:focus {
 
 .legal-intro {
     font-size: 15px;
-    color: var(--color-text);
+    color: #000;
     margin-bottom: 32px;
     padding-bottom: 24px;
     border-bottom: 1px solid var(--color-border);
@@ -4080,7 +4080,7 @@ form textarea:focus {
 .legal-section-title {
     font-size: 19px;
     font-weight: 700;
-    color: var(--color-heading);
+    color: #000;
     margin-bottom: 16px;
     padding-bottom: 8px;
     border-bottom: 2px solid rgba(31,92,77, 0.15);
@@ -4088,7 +4088,7 @@ form textarea:focus {
 
 .legal-section-body {
     font-size: 14.5px;
-    color: var(--color-text);
+    color: #000;
     line-height: 1.7;
 }
 
@@ -4106,7 +4106,7 @@ form textarea:focus {
 }
 
 .legal-section-body strong {
-    color: var(--color-heading);
+    color: #000;
 }
 
 @media (max-width: 900px) {
@@ -4173,7 +4173,7 @@ form textarea:focus {
     height: 46px;
     border-radius: 12px;
     background: rgba(31,92,77, 0.12);
-    color: #1F5C4D;
+    color: #000;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -4195,14 +4195,14 @@ form textarea:focus {
 
 .lead-toast-text {
     font-size: 13px;
-    color: #9AA79F;
+    color: #a4a4a4;
     line-height: 1.45;
 }
 
 .lead-toast-close {
     background: none;
     border: none;
-    color: #6B7A74;
+    color: #767676;
     font-size: 18px;
     cursor: pointer;
     padding: 4px;
@@ -4232,7 +4232,7 @@ textarea {
     padding: 13px 16px;
     font-size: 15px;
     font-family: var(--font-sans);
-    color: #16302A !important;
+    color: #000 !important;
     background-color: #F6F1E2 !important;
     border: 1.5px solid #D6CDB4 !important;
     border-radius: var(--border-radius-sm, 10px);
@@ -4257,7 +4257,7 @@ select {
 .form-input::placeholder,
 input::placeholder,
 textarea::placeholder {
-    color: #6B7A74 !important;
+    color: #767676 !important;
     opacity: 1;
 }
 
@@ -4296,7 +4296,7 @@ textarea:focus {
     display: block;
     font-size: 14px;
     font-weight: 600;
-    color: var(--color-heading);
+    color: #000;
     margin-bottom: 7px;
 }
 
@@ -4345,7 +4345,7 @@ textarea:focus {
 .card-icon,
 .showcase-icon {
     background: rgba(31,92,77, 0.07) !important;
-    color: #1F5C4D !important;
+    color: #000 !important;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
@@ -4353,7 +4353,7 @@ textarea:focus {
 .feature-icon i,
 .card-icon i,
 .showcase-icon i {
-    color: #1F5C4D !important;
+    color: #000 !important;
     transition: color 0.3s ease;
 }
 
@@ -4483,7 +4483,7 @@ textarea:focus {
 .seminar-title {
     font-size: 18px;
     font-weight: 700;
-    color: var(--color-heading);
+    color: #000;
     line-height: 1.35;
     margin: 0;
 }
@@ -4563,7 +4563,7 @@ textarea:focus {
 .legal-section-body li,
 .sppb-addon-content,
 .sppb-addon-content p {
-    color: #2B3A36 !important;
+    color: #000 !important;
     opacity: 1 !important;
     visibility: visible !important;
 }
@@ -4573,13 +4573,13 @@ textarea:focus {
 .legal-document h2,
 .legal-document h3,
 .legal-document h4 {
-    color: #16302A !important;
+    color: #000 !important;
     opacity: 1 !important;
     visibility: visible !important;
 }
 
 .legal-document a {
-    color: var(--color-primary) !important;
+    color: #000 !important;
 }
 
 /* 10. Плавный zoom-in картинки внутри карточки обучения при наведении */
@@ -4661,7 +4661,7 @@ textarea:focus {
     align-items: flex-start;
     gap: 10px;
     font-size: 14px;
-    color: var(--color-text);
+    color: #000;
 }
 
 .service-features-list li i {
@@ -4674,12 +4674,12 @@ textarea:focus {
     flex: 1 1 auto;
     line-height: 1.55;
     font-size: 14px;
-    color: var(--color-text);
+    color: #000;
 }
 
 .service-item-text strong {
     display: inline;
-    color: var(--color-heading);
+    color: #000;
     font-weight: 700;
 }
 
@@ -4750,7 +4750,7 @@ textarea:focus {
     left: 20px;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--brand-purple);
+    color: #000;
     font-size: 17px;
     line-height: 1;
     pointer-events: none;
@@ -4764,7 +4764,7 @@ textarea:focus {
     padding: 16px 48px 16px 54px !important;
     font-size: 16px;
     font-family: var(--font-sans);
-    color: var(--color-heading) !important;
+    color: #000 !important;
     background-color: #ffffff !important;
     border: 1.5px solid var(--border-color) !important;
     border-radius: var(--border-radius-pill) !important;
@@ -4833,7 +4833,7 @@ textarea:focus {
 }
 
 .catalog-select-label i {
-    color: var(--brand-purple);
+    color: #000;
     font-size: 12px;
 }
 
@@ -4842,7 +4842,7 @@ textarea:focus {
     padding: 12px 16px;
     font-size: 14px;
     font-family: var(--font-sans);
-    color: var(--color-heading);
+    color: #000;
     background: #ffffff;
     border: 1.5px solid var(--border-color);
     border-radius: var(--radius-md);
@@ -4866,7 +4866,7 @@ textarea:focus {
     border-color: var(--brand-purple);
     background-color: rgba(31,92,77, 0.03);
     font-weight: 600;
-    color: var(--brand-purple);
+    color: #000;
 }
 
 /* .catalog-quick-chips {
@@ -4922,7 +4922,7 @@ textarea:focus {
 
 .catalog-chip:hover {
     border-color: var(--brand-purple);
-    color: var(--brand-purple);
+    color: #000;
     background: var(--color-bg-alt);
 }
 
@@ -4954,18 +4954,18 @@ textarea:focus {
 }
 
 .catalog-count-pill strong {
-    color: var(--color-heading);
+    color: #000;
     font-size: 15px;
 }
 
 .catalog-count-pill i {
-    color: var(--brand-purple);
+    color: #000;
 }
 
 .catalog-reset-btn {
     border: none;
     background: none;
-    color: var(--brand-magenta);
+    color: #000;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
@@ -4979,7 +4979,7 @@ textarea:focus {
 
 .catalog-reset-btn:hover {
     background: rgba(46,139,110, 0.08);
-    color: var(--brand-purple);
+    color: #000;
 }
 
 .catalog-grid {
@@ -5041,7 +5041,7 @@ textarea:focus {
     gap: 5px;
     font-size: 12px;
     font-weight: 700;
-    color: var(--brand-purple);
+    color: #000;
     background: rgba(31,92,77, 0.08);
     padding: 3px 10px;
     border-radius: var(--radius-sm);
@@ -5062,7 +5062,7 @@ textarea:focus {
 .catalog-card-title {
     font-size: 19px;
     font-weight: 700;
-    color: var(--color-heading);
+    color: #000;
     margin-bottom: 8px;
     line-height: 1.3;
 }
@@ -5090,7 +5090,7 @@ textarea:focus {
     margin: 0 auto 20px;
     border-radius: 50%;
     background: rgba(31,92,77, 0.08);
-    color: var(--brand-purple);
+    color: #000;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -5100,7 +5100,7 @@ textarea:focus {
 .catalog-empty-title {
     font-size: 22px;
     font-weight: 700;
-    color: var(--color-heading);
+    color: #000;
     margin-bottom: 10px;
 }
 
@@ -5170,7 +5170,7 @@ textarea:focus {
     padding: 10px 14px;
     background: rgba(31,92,77, 0.06);
     border: 1.5px solid rgba(31,92,77, 0.22);
-    color: var(--brand-purple);
+    color: #000;
     font-weight: 600;
     border-radius: var(--radius-sm);
     cursor: pointer;
@@ -5183,7 +5183,7 @@ textarea:focus {
 .btn-how-it-works:hover {
     background: rgba(31,92,77, 0.12);
     border-color: var(--brand-purple);
-    color: #153F35;
+    color: #000;
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(31,92,77, 0.15);
 }
@@ -5319,7 +5319,7 @@ textarea:focus {
     flex-direction: column;
     gap: 18px;
     font-size: 14.5px;
-    color: var(--color-text);
+    color: #000;
 }
 
 .guide-section {
@@ -5350,7 +5350,7 @@ textarea:focus {
 .guide-section-title {
     font-size: 15px;
     font-weight: 700;
-    color: var(--color-heading);
+    color: #000;
     margin: 0;
 }
 
@@ -5358,7 +5358,7 @@ textarea:focus {
     margin: 0;
     padding-left: 20px;
     line-height: 1.6;
-    color: var(--color-text);
+    color: #000;
 }
 
 .guide-capabilities-list li {
@@ -5368,7 +5368,7 @@ textarea:focus {
 .guide-text {
     margin: 0;
     line-height: 1.6;
-    color: var(--color-text);
+    color: #000;
 }
 
 .guide-tip-box {
@@ -5381,7 +5381,7 @@ textarea:focus {
     align-items: flex-start;
     font-size: 13.5px;
     line-height: 1.55;
-    color: #4F5F58;
+    color: #5b5b5b;
 }
 
 .app-guide-footer {

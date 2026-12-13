@@ -1,10 +1,10 @@
 /* Results sheet shared by the class and school reports. */
-.sg { margin: 4px 0 20px; font-size: 14px; line-height: 1.45; color: #173e34; }
+.sg { margin: 4px 0 20px; font-size: 14px; line-height: 1.45; color: #000; }
 .sg-top, .sg-actions, .sg-config { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
 .sg-top { justify-content:space-between; }
-.sg-top h3 { margin:0; font:600 23px/1.15 "Source Serif 4",Georgia,serif; color:#173e34; }
-.sg .sg-hint { margin:8px 0 14px; color:#4e635b; font-size:14px; }
-.sg-btn { background:#fff; border:1px solid #b3c9bc; color:#185442; border-radius:8px; padding:7px 11px; font-size:13px; line-height:1.4; font-family:inherit; font-weight:600; cursor:pointer; }
+.sg-top h3 { margin:0; font:600 23px/1.15 "Source Serif 4",Georgia,serif; color:#000; }
+.sg .sg-hint { margin:8px 0 14px; color:#5e5e5e; font-size:14px; }
+.sg-btn { background:#fff; border:1px solid #b3c9bc; color:#000; border-radius:8px; padding:7px 11px; font-size:13px; line-height:1.4; font-family:inherit; font-weight:600; cursor:pointer; }
 .sg-btn:hover { background:#ecf6eb; }
 .sg .sg-btn:focus-visible, .sg input:focus, .sg select:focus { outline:2px solid #247459; outline-offset:-2px; }
 .sg [data-do=clear], .sg [data-do=remove] { color:#983f2e; margin-left:auto; }
@@ -18,13 +18,13 @@
 .sg tr:nth-child(even) { background:#f6f9f4; }
 .sg th { position:sticky; top:0; z-index:1; background:#1c5647; color:#fffdf5; font-size:13px; padding:9px 5px; text-align:center; white-space:nowrap; }
 .sg td { text-align:center; padding:3px; border-bottom:1px solid #e3ebe4; }
-.sg td:first-child { padding:0 7px; color:#5d766a; }
+.sg td:first-child { padding:0 7px; color:#707070; }
 .sg td input { padding:7px; border:1px solid #d2ded6; border-radius:6px; font-size:15px; min-width:100px; }
 .sg td .sg-score, #scSheet td:nth-child(2) input { min-width:60px; text-align:center; }
 .sg input[aria-invalid] { border:2px solid #b13724; background:#fff0e9; }
 .sg-result { white-space:nowrap; color:#a03223; }
-.sg-percent { min-width:58px; color:#22483c; }
-.sg-result b { display:inline-block; margin:0 6px; min-width:30px; border-radius:6px; padding:3px; color:#155441; background:#dcefe0; }
+.sg-percent { min-width:58px; color:#000; }
+.sg-result b { display:inline-block; margin:0 6px; min-width:30px; border-radius:6px; padding:3px; color:#000; background:#dcefe0; }
 .sg-grade-2 b { color:#963522; background:#ffe1da; }
 .sg-grade-3 b { color:#755118; background:#fff1c5; }
 .sg-actions { margin:12px 0; }

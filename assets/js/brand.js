@@ -51,9 +51,9 @@ window.ulExcelCsv = function (text) {
     return new Promise(function (done) {
       var d = document.createElement('dialog');
       d.setAttribute('aria-labelledby', 'ulcT');
-      d.style.cssText = 'max-width:min(420px,92vw);border:0;border-radius:16px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#16302a';
+      d.style.cssText = 'max-width:min(420px,92vw);border:0;border-radius:16px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#000';
       d.innerHTML = '<p id="ulcT" style="margin:0 0 16px;font-weight:600"></p><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">' +
-        '<button type="button" data-v="0" style="min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #b9cbc3;background:#fff;color:#16302a;font:inherit;cursor:pointer"></button>' +
+        '<button type="button" data-v="0" style="min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #b9cbc3;background:#fff;color:#000;font:inherit;cursor:pointer"></button>' +
         '<button type="button" data-v="1" style="min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#b3261e;color:#fff;font:inherit;font-weight:600;cursor:pointer"></button></div>';
       d.querySelector('p').textContent = text;
       d.querySelector('[data-v="0"]').textContent = k ? 'Болдырмау' : 'Отмена';
@@ -128,7 +128,7 @@ window.ulExcelCsv = function (text) {
     var a = document.createElement('a');
     a.id = 'ulBrand';
     a.href = '/for-teachers/app';
-    a.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 14px;padding:6px 12px;width:max-content;max-width:92%;border-radius:20px;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f5c4d;background:rgba(244,241,232,.9);text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.18)';
+    a.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 14px;padding:6px 12px;width:max-content;max-width:92%;border-radius:20px;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#000;background:rgba(244,241,232,.9);text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.18)';
     var i = document.createElement('img');
     i.src = '/images/favicon.svg?v=2'; i.alt = ''; i.width = 22; i.height = 22;
     i.style.cssText = 'display:block;width:22px;height:22px;border-radius:6px';

@@ -150,7 +150,7 @@
       if (!fit) { this.newPage(); continue; }
       var part = ls.splice(0, fit);
       if (m.b.bullet && !m.drawn) { this.g.font = font(m.s); this.g.fillStyle = '#111'; this.g.fillText(m.b.bullet, x * PT, (this.y + lh - lh * 0.26) * PT); m.drawn = true; }
-      this.drawLines(part, x + m.indent, m.s, m.b.k === 'h' ? '#1F5C4D' : m.b.note ? '#555' : '#111');
+      this.drawLines(part, x + m.indent, m.s, m.b.k === 'h' ? '#000' : m.b.note ? '#555' : '#111');
       if (ls.length) this.newPage();
     }
     this.y += m.b.k === 'h' ? m.s * 0.15 : m.s * 0.35;
