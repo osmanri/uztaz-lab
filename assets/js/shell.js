@@ -66,6 +66,7 @@
       '<p>' + T('Уроки, материалы и избранное хранятся в этом браузере. Чтобы перенести их на другой компьютер, сохраните копию и загрузите её там.', 'Сабақтар, материалдар және таңдаулылар осы браузерде сақталады. Басқа компьютерге көшіру үшін көшірмені сақтап, сол жерде жүктеңіз.') + '</p>' +
       '<div class="row"><button type="button" class="pbtn" id="pfExport">' + T('Сохранить копию', 'Көшірмені сақтау') + '</button><label class="pbtn" style="display:inline-flex;align-items:center">' + T('Загрузить копию', 'Көшірмені жүктеу') + '<input type="file" id="pfImport" accept="application/json,.json" hidden></label></div>' +
       '<div class="status" id="pfDataStatus" role="status"></div></section>' +
+      '<section class="off-card" data-offline-card></section>' +
       '<section><h3>' + T('Разделы', 'Бөлімдер') + '</h3><div class="profile-links">' +
       LINKS.map(function (l) { return '<a href="' + l[0] + '"><i class="fa fa-' + l[1] + '" aria-hidden="true"></i>' + esc(l[2]) + '</a>'; }).join('') +
       '</div></section>' +
@@ -125,31 +126,20 @@
         } }
       ]);
     };
-    // Copy of the teacher's data: every ul_* key of this site. The Pro code is not included.
+    // One copy of everything the teacher keeps in this browser (see ULBackup below)
     $('pfExport').onclick = function () {
-      var data = {};
-      try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^ul_/.test(k)) data[k] = localStorage.getItem(k); } } catch (e) {}
-      var blob = new Blob([JSON.stringify({ app: 'ustaz-lab', saved: new Date().toISOString(), data: data })], { type: 'application/json' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'ustaz-lab-' + new Date().toISOString().slice(0, 10) + '.json';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-      status('pfDataStatus', 'ok', T('Копия сохранена в загрузки.', 'Көшірме жүктеулерге сақталды.'));
+      ULBackup.save();
+      status('pfDataStatus', 'ok', T('Копия сохранена в загрузки. Загрузите её на другом компьютере здесь же, в профиле.', 'Көшірме жүктеулерге сақталды. Оны басқа компьютерде осы профильде жүктеңіз.'));
     };
     $('pfImport').onchange = function () {
       var f = this.files[0];
-      if (!f) return;
-      f.text().then(function (txt) {
-        var j = JSON.parse(txt);
-        if (!j || j.app !== 'ustaz-lab' || typeof j.data !== 'object') throw new Error('format');
-        var keys = Object.keys(j.data).filter(function (k) { return /^ul_/.test(k); });
-        if (!confirm(T('Загрузить копию? Данные этого браузера в тех же разделах будут заменены.', 'Көшірмені жүктеу керек пе? Осы браузердегі сол бөлімдердің деректері ауыстырылады.'))) return;
-        keys.forEach(function (k) { localStorage.setItem(k, String(j.data[k])); });
-        status('pfDataStatus', 'ok', T('Копия загружена. Обновите страницу.', 'Көшірме жүктелді. Бетті жаңартыңыз.'));
-      }).catch(function () { status('pfDataStatus', 'err', T('Это не копия данных Ұстаз Лаб.', 'Бұл Ұстаз Лаб деректерінің көшірмесі емес.')); });
       this.value = '';
+      if (!f) return;
+      ULBackup.load(f).then(function (r) {
+        status('pfDataStatus', 'ok', ULBackup.say(r));
+      }, function () { status('pfDataStatus', 'err', T('Это не копия данных Ұстаз Лаб.', 'Бұл Ұстаз Лаб деректерінің көшірмесі емес.')); });
     };
+    offRenderAll();
     syncCode();
   }
   // ---------- Sheet: a panel with a list of choices (a bottom sheet on the phone) ----------
@@ -416,6 +406,159 @@
   };
   // Algolia White Button: the header "Найти" becomes a calm light button with a magnifier.
   Array.prototype.forEach.call(document.querySelectorAll('.header-actions a[href*="#search"]'), function (a) { a.classList.add('ui-find'); });
+
+
+  // ---------- Copy of the teacher's data, to move it to another computer ----------
+  // Everything the site keeps in this browser: materials, favourites, lessons, class memory, tool saves.
+  // Not the Pro code and not the language. Loading a copy adds materials and favourites to what is here
+  // (nothing is lost) and takes lesson and tool data from the copy.
+  var DATA_KEY = /^(ul_|ustazlab_|code_debugger_edit_|python_code_)|^economicSimulatorSave$/;
+  var LISTS = { ul_lib: 150, ul_fav: 200, ul_recent: 30 };
+  function parseList(v) { try { var a = JSON.parse(v); return Array.isArray(a) ? a : null; } catch (e) { return null; } }
+  function cleanMaterial(x) {
+    return { id: String(x.id), ts: +x.ts || Date.now(), task: String(x.task || 'other'), subject: String(x.subject || ''), grade: String(x.grade || ''), topic: String(x.topic || ''), text: x.text.slice(0, 30000), note: String(x.note || '').slice(0, 300) };
+  }
+  window.ULBackup = {
+    save: function () {
+      var data = {};
+      try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (DATA_KEY.test(k) && k !== 'ul_lang') data[k] = localStorage.getItem(k); } } catch (e) {}
+      var blob = new Blob([JSON.stringify({ app: 'ustaz-lab', v: 2, saved: new Date().toISOString(), data: data })], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ustaz-lab-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    },
+    load: function (file) {
+      return file.text().then(function (txt) {
+        var j = JSON.parse(txt), data;
+        if (Array.isArray(j)) data = { ul_lib: JSON.stringify(j) };
+        else if (j && j.app === 'ustaz-lab' && j.data && typeof j.data === 'object') data = j.data;
+        else if (j && j.app === 'ustaz-lab' && Array.isArray(j.items)) data = { ul_lib: JSON.stringify(j.items) }; // copy from the old "Мои материалы" button
+        else throw new Error('format');
+        var r = { materials: 0, other: 0 };
+        Object.keys(data).forEach(function (k) {
+          if (!DATA_KEY.test(k) || k === 'ul_lang' || data[k] == null) return;
+          var v = String(data[k]);
+          if (LISTS[k]) {
+            var mine = parseList(localStorage.getItem(k)) || [], have = {};
+            mine.forEach(function (x) { if (x && x.id != null) have[x.id] = 1; });
+            var fresh = (parseList(v) || []).filter(function (x) { return x && x.id != null && !have[x.id]; });
+            if (k === 'ul_lib') { fresh = fresh.filter(function (x) { return typeof x.text === 'string'; }).map(cleanMaterial); r.materials += fresh.length; }
+            if (!fresh.length) return;
+            var all = mine.concat(fresh);
+            if (k === 'ul_lib') all.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+            localStorage.setItem(k, JSON.stringify(all.slice(0, LISTS[k])));
+          } else if (localStorage.getItem(k) !== v) { localStorage.setItem(k, v); r.other++; }
+        });
+        return r;
+      });
+    },
+    say: function (r) {
+      var parts = [];
+      parts.push(r.materials ? T('Добавлено материалов: ', 'Қосылған материалдар: ') + r.materials + '.' : T('Новых материалов в копии нет.', 'Көшірмеде жаңа материал жоқ.'));
+      if (r.other) parts.push(T('Уроки и данные инструментов взяты из копии.', 'Сабақтар мен құрал деректері көшірмеден алынды.'));
+      if (r.materials || r.other) parts.push(T('Обновите страницу, чтобы увидеть их.', 'Оларды көру үшін бетті жаңартыңыз.'));
+      return parts.join(' ');
+    }
+  };
+
+  // ---------- Work without internet ----------
+  // sw.js keeps the whole site in this browser. Here: how far it got, "install as an app",
+  // and a calm notice while the school internet is off.
+  P.wifiOff = '<path d="M2 8.8a15 15 0 0 1 4.3-2.6M10.6 5.1A15 15 0 0 1 22 8.8M5 12.9a10 10 0 0 1 5.3-2.8M15.9 10.9A10 10 0 0 1 19 12.9M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/>';
+  P.wifi = '<path d="M2 8.8a15 15 0 0 1 20 0M5 12.9a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0M12 20h.01"/>';
+  P.app = '<rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 6.5v7m-3-3 3 3 3-3M10 18h4"/>';
+  var OFF = {
+    sw: 'serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)),
+    status: null, prompt: null, asked: false,
+    installed: (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true,
+    ios: /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  };
+  function offPost(msg) {
+    if (!OFF.sw) return;
+    navigator.serviceWorker.ready.then(function (r) { var w = navigator.serviceWorker.controller || r.active; if (w) w.postMessage(msg); });
+  }
+  function offState() {
+    var s = OFF.status;
+    if (!OFF.sw) return { cls: 'warn', text: T('Этот браузер не умеет сохранять сайт. Откройте его в Chrome, Edge, Яндекс Браузере или Safari.', 'Бұл браузер сайтты сақтай алмайды. Оны Chrome, Edge, Яндекс Браузер немесе Safari арқылы ашыңыз.') };
+    if (!s || s.busy || !s.version) {
+      var pct = s && s.total ? Math.min(99, Math.round(s.done / s.total * 100)) : 0;
+      return { cls: 'busy', pct: pct, text: T('Сохраняем сайт в этот браузер', 'Сайтты осы браузерге сақтап жатырмыз') + (pct ? ': ' + pct + '%' : '…') + ' ' + T('Можно спокойно работать.', 'Жұмысты жалғастыра беріңіз.') };
+    }
+    if (!s.extra) return { cls: 'warn', save: true, text: T('Без интернета уже откроются материалы и экран урока. Включена экономия трафика, поэтому инструменты не сохранены.', 'Интернетсіз материалдар мен сабақ экраны ашылады. Трафикті үнемдеу қосулы, сондықтан құралдар сақталмады.') };
+    if (s.failed && s.failed.length) return { cls: 'warn', save: true, text: T('Почти всё сохранено. Остальное сохранится, когда вы снова откроете сайт с интернетом.', 'Барлығы дерлік сақталды. Қалғаны сайтты интернетпен қайта ашқанда сақталады.') };
+    return { cls: 'ok', text: T('Готово. Материалы, экран урока и все инструменты откроются в этом браузере даже без интернета.', 'Дайын. Материалдар, сабақ экраны және барлық құралдар осы браузерде интернетсіз де ашылады.') };
+  }
+  function offRender(box) {
+    var st = offState();
+    box.innerHTML = '<div class="off-head"><span class="off-ico ' + st.cls + '">' + svg(st.cls === 'ok' ? 'check' : 'wifiOff') + '</span><div><h3>' + T('Работа без интернета', 'Интернетсіз жұмыс') + '</h3><p class="off-st" role="status"></p></div></div>' +
+      (st.cls === 'busy' ? '<div class="off-bar"><i style="width:' + Math.max(4, st.pct || 0) + '%"></i></div>' : '') + '<div class="off-row"></div><p class="off-hint"></p>';
+    box.querySelector('.off-st').textContent = st.text;
+    var row = box.querySelector('.off-row'), hint = box.querySelector('.off-hint');
+    function button(icon, label, run, main) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pbtn' + (main ? ' primary' : '');
+      b.innerHTML = svg(icon) + '<span></span>';
+      b.querySelector('span').textContent = label;
+      b.onclick = run; row.appendChild(b);
+      return b;
+    }
+    if (OFF.prompt) button('app', T('Установить как приложение', 'Қолданба ретінде орнату'), function () {
+      var p = OFF.prompt; OFF.prompt = null;
+      p.prompt();
+      p.userChoice.then(function (c) { if (c && c.outcome === 'accepted') offPersist(true); offRenderAll(); });
+    }, true);
+    if (st.save && navigator.onLine) button('down', T('Сохранить всё сейчас', 'Барлығын қазір сақтау'), function () {
+      OFF.status = Object.assign({}, OFF.status, { busy: true, done: 0 }); offPersist(true); offPost({ type: 'save-all' }); offRenderAll();
+    }, !OFF.prompt);
+    var tip = '';
+    if (OFF.installed) tip = T('Сайт установлен как приложение: открывайте его значком на рабочем столе или на экране телефона.', 'Сайт қолданба ретінде орнатылған: оны жұмыс үстеліндегі немесе телефон экранындағы белгішеден ашыңыз.');
+    else if (OFF.ios) tip = T('На iPhone и iPad: в Safari нажмите «Поделиться», затем «На экран “Домой”». Сайт появится значком, как приложение.', 'iPhone мен iPad-та: Safari-де «Бөлісу», содан кейін «Басты экранға» түймесін басыңыз. Сайт қолданба сияқты белгіше болып шығады.');
+    else if (!OFF.prompt) tip = T('Совет: добавьте сайт в закладки. Без интернета откройте его как обычно, по тому же адресу.', 'Кеңес: сайтты бетбелгіге қосыңыз. Интернетсіз оны әдеттегідей, сол мекенжаймен ашыңыз.');
+    tip += (tip ? ' ' : '') + T('Материалы хранятся только в этом браузере. Для другого компьютера сохраните копию в профиле.', 'Материалдар тек осы браузерде сақталады. Басқа компьютер үшін профильде көшірме сақтаңыз.');
+    hint.textContent = tip;
+  }
+  function offRenderAll() { Array.prototype.forEach.call(document.querySelectorAll('[data-offline-card]'), offRender); }
+  // Ask the browser not to clear the saved site and materials when the disk fills up.
+  // Chrome and Edge decide quietly; Firefox asks the teacher, so there only after a button press.
+  function offPersist(byTeacher) {
+    if (OFF.asked || !navigator.storage || !navigator.storage.persist) return;
+    if (!byTeacher && /Firefox\//.test(navigator.userAgent)) return;
+    OFF.asked = true;
+    navigator.storage.persisted().then(function (yes) { if (!yes) navigator.storage.persist(); }).catch(function () {});
+  }
+  function offStrip() {
+    var bar = document.getElementById('ulOffline');
+    if (navigator.onLine) { if (bar) bar.remove(); return; }
+    if (bar) return;
+    bar = document.createElement('div');
+    bar.id = 'ulOffline'; bar.className = 'off-strip'; bar.setAttribute('role', 'status');
+    bar.innerHTML = svg('wifiOff') + '<span><b>' + T('Нет интернета.', 'Интернет жоқ.') + '</b> ' + T('Материалы, экран урока и инструменты работают. ИИ-помощник и заявки заработают, когда интернет вернётся.', 'Материалдар, сабақ экраны және құралдар жұмыс істейді. ЖИ-көмекші мен өтінімдер интернет қосылғанда жұмыс істейді.') + '</span><button type="button" aria-label="' + T('Закрыть', 'Жабу') + '">' + svg('close') + '</button>';
+    bar.querySelector('button').onclick = function () { bar.remove(); };
+    document.body.appendChild(bar);
+  }
+  window.addEventListener('offline', offStrip);
+  window.addEventListener('online', function () { offStrip(); toast(T('Интернет снова есть.', 'Интернет қайта қосылды.')); offPost({ type: 'status' }); });
+  offStrip();
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); OFF.prompt = e; offRenderAll(); });
+  window.addEventListener('appinstalled', function () { OFF.prompt = null; OFF.installed = true; offPersist(true); offRenderAll(); toast(T('Готово: значок Ұстаз Лаб на рабочем столе.', 'Дайын: Ұстаз Лаб белгішесі жұмыс үстелінде.')); });
+  if (OFF.sw) {
+    navigator.serviceWorker.addEventListener('message', function (e) {
+      if (!e.data || e.data.type !== 'ul-offline') return;
+      OFF.status = e.data.status;
+      if (OFF.status && !OFF.status.busy && OFF.status.version) offPersist(false);
+      offRenderAll();
+    });
+    navigator.serviceWorker.startMessages && navigator.serviceWorker.startMessages();
+    navigator.serviceWorker.register('/sw.js').then(function () {
+      // files this page loaded before the worker was running (fonts picked for this browser, pictures)
+      var urls = (performance.getEntriesByType ? performance.getEntriesByType('resource') : []).map(function (r) { return r.name; });
+      offPost({ type: 'warm', urls: urls });
+      offPost({ type: 'status' });
+    }).catch(function () { OFF.sw = false; offRenderAll(); });
+  }
+  offRenderAll();
 
   function openProfile() {
     if (!dlg) build();

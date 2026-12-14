@@ -83,36 +83,16 @@
   $('mySearch').addEventListener('input', draw);
   $('myType').addEventListener('change', draw);
 
-  // ---- backup file
-  $('myExport').addEventListener('click', function () {
-    var blob = new Blob([JSON.stringify({ app: 'ustaz-lab', v: 1, items: L.all() })], { type: 'application/json' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'moi-materialy-' + new Date().toISOString().slice(0, 10) + '.json';
-    document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-  });
+  // ---- backup file: one copy of everything the teacher keeps here (shell.js, ULBackup), to move it to another computer
+  $('myExport').addEventListener('click', function () { if (window.ULBackup) ULBackup.save(); });
   $('myImport').addEventListener('change', function () {
     var f = this.files && this.files[0], inp = this;
-    if (!f) return;
-    var r = new FileReader();
-    r.onload = function () {
-      var added = 0;
-      try {
-        var d = JSON.parse(r.result), arr = Array.isArray(d) ? d : d.items;
-        var have = {}; L.all().forEach(function (x) { have[x.id] = 1; });
-        var merged = L.all();
-        (arr || []).forEach(function (x) {
-          if (!x || typeof x.text !== 'string' || have[x.id]) return;
-          merged.push({ id: String(x.id || Date.now() + '' + added), ts: +x.ts || Date.now(), task: String(x.task || 'other'), subject: String(x.subject || ''), grade: String(x.grade || ''), topic: String(x.topic || ''), text: x.text.slice(0, 30000), note: String(x.note || '').slice(0, 300) });
-          added++;
-        });
-        merged.sort(function (a, b) { return b.ts - a.ts; });
-        L.store(merged.slice(0, 150));
-        alert(added ? T('Добавлено материалов:') + ' ' + added : T('Новых материалов в файле нет.'));
-      } catch (e) { alert(T('Не удалось прочитать файл. Нужна копия, сохранённая на этой странице.')); }
-      inp.value = ''; fillTypes(); draw();
-    };
-    r.readAsText(f);
+    inp.value = '';
+    if (!f || !window.ULBackup) return;
+    ULBackup.load(f).then(function (r) {
+      fillTypes(); draw(); drawTools();
+      if (window.ULToast) ULToast(ULBackup.say(r).replace(/ ?(Обновите страницу|Оларды көру үшін)[^.]*\./, ''));
+    }, function () { alert(T('Не удалось прочитать файл. Нужна копия, сохранённая на этой странице.')); });
   });
 
   // ---- material that came by a link
