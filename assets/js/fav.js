@@ -41,8 +41,10 @@
       var it = info(c), id = it.id;
       favs = isFav(id) ? favs.filter(function (f) { return f.id !== id; }) : favs.concat([it]);
       write('ul_fav', favs);
+      const changed=onlyFav;
       if (onlyFav && !favs.length) onlyFav = false;
       sync();
+      if(changed)document.dispatchEvent(new Event('catalog-favorites'));
     });
     wrap.appendChild(b);
     // remember the tools that were opened last
@@ -56,8 +58,9 @@
 
   filterBtn.addEventListener('click', function () {
     if (!favs.length) { alert(tt('Нажмите «В избранное» на карточке инструмента, чтобы он появился здесь.')); return; }
-    onlyFav = !onlyFav; sync();
+    onlyFav = !onlyFav; sync();document.dispatchEvent(new Event('catalog-favorites'));
   });
+  document.addEventListener('catalog-reset',()=>{onlyFav=false;sync();});
   var reset = document.getElementById('catalogResetBtn');
   if (reset && reset.parentNode) reset.parentNode.insertBefore(filterBtn, reset);
   sync();

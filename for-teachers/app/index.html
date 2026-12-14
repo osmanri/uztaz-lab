@@ -146,15 +146,6 @@
 .catalog-action i{font-size:20px;color:#000;width:24px;text-align:center}
 .catalog-action b{display:block}
 .catalog-action small{display:block;color:var(--color-text-muted,#525252)}
-.hero-search{display:flex;gap:8px;align-items:center;max-width:560px;margin:0 0 18px;padding:6px 6px 6px 16px;background:#fff;border:2px solid #2563eb;border-radius:14px}
-.hero-search i{color:#000}
-.hero-search input{flex:1;min-width:0;border:0;outline:0;font-size:16px;background:transparent;padding:8px 0}
-.hero-search .btn{padding:10px 16px;white-space:nowrap}
-@media (max-width:768px){
-#main-content .page-hero-subtitle,.page-hero .page-hero-subtitle{display:none}
-.page-hero-actions a[href="#custom-app-order"]{display:none}
-#apps-catalog .section-header .section-subtitle{display:none}
-}
 </style>
 <link rel="stylesheet" href="/assets/css/shell.css?v=28">
 <link rel="stylesheet" href="/assets/css/an-buttons.css?v=8">
@@ -172,6 +163,7 @@
 </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<link rel="stylesheet" href="/assets/css/catalog-find.css?v=1">
 </head>
 <body>
 
@@ -212,178 +204,18 @@
 
 
 
-<!-- ==============================================================================
-     PAGE HERO: МИНИ-СЕРВИСЫ
-     ============================================================================== -->
-<section class="page-hero">
-    <div class="container">
-        <div class="page-hero-grid reveal-init">
-            <div class="page-hero-inner">
-                <nav class="breadcrumb" aria-label="Хлебные крошки">
-                    <a href="/"><i class="fa fa-home"></i> Главная</a>
-                    <span class="breadcrumb-separator"><i class="fa fa-chevron-right"></i></span>
-                    <a href="/for-teachers/help">Для учителя</a>
-                    <span class="breadcrumb-separator"><i class="fa fa-chevron-right"></i></span>
-                    <span class="breadcrumb-current">Мини-сервисы для уроков</span>
-                </nav>
-
-                <h1 class="page-hero-title">
-                    Интерактивные мини-сервисы и тренажеры для <span class="text-gradient">ярких современных уроков</span>
-                </h1>
-
-                <p class="page-hero-subtitle">
-                    Готовые автономные веб-приложения, разработанные лабораторией Ұстаз Лаб для интерактивных досок, проекторов и компьютеров. Запускайте прямо в браузере на весь экран и вовлекайте каждого ученика!
-                </p>
-
-                <form class="hero-search" id="heroSearch" role="search">
-                    <i class="fa fa-search" aria-hidden="true"></i>
-                    <input type="search" id="heroSearchInput" placeholder="Что нужно? Группы, таймер, СОР, тест…" aria-label="Найти инструмент или раздел" autocomplete="off">
-                    <button type="submit" class="btn btn-primary">Найти</button>
-                </form>
-                <div class="page-hero-actions">
-                    <a class="btn btn-primary" href="/lesson#board" data-noi18n><i class="fa fa-book-open"></i><span class="lesson-ru">Экран урока</span><span class="lesson-kk">Сабақ экраны</span></a>
-<a href="#apps-catalog" class="btn btn-primary">
-                        <i class="fa fa-th-large"></i> Каталог приложений
-                    </a>
-                    <a href="#custom-app-order" class="btn btn-secondary">
-                        <i class="fa fa-magic"></i> Заказать тренажер под ключ
-                    </a>
-                </div>
-            </div>
-
-            <!-- Тематическая векторная инфографика: Interactive Wheel of Fortune & Game Tools -->
-            <div class="page-hero-visual" aria-hidden="true">
-                <svg class="page-hero-svg" viewBox="0 0 380 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="app-grad-blue" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#2563eb"/>
-                            <stop offset="100%" stop-color="#2563eb"/>
-                        </linearGradient>
-                        <linearGradient id="app-grad-orange" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#737373"/>
-                            <stop offset="100%" stop-color="#525252"/>
-                        </linearGradient>
-                        <linearGradient id="app-grad-green" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#525252"/>
-                            <stop offset="100%" stop-color="#2563eb"/>
-                        </linearGradient>
-                        <linearGradient id="app-glow" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#525252" stop-opacity="0.14"/>
-                            <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
-                        </linearGradient>
-                    </defs>
-
-                    <!-- Фоновое свечение и круговые шкалы -->
-                    <circle cx="190" cy="130" r="115" fill="url(#app-glow)"/>
-                    <circle cx="190" cy="130" r="105" stroke="#525252" stroke-width="1" stroke-dasharray="4 8" opacity="0.25"/>
-                    <ellipse cx="190" cy="130" rx="145" ry="85" stroke="#2563eb" stroke-width="1" stroke-dasharray="3 6" opacity="0.2"/>
-
-                    <!-- Инженерные маркеры -->
-                    <path d="M35 30v-6m-3 3h6" stroke="#525252" stroke-width="1.2" opacity="0.3"/>
-                    <path d="M345 30v-6m-3 3h6" stroke="#2563eb" stroke-width="1.2" opacity="0.3"/>
-                    <path d="M35 230v-6m-3 3h6" stroke="#2563eb" stroke-width="1.2" opacity="0.3"/>
-                    <path d="M345 230v-6m-3 3h6" stroke="#525252" stroke-width="1.2" opacity="0.3"/>
-                    <text x="35" y="245" fill="#525252" font-size="9" font-family="monospace" letter-spacing="1" opacity="0.45">GAME // ENGINE.HTML5</text>
-                    <text x="250" y="25" fill="#2563eb" font-size="9" font-family="monospace" letter-spacing="1" opacity="0.45">APPS // 47_TOOLSET</text>
-
-                    <!-- Изометрическое Колесо Фортуны / Рандомайзер -->
-                    <!-- Нижняя часть цилиндра барабана -->
-                    <ellipse cx="190" cy="155" rx="70" ry="32" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-width="1.5"/>
-                    <path d="M120 135 v20 C120 172 260 172 260 155 v-20 Z" fill="#2563eb" fill-opacity="0.2" stroke="#2563eb" stroke-width="1.5"/>
-
-                    <!-- Верхняя вращающаяся плоскость колеса -->
-                    <ellipse cx="190" cy="135" rx="70" ry="32" fill="#ffffff" fill-opacity="0.9" stroke="#2563eb" stroke-width="2"/>
-                    <!-- Сектора колеса фортуны -->
-                    <line x1="190" y1="135" x2="190" y2="103" stroke="#2563eb" stroke-width="1.5"/>
-                    <line x1="190" y1="135" x2="250" y2="120" stroke="#737373" stroke-width="1.5"/>
-                    <line x1="190" y1="135" x2="245" y2="150" stroke="#525252" stroke-width="1.5"/>
-                    <line x1="190" y1="135" x2="190" y2="167" stroke="#2563eb" stroke-width="1.5"/>
-                    <line x1="190" y1="135" x2="135" y2="150" stroke="#525252" stroke-width="1.5"/>
-                    <line x1="190" y1="135" x2="130" y2="120" stroke="#2563eb" stroke-width="1.5"/>
-
-                    <!-- Центральная ступица колеса -->
-                    <ellipse cx="190" cy="135" rx="16" ry="8" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
-                    <circle cx="190" cy="135" r="3.5" fill="#525252"/>
-
-                    <!-- Стрелка-указатель колеса (сверху вниз) -->
-                    <polygon points="190,95 183,75 197,75" fill="#737373" stroke="#ffffff" stroke-width="1.5" filter="drop-shadow(0 2px 4px rgba(255,87,34,0.3))"/>
-
-                    <!-- Изометрический игровой кубик слева (Рандомайзер / Лото) -->
-                    <g transform="translate(75, 110)">
-                        <!-- Верхняя грань -->
-                        <polygon points="25,5 45,15 25,25 5,15" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
-                        <circle cx="25" cy="15" r="2" fill="#737373"/>
-                        <!-- Левая грань -->
-                        <polygon points="5,15 25,25 25,48 5,38" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="1.4"/>
-                        <circle cx="12" cy="27" r="1.8" fill="#2563eb"/>
-                        <circle cx="18" cy="36" r="1.8" fill="#2563eb"/>
-                        <!-- Правая грань -->
-                        <polygon points="25,25 45,15 45,38 25,48" fill="#2563eb" fill-opacity="0.35" stroke="#2563eb" stroke-width="1.4"/>
-                        <circle cx="32" cy="30" r="1.8" fill="#2563eb"/>
-                        <circle cx="38" cy="25" r="1.8" fill="#2563eb"/>
-                        <circle cx="32" cy="40" r="1.8" fill="#2563eb"/>
-                    </g>
-
-                    <!-- Изометрический секундомер / Таймер справа -->
-                    <g transform="translate(265, 105)">
-                        <circle cx="28" cy="28" r="24" fill="#ffffff" stroke="#525252" stroke-width="1.6"/>
-                        <circle cx="28" cy="28" r="20" fill="none" stroke="#525252" stroke-width="0.8" stroke-dasharray="2 3"/>
-                        <!-- Кнопка таймера сверху -->
-                        <rect x="25" y="1" width="6" height="4" rx="1" fill="#525252"/>
-                        <!-- Стрелки таймера -->
-                        <line x1="28" y1="28" x2="28" y2="15" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/>
-                        <line x1="28" y1="28" x2="38" y2="28" stroke="#737373" stroke-width="1.8" stroke-linecap="round"/>
-                        <circle cx="28" cy="28" r="2" fill="#737373"/>
-                    </g>
-
-                    <!-- Парящие бейджи (Micro-Badges) -->
-                    <!-- Верхний левый: Динамический бейдж с количеством мини-сервисов -->
-                    <g transform="translate(40, 50)">
-                        <rect width="140" height="28" rx="14" fill="#ffffff" stroke="#525252" stroke-width="1.4" filter="drop-shadow(0 2px 8px rgba(163, 163, 163, 0.16))"/>
-                        <circle cx="16" cy="14" r="4" fill="#525252"/>
-                        <text x="28" y="18" fill="#1d4ed8" font-size="11" font-weight="700" font-family="system-ui, sans-serif">47 Мини-сервис</text>
-                    </g>
-
-                    <!-- Правый бейдж: Автономно 100% -->
-                    <g transform="translate(230, 48)">
-                        <rect width="120" height="28" rx="14" fill="#ffffff" stroke="#525252" stroke-width="1.4" filter="drop-shadow(0 2px 8px rgba(38,38,38, 0.16))"/>
-                        <circle cx="16" cy="14" r="4" fill="#525252"/>
-                        <text x="28" y="18" fill="#1d4ed8" font-size="11" font-weight="700" font-family="system-ui, sans-serif">Без рекламы</text>
-                    </g>
-
-                    <!-- Нижний правый: Fullscreen / Доска -->
-                    <g transform="translate(225, 192)">
-                        <rect width="120" height="26" rx="13" fill="#ffffff" stroke="#2563eb" stroke-width="1.3" filter="drop-shadow(0 2px 6px rgba(38,38,38,0.15))"/>
-                        <polygon points="14,10 18,10 18,14" stroke="#2563eb" stroke-width="1.2" fill="none"/>
-                        <polygon points="14,16 18,16 18,12" stroke="#2563eb" stroke-width="1.2" fill="none"/>
-                        <text x="26" y="17" fill="#1d4ed8" font-size="10.5" font-weight="700" font-family="system-ui, sans-serif">Интерактив 4K</text>
-                    </g>
-                </svg>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ==============================================================================
-     КАТАЛОГ ҰСТАЗ ЛАБ APPS (БИБЛИОТЕКА ИНТЕРАКТИВНЫХ ИНСТРУМЕНТОВ)
-     ============================================================================== -->
 <section id="apps-catalog" class="section">
     <div class="container">
-        <div class="section-header reveal-init">
-            <span class="badge-pill"><i class="fa fa-laptop-code"></i> Онлайн-инструменты</span>
-            <h2 class="section-title">Коллекция учебных веб-приложений</h2>
-            <p class="section-subtitle">
-                Все приложения запускаются прямо в браузере без установки дополнительных программ. Для работы отдельных функций может потребоваться подключение к интернету.
-            </p>
+        <div class="find-heading" data-noi18n>
+          <h1><span class="lesson-ru">Все инструменты</span><span class="lesson-kk">Барлық құралдар</span></h1>
+          <a href="/help"><i class="fa fa-question-circle"></i> <span class="lesson-ru">Помощь</span><span class="lesson-kk">Көмек</span></a>
         </div>
-
-        <!-- ПАНЕЛЬ УПРАВЛЕНИЯ БИБЛИОТЕКОЙ: ПОИСК И ФИЛЬТРЫ -->
-        <div class="catalog-toolbar reveal-init" id="search">
+        <div class="catalog-toolbar" id="search">
             <!-- 1. Строка живого поиска -->
             <div class="catalog-search-wrap">
                 <i class="fa fa-search catalog-search-icon" aria-hidden="true"></i>
                 <input type="text"
-                       id="catalogSearchInput"
+                       id="catalogSearchInput" data-noi18n maxlength="80" enterkeyhint="search"
                        class="catalog-search-input"
                        style="padding-left: 54px !important;"
                        placeholder="Найдите инструмент по названию или задаче..."
@@ -399,6 +231,11 @@
                 </button>
             </div>
 
+            <nav class="find-links" data-noi18n>
+                <a href="/lesson#board"><i class="fa fa-stopwatch"></i><span class="lesson-ru">Таймер</span><span class="lesson-kk">Таймер</span></a>
+                <a href="/sor-builder"><i class="fa fa-edit"></i><span class="lesson-ru">СОР и СОЧ</span><span class="lesson-kk">БЖБ және ТЖБ</span></a>
+                <a href="/my#tfPanel"><i class="fa fa-folder-open"></i><span class="lesson-ru">Мои файлы</span><span class="lesson-kk">Файлдарым</span></a>
+            </nav>
             <!-- 2. Сетка выпадающих фильтров -->
             <details class="catalog-more-filters"><summary>Ещё фильтры: предмет, формат, задача</summary>
 <div class="catalog-filters-grid">
@@ -538,7 +375,7 @@
             <div class="catalog-status-bar">
                 <div class="catalog-count-pill">
                     <i class="fa fa-check-circle" aria-hidden="true"></i>
-                    <span>Найдено инструментов: <strong id="catalogFoundCount">47</strong> из 47</span>
+                    <span id="catalogFoundCount" data-noi18n role="status"></span>
                 </div>
                 <button type="button" id="catalogResetBtn" class="catalog-reset-btn" style="display: none;" title="Сбросить поиск и все фильтры">
                     <i class="fa fa-redo-alt" aria-hidden="true"></i> Сбросить фильтры
@@ -2940,14 +2777,9 @@
             <div class="catalog-empty-icon" aria-hidden="true">
                 <i class="fa fa-search-minus"></i>
             </div>
-            <h3 class="catalog-empty-title">Не нашли нужный инструмент?</h3>
-            <p class="catalog-empty-text">
-                Мы можем разработать интерактивный тренажёр, симулятор или игру специально под ваш предмет, авторскую методику и задачи школьного урока.
-            </p>
+            <h3 class="catalog-empty-title" data-noi18n><span class="lesson-ru">Совпадений нет</span><span class="lesson-kk">Ештеңе табылмады</span></h3>
+            <p class="catalog-empty-text" data-noi18n><span class="lesson-ru">Сбросьте фильтры или попробуйте одно слово, например «дроби».</span><span class="lesson-kk">Сүзгілерді өшіріңіз немесе «бөлшек» сияқты бір сөзді қолданып көріңіз.</span></p>
             <div class="catalog-empty-actions">
-                <a href="#custom-app-order" class="btn btn-primary">
-                    <i class="fa fa-magic"></i> Заказать разработку
-                </a>
                 <button type="button" id="catalogEmptyResetBtn" class="btn btn-secondary">
                     <i class="fa fa-redo-alt"></i> Сбросить фильтры
                 </button>
@@ -2959,6 +2791,7 @@
 <!-- ==============================================================================
      ИЗОЛИРОВАННЫЙ СКРИПТ ПОИСКА И МНОГОКРИТЕРИАЛЬНОЙ ФИЛЬТРАЦИИ КАТАЛОГА
      ============================================================================== -->
+<script src="/assets/js/catalog-search.js?v=1"></script>
 <script src="/assets/js/i18n.js?v=56"></script>
 <script>
 (() => {
@@ -3039,35 +2872,51 @@
             return query.split(/[\s,.;:!?«»"()]+/).filter(w => w && !STOP.has(w)).map(variants);
         }
 
-        // Sections of the site that do the job directly; shown above the cards.
-        const ACTIONS = [
-            { keys: ['сор', 'соч', 'бжб', 'тжб', 'суммативн', 'дескриптор', 'критери', 'вариант', 'составить'], icon: 'pencil-alt', title: 'Конструктор СОР и СОЧ', text: 'Задания, дескрипторы и баллы, вариант Б, лист ученика без ответов и ответы учителю', href: '/sor-builder' },
-            { keys: ['сор', 'соч', 'бжб', 'тжб', 'суммативн', 'соу', 'успеваемост', 'качеств', 'отчет', 'анализ'], icon: 'table', title: 'Анализ СОР и СОЧ', text: 'Таблица результатов, успеваемость, качество знаний и отчёт в Word', href: '/sor-analysis' },
-            { keys: ['ксп', 'кмж', 'қмж', 'план', 'поурочн', 'краткосроч', 'конспект', 'жоспар', 'комплект'], icon: 'layer-group', title: 'План урока и ҚМЖ', text: 'Комплект к уроку: план, слайды, рабочий лист и тесты с ответами', href: '/lesson#bundle' },
-            { keys: ['групп', 'команд', 'топқа', 'топ', 'бөлу', 'раздел', 'делен'], icon: 'users', title: 'Разделить класс на группы', text: 'Экран урока: введите число учеников и команд, список имён не обязателен', href: '/lesson#board' },
-            { keys: ['выбрать', 'выбор', 'выбер', 'кого', 'таңда', 'спросить'], icon: 'hand-pointer', title: 'Выбрать ученика', text: 'Экран урока: случайный выбор без повторов', href: '/lesson#board' },
-            { keys: ['таймер', 'уақыт', 'секундомер'], icon: 'stopwatch', title: 'Таймер на экран', text: 'Экран урока: 1, 3, 5, 10 или 15 минут', href: '/lesson#board' },
-            { keys: ['тест', 'викторин', 'квиз', 'опрос', 'сұрақ'], icon: 'link', title: 'Сделать тест со ссылкой', text: 'Свои вопросы, вопросы от ИИ или из документа, ссылка для учеников', href: '/constructor' },
-            { keys: ['фото', 'сканер', 'бланк', 'провер', 'тексер'], icon: 'camera', title: 'Проверка бланков по фото', text: 'Наши бланки с ответами A–D: печать, фото, оценки в таблицу', href: '/lesson#scan' },
-            { keys: ['игр', 'ойын'], icon: 'gamepad', title: 'Игры по своим вопросам', text: 'Викторина, карточки, спринт и «Найди пару» по одному списку вопросов', href: '/lesson#game' },
-            { keys: ['аттестац', 'портфолио', 'самоанализ'], icon: 'award', title: 'Аттестация', text: 'Самоанализ и документы для аттестации', href: '/attestation' },
-        ];
-        const actionsBox = document.createElement('div');
-        actionsBox.id = 'catalogActions';
-        actionsBox.className = 'catalog-actions';
-        actionsBox.hidden = true;
-        if (grid) grid.parentNode.insertBefore(actionsBox, grid);
+        const kk=document.documentElement.lang==='kk';
+        searchInput.placeholder=kk?'Іздеу · БЖБ, файл, таймер…':'Найти · СОР, файлы, таймер…';
+        searchInput.setAttribute('aria-label',kk?'Сайттан іздеу':'Поиск по сайту');
+        const actionsBox=document.createElement('div');
+        actionsBox.id='catalogActions';
+        actionsBox.className='catalog-actions';
+        actionsBox.setAttribute('data-noi18n','');
+        document.querySelector('.catalog-search-wrap').after(actionsBox);
+        const shortcuts=document.querySelector('.find-links');
         function showActions(query) {
-            const words = query.split(/[\s,.;:!?«»"()]+/).filter(Boolean).flatMap(w => [w, fromLatin(w)]).filter(Boolean);
-            const found = query ? ACTIONS.filter(a => a.keys.some(k =>
-                words.some(w => k.length <= 3 ? w === k : (w.startsWith(k) || (w.length >= 4 && k.startsWith(w)))))) : [];
-            actionsBox.hidden = !found.length;
-            actionsBox.innerHTML = found.length ? '<p class="catalog-actions-title">Сразу перейти</p>' + found.slice(0, 3).map(a =>
-                '<a class="catalog-action" href="' + a.href + '"><i class="fa fa-' + a.icon + '" aria-hidden="true"></i><span><b>' + a.title + '</b><small>' + a.text + '</small></span></a>').join('') : '';
+            const found=window.teacherActions(query,kk,fromLatin);
+            actionsBox.hidden=!found.length;
+            actionsBox.replaceChildren();
+            for(const a of found){
+                const link=document.createElement('a');
+                link.className='catalog-action';
+                link.href=a.href;
+                const icon=document.createElement('i');
+                icon.className='fa fa-'+a.icon;
+                icon.setAttribute('aria-hidden','true');
+                const span=document.createElement('span'),title=document.createElement('b'),hint=document.createElement('small');
+                title.textContent=a.title;hint.textContent=a.text;
+                span.append(title,hint);link.append(icon,span);actionsBox.append(link);
+            }
             return found.length;
         }
-
-        function applyFilters() {
+        const more=document.createElement('button');
+        more.type='button';
+        more.className='btn btn-secondary find-more';
+        more.setAttribute('data-noi18n','');
+        grid.after(more);
+        let limit=9;
+        more.addEventListener('click',()=>{
+            const previous=limit;
+            limit+=9;
+            applyFilters(true);
+            const first=cards.filter(c=>!c.classList.contains('is-hidden'))[previous];
+            first?.querySelector('.catalog-card-actions a')?.focus({preventScroll:true});
+            first?.scrollIntoView({block:'start'});
+        });
+        document.addEventListener('catalog-favorites',()=>applyFilters());
+        function applyFilters(extend=false) {
+            if(extend!==true)limit=9;
+            syncQuery();
+            const onlyFav=document.querySelector('.fav-filter')?.getAttribute('aria-pressed')==='true';
             const rawQuery = searchInput ? searchInput.value : '';
             const query = normalizeText(rawQuery);
             const selectedSubject = subjectSelect ? subjectSelect.value : 'all';
@@ -3093,9 +2942,13 @@
 
             // Each word of the request becomes a set of variants: synonyms, both languages, wrong keyboard layout
             const terms = query ? queryTerms(query) : [];
-            const actionCount = showActions(query);
+            const actionCount = showActions(onlyFav?'':query);
+            shortcuts.hidden=onlyFav || !!query;
+            const matches=[];
+            const exactPhoto=/(^|\s)фото(\s|$)/.test(query);
+            const plainBrowse=!query && !onlyFav && selectedGroup==='all' && selectedSubject==='all' && selectedFormat==='all' && selectedTask==='all';
 
-            let visibleCount = 0;
+
 
             cards.forEach(card => {
                 const cardSearch = normalizeText((card.getAttribute('data-search') || '') + ' ' + card.textContent);
@@ -3115,27 +2968,27 @@
                 const matchesTask = selectedTask === 'all' || cardTasks.includes(selectedTask);
 
                 const matchesGroup = selectedGroup === 'all' || card.getAttribute('data-group') === selectedGroup;
-                const isVisible = matchesSearch && matchesSubject && matchesFormat && matchesTask && matchesGroup;
-
-                if (isVisible) {
-                    card.classList.remove('is-hidden');
-                    visibleCount++;
-                } else {
-                    card.classList.add('is-hidden');
-                }
+                const relevant=!exactPhoto || card.dataset.id!=='photosynthesis-simulator';
+                if(matchesSearch && matchesSubject && matchesFormat && matchesTask && matchesGroup && relevant && !card.classList.contains('fav-hide'))matches.push(card);
+                card.classList.add('is-hidden');
             });
-
-            // Обновление счетчика найденных элементов
-            if (countDisplay) {
-                countDisplay.textContent = visibleCount;
-            }
-
+            const visibleCount=matches.length;
+            matches.sort((a,b)=>Number(a.style.order)-Number(b.style.order));
+            const shown=plainBrowse?matches.slice(0,limit):matches;
+            shown.forEach(c=>c.classList.remove('is-hidden'));
+            more.hidden=shown.length===visibleCount;
+            more.textContent=(kk?'Тағы көрсету':'Показать ещё')+' · '+Math.min(9,visibleCount-shown.length);
+            const counts=[];
+            if(actionCount)counts.push((kk?'Әрекеттер':'Действия')+' · '+actionCount);
+            if(visibleCount || !actionCount)counts.push((kk?'Құралдар':'Инструменты')+' · '+(more.hidden?visibleCount:shown.length+' / '+visibleCount));
+            countDisplay.textContent=counts.join('   •   ');
             // Показ кнопки «Сбросить фильтры» только при наличии активных фильтров
-            const hasActiveFilter = query.length > 0 || selectedSubject !== 'all' || selectedFormat !== 'all' || selectedTask !== 'all' || selectedGroup !== 'all';
+            const hasActiveFilter = onlyFav || query.length > 0 || selectedSubject !== 'all' || selectedFormat !== 'all' || selectedTask !== 'all' || selectedGroup !== 'all';
             // Headings between groups only in the plain full list
             const plain = !query.length && selectedSubject === 'all' && selectedFormat === 'all' && selectedTask === 'all';
             headings.forEach(h => { h.hidden = !plain || !cards.some(c => !c.classList.contains('is-hidden') && c.getAttribute('data-group') === h.dataset.group); });
             if (resetBtn) {
+                resetBtn.hidden = !hasActiveFilter;
                 resetBtn.style.display = hasActiveFilter ? 'inline-flex' : 'none';
             }
 
@@ -3155,23 +3008,26 @@
             if (formatSelect) formatSelect.value = 'all';
             if (taskSelect) taskSelect.value = 'all';
             selectedGroup = 'all';
+            document.dispatchEvent(new Event('catalog-reset'));
             applyFilters();
             if (searchInput) searchInput.focus();
         }
 
-        const heroForm = document.getElementById('heroSearch');
-        if (heroForm && searchInput) {
-            const heroInput = document.getElementById('heroSearchInput');
-            const jump = () => {
-                searchInput.value = heroInput.value;
-                applyFilters();
-                const target = !actionsBox.hidden ? actionsBox : (grid && grid.style.display !== 'none' ? grid : document.querySelector('.catalog-toolbar'));
-                const top = target.getBoundingClientRect().top + window.pageYOffset - 90;
-                window.scrollTo({ top: top, behavior: 'smooth' });
-            };
-            heroForm.addEventListener('submit', (e) => { e.preventDefault(); jump(); heroInput.blur(); });
+        searchInput.addEventListener('keydown',e=>{
+            if(e.key==='Enter'){
+                e.preventDefault();
+                searchInput.blur();
+                document.getElementById('search').scrollIntoView({block:'start'});
+            }
+        });
+        // If a query came from the home page, keep that URL accurate after editing or clearing it.
+        function syncQuery(){
+            const url=new URL(location.href);
+            if(!url.searchParams.has('q'))return;
+            if(searchInput.value.trim())url.searchParams.set('q',searchInput.value.trim());
+            else url.searchParams.delete('q');
+            history.replaceState(history.state,'',url);
         }
-
         // События ввода и изменений
         if (searchInput) {
             searchInput.addEventListener('input', applyFilters);
@@ -3196,13 +3052,15 @@
                 applyFilters();
             });
         });
-        if (grid) headings.forEach(h => grid.appendChild(h));
+        // Keyboard traversal should follow the visual order of the sections.
+        cards.sort((a,b)=>Number(a.dataset.order)-Number(b.dataset.order));
+        grid.append(...[...cards,...headings].sort((a,b)=>Number(a.dataset.order || a.style.order)-Number(b.dataset.order || b.style.order)));
         // Search from the home page: /for-teachers/app?q=...
         const startQuery = new URLSearchParams(location.search).get('q');
-        if (startQuery && searchInput) {
+        if (startQuery && searchInput && !searchInput.value) {
             searchInput.value = startQuery.slice(0, 80);
             setTimeout(() => {
-                const target = !actionsBox.hidden ? actionsBox : document.getElementById('search');
+                const target = document.getElementById('search');
                 window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 80 });
             }, 60);
         }
@@ -3534,7 +3392,7 @@
 
 <!-- Modern Vanilla JS -->
 <script src="/assets/js/app.js?v=5" defer></script>
-<script src="/assets/js/fav.js?v=7" defer></script>
+<script src="/assets/js/fav.js?v=8" defer></script>
 
 <script src="/assets/js/animata.js?v=31" defer></script>
 <script src="/assets/js/shell.js?v=25" defer></script>
