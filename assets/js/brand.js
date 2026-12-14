@@ -160,9 +160,14 @@ window.ulExcelCsv = function (text) {
     w.postMessage({ type: 'warm', urls: performance.getEntriesByType('resource').map(function (x) { return x.name; }) });
     w.postMessage({ type: 'status' });
   }).catch(function () {});
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ type: 'status' });
+  });
+  var saved = false;
+  try { var nav = performance.getEntriesByType('navigation')[0]; saved = !!(nav && nav.serverTiming && nav.serverTiming.some(function (t) { return t.name === 'ul-saved'; })); } catch (e) {}
   function strip() {
     var b = document.getElementById('ulOffline');
-    if (navigator.onLine) { if (b) b.remove(); return; }
+    if (navigator.onLine && !saved) { if (b) b.remove(); return; }
     if (b || !document.body) return;
     var kk = document.documentElement.lang === 'kk';
     b = document.createElement('div');
@@ -170,11 +175,12 @@ window.ulExcelCsv = function (text) {
     b.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99999;width:min(560px,calc(100vw - 24px));display:flex;gap:10px;align-items:center;padding:10px 10px 10px 14px;border-radius:14px;background:#fef3c7;border:1.5px solid #fcd34d;color:#000;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 10px 28px -10px rgba(0,0,0,.35)';
     b.innerHTML = '<span style="flex:1"></span><button type="button" style="border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:#000;padding:4px 8px">×</button>';
     b.firstChild.textContent = kk ? 'Интернет жоқ. Құрал жұмыс істейді, деректер осы браузерде сақталады.' : 'Нет интернета. Инструмент работает, данные сохраняются в этом браузере.';
+    setTimeout(function () { b.remove(); }, 8000); // a short notice: it must not cover the tool's own buttons
     b.lastChild.setAttribute('aria-label', kk ? 'Жабу' : 'Закрыть');
     b.lastChild.onclick = function () { b.remove(); };
     document.body.appendChild(b);
   }
   addEventListener('offline', strip);
-  addEventListener('online', strip);
+  addEventListener('online', function () { saved = false; strip(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', strip); else strip();
 })();

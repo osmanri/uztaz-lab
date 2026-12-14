@@ -1,4 +1,4 @@
-import { $, value, t, btn, esc, notify } from './common.js';
+import { $, value, t, btn, esc, notify, read, write } from './common.js';
 import { shuffle } from './model.js';
 export function board() {
   const panel = $('board');
@@ -120,6 +120,11 @@ export function board() {
     draw();
     if (saved.deadline && left) $('timer').click();
   }
+  // The class list stays in this browser for the next lesson (and goes into the copy for another computer)
+  const namesBox = $('names');
+  if (!namesBox.value) namesBox.value = read('board_names', '');
+  if (namesBox.value.trim()) namesBox.closest('details').open = true;
+  namesBox.addEventListener('input', () => write('board_names', namesBox.value.slice(0, 2000)));
   let stream, audio, raf;
   const name = $('noise').textContent;
   function stopAudio() {

@@ -237,7 +237,7 @@ details>summary{min-height:32px}
 .off-card .pbtn.primary { background: #2563eb; color: #fff; }
 .off-card .pbtn .ui-ico { width: 19px; height: 19px; }
 .off-card .off-hint { margin: 10px 0 0 52px; font-size: 13.5px; line-height: 1.45; color: #334155; }
-.off-page { max-width: 760px; margin: 0 auto 22px; padding: 16px 18px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; box-shadow: 0 6px 18px -10px rgba(15, 23, 42, .2); }
+.off-page { max-width: 760px; margin: 26px auto 0; padding: 16px 18px; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; box-shadow: 0 6px 18px -10px rgba(15, 23, 42, .2); }
 @media (max-width: 520px) { .off-card .off-bar, .off-card .off-row, .off-card .off-hint { margin-left: 0; } }
 .off-strip { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 2500; width: min(640px, calc(100vw - 24px)); display: flex; gap: 10px; align-items: flex-start; padding: 12px 12px 12px 14px; border-radius: 14px; background: #fef3c7; border: 1.5px solid #fcd34d; color: #000; font-size: 14px; line-height: 1.45; box-shadow: 0 10px 28px -10px rgba(0, 0, 0, .35); }
 .has-tabbar .off-strip { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
@@ -246,3 +246,11 @@ details>summary{min-height:32px}
 .off-strip button { flex: 0 0 auto; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: #000; cursor: pointer; }
 .off-strip button .ui-ico { width: 18px; height: 18px; }
 @media print { .off-strip, .off-card { display: none !important; } }
+/* On a phone the switch never gets wider than its column: a long label ("Ответы учителю") wraps onto two lines
+   inside its tab instead of pushing the whole page past the screen edge */
+@media(max-width:560px){:is(#lesson,body) .ui-tabs [role=tab]{flex:1 1 0;min-width:0;white-space:normal;text-align:center;line-height:1.15;padding:4px 8px}}
+.off-strip span i { font-style: normal; }
+/* folded: a small badge in the corner, the full notice comes back on a tap */
+.off-strip.off-mini { left: auto; right: 12px; transform: none; width: auto; padding: 8px 12px; gap: 6px; align-items: center; cursor: pointer; border-radius: 99px; }
+.off-strip.off-mini span i, .off-strip.off-mini button { display: none; }
+.off-strip.off-mini > .ui-ico { width: 18px; height: 18px; flex-basis: 18px; margin: 0; }

@@ -41,6 +41,14 @@ export const t = (ru, kk) => (lang === 'kk' ? kk : ru);
 const KK_DAYS = ['жексенбі', 'дүйсенбі', 'сейсенбі', 'сәрсенбі', 'бейсенбі', 'жұма', 'сенбі'];
 const KK_MONTHS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
 // Some browsers have no Kazakh date data, so Kazakh names come from our own tables.
+// A stored lesson date (2026-12-14) as teachers read it: 14 декабря 2026 / 14 желтоқсан 2026
+export function day(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (!m) return iso || '';
+  const d = new Date(+m[1], m[2] - 1, +m[3]);
+  if (lang === 'kk') return `${d.getDate()} ${KK_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/ г\.$/, '');
+}
 export function formatDate(date, shortMonth = false) {
   if (lang !== 'kk') {
     return date.toLocaleDateString('ru-KZ', { weekday: 'long', day: 'numeric', month: shortMonth ? 'short' : 'long' });

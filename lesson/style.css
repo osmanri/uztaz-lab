@@ -733,3 +733,32 @@ body:has(dialog[open]) {
 }
 #lesson .entry button:first-child small { font-weight: 400; color: #525252; }
 .entry { border-top: 0; }
+
+/* ---------- blue board: chalk-coloured text that reads from the back row ---------- */
+#lesson .lesson-board h2,
+#lesson .lesson-board h3,
+#show h2 {
+  color: #fde68a;
+}
+#lesson .lesson-board p,
+#show p {
+  color: #dbeafe;
+}
+/* "Имена вместо номеров" opens the list of names: it looks like something to press */
+#lesson .lesson-board summary {
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(253, 230, 138, 0.8);
+  text-underline-offset: 4px;
+}
+#lesson .lesson-board button:hover:not(:disabled) {
+  background: #fde68a;
+  border-color: #fde68a;
+  color: #000;
+}
+#lesson article.lesson-board {
+  border-color: #334155;
+  border-bottom-color: #fbbf24;
+}

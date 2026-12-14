@@ -18,6 +18,7 @@ import {
   render,
   print,
   formatDate,
+  day,
 } from './common.js';
 import { groups, localDate, matching, norm, parseBlocks } from './model.js';
 import { sample } from './sample.js';
@@ -168,7 +169,7 @@ export function planner(transfer) {
       matches
         .map(
           (r) =>
-            `<option value="${attr(r.id)}">${esc(r.date + ' · ' + r.grade + ' · ' + r.topic + ' — ' + r.note.slice(0, 70))}</option>`,
+            `<option value="${attr(r.id)}">${esc(day(r.date) + ' · ' + r.grade + ' · ' + r.topic + ' — ' + r.note.slice(0, 70))}</option>`,
         )
         .join('');
     if (matches.some((r) => r.id === prev)) $('previous').value = prev;
@@ -189,7 +190,7 @@ export function planner(transfer) {
     // A note shared from a parallel class on today's topic takes priority over older, unrelated lessons.
     const r = matches.find((item) => norm(item.topic) === norm(c.topic)) || matches[0];
     $('recall').innerHTML = r
-      ? `<div class="tip"><b>${esc(r.grade + ' · ' + r.topic + ' · ' + r.date)}</b>
+      ? `<div class="tip"><b>${esc(r.grade + ' · ' + r.topic + ' · ' + day(r.date))}</b>
       <div>${esc(norm(c.grade) === norm(r.grade) ? r.parts.resume : r.parts.before)}</div>
       ${btn('recallOpen', t('Открыть карточки', 'Карточкаларды ашу'), 'small')}</div>`
       : '';
@@ -198,7 +199,7 @@ export function planner(transfer) {
   }
   function drawHistory() {
     const history = load().filter((r) =>
-      norm(title(r) + ' ' + r.date + ' ' + (r.parallel || '')).includes(norm(value('search'))),
+      norm(title(r) + ' ' + r.date + ' ' + day(r.date) + ' ' + (r.parallel || '')).includes(norm(value('search'))),
     );
     $('history').innerHTML =
       history
@@ -206,7 +207,7 @@ export function planner(transfer) {
           (
             r,
             i,
-          ) => `<div class="row entry"><button data-open="${i}">${esc(title(r))}<small>${esc(r.date)} · ${names[r.task]}</small></button>
+          ) => `<div class="row entry"><button data-open="${i}">${esc(title(r))}<small>${esc(day(r.date))} · ${names[r.task]}</small></button>
       <button data-delete="${i}" class="entry-del" aria-label="${esc(t('Удалить из истории', 'Тарихтан жою') + ': ' + title(r))}" title="${t('Удалить из истории', 'Тарихтан жою')}">${window.ULIcon ? window.ULIcon('trash') : '×'}</button></div>`,
         )
         .join('') ||
@@ -264,7 +265,7 @@ export function planner(transfer) {
     out.innerHTML = `<p class="stale" role="status" hidden>${t(
       'Этот материал подготовлен для данных из заголовка ниже. Поля сверху изменились: чтобы получить материал для новых данных, нажмите кнопку со звёздочкой ещё раз. Этот материал сохранён в истории.',
       'Бұл материал төмендегі тақырыптағы деректерге дайындалған. Жоғарыдағы өрістер өзгерді: жаңа деректерге материал алу үшін жұлдызшасы бар батырманы қайта басыңыз. Бұл материал тарихта сақталған.',
-    )}</p><div class="result"><small>${esc(r.date)} · ${names[r.task]}</small><h2>${esc(title(r))}</h2>
+    )}</p><div class="result"><small>${esc(day(r.date))} · ${names[r.task]}</small><h2>${esc(title(r))}</h2>
     ${r.task === 'bridge' ? `<details><summary>${t('Заметка', 'Жазба')}</summary>${esc(r.note)}</details>` : ''}
     <p>${hint}</p><div class="actions">${btn('word-' + r.task, 'Word')}${btn('save-' + r.task, t('В мои материалы', 'Материалдарыма қосу'))}
     ${r.task === 'bridge' ? btn('use-in-plan', t('К комплекту урока', 'Сабақ жинағына өту'), 'ui-next') : ''}

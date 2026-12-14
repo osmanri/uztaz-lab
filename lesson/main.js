@@ -1,8 +1,8 @@
 import { $, value, lang, t, context, read, write, formatDate } from './common.js';
-import { planner } from './planner.js?v=5';
+import { planner } from './planner.js?v=6';
 import { norm } from './model.js';
 import { games } from './games.js';
-import { board } from './board.js?v=5';
+import { board } from './board.js?v=6';
 import { scanner } from './scan.js?v=4';
 
 document.documentElement.lang = lang;

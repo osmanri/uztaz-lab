@@ -516,7 +516,7 @@
     if (OFF.installed) tip = T('Сайт установлен как приложение: открывайте его значком на рабочем столе или на экране телефона.', 'Сайт қолданба ретінде орнатылған: оны жұмыс үстеліндегі немесе телефон экранындағы белгішеден ашыңыз.');
     else if (OFF.ios) tip = T('На iPhone и iPad: в Safari нажмите «Поделиться», затем «На экран “Домой”». Сайт появится значком, как приложение.', 'iPhone мен iPad-та: Safari-де «Бөлісу», содан кейін «Басты экранға» түймесін басыңыз. Сайт қолданба сияқты белгіше болып шығады.');
     else if (!OFF.prompt) tip = T('Совет: добавьте сайт в закладки. Без интернета откройте его как обычно, по тому же адресу.', 'Кеңес: сайтты бетбелгіге қосыңыз. Интернетсіз оны әдеттегідей, сол мекенжаймен ашыңыз.');
-    tip += (tip ? ' ' : '') + T('Материалы хранятся только в этом браузере. Для другого компьютера сохраните копию в профиле.', 'Материалдар тек осы браузерде сақталады. Басқа компьютер үшін профильде көшірме сақтаңыз.');
+    tip += (tip ? ' ' : '') + T('Материалы хранятся только в этом браузере. Чтобы работать на другом компьютере, нажмите «Сохранить копию» и загрузите файл там.', 'Материалдар тек осы браузерде сақталады. Басқа компьютерде жұмыс істеу үшін «Көшірмені сақтау» түймесін басып, файлды сонда жүктеңіз.');
     hint.textContent = tip;
   }
   function offRenderAll() { Array.prototype.forEach.call(document.querySelectorAll('[data-offline-card]'), offRender); }
@@ -528,18 +528,25 @@
     OFF.asked = true;
     navigator.storage.persisted().then(function (yes) { if (!yes) navigator.storage.persist(); }).catch(function () {});
   }
+  // This page came from the copy saved in the browser (sw.js marks it): the network did not answer
+  var fromSaved = false;
+  try { var nav = performance.getEntriesByType('navigation')[0]; fromSaved = !!(nav && nav.serverTiming && nav.serverTiming.some(function (t) { return t.name === 'ul-saved'; })); } catch (e) {}
   function offStrip() {
     var bar = document.getElementById('ulOffline');
-    if (navigator.onLine) { if (bar) bar.remove(); return; }
+    if (navigator.onLine && !fromSaved) { if (bar) bar.remove(); return; }
     if (bar) return;
     bar = document.createElement('div');
     bar.id = 'ulOffline'; bar.className = 'off-strip'; bar.setAttribute('role', 'status');
-    bar.innerHTML = svg('wifiOff') + '<span><b>' + T('Нет интернета.', 'Интернет жоқ.') + '</b> ' + T('Материалы, экран урока и инструменты работают. ИИ-помощник и заявки заработают, когда интернет вернётся.', 'Материалдар, сабақ экраны және құралдар жұмыс істейді. ЖИ-көмекші мен өтінімдер интернет қосылғанда жұмыс істейді.') + '</span><button type="button" aria-label="' + T('Закрыть', 'Жабу') + '">' + svg('close') + '</button>';
-    bar.querySelector('button').onclick = function () { bar.remove(); };
+    bar.innerHTML = svg('wifiOff') + '<span><b>' + T('Нет интернета.', 'Интернет жоқ.') + '</b><i> ' + T('Работает всё, кроме ИИ-помощника и заявок.', 'ЖИ-көмекші мен өтінімдерден басқасының бәрі жұмыс істейді.') + '</i></span><button type="button" aria-label="' + T('Свернуть', 'Жию') + '">' + svg('close') + '</button>';
+    // after a few seconds it folds into a small badge in the corner so it never covers buttons; a tap opens it again
+    function fold(on) { bar.classList.toggle('off-mini', on); }
+    bar.querySelector('button').onclick = function (e) { e.stopPropagation(); fold(true); };
+    bar.onclick = function () { if (bar.classList.contains('off-mini')) { fold(false); clearTimeout(bar._t); bar._t = setTimeout(function () { fold(true); }, 8000); } };
+    bar._t = setTimeout(function () { fold(true); }, 8000);
     document.body.appendChild(bar);
   }
   window.addEventListener('offline', offStrip);
-  window.addEventListener('online', function () { offStrip(); toast(T('Интернет снова есть.', 'Интернет қайта қосылды.')); offPost({ type: 'status' }); });
+  window.addEventListener('online', function () { fromSaved = false; offStrip(); toast(T('Интернет снова есть.', 'Интернет қайта қосылды.')); offPost({ type: 'status' }); });
   offStrip();
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); OFF.prompt = e; offRenderAll(); });
   window.addEventListener('appinstalled', function () { OFF.prompt = null; OFF.installed = true; offPersist(true); offRenderAll(); toast(T('Готово: значок Ұстаз Лаб на рабочем столе.', 'Дайын: Ұстаз Лаб белгішесі жұмыс үстелінде.')); });
@@ -551,6 +558,8 @@
       offRenderAll();
     });
     navigator.serviceWorker.startMessages && navigator.serviceWorker.startMessages();
+    // A new version of the site took over while this page is open: let it save itself now, not on the next page
+    navigator.serviceWorker.addEventListener('controllerchange', function () { offPost({ type: 'status' }); });
     navigator.serviceWorker.register('/sw.js').then(function () {
       // files this page loaded before the worker was running (fonts picked for this browser, pictures)
       var urls = (performance.getEntriesByType ? performance.getEntriesByType('resource') : []).map(function (r) { return r.name; });

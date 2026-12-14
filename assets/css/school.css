@@ -176,7 +176,7 @@ main{overflow-x:clip}
 .att-item input{flex:none;width:20px;height:20px;margin-top:3px;accent-color:#2563eb}
 .att-item input:checked+span{color:#868686;text-decoration:line-through;text-decoration-color:#525252}
 .att-actions{display:flex;gap:10px;margin-top:8px}
-@media(max-width:860px){.ai-wrap{grid-template-columns:1fr}.ai-form{transform:none}.pro-note{transform:none}}
+@media(max-width:860px){.ai-wrap{grid-template-columns:minmax(0,1fr)}.ai-form{transform:none}.pro-note{transform:none}}
 @media print{.site-header,.site-footer,.ai-form,.ai-tools,.cork,.att-actions,#backToTop{display:none!important}.ai-wrap{display:block}.ai-out,.section{box-shadow:none;background:#fff!important}}
 .ai-tools[hidden],.ai-out[hidden],.ai-empty[hidden]{display:none!important}
 .board .ai-empty{border-color:rgba(241, 241, 241,.4);background:transparent;color:rgba(241, 241, 241,.75)}

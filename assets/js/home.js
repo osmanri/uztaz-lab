@@ -5,6 +5,14 @@
   function T(ru, kk) { return KK ? kk : ru; }
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function $(id) { return document.getElementById(id); }
+  // 2026-12-14 → 14 декабря 2026 / 14 желтоқсан 2026
+  function niceDay(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return iso || '';
+    var kk = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+    var d = new Date(+m[1], m[2] - 1, +m[3]);
+    return KK ? d.getDate() + ' ' + kk[d.getMonth()] + ' ' + d.getFullYear() : d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/ г\.$/, '');
+  }
 
   // Kazakh dates by hand: not every browser knows the kk-KZ locale
   var now = new Date();
@@ -23,7 +31,7 @@
   if (topic) {
     var src = last || ctx;
     $('tdContinueTopic').textContent = topic;
-    $('tdContinueMeta').textContent = [src.subject, src.grade ? src.grade + ' ' + T('класс', 'сынып') : '', last && last.date ? last.date : ''].filter(Boolean).join(' · ');
+    $('tdContinueMeta').textContent = [src.subject, src.grade ? src.grade + ' ' + T('класс', 'сынып') : '', last && last.date ? niceDay(last.date) : ''].filter(Boolean).join(' · ');
     $('tdContinue').hidden = false;
   } else $('tdSample').hidden = false;
 
