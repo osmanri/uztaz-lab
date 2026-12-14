@@ -1,4 +1,4 @@
-import { grid, tr } from './score-grid.js?v=9';
+import { grid, tr } from './score-grid.js?v=10';
 import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
 /* SOR/SOCh results analysis: all numbers are computed here, the AI only writes the text around them. */
 (function () {
@@ -7,7 +7,17 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
   try { $('anCode').value = localStorage.getItem('ai_code') || ''; } catch (e) {}
 
   var stats = null;
-  const kindLabel = () => $('anKind').selectedOptions[0]?.textContent || '';
+  const reportLang = (ru, kk) => $('anLang').value === 'kk' ? kk : ru;
+  const kindLabel = () => $('anKind').value === 'СОР' ? reportLang('СОР','БЖБ') : reportLang('СОЧ','ТЖБ');
+  let texts = {};
+  function renderReport(s) {
+    $('anNums').innerHTML = table(s) + bars(s);
+    $('anText').innerHTML = texts[$('anLang').value] || md(localDraft(s));
+    $('anFocus').textContent = focusText(s);
+  }
+  $('anLang').addEventListener('change', () => {
+    if (stats) renderReport(stats);
+  });
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function dc(v) { return String(v).replace('.', ','); }
@@ -16,6 +26,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
 
   const read = grid('an', function () {
     stats = null;
+    texts = {};
     $('anRes').hidden = true;
     $('anText').replaceChildren();
     $('anNums').replaceChildren();
@@ -30,22 +41,22 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
   }
 
   function table(s) {
-    var r = [['Писали работу', s.n], ['«5»', s.g[5]], ['«4»', s.g[4]], ['«3»', s.g[3]], ['«2»', s.g[2]],
-      ['Успеваемость', dc(s.usp) + '%'], ['Качество знаний', dc(s.kach) + '%'], ['СОУ', dc(s.sou) + '%'], ['Средняя оценка', dc(s.avgMark)]];
-    r.push([tr('Отсутствовали', 'Келмеді'), s.absent]);
+    var r = [[reportLang('Писали работу','Жұмысты жазғандар'), s.n], ['«5»', s.g[5]], ['«4»', s.g[4]], ['«3»', s.g[3]], ['«2»', s.g[2]],
+      [reportLang('Успеваемость','Үлгерім'), dc(s.usp) + '%'], [reportLang('Качество знаний','Білім сапасы'), dc(s.kach) + '%'], [reportLang('СОУ','ОДД'), dc(s.sou) + '%'], [reportLang('Средняя оценка','Орташа баға'), dc(s.avgMark)]];
+    r.push([reportLang('Отсутствовали', 'Келмеді'), s.absent]);
     if (s.mode === 'points') {
-      r.push(['Средний процент выполнения', dc(s.avgP) + '%'],
-        [tr('Высокий уровень','Жоғары деңгей') + ' (≥ ' + s.t[2] + '%)', s.lv.high],
-        [tr('Средний уровень','Орта деңгей') + ' (' + s.t[0] + '% ≤ x &lt; ' + s.t[2] + '%)', s.lv.mid],
-        [tr('Низкий уровень','Төмен деңгей') + ' (&lt; ' + s.t[0] + '%)', s.lv.low]);
+      r.push([reportLang('Средний процент выполнения','Орындаудың орташа пайызы'), dc(s.avgP) + '%'],
+        [reportLang('Высокий уровень','Жоғары деңгей') + ' (≥ ' + s.t[2] + '%)', s.lv.high],
+        [reportLang('Средний уровень','Орта деңгей') + ' (' + s.t[0] + '% ≤ x &lt; ' + s.t[2] + '%)', s.lv.mid],
+        [reportLang('Низкий уровень','Төмен деңгей') + ' (&lt; ' + s.t[0] + '%)', s.lv.low]);
     }
     if (s.tasks.length) {
       s.tasks.forEach((task, i) => {
-        r.push([tr('Задание №', 'Тапсырма №') + (i+1) + (s.goals[i] ? ' · '+esc(s.goals[i]) : '') + tr(' · средний результат', ' · орташа нәтиже'),
-          dc(task.percent) + '% · ' + tr('нулевых работ — ', 'нөл бал алғандар — ') + task.zero]);
+        r.push([reportLang('Задание №', 'Тапсырма №') + (i+1) + (s.goals[i] ? ' · '+esc(s.goals[i]) : '') + reportLang(' · средний результат', ' · орташа нәтиже'),
+          dc(task.percent) + '% · ' + reportLang('нулевых работ — ', 'нөл бал алғандар — ') + task.zero]);
       });
       const review = weakTopics(s.tasks, s.goals);
-      if (review.length) r.push([tr('Для повторения', 'Қайталауға') + ' (&lt; ' + REVIEW_BELOW + '%)', review.map(t => '№' + t.number).join(', ')]);
+      if (review.length) r.push([reportLang('Для повторения', 'Қайталауға') + ' (&lt; ' + REVIEW_BELOW + '%)', review.map(t => '№' + t.number).join(', ')]);
     }
     return '<table class="an-table"><tbody>' + r.map(function (x) { return '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>'; }).join('') + '</tbody></table>';
   }
@@ -62,31 +73,31 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
   function focusText(s) {
     if (!s.tasks?.length) return '';
     const targets=weakTopics(s.tasks,s.goals);
-    if (targets.length) return tr('Нужно повторить (ниже '+REVIEW_BELOW+'% баллов): ', 'Қайталау керек ('+REVIEW_BELOW+'% ұпайдан төмен): ') + targets.slice(0,3).map(taskLine).join('; ') + tr('. Причину уточните по работам.', '. Себебін жұмыстардан нақтылаңыз.');
+    if (targets.length) return reportLang('Нужно повторить (ниже '+REVIEW_BELOW+'% баллов): ', 'Қайталау керек ('+REVIEW_BELOW+'% ұпайдан төмен): ') + targets.slice(0,3).map(taskLine).join('; ') + reportLang('. Причину уточните по работам.', '. Себебін жұмыстардан нақтылаңыз.');
     const low=lowestTask(s.tasks,s.goals);
-    return tr('Все задания выполнены не ниже '+REVIEW_BELOW+'%. Самый низкий результат: ', 'Барлық тапсырма '+REVIEW_BELOW+'% және одан жоғары орындалды. Ең төмен нәтиже: ') + taskLine(low) + '.';
+    return reportLang('Все задания выполнены не ниже '+REVIEW_BELOW+'%. Самый низкий результат: ', 'Барлық тапсырма '+REVIEW_BELOW+'% және одан жоғары орындалды. Ең төмен нәтиже: ') + taskLine(low) + '.';
   }
   // Draft written here from the numbers, without AI: the teacher gets a text even with no free AI requests left.
   function localDraft(s) {
     const who = [kindLabel(), $('anPeriod').value, $('anSubj').value.trim(), $('anGrade').value.trim()].filter(Boolean).join(', ');
-    const lines = [tr('### Анализ результатов', '### Нәтижелерді талдау') + (who ? ': ' + who : ''),
-      tr('Работу писали ', 'Жұмысты жазғандар: ') + s.n + tr(' учащихся', ' оқушы') + (s.absent ? tr(', отсутствовали ', ', келмегендер: ') + s.absent : '') + '.',
-      '- ' + tr('Успеваемость ', 'Үлгерім ') + dc(s.usp) + '%, ' + tr('качество знаний ', 'білім сапасы ') + dc(s.kach) + '%, ' + tr('СОУ ', 'ОДМ ') + dc(s.sou) + '%.',
-      '- ' + tr('Оценки: «5» — ', 'Бағалар: «5» — ') + s.g[5] + ', «4» — ' + s.g[4] + ', «3» — ' + s.g[3] + ', «2» — ' + s.g[2] + '.'];
-    if (s.mode === 'points') lines.push('- ' + tr('Уровни: высокий — ', 'Деңгейлер: жоғары — ') + s.lv.high + tr(', средний — ', ', орта — ') + s.lv.mid + tr(', низкий — ', ', төмен — ') + s.lv.low + '.');
+    const lines = [reportLang('### Анализ результатов', '### Нәтижелерді талдау') + (who ? ': ' + who : ''),
+      reportLang('Работу писали ', 'Жұмысты жазғандар: ') + s.n + reportLang(' учащихся', ' оқушы') + (s.absent ? reportLang(', отсутствовали ', ', келмегендер: ') + s.absent : '') + '.',
+      '- ' + reportLang('Успеваемость ', 'Үлгерім ') + dc(s.usp) + '%, ' + reportLang('качество знаний ', 'білім сапасы ') + dc(s.kach) + '%, ' + reportLang('СОУ ', 'ОДД ') + dc(s.sou) + '%.',
+      '- ' + reportLang('Оценки: «5» — ', 'Бағалар: «5» — ') + s.g[5] + ', «4» — ' + s.g[4] + ', «3» — ' + s.g[3] + ', «2» — ' + s.g[2] + '.'];
+    if (s.mode === 'points') lines.push('- ' + reportLang('Уровни: высокий — ', 'Деңгейлер: жоғары — ') + s.lv.high + reportLang(', средний — ', ', орта — ') + s.lv.mid + reportLang(', низкий — ', ', төмен — ') + s.lv.low + '.');
     const f = focusText(s);
     if (f) lines.push('- ' + f);
     const hard = $('anHard').value.trim();
-    if (hard) lines.push('- ' + tr('Затруднения по наблюдению учителя: ', 'Мұғалім байқаған қиындықтар: ') + hard);
+    if (hard) lines.push('- ' + reportLang('Затруднения по наблюдению учителя: ', 'Мұғалім байқаған қиындықтар: ') + hard);
     if (s.tasks.length && !weakTopics(s.tasks, s.goals).length) {
-      lines.push(tr('### Что делать дальше', '### Әрі қарай не істеу керек'),
-        '- ' + tr('Предложить классу применить изученное в новой задаче.', 'Сыныпқа үйренгенін жаңа тапсырмада қолдануды ұсыну.'));
+      lines.push(reportLang('### Что делать дальше', '### Әрі қарай не істеу керек'),
+        '- ' + reportLang('Предложить классу применить изученное в новой задаче.', 'Сыныпқа үйренгенін жаңа тапсырмада қолдануды ұсыну.'));
       return lines.join('\n');
     }
-    lines.push(tr('### Что делать дальше', '### Әрі қарай не істеу керек'),
-      '- ' + (s.tasks.length ? tr('Провести работу над ошибками по заданиям из списка для повторения.', 'Қайталау тізіміндегі тапсырмалар бойынша қатемен жұмыс жүргізу.') : tr('Разобрать типичные ошибки по работам учащихся.', 'Оқушы жұмыстарындағы жиі қателерді талдау.')),
-      '- ' + tr('Дать учащимся с низким уровнем задания базового уровня и проверить их через неделю.', 'Төмен деңгейдегі оқушыларға базалық тапсырма беріп, бір аптадан кейін тексеру.'),
-      tr('_Черновик собран по цифрам без ИИ. Кнопка «Написать текст анализа» сделает развёрнутый текст._', '_Жоба ЖИ-сіз сандар бойынша құрылды. «Талдау мәтінін жазу» батырмасы толық мәтін жазады._'));
+    lines.push(reportLang('### Что делать дальше', '### Әрі қарай не істеу керек'),
+      '- ' + (s.tasks.length ? reportLang('Провести работу над ошибками по заданиям из списка для повторения.', 'Қайталау тізіміндегі тапсырмалар бойынша қатемен жұмыс жүргізу.') : reportLang('Разобрать типичные ошибки по работам учащихся.', 'Оқушы жұмыстарындағы жиі қателерді талдау.')),
+      '- ' + reportLang('Дать учащимся с низким уровнем задания базового уровня и проверить их через неделю.', 'Төмен деңгейдегі оқушыларға базалық тапсырма беріп, бір аптадан кейін тексеру.'),
+      reportLang('_Черновик собран по цифрам без ИИ. Кнопка «Написать текст анализа» сделает развёрнутый текст._', '_Жоба ЖИ-сіз сандар бойынша құрылды. «Талдау мәтінін жазу» батырмасы толық мәтін жазады._'));
     return lines.join(String.fromCharCode(10));
   }
   function taskLine(item) { return '№' + item.number + (item.goal ? ' (' + item.goal + ')' : '') + ' — ' + dc(item.percent) + '%'; }
@@ -106,9 +117,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
       if (stats && stats.rows === s.rows) { $('anRes').scrollIntoView({ block: 'start' }); return true; }
       stats = { ...s };
       $('anRes').hidden = false;
-      $('anNums').innerHTML = table(s) + bars(s);
-      $('anText').innerHTML = md(localDraft(s));
-      $('anFocus').textContent=focusText(s);
+      renderReport(s);
       $('anRes').scrollIntoView({ behavior: 'smooth', block: 'start' });
       return true;
     });
@@ -184,15 +193,16 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
       if (requested !== stats || lang !== $('anLang').value) return;
       if (res.status !== 'success') { err(res.message || 'Не удалось получить текст.'); return; }
 
-      $('anText').innerHTML = md(res.text);
+      texts[lang] = md(res.text);
+      $('anText').innerHTML = texts[lang];
     }).catch(function () { if (requested === stats && !job.cancelled) err('Нет связи с сервером.'); }).then(function () { job.stop(); });
   });
 
   $('anWord').addEventListener('click', function () {
     if (!stats) return;
-    var title = tr('Анализ ', 'Талдау ') + kindLabel() + ' ' + $('anPeriod').value + ', ' + $('anSubj').value + ' ' + $('anGrade').value;
+    var title = reportLang('Анализ ', 'Талдау ') + kindLabel() + ' ' + $('anPeriod').value + ', ' + $('anSubj').value + ' ' + $('anGrade').value;
     const report = $('anText').cloneNode(true);
-    report.querySelectorAll('.an-note').forEach(note => note.remove());
+    if (!texts[$('anLang').value]) report.querySelector('.an-note:last-child')?.remove();
     var file = window.ULDocx.download(title, $('anNums').querySelector('table').outerHTML + report.innerHTML, title);
     if (window.ULToast) window.ULToast(tr('Начато скачивание: ', 'Жүктеу басталды: ') + file);
   });

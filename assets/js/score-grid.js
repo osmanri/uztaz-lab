@@ -263,7 +263,14 @@ export function grid(prefix, onChange) {
       replace(old);
       return;
     }
-    backup = data();
+    const before = data();
+    if ((action === 'demo' || action === 'clear') && before.some(row => row.some(v => v.trim()))) {
+      const question = action === 'demo'
+        ? tr('Заменить введённые строки примером?', 'Енгізілген жолдарды үлгімен ауыстыру керек пе?')
+        : tr('Очистить все введённые строки?', 'Енгізілген барлық жолдарды тазалау керек пе?');
+      if (!confirm(question)) return;
+    }
+    backup = before;
     if (action === 'absence') {
       const row = event.target.closest('tr');
       const scores = row.querySelectorAll('.sg-score');
@@ -322,7 +329,7 @@ export function grid(prefix, onChange) {
     check(event.target.closest('tr'));
   });
   el('Kind').addEventListener('change', check);
-  el('Lang').addEventListener('change', () => el('Text').replaceChildren());
+  if (school) el('Lang').addEventListener('change', () => el('Text').replaceChildren());
   let imported, fromBuilder = false;
   if (!school && location.hash==='#scan') {
     try {
