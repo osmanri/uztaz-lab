@@ -233,6 +233,14 @@ export function newTask() {
 export function newWork() {
   return { id: uid(), kind: 'СОР', subject: '', grade: '', section: '', minutes: 20, tasks: [newTask()], updated: Date.now() };
 }
+// Keep the library label out of section titles, student sheets and grade analysis.
+export function copyAssessment({kind, subject, grade, section, minutes, tasks}, library) {
+  const numbers = new Set(library.map(w => w.copyNumber));
+  let copyNumber = 1;
+  while (numbers.has(copyNumber)) copyNumber++;
+  return { ...newWork(), kind, subject, grade, section, minutes, copyNumber,
+    tasks: JSON.parse(JSON.stringify(tasks)).map(t => ({ ...t, id: uid() })) };
+}
 export const points = (t) => t.descriptors.reduce((s, d) => s + (Number(d.points) > 0 ? Number(d.points) : 0), 0);
 export const total = (w) => w.tasks.reduce((s, t) => s + points(t), 0);
 

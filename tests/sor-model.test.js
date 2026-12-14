@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { evaluate, findExample, parseAnswer, format, shiftNumbers, variantB, check, example, studentHtml, teacherHtml, total, parseVariantLines, parseWorkLines, frac } from '../assets/js/sor-model.js';
+import { copyAssessment, evaluate, findExample, parseAnswer, format, shiftNumbers, variantB, check, example, studentHtml, teacherHtml, total, parseVariantLines, parseWorkLines, frac } from '../assets/js/sor-model.js';
 
 test('exact arithmetic with fractions and school signs', () => {
   assert.deepEqual(evaluate('1/4 + 1/6'), frac(5, 12));
@@ -144,4 +144,19 @@ test('UL-34: Kazakh sample retains goals, keys and points for both variants', ()
   assert.ok(studentHtml(kk, 'B').includes('Есептеңіз'));
   assert.ok(!studentHtml(kk, 'A').includes('Вычислите'));
   assert.equal(example().section,'Обыкновенные дроби');
+});
+
+test('parallel class copies keep the printed section clean and omit unrelated results', () => {
+  for (const lang of ['ru','kk']) {
+    const src = {...example(lang), scores: [5], pupils:['Private']};
+    const copy = copyAssessment(src, [src, {copyNumber:1}]);
+    assert.equal(copy.copyNumber,2);
+    assert.notEqual(copy.id,src.id);
+    assert.notEqual(copy.tasks[0].id,src.tasks[0].id);
+    assert.equal(studentHtml(src,'A'),studentHtml(copy,'A'));
+    assert.equal(teacherHtml(src),teacherHtml(copy));
+    assert.ok(!('pupils' in copy || 'scores' in copy));
+    copy.tasks[0].descriptors[0].points = 9;
+    assert.notEqual(total(src),total(copy));
+  }
 });

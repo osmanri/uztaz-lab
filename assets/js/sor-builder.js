@@ -3,9 +3,9 @@
 // updated only after the teacher confirms, and the student and teacher versions as Word, PDF and print.
 // Works are kept in this browser (ul_sor_works); nothing is sent anywhere except the AI requests the teacher starts.
 import {
-  newWork, newTask, example, check, variantB, findExample, format, points, total, LEVELS,
+  newWork, newTask, copyAssessment, example, check, variantB, findExample, format, points, total, LEVELS,
   studentHtml, teacherHtml, parseVariantLines, parseWorkLines, uid,
-} from './sor-model.js?v=5';
+} from './sor-model.js?v=6';
 
 const $ = (id) => document.getElementById(id);
 const KK = document.documentElement.lang === 'kk';
@@ -96,7 +96,7 @@ function persistBeforeLeaving() {
   say($('sbSaved').textContent);
   return false;
 }
-function title(w) { return [T(w.kind), w.subject, w.grade, w.section].filter(Boolean).join(' · ') || T('Новая работа'); }
+function title(w) { return [T(w.kind), w.subject, w.grade, w.section, w.copyNumber && T('Копия №', 'Көшірме №') + w.copyNumber].filter(Boolean).join(' · ') || T('Новая работа'); }
 function drawWorks() {
   const sel = $('sbWorks'), list = readAll();
   const here = list.some((w) => w.id === work.id);
@@ -256,11 +256,12 @@ function bind() {
   $('sbDup').addEventListener('click', () => {
     if (empty(work)) return;
     if (!persistBeforeLeaving()) return;
-    work = normalize({ ...JSON.parse(JSON.stringify(work)), id: uid() });
-    work.section = (work.section ? work.section + ' ' : '') + T('(копия)');
+    work = normalize(copyAssessment(work, readAll()));
     fillMeta(); draw(); preview();
     if (!persistBeforeLeaving()) return;
-    say(T('Создана копия работы. Исходная работа осталась в списке.'));
+    $('sbGrade').focus();
+    $('sbGrade').select();
+    say(T('Копия готова. Для другого класса измените поле «Класс».', 'Көшірме дайын. Басқа сынып үшін «Сынып» өрісін өзгертіңіз.'));
   });
   $('sbWorks').addEventListener('change', () => {
     const w = readAll().find((x) => x.id === $('sbWorks').value);
@@ -537,6 +538,11 @@ function printHtml(h) {
 }
 function toCheck() {
   if (!persistBeforeLeaving()) return;
+  // The default blank row is not an actual one-point assessment.
+  if (empty(work)) {
+    location.assign('/sor-analysis');
+    return;
+  }
   if (work.tasks.some((t) => t.descriptors.some((d) => !Number.isInteger(+d.points) || d.points < 1 || d.points > 20))) {
     runCheck(true);
     return;
