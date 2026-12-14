@@ -16,9 +16,16 @@ test('every page and file kept for work without internet exists, and the main pa
   const pages = list('PAGES'), tools = list('TOOLS'), files = list('FILES');
   for (const p of ['/', '/my/', '/lesson/', '/for-teachers/app/', '/offline.html']) assert.ok(pages.includes(p), p);
   assert.equal(tools.length, 47);
+  const typography = files.find(u => u.startsWith('/assets/css/typography.css?'));
+  assert.ok(typography);
+  assert.ok(files.includes('/assets/fonts/golos-text.woff2'));
+  assert.equal(readFileSync(root + 'assets/fonts/golos-text.woff2').toString('ascii', 0, 4), 'wOF2');
   for (const u of [...pages, ...tools, ...files]) {
     const path = root + decodeURIComponent(u.split('?')[0]).replace(/\/$/, '/index.html').slice(1);
     assert.ok(existsSync(path), u);
+    if (path.endsWith('.html')) {
+      assert.ok(readFileSync(path, 'utf8').includes('href="' + typography + '"'), u);
+    }
   }
   assert.ok(!files.some((u) => u.startsWith('/api/')), 'the AI and forms always go to the network');
 });

@@ -1,0 +1,49 @@
+/* One variable font for Russian, Kazakh and Latin UI text. */
+@font-face {
+  font-family: "Golos Text";
+  src: url("../fonts/golos-text.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@media screen {
+  html:root {
+    --ul-sans: "Golos Text", system-ui, sans-serif;
+    --font-sans: var(--ul-sans);
+    --font-heading: var(--ul-sans);
+    --font-main: var(--ul-sans);
+    --font-ui: var(--ul-sans);
+    --font-body: var(--ul-sans);
+    --hand: var(--ul-sans);
+  }
+
+  html body, html :is(button, input, select, textarea, option) {
+    font-family: var(--ul-sans);
+  }
+
+  html body :is(h1, h2, h3, h4, h5, h6, .my-card-t, .pl-q, .section-tag),
+  html body .today h1.td-title {
+    font-family: var(--ul-sans) !important;
+    letter-spacing: -0.015em !important;
+  }
+
+  html body .today h1.td-title {
+    font-weight: 720 !important;
+    line-height: 1.18 !important;
+  }
+
+  .today .td-act > span {
+    font-size: 0.975rem;
+    line-height: 1.45;
+  }
+
+  .today .td-more a {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  table, input[type="number"], time, .td-date {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}
