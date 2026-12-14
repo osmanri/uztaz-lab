@@ -1,3 +1,5 @@
+import {pack,unpack} from './offline-folder.js?v=1';
+import {enabled,startGoogle,finishGoogle} from './files-google.js?v=1';
 import { createClient, unzipSync, strFromU8 } from './files-vendor.js?v=1';
 import { endpoint, anon } from './files-config.js?v=1';
 import { sessionKey, savedSession, personal, stored, filePath, fileName, types, extension } from './files-store.js?v=1';
@@ -34,6 +36,114 @@ window.addEventListener('teacher-exit',()=>{
 const newAuth = () => createClient(endpoint,anon,{auth:{
   autoRefreshToken:false, persistSession:false, detectSessionInUrl:false
 }}).auth;
+// Portable lesson folder. Only the encrypted file is written, never the unlocked folder.
+let folderView=null;
+function folderControls(ctx=null){
+  const box=document.createElement('details');
+  box.id='tfFolder';
+  box.open=!navigator.onLine && !ctx;
+  box.innerHTML=`<summary>${ctx?T('Подготовить папку для школьного ПК','Мектеп компьютеріне папка дайындау'):T('Открыть папку без интернета','Папканы интернетсіз ашу')}</summary>
+    <p>${ctx?T('Скачайте копию выбранных документов с отдельным паролем. Перенесите файл .ulab на ПК по USB. На ПК заранее откройте сайт с интернетом и дождитесь готовности.','Таңдалған құжаттарды жеке құпиясөзбен сақтаңыз. .ulab файлын компьютерге USB арқылы көшіріңіз. Алдын ала компьютерде сайтты интернетпен ашып, дайын болғанша күтіңіз.'):T('Выберите файл .ulab с телефона или флешки. Пароль папки работает без входа в аккаунт.','Телефоннан немесе флешкадан .ulab файлын таңдаңыз. Папка құпиясөзімен аккаунтқа кірмей ашуға болады.')}</p>
+    <form id="tfFolderForm">
+    ${ctx?'<div id="tfChoices"></div>':'<input id="tfArchive" type="file" accept=".ulab" required aria-label=".ulab">'}
+    <label>${T('Пароль папки','Папка құпиясөзі')}<input type="password" autocomplete="new-password" required minlength="10" maxlength="128" id="tfKey" placeholder="${T('От 10 символов','Кемінде 10 таңба')}"></label>
+    ${ctx?`<label>${T('Повторите пароль','Құпиясөзді қайталаңыз')}<input id="tfAgain" type="password" required autocomplete="new-password"></label>`:''}
+    <button type="submit" class="tf-main">${ctx?T('Создать папку','Папка құру'):T('Открыть','Ашу')}</button></form>
+    <p id="tfProgress" role="status"></p><div id="tfResult"></div>`;
+  if(!ctx && !navigator.onLine) root.prepend(box); else root.append(box);
+  const form=$('FolderForm'), progress=$('Progress'), result=$('Result');
+  let href;
+  function clean(){
+    if(href) URL.revokeObjectURL(href);
+    href=null;
+    result.replaceChildren();
+    form.reset();
+    progress.textContent='';
+    if(folderView){
+      folderView=null;
+      closeViewer();
+    }
+  }
+  const observer=new MutationObserver(()=>{
+    if(!box.isConnected){observer.disconnect();clean();}
+  });
+  observer.observe(root,{childList:true});
+  box.ontoggle=()=>{if(!box.open) clean();};
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    const password=$('Key').value, submit=form.querySelector('button');
+    if(ctx && password!==$('Again').value){
+      progress.textContent=T('Пароли не совпадают.','Құпиясөздер сәйкес емес.');
+      return;
+    }
+    if(ctx && (working || !valid(ctx))) return;
+    const selected=ctx?[...$('Choices').querySelectorAll(':checked')].map(el=>ctx.files.find(f=>f.path===el.value)):[];
+    if(ctx && !selected.length){
+      progress.textContent=T('Выберите документы.','Құжаттарды таңдаңыз.');
+      return;
+    }
+    const file=ctx?null:$('Archive').files[0];
+    submit.disabled=true;
+    clean();
+    progress.textContent=T('Подождите…','Күтіңіз…');
+    try {
+      if(ctx){
+        let n=0;
+        const blob=await pack(selected,password,f=>{
+          if(!box.isConnected || !box.open || !valid(ctx)) throw Error();
+          progress.textContent=++n+' / '+selected.length+' · '+f.name;
+          return getFile(ctx,f);
+        });
+        if(!box.isConnected || !box.open || !valid(ctx)) return;
+        const a=document.createElement('a');
+        href=URL.createObjectURL(blob);
+        a.href=href;
+        a.download='Ustaz-'+new Date().toISOString().slice(0,10)+'.ulab';
+        a.className='tf-main';
+        a.textContent=T('Скачать папку','Папканы жүктеу');
+        result.append(a);
+        progress.textContent=T('Запомните пароль. На школьном ПК выберите «Открыть папку без интернета».','Құпиясөзді сақтаңыз. Мектепте «Папканы интернетсіз ашу» таңдаңыз.');
+      } else {
+        const rows=await unpack(file,password);
+        if(!box.isConnected || !box.open) return;
+        const reader=folderView={local:new Map(rows.map(f=>[f.path,f]))};
+        progress.textContent=T('Открыто на этом устройстве. После урока закройте папку.','Осы құрылғыда ашылды. Сабақтан кейін папканы жабыңыз.');
+        result.append(button(T('Закрыть папку','Папканы жабу'),()=>{clean();box.open=false;}));
+        for(const row of rows) result.append(button(row.name,()=>show(reader,row),'tf-open'));
+      }
+    } catch {
+      progress.textContent=ctx?T('Не удалось собрать папку. Проверьте доступность файлов и свободное место.','Папка жасалмады. Файлдар мен бос орынды тексеріңіз.'):
+        T('Неверный пароль или файл повреждён. Выберите .ulab и повторите.','Құпиясөз қате немесе файл бүлінген. .ulab файлын қайта таңдаңыз.');
+    } finally { submit.disabled=false; }
+  };
+}
+function choices(ctx){
+  const box=$('Choices');
+  if(!box) return;
+  const chosen=new Map([...box.querySelectorAll('input')].map(el=>[el.value,el.checked]));
+  box.replaceChildren();
+  for(const f of ctx.files){
+    const label=document.createElement('label'), input=document.createElement('input');
+    label.className='tf-check';
+    input.type='checkbox';input.value=f.path;
+    input.defaultChecked=chosen.get(f.path)??false;
+    label.append(input,f.name);
+    box.append(label);
+  }
+  $('FolderForm').querySelector('button').disabled=working || !ctx.files.length;
+}
+function googleButton(){
+  const b=button(T('Войти через Google','Google арқылы кіру'),async()=>{
+    if(!confirm(T('Google открывает отдельный кабинет. Если вы загружали файлы по логину, войдите тем же способом. Продолжить?','Google бөлек кабинет ашады. Бұрын логинмен файл жүктесеңіз, солай кіріңіз. Жалғастыру керек пе?'))) return;
+    b.disabled=true;
+    try {await startGoogle($('Trust').checked);}
+    catch {message(T('Google недоступен. Повторите вход.','Google қолжетімсіз. Қайталаңыз.'));b.disabled=false;}
+  },'tf-google');
+  b.hidden=true;
+  root.append(b);
+  enabled().then(on=>{ b.hidden=!on; });
+}
+
 function loginForm(register=false) {
   list.replaceChildren();
   message('');
@@ -56,6 +166,8 @@ function loginForm(register=false) {
     root.append(policy);
   }
   root.append(button(register?T('Уже есть аккаунт','Аккаунтым бар'):T('Создать аккаунт','Тіркелу'),()=>loginForm(!register)));
+  googleButton();
+  if(!register) folderControls();
   $('Form').onsubmit=async e=>{
     e.preventDefault();
     const form=e.currentTarget;
@@ -89,7 +201,7 @@ function loginForm(register=false) {
   };
 }
 function valid(ctx) {
-  return current===ctx && savedSession()?.user?.id===ctx.uid;
+  return (ctx && ctx===folderView) || current===ctx && savedSession()?.user?.id===ctx.uid;
 }
 function enter(session) {
   const uid=session.user.id;
@@ -108,14 +220,14 @@ function enter(session) {
     navigator.locks.request('teacher-auth',access):access()});
   ctx.bucket=client.storage.from('teacher-files');
   root.innerHTML=`<div class="tf-row"><strong id="tfUser"></strong></div>
-    <p>${ctx.trusted?T('Личное устройство · файлы сохраняются автоматически. Выход уберёт офлайн-копии.','Жеке құрылғы · файлдар автоматты сақталады. Шыққанда офлайн көшірмелер өшеді.'):T('Временный вход · файлы доступны с интернетом. На общем ПК не сохраняйте файлы и выйдите после урока.','Уақытша кіру · интернет керек. Ортақ компьютерде файлдарды сақтамаңыз және сабақтан кейін шығыңыз.')}</p>
+    <p>${ctx.trusted?T('Личное устройство · файлы сохраняются автоматически. Выход уберёт офлайн-копии.','Жеке құрылғы · файлдар автоматты сақталады. Шыққанда офлайн көшірмелер өшеді.'):T('Временный вход · файлы доступны с интернетом. На общем ПК подготовьте папку с паролем и выйдите из аккаунта.','Уақытша кіру · интернет керек. Ортақ компьютерде құпиясөзбен папка дайындап, аккаунттан шығыңыз.')}</p>
     <div class="tf-row" id="tfActions"><input type="file" multiple hidden id="tfPick" accept="${Object.keys(types).map(x=>'.'+x).join(',')}"></div>
     <p>${T('PDF, Word, PowerPoint, Excel, TXT, JPG, PNG, WebP · до 20 МБ каждый. Не загружайте личные данные учеников.','PDF, Word, PowerPoint, Excel, TXT, JPG, PNG, WebP · әрқайсысы 20 МБ дейін. Оқушылардың жеке деректерін жүктемеңіз.')}</p>
     <input type="search" id="tfSearch" placeholder="${T('Найти по имени файла','Атауы бойынша іздеу')}" aria-label="${T('Поиск файлов','Файл іздеу')}">`;
-  $('User').textContent=session.user.email.split('@')[0];
+  $('User').textContent=session.user.app_metadata?.provider==='google'?session.user.email:session.user.email.split('@')[0];
   $('User').after(button(T('Выйти','Шығу'),()=>window.ULFilesExit()));
   $('Actions').append(button(T('↑ Загрузить файлы','↑ Файл жүктеу'),()=>$('Pick').click(),'tf-main'),button(T('↻ Обновить','↻ Жаңарту'),()=>sync(ctx)));
-  if(!ctx.trusted) $('Actions').append(button(T('Сохранить без интернета','Офлайн сақтау'),()=>{
+  if(!ctx.trusted) $('Actions').append(button(T('Сохранить на личном ПК','Жеке компьютерге сақтау'),()=>{
     if(!valid(ctx) || working || !confirm(T('Это личное устройство? Вход и файлы сохранятся в этом браузере до выхода.','Бұл жеке құрылғы ма? Шыққанға дейін кіру деректері мен файлдар осы браузерде қалады.'))) return;
     try {
       const active=savedSession();
@@ -125,6 +237,7 @@ function enter(session) {
       enter(active);
     } catch { message(T('Браузер не разрешает сохранение.','Браузер сақтауға рұқсат бермейді.')); }
   }));
+  folderControls(ctx);
   $('Search').oninput=()=>draw(ctx);
   $('Pick').onchange=()=>{
     const files=Array.from($('Pick').files);
@@ -211,6 +324,7 @@ async function sync(ctx, uploads=[]) {
   } finally {
     if(valid(ctx)) {
       working=false;
+      choices(ctx);
       $('Actions').querySelectorAll('button').forEach(b=>b.disabled=false);
       $('Actions').querySelector('button').disabled=!navigator.onLine;
       draw(ctx);
@@ -321,4 +435,43 @@ document.addEventListener('visibilitychange',()=>{
 });
 const initial=savedSession();
 if(initial?.user?.id) enter(initial);
-else loginForm();
+else {
+  finishGoogle().then(result=>{
+    if(!result) return loginForm();
+    const {session,trust}=result;
+    (trust?localStorage:sessionStorage).setItem(sessionKey,JSON.stringify(session));
+    enter(session);
+    $('Panel').scrollIntoView({block:'center'});
+  }).catch(()=>{
+    loginForm();
+    message(T('Вход Google не завершён. Попробуйте ещё раз.','Google арқылы кіру аяқталмады. Қайталаңыз.'));
+  });
+}
+
+// Check the actual viewer resources, independent of unrelated tools and optional fonts.
+const ready=document.createElement('p');
+ready.id='tfReady';
+ready.setAttribute('role','status');
+root.before(ready);
+async function checkViewer(){
+  try{
+    if(!navigator.serviceWorker?.controller) throw Error();
+    const page=await (await caches.open('ul-pages')).match('/my');
+    if(!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
+    const assets=await caches.open('ul-files');
+    const urls=[import.meta.url,'./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
+      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=23','../css/teacher-files.css?v=2'];
+    const found=await Promise.all(urls.map(u=>assets.match(new URL(u,import.meta.url),{ignoreVary:true})));
+    if(found.some(r=>!r?.ok)) throw Error();
+    ready.className='tf-ready';
+    ready.textContent=T('✓ Просмотрщик готов без интернета. Нужны файлы с отметкой «Без интернета» или папка .ulab.','✓ Көру құралы офлайн дайын. «Офлайн» белгісі бар файлдар немесе .ulab папкасы қажет.');
+  } catch {
+    ready.className='';
+    ready.textContent=T('Для работы без сети оставьте страницу открытой с интернетом до отметки готовности. Если отметка не появилась, обновите страницу.','Офлайн дайындық белгісі шыққанша бетті интернетпен ашық қалдырыңыз. Белгі шықпаса, бетті жаңартыңыз.');
+  }
+}
+navigator.serviceWorker?.addEventListener('message',e=>{
+  if(e.data?.type==='ul-offline' && !e.data.status?.busy) checkViewer();
+});
+navigator.serviceWorker?.addEventListener('controllerchange',checkViewer);
+checkViewer();

@@ -19,7 +19,23 @@ test('Teacher file names preserve Kazakh, spaces and punctuation and never overw
 test('Teacher account and viewer are part of the offline shell, private content is not',()=>{
   const sw=readFileSync('sw.js','utf8');
   const urls=JSON.parse(/const FILES = (.*);/.exec(sw)[1]);
-  for(const path of ['css/teacher-files.css','js/files-config.js','js/files-vendor.js','js/files-store.js','js/teacher-files.js'])
+  for(const path of ['css/teacher-files.css','js/files-config.js','js/files-vendor.js','js/files-store.js','js/teacher-files.js','js/files-google.js','js/offline-folder.js'])
     assert.ok(urls.some(s=>s.startsWith('/assets/'+path+'?v=')));
   assert.ok(!sw.includes('supabase.co'));
+});
+
+import {pack,unpack} from '../assets/js/offline-folder.js';
+test('Offline folder requires its password and protects filenames and content',async()=>{
+  const names=['Құжат 7А.docx','Урок.pdf'];
+  const rows=names.map((name,i)=>({name,size:4,date:100+i,path:'secret-id',blob:new Blob(['abc'+i])}));
+  const blob=await pack(rows,'example-password',f=>f.blob);
+  const text=await blob.text();
+  for(const s of [...names,'secret-id','example-password']) assert.ok(!text.includes(s));
+  const opened=await unpack(blob,'example-password');
+  assert.deepEqual(opened.map(f=>f.name),names);
+  assert.equal(await opened[1].blob.text(),'abc1');
+  await assert.rejects(unpack(blob,'wrong'));
+  await assert.rejects(unpack(blob.slice(0,-1),'example-password'));
+  await assert.rejects(unpack(new Blob([blob,'extra']),'example-password'));
+  await assert.rejects(pack([{...rows[0],name:'example.html'}],'pass',f=>f.blob));
 });
