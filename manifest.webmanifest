@@ -13,6 +13,14 @@
     { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "/images/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
+  "share_target": {
+    "action": "/my/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [{"name":"files","accept":["application/pdf","text/plain","image/jpeg","image/png","image/webp","application/msword","application/vnd.ms-excel","application/vnd.ms-powerpoint","application/vnd.openxmlformats-officedocument.wordprocessingml.document","application/vnd.openxmlformats-officedocument.presentationml.presentation","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"]}]
+    }
+  },
   "shortcuts": [
     { "name": "Мои материалы", "url": "/my", "icons": [{ "src": "/images/icon-192.png", "sizes": "192x192" }] },
     { "name": "Экран урока", "url": "/lesson#board", "icons": [{ "src": "/images/icon-192.png", "sizes": "192x192" }] },

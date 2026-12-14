@@ -1,5 +1,5 @@
 import {jsQR,QRCode} from './transfer-vendor.js?v=1';
-import {link} from './local-link.js?v=1';
+import {link} from './local-link.js?v=2';
 import {pack,unpack} from './offline-folder.js?v=1';
 import {extension,types} from './files-store.js?v=1';
 
@@ -38,7 +38,7 @@ export async function vault(login,action,value){
   });
 }
 
-export function mountNearby({host,files,preview,lock}){
+export function mountNearby({host,files,preview,lock,remote}){
   const tabs=node('div',null,'near-tabs'),panel=node('div',null,'near-panel');
   host.append(tabs,panel);
   let refresh=()=>{},download,connection,video,stream,generation=0,readerTimer;
@@ -73,21 +73,29 @@ export function mountNearby({host,files,preview,lock}){
     selected.setAttribute('aria-expanded','true');
     say('');
     panel.append(btn(T('Закрыть ×','Жабу ×'),reset,'near-close'));
+    if(remote){
+      pair(view===0);
+      panel.append(status);
+      return;
+    }
     if(view===0) send();
     if(view===1) pair();
     if(view===2) unlock();
     panel.append(status);
     panel.scrollIntoView({block:'nearest'});
   }
-  const actions=[T('Отправить с телефона','Телефоннан жіберу'),T('Принять на ПК','Компьютерде қабылдау'),T('Войти без интернета','Интернетсіз кіру')];
+  const actions=remote?[T('Телефон · пульт','Телефон · пульт'),T('ПК · подключить пульт','Компьютер · пультті қосу')]:[T('Отправить с телефона','Телефоннан жіберу'),T('Принять на ПК','Компьютерде қабылдау'),T('Войти без интернета','Интернетсіз кіру')];
   actions.forEach((title,i)=>{
     const b=btn(title,()=>start(i));
+    const icon=node('i',null,'fa fa-'+(remote?['mobile-alt','desktop']:['mobile-alt','desktop','lock'])[i]);
+    icon.setAttribute('aria-hidden','true');
+    b.prepend(icon);
     b.setAttribute('aria-expanded','false');
     tabs.append(b);
   });
   window.addEventListener('pagehide',reset);
   window.addEventListener('teacher-exit',reset);
-  if(location.hash==='#send' || location.hash==='#receive'|| location.hash==='#offline-login'){
+  if(!remote && (location.hash==='#send' || location.hash==='#receive'|| location.hash==='#offline-login')){
     start(['#send','#receive','#offline-login'].indexOf(location.hash));
     host.scrollIntoView();
   }
@@ -176,6 +184,7 @@ export function mountNearby({host,files,preview,lock}){
         } else {
           form.remove();
           pair(blob);
+          panel.scrollIntoView({block:"center"});
         }
       }catch(e){
         if(id!==generation) return;
@@ -237,14 +246,14 @@ export function mountNearby({host,files,preview,lock}){
     panel.append(stage,status);
     const usb=node('details',null,'near-usb');
     usb.append(node('summary',T('Через USB или Bluetooth','USB немесе Bluetooth арқылы')));
-    panel.append(usb);
-    if(blob){
+    if(!remote)panel.append(usb);
+    if(!remote && blob){
       const a=node('a',T('Скачать для передачи','Жіберу үшін жүктеу'),'tf-main');
       download=URL.createObjectURL(blob);
       a.href=download;
       a.download='Ustaz-PC.ulpc';
       usb.append(hint(T('Передайте файл .ulpc на компьютер и выберите его в разделе «Принять на ПК».','Файлды компьютерге жіберіп, «Компьютерде қабылдау» бөлімінде .ulpc файлын таңдаңыз.')),a);
-    }else{
+    }else if(!remote){
       const file=node('input');
       file.type='file';file.accept='.ulpc';
       file.setAttribute('aria-label',T('Выбрать файл .ulpc','.ulpc файлын таңдау'));
@@ -264,7 +273,7 @@ export function mountNearby({host,files,preview,lock}){
       if(id!==generation) return;
       stage.replaceChildren();
       usb.open=true;
-      say(T('Нет прямой связи. Проверьте общую сеть и повторите. Если Wi-Fi блокирует соединение, перенесите файл .ulpc по USB.','Байланыс жоқ. Ортақ желіні тексеріп, қайталаңыз. Wi-Fi бұғаттаса, .ulpc файлын USB арқылы көшіріңіз.'));
+      say(remote?T('Пульт отключён. Проверьте общую сеть Wi-Fi.','Пульт ажыратылды. Ортақ Wi-Fi желісін тексеріңіз.'):T('Нет прямой связи. Проверьте общую сеть и повторите. Если Wi-Fi блокирует соединение, перенесите файл .ulpc по USB.','Байланыс жоқ. Ортақ желіні тексеріп, қайталаңыз. Wi-Fi бұғаттаса, .ulpc файлын USB арқылы көшіріңіз.'));
       stage.append(btn(T('Повторить','Қайталау'),()=>{stage.remove();usb.remove();if(download) URL.revokeObjectURL(download);pair(blob);}));
     };
     function display(code){
@@ -275,6 +284,7 @@ export function mountNearby({host,files,preview,lock}){
         try{await navigator.clipboard.writeText(code);copy.textContent=T('Скопировано','Көшірілді');}
         catch{window.prompt(T('Код соединения','Қосылу коды'),code);}
       });
+      if(remote)info.textContent=blob?T('Покажите ответный QR камере ПК.','Жауап QR кодын компьютер камерасына көрсетіңіз.'):T('В одной сети Wi-Fi выберите на телефоне «Телефон · пульт» и считайте QR.','Ортақ Wi-Fi желісінде «Телефон · пульт» таңдаңыз да QR кодын оқыңыз.');
       stage.append(info,canvas,copy);
       QRCode.toCanvas(canvas,code,{errorCorrectionLevel:'L',margin:4,scale:6}).catch(()=>{canvas.hidden=true;});
       say(T('Код действует 2 минуты. Не отправляйте его посторонним.','Код 2 минутқа жарамды. Бөгде адамға жібермеңіз.'));
@@ -346,7 +356,19 @@ export function mountNearby({host,files,preview,lock}){
     }
     say(T('Создаём соединение…','Байланыс орнатылуда…'));
     try{
-      connection=link({blob,onCode:display,onError:fallback,
+      connection=link({blob,remote:remote&&{
+        command:remote,
+        connected(){
+          if(id!==generation)return;
+          stage.replaceChildren();
+          if(blob){
+            for(const [key,label] of [['prev',T('← Назад','← Артқа')],['next',T('Далее →','Келесі →')],['timer',T('Таймер · 1 мин','Таймер · 1 мин')],['pick',T('Номер ученика','Оқушы нөмірі')]]){
+              stage.append(btn(label,()=>connection.send(key),'tf-main'));
+            }
+          }
+          say(blob?T('Пульт подключён. Оставьте экран включённым.','Пульт қосылды. Экранды қосулы қалдырыңыз.'):T('Пульт подключён на час. Откройте файл и нажмите «На доску».','Пульт бір сағатқа қосылды. Файлды ашып, «Тақтаға» басыңыз.'));
+        }
+      },onCode:display,onError:fallback,
         onProgress:(n,size)=>{say(T('Передача · ','Жіберілуде · ')+Math.floor(n*100/size)+'%');},
         onDone:received=>{
           if(id!==generation) return;
@@ -356,7 +378,7 @@ export function mountNearby({host,files,preview,lock}){
           else say(T('Папка передана. Введите на ПК офлайн-логин и пароль с телефона.','Папка жіберілді. Компьютерге офлайн логин мен құпиясөзді енгізіңіз.'));
         }
       });
-      if(blob){say(T('На ПК нажмите «Принять на ПК».','Компьютерде «Компьютерде қабылдау» таңдаңыз.'));scan();}
+      if(blob){say(remote?T('На ПК выберите «ПК · подключить пульт».','Компьютерде «Компьютер · пультті қосу» таңдаңыз.'):T('На ПК нажмите «Принять на ПК».','Компьютерде «Компьютерде қабылдау» таңдаңыз.'));scan();}
       else connection.start().catch(fallback);
     }catch{fallback();}
   }

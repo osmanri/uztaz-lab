@@ -1,4 +1,7 @@
-import {mountNearby} from './nearby.js?v=1';
+import {organizer,el} from './lesson-files.js?v=1';
+import {guide,receiveShare} from './lesson-guide.js?v=1';
+import {command,offerBoard,closeBoard} from './lesson-board.js?v=1';
+import {mountNearby} from './nearby.js?v=2';
 let localReader=null;
 import {pack,unpack} from './offline-folder.js?v=1';
 import {enabled,startGoogle,finishGoogle} from './files-google.js?v=1';
@@ -18,6 +21,7 @@ const button = (label,action,cls='') => {
   return b;
 };
 function closeViewer() {
+  closeBoard();
   dialog.close();
   $('Body').replaceChildren();
   $('Name').textContent='';
@@ -30,6 +34,7 @@ $('Close').textContent=T('Закрыть','Жабу');
 $('Close').onclick=closeViewer;
 dialog.oncancel=closeViewer;
 window.addEventListener('teacher-exit',()=>{
+  current?.org?.forget();
   current=null;
   working=false;
   closeViewer();
@@ -230,6 +235,8 @@ function enter(session) {
   }
   const client=createClient(endpoint,anon,{accessToken:()=>navigator.locks?
     navigator.locks.request('teacher-auth',access):access()});
+  if(!ctx.trusted && !sessionStorage.getItem('teacher-last-active'))sessionStorage.setItem('teacher-last-active',String(Date.now()));
+  ctx.client=client;
   ctx.bucket=client.storage.from('teacher-files');
   root.innerHTML=`<div class="tf-row"><strong id="tfUser"></strong></div>
     <p>${ctx.trusted?T('Личное устройство · файлы сохраняются автоматически. Выход уберёт офлайн-копии.','Жеке құрылғы · файлдар автоматты сақталады. Шыққанда офлайн көшірмелер өшеді.'):T('Временный вход · файлы доступны с интернетом. На общем ПК подготовьте папку с паролем и выйдите из аккаунта.','Уақытша кіру · интернет керек. Ортақ компьютерде құпиясөзбен папка дайындап, аккаунттан шығыңыз.')}</p>
@@ -249,8 +256,9 @@ function enter(session) {
       enter(active);
     } catch { message(T('Браузер не разрешает сохранение.','Браузер сақтауға рұқсат бермейді.')); }
   }));
+  if(!ctx.trusted)root.append(el('p',T('Школьный ПК · автоматический выход через 15 минут бездействия. Удалите скачанные файлы после урока.','Мектеп компьютері · әрекетсіз 15 минуттан кейін автоматты шығу. Сабақтан соң жүктелген файлдарды өшіріңіз.')));
   folderControls(ctx);
-  $('Search').oninput=()=>draw(ctx);
+  ctx.org=organizer(ctx,{draw,show,get:getFile,stored,valid,viewer:checkViewer,working:()=>working});
   $('Pick').onchange=()=>{
     const files=Array.from($('Pick').files);
     $('Pick').value='';
@@ -268,6 +276,7 @@ async function getFile(ctx,f) {
 async function sync(ctx, uploads=[]) {
   if(!valid(ctx) || working) return;
   working=true;
+  ctx.org.clear();
   $('Actions').querySelectorAll('button').forEach(b=>b.disabled=true);
   let disk=true;
   const failed=[];
@@ -279,6 +288,7 @@ async function sync(ctx, uploads=[]) {
         if(!valid(ctx)) return;
         ctx.local=new Map(rows.filter(f=>f.path.startsWith(ctx.uid+'/')).map(f=>[f.path,f]));
         ctx.files=[...ctx.local.values()].sort((a,b)=>b.date-a.date);
+        ctx.org.restore();
         draw(ctx);
       } catch { disk=false; }
     }
@@ -296,8 +306,11 @@ async function sync(ctx, uploads=[]) {
     if(error) throw error;
     if(!valid(ctx)) return;
     ctx.files=data.filter(f=>f.id).map(f=>({
-      name:fileName(f.name), path:ctx.uid+'/'+f.name, size:Number(f.metadata?.size||0),date:Date.parse(f.created_at)
+      id:f.id,name:fileName(f.name), path:ctx.uid+'/'+f.name, size:Number(f.metadata?.size||0),date:Date.parse(f.created_at)
     }));
+    ctx.org.snapshot();
+    await ctx.org.update();
+    if(!valid(ctx))return;
     draw(ctx);
     for(const key of ctx.local.keys()) {
       if(!valid(ctx)) return;
@@ -308,7 +321,14 @@ async function sync(ctx, uploads=[]) {
     }
     if(ctx.trusted && disk) for(const f of ctx.files) {
       if(!valid(ctx)) return;
-      if(ctx.local.has(f.path)) continue;
+      if(ctx.local.has(f.path)){
+        const cached=ctx.local.get(f.path);
+        if(cached.blob?.size===f.size){
+          if(!cached.id)await stored('readwrite',s=>s.put({...cached,id:f.id}));
+          continue;
+        }
+        ctx.local.delete(f.path);
+      }
       message(T('Сохраняем без интернета · ','Офлайн сақталуда · ')+f.name);
       try {
         const blob=await getFile(ctx,f);
@@ -347,8 +367,7 @@ function draw(ctx) {
   if(!valid(ctx)) return;
   $('Nearby').dispatchEvent(new Event('files-ready'));
   list.replaceChildren();
-  const q=$('Search').value.toLowerCase().trim();
-  for(const f of ctx.files.filter(f=>f.name.toLowerCase().includes(q))) {
+  for(const f of ctx.org.render()) {
     const local=ctx.local.has(f.path);
     const row=document.createElement('div');
     row.className='tf-item';
@@ -358,7 +377,7 @@ function draw(ctx) {
     icon.textContent=type.toUpperCase();
     const open=button(f.name,()=>show(ctx,f),'tf-open');
     const meta=document.createElement('small');
-    meta.textContent=(local?T('✓ Без интернета','✓ Офлайн'):T('В облаке','Бұлтта'))+' · '+Math.ceil(f.size/1024)+' КБ · '+new Date(f.date).toLocaleDateString('ru');
+    meta.textContent=(local?T('✓ Без интернета','✓ Офлайн'):T('Только в облаке','Тек бұлтта'))+' · '+Math.ceil(f.size/1024)+' КБ · '+new Date(f.date).toLocaleDateString('ru');
     if(local) meta.className='tf-ready';
     open.append(meta);
     const del=button(T('Удалить','Өшіру'),async()=>{
@@ -367,15 +386,15 @@ function draw(ctx) {
       try {
         const {error,data}=await ctx.bucket.remove([f.path]);
         if(error || !data?.length) throw Error();
+        await ctx.org.remove(f);
         await sync(ctx);
       } catch { if(valid(ctx)) message(T('Удаление не подтверждено. Обновите список.','Өшіру расталмады. Тізімді жаңартыңыз.')); }
       finally { del.disabled=false; }
     },'tf-delete');
     del.disabled=working || !navigator.onLine;
-    row.append(icon,open,del);
+    row.append(icon,open,del,ctx.org.controls(f));
     list.append(row);
   }
-  if(q && !list.children.length) list.textContent=T('Ничего не найдено','Ештеңе табылмады');
 }
 
 // Render text only. Never insert document HTML, relationships or macros into the page.
@@ -405,6 +424,7 @@ async function show(ctx,f) {
     const blob=await getFile(ctx,f);
     if(!live()) return;
     const type=extension(f.name);
+    ctx.org?.recent(f);
     const mime=Object.hasOwn(types,type)?types[type]:'application/octet-stream';
     url=URL.createObjectURL(blob.slice(0,blob.size,mime));
     const link=$('Download');
@@ -414,6 +434,7 @@ async function show(ctx,f) {
     link.hidden=false;
     const body=$('Body');
     body.replaceChildren();
+    if(!['docx','txt'].includes(type))offerBoard(dialog,blob,type,url);
     if(type==='pdf' || mime.startsWith('image/')) {
       const el=document.createElement(type==='pdf'?'iframe':'img');
       el.title=f.name;
@@ -428,6 +449,7 @@ async function show(ctx,f) {
           if(!live() || !text) return;
           const pre=document.createElement('pre');
           pre.textContent=text;
+          if(type!=='pptx')offerBoard(dialog,blob,type,url,text);
           body.textContent=type==='txt'?(blob.size>MB?T('Начало файла','Файл басы'):''):T('Текст без оформления. Полная версия в оригинале.','Пішімсіз мәтін. Толық нұсқа түпнұсқада.');
           body.append(pre);
         } catch { /* download remains available */ }
@@ -469,6 +491,19 @@ mountNearby({
   },
   lock:()=>{if(localReader){localReader=null;closeViewer();}}
 });
+guide($('Nearby'));
+receiveShare($('Nearby'));
+const control=el('details',null,'lf-remote');
+const target=el('div');
+control.append(el('summary',T('Пульт для доски','Тақта пульті')),el('p',T('Оба устройства в одной сети Wi-Fi. На ПК подключите пульт, на телефоне считайте QR и покажите ответный код камере ПК. Управление работает в режиме «На доску».','Екі құрылғы бір Wi-Fi желісінде болуы керек. Компьютерде пультті қосып, телефонмен QR оқыңыз. Жауап кодын компьютерге көрсетіңіз. «Тақтаға» режимінде қолданыңыз.')),target);
+$('Nearby').after(control);
+mountNearby({host:target,remote:key=>{
+  if(dialog.classList.contains('lf-show')){
+    if(current&&!current.trusted)sessionStorage.setItem('teacher-last-active',String(Date.now()));
+    command(key);
+  }
+},lock:()=>{}});
+setInterval(()=>current?.org?.rollover(),30000);
 const initial=savedSession();
 if(initial?.user?.id) enter(initial);
 else {
@@ -495,12 +530,12 @@ async function checkViewer(){
     const page=await (await caches.open('ul-pages')).match('/my');
     if(!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
     const assets=await caches.open('ul-files');
-    const urls=[import.meta.url,'./nearby.js?v=1','./local-link.js?v=1','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
-      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=23','../css/teacher-files.css?v=3'];
+    const urls=[import.meta.url,'./lesson-guide.js?v=1','./lesson-board.js?v=1','./lesson-files.js?v=1','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=2','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
+      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=24','../css/teacher-files.css?v=4'];
     const found=await Promise.all(urls.map(u=>assets.match(new URL(u,import.meta.url),{ignoreVary:true})));
     if(found.some(r=>!r?.ok)) throw Error();
     ready.className='tf-ready';
-    ready.textContent=T('✓ Готово без интернета. Для передачи соедините устройства по Wi-Fi или через точку доступа телефона.','✓ Офлайн дайын. Құрылғыларды Wi-Fi желісіне немесе телефонның кіру нүктесіне қосыңыз.');
+    ready.textContent=T('✓ Сайт готов к работе без интернета. Проверьте файлы отдельно. Для передачи соедините устройства по Wi-Fi или через точку доступа телефона.','✓ Сайт дайын. Файлдарды бөлек тексеріңіз. Құрылғыларды Wi-Fi желісіне немесе телефонның кіру нүктесіне қосыңыз.');
   } catch {
     ready.className='';
     ready.textContent=T('Для работы без сети оставьте страницу открытой с интернетом до отметки готовности. Если отметка не появилась, обновите страницу.','Офлайн дайындық белгісі шыққанша бетті интернетпен ашық қалдырыңыз. Белгі шықпаса, бетті жаңартыңыз.');

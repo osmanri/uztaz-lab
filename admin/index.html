@@ -238,7 +238,7 @@ $('adCopy').onclick=function(){navigator.clipboard&&navigator.clipboard.writeTex
 $('adRev').onclick=function(){err('');call({action:'revoke',code:$('adR').value.trim()}).then(function(j){err(j.ok?(j.revoked?'Код отозван.':'Такого кода нет.'):(j.message||'Ошибка'))})};
 })();
 </script>
-<script src="/assets/js/shell.js?v=23" defer></script>
+<script src="/assets/js/shell.js?v=24" defer></script>
 <script src="/assets/js/an-buttons.js?v=3" defer></script>
 </body>
 </html>

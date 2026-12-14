@@ -34,7 +34,7 @@ async function gather(pc){
 }
 
 // Only encrypted lesson packages cross the connection. The password stays on each device.
-export function link({blob,onCode,onProgress,onDone,onError}){
+export function link({blob,remote,onCode,onProgress,onDone,onError}){
   const pc=new RTCPeerConnection({iceServers:[]});
   let stopped=false, channel, timer;
   function stop(){
@@ -57,11 +57,18 @@ export function link({blob,onCode,onProgress,onDone,onError}){
   const parts=[];
   let received=0, total=0, completed=false;
   function configure(ch){
-    if(stopped || channel || ch.label!=='ustaz-1') return ch.close();
+    if(stopped || channel || ch.label!==(remote?'ustaz-board':'ustaz-1')) return ch.close();
     channel=ch;
     ch.binaryType='arraybuffer';
     ch.onerror=fail;
     ch.onclose=()=>{if(!completed) fail();else stop();};
+    if(remote){
+      ch.onopen=()=>{deadline(3600000);remote.connected();};
+      ch.onmessage=e=>{
+        if(!blob && !stopped && ['next','prev','timer','pick'].includes(e.data))remote.command(e.data);
+      };
+      return;
+    }
     ch.onmessage=e=>{
       if(stopped || completed) return;
       deadline(30000);
@@ -118,9 +125,12 @@ export function link({blob,onCode,onProgress,onDone,onError}){
     };
   }
   if(blob) pc.ondatachannel=e=>configure(e.channel);
-  else configure(pc.createDataChannel('ustaz-1'));
+  else configure(pc.createDataChannel(remote?'ustaz-board':'ustaz-1'));
   return {
     stop,
+    send(command){
+      if(remote && blob && channel?.readyState==='open')channel.send(command);
+    },
     async start(token){
       if(blob) await pc.setRemoteDescription(decode(token,'offer'));
       const code=await gather(pc);

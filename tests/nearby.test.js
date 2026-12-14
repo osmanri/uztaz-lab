@@ -22,5 +22,5 @@ test('Only the offline login and password used to create the package unlock it',
 });
 test('QR generation, camera decoder and transport are local offline assets',()=>{
   const files=JSON.parse(/const FILES = (.*);/.exec(readFileSync('sw.js','utf8'))[1]);
-  for(const name of ['nearby','local-link','transfer-vendor'])assert.ok(files.includes('/assets/js/'+name+'.js?v=1'));
+  for(const name of ['nearby','local-link','transfer-vendor'])assert.ok(files.includes('/assets/js/'+name+'.js?v='+(name==='transfer-vendor'?1:2)));
 });

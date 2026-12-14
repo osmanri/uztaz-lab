@@ -1,0 +1,209 @@
+import {zipSync} from './lesson-zip.js?v=1';
+export const T=(ru,kk)=>document.documentElement.lang==='kk'?kk:ru;
+export function el(tag,text,cls=''){
+  const e=document.createElement(tag);
+  e.className=cls;
+  if(text)e.textContent=text;
+  return e;
+}
+export function action(text,run,cls=''){
+  const b=el('button',text,cls);
+  b.type='button';b.onclick=run;return b;
+}
+export function day(offset=0){
+  const d=new Date();
+  d.setDate(d.getDate()+offset);
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+const normalize=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^\p{L}\d]/gu,'');
+export function matches(f,q){
+  const text=normalize(f.name)+' '+normalize(f.classroom||'');
+  return q.toLowerCase().split(/[^\p{L}\d]+/u).every(word=>{
+    if(['класс','сынып'].includes(word))return true;
+    if(/^\d+$/.test(word))return (text.match(/\d+/g)||[]).includes(word);
+    return text.includes(normalize(word));
+  });
+}
+export function selectFiles(rows,group,query,today=day(),tomorrow=day(1)){
+  const filtered=rows.filter(f=>matches(f,query));
+  if(group==='recent')return filtered.filter(f=>f.opened).sort((a,b)=>b.opened-a.opened).slice(0,12);
+  if(group==='today'||group==='tomorrow')return filtered.filter(f=>f.planned===(group==='today'?today:tomorrow));
+  return group.startsWith('class:')?filtered.filter(f=>f.classroom===group.slice(6)):filtered;
+}
+export async function makeArchive(rows,get){
+  const entries=Object.create(null), used=new Set();
+  let total=0;
+  for(const f of rows){
+    const blob=await get(f);
+    if(!blob.size || (total+=blob.size)>105*1048576)throw Error();
+    const base=f.name.replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').replace(/^\.+/,'_');
+    let name=base,i=1;
+    while(used.has(name.toLowerCase()))name='('+ ++i +') '+base;
+    used.add(name.toLowerCase());
+    entries[name]=new Uint8Array(await blob.arrayBuffer());
+  }
+  return new Blob([zipSync(entries,{level:0})],{type:'application/zip'});
+}
+export async function verify(rows,local){
+  const missing=[];
+  for(const f of rows){
+    try{
+      const blob=local.get(f.path)?.blob;
+      if(!blob?.size||blob.size!==f.size)throw Error();
+      await blob.arrayBuffer();
+    }catch{missing.push(f.name);}
+  }
+  return missing;
+}
+export function organizer(ctx,{draw,show,get,stored,valid,viewer,working}){
+  const root=document.getElementById('tfPanel'),search=document.getElementById('tfSearch');
+  const filters=el('div',null,'lf-row'),ops=el('div',null,'lf-row'),status=el('div',null,'lf-result');
+  status.setAttribute('role','status');
+  search.placeholder=T('Поиск по названию и классу · дроби 5А','Атауы мен сыныбы бойынша · бөлшек 5А');
+  root.append(filters,ops,status);
+  let group='',rows=[],version=0;
+  const cache=ctx.trusted?localStorage:sessionStorage,key='lessons:'+ctx.uid;
+  let labels={};
+  try{
+    labels=JSON.parse(cache.getItem(key))||{};
+    if(ctx.trusted && sessionStorage.getItem(key)){
+      Object.assign(labels,JSON.parse(sessionStorage.getItem(key)));
+      cache.setItem(key,JSON.stringify(labels));
+      sessionStorage.removeItem(key);
+    }
+  }catch{}
+  const store=()=>{try{cache.setItem(key,JSON.stringify(labels));}catch{status.textContent=T('Метки не сохранены на устройстве','Белгілер құрылғыға сақталмады');}};
+  function snapshot(){
+    if(!ctx.trusted)return;
+    labels.index=ctx.files.map(({path,name,id,date,size})=>({path,name,id,date,size}));
+    for(const path of Object.keys(labels)){
+      if(path!=='index'&&!ctx.files.some(f=>f.path===path))delete labels[path];
+    }
+    store();
+  }
+  function restore(){
+    if(!ctx.trusted||!Array.isArray(labels.index))return;
+    for(const f of labels.index){
+      if(f.path.startsWith(ctx.uid+'/')&&!ctx.local.has(f.path))ctx.files.push({...f});
+    }
+  }
+  const table=()=>ctx.client.from('lesson_labels');
+  function apply(){
+    for(const f of ctx.files){
+      const l=labels[f.path]||{};
+      f.classroom=l.classroom||'';f.opened=l.opened;f.planned=l.planned;
+    }
+  }
+  async function update(){
+    if(!valid(ctx))return;
+    const {data,error}=await table().select('file_id,planned,classroom').eq('user_id',ctx.uid);
+    if(!valid(ctx))return;
+    if(error){status.textContent=T('Не удалось обновить папки. Повторите обновление.','Қалталар жаңартылмады. Қайталап көріңіз.');return;}
+    const remote=new Map(data.map(l=>[l.file_id,l]));
+    for(const f of ctx.files){
+      const l=labels[f.path]||{},r=remote.get(f.id);
+      if(!l.pending)labels[f.path]={opened:l.opened,planned:r?.planned,classroom:r?.classroom};
+    }
+    store();apply();await flush();
+  }
+  let saving=false;
+  async function flush(){
+    if(!valid(ctx)||saving)return;
+    saving=true;
+    try{
+      for(const f of ctx.files){
+        const l=labels[f.path];
+        if(!l?.pending||!valid(ctx))continue;
+        if(!navigator.onLine||!f.id)throw Error();
+        const {error}=await table().upsert({user_id:ctx.uid,file_id:f.id,planned:l.planned||null,classroom:l.classroom||''});
+        if(error)throw error;
+        if(!valid(ctx))return;
+        if(l===labels[f.path]){delete l.pending;store();}
+      }
+      if(ctx.files.some(f=>labels[f.path]?.pending))queueMicrotask(flush);
+    }catch{status.textContent=T('Отметки пока только здесь. С интернетом нажмите «Обновить».','Белгілер осы жерде ғана. Интернетке қосылып, «Жаңарту» түймесін басыңыз.');}
+    finally{saving=false;}
+  }
+  function change(f,patch){
+    labels[f.path]={...labels[f.path],...patch,pending:true};
+    store();status.replaceChildren();draw(ctx);flush();
+  }
+  function controls(f){
+    const bar=el('div',null,'lf-edit');
+    const marked=f.planned===day(1);
+    const plan=action(marked?T('✓ На завтра','✓ Ертеңге'):T('+ На завтра','+ Ертеңге'),()=>change(f,{planned:marked?null:day(1)}));
+    plan.setAttribute('aria-pressed',marked);
+    const grade=action(f.classroom||T('+ Класс','+ Сынып'),()=>{
+      const input=el('input');input.maxLength=24;input.placeholder='5А';input.value=f.classroom;
+      input.setAttribute('aria-label',T('Класс','Сынып'));
+      const save=()=>change(f,{classroom:input.value.trim().toUpperCase().slice(0,24)});
+      input.onkeydown=e=>{if(e.key==='Enter')save();if(e.key==='Escape')draw(ctx);};
+      bar.replaceChildren(input,action(T('Сохранить','Сақтау'),save),action('×',()=>draw(ctx)));
+      input.focus();
+    });
+    grade.title=T('Изменить класс. Очистите поле, чтобы убрать отметку.','Сыныпты өзгерту. Белгіні өшіру үшін өрісті тазалаңыз.');
+    bar.append(grade,plan);
+    if(f.planned===day())bar.append(action(T('Сегодня ×','Бүгін ×'),()=>change(f,{planned:null})));
+    return bar;
+  }
+  let renderedDate=day();
+  function render(){
+    renderedDate=day();
+    version++;apply();filters.replaceChildren();ops.replaceChildren();
+    rows=selectFiles(ctx.files,group,search.value);
+    const groups=[['',T('Все','Барлығы')],['today',T('Сегодня','Бүгін')],['tomorrow',T('На завтра','Ертеңге')],['recent',T('Недавние','Соңғылар')]];
+    for(const c of new Set(ctx.files.map(f=>f.classroom).filter(Boolean)))groups.push(['class:'+c,c]);
+    for(const [value,name] of groups){
+      const b=action(name,()=>{group=value;search.value='';status.replaceChildren();draw(ctx);});
+      const icon=({'':'folder',recent:'history',tomorrow:'calendar-plus',today:'sun'})[value]||'users';
+      b.prepend(el('i',null,'fa fa-'+icon));
+      b.setAttribute('aria-pressed',group===value);filters.append(b);
+    }
+    if(!ctx.files.length){filters.replaceChildren();return rows;}
+    if(!rows.length){ops.textContent=T('Здесь пока нет файлов. Выберите «Все» или измените поиск.','Файлдар жоқ. «Барлығы» бөлімін таңдаңыз немесе іздеуді өзгертіңіз.');return rows;}
+    const count=rows.filter(f=>!ctx.local.has(f.path)).length;
+    const check=action(T('Проверить готовность','Дайындықты тексеру'),async()=>{
+      const v=version;
+      if(working()){status.textContent=T('Дождитесь обновления файлов.','Файлдардың жаңаруын күтіңіз.');return;}
+      status.textContent=T('Проверяем копии…','Көшірмелер тексерілуде…');
+      let local=new Map();
+      try{
+        if(ctx.trusted)local=new Map((await stored('readonly',s=>s.getAll())).map(f=>[f.path,f]));
+        await viewer();
+        const missing=await verify(rows,local);
+        if(!valid(ctx)||v!==version)return;
+        const site=document.getElementById('tfReady').classList.contains('tf-ready');
+        status.replaceChildren(el('p',site?T('✓ Сайт доступен без сети','✓ Сайт желісіз ашылады'):T('Оставьте сайт открытым с интернетом до готовности.','Дайын болғанша сайтты интернетпен ашық қалдырыңыз.')));
+        if(missing.length){
+          status.append(el('p',T('Нет копии на устройстве · ','Құрылғыда көшірме жоқ · ')+missing.join(', ')));
+          status.append(el('p',ctx.trusted?T('Подключитесь к сети и нажмите «Обновить».','Желіге қосылып, «Жаңарту» түймесін басыңыз.'):T('На общем ПК скачайте ZIP. На своём нажмите «Сохранить на личном ПК».','Ортақ компьютерде ZIP жүктеңіз. Жеке компьютерде сақтауды қосыңыз.')));
+        }else if(site){
+          status.append(el('strong',T('✓ К уроку готовы · ','✓ Сабаққа дайын · ')+rows.length+' / '+rows.length),action(T('Начать урок','Сабақты бастау'),()=>show(ctx,rows[0]),'tf-main'));
+        }
+      }catch{status.textContent=T('Проверка не завершена. Проверьте доступ к хранилищу.','Тексеру аяқталмады. Сақтау орнын тексеріңіз.');}
+    },'tf-main');
+    const zip=action(T('Скачать ZIP','ZIP жүктеу')+' · '+rows.length,async()=>{
+      zip.disabled=true;
+      try{
+        const blob=await makeArchive(rows,f=>get(ctx,f));
+        if(!valid(ctx))return;
+        const a=el('a');a.href=URL.createObjectURL(blob);a.download='Ustaz-Lab-'+day()+'.zip';a.click();
+        setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+        status.textContent=T('ZIP без пароля. На общем ПК удалите скачанные файлы после урока.','ZIP құпиясөзсіз. Ортақ компьютерден жүктелген файлдарды өшіріңіз.');
+      }catch{status.textContent=T('Архив не создан. Проверьте связь и доступность файлов.','Мұрағат жасалмады. Байланысты тексеріңіз.');}
+      finally{zip.disabled=false;}
+    });
+    check.prepend(el('i',null,'fa fa-check-circle'));
+    zip.prepend(el('i',null,'fa fa-file-archive'));
+    zip.classList.add('lf-zip');
+    ops.append(check,zip);
+    if(count)ops.append(el('small',T('Без локальной копии · ','Құрылғыда көшірмесі жоқ · ')+count));
+    return rows;
+  }
+  search.oninput=()=>{status.replaceChildren();draw(ctx);};
+  return {render,controls,update,restore,snapshot,
+    rollover(){if(day()!==renderedDate&&!document.activeElement?.closest('.lf-edit')){status.replaceChildren();draw(ctx);}},clear:()=>status.replaceChildren(),forget:()=>cache.removeItem(key),
+    recent(f){(labels[f.path]??={}).opened=Date.now();store();},
+    async remove(f){delete labels[f.path];store();if(f.id)await table().delete().eq('file_id',f.id);}
+  };
+}

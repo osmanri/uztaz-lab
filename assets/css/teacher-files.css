@@ -64,3 +64,44 @@
 .near-panel details.near-wide summary{color:#164baa;font-weight:600;cursor:pointer}
 .near-panel input[type=file]{max-width:100%;min-width:0}
 .near-panel input::file-selector-button{border:none;background:#e7f0ff;color:#144aae;border-radius:7px;padding:6px;cursor:pointer}
+
+.lf-guide,.lf-remote{margin:10px 0 14px;padding:14px;background:#f2f7ff;color:#123d90;border-radius:14px;overflow-wrap:anywhere}
+.lf-guide summary,.lf-remote summary{font-weight:650;cursor:pointer}
+.lf-guide i,.lf-remote i{margin-right:8px}
+.lf-guide .lf-row p{flex-basis:100%;margin:2px 0}
+.lf-guide .lf-art{font-size:26px}
+@media(prefers-reduced-motion:no-preference){
+ .lf-guide .lf-art,.lf-guide p{animation:lf-in .35s ease-out}
+ @keyframes lf-in{from{transform:translateY(7px);opacity:0}}
+}
+.lf-guide button:not(.tf-main),.lf-remote .near-tabs button[aria-expanded=false]{background:white}
+.lf-row,.lf-edit{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.lf-row button,.lf-edit button{overflow-wrap:anywhere}
+.lf-row button[aria-pressed=true],.lf-edit button[aria-pressed=true]{color:white;background:#15499f}
+.lf-row small{color:#854006}
+.lf-edit{grid-column:2/-1;margin:0}
+.lf-edit button{padding:5px 10px;min-height:36px;font-size:14px}
+.lf-edit input{max-width:140px}
+.lf-result:not(:empty){margin-top:12px;background:#edf7ff;padding:12px;border-radius:12px;overflow-wrap:anywhere}
+.lf-result strong{color:#06573f;margin-right:15px}
+.tf #tfDialog.lf-show{width:100vw;height:100dvh;max-height:none;max-width:none;border-radius:0;padding:0}
+#tfDialog.lf-show>:not(.lf-board){display:none!important}
+.lf-board{width:100%;height:100%;background:#0e1728;color:white;display:flex;flex-direction:column;padding:10px}
+.lf-screen{min-height:0;flex:1;display:flex;overflow:auto;justify-content:center;align-items:safe center}
+.lf-screen canvas,.lf-screen img{max-width:100%;max-height:100%;object-fit:contain}
+.lf-screen pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 clamp(20px,2.5vw,44px)/1.35 "Golos Text",sans-serif;color:white;background:none}
+.lf-board .lf-row{justify-content:center;gap:6px}
+.tf .lf-board input[type=number]{width:77px;margin:0}
+.lf-board b{font-size:1.5rem;color:#ffe090}
+.lf-slide{position:relative;background:white;overflow:auto;container-type:inline-size;color:#15223c}
+.lf-copy{position:relative;background:#fffffff0;padding:3%;margin:3%;font-size:3cqw;line-height:1.35;white-space:pre-wrap}
+.lf-copy strong{display:block;color:#194ea8;font-size:4cqw;margin-bottom:2%}
+#tfName{overflow-wrap:anywhere}
+#tfPanel,.lf-row,.tf form,.tf-row{min-width:0}
+@media(max-width:600px){.lf-edit{grid-column:1/-1}.lf-edit button{min-height:42px}.lf-guide .lf-row button{flex:1 1 120px}.lf-board button{padding:7px}}
+.tf summary,.lf-guide,.lf-remote{scroll-margin-block:115px}
+.lf-row button i,.near-tabs button i{margin-right:7px}
+.tf button.lf-zip{background:#e2f6ef;color:#086246}
+#tfNearby .near-tabs button:last-child[aria-expanded=false]{background:#f1edff;color:#5832a4}
+.tf .lf-edit button[aria-pressed=true]{background:#e1f7eb;color:#065d42}
+#tfPanel>.lf-row{padding-top:4px}

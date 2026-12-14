@@ -177,3 +177,18 @@ html:lang(kk) .near-home [lang=ru],html:not(:lang(kk)) .near-home [lang=kk]{disp
  @keyframes td-turn { from{opacity:0;transform:rotate(-26deg)} }
 }
 @media print { #brandStart,.day-art {display:none!important} }
+
+/* Shortcuts for two-device lessons */
+.lf-home {width:fit-content;max-width:100%;margin:16px auto 24px;padding:12px 15px;border:1px solid #d2e0f7;background:#ffffffeb;border-radius:19px;box-shadow:0 4px 16px #15326909}
+.lf-home>div {display:flex;align-items:center;justify-content:space-between;gap:8px;color:#152f59;text-align:left}
+.lf-home>div a {font-size:14px;color:#1d4db3;text-decoration:none}
+.lf-home>div a:hover {text-decoration:underline}
+.lf-home .near-home {margin:10px 0 0;gap:8px}
+.lf-home .near-home a {background:#eef5ff;border:none;border-radius:11px;box-shadow:none}
+html:lang(kk) .lf-home [lang=ru],html:not(:lang(kk)) .lf-home [lang=kk]{display:none}
+@media(max-width:760px){
+ .lf-home{padding:10px;margin:10px auto 16px;width:100%}
+ .lf-home>div{font-size:14px;line-height:1.2}
+ .lf-home>div a{font-size:13px;text-align:right}
+ .lf-home .near-home a{flex:1;flex-direction:column;padding:8px 2px;font-size:13px;overflow-wrap:anywhere;min-width:0;line-height:1.2}
+}

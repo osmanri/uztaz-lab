@@ -55,7 +55,25 @@
   function account() {
     try { return JSON.parse(localStorage.getItem(accountKey) || sessionStorage.getItem(accountKey)); } catch (_) { return null; }
   }
+  var idleKey='teacher-last-active', idleLimit=15*60*1000;
+  function schoolSession(e) {
+    try {
+      if (!sessionStorage.getItem(accountKey) || localStorage.getItem(accountKey)) return;
+      var last=Number(sessionStorage.getItem(idleKey)), now=Date.now();
+      if (last && now-last>=idleLimit) {
+        window.ULFilesExit();
+        return;
+      }
+      if (!last || (e && e.isTrusted && now-last>1000)) sessionStorage.setItem(idleKey,String(now));
+    } catch (_) {}
+  }
   function clearFiles() {
+    var previous=account();
+    if(previous?.user?.id){
+      localStorage.removeItem('lessons:'+previous.user.id);
+      sessionStorage.removeItem('lessons:'+previous.user.id);
+    }
+    sessionStorage.removeItem(idleKey);
     window.dispatchEvent(new Event('teacher-exit'));
     sessionStorage.removeItem(accountKey);
     localStorage.removeItem(accountKey);
@@ -73,6 +91,13 @@
     }
     if (dlg && dlg.open) dlg.close();
   };
+  schoolSession();
+  setInterval(schoolSession, 10000);
+  ['keydown','pointerdown','touchstart','wheel'].forEach(function(name){
+    document.addEventListener(name,schoolSession,{passive:true,capture:true});
+  });
+  window.addEventListener('pageshow',function(){schoolSession();});
+  document.addEventListener('visibilitychange',function(){schoolSession();});
   window.addEventListener('storage', function(e) {
     if (e.key === exitKey) { sessionStorage.removeItem(accountKey); window.dispatchEvent(new Event('teacher-exit')); if (dlg && dlg.open) dlg.close(); }
   });
