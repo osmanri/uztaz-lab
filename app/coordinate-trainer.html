@@ -507,6 +507,7 @@
   </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<style>.mode-panel.d-none,#identifyFeedback.d-none{display:none!important}</style>
 </head>
 <body>
 
@@ -530,7 +531,7 @@
 
         <div class="d-flex align-items-center gap-3">
           <!-- Языковой переключатель -->
-          <div class="lang-btn-group">
+          <div class="lang-btn-group" data-site-languages>
             <button class="lang-btn active" data-lang="ru">RU</button>
             <button class="lang-btn" data-lang="kz">KZ</button>
             <button class="lang-btn" data-lang="en">EN</button>
@@ -719,7 +720,7 @@
           <div class="p-3 bg-light rounded-3 mb-3 border">
             <div class="fw-bold mb-1" data-i18n="plotInstruction">Поставьте точку на плоскости:</div>
             <div id="plotTargetPrompt" class="fs-4 fw-bold font-monospace text-primary">A(3; 5)</div>
-            <div class="small text-muted mt-1" id="plotStatusHint" data-i18n="plotClickHint">Кликните по сетке в нужном месте, чтобы разместить точку.</div>
+            <div class="small text-muted mt-1" id="plotStatusHint" role="status" data-i18n="plotClickHint">Кликните по сетке в нужном месте, чтобы разместить точку.</div>
           </div>
 
           <div class="d-flex gap-2">
@@ -752,14 +753,14 @@
             <div class="row g-2">
               <div class="col-6">
                 <label class="form-label small fw-bold text-muted mb-1">X =</label>
-                <input type="number" id="inputIdentifyX" class="form-control form-control-lg font-monospace text-center" placeholder="X">
+                <input type="number" id="inputIdentifyX" aria-label="X" class="form-control form-control-lg font-monospace text-center" placeholder="X">
               </div>
               <div class="col-6">
                 <label class="form-label small fw-bold text-muted mb-1">Y =</label>
-                <input type="number" id="inputIdentifyY" class="form-control form-control-lg font-monospace text-center" placeholder="Y">
+                <input type="number" id="inputIdentifyY" aria-label="Y" class="form-control form-control-lg font-monospace text-center" placeholder="Y">
               </div>
             </div>
-            <div id="identifyFeedback" class="small fw-bold mt-2 d-none"></div>
+            <div id="identifyFeedback" role="status" class="small fw-bold mt-2 d-none"></div>
           </div>
 
           <button id="btnCheckIdentify" class="btn-ustazlab-primary w-100">
@@ -803,7 +804,8 @@
         </div>
 
         <!-- Статистика тренировки -->
-        <div class="stats-bar no-print">
+        <small id="scoreHint" class="no-print" data-noi18n></small>
+        <div class="stats-bar no-print" data-noi18n>
           <div class="stat-pill primary">
             <i class="fa-solid fa-circle-check"></i>
             <span id="statScore">Верно: 0 из 0 (0%)</span>
@@ -1044,7 +1046,8 @@
       }
 
       function snapToGrid(val) {
-        return Math.round(val / STATE.step) * STATE.step;
+        const limit = Math.floor(STATE.range / STATE.step);
+        return Math.max(-limit, Math.min(limit, Math.round(val / STATE.step))) * STATE.step;
       }
 
       // ==========================================
@@ -1087,7 +1090,7 @@
 
         // 2. Линии сетки
         if (STATE.showGrid) {
-          for (let v = minVal; v <= maxVal; v += STATE.step) {
+          for (let v = Math.ceil(minVal / STATE.step) * STATE.step; v <= maxVal; v += STATE.step) {
             if (v === 0) continue; // главные оси отрисуем отдельно
 
             const pX = planeToScreen(v, 0);
@@ -1171,7 +1174,7 @@
 
         // Числа делений и засечки
         if (STATE.showNumbers) {
-          for (let v = minVal; v <= maxVal; v += STATE.step) {
+          for (let v = Math.ceil(minVal / STATE.step) * STATE.step; v <= maxVal; v += STATE.step) {
             if (v === 0) continue;
             const pX = planeToScreen(v, 0);
             const pY = planeToScreen(0, v);
@@ -1360,6 +1363,9 @@
             saveToLocalStorage();
           } else if (STATE.mode === 'plot') {
             STATE.plotPlacedPoint = { x: snappedX, y: snappedY };
+            const hint = document.getElementById('plotStatusHint');
+            hint.className = 'small text-muted mt-1';
+            hint.textContent = '(' + snappedX + '; ' + snappedY + ')';
             renderCoordinatePlane();
           }
         });
@@ -1432,9 +1438,33 @@
       // ==========================================
       // РЕЖИМ 2: ПОСТРОЕНИЕ ТОЧЕК
       // ==========================================
+      function taskCoordinate() {
+        const steps = Math.floor(STATE.range / STATE.step);
+        return (Math.floor(Math.random() * (2 * steps + 1)) - steps) * STATE.step;
+      }
+
+      function refreshTaskGrid() {
+        if (STATE.mode === 'plot') startNewPlotTask();
+        else if (STATE.mode === 'identify') startNewIdentifyTask();
+        else renderCoordinatePlane();
+        saveToLocalStorage();
+      }
+
+      function recordFirstAttempt(task, correct) {
+        if (task.checked) return;
+        task.checked = true;
+        STATE.completedTasks++;
+        if (correct) {
+          STATE.correctAnswers++;
+          STATE.streak++;
+        } else STATE.streak = 0;
+        updateStatsBar();
+        saveToLocalStorage();
+      }
+
       function startNewPlotTask() {
-        const randX = Math.floor(Math.random() * (STATE.range * 2 + 1)) - STATE.range;
-        const randY = Math.floor(Math.random() * (STATE.range * 2 + 1)) - STATE.range;
+        const randX = taskCoordinate();
+        const randY = taskCoordinate();
         const names = ['A', 'B', 'C', 'M', 'K', 'P'];
         const name = names[Math.floor(Math.random() * names.length)];
 
@@ -1454,27 +1484,22 @@
         const isMatch = (STATE.plotPlacedPoint.x === STATE.plotTarget.x && STATE.plotPlacedPoint.y === STATE.plotTarget.y);
         const hint = document.getElementById('plotStatusHint');
 
-        STATE.completedTasks++;
+        recordFirstAttempt(STATE.plotTarget, isMatch);
         if (isMatch) {
-          STATE.correctAnswers++;
-          STATE.streak++;
           hint.className = 'small fw-bold text-success mt-1';
           hint.textContent = I18N[STATE.lang].scoreCorrect;
         } else {
-          STATE.streak = 0;
           hint.className = 'small fw-bold text-danger mt-1';
-          hint.textContent = `${I18N[STATE.lang].scoreIncorrect} Вы поставили (${STATE.plotPlacedPoint.x}; ${STATE.plotPlacedPoint.y}), нужно (${STATE.plotTarget.x}; ${STATE.plotTarget.y}).`;
+          hint.textContent = `${I18N[STATE.lang].scoreIncorrect} (${STATE.plotPlacedPoint.x}; ${STATE.plotPlacedPoint.y}) → (${STATE.plotTarget.x}; ${STATE.plotTarget.y}).`;
         }
-
-        updateStatsBar();
       }
 
       // ==========================================
       // РЕЖИМ 3: ОПРЕДЕЛЕНИЕ КООРДИНАТ
       // ==========================================
       function startNewIdentifyTask() {
-        const randX = Math.floor(Math.random() * (STATE.range * 2 + 1)) - STATE.range;
-        const randY = Math.floor(Math.random() * (STATE.range * 2 + 1)) - STATE.range;
+        const randX = taskCoordinate();
+        const randY = taskCoordinate();
         const names = ['A', 'B', 'C', 'M', 'N', 'P'];
         const name = names[Math.floor(Math.random() * names.length)];
 
@@ -1491,32 +1516,27 @@
       function checkIdentifyTask() {
         if (!STATE.identifyPoint) return;
 
-        const userX = parseInt(document.getElementById('inputIdentifyX').value);
-        const userY = parseInt(document.getElementById('inputIdentifyY').value);
+        const userX = document.getElementById('inputIdentifyX').valueAsNumber;
+        const userY = document.getElementById('inputIdentifyY').valueAsNumber;
         const fb = document.getElementById('identifyFeedback');
         fb.classList.remove('d-none');
 
-        if (isNaN(userX) || isNaN(userY)) {
+        if (!Number.isSafeInteger(userX) || !Number.isSafeInteger(userY)) {
           fb.className = 'small fw-bold text-warning mt-2';
-          fb.textContent = 'Пожалуйста, введите оба числа X и Y!';
+          fb.textContent = {ru:'Введите целые числа X и Y.',kz:'X және Y үшін бүтін сандар енгізіңіз.',en:'Enter whole coordinates X and Y.'}[STATE.lang];
           return;
         }
 
         const isMatch = (userX === STATE.identifyPoint.x && userY === STATE.identifyPoint.y);
-        STATE.completedTasks++;
+        recordFirstAttempt(STATE.identifyPoint, isMatch);
 
         if (isMatch) {
-          STATE.correctAnswers++;
-          STATE.streak++;
           fb.className = 'small fw-bold text-success mt-2';
           fb.textContent = I18N[STATE.lang].scoreCorrect;
         } else {
-          STATE.streak = 0;
           fb.className = 'small fw-bold text-danger mt-2';
-          fb.textContent = `${I18N[STATE.lang].scoreIncorrect} Точные координаты: (${STATE.identifyPoint.x}; ${STATE.identifyPoint.y}).`;
+          fb.textContent = `${I18N[STATE.lang].scoreIncorrect} (${STATE.identifyPoint.x}; ${STATE.identifyPoint.y}).`;
         }
-
-        updateStatsBar();
       }
 
       // ==========================================
@@ -1630,13 +1650,19 @@
       // СТАТИСТИКА И ОБНОВЛЕНИЕ БАРА
       // ==========================================
       function updateStatsBar() {
+        const words = {
+          ru:['Верно','Серия','Выполнено','В зачёт идёт первая попытка.'],
+          kz:['Дұрыс','Қатарынан','Орындалды','Тек алғашқы жауап есептеледі.'],
+          en:['Correct','Streak','Completed','Only the first attempt counts.']
+        }[STATE.lang] || [];
+        document.getElementById('scoreHint').textContent = ['plot','identify'].includes(STATE.mode) ? words[3] : '';
         const total = STATE.completedTasks;
         const correct = STATE.correctAnswers;
         const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
 
-        document.getElementById('statScore').textContent = `Верно: ${correct} из ${total} (${percent}%)`;
-        document.getElementById('statStreak').textContent = `Серия: ${STATE.streak}`;
-        document.getElementById('statCompleted').textContent = `Выполнено: ${total}`;
+        document.getElementById('statScore').textContent = `${words[0]}: ${correct} / ${total} (${percent}%)`;
+        document.getElementById('statStreak').textContent = `${words[1]}: ${STATE.streak}`;
+        document.getElementById('statCompleted').textContent = `${words[2]}: ${total}`;
       }
 
       // ==========================================
@@ -1644,6 +1670,7 @@
       // ==========================================
       function setMode(mode) {
         STATE.mode = mode;
+        updateStatsBar();
 
         document.querySelectorAll('.nav-link-btn').forEach(b => {
           b.classList.toggle('active', b.dataset.mode === mode);
@@ -1673,6 +1700,8 @@
       // ==========================================
       function setLanguage(lang) {
         STATE.lang = lang;
+        document.documentElement.lang = lang === 'kz' ? 'kk' : lang;
+        updateStatsBar();
         document.querySelectorAll('.lang-btn').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.lang === lang);
         });
@@ -1802,6 +1831,8 @@
         document.getElementById('checkShowNumbers').checked = STATE.showNumbers;
         document.getElementById('checkShowQuadrants').checked = STATE.showQuadrants;
 
+        if (window.UL_I18N?.lang === 'kk') STATE.lang = 'kz';
+        else if (new URLSearchParams(location.search).get('lang') === 'ru') STATE.lang = 'ru';
         setLanguage(STATE.lang);
         renderCoordinatePlane();
         attachPlaneEventListeners();
@@ -1820,7 +1851,10 @@
 
         // Слушатели переключения языков
         document.querySelectorAll('.lang-btn').forEach(btn => {
-          btn.onclick = () => setLanguage(btn.dataset.lang);
+          btn.onclick = () => {
+            setLanguage(btn.dataset.lang);
+            try { if (STATE.lang !== 'en') localStorage.setItem('ul_lang',document.documentElement.lang); } catch {}
+          };
         });
 
         // Слушатели режимов
@@ -1831,14 +1865,12 @@
         // Настройки сетки
         document.getElementById('rangeSelect').onchange = (e) => {
           STATE.range = parseInt(e.target.value);
-          renderCoordinatePlane();
-          saveToLocalStorage();
+          refreshTaskGrid();
         };
 
         document.getElementById('stepSelect').onchange = (e) => {
           STATE.step = parseInt(e.target.value);
-          renderCoordinatePlane();
-          saveToLocalStorage();
+          refreshTaskGrid();
         };
 
         document.getElementById('checkShowGrid').onchange = (e) => {
@@ -1879,8 +1911,7 @@
           document.getElementById('checkShowLabels').checked = true;
           document.getElementById('checkShowNumbers').checked = true;
           document.getElementById('checkShowQuadrants').checked = true;
-          renderCoordinatePlane();
-          saveToLocalStorage();
+          refreshTaskGrid();
         };
 
         // Соединить отрезками
@@ -1915,6 +1946,11 @@
         // Режим 3: Определение
         document.getElementById('btnNewIdentifyTask').onclick = startNewIdentifyTask;
         document.getElementById('btnCheckIdentify').onclick = checkIdentifyTask;
+        for (const id of ['inputIdentifyX','inputIdentifyY']) {
+          const input = document.getElementById(id);
+          input.oninput = () => document.getElementById('identifyFeedback').classList.add('d-none');
+          input.onkeydown = e => { if (e.key === 'Enter' && !e.repeat) checkIdentifyTask(); };
+        }
 
         // Режим 4: Викторина
         document.getElementById('btnNextQuiz').onclick = generateQuizQuestion;

@@ -27,6 +27,21 @@ def check(page, lang):
     assert page.locator('#svgContainer rect').count() == 8
     assert page.locator('#svgContainer [fill="#0d6efd"]').count() == 7
 
+    visit('coordinate-trainer')
+    page.evaluate('Math.random = () => 0.55')
+    page.select_option('#stepSelect', '5')
+    page.click('#tabPlot')
+    assert page.inner_text('#plotTargetPrompt').endswith('(0; 0)')
+    page.click('#tabIdentify')
+    page.fill('#inputIdentifyX', '0.5')
+    page.fill('#inputIdentifyY', '0')
+    page.click('#btnCheckIdentify')
+    assert page.inner_text('#statCompleted').endswith('0')
+    page.fill('#inputIdentifyX', '0')
+    page.keyboard.press('Enter')
+    page.click('#btnCheckIdentify')
+    assert '1 / 1' in page.inner_text('#statScore')
+
     visit('spinner')
     page.fill('#namesInput', 'A,B,C')
     page.focus('#spinBtnWrap')
