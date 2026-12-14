@@ -110,3 +110,4 @@ html[lang=kk] .sb-review::after{content:"Тексеріңіз"}
 }
 @media (prefers-reduced-motion:reduce){.sb-a:active:not(:disabled){transform:none}}
 @media print{.site-header,.tabbar,.site-footer{display:none}}
+.view-note.sb-key-warning{padding:10px 12px;border-left:4px solid #b45309;border-radius:8px;color:#78350f;background:#fff7df;font-weight:600}

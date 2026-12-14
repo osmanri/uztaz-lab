@@ -108,6 +108,8 @@ function drawWorks() {
 
 // ---------- meta ----------
 function fillMeta() {
+  // Never carry a teacher key into another assessment.
+  if (view !== "A") $('sbTabs').querySelector('[data-view="A"]').click();
   $('sbKind').value = work.kind; $('sbSubj').value = work.subject; $('sbGrade').value = work.grade;
   $('sbSection').value = work.section; $('sbMin').value = work.minutes || '';
   sectionLabel();
@@ -502,6 +504,7 @@ function preview() {
   if (!$('sbPreview')) return;
   $('sbPreview').innerHTML = html();
   $('sbPreview').classList.toggle('is-key', view === 'key');
+  $('sbViewNote').classList.toggle('sb-key-warning', view === 'key');
   $('sbViewNote').textContent = notes[view]();
   $('sbPreviewWrap').setAttribute('aria-label', view === 'key' ? T('Ответы учителю') : T('Лист ученика'));
 }
