@@ -1,3 +1,5 @@
+import {mountNearby} from './nearby.js?v=1';
+let localReader=null;
 import {pack,unpack} from './offline-folder.js?v=1';
 import {enabled,startGoogle,finishGoogle} from './files-google.js?v=1';
 import { createClient, unzipSync, strFromU8 } from './files-vendor.js?v=1';
@@ -211,7 +213,7 @@ function loginForm(register=false) {
   };
 }
 function valid(ctx) {
-  return (ctx && ctx===folderView) || current===ctx && savedSession()?.user?.id===ctx.uid;
+  return (ctx && (ctx===folderView || ctx===localReader)) || current===ctx && savedSession()?.user?.id===ctx.uid;
 }
 function enter(session) {
   const uid=session.user.id;
@@ -343,6 +345,7 @@ async function sync(ctx, uploads=[]) {
 }
 function draw(ctx) {
   if(!valid(ctx)) return;
+  $('Nearby').dispatchEvent(new Event('files-ready'));
   list.replaceChildren();
   const q=$('Search').value.toLowerCase().trim();
   for(const f of ctx.files.filter(f=>f.name.toLowerCase().includes(q))) {
@@ -457,6 +460,15 @@ window.addEventListener('storage',e=>{
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible' && current && !dialog.open) sync(current);
 });
+mountNearby({
+  host:$('Nearby'),
+  files:()=>current?[...current.local.values()]:[],
+  preview:rows=>{
+    const reader=localReader={local:new Map(rows.map(f=>[f.path,f]))};
+    return f=>show(reader,f);
+  },
+  lock:()=>{if(localReader){localReader=null;closeViewer();}}
+});
 const initial=savedSession();
 if(initial?.user?.id) enter(initial);
 else {
@@ -476,19 +488,19 @@ else {
 const ready=document.createElement('p');
 ready.id='tfReady';
 ready.setAttribute('role','status');
-root.before(ready);
+$('Nearby').after(ready);
 async function checkViewer(){
   try{
     if(!navigator.serviceWorker?.controller) throw Error();
     const page=await (await caches.open('ul-pages')).match('/my');
     if(!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
     const assets=await caches.open('ul-files');
-    const urls=[import.meta.url,'./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
-      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=23','../css/teacher-files.css?v=2'];
+    const urls=[import.meta.url,'./nearby.js?v=1','./local-link.js?v=1','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
+      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=23','../css/teacher-files.css?v=3'];
     const found=await Promise.all(urls.map(u=>assets.match(new URL(u,import.meta.url),{ignoreVary:true})));
     if(found.some(r=>!r?.ok)) throw Error();
     ready.className='tf-ready';
-    ready.textContent=T('✓ Просмотрщик готов без интернета. Нужны файлы с отметкой «Без интернета» или папка .ulab.','✓ Көру құралы офлайн дайын. «Офлайн» белгісі бар файлдар немесе .ulab папкасы қажет.');
+    ready.textContent=T('✓ Готово без интернета. Для передачи соедините устройства по Wi-Fi или через точку доступа телефона.','✓ Офлайн дайын. Құрылғыларды Wi-Fi желісіне немесе телефонның кіру нүктесіне қосыңыз.');
   } catch {
     ready.className='';
     ready.textContent=T('Для работы без сети оставьте страницу открытой с интернетом до отметки готовности. Если отметка не появилась, обновите страницу.','Офлайн дайындық белгісі шыққанша бетті интернетпен ашық қалдырыңыз. Белгі шықпаса, бетті жаңартыңыз.');

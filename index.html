@@ -59,7 +59,12 @@
 <link rel="stylesheet" href="/assets/css/shell.css?v=27">
 <link rel="stylesheet" href="/assets/css/an-buttons.css?v=8">
 <link rel="stylesheet" href="/assets/css/home.css?v=14">
-</head>
+<style>
+.near-home{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px auto}
+.near-home a{display:inline-flex;align-items:center;gap:9px;color:#1542a1;background:white;border:1px solid #bdcff3;border-radius:12px;padding:11px 16px;font-weight:600;text-decoration:none}
+.near-home a:hover{background:#eef5ff}
+html:lang(kk) .near-home [lang=ru],html:not(:lang(kk)) .near-home [lang=kk]{display:none}
+</style></head>
 <body>
 
 <!-- Липкая (Sticky) Шапка с мягким размытием фона -->
@@ -106,6 +111,9 @@
   <button type="submit">Найти</button>
  </form>
 
+ <nav class="near-home" data-noi18n aria-label="Wi-Fi">
+ <a href="/my#send"><i class="fa fa-mobile-screen-button" aria-hidden="true"></i><span lang="ru">Отправить с телефона</span><span lang="kk">Телефоннан жіберу</span></a>
+ <a href="/my#receive"><i class="fa fa-desktop" aria-hidden="true"></i><span lang="ru">Принять на ПК</span><span lang="kk">Компьютерде қабылдау</span></a></nav>
  <a class="td-continue" id="tdContinue" href="/lesson#memory" hidden>
   <span class="td-continue-ico" aria-hidden="true"><i class="fa fa-book-open"></i></span>
   <span class="td-continue-txt"><small>Незаконченный урок</small><b id="tdContinueTopic"></b><em id="tdContinueMeta"></em></span>

@@ -8,12 +8,15 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
     "@supabase/supabase-js": "2.120.0",
-    "fflate": "0.8.2"
+    "fflate": "0.8.2",
+    "jsqr": "1.4.0",
+    "qrcode": "1.5.4"
   },
   "devDependencies": {
     "esbuild": "0.25.12"
   },
   "scripts": {
-    "build:files": "esbuild scripts/files-vendor.js --bundle --minify --format=esm --outfile=assets/js/files-vendor.js && node scripts/build-offline.mjs"
+    "build:files": "esbuild scripts/files-vendor.js --bundle --minify --format=esm --outfile=assets/js/files-vendor.js && node scripts/build-offline.mjs",
+    "build:transfer": "esbuild scripts/transfer-vendor.js --bundle --minify --format=esm --outfile=assets/js/transfer-vendor.js && node scripts/build-offline.mjs"
   }
 }

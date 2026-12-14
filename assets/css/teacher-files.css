@@ -42,3 +42,25 @@
 #tfFolder input[type=file]{max-width:100%}
 #tfReady{padding:10px 12px;background:#fff7e6;color:#764615;border-radius:10px}
 #tfReady.tf-ready{background:#e8f8ee;color:#11623f}
+#tfNearby{scroll-margin-top:105px}
+.near-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.near-tabs button{flex:1 1 180px}
+.near-tabs button[aria-expanded=true]{color:white;background:#164eba}
+.near-panel:not(:empty){padding:15px;background:#f3f7ff;border:1px solid #cbdaf3;border-radius:14px;margin:14px auto;scroll-margin-block:110px}
+.near-panel form{clear:both}
+.near-panel .near-wide{flex-basis:100%}
+.near-panel button.near-close{float:right;background:white;margin:0 0 6px 10px}
+.near-panel:after{content:"";display:block;clear:both}
+.near-panel video,.near-panel canvas{display:block;width:100%!important;max-width:480px;height:auto!important;margin:10px auto;max-height:65vh;object-fit:contain}
+.near-stage{text-align:center;clear:both}
+.near-stage textarea{width:100%;min-height:70px;margin:8px 0;font-size:16px}
+.near-stage summary{padding:12px;cursor:pointer}
+.near-panel .near-status{font-weight:600;color:#1542a1}
+.near-panel button.near-file{display:block;width:100%;padding:12px;margin:8px auto}
+.near-panel button{margin:4px}
+.near-usb{margin-top:14px;padding:10px;background:#fff;border-radius:12px}
+.near-usb summary{cursor:pointer;font-weight:600;color:#174aad}
+.near-panel details.near-wide{flex-basis:100%;max-height:200px;overflow:auto}
+.near-panel details.near-wide summary{color:#164baa;font-weight:600;cursor:pointer}
+.near-panel input[type=file]{max-width:100%;min-width:0}
+.near-panel input::file-selector-button{border:none;background:#e7f0ff;color:#144aae;border-radius:7px;padding:6px;cursor:pointer}
