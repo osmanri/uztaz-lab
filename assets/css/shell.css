@@ -254,3 +254,23 @@ details>summary{min-height:32px}
 .off-strip.off-mini { left: auto; right: 12px; transform: none; width: auto; padding: 8px 12px; gap: 6px; align-items: center; cursor: pointer; border-radius: 99px; }
 .off-strip.off-mini span i, .off-strip.off-mini button { display: none; }
 .off-strip.off-mini > .ui-ico { width: 18px; height: 18px; flex-basis: 18px; margin: 0; }
+
+/* Use the school's pattern as a light margin behind workspace content. */
+body:not(.ul-today) {
+  background-image:linear-gradient(#f8faffb8,#f8faffb8),url(/images/bg-school.svg?v=4)!important;
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  dialog.profile[open], #tfDialog[open] { animation:ul-panel-in .22s cubic-bezier(.2,.78,.28,1) }
+  dialog.profile[open]::backdrop, #tfDialog[open]::backdrop { animation:ul-shade-in .18s ease-out }
+  #tfNearby .near-panel:not(:empty), #myView:not([hidden]) { animation:ul-panel-in .18s ease-out }
+  .site-header .nav-link i,.site-header .hdr-icon i,.tabbar a i,.tf-item .tf-type {
+    transition:transform .2s cubic-bezier(.2,.8,.36,1.35)
+  }
+  .site-header :is(.nav-link,.hdr-icon):is(:hover,:focus-visible) i,
+  .tabbar a:active i,.tf-item:focus-within .tf-type { transform:translateY(-2px) scale(1.1) }
+  @media (hover:hover) {
+    .tf-item:hover .tf-type { transform:rotate(-5deg) translateY(-2px) }
+  }
+  @keyframes ul-panel-in { from { opacity:0;transform:translateY(12px) } }
+  @keyframes ul-shade-in { from { opacity:0 } }
+}
