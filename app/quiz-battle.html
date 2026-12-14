@@ -172,7 +172,7 @@ button, input, select, textarea {
   font-weight: 600;
 }
 
-.header-actions {
+.quiz-header-actions {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1261,8 +1261,8 @@ button, input, select, textarea {
 }
 
   </style>
-<style id="ul-mobile-fix">@media(max-width:600px){.app-header{flex-wrap:wrap;gap:10px}.header-actions{flex-wrap:wrap;max-width:100%}.hero-title{font-size:clamp(1.6rem,8vw,2.4rem)!important;overflow-wrap:anywhere}}</style>
-<style id="ul-lang-dark">.header-actions button.lang-switch-top{color:#fff}</style>
+<style id="ul-mobile-fix">@media(max-width:600px){.app-header{flex-wrap:wrap;gap:10px}.quiz-header-actions{flex-wrap:wrap;max-width:100%}.hero-title{font-size:clamp(1.6rem,8vw,2.4rem)!important;overflow-wrap:anywhere}}</style>
+<style id="ul-lang-dark">.quiz-header-actions button.lang-switch-top{color:#fff}</style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
 </head>
@@ -1278,9 +1278,9 @@ button, input, select, textarea {
       </div>
     </div>
 
-    <div class="header-actions">
+    <div class="quiz-header-actions">
       <!-- Language Switcher -->
-      <div class="lang-switch">
+      <div class="lang-switch" data-site-languages data-noi18n>
         <button class="lang-btn active" data-lang="ru" onclick="app.setLang('ru')">RU</button>
         <button class="lang-btn" data-lang="kz" onclick="app.setLang('kz')">KZ</button>
         <button class="lang-btn" data-lang="en" onclick="app.setLang('en')">EN</button>
@@ -1300,6 +1300,7 @@ button, input, select, textarea {
   </header>
 
   <!-- ==================== VIEW 1: MAIN MENU ==================== -->
+  <p id="quizSaveWarning" role="alert" data-noi18n hidden style="padding:12px;margin:8px;background:#fff2ce;color:#673809;border-radius:10px"></p>
   <main id="view-menu" class="app-view active">
     <div class="menu-container">
       <div class="hero-section">
@@ -5836,8 +5837,17 @@ class QuizBattleApp {
         session: this.session
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      document.getElementById('quizSaveWarning').hidden = true;
+      return true;
     } catch (e) {
-      console.warn("Storage save error:", e);
+      const alert = document.getElementById('quizSaveWarning');
+      alert.hidden = false;
+      alert.textContent = {
+        ru:'Изменения только в этой вкладке. Не закрывайте её. Освободите место или экспортируйте викторину в JSON.',
+        kz:'Өзгерістер тек осы қойындыда. Оны жаппаңыз. Орын босатыңыз немесе викторинаны JSON түрінде сақтаңыз.',
+        en:'Changes are only in this tab. Keep it open and free up space or export the quiz as JSON.'
+      }[this.currentLang];
+      return false;
     }
   }
 
@@ -5849,6 +5859,10 @@ class QuizBattleApp {
   setLang(lang) {
     if (!['ru', 'kz', 'en'].includes(lang)) return;
     this.currentLang = lang;
+    document.documentElement.lang = lang === 'kz' ? 'kk' : lang;
+    if (lang !== 'en') {
+      try { localStorage.setItem('ul_lang', lang === 'kz' ? 'kk' : 'ru'); } catch {}
+    }
     this.saveStorage();
     this.renderAllViews();
   }
@@ -7008,8 +7022,8 @@ class QuizBattleApp {
     } else {
       this.customQuizzes.push(this.editorQuiz);
     }
-    this.saveStorage();
-    this.showToast("Викторина сохранена!", "success");
+    if (!this.saveStorage()) return;
+    this.showToast({ru:'Викторина сохранена!',kz:'Викторина сақталды!',en:'Quiz saved!'}[this.currentLang], "success");
     audio.playSuccess();
   }
 
@@ -7041,8 +7055,7 @@ class QuizBattleApp {
         }
         parsed.id = 'imported_' + Date.now();
         this.customQuizzes.push(parsed);
-        this.saveStorage();
-        this.showToast(this.t('importSuccess'), 'success');
+        if (this.saveStorage()) this.showToast(this.t('importSuccess'), 'success');
         this.renderMenuDecks();
       } catch (err) {
         alert(this.t('importError') + " " + err.message);
@@ -7126,16 +7139,18 @@ if (typeof window !== "undefined") window.app = app;
 
 // Keyboard Shortcuts: 1..8 for Buzzer or Options selection
 document.addEventListener('keydown', (e) => {
-  if (!app.session || app.session.isAnswerLocked) return;
+  if (!app.session || !document.querySelector('#view-game.active') ||
+      e.defaultPrevented || e.repeat || e.isComposing || e.ctrlKey || e.metaKey || e.altKey ||
+      e.target.closest?.('input, textarea, select, [contenteditable], dialog') || document.querySelector('dialog[open]')) return;
 
-  // Space for Skip or Next
-  if (e.code === 'Space' && !document.activeElement.matches('input, textarea')) {
+  // While feedback is open answers are locked, but the teacher can continue.
+  if (e.code === 'Space' && document.querySelector('#arena-feedback-overlay.show')) {
+    if (e.target.closest?.('a, button')) return;
     e.preventDefault();
-    const fbOverlay = document.getElementById('arena-feedback-overlay');
-    if (fbOverlay && fbOverlay.classList.contains('show')) {
-      app.advanceToNextQuestion();
-    }
+    app.advanceToNextQuestion();
+    return;
   }
+  if (app.session.isAnswerLocked) return;
 
   // Key 1..8 for Buzzer Strike or Multiple Choice Options
   const keyNum = parseInt(e.key);
@@ -7156,6 +7171,8 @@ document.addEventListener('keydown', (e) => {
   // Auto-init on page load
   window.addEventListener('DOMContentLoaded', () => {
     if (window.app) {
+      if (window.UL_I18N?.lang === 'kk') window.app.currentLang = 'kz';
+      else if (new URLSearchParams(location.search).get('lang') === 'ru') window.app.currentLang = 'ru';
       window.app.renderAllViews();
     }
   });

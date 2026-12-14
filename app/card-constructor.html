@@ -749,6 +749,7 @@
   </div>
 
   <main class="container py-4">
+    <p id="cardSaveWarning" hidden role="alert" data-noi18n style="padding:12px;background:#fff2ce;color:#673809;border-radius:10px"></p>
 
     <!-- ============================================================== -->
     <!-- РЕЖИМ 1: РЕДАКТОР НАБОРА (EDITOR)                              -->
@@ -1170,10 +1171,18 @@
     function saveDeckToStorage() {
       try {
         localStorage.setItem('ustazlab_card_set_v1', JSON.stringify(deckData));
+        document.getElementById('cardSaveWarning').hidden = true;
       } catch (e) {
-        console.warn("Storage quota exceeded", e);
+        const warning = document.getElementById('cardSaveWarning');
+        warning.hidden = false;
+        warning.textContent = document.documentElement.lang === 'kk'
+          ? 'Өзгерістер тек осы қойындыда. Жаппас бұрын жинақты JSON түрінде сақтаңыз.'
+          : 'Изменения только в этой вкладке. Перед закрытием скачайте набор кнопкой «Экспорт JSON».';
+        updateDeckUi();
+        return false;
       }
       updateDeckUi();
+      return true;
     }
 
     function saveDeckMeta() {
@@ -1373,6 +1382,7 @@
       ulConfirm("Вы уверены, что хотите очистить весь набор?").then(function (ok) {
  if (!ok) return;
         deckData.cards = [];
+        switchAppMode('editor');
         saveDeckToStorage();
         resetCardForm();
         renderDeckCardsList();
@@ -1458,7 +1468,9 @@
     function bindKeyboardShortcuts() {
       document.addEventListener('keydown', (e) => {
         if (appMode !== 'study') return;
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing ||
+            e.target.closest?.('input, textarea, select, [contenteditable], dialog') || document.querySelector('dialog[open]')) return;
+        if ((e.code === 'Space' || e.code === 'Enter') && (e.repeat || e.target.closest?.('button, a, [role="button"]'))) return;
 
         if (e.code === 'Space' || e.code === 'Enter') {
           e.preventDefault();
@@ -1663,18 +1675,30 @@
       reader.onload = (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (!parsed || !Array.isArray(parsed.cards)) {
-            alert("Ошибка формата: файл не содержит корректного массива карточек.");
-            return;
-          }
-
+          const ids = new Set();
+          if (!parsed || !Array.isArray(parsed.cards) || !parsed.cards.every(card => {
+            if (!card || typeof card.frontTitle !== 'string' || !card.frontTitle.trim() ||
+                typeof card.backContent !== 'string' || typeof card.id !== 'string' ||
+                !/^[a-z0-9_-]+$/i.test(card.id) || ids.has(card.id)) return false;
+            ids.add(card.id);
+            return true;
+          })) throw Error('Invalid deck');
+          if (deckData.cards.length && !confirm(document.documentElement.lang === 'kk'
+            ? 'Қазіргі жинақты файлдағы карточкалармен ауыстыру керек пе?'
+            : 'Заменить текущий набор карточками из файла?')) return;
           deckData = parsed;
-          saveDeckToStorage();
-          loadDeckFromStorage();
+          const saved = saveDeckToStorage();
+          document.getElementById('deckTitleInput').value = deckData.title || '';
+          document.getElementById('deckSubjectInput').value = deckData.subject || '';
+          document.getElementById('deckDescInput').value = deckData.desc || '';
+          resetCardForm();
+          switchAppMode('editor');
           renderDeckCardsList();
-          showToast(`✓ Набор успешно загружен (${deckData.cards.length} карточек)`);
+          if (saved) showToast(`✓ Набор успешно загружен (${deckData.cards.length} карточек)`);
         } catch (err) {
-          alert("Не удалось прочитать файл JSON: поврежденная структура данных.");
+          alert(document.documentElement.lang === 'kk'
+            ? 'Файлды оқу мүмкін болмады. Экспортталған JSON жинағын таңдаңыз.'
+            : 'Не удалось прочитать набор. Выберите JSON, полученный при экспорте карточек.');
         }
       };
       reader.readAsText(file);
