@@ -57,7 +57,7 @@
 <style>html:lang(kk) .lesson-ru,html:not(:lang(kk)) .lesson-kk{display:none!important}</style>
 <link rel="stylesheet" href="/assets/css/shell.css?v=28">
 <link rel="stylesheet" href="/assets/css/an-buttons.css?v=8">
-<link rel="stylesheet" href="/assets/css/home.css?v=16">
+<link rel="stylesheet" href="/assets/css/home.css?v=17">
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
 </head>
@@ -167,18 +167,10 @@
   <button type="submit">Найти</button>
  </form>
 
- <section class="lf-home" data-noi18n>
- <div><strong><span lang="ru">Урок без интернета</span><span lang="kk">Интернетсіз сабақ</span></strong>
- <a href="/my#guide"><i class="fa fa-question-circle"></i> <span lang="ru">Как это работает?</span><span lang="kk">Қалай жұмыс істейді?</span></a></div>
- <nav class="near-home" data-noi18n aria-label="Wi-Fi">
- <a href="/my#send"><i class="fa fa-mobile-alt" aria-hidden="true"></i><span lang="ru">Отправить с телефона</span><span lang="kk">Телефоннан жіберу</span></a>
- <a href="/my#receive"><i class="fa fa-desktop" aria-hidden="true"></i><span lang="ru">Принять на ПК</span><span lang="kk">Компьютерде қабылдау</span></a>
- <a href="/my#offline-login"><i class="fa fa-lock"></i><span lang="ru">Открыть папку</span><span lang="kk">Қалтаны ашу</span></a></nav>
- </section>
- <a class="td-continue" id="tdContinue" href="/lesson#memory" hidden>
-  <span class="td-continue-ico" aria-hidden="true"><i class="fa fa-book-open"></i></span>
-  <span class="td-continue-txt"><small>Незаконченный урок</small><b id="tdContinueTopic"></b><em id="tdContinueMeta"></em></span>
-  <span class="td-go">Продолжить урок</span>
+ <a class="td-continue" id="tdContinue" href="/lesson#bundle" hidden data-noi18n>
+  <span class="td-continue-ico" aria-hidden="true"><i class="fa fa-history"></i></span>
+  <span class="td-continue-txt"><b id="tdContinueTopic"></b><em id="tdContinueMeta"></em></span>
+  <span class="td-go"><span lang="ru">Продолжить урок</span><span lang="kk">Сабақты жалғастыру</span> →</span>
  </a>
  <div class="td-actions">
   <a class="td-act td-prep" href="/lesson#bundle">
@@ -209,7 +201,7 @@
    <b>Провести урок</b>
    <span>Экран для класса: таймер, выбор ученика, группы, игра</span>
   </a>
-  <a class="td-act td-check" href="/sor-analysis">
+  <button class="td-act td-check" type="button" aria-haspopup="dialog" aria-controls="tdChoose" data-noi18n>
    <svg class="lesson-art" data-noi18n aria-hidden="true" viewBox="0 0 112 96"><g transform="rotate(-9 53 46)">
 <rect x="20" y="11" width="65" height="80" rx="9" fill="#42238c"/>
 <rect x="20" y="8" width="65" height="80" rx="9" fill="#c9b8ff"/>
@@ -219,11 +211,24 @@
 <path d="M51 33h18M51 48h13M51 64h15" stroke="#c3acf8" stroke-width="4" stroke-linecap="round"/></g>
 <g class="art-part"><circle cx="83" cy="66" r="20" fill="#21cc94" stroke="#ecfff8" stroke-width="3.5"/>
 <path d="M74 66l6 6 12-14" stroke="white" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
-   <b>Проверить работы</b>
-   <span>Баллы СОР и СОЧ, анализ для педсовета и что повторить</span>
-  </a>
+   <b lang="ru">Проверить работы</b><b lang="kk">Жұмыстарды тексеру</b>
+   <span lang="ru">Ввести баллы СОР и СОЧ или проверить бланки по фото</span>
+   <span lang="kk">БЖБ мен ТЖБ балдарын енгізу немесе бланкілерді фотомен тексеру</span>
+  </button>
  </div>
- <p class="td-more"><a href="/lesson#scan"><i class="fa fa-camera" aria-hidden="true"></i> Сфотографировать бланки ответов</a><a href="/sor-builder"><i class="fa fa-table" aria-hidden="true"></i> Составить СОР или СОЧ</a><a href="/constructor"><i class="fa fa-question-circle" aria-hidden="true"></i> Викторина по ссылке</a><a href="/ai"><i class="fa fa-magic" aria-hidden="true"></i> ИИ-помощник</a></p>
+ <dialog id="tdChoose" aria-labelledby="tdChooseTitle" data-noi18n>
+  <form method="dialog"><h2 id="tdChooseTitle"><span lang="ru">Что у вас есть?</span><span lang="kk">Сізде не бар?</span></h2>
+   <button type="submit"><span lang="ru">Закрыть</span><span lang="kk">Жабу</span> ×</button></form>
+  <a href="/sor-analysis"><i class="fa fa-table"></i><span lang="ru"><b>Готовые баллы или оценки</b>Ввести вручную или вставить из Excel и получить отчёт Word</span><span lang="kk"><b>Дайын балдар немесе бағалар</b>Қолмен енгізу немесе Excel-ден көшіріп, Word есебін алу</span></a>
+  <a href="/lesson#scan"><i class="fa fa-camera"></i><span lang="ru"><b>Бланки Ustaz Lab с ответами A–D</b>Проверить по фото или распечатать пустые бланки</span><span lang="kk"><b>Ustaz Lab A–D жауап парақтары</b>Фото арқылы тексеру немесе бос парақтарды басып шығару</span></a>
+  <a class="td-try" href="/sor-analysis?demo=1"><span lang="ru">Посмотреть пример отчёта</span><span lang="kk">Есеп үлгісін көру</span></a>
+ </dialog>
+ <nav class="td-files" data-noi18n>
+  <a href="/my#files"><i class="fa fa-folder-open"></i><span lang="ru">Мои файлы</span><span lang="kk">Файлдарым</span></a>
+  <a href="/my#transfer"><i class="fa fa-exchange-alt"></i><span lang="ru">Передать с телефона на ПК</span><span lang="kk">Телефоннан компьютерге жіберу</span></a>
+  <a href="/my#guide"><i class="fa fa-wifi"></i><span lang="ru">Как работать без интернета?</span><span lang="kk">Интернетсіз қалай жұмыс істеймін?</span></a>
+ </nav>
+ <p class="td-more"><a href="/sor-builder"><i class="fa fa-table" aria-hidden="true"></i> Составить СОР или СОЧ</a><a href="/constructor"><i class="fa fa-question-circle" aria-hidden="true"></i> Викторина по ссылке</a><a href="/ai"><i class="fa fa-magic" aria-hidden="true"></i> ИИ-помощник</a></p>
  <a class="td-continue td-sample" id="tdSample" href="/lesson?sample=bundle#bundle" hidden>
   <span class="td-continue-ico" aria-hidden="true"><i class="fa fa-book-open"></i></span>
   <span class="td-continue-txt"><small>Без регистрации</small><b>Готовый урок: сложение дробей, 5 класс</b><em>План, задания на трёх уровнях, лист и тест</em></span>
@@ -234,11 +239,6 @@
 </div></section>
 
 <section class="td-sec"><div class="container td-wrap">
- <div class="td-demo">
-  <div><b>Первый раз здесь?</b><span>Откройте анализ СОР на готовом примере класса. Ничего вводить не нужно.</span></div>
-  <a class="btn btn-primary" href="/sor-analysis?demo=1">Попробовать на примере</a>
- </div>
-
  <div class="td-lists">
   <div class="td-list" id="tdPinnedBox">
    <h2>Закреплённые</h2>
@@ -251,7 +251,8 @@
   </div>
  </div>
  <p class="td-all"><a class="btn btn-secondary" href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i> Все инструменты</a></p>
- <p class="td-note"><i class="fa fa-lock" aria-hidden="true"></i> Бесплатно и без регистрации. Уроки и материалы хранятся только в этом браузере.</p>
+ <p class="td-note" data-noi18n><i class="fa fa-lock" aria-hidden="true"></i> <span lang="ru">Уроки и материалы ИИ остаются в этом браузере. Загруженные в аккаунт файлы можно открыть и на других устройствах.</span><span lang="kk">Сабақтар мен ЖИ материалдары осы браузерде сақталады. Аккаунтқа жүктелген файлдарды басқа құрылғыларда да ашуға болады.</span></p>
+
 </div></section>
 </main><!-- /#mainContent -->
 
@@ -377,6 +378,6 @@
 <script src="/assets/js/animata.js?v=31" defer></script>
 <script src="/assets/js/shell.js?v=26" defer></script>
 <script src="/assets/js/an-buttons.js?v=3" defer></script>
-<script src="/assets/js/home.js?v=6" defer></script>
+<script src="/assets/js/home.js?v=7" defer></script>
 </body>
 </html>

@@ -197,6 +197,13 @@ export function planner(transfer) {
     if (r) $('recallOpen').onclick = () => show(r);
     drawHistory();
   }
+  function reopen(r) {
+    for (const k of ['grade', 'subject', 'topic']) $(k).value = r[k] || '';
+    write('context', context());
+    refresh();
+    go(panels[r.task]);
+    show(r);
+  }
   function drawHistory() {
     const history = load().filter((r) =>
       norm(title(r) + ' ' + r.date + ' ' + day(r.date) + ' ' + (r.parallel || '')).includes(norm(value('search'))),
@@ -216,12 +223,7 @@ export function planner(transfer) {
       const b = e.target.closest('button');
       if (!b) return;
       if (b.dataset.open) {
-        const r = history[b.dataset.open];
-        for (const k of ['grade', 'subject', 'topic']) $(k).value = r[k];
-        write('context', context());
-        refresh();
-        go(panels[r.task]);
-        show(r);
+        reopen(history[b.dataset.open]);
       } else if (b.dataset.delete) {
         const r = history[b.dataset.delete];
         window
@@ -477,6 +479,17 @@ export function planner(transfer) {
       show(r);
     };
   // /lesson?sample=bundle#bundle: the finished example opens at once (link from the home page)
+  // The identifier stays in the fragment. Never recreate the example when resuming.
+  if (!transfer && location.hash.startsWith('#resume=')) {
+    const record = load().find(r => encodeURIComponent(r.id) === location.hash.slice(8));
+    if (record?.parts && Object.hasOwn(panels,record.task)) {
+      history.replaceState(history.state,'',location.pathname + '#' + panels[record.task]);
+      reopen(record);
+    } else {
+      history.replaceState(history.state,'',location.pathname + '#memory');
+      notify(t('Урок не найден в этом браузере. Откройте историю.', 'Сабақ осы браузерде табылмады. Тарихты ашыңыз.'));
+    }
+  }
   const wanted = new URLSearchParams(location.search).get('sample');
   if (wanted === 'bundle' || wanted === 'week') setTimeout(() => $('sample-' + wanted).click(), 0);
   $('quick').onclick = () => create('bridge', true);

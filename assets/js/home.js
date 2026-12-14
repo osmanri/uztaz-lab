@@ -24,16 +24,36 @@
       : now.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
   } catch (e) {}
 
-  // Lesson in progress: the last plan, otherwise the class and topic typed on /lesson
-  var plans = read('ul_planner', []), ctx = read('ul_context', {});
-  var last = Array.isArray(plans) && plans[0] ? plans[0] : null;
-  var topic = (last && last.topic) || (ctx && ctx.topic) || '';
-  if (topic) {
-    var src = last || ctx;
-    $('tdContinueTopic').textContent = topic;
-    $('tdContinueMeta').textContent = [src.subject, src.grade ? src.grade + ' ' + T('класс', 'сынып') : '', last && last.date ? niceDay(last.date) : ''].filter(Boolean).join(' · ');
-    $('tdContinue').hidden = false;
-  } else $('tdSample').hidden = false;
+  // Never expose the class, subject or notes on a shared home screen.
+  function continuation(){
+    const plans=read('ul_planner',[]);
+    const last=Array.isArray(plans)&&plans.find(p=>p&&p.id&&p.parts&&['bundle','week','bridge'].includes(p.task));
+    const draft=read('ul_context',{}).topic;
+    const link=$('tdContinue');
+    link.hidden=!last&&!draft;
+    $('tdSample').hidden=!link.hidden;
+    if(link.hidden)return;
+    const types={
+      bundle:T('Последний комплект урока','Соңғы сабақ жинағы'),
+      week:T('Последний план на неделю','Соңғы апталық жоспар'),
+      bridge:T('Последняя заметка об уроке','Сабақ туралы соңғы жазба')
+    };
+    $('tdContinueTopic').textContent=last?types[last.task]:T('Продолжить подготовку','Дайындықты жалғастыру');
+    $('tdContinueMeta').textContent=[T('На этом устройстве','Осы құрылғыда'),last&&last.date?niceDay(last.date):''].filter(Boolean).join(' · ');
+    link.href=last?'/lesson#resume='+encodeURIComponent(last.id):'/lesson#bundle';
+  }
+  continuation();
+  const choose=$('tdChoose');
+  document.querySelector('.td-check').addEventListener('click',()=>choose.showModal());
+  choose.addEventListener('click',e=>{
+    if(e.target.closest('a'))choose.close();
+    if(e.target===choose){
+      const r=choose.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)choose.close();
+    }
+  });
+  window.addEventListener('pageshow',continuation);
+  window.addEventListener('storage',e=>{if(!e.key||['ul_planner','ul_context'].includes(e.key))continuation();});
 
   // Tools: pinned (stars from the catalog, first 3) and recently opened
   var POPULAR = [

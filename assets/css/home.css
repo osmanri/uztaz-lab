@@ -178,17 +178,38 @@ html:lang(kk) .near-home [lang=ru],html:not(:lang(kk)) .near-home [lang=kk]{disp
 }
 @media print { #brandStart,.day-art {display:none!important} }
 
-/* Shortcuts for two-device lessons */
-.lf-home {width:fit-content;max-width:100%;margin:16px auto 24px;padding:12px 15px;border:1px solid #d2e0f7;background:#ffffffeb;border-radius:19px;box-shadow:0 4px 16px #15326909}
-.lf-home>div {display:flex;align-items:center;justify-content:space-between;gap:8px;color:#152f59;text-align:left}
-.lf-home>div a {font-size:14px;color:#1d4db3;text-decoration:none}
-.lf-home>div a:hover {text-decoration:underline}
-.lf-home .near-home {margin:10px 0 0;gap:8px}
-.lf-home .near-home a {background:#eef5ff;border:none;border-radius:11px;box-shadow:none}
-html:lang(kk) .lf-home [lang=ru],html:not(:lang(kk)) .lf-home [lang=kk]{display:none}
+/* Keep the three lesson tasks first. */
+body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContinue) [lang=kk],html:lang(kk) body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContinue) [lang=ru]{display:none!important}
+html:lang(kk) body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContinue) [lang=kk]{display:block!important}
+.today .td-actions{margin-top:20px}
+.today button.td-check{border:none;text-align:left;cursor:pointer;font:inherit;white-space:normal;min-width:0}
+.td-files{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.td-files a{display:flex;flex:1 1 auto;justify-content:center;align-items:center;gap:10px;border-radius:15px;padding:13px 14px;background:#e6efff;color:#174dba;font-size:16px;line-height:1.24;font-weight:620;text-align:center;min-height:48px;text-decoration:none}
+.td-files a:nth-child(2){background:#e0f5f0;color:#065e51}
+.td-files a:last-child{background:#edf0f8;color:#344969}
+.td-files a:hover{box-shadow:inset 0 0 0 2px currentColor}
+.td-files a i{font-size:18px}
+.today .td-more{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}
+#tdChoose{margin:auto;color:#162f59;background:white;width:min(530px,94vw);max-height:90dvh;overflow:auto;text-align:left;box-shadow:0 20px 60px #101c432e;padding:clamp(16px,4vw,26px);border:none;border-radius:21px}
+#tdChoose::backdrop{background:#08193399}
+#tdChoose form{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#tdChoose h2{font-size:clamp(20px,4vw,26px);margin:0;line-height:1.16}
+#tdChoose button{border:0;background:#f0f4fa;color:#193c72;border-radius:11px;min-height:44px;cursor:pointer;padding:8px 10px;font:inherit;font-size:14px;white-space:nowrap}
+#tdChoose a{display:flex;align-items:center;gap:14px;margin-top:16px;border:1px solid #d4e1f2;padding:15px;border-radius:15px;text-decoration:none;font-weight:450;line-height:1.42;font-size:15px;color:#435877}
+#tdChoose i{flex:0 0 44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#d9f6ed;color:#06684c;font-size:20px}
+#tdChoose a:nth-of-type(2) i{background:#e7e3ff;color:#6439bc}
+#tdChoose b{display:block;color:#162b4d;font-size:17px;margin-bottom:4px}
+#tdChoose .td-try{justify-content:center;padding:10px;font-weight:600;color:#184eae;background:#f2f6ff}
+#tdChoose a:hover{border-color:#295cc2}
+#tdChoose :focus-visible,.td-files a:focus-visible,button.td-check:focus-visible{outline:3px solid #de8500;outline-offset:3px}
+#tdContinue{margin-top:17px}
 @media(max-width:760px){
- .lf-home{padding:10px;margin:10px auto 16px;width:100%}
- .lf-home>div{font-size:14px;line-height:1.2}
- .lf-home>div a{font-size:13px;text-align:right}
- .lf-home .near-home a{flex:1;flex-direction:column;padding:8px 2px;font-size:13px;overflow-wrap:anywhere;min-width:0;line-height:1.2}
+ .today .td-actions{margin-top:14px}
+ .td-files{display:grid;grid-template-columns:1fr 1.45fr;gap:7px;margin-top:13px}
+ .td-files a{padding:10px 8px;font-size:14px;gap:7px;min-height:46px;border-radius:12px}
+ .td-files a:last-child{grid-column:1/-1;min-height:44px;background:white}
+ .today .td-more{grid-template-columns:1fr;gap:7px}
+ .today .td-more a{min-height:45px}
+ #tdContinue{gap:9px;padding:11px}
+ #tdContinue .td-continue-txt{flex-basis:calc(100% - 55px)}
 }
