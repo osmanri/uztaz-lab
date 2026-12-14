@@ -62,7 +62,7 @@ export function summarize(rows, maxima, byTask = maxima.length > 1) {
 
 // Keep empty spreadsheet cells, including a missing final score. Reject extra columns.
 export function clipboard(text, school, tasks, column) {
-  const lines = text.replace(/\r\n?/g, '\n').replace(/\n+$/, '').split('\n');
+  const lines = text.replace(/\r\n?/g, '\n').replace(/\n$/, '').split('\n');
   const separator = text.includes('\t') ? '\t' : /[;|]/;
   let rows = lines.map(line => line.split(separator).map(v => v.trim()));
   const first = rows[0];
@@ -83,7 +83,14 @@ export function clipboard(text, school, tasks, column) {
   }
   const width = school ? 4 : tasks + 1;
   return rows.map(r => {
-    if (r.every(v => !v)) return Array(width).fill('');
+    // A blank cell in one Excel column must not erase the other tasks or the name.
+    if (r.every(v => !v)) {
+      const start = !school && column === 0 && (r.length === tasks || r.length === 1) ? 1 : column;
+      if (r.length === width) return r;
+      const offset = !school && r.length === tasks ? 1 : start;
+      if (offset + r.length > width) throw new Error('columns');
+      return Array(offset).concat(r);
+    }
     if (school && r.length === 3) return [r[0], r[1], '', r[2]];
     if (school && r.length === 4) return r;
     if (!school && r.length === width) {
@@ -97,7 +104,7 @@ export function clipboard(text, school, tasks, column) {
       if (tasks > 1 || column || !/\p{L}/u.test(r[0]) || score(r[0], 200).absent) return [, ...r];
     }
     if (r.length === 1) {
-      const pos = !school && column === 0 && !/\p{L}/u.test(r[0]) ? 1 : column;
+      const pos = !school && column === 0 && (!/\p{L}/u.test(r[0]) || score(r[0], 200).absent) ? 1 : column;
       const arr = [];
       arr[pos] = r[0];
       return arr;

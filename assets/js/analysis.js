@@ -1,4 +1,4 @@
-import { grid, tr } from './score-grid.js?v=8';
+import { grid, tr } from './score-grid.js?v=9';
 import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
 /* SOR/SOCh results analysis: all numbers are computed here, the AI only writes the text around them. */
 (function () {
@@ -44,8 +44,8 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
         r.push([tr('Задание №', 'Тапсырма №') + (i+1) + (s.goals[i] ? ' · '+esc(s.goals[i]) : '') + tr(' · средний результат', ' · орташа нәтиже'),
           dc(task.percent) + '% · ' + tr('нулевых работ — ', 'нөл бал алғандар — ') + task.zero]);
       });
-      const lowest = Math.min(...s.tasks.map(t => t.percent));
-      if (lowest < 100) r.push([tr('Для повторения', 'Қайталауға'), s.tasks.flatMap((task,i) => task.percent === lowest ? ['№'+(i+1)] : []).join(', ')]);
+      const review = weakTopics(s.tasks, s.goals);
+      if (review.length) r.push([tr('Для повторения', 'Қайталауға') + ' (&lt; ' + REVIEW_BELOW + '%)', review.map(t => '№' + t.number).join(', ')]);
     }
     return '<table class="an-table"><tbody>' + r.map(function (x) { return '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>'; }).join('') + '</tbody></table>';
   }
@@ -78,6 +78,11 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
     if (f) lines.push('- ' + f);
     const hard = $('anHard').value.trim();
     if (hard) lines.push('- ' + tr('Затруднения по наблюдению учителя: ', 'Мұғалім байқаған қиындықтар: ') + hard);
+    if (s.tasks.length && !weakTopics(s.tasks, s.goals).length) {
+      lines.push(tr('### Что делать дальше', '### Әрі қарай не істеу керек'),
+        '- ' + tr('Предложить классу применить изученное в новой задаче.', 'Сыныпқа үйренгенін жаңа тапсырмада қолдануды ұсыну.'));
+      return lines.join('\n');
+    }
     lines.push(tr('### Что делать дальше', '### Әрі қарай не істеу керек'),
       '- ' + (s.tasks.length ? tr('Провести работу над ошибками по заданиям из списка для повторения.', 'Қайталау тізіміндегі тапсырмалар бойынша қатемен жұмыс жүргізу.') : tr('Разобрать типичные ошибки по работам учащихся.', 'Оқушы жұмыстарындағы жиі қателерді талдау.')),
       '- ' + tr('Дать учащимся с низким уровнем задания базового уровня и проверить их через неделю.', 'Төмен деңгейдегі оқушыларға базалық тапсырма беріп, бір аптадан кейін тексеру.'),
@@ -186,7 +191,9 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
   $('anWord').addEventListener('click', function () {
     if (!stats) return;
     var title = tr('Анализ ', 'Талдау ') + kindLabel() + ' ' + $('anPeriod').value + ', ' + $('anSubj').value + ' ' + $('anGrade').value;
-    var file = window.ULDocx.download(title, $('anNums').querySelector('table').outerHTML + $('anText').innerHTML, title);
+    const report = $('anText').cloneNode(true);
+    report.querySelectorAll('.an-note').forEach(note => note.remove());
+    var file = window.ULDocx.download(title, $('anNums').querySelector('table').outerHTML + report.innerHTML, title);
     if (window.ULToast) window.ULToast(tr('Начато скачивание: ', 'Жүктеу басталды: ') + file);
   });
 

@@ -1,4 +1,4 @@
-import { clipboard, evaluate, settingsError, summarize } from './score-model.js?v=5';
+import { clipboard, evaluate, settingsError, summarize } from './score-model.js?v=6';
 
 const $ = id => document.getElementById(id);
 const dc = v => String(v).replace('.', ',');
@@ -80,7 +80,7 @@ export function grid(prefix, onChange) {
       : isTasks()
         ? tr('Вставьте из Excel по столбцу на задание. Имя можно добавить слева.', 'Әр тапсырмаға Excel-ден бір баған қойыңыз. Сол жаққа аты-жөнін қосуға болады.')
         : tr('Вставьте столбец из Excel или вводите вручную. Имя необязательно. Enter переносит на следующую строку.', 'Excel бағанын қойыңыз немесе қолмен енгізіңіз. Аты-жөні міндетті емес. Enter келесі жолға өткізеді.');
-    const status = isMarks() ? tr('Н — отсутствует.', 'Ж — келмеді.') : tr('Н — отсутствует, 0 — нулевой балл.', 'Ж — келмеді, 0 — нөл бал.');
+    const status = isMarks() ? tr('Н — отсутствует.', 'Ж — келмеді.') : tr('Н — отсутствует. 0 учитывается. Пустая ячейка — балл не введён.', 'Ж — келмеді. 0 есепке алынады. Бос ұяшық — балл енгізілмеген.');
     find('.sg-hint').textContent = hint + ' ' + status;
     fields = school ? [tr('Класс','Сынып'), tr('Предмет','Пән'), nameLabel] : [nameLabel];
     for (let i = 1; i <= size(); i++) fields.push(isTasks() ? '№' + i : isMarks() ? gradeLabel : pointsLabel);
@@ -289,6 +289,7 @@ export function grid(prefix, onChange) {
     }
   });
   mode.addEventListener('change', () => {
+    find('.sg-import')?.remove();
     drafts[previousMode] = data();
     previousMode = mode.value;
     backup = null;
@@ -322,7 +323,7 @@ export function grid(prefix, onChange) {
   });
   el('Kind').addEventListener('change', check);
   el('Lang').addEventListener('change', () => el('Text').replaceChildren());
-  let imported;
+  let imported, fromBuilder = false;
   if (!school && location.hash==='#scan') {
     try {
       const scan=JSON.parse(sessionStorage.getItem('ul_toAnalysis'));
@@ -348,6 +349,7 @@ export function grid(prefix, onChange) {
       const w=JSON.parse(sessionStorage.getItem('ul_sorWork'));
       if (w && Array.isArray(w.maxima) && w.maxima.length>=1 && w.maxima.length<=taskMax.length &&
           w.maxima.every(n=>Number.isInteger(n) && n>0 && n<=200) && w.maxima.reduce((sum, n) => sum + n, 0) <= 200) {
+        fromBuilder = true;
         count=w.maxima.length;
         w.maxima.forEach((m,i)=>{taskMax[i]=m;});
         (w.goals||[]).forEach((g,i)=>{ if(i<goals.length) goals[i]=String(g||'').slice(0,80); });
@@ -357,6 +359,11 @@ export function grid(prefix, onChange) {
         el('Period').value=String(w.period||'').slice(0,80);
         if (w.kind==='СОР' || w.kind==='СОЧ') el('Kind').value=w.kind;
         sessionStorage.removeItem('ul_sorWork');
+        const intro = document.createElement('p');
+        intro.className = 'sg-import';
+        intro.setAttribute('role','status');
+        intro.textContent = tr('Максимумы по заданиям уже заполнены. Введите баллы учеников ниже.', 'Әр тапсырманың ең жоғары балы енгізілді. Төменге оқушылардың балдарын енгізіңіз.');
+        root.prepend(intro);
       }
     } catch {}
   }
@@ -369,7 +376,7 @@ export function grid(prefix, onChange) {
     mode: mode.value, count, taskMax, goals, drafts, rows: data(),
     meta: meta.map(k => [k, el(k).tagName === 'SELECT' ? el(k).selectedIndex : el(k).value])
   }));
-  if (!imported && saved && Array.isArray(saved.rows) && saved.rows.length <= limit) {
+  if (!fromBuilder && !imported && saved && Array.isArray(saved.rows) && saved.rows.length <= limit) {
     for (const [k, v] of saved.meta) {
       if (!meta.includes(k)) continue;
       if (el(k).tagName === 'SELECT') el(k).selectedIndex = v;

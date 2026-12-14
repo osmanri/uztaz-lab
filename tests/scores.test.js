@@ -70,3 +70,12 @@ test('UL-16: distinguish a single task from a total score', () => {
   assert.deepEqual(summarize(rows, [20], true).tasks, [{max:20,percent:50,zero:1}]);
   assert.deepEqual(summarize(rows, [20], false).tasks, []);
 });
+
+test('Excel blank rows only clear pasted scores, preserving names and adjacent tasks', () => {
+  const rows = clipboard('0\r\n\r\nЖ\r\n', false, 3, 2);
+  const updated = rows.map(row => Object.assign(['Алия','3','4','5'], row));
+  assert.deepEqual(updated, ['0','','Ж'].map(v => ['Алия','3',v,'5']));
+  assert.deepEqual(Object.assign(['Алия','4','5'],clipboard('\t',false,2,1)[0]), ['Алия','','']);
+  assert.equal(clipboard('Н\n0',false,3,0)[0][1],'Н');
+  assert.equal(clipboard('0\n\n',false,1,1).length,2);
+});
