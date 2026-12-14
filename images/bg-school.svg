@@ -1,63 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
-  <!-- Ұстаз Лаб background: school doodles in thin gray lines, drawn for this site. Tiles seamlessly. -->
-  <g fill="none" stroke="#d6d6d6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Ұстаз Лаб background: school doodles in thin pastel lines, each its own colour, drawn for this site. Tiles seamlessly. -->
+  <g fill="none" stroke="#c7d2fe" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
     <!-- pencil -->
-    <g transform="translate(28 30) rotate(-35)">
+    <g stroke="#a5c8fb" transform="translate(28 30) rotate(-35)">
       <rect x="0" y="0" width="46" height="10" rx="1.5"/>
       <path d="M46 0 58 5 46 10M38 0v10M6 0v10"/>
     </g>
     <!-- open book -->
-    <g transform="translate(150 22)">
+    <g stroke="#9ee6b8" transform="translate(150 22)">
       <path d="M0 6c10-6 22-6 30 0v32c-8-6-20-6-30 0zM30 6c8-6 20-6 30 0v32c-10-6-22-6-30 0z"/>
       <path d="M6 14h16M6 21h16M38 14h16M38 21h16"/>
     </g>
     <!-- atom -->
-    <g transform="translate(285 50)">
+    <g stroke="#fdc08f" transform="translate(285 50)">
       <ellipse rx="26" ry="10"/>
       <ellipse rx="26" ry="10" transform="rotate(60)"/>
       <ellipse rx="26" ry="10" transform="rotate(-60)"/>
-      <circle r="2.6" fill="#d6d6d6"/>
+      <circle r="2.6" fill="#fdc08f" stroke="none"/>
     </g>
     <!-- ruler -->
-    <g transform="translate(40 150) rotate(12)">
+    <g stroke="#cbbdfd" transform="translate(40 150) rotate(12)">
       <rect x="0" y="0" width="70" height="16" rx="2"/>
       <path d="M8 0v6M16 0v4M24 0v6M32 0v4M40 0v6M48 0v4M56 0v6M64 0v4"/>
     </g>
     <!-- triangle set square -->
-    <path d="M168 120v46h46z M176 140v18h18z"/>
+    <path stroke="#f7b4d6" d="M168 120v46h46z M176 140v18h18z"/>
     <!-- globe -->
-    <g transform="translate(300 170)">
+    <g stroke="#f9d773" transform="translate(300 170)">
       <circle r="20"/>
       <ellipse rx="9" ry="20"/>
       <path d="M-20 0h40M-17-10h34M-17 10h34"/>
     </g>
     <!-- light bulb -->
-    <g transform="translate(70 250)">
+    <g stroke="#8ee5d6" transform="translate(70 250)">
       <path d="M0 14a14 14 0 1 1 18 0c-3 3-4 5-4 9h-10c0-4-1-6-4-9z" transform="translate(-9 -14)"/>
       <path d="M-4 13h8M-3 17h6"/>
     </g>
     <!-- graduation cap -->
-    <g transform="translate(190 240)">
+    <g stroke="#a5c8fb" transform="translate(190 240)">
       <path d="M-28 0 0-12 28 0 0 12z M-16 5v12c8 6 24 6 32 0V5M28 0v14"/>
     </g>
     <!-- star -->
-    <path d="M300 268l4 9 10 1-7.5 6.5 2.5 9.5-9-5-9 5 2.5-9.5-7.5-6.5 10-1z"/>
+    <path stroke="#fdc08f" d="M300 268l4 9 10 1-7.5 6.5 2.5 9.5-9-5-9 5 2.5-9.5-7.5-6.5 10-1z"/>
     <!-- flask -->
-    <path d="M112 318v-14h12v14l14 26h-40z M106 334h36"/>
+    <path stroke="#9ee6b8" d="M112 318v-14h12v14l14 26h-40z M106 334h36"/>
     <!-- abacus -->
-    <g transform="translate(232 320)">
+    <g stroke="#cbbdfd" transform="translate(232 320)">
       <rect x="0" y="0" width="46" height="30" rx="2"/>
       <path d="M0 10h46M0 20h46"/>
       <circle cx="10" cy="10" r="3"/><circle cx="18" cy="10" r="3"/><circle cx="30" cy="20" r="3"/>
     </g>
   </g>
-  <g fill="#d0d0d0" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-style="italic">
-    <text x="108" y="84">π</text>
-    <text x="236" y="116">x²</text>
-    <text x="118" y="200">√9</text>
-    <text x="14" y="338">a+b</text>
-    <text x="248" y="222" font-size="18">H₂O</text>
-    <text x="150" y="300" font-style="normal" font-size="20">Әә</text>
-    <text x="330" y="330" font-size="18">∑</text>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="22" font-style="italic">
+    <text fill="#93c5fd" x="108" y="84">π</text>
+    <text fill="#86d9a6" x="236" y="116">x²</text>
+    <text fill="#fbb47a" x="118" y="200">√9</text>
+    <text fill="#b9a6fb" x="14" y="338">a+b</text>
+    <text fill="#f49cc8" x="248" y="222" font-size="18">H₂O</text>
+    <text fill="#f3c94d" x="150" y="300" font-style="normal" font-size="20">Әә</text>
+    <text fill="#7dd8c8" x="330" y="330" font-size="18">∑</text>
   </g>
 </svg>

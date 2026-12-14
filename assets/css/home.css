@@ -8,8 +8,8 @@
 .td-search { position: relative; display: flex; gap: 8px; margin-bottom: 16px; }
 .td-search > i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #767676; }
 .td-search input { flex: 1; min-width: 0; min-height: 52px; padding: 10px 14px 10px 44px; border: 1.5px solid #d4d4d4; border-radius: 14px; background: #fff; font: inherit; font-size: 16px; }
-.td-search input:focus { outline: 3px solid rgba(38, 38, 38, .25); border-color: #262626; }
-.td-search button { min-height: 52px; padding: 0 20px; border: 0; border-radius: 14px; background: #262626; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.td-search input:focus { outline: 3px solid rgba(37,99,235, .25); border-color: #2563eb; }
+.td-search button { min-height: 52px; padding: 0 20px; border: 0; border-radius: 14px; background: #2563eb; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 
 .td-continue { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; padding: 14px 16px; border-radius: 16px; background: #fff; border: 1px solid #e5e5e5; color: inherit; text-decoration: none; box-shadow: 0 4px 14px rgba(0, 0, 0, .05); }
 .td-continue[hidden] { display: none; }
@@ -41,7 +41,7 @@
 .td-list[hidden] { display: none; }
 .td-tools { display: grid; gap: 8px; }
 .td-tool { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 12px; border-radius: 12px; background: #fff; border: 1px solid #e5e5e5; color: inherit; text-decoration: none; font-weight: 600; }
-.td-tool:hover { border-color: #262626; }
+.td-tool:hover { border-color: #2563eb; }
 .td-tool i { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 9px; background: #f4f4f5; color: #000; }
 .td-hint { margin: 0; color: #767676; font-size: 14px; }
 .td-all { margin: 22px 0 8px; text-align: center; }
@@ -58,7 +58,7 @@
   .td-lists { grid-template-columns: 1fr; }
   .td-demo .btn { width: 100%; }
 }
-.td-go { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; background: #262626; color: #fff; font-weight: 700; font-size: 15px; }
+.td-go { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; background: #2563eb; color: #fff; font-weight: 700; font-size: 15px; }
 .td-sample { border-color: #d4d4d4; }
 @media (max-width: 560px) {
   .td-continue { flex-wrap: wrap; }
@@ -76,9 +76,9 @@
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center/18px no-repeat, var(--td-arrow, #171717);
   transition: transform .2s ease-in-out; }
 .td-act:hover::after, .td-act:focus-visible::after { transform: translateX(4px); }
-.td-prep { background: #f4f4f5; color: #000; box-shadow: inset 0 0 0 1.5px #d4d4d4, 0 8px 22px rgba(0, 0, 0, .08); --td-arrow: #171717; }
+.td-prep { background: #f4f4f5; color: #000; box-shadow: inset 0 0 0 1.5px #d4d4d4, 0 8px 22px rgba(0, 0, 0, .08); --td-arrow: #1d4ed8; }
 .td-prep:hover { color: #000; }
-.td-prep .td-ico { background: #262626; color: #fff; }
+.td-prep .td-ico { background: #2563eb; color: #fff; }
 .td-prep::before { background: #fff; color: #000; box-shadow: inset 0 0 0 1.5px #d4d4d4; }
 .td-run { background: linear-gradient(150deg, #3f3f46, #18181b); color: #fff; --td-arrow: rgba(255, 255, 255, .2); }
 .td-run::before { background: rgba(255, 255, 255, .18); color: #fff; }
@@ -93,6 +93,30 @@
 }
 /* quick links under the steps: chips you can see are tappable */
 .td-more { gap: 8px; }
-.td-more a { padding: 0 34px 0 12px; border-radius: 12px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") right 10px center/16px no-repeat; box-shadow: inset 0 0 0 1px #d4d4d4; min-height: 44px; transition: box-shadow .15s, background-color .15s; }
-.td-more a:hover { background-color: #f4f4f5; box-shadow: inset 0 0 0 1.5px #171717; }
+.td-more a { padding: 0 34px 0 12px; border-radius: 12px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") right 10px center/16px no-repeat; box-shadow: inset 0 0 0 1px #d4d4d4; min-height: 44px; transition: box-shadow .15s, background-color .15s; }
+.td-more a:hover { background-color: #f4f4f5; box-shadow: inset 0 0 0 1.5px #1d4ed8; }
 @media (max-width: 560px) { .td-more a { flex: 1 1 100%; } }
+
+/* ===== Colourful home: each step its own bright colour, icons in friendly pastels ===== */
+.td-prep, .td-run, .td-check { color: #fff; box-shadow: 0 10px 24px -8px var(--td-shadow); --td-arrow: rgba(255, 255, 255, .25); }
+.td-prep:hover, .td-run:hover, .td-check:hover { color: #fff; }
+.td-prep { background: linear-gradient(135deg, #60a5fa, #2563eb); --td-shadow: rgba(37, 99, 235, .55); }
+.td-run { background: linear-gradient(135deg, #4ade80, #16a34a); --td-shadow: rgba(22, 163, 74, .5); }
+.td-check { background: linear-gradient(135deg, #c084fc, #7c3aed); --td-shadow: rgba(124, 58, 237, .5); }
+.td-prep .td-ico, .td-run .td-ico, .td-check .td-ico { background: rgba(255, 255, 255, .22); color: #fff; }
+.td-prep::before, .td-run::before, .td-check::before { background: #fff; box-shadow: none; }
+.td-prep::before { color: #2563eb; } .td-run::before { color: #16a34a; } .td-check::before { color: #7c3aed; }
+.td-continue-ico { background: #fef3c7; color: #b45309; }
+.td-more a i { width: 26px; height: 26px; display: inline-grid; place-items: center; border-radius: 8px; font-size: 13px; }
+.td-more a:nth-child(5n+1) i { background: #dbeafe; color: #1d4ed8; }
+.td-more a:nth-child(5n+2) i { background: #dcfce7; color: #15803d; }
+.td-more a:nth-child(5n+3) i { background: #ffedd5; color: #c2410c; }
+.td-more a:nth-child(5n+4) i { background: #ede9fe; color: #6d28d9; }
+.td-more a:nth-child(5n+5) i { background: #fce7f3; color: #be185d; }
+.td-more a:hover { box-shadow: inset 0 0 0 1.5px #2563eb; background-color: #eff6ff; }
+.td-tools > :nth-child(5n+1) i { background: #dbeafe; color: #1d4ed8; }
+.td-tools > :nth-child(5n+2) i { background: #dcfce7; color: #15803d; }
+.td-tools > :nth-child(5n+3) i { background: #ffedd5; color: #c2410c; }
+.td-tools > :nth-child(5n+4) i { background: #ede9fe; color: #6d28d9; }
+.td-tools > :nth-child(5n+5) i { background: #fce7f3; color: #be185d; }
+.td-demo { background: #fef9c3; }

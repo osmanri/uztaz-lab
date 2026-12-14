@@ -1,5 +1,7 @@
 /* Buttons from Animata (animata.design, MIT License, (c) Animata), rewritten in plain CSS.
-   One button per purpose, colours and motion as in the originals:
+   One button per purpose, so each one shows what it does by its shape and motion; the colours are the
+   bright and friendly: blue for most actions, green to start a game, orange for Pro, violet to order,
+   pink for favourites, the AI gradient for AI, red only for delete:
    an-start  Get started button   go to the next place or step
    an-slide  Slide Arrow Button   secondary way to go somewhere
    an-status Status Button        save, check, create: shows progress and the result
@@ -15,8 +17,8 @@
 
 :root{
   --an-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
-  --an-arrow-orange:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ea580c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
-  --an-arrow-amber:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fef3c7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
+  --an-arrow-orange:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
+  --an-arrow-amber:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
   --an-spark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.13a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.13 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z'/%3E%3C/svg%3E");
 }
 
@@ -32,7 +34,7 @@
   transition:background-color .1s ease-in-out,color .1s ease-in-out,transform .15s ease-out,padding .2s ease-in-out,outline-color .5s,box-shadow .15s!important;
   animation:none;opacity:1;filter:none
 }
-.an:focus-visible{outline:3px solid #2161bc!important;outline-offset:3px!important}
+.an:focus-visible{outline:3px solid #2563eb!important;outline-offset:3px!important}
 .an:disabled,.an[aria-disabled=true]{cursor:not-allowed!important;opacity:.55!important}
 .an:not(.an-status):not(.an-ai):disabled{transform:none!important}
 /* buttons that bring their own arrow or text only: hide old icons and "→" marks */
@@ -42,34 +44,34 @@
 .an .ui-txt small,.an-start.an small,.an-slide.an small{display:none}
 .an .ui-lbl,.an>span{position:relative}
 
-/* ---- Get started button: amber-100 pill, orange text, arrow in a circle that swaps colours ---- */
-.an-start.an{background-color:#fef3c7!important;color:#ea580c!important;padding:6px 12px 6px 24px!important}
+/* ---- Get started button: light blue pill, blue text, arrow in a circle that swaps colours ---- */
+.an-start.an{background-color:#dbeafe!important;color:#1d4ed8!important;padding:6px 12px 6px 24px!important}
 .an-start.an::after{content:""!important;display:block!important;position:static!important;flex:none;width:24px!important;height:24px!important;border-radius:50%!important;margin:0!important;
-  background:var(--an-arrow-orange) -20px 50%/16px no-repeat,var(--an-arrow-amber) 4px 50%/16px no-repeat,#ea580c!important;
+  background:var(--an-arrow-orange) -20px 50%/16px no-repeat,var(--an-arrow-amber) 4px 50%/16px no-repeat,#2563eb!important;
   transform:none!important;opacity:1!important;transition:background-position .2s ease-in-out,background-color .1s ease-in-out!important}
-.an-start.an:hover:not(:disabled){background-color:#ea580c!important;color:#fef3c7!important}
-.an-start.an:hover:not(:disabled)::after{background:var(--an-arrow-orange) 4px 50%/16px no-repeat,var(--an-arrow-amber) 28px 50%/16px no-repeat,#fef3c7!important}
+.an-start.an:hover:not(:disabled){background-color:#2563eb!important;color:#fff!important}
+.an-start.an:hover:not(:disabled)::after{background:var(--an-arrow-orange) 4px 50%/16px no-repeat,var(--an-arrow-amber) 28px 50%/16px no-repeat,#fff!important}
 
 /* a label inside a card link follows the card's hover */
-a:hover>.an-start.an-look{background-color:#ea580c!important;color:#fef3c7!important}
-a:hover>.an-start.an-look::after{background:var(--an-arrow-orange) 4px 50%/16px no-repeat,var(--an-arrow-amber) 28px 50%/16px no-repeat,#fef3c7!important}
+a:hover>.an-start.an-look{background-color:#2563eb!important;color:#fff!important}
+a:hover>.an-start.an-look::after{background:var(--an-arrow-orange) 4px 50%/16px no-repeat,var(--an-arrow-amber) 28px 50%/16px no-repeat,#fff!important}
 .an-look{pointer-events:none}
 
-/* ---- Slide Arrow Button: card pill, a violet panel with the arrow grows under the label ---- */
-.an-slide.an{isolation:isolate;background-color:#fff!important;color:#0a0a0a!important;border:1px solid #e5e7eb!important;padding:4px 20px 4px 52px!important}
+/* ---- Slide Arrow Button: white pill, a blue panel with the arrow grows under the label ---- */
+.an-slide.an{isolation:isolate;background-color:#fff!important;color:#0a0a0a!important;border:1px solid #bfdbfe!important;padding:4px 20px 4px 52px!important}
 .an-slide.an::before{content:""!important;display:block!important;position:absolute!important;z-index:-1;top:4px!important;bottom:4px!important;left:4px!important;right:auto!important;width:40px!important;height:auto!important;
-  border-radius:9999px!important;background:var(--an-arrow) right 12px center/16px no-repeat,#6f3cff!important;transform:none!important;opacity:1!important;transition:width .2s ease-in-out!important}
+  border-radius:9999px!important;background:var(--an-arrow) right 12px center/16px no-repeat,#2563eb!important;transform:none!important;opacity:1!important;transition:width .2s ease-in-out!important}
 .an-slide.an::after{content:none!important}
 .an-slide.an:hover:not(:disabled){color:#fff!important;padding:4px 48px 4px 24px!important}
 .an-slide.an:hover:not(:disabled)::before{width:calc(100% - 8px)!important}
 
-/* ---- Status Button: teal pill; spinner while busy, white check when done ---- */
-.an-status.an{min-width:160px;background-color:#14b8a6!important;color:#fff!important;transition:background-color .3s!important}
-.an-status.an:hover:not(:disabled){background-color:#0d9488!important}
+/* ---- Status Button: blue pill; spinner while busy, white check when done ---- */
+.an-status.an{min-width:160px;background-color:#2563eb!important;color:#fff!important;transition:background-color .3s!important}
+.an-status.an:hover:not(:disabled){background-color:#1d4ed8!important}
 .an-status.an[data-state]>*{animation:an-drop .075s ease-out}
 .an-status.an[data-state=busy]::before{content:""!important;display:block;width:16px;height:16px;flex:none;border:2px dashed currentColor;border-radius:50%;animation:an-spin 1s linear infinite;margin:0;background:none;position:static}
 .an-status.an[data-state=done]::before{content:""!important;display:block;width:16px;height:16px;flex:none;border-radius:50%;margin:0;position:static;transform:none;border:0;animation:an-pop .3s cubic-bezier(.34,1.56,.64,1) .075s both;
-  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314b8a6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 12.5 3 3 5-6'/%3E%3C/svg%3E") center/16px no-repeat}
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 12.5 3 3 5-6'/%3E%3C/svg%3E") center/16px no-repeat}
 .an-status.an[data-state=fail]{background-color:#dc2626!important;color:#fff!important}
 .an-status.an[data-state] .ui-ico{display:none!important}
 @keyframes an-spin{to{transform:rotate(360deg)}}
@@ -95,7 +97,7 @@ a:hover>.an-start.an-look::after{background:var(--an-arrow-orange) 4px 50%/16px 
 @keyframes an-sparkle{0%,100%{opacity:.75;scale:.9}50%{opacity:1;scale:1}}
 
 /* ---- Algolia Blue / White: mono label, lifted with an inset ledge ---- */
-:is(.an-blue,.an-white).an{border-radius:6px!important;padding:6px 16px!important;font-family:var(--font-mono,'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace)!important;font-weight:500!important;line-height:1.2!important}
+:is(.an-blue,.an-white).an{border-radius:6px!important;padding:6px 16px!important;font-weight:600!important;line-height:1.2!important}
 .an-blue.an{color:#fff!important;background-image:linear-gradient(90deg,#0ea5e9,#2563eb)!important;
   box-shadow:rgba(45,35,66,.4) 0 2px 4px,rgba(45,35,66,.3) 0 7px 13px -3px,rgba(58,65,111,.5) 0 -3px 0 inset!important}
 .an-blue.an:hover:not(:disabled){transform:translateY(-2px);box-shadow:rgba(45,35,66,.4) 0 4px 8px,rgba(45,35,66,.3) 0 7px 13px -3px,#3c4fe0 0 -3px 0 inset!important}
@@ -115,25 +117,25 @@ a:hover>.an-start.an-look::after{background:var(--an-arrow-orange) 4px 50%/16px 
 .an-white.an.ui-file .ui-txt small{display:block;font-family:inherit;font-weight:400;font-size:12.5px;color:#475569}
 .an-white.an.ui-file .ui-doc{width:34px;height:38px}
 
-/* ---- Duolingo: sky with a darker ledge that disappears when pressed ---- */
+/* ---- Duolingo: green with a darker ledge that disappears when pressed ---- */
 .an-duo.an{isolation:isolate;overflow:visible!important;min-height:44px!important;padding:12px 16px!important;border-radius:8px!important;border-bottom:4px solid transparent!important;
-  background-color:#0284c7!important;color:#fff!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.05em!important;line-height:20px!important;transition:all .2s!important}
-.an-duo.an::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:-1;border-radius:8px;border-bottom:4px solid transparent;background:#0ea5e9!important;transform:none!important;opacity:1!important;width:auto!important;height:auto!important}
+  background-color:#16a34a!important;color:#fff!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.05em!important;line-height:20px!important;transition:all .2s!important}
+.an-duo.an::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:-1;border-radius:8px;border-bottom:4px solid transparent;background:#22c55e!important;transform:none!important;opacity:1!important;width:auto!important;height:auto!important}
 .an-duo.an::after{content:none!important}
 .an-duo.an:hover:not(:disabled){filter:brightness(1.1)}
 .an-duo.an:active:not(:disabled){border-bottom-width:0!important;border-top:4px solid transparent!important;background-color:transparent!important}
 
-/* ---- Shining Button: violet pill, arrow, a light band sweeps across on hover ---- */
-.an-shine.an{background-color:#5b21b6!important;color:#fff!important;outline:4px solid rgba(91,33,182,0)!important;outline-offset:4px!important;transition:outline-color .5s!important}
-.an-shine.an:hover:not(:disabled){outline-color:#5b21b6!important}
+/* ---- Shining Button: orange pill, arrow, a light band sweeps across on hover ---- */
+.an-shine.an{background-color:#f97316!important;background-image:linear-gradient(90deg,#fb923c,#ea580c)!important;color:#fff!important;outline:4px solid rgba(249,115,22,0)!important;outline-offset:4px!important;transition:outline-color .5s!important}
+.an-shine.an:hover:not(:disabled){outline-color:#f97316!important}
 .an-shine.an::after{content:""!important;display:block!important;position:static!important;flex:none;width:16px!important;height:16px!important;margin:0!important;border:0!important;background:var(--an-arrow) center/16px no-repeat!important;opacity:1!important;transform:none;transition:transform .7s ease-in-out!important}
 .an-shine.an:hover:not(:disabled)::after{transform:translateX(8px) scale(1.25)}
 .an-shine.an::before{content:""!important;display:block!important;position:absolute!important;top:0!important;bottom:auto!important;left:-64px!important;right:auto!important;width:48px!important;height:100%!important;
-  background:rgba(255,255,255,.1)!important;transform:rotate(30deg) scaleY(1.5)!important;opacity:1!important;border:0!important;transition:left .7s ease-in-out!important;pointer-events:none}
+  background:rgba(255,255,255,.25)!important;transform:rotate(30deg) scaleY(1.5)!important;opacity:1!important;border:0!important;transition:left .7s ease-in-out!important;pointer-events:none}
 .an-shine.an:hover:not(:disabled)::before{left:calc(100% + 16px)!important}
 
-/* ---- Work Button: deep purple pill, a light fill rises from below ---- */
-.an-work.an{isolation:isolate;background-color:#3b0764!important;color:#e9d5ff!important;transition:transform .15s ease-out!important}
+/* ---- Work Button: violet pill, a light fill rises from below ---- */
+.an-work.an{isolation:isolate;background-color:#7c3aed!important;color:#fff!important;transition:transform .15s ease-out!important}
 .an-work.an::before{content:""!important;display:block!important;position:absolute!important;z-index:-1;left:0!important;bottom:0!important;top:auto!important;right:auto!important;width:100%!important;height:192px!important;border-radius:9999px!important;
   background:rgba(255,255,255,.15)!important;transform:translateY(100%)!important;transform-origin:bottom;opacity:1!important;border:0!important;transition:transform .3s ease-out,background-color .15s!important}
 .an-work.an::after{content:none!important}
@@ -141,11 +143,11 @@ a:hover>.an-start.an-look::after{background:var(--an-arrow-orange) 4px 50%/16px 
 .an-work.an:active:not(:disabled){transform:scale(.95)}
 .an-work.an:active:not(:disabled)::before{transform:translateY(24px)!important;background:rgba(255,255,255,.25)!important}
 
-/* ---- Ripple Button: lime pill, a dark circle follows the pointer while it is over the button ---- */
-.an-ripple.an{isolation:isolate;background-color:#bef264!important;color:#022c22!important;transition:color .3s!important}
+/* ---- Ripple Button: light blue pill, a blue circle follows the pointer while it is over the button ---- */
+.an-ripple.an{isolation:isolate;background-color:#eff6ff!important;color:#0f172a!important;box-shadow:inset 0 0 0 1.5px #bfdbfe!important;transition:color .3s!important}
 .an-ripple.an:hover:not(:disabled){color:#fff!important}
 .an-ripple.an>*{position:relative;z-index:2}
-.an-ripple-dot{position:absolute!important;z-index:1!important;border-radius:50%;pointer-events:none;background:#000;opacity:0;transform:scale(0);transition:transform 50ms linear}
+.an-ripple-dot{position:absolute!important;z-index:1!important;border-radius:50%;pointer-events:none;background:#2563eb;opacity:0;transform:scale(0);transition:transform 50ms linear}
 .an-ripple-dot.in{animation:an-rin .25s ease-out forwards}
 .an-ripple-dot.out{animation:an-rout .25s ease-out forwards}
 @keyframes an-rin{from{transform:scale(0);opacity:1}to{transform:scale(1);opacity:1}}
@@ -154,9 +156,9 @@ a:hover>.an-start.an-look::after{background:var(--an-arrow-orange) 4px 50%/16px 
 .an-ripple.an.ok{background-color:#16a34a!important;color:#fff!important}
 .an-ripple.an.bad{background-color:#dc2626!important;color:#fff!important}
 
-/* ---- Animated Follow Button: green-600; once followed green-900, the label drops in ---- */
-.an-follow.an{min-width:160px;background-color:#16a34a!important;color:#fff!important}
-.an-follow.an.on,.an-follow.an[aria-pressed=true]{background-color:#14532d!important;color:#f0fdf4!important}
+/* ---- Animated Follow Button: white with a pink ring; once added solid pink, the label drops in ---- */
+.an-follow.an{min-width:160px;background-color:#fff!important;color:#be185d!important;box-shadow:inset 0 0 0 1.5px #f9a8d4!important}
+.an-follow.an.on,.an-follow.an[aria-pressed=true]{background-color:#ec4899!important;color:#fff!important;box-shadow:none!important}
 .an-follow.an .ui-lbl,.an-follow.an>span{animation:an-down .3s ease-out}
 .an-follow.an.on .ui-lbl,.an-follow.an.on>span,.an-follow.an[aria-pressed=true]>span{animation:an-down2 .3s ease-out}
 .an-follow.an .ui-ico{width:16px;height:16px;color:currentColor}
@@ -179,50 +181,5 @@ a:hover>.an-start.an-look::after{background:var(--an-arrow-orange) 4px 50%/16px 
   .an-ai-sky,.an-ripple-dot{display:none!important}
 }
 
-/* ===== One palette for all buttons: black for actions, white for tools, the AI gradient as the only colour.
-   Shapes and motion stay as in Animata; only the colours are taken from the site's gray theme. ===== */
-:root{
-  --an-ink:#171717;--an-ink-2:#404040;--an-soft:#f4f4f5;
-  --an-arrow-ink:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
-}
-/* Get started: light pill, black circle; on hover the colours swap */
-.an-start.an{background-color:var(--an-soft)!important;color:var(--an-ink)!important;box-shadow:inset 0 0 0 1px #e5e5e5!important}
-.an-start.an::after{background:var(--an-arrow-ink) -20px 50%/16px no-repeat,var(--an-arrow) 4px 50%/16px no-repeat,var(--an-ink)!important}
-.an-start.an:hover:not(:disabled),a:hover>.an-start.an-look{background-color:var(--an-ink)!important;color:#fff!important}
-.an-start.an:hover:not(:disabled)::after,a:hover>.an-start.an-look::after{background:var(--an-arrow-ink) 4px 50%/16px no-repeat,var(--an-arrow) 28px 50%/16px no-repeat,#fff!important}
-/* Slide Arrow: the panel is black */
-.an-slide.an{border-color:#e5e5e5!important}
-.an-slide.an::before{background:var(--an-arrow) right 12px center/16px no-repeat,var(--an-ink)!important}
-/* Status */
-.an-status.an{background-color:var(--an-ink)!important}
-.an-status.an:hover:not(:disabled){background-color:var(--an-ink-2)!important}
-.an-status.an[data-state=done]::before{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 12.5 3 3 5-6'/%3E%3C/svg%3E") center/16px no-repeat!important}
-/* Search: the Algolia ledge in black */
-.an-blue.an{background-image:linear-gradient(90deg,#3f3f46,var(--an-ink))!important;
-  box-shadow:rgba(0,0,0,.25) 0 2px 4px,rgba(0,0,0,.18) 0 7px 13px -3px,#000 0 -3px 0 inset!important}
-.an-blue.an:hover:not(:disabled){box-shadow:rgba(0,0,0,.25) 0 4px 8px,rgba(0,0,0,.18) 0 7px 13px -3px,#000 0 -3px 0 inset!important}
-.an-blue.an:focus{box-shadow:#000 0 0 0 1.5px inset,rgba(0,0,0,.25) 0 2px 4px,#000 0 -3px 0 inset!important}
-.an-blue.an:active:not(:disabled){box-shadow:#000 0 3px 7px inset!important}
-/* Tools: white with a neutral ledge */
-.an-white.an{color:var(--an-ink)!important;background-color:#fff!important;box-shadow:rgba(0,0,0,.12) 0 2px 4px,rgba(0,0,0,.1) 0 7px 13px -3px,#e4e4e7 0 -3px 0 inset!important}
-.an-white.an:hover:not(:disabled){box-shadow:rgba(0,0,0,.14) 0 4px 8px,rgba(0,0,0,.1) 0 7px 13px -3px,#e4e4e7 0 -3px 0 inset!important}
-.an-white.an:focus{box-shadow:#d4d4d8 0 0 0 1.5px inset,rgba(0,0,0,.12) 0 2px 4px,#e4e4e7 0 -3px 0 inset!important}
-.an-white.an:active:not(:disabled){box-shadow:#e4e4e7 0 3px 7px inset!important}
-.an-white.an .ui-ico{color:var(--an-ink)}
-.an-white.an.ui-file .ui-txt small{color:#52525b}
-/* Duolingo: black with a gray top layer */
-.an-duo.an{background-color:var(--an-ink)!important}
-.an-duo.an::before{background:#3f3f46!important}
-/* Shining, Work, Follow: black */
-.an-shine.an{background-color:var(--an-ink)!important;outline-color:rgba(23,23,23,0)!important}
-.an-shine.an:hover:not(:disabled){outline-color:var(--an-ink)!important}
-.an-work.an{background-color:var(--an-ink)!important;color:#fff!important}
-.an-follow.an{background-color:var(--an-ink)!important}
-.an-follow.an.on,.an-follow.an[aria-pressed=true]{background-color:#fff!important;color:var(--an-ink)!important;box-shadow:inset 0 0 0 1.5px var(--an-ink)!important}
-/* Answer choices: white, the black circle fills under the pointer */
-.an-ripple.an{background-color:#fff!important;color:var(--an-ink)!important;box-shadow:inset 0 0 0 1px #e5e5e5!important}
-.an-ripple.an:hover:not(:disabled){color:#fff!important}
-.an-ripple-dot{background:var(--an-ink)}
-.an:focus-visible{outline-color:var(--an-ink)!important}
 /* a squeezed button wraps its label instead of cutting it, and never gets wider than its row */
 .an.an{min-width:min-content!important}

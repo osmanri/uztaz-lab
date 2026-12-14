@@ -2,7 +2,7 @@
    Всё привязано к .lesson-top / #lesson / служебным блокам, чтобы не трогать шапку и подвал сайта. */
 :root {
   --ls-ink: #000;
-  --ls-green: #262626;
+  --ls-green: #2563eb;
   --ls-muted: #525252;
   --ls-line: #d4d4d4;
   --ls-paper: #ffffff;
@@ -428,12 +428,12 @@ th {
 #show,
 #board:fullscreen,
 #board.wide {
-  background: #262626;
+  background: #1e3a8a;
   color: var(--ls-chalk);
 }
 #lesson article.lesson-board {
   border: 14px solid #404040;
-  border-bottom-color: #262626;
+  border-bottom-color: #2563eb;
   border-radius: 6px;
   box-shadow:
     inset 0 0 40px rgba(0, 0, 0, 0.35),
@@ -674,12 +674,12 @@ body:has(dialog[open]) {
   color: #525252;
 }
 .lesson-tabs a:hover {
-  border-color: #262626;
+  border-color: #2563eb;
 }
 .lesson-tabs a[aria-current='page'],
 .lesson-tabs a[aria-current='page'] i {
-  background: #262626;
-  border-color: #262626;
+  background: #2563eb;
+  border-color: #2563eb;
   color: #fff;
 }
 .lesson-tabs a[aria-current='page'] i {
@@ -720,7 +720,7 @@ body:has(dialog[open]) {
   padding: 10px 44px 10px 14px;
   border: 1px solid #e5e5e5;
   border-radius: 12px;
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") right 14px center/18px no-repeat;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") right 14px center/18px no-repeat;
   font-family: inherit;
   font-weight: 600;
   color: #000;
@@ -728,7 +728,7 @@ body:has(dialog[open]) {
 }
 #lesson .entry button:first-child:hover {
   background-color: #f4f4f5;
-  border-color: #171717;
+  border-color: #2563eb;
   text-decoration: none;
 }
 #lesson .entry button:first-child small { font-weight: 400; color: #525252; }

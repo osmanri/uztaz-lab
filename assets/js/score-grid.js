@@ -1,4 +1,4 @@
-import { clipboard, evaluate, settingsError, summarize } from './score-model.js?v=4';
+import { clipboard, evaluate, settingsError, summarize } from './score-model.js?v=5';
 
 const $ = id => document.getElementById(id);
 const dc = v => String(v).replace('.', ',');

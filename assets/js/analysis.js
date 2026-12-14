@@ -1,5 +1,5 @@
-import { grid, tr } from './score-grid.js?v=7';
-import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=3';
+import { grid, tr } from './score-grid.js?v=8';
+import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
 /* SOR/SOCh results analysis: all numbers are computed here, the AI only writes the text around them. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };

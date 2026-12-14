@@ -5,7 +5,7 @@
 import {
   newWork, newTask, example, check, variantB, findExample, format, points, total, LEVELS,
   studentHtml, teacherHtml, parseVariantLines, parseWorkLines, uid,
-} from './sor-model.js?v=4';
+} from './sor-model.js?v=5';
 
 const $ = (id) => document.getElementById(id);
 const KK = document.documentElement.lang === 'kk';
