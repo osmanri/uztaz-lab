@@ -11,6 +11,22 @@ def check(page, lang):
     def visit(tool):
         page.goto(f'{BASE}app/{tool}.html?lang={lang}')
 
+    visit('fraction-simulator')
+    page.fill('#denominator', '4')
+    page.fill('#numerator', '0')
+    page.keyboard.press('Enter')
+    assert page.locator('#svgContainer path').count() == 4
+    assert not page.locator('#svgContainer [fill="#0d6efd"]').count()
+    page.fill('#numerator', '1.5')
+    page.keyboard.press('Enter')
+    assert page.inner_text('#fractionHint') and not page.locator('#svgContainer svg').count()
+    page.fill('#numerator', '7')
+    page.keyboard.press('Enter')
+    page.click('#modeToggle')
+    assert '1 3/4' in page.inner_text('#fractionResult')
+    assert page.locator('#svgContainer rect').count() == 8
+    assert page.locator('#svgContainer [fill="#0d6efd"]').count() == 7
+
     visit('spinner')
     page.fill('#namesInput', 'A,B,C')
     page.focus('#spinBtnWrap')
