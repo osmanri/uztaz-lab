@@ -1,7 +1,7 @@
-import {organizer,el} from './lesson-files.js?v=1';
-import {guide,receiveShare} from './lesson-guide.js?v=2';
-import {command,offerBoard,closeBoard} from './lesson-board.js?v=1';
-import {mountNearby} from './nearby.js?v=3';
+import {organizer,el} from './lesson-files.js?v=2';
+import {guide,receiveShare} from './lesson-guide.js?v=3';
+import {command,offerBoard,closeBoard} from './lesson-board.js?v=2';
+import {mountNearby} from './nearby.js?v=4';
 let localReader=null;
 import {pack,unpack} from './offline-folder.js?v=1';
 import {enabled,startGoogle,finishGoogle} from './files-google.js?v=1';
@@ -48,8 +48,8 @@ let folderView=null;
 function folderControls(ctx=null){
   const box=document.createElement('details');
   box.id='tfFolder';
-  box.open=!navigator.onLine && !ctx;
-  box.innerHTML=`<summary>${ctx?T('Подготовить папку для школьного ПК','Мектеп компьютеріне папка дайындау'):T('Открыть папку без интернета','Папканы интернетсіз ашу')}</summary>
+  box.open=false;
+  box.innerHTML=`<summary>${ctx?T('Подготовить папку для школьного ПК','Мектеп компьютеріне папка дайындау'):T('Открыть архив .ulab с флешки','Флешкадан .ulab мұрағатын ашу')}</summary>
     <p>${ctx?T('Скачайте копию выбранных документов с отдельным паролем. Перенесите файл .ulab на ПК по USB. На ПК заранее откройте сайт с интернетом и дождитесь готовности.','Таңдалған құжаттарды жеке құпиясөзбен сақтаңыз. .ulab файлын компьютерге USB арқылы көшіріңіз. Алдын ала компьютерде сайтты интернетпен ашып, дайын болғанша күтіңіз.'):T('Выберите файл .ulab с телефона или флешки. Пароль папки работает без входа в аккаунт.','Телефоннан немесе флешкадан .ulab файлын таңдаңыз. Папка құпиясөзімен аккаунтқа кірмей ашуға болады.')}</p>
     <form id="tfFolderForm">
     ${ctx?'<div id="tfChoices"></div>':'<input id="tfArchive" type="file" accept=".ulab" required aria-label=".ulab">'}
@@ -57,7 +57,8 @@ function folderControls(ctx=null){
     ${ctx?`<label>${T('Повторите пароль','Құпиясөзді қайталаңыз')}<input id="tfAgain" type="password" required autocomplete="new-password"></label>`:''}
     <button type="submit" class="tf-main">${ctx?T('Создать папку','Папка құру'):T('Открыть','Ашу')}</button></form>
     <p id="tfProgress" role="status"></p><div id="tfResult"></div>`;
-  if(!ctx && !navigator.onLine) root.prepend(box); else root.append(box);
+  const extras=document.getElementById('matExtras');
+  extras.replaceChildren(box);
   const form=$('FolderForm'), progress=$('Progress'), result=$('Result');
   let href;
   function clean(reset=true){
@@ -77,7 +78,7 @@ function folderControls(ctx=null){
   const observer=new MutationObserver(()=>{
     if(!box.isConnected){observer.disconnect();window.removeEventListener('pagehide',lock);clean();}
   });
-  observer.observe(root,{childList:true});
+  observer.observe(extras,{childList:true});
   box.ontoggle=()=>{if(!box.open) clean();};
   form.onsubmit=async e=>{
     e.preventDefault();
@@ -157,6 +158,9 @@ function googleButton(){
 
 function loginForm(register=false) {
   list.replaceChildren();
+  document.getElementById('matExtras').replaceChildren();
+  document.getElementById('matFiles').classList.remove('mat-account');
+  $('Title').textContent=register?T('Создать аккаунт','Тіркелу'):T('Вход в мои файлы','Файлдарыма кіру');
   message('');
   root.innerHTML=`
     <p>${T('Загрузите файлы с телефона и откройте их на компьютере. Для первого входа нужен интернет.','Телефоннан файлдарды жүктеп, компьютерден ашыңыз. Алғашқы кіруге интернет қажет.')}</p>
@@ -178,13 +182,7 @@ function loginForm(register=false) {
   }
   root.append(button(register?T('Уже есть аккаунт','Аккаунтым бар'):T('Создать аккаунт','Тіркелу'),()=>loginForm(!register)));
   googleButton();
-  if(!register) {
-    folderControls();
-    if(!navigator.onLine) {
-      $('Form').querySelector('button').disabled=true;
-      message(T('Для первого входа подключитесь к сети. Папка .ulab открывается без входа.', 'Алғашқы кіруге интернет керек. .ulab папкасын кірмей ашуға болады.'));
-    }
-  }
+  if(!register)folderControls();
   $('Form').onsubmit=async e=>{
     e.preventDefault();
     const form=e.currentTarget;
@@ -238,10 +236,12 @@ function enter(session) {
   if(!ctx.trusted && !sessionStorage.getItem('teacher-last-active'))sessionStorage.setItem('teacher-last-active',String(Date.now()));
   ctx.client=client;
   ctx.bucket=client.storage.from('teacher-files');
+  document.getElementById('matFiles').classList.add('mat-account');
+  $('Title').textContent=T('Мои файлы','Файлдарым');
   root.innerHTML=`<div class="tf-row"><strong id="tfUser"></strong></div>
-    <p>${ctx.trusted?T('Личное устройство · файлы сохраняются автоматически. Выход уберёт офлайн-копии.','Жеке құрылғы · файлдар автоматты сақталады. Шыққанда офлайн көшірмелер өшеді.'):T('Временный вход · файлы доступны с интернетом. На общем ПК подготовьте папку с паролем и выйдите из аккаунта.','Уақытша кіру · интернет керек. Ортақ компьютерде құпиясөзбен папка дайындап, аккаунттан шығыңыз.')}</p>
+    <p>${ctx.trusted?T('Личное устройство · файлы сохраняются автоматически. Выход уберёт офлайн-копии.','Жеке құрылғы · файлдар автоматты сақталады. Шыққанда офлайн көшірмелер өшеді.'):T('Общий ПК · выход через 15 минут бездействия. После урока удалите скачанные файлы.','Ортақ компьютер · 15 минут әрекетсіздіктен кейін автоматты шығу. Жүктелген файлдарды өшіріңіз.')}</p>
     <div class="tf-row" id="tfActions"><input type="file" multiple hidden id="tfPick" accept="${Object.keys(types).map(x=>'.'+x).join(',')}"></div>
-    <p>${T('PDF, Word, PowerPoint, Excel, TXT, JPG, PNG, WebP · до 20 МБ каждый. Не загружайте личные данные учеников.','PDF, Word, PowerPoint, Excel, TXT, JPG, PNG, WebP · әрқайсысы 20 МБ дейін. Оқушылардың жеке деректерін жүктемеңіз.')}</p>
+    <details class="mat-formats"><summary>${T('Форматы и ограничения','Пішімдер мен шектеулер')}</summary><p>${T('PDF, Word, PowerPoint, Excel, TXT, JPG, PNG, WebP · до 20 МБ каждый. Не загружайте личные данные учеников.','PDF, Word, PowerPoint, Excel, TXT, JPG, PNG, WebP · әрқайсысы 20 МБ дейін. Оқушылардың жеке деректерін жүктемеңіз.')}</p></details>
     <input type="search" id="tfSearch" placeholder="${T('Найти по имени файла','Атауы бойынша іздеу')}" aria-label="${T('Поиск файлов','Файл іздеу')}">`;
   $('User').textContent=session.user.app_metadata?.provider==='google'?session.user.email:session.user.email.split('@')[0];
   $('User').after(button(T('Выйти','Шығу'),()=>window.ULFilesExit()));
@@ -256,7 +256,6 @@ function enter(session) {
       enter(active);
     } catch { message(T('Браузер не разрешает сохранение.','Браузер сақтауға рұқсат бермейді.')); }
   }));
-  if(!ctx.trusted)root.append(el('p',T('Школьный ПК · автоматический выход через 15 минут бездействия. Удалите скачанные файлы после урока.','Мектеп компьютері · әрекетсіз 15 минуттан кейін автоматты шығу. Сабақтан соң жүктелген файлдарды өшіріңіз.')));
   folderControls(ctx);
   ctx.org=organizer(ctx,{draw,show,get:getFile,stored,valid,viewer:checkViewer,working:()=>working});
   $('Pick').onchange=()=>{
@@ -346,7 +345,7 @@ async function sync(ctx, uploads=[]) {
     if(failed.length) info.push(T('Не загружено. Проверьте формат, размер и место в облаке — ','Жүктелмеді. Пішім мен көлемін тексеріңіз — ')+failed.join(', '));
     if(!disk) info.push(T('Не всё сохранено. Проверьте место на устройстве и нажмите «Обновить».','Барлығы сақталмады. Құрылғы жадын тексеріп, жаңартыңыз.'));
     if(!ctx.files.length) info.push(T('Пока пусто. Загрузите первый файл.','Әзірше бос. Алғашқы файлды жүктеңіз.'));
-    else if(ctx.trusted) info.push(T('На устройстве · ','Құрылғыда · ')+ctx.local.size+' / '+ctx.files.length);
+
     if(ctx.trusted && !navigator.serviceWorker?.controller) info.push(T('Перед отключением сети дождитесь готовности сайта ниже.','Желіні ажыратпас бұрын төмендегі дайындықты күтіңіз.'));
     message(info.join(' '));
   } catch(e) {
@@ -368,7 +367,7 @@ function draw(ctx) {
   $('Nearby').dispatchEvent(new Event('files-ready'));
   list.replaceChildren();
   for(const f of ctx.org.render()) {
-    const local=ctx.local.has(f.path);
+    const local=!!f.size && ctx.local.get(f.path)?.blob?.size===f.size;
     const row=document.createElement('div');
     row.className='tf-item';
     const type=extension(f.name);
@@ -457,18 +456,24 @@ async function show(ctx,f) {
     }
   } catch { if(live()) $('Body').textContent=T('Нет копии на устройстве. Подключитесь к интернету и обновите список.','Құрылғыда көшірме жоқ. Интернетке қосылып, тізімді жаңартыңыз.'); }
 }
+function deviceMode(){
+  document.getElementById('matFiles').classList.toggle('mat-offline',!navigator.onLine);
+}
+deviceMode();
 window.addEventListener('online',()=>{
+  deviceMode();
   if(current) sync(current);
-  else if($('Form') && !folderView) {
+  else if($('Form')) {
     $('Form').querySelector('button').disabled=false;
     message('');
     enabled().then(on=>{const b=root.querySelector('.tf-google'); if(b) b.hidden=!on;});
   }
 });
 window.addEventListener('offline',()=>{
+  deviceMode();
   if(current) sync(current);
-  else if($('Folder')) {
-    $('Folder').open=true;
+  else if($('Form')) {
+    $('Form').querySelector('button').disabled=true;
     const b=root.querySelector('.tf-google');
     if(b) b.hidden=true;
   }
@@ -510,7 +515,7 @@ function followFileLink(){
     control.open=true;
     control.scrollIntoView({block:'center'});
   }
-  if(location.hash==='#tfPanel')root.scrollIntoView({block:'start'});
+  if(location.hash==='#tfPanel')$('Title').scrollIntoView({block:'start'});
 }
 window.addEventListener('hashchange',followFileLink);
 const initial=savedSession();
@@ -532,19 +537,19 @@ else {
 const ready=document.createElement('p');
 ready.id='tfReady';
 ready.setAttribute('role','status');
-$('Nearby').after(ready);
+document.getElementById('matState').append(ready);
 async function checkViewer(){
   try{
     if(!navigator.serviceWorker?.controller) throw Error();
     const page=await (await caches.open('ul-pages')).match('/my');
     if(!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
     const assets=await caches.open('ul-files');
-    const urls=[import.meta.url,'./lesson-guide.js?v=2','./lesson-board.js?v=1','./lesson-files.js?v=1','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=3','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
-      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=25','../css/teacher-files.css?v=5'];
+    const urls=[import.meta.url,'./lesson-guide.js?v=3','./lesson-board.js?v=2','./lesson-files.js?v=2','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=4','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
+      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=26','../css/teacher-files.css?v=6'];
     const found=await Promise.all(urls.map(u=>assets.match(new URL(u,import.meta.url),{ignoreVary:true})));
     if(found.some(r=>!r?.ok)) throw Error();
     ready.className='tf-ready';
-    ready.textContent=T('✓ Сайт готов к работе без интернета. Проверьте файлы отдельно. Для передачи соедините устройства по Wi-Fi или через точку доступа телефона.','✓ Сайт дайын. Файлдарды бөлек тексеріңіз. Құрылғыларды Wi-Fi желісіне немесе телефонның кіру нүктесіне қосыңыз.');
+    ready.textContent=T('✓ Сайт готов к работе без сети. Наличие файлов проверяется отдельно.','✓ Сайт желісіз жұмысқа дайын. Файлдарды бөлек тексеріңіз.');
   } catch {
     ready.className='';
     ready.textContent=T('Для работы без сети оставьте страницу открытой с интернетом до отметки готовности. Если отметка не появилась, обновите страницу.','Офлайн дайындық белгісі шыққанша бетті интернетпен ашық қалдырыңыз. Белгі шықпаса, бетті жаңартыңыз.');

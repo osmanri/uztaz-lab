@@ -68,7 +68,7 @@ export function mountNearby({host,files,preview,lock,remote}){
   const routes=['#send','#receive','#offline-login'];
   function closePanel(){
     reset();
-    if(!remote && routes.includes(location.hash))history.replaceState(history.state,'',location.pathname+location.search);
+    if(!remote && routes.includes(location.hash))history.replaceState(history.state,'',location.pathname+location.search+'#transfer');
   }
   function start(view,fromAddress=false){
     const selected=tabs.children[view];

@@ -1,4 +1,4 @@
-import {T,el,action} from './lesson-files.js?v=1';
+import {T,el,action} from './lesson-files.js?v=2';
 
 export function guide(host){
   const routes=[
@@ -37,18 +37,13 @@ export function guide(host){
       if(i+1<steps.length)return step(route,i+1);
       help.open=false;choices();
       const b=host.querySelectorAll('.near-tabs button')[target];
+      if(!b){location.hash='tfPanel';return;}
       if(b&&b.getAttribute('aria-expanded')!=='true')b.click();
       (b||document.getElementById('tfPanel')).scrollIntoView({block:'center'});
     },'tf-main');
     content.replaceChildren(el('i',null,'fa fa-'+icon+' lf-art'),el('strong',route[0]+' · '+(i+1)+' / '+steps.length),p,back,go);go.focus({preventScroll:true});
   }
   help.append(summary,content,sharing);host.before(help);choices();
-  try{
-    if((!location.hash||location.hash==='#teacherFiles')&&!localStorage.getItem('ul-file-guide')){
-      help.open=true;
-      localStorage.setItem('ul-file-guide','1');
-    }
-  }catch{}
   function followGuide(){
     if(location.hash==='#guide'){help.open=true;help.scrollIntoView({block:'center'});}
     else if(location.hash)help.open=false;
@@ -63,7 +58,7 @@ export function receiveShare(host){
   const token=location.hash.slice(10);
   history.replaceState(null,'',location.pathname);
   const box=el('div',null,'lf-guide');
-  host.before(box);
+  document.getElementById('matIncoming').append(box);
   box.textContent=T('Если документы не появились, выберите их через «Отправить с телефона».','Құжаттар шықпаса, «Телефоннан жіберу» арқылы таңдаңыз.');
   const port=new MessageChannel();
   port.port1.onmessage=({data})=>{
@@ -72,9 +67,11 @@ export function receiveShare(host){
     for(const file of data)transfer.items.add(file);
     const discard=action(T('Отменить','Болдырмау'),()=>box.remove());
     const send=action(T('Передать на ПК','Компьютерге жіберу'),()=>{
+      document.getElementById('matFiles').hidden=true;
+      document.getElementById('matTransfer').hidden=false;
       const b=host.querySelector('button');
       if(b.getAttribute('aria-expanded')!=='true')b.click();
-      host.querySelector('form input[type=file]').files=transfer.files;box.remove();
+      host.querySelector('form input[type=file]').files=transfer.files;box.remove();window.dispatchEvent(new HashChangeEvent('hashchange'));
     });
     const upload=action(T('Загрузить в аккаунт','Аккаунтқа жүктеу'),()=>{
       const pick=document.getElementById('tfPick');

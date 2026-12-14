@@ -161,7 +161,12 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working}){
     }
     if(!ctx.files.length){filters.replaceChildren();return rows;}
     if(!rows.length){ops.textContent=T('Здесь пока нет файлов. Выберите «Все» или измените поиск.','Файлдар жоқ. «Барлығы» бөлімін таңдаңыз немесе іздеуді өзгертіңіз.');return rows;}
-    const count=rows.filter(f=>!ctx.local.has(f.path)).length;
+    const count=rows.filter(f=>!f.size||ctx.local.get(f.path)?.blob?.size!==f.size).length;
+    const copies=el('div',null,'mat-copies');
+    copies.append(el('i',null,'fa fa-'+(count?'cloud':'download')),
+      el('strong',T('На этом устройстве','Осы құрылғыда')+' · '+(rows.length-count)+' / '+rows.length));
+    if(count)copies.append(el('span',T('Только в облаке','Тек бұлтта')+' · '+count));
+    ops.append(copies);
     const check=action(T('Проверить готовность','Дайындықты тексеру'),async()=>{
       const v=version;
       if(working()){status.textContent=T('Дождитесь обновления файлов.','Файлдардың жаңаруын күтіңіз.');return;}
@@ -197,7 +202,6 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working}){
     zip.prepend(el('i',null,'fa fa-file-archive'));
     zip.classList.add('lf-zip');
     ops.append(check,zip);
-    if(count)ops.append(el('small',T('Без локальной копии · ','Құрылғыда көшірмесі жоқ · ')+count));
     return rows;
   }
   search.oninput=()=>{status.replaceChildren();draw(ctx);};

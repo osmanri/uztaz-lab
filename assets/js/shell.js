@@ -594,7 +594,7 @@
     if (bar) return;
     bar = document.createElement('div');
     bar.id = 'ulOffline'; bar.className = 'off-strip'; bar.setAttribute('role', 'status');
-    bar.innerHTML = svg('wifiOff') + '<span><b>' + T('Нет интернета.', 'Интернет жоқ.') + '</b><i> ' + T('Работает всё, кроме ИИ-помощника и заявок.', 'ЖИ-көмекші мен өтінімдерден басқасының бәрі жұмыс істейді.') + '</i></span><button type="button" aria-label="' + T('Свернуть', 'Жию') + '">' + svg('close') + '</button>';
+    bar.innerHTML = svg('wifiOff') + '<span><b>' + T('Нет интернета.', 'Интернет жоқ.') + '</b><i> ' + T('Доступны сохранённые на этом устройстве файлы и страницы.', 'Осы құрылғыда сақталған файлдар мен беттер қолжетімді.') + '</i></span><button type="button" aria-label="' + T('Свернуть', 'Жию') + '">' + svg('close') + '</button>';
     // after a few seconds it folds into a small badge in the corner so it never covers buttons; a tap opens it again
     function fold(on) { bar.classList.toggle('off-mini', on); }
     bar.querySelector('button').onclick = function (e) { e.stopPropagation(); fold(true); };

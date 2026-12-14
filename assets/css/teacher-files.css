@@ -107,3 +107,59 @@
 #tfPanel>.lf-row{padding-top:4px}
 
 #tfPanel,#remote{scroll-margin-block:110px}
+
+/* Materials workspace. Keep each storage location distinct. */
+#teacherFiles[hidden],#matAI[hidden],#matFavorites[hidden]{display:none!important}
+#mainContent .materials{padding:clamp(18px,3vw,38px) 0 40px}
+.mat-heading,#matNav,.mat-links,.mat-copies{display:flex;align-items:center;gap:10px}
+.mat-heading,#matNav{max-width:920px;margin:0 auto 18px;justify-content:space-between}
+.mat-heading h1{margin:0;font-size:clamp(22px,4vw,35px);color:#14294b}
+.mat-heading a{color:#194eaf;font-weight:600;white-space:nowrap;font-size:14px}
+#matNav{background:#e7eefb;padding:5px;border-radius:17px;gap:4px;scroll-margin-top:98px}
+#matNav a,.mat-links a{display:flex;align-items:center;justify-content:center;flex:1;gap:8px;line-height:1.2;min-height:48px;padding:8px 6px;text-decoration:none;color:#314b76;text-align:center;font-weight:600;border-radius:12px}
+#matNav a[aria-current=page]{background:white;box-shadow:0 2px 6px #132c591a;color:#164fbf}
+#matNav a i{color:#1955be}
+#matNav a:nth-child(2) i{color:#087457}
+#matNav a:nth-child(3) i{color:#7341b2}
+#matNav a:last-child i{color:#a95b0e}
+#tfTitle{scroll-margin-top:105px}
+#teacherFiles h2{font-size:clamp(20px,3vw,25px);margin-bottom:10px}
+#matNav a:hover,.mat-links a:hover{background:white;box-shadow:inset 0 0 0 1px #91b1ef}
+.mat-links{margin-top:16px;flex-wrap:wrap}
+.mat-links a{background:#ebf3ff;color:#204fa1;font-size:15px}
+.mat-links a:last-child{background:#f3efff;color:#673aaa}
+.mat-links a:nth-child(2){background:#e7f7f2;color:#05634b}
+.mat-formats summary{padding:10px 0;color:#354e78;cursor:pointer;font-size:14px}
+.mat-copies{flex-basis:100%;color:#135b51;background:#edf8f4;border-radius:11px;padding:12px;flex-wrap:wrap;font-size:15px}
+.mat-copies span{margin-left:auto;color:#88430c;font-weight:600}
+#tfReady{margin:16px 0 0;font-size:14px}
+#tfPanel .lf-row button{padding:9px 12px}
+#matFavorites,#matAI{max-width:920px;margin:auto;text-align:left}
+#matFavorites{padding:0 0 54px}
+#matAI .section-header,#matFavorites .section-header{margin-bottom:18px}
+#matAI .section-header h2,#matFavorites .section-header h2{font-size:24px}
+#tfPanel .tf-row strong{overflow-wrap:anywhere}
+@media(max-width:650px){
+ #matNav{margin-bottom:12px;padding:4px;gap:1px}
+ #matNav a{font-size:13px;padding:7px 2px;flex-direction:column;gap:5px;min-width:0;overflow-wrap:anywhere}
+ #matNav i{font-size:17px}
+ #matNav a:nth-child(3),#matNav a:last-child{flex:1.18}
+ .mat-links{gap:7px}
+ .mat-links a{flex:1 1 42%;font-size:14px;padding:9px}
+ .mat-links a:last-child{flex-basis:100%}
+ #tfActions{gap:6px}
+ .tf #tfActions button{flex:1 1 auto;font-size:14px;padding:10px}
+ #tfPanel .lf-row{gap:6px}
+ #tfPanel .lf-row button{font-size:14px;padding:8px 10px}
+ #tfPanel .tf-check{align-items:flex-start;font-size:14px}
+ #tfPanel p{font-size:14px}
+ .mat-copies span{margin:0}
+ .mat-heading{margin-bottom:10px}
+}
+@media(max-width:374px){#matNav{display:grid;grid-template-columns:1fr 1fr}#matNav a{flex-direction:row;min-height:44px}.mat-heading a{font-size:13px}}
+#matOfflineNote,.mat-offline:not(.mat-account) #tfPanel,.mat-offline:not(.mat-account) #tfTitle{display:none}
+.mat-offline:not(.mat-account) #matOfflineNote{display:block}
+.mat-offline:not(.mat-account) .mat-links a:last-child{order:-1}
+html:lang(kk) #matNav a:nth-child(3){flex:.6}
+html:lang(kk) #matNav a:last-child{flex:1.25}
+@media(max-width:650px){#mainContent .materials{padding-top:23px}}
