@@ -74,7 +74,12 @@ for (const p of [...PAGES, ...TOOLS]) scanHtml(p);
 
 const FILES = [...files].sort(), REMOTE = [...remote].sort();
 const hash = createHash('sha256');
-for (const u of [...PAGES, ...TOOLS, ...FILES]) hash.update(u + '\0').update(readFileSync(fileOf(u))).update('\0');
+// Text files are hashed without CR, so a Windows checkout (CRLF) and the deployed copy (LF) give the same version.
+const bytesOf = u => {
+  const b = readFileSync(fileOf(u));
+  return /\.(html|css|m?js|svg|json|webmanifest)$/.test(u.split('?')[0]) ? b.toString('latin1').replace(/\r/g, '') : b;
+};
+for (const u of [...PAGES, ...TOOLS, ...FILES]) hash.update(u + '\0').update(bytesOf(u), 'latin1').update('\0');
 hash.update(REMOTE.join('\n'));
 const VERSION = hash.digest('hex').slice(0, 12);
 
