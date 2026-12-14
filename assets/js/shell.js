@@ -46,7 +46,7 @@
     ['/for-teachers/seminar-webinar', 'chalkboard-teacher', T('Обучение', 'Оқыту')],
     ['/order', 'paper-plane', T('Заказать материал', 'Материал тапсырыс беру')],
     ['/attestation', 'award', T('Аттестация', 'Аттестаттау')],
-    ['/for-teachers/help', 'question-circle', T('Помощь', 'Көмек')],
+    ['/help', 'question-circle', T('Помощь', 'Көмек')],
     ['/home/about', 'info-circle', T('О платформе', 'Платформа туралы')],
     ['/contacts', 'phone', T('Контакты', 'Байланыс')]
   ];

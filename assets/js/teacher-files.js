@@ -1,7 +1,7 @@
 import {organizer,el} from './lesson-files.js?v=1';
-import {guide,receiveShare} from './lesson-guide.js?v=1';
+import {guide,receiveShare} from './lesson-guide.js?v=2';
 import {command,offerBoard,closeBoard} from './lesson-board.js?v=1';
-import {mountNearby} from './nearby.js?v=2';
+import {mountNearby} from './nearby.js?v=3';
 let localReader=null;
 import {pack,unpack} from './offline-folder.js?v=1';
 import {enabled,startGoogle,finishGoogle} from './files-google.js?v=1';
@@ -504,11 +504,20 @@ mountNearby({host:target,remote:key=>{
   }
 },lock:()=>{}});
 setInterval(()=>current?.org?.rollover(),30000);
+control.id='remote';
+function followFileLink(){
+  if(location.hash==='#remote'){
+    control.open=true;
+    control.scrollIntoView({block:'center'});
+  }
+  if(location.hash==='#tfPanel')root.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',followFileLink);
 const initial=savedSession();
-if(initial?.user?.id) enter(initial);
+if(initial?.user?.id){enter(initial);followFileLink();}
 else {
   finishGoogle().then(result=>{
-    if(!result) return loginForm();
+    if(!result){loginForm();followFileLink();return;}
     const {session,trust}=result;
     (trust?localStorage:sessionStorage).setItem(sessionKey,JSON.stringify(session));
     enter(session);
@@ -530,8 +539,8 @@ async function checkViewer(){
     const page=await (await caches.open('ul-pages')).match('/my');
     if(!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
     const assets=await caches.open('ul-files');
-    const urls=[import.meta.url,'./lesson-guide.js?v=1','./lesson-board.js?v=1','./lesson-files.js?v=1','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=2','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
-      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=24','../css/teacher-files.css?v=4'];
+    const urls=[import.meta.url,'./lesson-guide.js?v=2','./lesson-board.js?v=1','./lesson-files.js?v=1','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=3','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
+      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=25','../css/teacher-files.css?v=5'];
     const found=await Promise.all(urls.map(u=>assets.match(new URL(u,import.meta.url),{ignoreVary:true})));
     if(found.some(r=>!r?.ok)) throw Error();
     ready.className='tf-ready';

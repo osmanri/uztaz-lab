@@ -105,3 +105,5 @@
 #tfNearby .near-tabs button:last-child[aria-expanded=false]{background:#f1edff;color:#5832a4}
 .tf .lf-edit button[aria-pressed=true]{background:#e1f7eb;color:#065d42}
 #tfPanel>.lf-row{padding-top:4px}
+
+#tfPanel,#remote{scroll-margin-block:110px}

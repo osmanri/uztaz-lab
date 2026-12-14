@@ -65,14 +65,25 @@ export function mountNearby({host,files,preview,lock,remote}){
   const status=node('p',null,'near-status');
   status.setAttribute('role','status');
   const say=text=>{status.textContent=text;};
-  function start(view){
+  const routes=['#send','#receive','#offline-login'];
+  function closePanel(){
+    reset();
+    if(!remote && routes.includes(location.hash))history.replaceState(history.state,'',location.pathname+location.search);
+  }
+  function start(view,fromAddress=false){
     const selected=tabs.children[view];
     const close=selected.getAttribute('aria-expanded')==='true';
+    if(close){
+      if(!fromAddress)closePanel();
+      return;
+    }
     reset();
-    if(close) return;
+    if(!remote && !fromAddress && location.hash!==routes[view]){
+      history.pushState(null,'',routes[view]);
+    }
     selected.setAttribute('aria-expanded','true');
     say('');
-    panel.append(btn(T('Закрыть ×','Жабу ×'),reset,'near-close'));
+    panel.append(btn(T('Закрыть ×','Жабу ×'),closePanel,'near-close'));
     if(remote){
       pair(view===0);
       panel.append(status);
@@ -95,9 +106,16 @@ export function mountNearby({host,files,preview,lock,remote}){
   });
   window.addEventListener('pagehide',reset);
   window.addEventListener('teacher-exit',reset);
-  if(!remote && (location.hash==='#send' || location.hash==='#receive'|| location.hash==='#offline-login')){
-    start(['#send','#receive','#offline-login'].indexOf(location.hash));
-    host.scrollIntoView();
+  if(!remote){
+    function followAddress(){
+      const view=routes.indexOf(location.hash);
+      if(view<0){reset();return;}
+      start(view,true);
+      host.scrollIntoView({block:'start'});
+    }
+    window.addEventListener('hashchange',followAddress);
+    window.addEventListener('pageshow',e=>{if(e.persisted)followAddress();});
+    if(routes.includes(location.hash))followAddress();
   }
   host.addEventListener('files-ready',()=>refresh());
   function credentials(form,create){
@@ -232,12 +250,12 @@ export function mountNearby({host,files,preview,lock,remote}){
       const access=preview(rows);
       for(const f of rows) panel.append(btn(f.name,()=>access(f),'tf-open near-file'));
       panel.append(hint((saved?T('Сохранено под паролем. ','Құпиясөзбен сақталды. '):'')+T('Папка закроется через 15 минут. Скачанные оригиналы удалите отдельно.','Папка 15 минуттан кейін жабылады. Жүктелген түпнұсқаларды бөлек өшіріңіз.')));
-      panel.append(btn(T('Закрыть папку','Папканы жабу'),reset,'tf-main'));
+      panel.append(btn(T('Закрыть папку','Папканы жабу'),closePanel,'tf-main'));
       if(saved) panel.append(btn(T('Удалить с этого ПК','Компьютерден өшіру'),async()=>{
         if(!confirm(T('Удалить эту офлайн-папку из данного браузера?','Осы браузерден папканы өшіресіз бе?'))) return;
-        try{await vault(who.id,'delete');reset();}catch{say(T('Не удалось удалить.','Өшіру мүмкін болмады.'));}
+        try{await vault(who.id,'delete');closePanel();}catch{say(T('Не удалось удалить.','Өшіру мүмкін болмады.'));}
       }));
-      readerTimer=setTimeout(reset,900000);
+      readerTimer=setTimeout(closePanel,900000);
     });
     panel.append(status);
   }

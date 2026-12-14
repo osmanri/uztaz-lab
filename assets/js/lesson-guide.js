@@ -49,7 +49,12 @@ export function guide(host){
       localStorage.setItem('ul-file-guide','1');
     }
   }catch{}
-  if(location.hash==='#guide'){help.open=true;help.scrollIntoView({block:'center'});}
+  function followGuide(){
+    if(location.hash==='#guide'){help.open=true;help.scrollIntoView({block:'center'});}
+    else if(location.hash)help.open=false;
+  }
+  window.addEventListener('hashchange',followGuide);
+  followGuide();
 }
 
 // Android Web Share Target. Nothing is uploaded until the teacher explicitly submits.
