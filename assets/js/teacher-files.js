@@ -1,6 +1,6 @@
-import {organizer,el} from './lesson-files.js?v=2';
-import {guide,receiveShare} from './lesson-guide.js?v=3';
-import {command,offerBoard,closeBoard} from './lesson-board.js?v=2';
+import {organizer,el,hasCopy} from './lesson-files.js?v=3';
+import {guide,receiveShare} from './lesson-guide.js?v=4';
+import {command,offerBoard,closeBoard} from './lesson-board.js?v=3';
 import {mountNearby} from './nearby.js?v=4';
 let localReader=null;
 import {pack,unpack} from './offline-folder.js?v=1';
@@ -267,7 +267,8 @@ function enter(session) {
 }
 
 async function getFile(ctx,f) {
-  if(ctx.local.has(f.path)) return ctx.local.get(f.path).blob;
+  if(ctx.local.has(f.path) && (!ctx.bucket || hasCopy(f,ctx.local))) return ctx.local.get(f.path).blob;
+  if(!navigator.onLine || !ctx.bucket) throw Error('offline');
   const {data,error}=await ctx.bucket.download(f.path);
   if(error || !valid(ctx) || (f.size && data.size!==f.size)) throw Error('download');
   return data;
@@ -322,7 +323,7 @@ async function sync(ctx, uploads=[]) {
       if(!valid(ctx)) return;
       if(ctx.local.has(f.path)){
         const cached=ctx.local.get(f.path);
-        if(cached.blob?.size===f.size){
+        if(hasCopy(f,ctx.local)){
           if(!cached.id)await stored('readwrite',s=>s.put({...cached,id:f.id}));
           continue;
         }
@@ -355,6 +356,10 @@ async function sync(ctx, uploads=[]) {
   } finally {
     if(valid(ctx)) {
       working=false;
+      if(ctx.retryOnline){
+        ctx.retryOnline=false;
+        if(navigator.onLine)return sync(ctx);
+      }
       choices(ctx);
       $('Actions').querySelectorAll('button').forEach(b=>b.disabled=false);
       $('Actions').querySelector('button').disabled=!navigator.onLine;
@@ -367,7 +372,7 @@ function draw(ctx) {
   $('Nearby').dispatchEvent(new Event('files-ready'));
   list.replaceChildren();
   for(const f of ctx.org.render()) {
-    const local=!!f.size && ctx.local.get(f.path)?.blob?.size===f.size;
+    const local=hasCopy(f,ctx.local);
     const row=document.createElement('div');
     row.className='tf-item';
     const type=extension(f.name);
@@ -462,7 +467,8 @@ function deviceMode(){
 deviceMode();
 window.addEventListener('online',()=>{
   deviceMode();
-  if(current) sync(current);
+  if(current && working) current.retryOnline=true;
+  else if(current) sync(current);
   else if($('Form')) {
     $('Form').querySelector('button').disabled=false;
     message('');
@@ -544,7 +550,7 @@ async function checkViewer(){
     const page=await (await caches.open('ul-pages')).match('/my');
     if(!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
     const assets=await caches.open('ul-files');
-    const urls=[import.meta.url,'./lesson-guide.js?v=3','./lesson-board.js?v=2','./lesson-files.js?v=2','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=4','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
+    const urls=[import.meta.url,'./lesson-guide.js?v=4','./lesson-board.js?v=3','./lesson-files.js?v=3','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=4','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
       './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=26','../css/teacher-files.css?v=6'];
     const found=await Promise.all(urls.map(u=>assets.match(new URL(u,import.meta.url),{ignoreVary:true})));
     if(found.some(r=>!r?.ok)) throw Error();

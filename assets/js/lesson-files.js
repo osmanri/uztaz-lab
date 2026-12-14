@@ -44,12 +44,16 @@ export async function makeArchive(rows,get){
   }
   return new Blob([zipSync(entries,{level:0})],{type:'application/zip'});
 }
+export function hasCopy(file,local){
+  const row=local.get(file.path);
+  return !!file.size && row?.blob?.size===file.size && (!row.id || !file.id || row.id===file.id);
+}
 export async function verify(rows,local){
   const missing=[];
   for(const f of rows){
     try{
       const blob=local.get(f.path)?.blob;
-      if(!blob?.size||blob.size!==f.size)throw Error();
+      if(!hasCopy(f,local))throw Error();
       await blob.arrayBuffer();
     }catch{missing.push(f.name);}
   }
@@ -84,7 +88,11 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working}){
   function restore(){
     if(!ctx.trusted||!Array.isArray(labels.index))return;
     for(const f of labels.index){
-      if(f.path.startsWith(ctx.uid+'/')&&!ctx.local.has(f.path))ctx.files.push({...f});
+      if(!f.path.startsWith(ctx.uid+'/'))continue;
+      // Prefer the last cloud index to a partial or superseded local copy.
+      const index=ctx.files.findIndex(file=>file.path===f.path);
+      if(index<0)ctx.files.push({...f});
+      else if(!hasCopy(f,ctx.local))ctx.files[index]={...f};
     }
   }
   const table=()=>ctx.client.from('lesson_labels');
@@ -151,21 +159,39 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working}){
     renderedDate=day();
     version++;apply();filters.replaceChildren();ops.replaceChildren();
     rows=selectFiles(ctx.files,group,search.value);
+    const available=ctx.files.filter(f=>hasCopy(f,ctx.local));
+    if(group==='offline')rows=selectFiles(available,'',search.value);
     const groups=[['',T('Все','Барлығы')],['today',T('Сегодня','Бүгін')],['tomorrow',T('На завтра','Ертеңге')],['recent',T('Недавние','Соңғылар')]];
+    if(ctx.trusted && (group==='offline' || available.length<ctx.files.length)){
+      groups.splice(1,0,['offline',T('Без интернета','Офлайн')+' · '+available.length]);
+    }
     for(const c of new Set(ctx.files.map(f=>f.classroom).filter(Boolean)))groups.push(['class:'+c,c]);
     for(const [value,name] of groups){
       const b=action(name,()=>{group=value;search.value='';status.replaceChildren();draw(ctx);});
-      const icon=({'':'folder',recent:'history',tomorrow:'calendar-plus',today:'sun'})[value]||'users';
+      const icon=({'':'folder',offline:'download',recent:'history',tomorrow:'calendar-plus',today:'sun'})[value]||'users';
       b.prepend(el('i',null,'fa fa-'+icon));
       b.setAttribute('aria-pressed',group===value);filters.append(b);
     }
     if(!ctx.files.length){filters.replaceChildren();return rows;}
+    if(!rows.length && group==='offline' && !available.length){
+      ops.textContent=T('На устройстве пока нет копий. Откройте «Все» и обновите файлы с интернетом.','Құрылғыда көшірме жоқ. Интернетке қосылып, «Барлығы» бөлімінде файлдарды жаңартыңыз.');
+      if(!navigator.onLine){
+        const link=el('a',T('Принять с телефона','Телефоннан қабылдау'));
+        link.href='#receive';ops.append(link);
+      }
+      return rows;
+    }
     if(!rows.length){ops.textContent=T('Здесь пока нет файлов. Выберите «Все» или измените поиск.','Файлдар жоқ. «Барлығы» бөлімін таңдаңыз немесе іздеуді өзгертіңіз.');return rows;}
-    const count=rows.filter(f=>!f.size||ctx.local.get(f.path)?.blob?.size!==f.size).length;
+    const count=rows.filter(f=>!hasCopy(f,ctx.local)).length;
     const copies=el('div',null,'mat-copies');
     copies.append(el('i',null,'fa fa-'+(count?'cloud':'download')),
       el('strong',T('На этом устройстве','Осы құрылғыда')+' · '+(rows.length-count)+' / '+rows.length));
     if(count)copies.append(el('span',T('Только в облаке','Тек бұлтта')+' · '+count));
+    if(count && !navigator.onLine){
+      const receive=el('a',T('Принять с телефона','Телефоннан қабылдау'));
+      receive.href='#receive';
+      copies.append(el('span',T('Если файл есть на телефоне, передайте его на этот ПК.','Файл телефонда болса, оны осы компьютерге жіберіңіз.')),receive);
+    }
     ops.append(copies);
     const check=action(T('Проверить готовность','Дайындықты тексеру'),async()=>{
       const v=version;
@@ -201,7 +227,8 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working}){
     check.prepend(el('i',null,'fa fa-check-circle'));
     zip.prepend(el('i',null,'fa fa-file-archive'));
     zip.classList.add('lf-zip');
-    ops.append(check,zip);
+    ops.append(check);
+    if(!count || navigator.onLine)ops.append(zip);
     return rows;
   }
   search.oninput=()=>{status.replaceChildren();draw(ctx);};

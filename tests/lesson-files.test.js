@@ -39,3 +39,9 @@ test('Board, PDF worker and guide are cached and file sharing is a multipart POS
   assert.equal(t.method,'POST');assert.equal(t.enctype,'multipart/form-data');
   assert.ok(sw.includes(t.action));
 });
+
+test('Offline readiness rejects a different version even at equal byte length',async()=>{
+  const local=new Map([['a',{id:'old',blob:new Blob(['abc'])}]]);
+  assert.deepEqual(await verify([{...a,id:'new'}],local),[a.name]);
+  assert.deepEqual(await verify([{...a,id:'old'}],local),[]);
+});
