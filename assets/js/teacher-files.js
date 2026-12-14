@@ -53,19 +53,22 @@ function folderControls(ctx=null){
   if(!ctx && !navigator.onLine) root.prepend(box); else root.append(box);
   const form=$('FolderForm'), progress=$('Progress'), result=$('Result');
   let href;
-  function clean(){
+  function clean(reset=true){
     if(href) URL.revokeObjectURL(href);
     href=null;
     result.replaceChildren();
-    form.reset();
+    if(reset) form.reset();
+    else form.querySelectorAll('input[type=password]').forEach(field=>field.value='');
     progress.textContent='';
     if(folderView){
       folderView=null;
       closeViewer();
     }
   }
+  const lock=()=>{clean();box.open=false;};
+  window.addEventListener('pagehide',lock);
   const observer=new MutationObserver(()=>{
-    if(!box.isConnected){observer.disconnect();clean();}
+    if(!box.isConnected){observer.disconnect();window.removeEventListener('pagehide',lock);clean();}
   });
   observer.observe(root,{childList:true});
   box.ontoggle=()=>{if(!box.open) clean();};
@@ -84,7 +87,7 @@ function folderControls(ctx=null){
     }
     const file=ctx?null:$('Archive').files[0];
     submit.disabled=true;
-    clean();
+    clean(false);
     progress.textContent=T('Подождите…','Күтіңіз…');
     try {
       if(ctx){
@@ -106,6 +109,7 @@ function folderControls(ctx=null){
       } else {
         const rows=await unpack(file,password);
         if(!box.isConnected || !box.open) return;
+        form.reset();
         const reader=folderView={local:new Map(rows.map(f=>[f.path,f]))};
         progress.textContent=T('Открыто на этом устройстве. После урока закройте папку.','Осы құрылғыда ашылды. Сабақтан кейін папканы жабыңыз.');
         result.append(button(T('Закрыть папку','Папканы жабу'),()=>{clean();box.open=false;}));
@@ -167,7 +171,13 @@ function loginForm(register=false) {
   }
   root.append(button(register?T('Уже есть аккаунт','Аккаунтым бар'):T('Создать аккаунт','Тіркелу'),()=>loginForm(!register)));
   googleButton();
-  if(!register) folderControls();
+  if(!register) {
+    folderControls();
+    if(!navigator.onLine) {
+      $('Form').querySelector('button').disabled=true;
+      message(T('Для первого входа подключитесь к сети. Папка .ulab открывается без входа.', 'Алғашқы кіруге интернет керек. .ulab папкасын кірмей ашуға болады.'));
+    }
+  }
   $('Form').onsubmit=async e=>{
     e.preventDefault();
     const form=e.currentTarget;
@@ -422,8 +432,22 @@ async function show(ctx,f) {
     }
   } catch { if(live()) $('Body').textContent=T('Нет копии на устройстве. Подключитесь к интернету и обновите список.','Құрылғыда көшірме жоқ. Интернетке қосылып, тізімді жаңартыңыз.'); }
 }
-window.addEventListener('online',()=>{ if(current) sync(current); });
-window.addEventListener('offline',()=>{ if(current) sync(current); });
+window.addEventListener('online',()=>{
+  if(current) sync(current);
+  else if($('Form') && !folderView) {
+    $('Form').querySelector('button').disabled=false;
+    message('');
+    enabled().then(on=>{const b=root.querySelector('.tf-google'); if(b) b.hidden=!on;});
+  }
+});
+window.addEventListener('offline',()=>{
+  if(current) sync(current);
+  else if($('Folder')) {
+    $('Folder').open=true;
+    const b=root.querySelector('.tf-google');
+    if(b) b.hidden=true;
+  }
+});
 window.addEventListener('storage',e=>{
   if(e.key===sessionKey && e.newValue && savedSession()?.user?.id!==current?.uid) {
     sessionStorage.removeItem(sessionKey);
