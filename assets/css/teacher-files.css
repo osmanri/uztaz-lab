@@ -1,0 +1,35 @@
+.tf{max-width:920px;margin:0 auto 36px;background:white;color:#17253f;border:1px solid #cbdaf3;border-radius:22px;box-shadow:0 8px 28px #1532690c;padding:clamp(15px,3vw,30px);text-align:left;overflow-wrap:anywhere}
+.tf h2{font-size:1.55rem;margin:0 0 15px}
+.tf p,.tf small{font-size:.94rem;line-height:1.5;color:#465976;margin:10px 0}
+.tf form,.tf-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+.tf-row{align-items:center;justify-content:space-between}
+#tfActions{justify-content:flex-start}
+.tf label{flex:1 1 155px;font-size:.94rem;font-weight:600;min-width:0}
+.tf input:not([type=checkbox]){display:block;width:100%;font:inherit;font-size:16px;padding:10px 12px;margin:5px 0 0;background:white;color:#17253f;border-radius:10px;border:1px solid #8399ba}
+.tf [hidden]{display:none!important}
+.tf .tf-check{display:flex;align-items:center;gap:10px;flex-basis:100%;font-weight:500}
+.tf-check input{width:20px;height:20px;flex:none;accent-color:#2056cc}
+.tf button,.tf a.tf-main{font:inherit;font-weight:600;color:#1848ae;background:#eef4ff;border:0;padding:10px 14px;border-radius:11px;min-height:44px;text-decoration:none;cursor:pointer;max-width:100%}
+.tf .tf-main,.tf a.tf-main{display:inline-block;background:#1d54cf;color:white}
+.tf button:hover,.tf a:hover{filter:brightness(.93)}
+.tf :focus-visible{outline:3px solid #d18000;outline-offset:2px}
+.tf button:disabled{opacity:.6;cursor:wait}
+#tfStatus:not(:empty){color:#1c427e;padding:12px;background:#f1f6ff;border-radius:10px}
+.tf-item{border-top:1px solid #e2e9f2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0}
+.tf-type{display:grid;place-items:center;width:50px;height:44px;border-radius:10px;font-size:.78rem;font-weight:800;color:#164aaf;background:#e4efff}
+.tf-type.pdf,.tf-type.pptx,.tf-type.ppt{color:#ac3216;background:#ffede6}
+.tf-type.xlsx,.tf-type.xls{color:#126445;background:#dbf5ea}
+.tf button.tf-open{padding:5px 0;background:white;text-align:left;overflow-wrap:anywhere}
+.tf small{display:block;font-weight:400;margin:3px 0 0;font-size:.84rem}
+.tf .tf-ready{color:#11623f}
+.tf button.tf-delete{background:white;color:#a22b2b;padding:4px;font-size:.88rem}
+#tfDialog{margin:auto;border:0;border-radius:18px;color:#17253f;background:white;width:min(920px,95vw);max-height:94dvh;padding:18px;overflow:auto;overscroll-behavior:contain}
+#tfDialog::backdrop{background:#0a193db3}
+#tfName{min-width:0;flex:1}
+#tfBody{max-height:64dvh;overflow:auto;margin:12px 0}
+#tfBody img{display:block;max-width:100%;margin:auto}
+#tfBody iframe{width:100%;height:63dvh;border:0}
+#tfBody pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+#teacherFiles{scroll-margin-top:100px}
+@media(max-width:560px){.tf form>button,.tf form>label,.tf #tfActions button{flex-basis:100%}.tf-item{gap:6px}.tf-type{width:38px;font-size:.66rem}}
+.tf button,.tf input,.tf a{scroll-margin-block:110px}

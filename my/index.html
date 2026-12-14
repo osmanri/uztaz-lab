@@ -60,6 +60,7 @@
 <style>html:lang(kk) .lesson-ru,html:not(:lang(kk)) .lesson-kk{display:none!important}</style>
 <link rel="stylesheet" href="/assets/css/shell.css?v=27">
 <link rel="stylesheet" href="/assets/css/an-buttons.css?v=8">
+<link rel="stylesheet" href="/assets/css/teacher-files.css?v=1">
 </head>
 <body>
 
@@ -98,7 +99,14 @@
 <!-- Основной контент страницы -->
 <main class="site-content" id="mainContent">
 <section class="section board"><div class="container">
-<div class="section-header"><span class="badge-pill badge-accent section-tag">Кабинет учителя</span><h1>Мои материалы</h1><p>Всё, что вы подготовили в ИИ-помощнике, хранится здесь, на этом устройстве. Ничего не отправляется на сервер: очистите браузер, и материалы исчезнут, поэтому иногда сохраняйте копию файлом.</p></div>
+<div class="section-header"><span class="badge-pill badge-accent section-tag">Кабинет учителя</span><h1>Мои материалы</h1></div>
+<section id="teacherFiles" class="tf an-skip" data-noi18n aria-labelledby="tfTitle">
+<h2 id="tfTitle"><span class="lesson-ru">Мои файлы</span><span class="lesson-kk">Файлдарым</span></h2>
+<div id="tfPanel"></div><p id="tfStatus" role="status"></p>
+<div id="tfList"></div>
+<dialog id="tfDialog" aria-labelledby="tfName"><div class="tf-row"><strong id="tfName"></strong><button id="tfClose" type="button"></button></div><div id="tfBody"></div><a id="tfDownload" class="tf-main"></a></dialog>
+</section>
+<div class="section-header" data-noi18n><h2><span class="lesson-ru">Материалы ИИ на этом устройстве</span><span class="lesson-kk">Осы құрылғыдағы ЖИ материалдары</span></h2><p><span class="lesson-ru">Хранятся в этом браузере отдельно от облачных файлов. Для переноса сохраните копию.</span><span class="lesson-kk">Бұл браузерде бұлттағы файлдардан бөлек сақталады. Тасымалдау үшін көшірмені сақтаңыз.</span></p></div>
 <div style="text-align:center;margin-bottom:22px"><a class="btn btn-primary" href="/lesson#memory" data-noi18n><i class="fa fa-book-open"></i><span class="lesson-ru">Открыть память класса</span><span class="lesson-kk">Сынып күнделігін ашу</span></a></div>
 <div class="my-banner" id="myBanner" hidden></div>
 <div class="my-view" id="myView" hidden>
@@ -250,7 +258,8 @@
 <script src="/assets/js/docx.js?v=6"></script>
 <script src="/assets/js/lib.js?v=11"></script>
 <script src="/assets/js/my.js?v=9" defer></script>
-<script src="/assets/js/shell.js?v=22" defer></script>
+<script src="/assets/js/shell.js?v=23" defer></script>
 <script src="/assets/js/an-buttons.js?v=3" defer></script>
+<script type="module" src="/assets/js/teacher-files.js?v=1"></script>
 </body>
 </html>

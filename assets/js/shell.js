@@ -1,5 +1,5 @@
 /* Site shell: profile panel (Pro code, moving data between devices, other sections, sign out),
-   the phone tab bar marker, and a shared "Share" helper. Everything stays in this browser. */
+   the phone tab bar marker, and a shared "Share" helper. Teacher files use a separate, private cloud account. */
 (function () {
   'use strict';
   var KK = document.documentElement.lang === 'kk';
@@ -50,6 +50,35 @@
     ['/home/about', 'info-circle', T('О платформе', 'Платформа туралы')],
     ['/contacts', 'phone', T('Контакты', 'Байланыс')]
   ];
+  // Cloud sessions are separate from local lesson drafts and the Pro code.
+  var accountKey = 'teacher-session', exitKey = 'teacher-signout';
+  function account() {
+    try { return JSON.parse(localStorage.getItem(accountKey) || sessionStorage.getItem(accountKey)); } catch (_) { return null; }
+  }
+  function clearFiles() {
+    window.dispatchEvent(new Event('teacher-exit'));
+    sessionStorage.removeItem(accountKey);
+    localStorage.removeItem(accountKey);
+    if (window.indexedDB) indexedDB.deleteDatabase('teacher-files');
+  }
+  window.ULFilesExit = function () {
+    var auth = account();
+    clearFiles();
+    set(exitKey, String(Date.now()));
+    if (auth && navigator.onLine) {
+      import('./files-config.js?v=1').then(function (c) {
+        return fetch(c.endpoint + '/auth/v1/logout?scope=local', {method:'POST', keepalive:true,
+          headers:{apikey:c.anon, Authorization:'Bearer '+auth.access_token}});
+      }).catch(function () {});
+    }
+    if (dlg && dlg.open) dlg.close();
+  };
+  window.addEventListener('storage', function(e) {
+    if (e.key === exitKey) { sessionStorage.removeItem(accountKey); window.dispatchEvent(new Event('teacher-exit')); if (dlg && dlg.open) dlg.close(); }
+  });
+  window.addEventListener('pageshow', function(e){
+    if (e.persisted && document.getElementById('teacherFiles')) location.reload();
+  });
   var dlg;
   function build() {
     dlg = document.createElement('dialog');
@@ -58,6 +87,7 @@
     dlg.innerHTML =
       '<div class="profile-in">' +
       '<div class="profile-head"><h2 id="profileTitle">' + T('Профиль', 'Профиль') + '</h2><button type="button" class="profile-close" aria-label="' + T('Закрыть', 'Жабу') + '">' + svg('close') + '</button></div>' +
+      '<section><a class="pbtn primary" id="pfFiles" href="/my#teacherFiles"></a><button type="button" class="pbtn" id="pfFilesExit"></button></section>' +
       '<section><h3>' + T('Подписка Pro', 'Pro жазылымы') + '</h3>' +
       '<p>' + T('Без кода: все инструменты и 6 материалов ИИ в сутки. С кодом Pro: до 60 материалов в час.', 'Кодсыз: барлық құралдар және тәулігіне 6 ЖИ материалы. Pro кодымен: сағатына 60 материалға дейін.') + '</p>' +
       '<div class="row"><input type="text" id="pfCode" maxlength="60" autocomplete="off" placeholder="' + T('Код доступа', 'Қол жеткізу коды') + '" aria-label="' + T('Код Pro', 'Pro коды') + '"><button type="button" class="pbtn primary" id="pfCheck">' + T('Проверить', 'Тексеру') + '</button></div>' +
@@ -71,7 +101,7 @@
       LINKS.map(function (l) { return '<a href="' + l[0] + '"><i class="fa fa-' + l[1] + '" aria-hidden="true"></i>' + esc(l[2]) + '</a>'; }).join('') +
       '</div></section>' +
       '<section><button type="button" class="logout" id="pfLogout" data-action="logout">' + svg('logout') + '<span>' + T('Выйти из аккаунта', 'Аккаунттан шығу') + '</span></button>' +
-      '<p style="margin:8px 0 0">' + T('Код Pro будет удалён с этого устройства. Ваши материалы останутся.', 'Pro коды осы құрылғыдан өшіріледі. Материалдарыңыз сақталады.') + '</p></section>' +
+      '<p style="margin:8px 0 0">' + T('Выход удалит код Pro и офлайн-копии облачных файлов. Местные уроки останутся.', 'Pro коды мен бұлттағы файлдардың офлайн көшірмелері осы құрылғыдан өшіріледі. Материалдарыңыз сақталады.') + '</p></section>' +
       '</div>';
     document.body.appendChild(dlg);
     var $ = function (id) { return dlg.querySelector('#' + id); };
@@ -100,9 +130,10 @@
       });
     };
     $('pfLogout').onclick = function () {
-      ULSheet.open(T('Выйти из аккаунта?', 'Аккаунттан шығасыз ба?'), T('Код Pro будет удалён с этого устройства. Уроки и материалы останутся в этом браузере.', 'Pro коды осы құрылғыдан өшіріледі. Сабақтар мен материалдар осы браузерде қалады.'), [
+      ULSheet.open(T('Выйти из аккаунта?', 'Аккаунттан шығасыз ба?'), T('Офлайн-копии облачных файлов и код Pro удалятся. Местные уроки и материалы останутся в этом браузере.', 'Pro коды мен бұлттағы файлдардың офлайн көшірмелері осы құрылғыдан өшіріледі. Сабақтар мен материалдар осы браузерде қалады.'), [
         { icon: 'back', label: T('Остаться в профиле', 'Профильде қалу'), run: function (say, d) { d.close(); } },
         { icon: 'logout', label: T('Выйти из аккаунта', 'Аккаунттан шығу'), danger: true, run: function (say, d) {
+          window.ULFilesExit();
           set('ai_code', '');
           d.close();
           syncCode();
@@ -111,6 +142,7 @@
         // On someone else's computer the teacher's lessons should not stay behind
         { icon: 'logout', label: T('Выйти и удалить мои данные', 'Шығу және деректерімді өшіру'), note: T('На этом компьютере удалятся уроки, работы, заметки, данные тренажёров и избранное. Отменить нельзя.', 'Осы браузерден сабақтар, жұмыстар, жазбалар, жаттығу деректері және таңдаулылар өшіріледі. Қайтару мүмкін емес.'), danger: true, run: function (say, d) {
           try {
+            window.ULFilesExit();
             Object.keys(localStorage).forEach(function (k) {
               if (k !== 'ul_lang' && (/^(ul_|ustazlab_|code_debugger_edit_|python_code_)/.test(k) ||
                   k === 'economicSimulatorSave' || k === 'ai_code')) localStorage.removeItem(k);
@@ -257,7 +289,7 @@
     else label(b, svg(a[2]) + '<span class="ui-txt">' + esc(name) + '</span>');
   }
   function decorate(b) {
-    if (b.closest('.site-header, .tabbar, dialog.profile, .site-footer')) return;
+    if (b.closest('.site-header, .tabbar, dialog.profile, .site-footer, #teacherFiles')) return;
     var key = b.getAttribute('data-ui');
     var text = b.textContent.replace(/\s+/g, ' ').trim();
     if (key) {
@@ -516,7 +548,7 @@
     if (OFF.installed) tip = T('Сайт установлен как приложение: открывайте его значком на рабочем столе или на экране телефона.', 'Сайт қолданба ретінде орнатылған: оны жұмыс үстеліндегі немесе телефон экранындағы белгішеден ашыңыз.');
     else if (OFF.ios) tip = T('На iPhone и iPad: в Safari нажмите «Поделиться», затем «На экран “Домой”». Сайт появится значком, как приложение.', 'iPhone мен iPad-та: Safari-де «Бөлісу», содан кейін «Басты экранға» түймесін басыңыз. Сайт қолданба сияқты белгіше болып шығады.');
     else if (!OFF.prompt) tip = T('Совет: добавьте сайт в закладки. Без интернета откройте его как обычно, по тому же адресу.', 'Кеңес: сайтты бетбелгіге қосыңыз. Интернетсіз оны әдеттегідей, сол мекенжаймен ашыңыз.');
-    tip += (tip ? ' ' : '') + T('Материалы хранятся только в этом браузере. Чтобы работать на другом компьютере, нажмите «Сохранить копию» и загрузите файл там.', 'Материалдар тек осы браузерде сақталады. Басқа компьютерде жұмыс істеу үшін «Көшірмені сақтау» түймесін басып, файлды сонда жүктеңіз.');
+    tip += (tip ? ' ' : '') + T('Уроки и материалы ИИ хранятся в этом браузере. Чтобы работать на другом компьютере, нажмите «Сохранить копию» и загрузите файл там.', 'Сабақтар мен ЖИ материалдары осы браузерде сақталады. Басқа компьютерде жұмыс істеу үшін «Көшірмені сақтау» түймесін басып, файлды сонда жүктеңіз.');
     hint.textContent = tip;
   }
   function offRenderAll() { Array.prototype.forEach.call(document.querySelectorAll('[data-offline-card]'), offRender); }
@@ -571,6 +603,14 @@
 
   function openProfile() {
     if (!dlg) build();
+    var user = account();
+    document.getElementById('pfFiles').textContent = user ? T('Мои файлы','Файлдарым') : T('Войти или создать аккаунт','Кіру немесе тіркелу');
+    document.getElementById('pfFiles').onclick = function(){ dlg.close(); };
+    var out = document.getElementById('pfFilesExit');
+    out.hidden = !user;
+    out.style.display = user ? 'inline-flex' : 'none';
+    out.textContent = T('Выйти и убрать офлайн-файлы','Шығу және офлайн файлдарды өшіру');
+    out.onclick = window.ULFilesExit;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
   document.addEventListener('click', function (e) {
