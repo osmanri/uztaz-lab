@@ -778,10 +778,10 @@
       </div>
 
       <div class="d-flex align-items-center gap-2">
-        <div class="btn-group btn-group-sm lang-switcher" role="group">
-          <button type="button" class="btn btn-outline-secondary" onclick="setLanguage('kz')">Қаз</button>
-          <button type="button" class="btn btn-outline-secondary active" id="btnLangRu" onclick="setLanguage('ru')">Рус</button>
-          <button type="button" class="btn btn-outline-secondary" onclick="setLanguage('en')">Eng</button>
+        <div class="btn-group btn-group-sm lang-switcher" data-site-languages data-noi18n role="group">
+          <button type="button" class="btn btn-outline-secondary" data-language="kz" onclick="setLanguage('kz')">Қаз</button>
+          <button type="button" class="btn btn-outline-secondary active" id="btnLangRu" data-language="ru" onclick="setLanguage('ru')">Рус</button>
+          <button type="button" class="btn btn-outline-secondary" data-language="en" onclick="setLanguage('en')">Eng</button>
         </div>
 
         <button class="btn btn-sm btn-outline-dark" onclick="toggleFullscreen()" title="На весь экран" id="fsBtn">
@@ -822,10 +822,10 @@
             </div>
 
             <textarea 
-              id="groupParticipantsInput" 
+              id="groupParticipantsInput" aria-labelledby="labelParticipantsInput"
               class="form-control participants-textarea" 
               placeholder="Алексей Смирнов&#10;Айгерим Бекова&#10;Дамир Сериков&#10;Мария Иванова&#10;Нурлан Касымов&#10;София Ким..."
-              oninput="handleParticipantsInput()"
+              oninput="rosterChanged()"
             ></textarea>
 
             <div class="input-meta-bar">
@@ -957,7 +957,7 @@
         </div>
 
         <!-- Сетка карточек групп -->
-        <div id="groupsGrid" class="groups-grid"></div>
+        <div id="groupsGrid" data-noi18n class="groups-grid"></div>
       </div>
 
     </div>
@@ -982,9 +982,9 @@
 
         <div id="singleNamesBlock" class="mb-3 text-start">
           <label for="singleNamesInput" class="form-label fw-semibold" id="singleNamesLabel">Список участников (каждый с новой строки или через запятую):</label>
-          <textarea id="singleNamesInput" class="form-control" rows="4" placeholder="Введите имена учеников..."></textarea>
+          <textarea id="singleNamesInput" oninput="newRound()" class="form-control" rows="4" placeholder="Введите имена учеников..."></textarea>
           <div class="form-check mt-2 d-flex justify-content-center gap-2">
-            <input class="form-check-input" type="checkbox" id="singleNoRepeat">
+            <input class="form-check-input" type="checkbox" id="singleNoRepeat" onchange="newRound()">
             <label class="form-check-label" for="singleNoRepeat" id="singleNoRepeatLabel">Без повторов (исключать выбранных)</label>
           </div>
         </div>
@@ -1009,7 +1009,8 @@
           </button>
         </div>
 
-        <div id="singleResultBox" class="single-result-box">
+        <button type="button" id="singleRound" class="btn btn-outline-secondary" hidden onclick="newRound()">Новый круг</button>
+        <div id="singleResultBox" data-noi18n role="status" class="single-result-box">
           <span class="text-muted fs-5 fw-normal" id="singleResultPlaceholder">Нажмите «Выбрать»</span>
         </div>
       </div>
@@ -1043,7 +1044,8 @@
     let currentLang = 'ru';
     let currentMainTab = 'groups'; // 'groups' | 'single'
     let currentGroupsState = []; // Массив групп: [ { id: 1, name: 'Группа 1', colorIdx: 0, members: [ {id, name} ] } ]
-    let singleUsedNames = new Set();
+    let groupNameForIndex;
+    const singleUsedRows = new Set();
     let draggedMemberId = null;
     let dragSourceGroupId = null;
 
@@ -1142,7 +1144,7 @@
         singleBtn: "Выбрать",
         singleReset: "Сброс",
         singlePlaceholder: "Нажмите «Выбрать»",
-        singleAllUsed: "Все элементы уже использованы. Сбросьте список.",
+        singleAllUsed: "Все элементы уже использованы. Нажмите «Новый круг».",
         moveModalTitle: "Переместить в группу:",
         printTitle: "Учебные команды класса — Ұстаз Лаб",
         teamMembersCount: (n) => `${n} ${pluralize(n, 'ученик', 'ученика', 'учеников')}`
@@ -1185,7 +1187,7 @@
         singleBtn: "Таңдау",
         singleReset: "Тазалау",
         singlePlaceholder: "«Таңдау» түймесін басыңыз",
-        singleAllUsed: "Барлық элементтер таңдалды. Сброс жасаңыз.",
+        singleAllUsed: "Барлық элементтер таңдалды. «Жаңа айналым» түймесін басыңыз.",
         moveModalTitle: "Қай топқа ауыстыру:",
         printTitle: "Сыныптың оқу топтары — Ұстаз Лаб",
         teamMembersCount: (n) => `${n} оқушы`
@@ -1228,7 +1230,7 @@
         singleBtn: "Pick",
         singleReset: "Reset",
         singlePlaceholder: "Click «Pick» to start",
-        singleAllUsed: "All items have been used. Please reset.",
+        singleAllUsed: "All items have been used. Start a new round.",
         moveModalTitle: "Move to group:",
         printTitle: "Class Study Teams — Ұстаз Лаб",
         teamMembersCount: (n) => `${n} ${n === 1 ? 'student' : 'students'}`
@@ -1250,10 +1252,19 @@
       currentLang = lang;
       const t = translations[lang] || translations.ru;
 
-      document.querySelectorAll('.lang-switcher button').forEach(btn => btn.classList.remove('active'));
-      const activeBtn = Array.from(document.querySelectorAll('.lang-switcher button')).find(b => b.innerText.toLowerCase().includes(lang.toLowerCase()) || (lang === 'kz' && b.innerText.includes('Қаз')));
-      if (activeBtn) activeBtn.classList.add('active');
-
+      document.documentElement.lang = lang === 'kz' ? 'kk' : lang;
+      try { if (lang !== 'en') localStorage.setItem('ul_lang',document.documentElement.lang); } catch {}
+      document.querySelectorAll('.lang-switcher button').forEach(btn => {
+        const active = btn.dataset.language === lang;
+        btn.classList.toggle('active',active);
+        btn.setAttribute('aria-pressed',active);
+      });
+      const options = document.getElementById('singleTypeSelect').options;
+      options[0].textContent = {ru:'Имя из списка',kz:'Тізімдегі есім',en:'Name from list'}[lang];
+      options[1].textContent = {ru:'Случайное число',kz:'Кездейсоқ сан',en:'Random number'}[lang];
+      document.getElementById('singleRound').textContent = {ru:'Новый круг',kz:'Жаңа айналым',en:'New round'}[lang];
+      const placeholder = document.getElementById('singleResultPlaceholder');
+      if (placeholder) placeholder.textContent = t.singlePlaceholder;
       document.getElementById('appMainTitle').innerHTML = t.appTitle;
       document.getElementById('tabGroupsText').innerText = t.tabGroups;
       document.getElementById('tabSingleText').innerText = t.tabSingle;
@@ -1285,6 +1296,7 @@
 
       handleParticipantsInput();
       if (currentGroupsState.length > 0) {
+        currentGroupsState.forEach((g,i) => { g.name = groupNameForIndex(i,lang); });
         renderGroups();
       }
     }
@@ -1345,17 +1357,31 @@
       }
     }
 
-    function insertDemoStudents() {
-      document.getElementById('groupParticipantsInput').value = DEMO_STUDENTS.join('\n');
+    function rosterChanged() {
+      currentGroupsState = [];
+      document.getElementById('groupsContainer').style.display = 'none';
+      document.getElementById('activeMoveMenu')?.remove();
+      document.getElementById('groupsGrid').replaceChildren();
+      document.getElementById('printDocumentMeta').textContent = '';
+      if (!document.getElementById('singleNamesInput').value.trim()) newRound();
       handleParticipantsInput();
-      showToast("Загружен демонстрационный класс (22 ученика)");
+    }
+
+    function insertDemoStudents() {
+      if (getCleanParticipantsList().length && !confirm({
+        ru:'Заменить ваш список примером?',kz:'Тізімді үлгімен ауыстыру керек пе?',en:'Replace your list with the example?'
+      }[currentLang])) return;
+      document.getElementById('groupParticipantsInput').value = DEMO_STUDENTS.join('\n');
+      rosterChanged();
+      showToast(translations[currentLang].participantsCount(DEMO_STUDENTS.length));
     }
 
     function clearParticipantsInput() {
+      if (getCleanParticipantsList().length && !confirm({
+        ru:'Очистить список и группы?',kz:'Тізім мен топтарды тазалау керек пе?',en:'Clear the list and groups?'
+      }[currentLang])) return;
       document.getElementById('groupParticipantsInput').value = '';
-      handleParticipantsInput();
-      document.getElementById('groupsContainer').style.display = 'none';
-      currentGroupsState = [];
+      rosterChanged();
     }
 
     // --- УПРАВЛЕНИЕ РЕЖИМАМИ РАСПРЕДЕЛЕНИЯ ---
@@ -1472,6 +1498,7 @@
         }
       }
 
+      groupNameForIndex = namingFn;
       currentGroupsState = groups;
       renderGroups();
 
@@ -1702,7 +1729,7 @@
       const t = translations[currentLang];
 
       currentGroupsState.forEach((g) => {
-        lines.push(`--- ${g.name} (${g.members.length} уч.) ---`);
+        lines.push(`--- ${g.name} (${t.teamMembersCount(g.members.length)}) ---`);
         g.members.forEach((m, idx) => {
           lines.push(`${idx + 1}. ${m.name}`);
         });
@@ -1754,7 +1781,18 @@
     }
 
     // --- БЫСТРЫЙ ЖРЕБИЙ (ОДИНОЧНЫЙ ВЫБОР) ---
+    function newRound() {
+      singleUsedRows.clear();
+      document.getElementById('singleRound').hidden = true;
+      const placeholder = document.createElement('span');
+      placeholder.id = 'singleResultPlaceholder';
+      placeholder.className = 'text-muted fs-5 fw-normal';
+      placeholder.textContent = translations[currentLang].singlePlaceholder;
+      document.getElementById('singleResultBox').replaceChildren(placeholder);
+    }
+
     function toggleSingleFields() {
+      newRound();
       const type = document.getElementById('singleTypeSelect').value;
       document.getElementById('singleNamesBlock').style.display = type === 'names' ? 'block' : 'none';
       document.getElementById('singleNumbersBlock').style.display = type === 'numbers' ? 'flex' : 'none';
@@ -1782,14 +1820,18 @@
 
         const noRepeat = document.getElementById('singleNoRepeat').checked;
         if (noRepeat) {
-          const available = items.filter(it => !singleUsedNames.has(it));
+          // Each roster row gets a turn, including pupils with the same name.
+          const available = items.map((_,i) => i).filter(i => !singleUsedRows.has(i));
           if (available.length === 0) {
             alert(t.singleAllUsed);
             return;
           }
           const chosen = available[Math.floor(Math.random() * available.length)];
-          singleUsedNames.add(chosen);
-          resultBox.innerHTML = `<span class="animate__animated animate__zoomIn">${escapeHtml(chosen)}</span>`;
+          singleUsedRows.add(chosen);
+          document.getElementById('singleRound').hidden = false;
+          const name = items[chosen];
+          const label = items.indexOf(name) === items.lastIndexOf(name) ? name : name + ' · №' + (chosen + 1);
+          resultBox.innerHTML = `<span class="animate__animated animate__zoomIn">${escapeHtml(label)}</span>`;
         } else {
           const chosen = items[Math.floor(Math.random() * items.length)];
           resultBox.innerHTML = `<span class="animate__animated animate__zoomIn">${escapeHtml(chosen)}</span>`;
@@ -1808,11 +1850,17 @@
     }
 
     function resetSingleChoice() {
+      if (document.getElementById('singleTypeSelect').value === 'numbers') {
+        document.getElementById('singleNumFrom').value = 1;
+        document.getElementById('singleNumTo').value = 30;
+        newRound();
+        return;
+      }
+      if (document.getElementById('singleNamesInput').value.trim() && !confirm({
+        ru:'Удалить весь список жребия?',kz:'Жеребе тізімін толық тазалау керек пе?',en:'Clear all names from the draw?'
+      }[currentLang])) return;
       document.getElementById('singleNamesInput').value = '';
-      document.getElementById('singleNumFrom').value = 1;
-      document.getElementById('singleNumTo').value = 30;
-      document.getElementById('singleResultBox').innerHTML = `<span class="text-muted fs-5 fw-normal">${translations[currentLang].singlePlaceholder}</span>`;
-      singleUsedNames.clear();
+      newRound();
     }
 
     // --- ПОЛНОЭКРАННЫЙ РЕЖИМ ---
@@ -1836,7 +1884,7 @@
 
     // --- ПЕРВОНАЧАЛЬНАЯ ИНИЦИАЛИЗАЦИЯ ---
     document.addEventListener('DOMContentLoaded', () => {
-      setLanguage('ru');
+      setLanguage(window.UL_I18N?.lang === 'kk' ? 'kz' : 'ru');
       handleParticipantsInput();
     });
   </script>
