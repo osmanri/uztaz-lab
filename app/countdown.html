@@ -662,6 +662,24 @@
 </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<style>
+.app-header .d-flex{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.app-header .container{justify-content:space-between}
+.lang-switcher{display:inline-flex;flex-wrap:wrap}
+.lang-switcher button,#fsBtn{min-width:44px;min-height:44px}
+.lang-switcher button.active{background:#183d86;color:white}
+.time-field-input{box-sizing:border-box;max-width:18vw}
+#fsExit{display:none}
+:fullscreen #fsExit{display:block;position:fixed;top:10px;right:12px;z-index:1000;background:white;color:#193b73;border:1px solid #9caeca;border-radius:10px;padding:10px;min-height:44px}
+.timer-digits.with-hours{font-size:min(3.1rem,10vw)}
+.preset-pill:disabled{opacity:.58;cursor:default}
+@media(max-width:480px){
+  .countdown-time-fields{gap:4px}
+  .countdown-inputs-box{padding:10px 4px}
+  .time-field-label{font-size:11px}
+  .timer-circle-wrapper{max-width:100%}
+}
+</style>
 </head>
 <body>
 
@@ -691,11 +709,11 @@
 
         <!-- Полноэкранный режим -->
         <button type="button" class="btn btn-sm btn-outline-dark" onclick="toggleFullscreen()" title="На весь экран" id="fsBtn">
-          <i class="fas fa-expand"></i>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 7V2H7 M13 2H18V7 M18 13V18H13 M7 18H2V13"/></svg>
         </button>
 
         <!-- Переключатель языка -->
-        <div class="btn-group btn-group-sm lang-switcher" role="group">
+        <div class="btn-group btn-group-sm lang-switcher" data-site-languages data-noi18n role="group">
           <button type="button" class="btn btn-outline-secondary" id="btnLangKk" onclick="setLanguage('kk')">Қаз</button>
           <button type="button" class="btn btn-outline-secondary active" id="btnLangRu" onclick="setLanguage('ru')">Рус</button>
           <button type="button" class="btn btn-outline-secondary" id="btnLangEn" onclick="setLanguage('en')">Eng</button>
@@ -704,7 +722,8 @@
     </div>
   </header>
 
-  <main class="container py-4">
+  <main class="container py-4" data-noi18n>
+    <button type="button" id="fsExit" onclick="toggleFullscreen()">Выйти из полного экрана</button>
 
     <!-- НАВИГАЦИЯ ПО РЕЖИМАМ -->
     <div class="d-flex justify-content-center mb-4">
@@ -751,17 +770,17 @@
         <div class="countdown-time-fields">
           <div class="time-field-col">
             <span class="time-field-label" id="labelHours">Часы</span>
-            <input type="number" id="inputHours" class="time-field-input" min="0" max="99" value="00" onchange="handleCountdownManualInput()">
+            <input type="number" id="inputHours" aria-labelledby="labelHours" class="time-field-input" min="0" max="99" value="00" onchange="handleCountdownManualInput()">
           </div>
           <span class="time-field-sep">:</span>
           <div class="time-field-col">
             <span class="time-field-label" id="labelMinutes">Минуты</span>
-            <input type="number" id="inputMinutes" class="time-field-input" min="0" max="59" value="05" onchange="handleCountdownManualInput()">
+            <input type="number" id="inputMinutes" aria-labelledby="labelMinutes" class="time-field-input" min="0" max="59" value="05" onchange="handleCountdownManualInput()">
           </div>
           <span class="time-field-sep">:</span>
           <div class="time-field-col">
             <span class="time-field-label" id="labelSeconds">Секунды</span>
-            <input type="number" id="inputSeconds" class="time-field-input" min="0" max="59" value="00" onchange="handleCountdownManualInput()">
+            <input type="number" id="inputSeconds" aria-labelledby="labelSeconds" class="time-field-input" min="0" max="59" value="00" onchange="handleCountdownManualInput()">
           </div>
         </div>
 
@@ -1128,6 +1147,7 @@
 
     // --- ПЕРЕКЛЮЧЕНИЕ РЕЖИМОВ РАБОТЫ ---
     function switchMode(mode) {
+      if (mode === currentMode) return;
       if (isRunning) {
         pauseTimer();
       }
@@ -1162,9 +1182,7 @@
         const m = parseInt(document.getElementById('inputMinutes').value) || 0;
         const s = parseInt(document.getElementById('inputSeconds').value) || 0;
         totalDurationMs = (h * 3600 + m * 60 + s) * 1000;
-        if (totalDurationMs <= 0) {
-          totalDurationMs = 5 * 60 * 1000; // по умолчанию 5 минут
-        }
+        if (totalDurationMs < 0) totalDurationMs = 0;
         remainingMs = totalDurationMs;
         setThemeColors();
 
@@ -1234,6 +1252,15 @@
 
     function startTimer() {
       if (isRunning) return;
+      if (currentMode === 'countdown') {
+        const inputs = Array.from(document.querySelectorAll('#countdownInputsBox input'));
+        if (inputs.some(field => !field.reportValidity())) return;
+        if (remainingMs <= 0 && inputs.every(field => !Number(field.value))) {
+          document.getElementById('timerSubInfo').textContent = {ru:'Укажите время', kk:'Уақытты енгізіңіз', en:'Set a duration'}[currentLang];
+          document.getElementById('inputMinutes').focus();
+          return;
+        }
+      }
 
       if (currentMode === 'stopwatch') {
         stopwatchStartTime = Date.now() - stopwatchElapsedMs;
@@ -1297,8 +1324,8 @@
     }
 
     function applyPreset(minutes) {
-      document.getElementById('inputHours').value = '00';
-      document.getElementById('inputMinutes').value = String(minutes).padStart(2, '0');
+      document.getElementById('inputHours').value = padZero(Math.floor(minutes / 60));
+      document.getElementById('inputMinutes').value = padZero(minutes % 60);
       document.getElementById('inputSeconds').value = '00';
       handleReset();
     }
@@ -1368,6 +1395,7 @@
     // --- ОБНОВЛЕНИЕ ОТОБРАЖЕНИЯ (ДИСПЛЕЙ И SVG КОЛЬЦО) ---
     function updateDisplay() {
       const digitsEl = document.getElementById('timerDigits');
+      digitsEl.classList.toggle('with-hours', currentMode !== 'stopwatch' && Math.ceil(remainingMs / 1000) >= 3600);
       const subInfoEl = document.getElementById('timerSubInfo');
       const progressRing = document.getElementById('timerProgressRing');
       const t = translations[currentLang];
@@ -1416,6 +1444,7 @@
     }
 
     function updateControlButtons() {
+      document.querySelectorAll('#countdownInputsBox input, .preset-pill').forEach(el => el.disabled = isRunning);
       const icon = document.getElementById('mainActionIcon');
       const label = document.getElementById('labelMainAction');
       const t = translations[currentLang];
@@ -1491,6 +1520,7 @@
 
     // --- ПОЛНОЭКРАННЫЙ РЕЖИМ ---
     function toggleFullscreen() {
+      if (!document.fullscreenEnabled) return;
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(() => {});
       } else {
@@ -1502,12 +1532,19 @@
     function setLanguage(lang) {
       currentLang = lang;
       if (typeof updateSoundIcon === 'function') setTimeout(updateSoundIcon, 0);
-      try { localStorage.setItem('lang', lang); } catch(e) {}
+      document.documentElement.lang = lang;
+      try {
+        localStorage.setItem('lang', lang);
+        if (lang !== 'en') localStorage.setItem('ul_lang', lang);
+      } catch {}
+      document.getElementById('fsExit').textContent = {ru:'Выйти из полного экрана',kk:'Толық экраннан шығу',en:'Exit fullscreen'}[lang];
+      document.getElementById('fsBtn').title = {ru:'На весь экран',kk:'Толық экран',en:'Fullscreen'}[lang];
       const t = translations[lang] || translations.ru;
 
       document.querySelectorAll('.lang-switcher button').forEach(b => b.classList.remove('active'));
       const activeBtn = document.getElementById(lang === 'kk' ? 'btnLangKk' : (lang === 'en' ? 'btnLangEn' : 'btnLangRu'));
       if (activeBtn) activeBtn.classList.add('active');
+      document.querySelectorAll('.lang-switcher button').forEach(b => b.setAttribute('aria-pressed', b === activeBtn));
 
       document.getElementById('appMainTitle').innerHTML = t.appTitle;
       document.getElementById('labelModePomodoro').innerText = t.modePomodoro;
@@ -1543,9 +1580,15 @@
     // --- ПЕРВОНАЧАЛЬНЫЙ СТАРТ ---
     window.addEventListener('DOMContentLoaded', () => {
       loadCustomSettings();
-      const savedLang = localStorage.getItem('lang') || 'ru';
-      setLanguage(savedLang);
-      setupCurrentInterval();
+      document.getElementById('fsBtn').hidden = !document.fullscreenEnabled;
+      let lang = window.UL_I18N?.lang || 'ru';
+      try {
+        const old = localStorage.getItem('lang');
+        const explicit = new URLSearchParams(location.search).has('lang');
+        if (!explicit && (old === 'en' || !localStorage.getItem('ul_lang')) && ['ru','kk','en'].includes(old)) lang = old;
+      } catch {}
+      setLanguage(lang);
+      switchMode('countdown');
     });
   </script>
 <script src="/assets/js/i18n.js?v=56"></script>
