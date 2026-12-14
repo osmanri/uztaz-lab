@@ -80,7 +80,13 @@
     textarea {
       resize: vertical;
     }
-    .modal-title {
+    #winnerModal {width:min(90vw,420px);padding:24px;border:0;border-radius:18px;overflow-wrap:anywhere;color:#112749}
+    #winnerModal::backdrop {background:rgba(12,31,66,.55)}
+    .lang-switcher button[aria-pressed=true]{background:#163d78;color:white}
+    #namesInput{box-sizing:border-box;width:min(100%,650px);margin:auto}
+    .control-buttons button,.lang-switcher button,#closeWinner{min-height:44px;min-width:44px;border-radius:9px}
+    #spinBtnWrap,#closeWinner{background:#136344;color:white;padding:9px 18px;border:0}
+    #winnerModalLabel {
       font-weight: bold;
     }
     .winner-name {
@@ -102,10 +108,10 @@
     <h1 class="mb-3" id="title">Колесо фортуны</h1>
 
     <!-- Language switch -->
-    <div class="lang-switcher mb-3">
-      <button class="btn btn-outline-secondary btn-sm" onclick="setLanguage('kz')">Қаз</button>
-	  <button class="btn btn-outline-secondary btn-sm" onclick="setLanguage('ru')">Рус</button>
-      <button class="btn btn-outline-secondary btn-sm" onclick="setLanguage('en')">Eng</button>
+    <div class="lang-switcher mb-3" data-site-languages data-noi18n>
+      <button class="btn btn-outline-secondary btn-sm" data-language="kz" onclick="setLanguage('kz')">Қаз</button>
+	  <button class="btn btn-outline-secondary btn-sm" data-language="ru" onclick="setLanguage('ru')">Рус</button>
+      <button class="btn btn-outline-secondary btn-sm" data-language="en" onclick="setLanguage('en')">Eng</button>
     </div>
 
     <!-- Wheel -->
@@ -113,7 +119,7 @@
 
     <!-- Buttons -->
     <div class="control-buttons mt-3">
-      <button class="btn btn-success" onclick="spinWheel()"><i class="fas fa-sync-alt"></i> <span id="spinBtn">Вращать</span></button>
+      <button class="btn btn-success" id="spinBtnWrap" onclick="spinWheel()"><i class="fas fa-sync-alt"></i> <span id="spinBtn">Вращать</span></button>
       <button class="btn btn-warning" onclick="resetWheel()"><i class="fas fa-undo"></i> <span id="resetBtn">Сброс</span></button>
       <button class="btn btn-dark" onclick="toggleFullscreen()"><i class="fas fa-expand"></i> <span id="fsBtn">На весь экран</span></button>
     </div>
@@ -127,27 +133,18 @@
     </div>
   </footer>
 
-  <!-- Winner Modal -->
-  <div class="modal fade" id="winnerModal" tabindex="-1" aria-labelledby="winnerModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content border-success">
-        <div class="modal-header bg-success text-white">
-          <h5 class="modal-title" id="winnerModalLabel">🎯 Колесо выбрало...</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
-        </div>
-        <div class="modal-body">
-          <p class="winner-name" id="winnerName">Имя</p>
-        </div>
-      </div>
-    </div>
-  </div>
+  <dialog id="winnerModal" aria-labelledby="winnerModalLabel" aria-describedby="winnerName" data-noi18n>
+    <h2 id="winnerModalLabel"></h2>
+    <p class="winner-name" id="winnerName"></p>
+    <form method="dialog"><button class="btn btn-success" id="closeWinner" autofocus>Закрыть</button></form>
+  </dialog>
 
   <!-- Sounds -->
   <audio id="spinSound" src="sounds/spin.mp3" preload="auto"></audio>
   <audio id="winnerSound" src="sounds/winner.mp3" preload="auto"></audio>
 
   <!-- JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
   <script>
     let names = [];
     let currentAngle = 0;
@@ -188,6 +185,10 @@
 
     function setLanguage(lang) {
       currentLang = lang;
+      document.documentElement.lang = lang === 'kz' ? 'kk' : lang;
+      try { if (lang !== 'en') localStorage.setItem('ul_lang', document.documentElement.lang); } catch {}
+      document.querySelectorAll('.lang-switcher button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.language===lang));
+      document.getElementById('closeWinner').textContent = {ru:'Закрыть',kz:'Жабу',en:'Close'}[lang];
       document.getElementById('title').innerText = translations[lang].title;
       document.getElementById('inputLabel').innerText = translations[lang].inputLabel;
       document.getElementById('spinBtn').innerText = translations[lang].spin;
@@ -241,16 +242,24 @@
     function spinWheel() {
       if (isSpinning) return;
       names = parseInput();
-      if (names.length < 2) return alert("Введите минимум два значения.");
+      if (names.length < 2) {
+        alert({ru:'Введите минимум два значения.',kz:'Кемінде екі мән енгізіңіз.',en:'Enter at least two entries.'}[currentLang]);
+        document.getElementById('namesInput').focus();
+        return;
+      }
+      document.getElementById('resetBtn').parentElement.disabled = true;
       isSpinning = true;
+      document.getElementById('namesInput').readOnly = true;
+      document.getElementById('spinBtnWrap').disabled = true;
 
       spinSound.currentTime = 0;
-      spinSound.play();
+      spinSound.play().catch(() => {});
 
       let targetAngle = Math.random() * 2 * Math.PI;
       let spins = 10;
       let totalRotation = spins * 2 * Math.PI + targetAngle;
-      let duration = 3000;
+      const startAngle = currentAngle;
+      const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 3000;
       let start = null;
 
       function animate(timestamp) {
@@ -258,12 +267,15 @@
         let progress = (timestamp - start) / duration;
         if (progress > 1) progress = 1;
         let easeOut = 1 - Math.pow(1 - progress, 3);
-        currentAngle = easeOut * totalRotation;
+        currentAngle = startAngle + easeOut * totalRotation;
         drawWheel(names);
         if (progress < 1) {
           requestAnimationFrame(animate);
         } else {
+          document.getElementById('resetBtn').parentElement.disabled = false;
           isSpinning = false;
+          document.getElementById('namesInput').readOnly = false;
+          document.getElementById('spinBtnWrap').disabled = false;
           spinSound.pause();
           spinSound.currentTime = 0;
 
@@ -279,24 +291,26 @@
 
     function showWinner(name) {
       winnerSound.currentTime = 0;
-      winnerSound.play();
+      winnerSound.play().catch(() => {});
       document.getElementById("winnerName").textContent = name;
-      const winnerModal = new bootstrap.Modal(document.getElementById('winnerModal'));
-      winnerModal.show();
+      document.getElementById('winnerModal').showModal();
     }
 
     function resetWheel() {
+      if (isSpinning) return;
+      if (parseInput().length && !confirm({ru:'Очистить список?',kz:'Тізімді тазалау керек пе?',en:'Clear the list?'}[currentLang])) return;
       document.getElementById('namesInput').value = "";
       names = [];
       currentAngle = 0;
+      document.getElementById("winnerName").textContent = "";
       drawWheel([""]);
     }
 
     function toggleFullscreen() {
       if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen();
+        document.documentElement.requestFullscreen().catch(()=>{});
       } else {
-        document.exitFullscreen();
+        document.exitFullscreen().catch(()=>{});
       }
     }
 
@@ -308,7 +322,10 @@
     });
 
     drawWheel([""]);
-    setLanguage('ru');
+    document.addEventListener('DOMContentLoaded',()=>{
+      setLanguage(window.UL_I18N?.lang === 'kk' ? 'kz' : 'ru');
+      if (!document.fullscreenEnabled) document.getElementById('fsBtn').parentElement.hidden = true;
+    });
   </script>
 	
 	<!-- КНОПКИ ПОД КОЛЕСОМ -->
