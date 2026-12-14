@@ -5,6 +5,7 @@
 .sb-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px;margin:0 0 14px}
 .sb-works{flex:1 1 260px;margin:0}
 .sb-works select{width:100%}
+.sb-bar-acts .ai-btn[hidden]{display:none!important}
 .sb-bar-acts{display:flex;flex-wrap:wrap;gap:8px}
 .sb-bar-acts .ai-btn,.sb-add,.sb-exp .ai-btn,.sb-b .ai-btn,#sbCheck,#sbToCheck{min-height:44px;display:inline-flex;align-items:center;gap:8px}
 .sb-saved{flex-basis:100%;margin:0;min-height:1.4em;font-size:14px;color:#636363}

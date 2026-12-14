@@ -102,7 +102,8 @@ function drawWorks() {
   const here = list.some((w) => w.id === work.id);
   sel.innerHTML = (here ? '' : `<option value="" selected>${esc(empty(work) ? T('Новая работа: начните заполнять') : title(work))}</option>`) +
     list.map((w) => `<option value="${esc(w.id)}"${w.id === work.id ? ' selected' : ''}>${esc(title(w))}</option>`).join('');
-  $('sbDelWork').disabled = !list.some((w) => w.id === work.id);
+  $('sbDup').hidden = empty(work);
+  $('sbDelWork').hidden = !here;
 }
 
 // ---------- meta ----------
@@ -239,6 +240,11 @@ function bind() {
     save(); draw(`[data-i="${work.tasks.length - 1}"][data-f=goal]`); preview();
   });
   $('sbNew').addEventListener('click', () => {
+    if (empty(work) && !readAll().some(w => w.id === work.id)) {
+      $('sbSubj').focus();
+      say(T('Укажите предмет, чтобы начать работу.', 'Жұмысты бастау үшін пәнді көрсетіңіз.'));
+      return;
+    }
     if (!persistBeforeLeaving()) return;
     work = newWork(); fillMeta(); draw(); save(true); preview();
     $('sbSubj').focus();
@@ -246,6 +252,7 @@ function bind() {
   });
   $('sbExample').addEventListener('click', loadExample);
   $('sbDup').addEventListener('click', () => {
+    if (empty(work)) return;
     if (!persistBeforeLeaving()) return;
     work = normalize({ ...JSON.parse(JSON.stringify(work)), id: uid() });
     work.section = (work.section ? work.section + ' ' : '') + T('(копия)');
