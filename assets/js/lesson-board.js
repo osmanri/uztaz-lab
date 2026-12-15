@@ -1,4 +1,4 @@
-import {T,el,action} from './lesson-files.js?v=5';
+import {T,el,action} from './lesson-files.js?v=6';
 import {unzipSync,strFromU8} from './files-vendor.js?v=1';
 
 // Read only slide text and embedded pictures. Ignore external links, scripts and OLE.

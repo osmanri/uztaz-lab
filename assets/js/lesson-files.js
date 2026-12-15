@@ -192,11 +192,24 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
     }
     if(!ctx.files.length){filters.replaceChildren();return rows;}
     if(!rows.length && group==='offline' && !available.length){
-      ops.textContent=T('На устройстве пока нет копий. Откройте «Все» и обновите файлы с интернетом.','Құрылғыда көшірме жоқ. Интернетке қосылып, «Барлығы» бөлімінде файлдарды жаңартыңыз.');
-      if(!navigator.onLine){
-        const link=el('a',T('Принять с телефона','Телефоннан қабылдау'));
-        link.href='#receive';ops.append(link);
+      const empty=el('div',null,'mat-copies');
+      empty.append(el('strong',T('На этом устройстве','Осы құрылғыда')+' · 0 / '+ctx.files.length));
+      if(navigator.onLine){
+        const retry=action(T('Обновить файлы','Файлдарды жаңарту'),refresh,'tf-main');
+        retry.disabled=working();
+        empty.append(el('span',T('Для работы без сети дождитесь загрузки копий.','Офлайн жұмыс үшін көшірмелер жүктелгенше күтіңіз.')),retry);
+      }else{
+        const link=el('a',T('Принять с телефона','Телефоннан қабылдау'),'tf-main');
+        link.href='#receive';
+        empty.append(el('span',T('Облако недоступно. Передайте файл с телефона или обновите файлы после подключения.','Бұлтқа байланыс жоқ. Файлды телефоннан жіберіңіз немесе интернетке қосылғанда жаңартыңыз.')),link);
       }
+      const names=el('details');
+      names.append(el('summary',T('Каких файлов нет на устройстве','Құрылғыда жоқ файлдар')));
+      const files=el('ul');
+      for(const file of ctx.files)files.append(el('li',file.name));
+      names.append(files);
+      empty.append(names);
+      ops.append(empty);
       return rows;
     }
     if(!rows.length){ops.textContent=T('Здесь пока нет файлов. Выберите «Все» или измените поиск.','Файлдар жоқ. «Барлығы» бөлімін таңдаңыз немесе іздеуді өзгертіңіз.');return rows;}

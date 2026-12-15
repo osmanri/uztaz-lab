@@ -15,6 +15,7 @@ with sync_playwright() as w:
         p.set_default_timeout(8500)
         errors = []
         failed = True
+        no_copies = True
         p.on('pageerror', lambda e: errors.append(str(e)))
         p.on('console', lambda e: print('console', e.text[:120]) if e.type == 'error' and 'Failed to load' not in e.text else None)
 
@@ -28,7 +29,7 @@ with sync_playwright() as w:
                 return r.fulfill(json=[dict(id='f' + str(i), name=k, metadata=dict(size=4), created_at='2026-12-14T00:00:00Z') for i, k in enumerate(keys)])
             for i, k in enumerate(keys):
                 if u.endswith(k):
-                    if i == 2 and failed:
+                    if no_copies or (i == 2 and failed):
                         return r.abort('connectionreset')
                     return r.fulfill(body=b'ABCD' if i else b'TEST', content_type='application/octet-stream')
             return r.abort()
@@ -44,6 +45,17 @@ with sync_playwright() as w:
           return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-')
         }''')
         login(True)
+        p.wait_for_selector('.tf-delete:enabled')
+        p.click('#tfPanel .fa-download >> ..')
+        assert '0 / 3' in p.inner_text('.mat-copies')
+        p.click('.mat-copies summary')
+        assert 'Table.xlsx' in p.inner_text('.mat-copies')
+        c.set_offline(True)
+        p.wait_for_selector('.mat-copies a[href="#receive"]')
+        c.set_offline(False)
+        p.wait_for_selector('.mat-copies button:enabled')
+        no_copies = False
+        p.click('.mat-copies button')
         p.wait_for_selector('.tf-delete:enabled')
         assert '2 / 3' in p.inner_text('.mat-copies'), p.inner_text('#tfPanel')[:360]
         p.click('.lf-row .fa-calendar-plus >> ..')
