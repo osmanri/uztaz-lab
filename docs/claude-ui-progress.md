@@ -77,7 +77,7 @@
 
 - Эмодзи как значки кнопок: board-game, cell-structure, escape-room, electric-circuits, history-timeline, photosynthesis-simulator, grammar-trainer, lens-simulator, detective-game, motion-simulator, molecule-constructor, kazakhstan-map, qr-generator, math-task-generator и ещё несколько. Автозамена на лету отклонена: она ломает ключи переводов в `i18n.js`. Заменять нужно в самих страницах вместе с KK.
 - Строки KK, совпавшие с RU (проверить переводчику, часть — общие слова): differentiated-tasks 19, kazakhstan-map 38, molecule-constructor 26, escape-room 7, crossword-generator 7, qr-generator 5, lens-simulator 5.
-- Системные окна: `confirm()` в card-constructor, `prompt()` в economic-simulator (вклад, кредит), idea-board (новая колонка), electric-circuits, lens-simulator, motion-simulator, probability-simulator. Их надо заменять диалогом страницы, как сделано в randomizer.
+- Системные окна: `prompt()` в economic-simulator (вклад, кредит), electric-circuits, lens-simulator, motion-simulator, probability-simulator нужно заменять диалогом страницы, как сделано в randomizer. Уже заменены: `confirm()` при импорте набора в card-constructor (теперь `ulConfirm`), `prompt()` «название колонки» в idea-board (колонка создаётся сразу, название выделено для правки на месте). Проверено сценарием на 390 px: системных окон нет, ошибок консоли нет.
 - Подписи экспорта: «Экспорт JSON», «Экспорт CSV», «PNG» нужно сделать понятнее («Сохранить набор в файл (.json)», «Таблица для Excel (.csv)»).
 
 ## Для другого агента и владельца (вне моей зоны)

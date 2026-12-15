@@ -1338,13 +1338,22 @@
 
     // --- ОПЕРАЦИИ НАД КОЛОНКАМИ ---
     function addNewColumn() {
-      const title = prompt("Введите название новой колонки:", "Новая колонка");
-      if (!title || !title.trim()) return;
-
+      // Колонка создаётся сразу, название правится на месте (без системного окна prompt)
       const colId = `col_${Date.now()}`;
-      boardState.columns.push({ id: colId, title: title.trim() });
+      boardState.columns.push({ id: colId, title: "Новая колонка" });
       saveStateToStorage();
       renderBoard();
+      const titles = document.querySelectorAll('.column-title-editable');
+      const last = titles[titles.length - 1];
+      if (last) {
+        last.scrollIntoView({ block: 'nearest', inline: 'center' });
+        last.focus();
+        const range = document.createRange();
+        range.selectNodeContents(last);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
     }
 
     async function deleteColumn(colId) {

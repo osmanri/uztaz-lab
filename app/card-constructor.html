@@ -1673,7 +1673,7 @@
       if (!file) return;
 
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = async (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
           const ids = new Set();
@@ -1684,9 +1684,9 @@
             ids.add(card.id);
             return true;
           })) throw Error('Invalid deck');
-          if (deckData.cards.length && !confirm(document.documentElement.lang === 'kk'
+          if (deckData.cards.length && !(await ulConfirm(document.documentElement.lang === 'kk'
             ? 'Қазіргі жинақты файлдағы карточкалармен ауыстыру керек пе?'
-            : 'Заменить текущий набор карточками из файла?')) return;
+            : 'Заменить текущий набор карточками из файла?'))) return;
           deckData = parsed;
           const saved = saveDeckToStorage();
           document.getElementById('deckTitleInput').value = deckData.title || '';
