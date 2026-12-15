@@ -27,9 +27,26 @@
   // Never expose the class, subject or notes on a shared home screen.
   function continuation(){
     const plans=read('ul_planner',[]);
-    const last=Array.isArray(plans)&&plans.find(p=>p&&p.id&&p.parts&&['bundle','week','bridge'].includes(p.task));
-    const draft=read('ul_context',{}).topic;
+    const records=Array.isArray(plans)?plans.filter(p=>p&&p.id&&p.parts&&['bundle','week','bridge'].includes(p.task)):[];
+    let account=null;
+    try {
+      if (!sessionStorage.getItem('teacher-session')) account=read('teacher-session',null)?.user?.id;
+    } catch {}
+    const key='ul_recent_lessons_'+account;
+    const recent=account?read(key,[]):[];
+    const byId=new Map(records.map(r=>[r.id,r]));
+    const owned=(Array.isArray(recent)?recent:[]).filter(item=>item&&!item.hidden&&byId.get(item.id)?.personalShortcut);
+    const last=owned.length?byId.get(owned[0].id):records.find(r=>!r.personalShortcut);
+    const draft=!records.length&&read('ul_context',{})?.topic;
     const link=$('tdContinue');
+    const panel=$('tdRecent');
+    panel.hidden=true;
+    $('tdOthers').open=false;
+    $('tdLinks').textContent='';
+    $('tdHide').onclick=null;
+    $('tdContinueTopic').textContent='';
+    $('tdContinueMeta').textContent='';
+    link.href='/lesson#bundle';
     link.hidden=!last&&!draft;
     $('tdSample').hidden=!link.hidden;
     if(link.hidden)return;
@@ -41,6 +58,35 @@
     $('tdContinueTopic').textContent=last?types[last.task]:T('Продолжить подготовку','Дайындықты жалғастыру');
     $('tdContinueMeta').textContent=[T('На этом устройстве','Осы құрылғыда'),last&&last.date?niceDay(last.date):''].filter(Boolean).join(' · ');
     link.href=last?'/lesson#resume='+encodeURIComponent(last.id):'/lesson#bundle';
+    if(!owned.length)return;
+    const label=r=>[r.grade,r.topic].filter(Boolean).join(' · ')||types[r.task];
+    const time=item=>new Date(item.updated).toLocaleString(KK?'kk-KZ':'ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    $('tdContinueTopic').textContent=label(last);
+    $('tdContinueMeta').textContent=T('На этом устройстве','Осы құрылғыда')+' · '+time(owned[0]);
+    panel.hidden=false;
+    $('tdOthers').hidden=owned.length<2;
+    $('tdOthersLabel').textContent=T('Другие недавние уроки','Басқа соңғы сабақтар');
+    for(const item of owned.slice(1,6)){
+      const a=document.createElement('a');
+      a.href='/lesson#resume='+encodeURIComponent(item.id);
+      a.textContent=label(byId.get(item.id))+' · '+time(item);
+      $('tdLinks').appendChild(a);
+    }
+    const hide=$('tdHide');
+    hide.textContent=T('Скрыть ярлык','Жарлықты жасыру');
+    hide.title=T('Урок останется в истории','Сабақ тарихта қалады');
+    hide.onclick=()=>{
+      const list=read(key,[]);
+      if(!Array.isArray(list))return;
+      const item=list.find(entry=>entry?.id===last.id&&entry.updated===owned[0].updated);
+      if(item){
+        item.hidden=true;
+        try{localStorage.setItem(key,JSON.stringify(list));}
+        catch{hide.textContent=T('Не удалось скрыть','Жасыру мүмкін болмады');return;}
+      }
+      continuation();
+      (link.hidden?$('tdSample'):link).focus();
+    };
   }
   continuation();
   const choose=$('tdChoose');
@@ -53,7 +99,7 @@
     }
   });
   window.addEventListener('pageshow',continuation);
-  window.addEventListener('storage',e=>{if(!e.key||['ul_planner','ul_context'].includes(e.key))continuation();});
+  window.addEventListener('storage',e=>{if(!e.key||['ul_planner','ul_context','teacher-session','teacher-signout'].includes(e.key)||e.key.startsWith('ul_recent_lessons_'))continuation();});
 
   // Tools: pinned (stars from the catalog, first 3) and recently opened
   var POPULAR = [

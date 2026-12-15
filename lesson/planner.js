@@ -56,9 +56,30 @@ const start = localDate(new Date(), (8 - new Date().getDay()) % 7 || 7);
 const panels = { bridge: 'memory', bundle: 'bundle', week: 'week' };
 const load = () => read('planner', []);
 const recordId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-function update(r) {
+function personalAccount() {
+  try {
+    if (sessionStorage.getItem('teacher-session')) return null;
+    return JSON.parse(localStorage.getItem('teacher-session'))?.user?.id || null;
+  } catch { return null; }
+}
+function update(r, creator = null) {
   const history = load().filter((item) => item.id !== r.id);
-  return write('planner', [r, ...history]);
+  // Keep account identifiers out of the teaching material and its exports.
+  const account = personalAccount();
+  const key = 'ul_recent_lessons_' + account;
+  let recent = [];
+  try { recent = JSON.parse(localStorage.getItem(key)) || []; } catch {}
+  if (!Array.isArray(recent)) recent = [];
+  const own = account && (creator === account || recent.some(item => item?.id === r.id));
+  if (creator) r.personalShortcut = true;
+  if (!write('planner', [r, ...history])) return false;
+  if (own) {
+    const ids = new Set(history.map(item => item.id));
+    const entries = recent.filter(item => ids.has(item?.id));
+    entries.unshift({ id: r.id, updated: Date.now() });
+    try { localStorage.setItem(key, JSON.stringify(entries)); } catch {}
+  }
+  return true;
 }
 function label(r, k) {
   if (k.startsWith('day')) {
@@ -426,6 +447,7 @@ export function planner(transfer) {
       $('start').focus();
       return;
     }
+    const creator = personalAccount();
     const r = { ...c, id: recordId(), date: localDate(), task };
     const params = { ...c, task };
     if (task === 'bridge') {
@@ -450,7 +472,7 @@ export function planner(transfer) {
     }
     function finish(parts) {
       r.parts = parts;
-      if (update(r)) {
+      if (update(r, creator)) {
         if (task === 'bridge' && value('note') === note) {
           $('note').value = '';
           write('notedraft', '');
@@ -474,7 +496,7 @@ export function planner(transfer) {
       // The sample belongs to its own class and topic: show them in the fields too.
       for (const k of ['grade', 'subject', 'topic']) $(k).value = r[k];
       write('context', context());
-      update(r);
+      update(r, personalAccount());
       refresh();
       show(r);
     };

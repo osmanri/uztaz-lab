@@ -213,3 +213,8 @@ html:lang(kk) body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContin
  #tdContinue{gap:9px;padding:11px}
  #tdContinue .td-continue-txt{flex-basis:calc(100% - 55px)}
 }
+.td-recent:not([hidden]){display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;margin:-10px 0 14px}
+.td-recent details{flex:1;min-width:min(210px,100%)}
+.td-recent :is(summary,button,a){cursor:pointer;color:#1747a5;line-height:1.45;padding:11px 4px;min-height:44px;overflow-wrap:anywhere}
+.td-recent button{background:none;border:0;font:inherit;color:#505968}
+.td-recent a{display:block;border-top:1px solid #e1e6ef}
