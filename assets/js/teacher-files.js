@@ -1,6 +1,6 @@
 import {organizer,el,hasCopy} from './lesson-files.js?v=6';
 import {guide,receiveShare} from './lesson-guide.js?v=7';
-import {command,offerBoard,closeBoard} from './lesson-board.js?v=6';
+import {command,offerBoard,closeBoard} from './lesson-board.js?v=7';
 import {mountNearby} from './nearby.js?v=4';
 let localReader=null;
 import {pack,unpack} from './offline-folder.js?v=1';
@@ -550,8 +550,8 @@ async function checkViewer(){
     const page=await (await caches.open('ul-pages')).match('/my');
     if(!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
     const assets=await caches.open('ul-files');
-    const urls=[import.meta.url,'./lesson-guide.js?v=7','./lesson-board.js?v=6','./lesson-files.js?v=6','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=4','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
-      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=26','../css/teacher-files.css?v=7'];
+    const urls=[import.meta.url,'./lesson-guide.js?v=7','./lesson-board.js?v=7','./lesson-files.js?v=6','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=4','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
+      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=26','../css/teacher-files.css?v=8'];
     const found=await Promise.all(urls.map(u=>assets.match(new URL(u,import.meta.url),{ignoreVary:true})));
     if(found.some(r=>!r?.ok)) throw Error();
     ready.className='tf-ready';

@@ -54,9 +54,14 @@ export function command(key){receive(key);}
 export function closeBoard(){dismiss();}
 export function offerBoard(dialog,blob,type,url,plain){
   if(!['pdf','pptx','jpg','jpeg','png','webp','txt','docx'].includes(type))return;
-  const start=action(T('На доску','Тақтаға'),open,'tf-main');
+  const start=action(T('На доску','Тақтаға'),()=>open(false),'tf-main');
+  const preview=action(T('Что увидят ученики','Оқушылар не көреді'),()=>open(true),'lf-preview');
+  const hint=el('p',T('Проверьте страницы до показа. Всё содержимое файла будет видно классу.','Көрсетер алдында беттерді тексеріңіз. Сынып файлдың барлық мазмұнын көреді.'));
+  if(type==='pptx'||type==='docx')hint.append(' ',T('Упрощённый вид. Для точной вёрстки используйте PDF.','Жеңілдетілген көрініс. Пішімді сақтау үшін PDF қолданыңыз.'));
+  hint.prepend(preview);
+  dialog.querySelector('#tfBody').before(hint);
   dialog.querySelector('#tfClose').before(start);
-  let task,timer,active=false;
+  let task,timer,active=false,returnFocus=start;
   const board=el('div',null,'lf-board'),area=el('div',null,'lf-screen'),tools=el('div',null,'lf-row');
   const time=el('b'),winner=el('b'),size=el('input'),page=el('span');
   function exit(){
@@ -64,21 +69,34 @@ export function offerBoard(dialog,blob,type,url,plain){
     active=false;receive=()=>{};clearInterval(timer);task?.destroy();task=null;
     document.removeEventListener('keydown',keys);
     if(document.fullscreenElement===board)document.exitFullscreen().catch(()=>{});
-    board.remove();dialog.classList.remove('lf-show');start.focus();
+    board.remove();dialog.classList.remove('lf-show','lf-previewing');returnFocus.focus();
   }
-  dismiss=()=>{exit();start.remove();};
+  dismiss=()=>{exit();start.remove();hint.remove();};
   function keys(e){
-    if(e.target===size)return;
+    if(e.target===size && e.key!=='Escape')return;
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();receive(e.key==='ArrowRight'?'next':'prev');}
     if(e.key==='Escape'){e.preventDefault();exit();}
   }
-  async function open(){
+  async function open(previewing){
     if(active)return;
     active=true;
     dialog.append(board);dialog.classList.add('lf-show');
-    board.replaceChildren(area,tools);board.requestFullscreen?.().catch(()=>{});
+    returnFocus=previewing?preview:start;
+    board.replaceChildren(area,tools);
+    function present(){
+      dialog.classList.remove('lf-previewing');
+      project.remove();
+      back.focus();
+      board.requestFullscreen?.().catch(()=>{});
+    }
+    const project=action(T('Показать классу','Сыныпқа көрсету'),present,'tf-main lf-present');
     const back=action(T('Выйти с доски','Тақтадан шығу'),exit);
     tools.replaceChildren(back);
+    document.addEventListener('keydown',keys);
+    if(previewing){
+      dialog.classList.add('lf-previewing');
+      back.focus();
+    }else present();
     area.textContent=T('Открываем…','Ашылуда…');
     try{
       let deck;
@@ -138,7 +156,8 @@ export function offerBoard(dialog,blob,type,url,plain){
           if(busy)pending=true;else render();
         }
       };
-      document.addEventListener('keydown',keys);render();
+      if(previewing)tools.prepend(project);
+      render();
     }catch{area.textContent=T('Не удалось показать документ. Скачайте оригинал.','Құжат көрсетілмеді. Түпнұсқаны жүктеңіз.');}
   }
 }

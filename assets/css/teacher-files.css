@@ -170,3 +170,6 @@ html:lang(kk) #matNav a:last-child{flex:1.25}
 @media(max-width:640px){
  .lf-checklist li{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 }
+#tfDialog .lf-preview{margin:0 10px 6px 0}
+.tf #tfDialog.lf-previewing{width:min(920px,94vw);height:82dvh;border-radius:14px}
+.lf-previewing .lf-board{border:3px solid #78aaff}
