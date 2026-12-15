@@ -1278,13 +1278,13 @@
 
   <!-- ИЗОЛИРОВАННЫЙ ВЕБ-ВОРКЕР PYODIDE -->
   <script id="pyodideWorkerScript" type="text/plain">
-    importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");
 
     let pyodide = null;
     let isReady = false;
 
     async function init() {
       try {
+        importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");
         pyodide = await loadPyodide({
           indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/"
         });
@@ -1582,13 +1582,37 @@ _err_text = _stderr.getvalue()
       }
 
       // 2. Инициализация Web Worker
+      // Only restart the runtime. Reinitializing the task would replace the editor text.
+      const retryPython = document.createElement('button');
+      retryPython.type = 'button';
+      retryPython.id = 'retryPython';
+      retryPython.hidden = true;
+      retryPython.style.cssText = 'border:0;border-radius:12px;padding:8px 10px;color:#132c49;background:#fff;font:inherit;cursor:pointer';
+      engineStatusText.after(retryPython);
+      function pythonUnavailable() {
+        const kk = currentLang === 'kz' || (currentLang !== 'en' && document.documentElement.lang === 'kk');
+        retryPython.textContent = kk ? 'Python қайта жүктеу' : currentLang === 'en' ? 'Retry Python' : 'Загрузить Python снова';
+        engineStatusText.hidden = true;
+        retryPython.hidden = false;
+        appendConsoleLine(kk ? 'Python жүктелмеді. Интернетті тексеріп, қайталаңыз. Код редакторда қалды.'
+          : currentLang === 'en' ? 'Python could not load. Check your connection and retry. Your code is still in the editor.'
+          : 'Python не загрузился. Проверьте интернет и повторите загрузку. Код остался в редакторе.', 'console-stderr');
+      }
+      retryPython.onclick = spawnWorker;
+      window.addEventListener('online', () => { if (!retryPython.hidden) spawnWorker(); });
+
       function spawnWorker() {
+        retryPython.hidden = true;
+        engineStatusText.hidden = false;
+        runCodeBtn.disabled = checkSolutionBtn.disabled = true;
         if (worker) {
           try { worker.terminate(); } catch (e) {}
         }
 
         const scriptBlob = new Blob([document.getElementById('pyodideWorkerScript').textContent], { type: 'application/javascript' });
-        worker = new Worker(URL.createObjectURL(scriptBlob));
+        const workerURL = URL.createObjectURL(scriptBlob);
+        worker = new Worker(workerURL);
+        URL.revokeObjectURL(workerURL);
 
         isWorkerReady = false;
         statusDot.className = 'status-dot';
@@ -1606,7 +1630,7 @@ _err_text = _stderr.getvalue()
             isWorkerReady = false;
             statusDot.className = 'status-dot error';
             engineStatusText.textContent = I18N[currentLang].engine_error || 'Ошибка Python Runtime';
-            appendConsoleLine('Ошибка загрузки Python Runtime (Pyodide): ' + (msg.error || 'проверьте подключение к сети.'), 'console-stderr');
+            pythonUnavailable();
           } else if (msg.type === 'run_result') {
             if (executionTimeout) {
               clearTimeout(executionTimeout);
@@ -1625,7 +1649,7 @@ _err_text = _stderr.getvalue()
           isWorkerReady = false;
           statusDot.className = 'status-dot error';
           engineStatusText.textContent = I18N[currentLang].engine_error || 'Ошибка Python Runtime';
-          appendConsoleLine('Worker error: ' + (err.message || 'Ошибка сети при обращении к CDN Pyodide'), 'console-stderr');
+          pythonUnavailable();
         };
       }
 

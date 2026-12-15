@@ -13,6 +13,11 @@ with sync_playwright() as w:
         p.on('pageerror',lambda e:errors.append(str(e)))
         p.on('console',lambda e:print(e.text[:100]) if e.type=='error' and 'Failed to load' not in e.text else None)
         p.set_default_timeout(10000)
+        # Capture the Web Share payload in the test tab. Never open a real share sheet.
+        p.add_init_script("""Object.defineProperties(navigator,{
+          canShare:{value:({files})=>files.length===1},
+          share:{value:async ({files})=>{window.captured=JSON.parse(await files[0].text())}}
+        })""")
         p.goto(base+'/sor-builder?lang='+lang,timeout=30000)
         p.click('#sbExample')
         p.fill('#sbGrade','5Б')
@@ -34,6 +39,14 @@ with sync_playwright() as w:
         data=json.loads(raw)
         assert data['tasks'][0]['text']==text and 'grade' not in data
         assert works()[0]==original
+        p.click('#sbTemplate')
+        assert p.is_disabled('#sbSend') and not p.evaluate('!!window.captured')
+        p.check('#sbReviewed')
+        p.click('#sbSend')
+        p.wait_for_function('!!window.captured')
+        sent=p.evaluate('window.captured')
+        assert 'grade' not in sent and sent['tasks'][0]['text']==original['tasks'][0]['textA']
+        assert all(set(t)=={'text','points'} for t in sent['tasks'])
         def upload(content):
             p.set_input_files('#sbTemplateFile',dict(name='test.ustaz.json',mimeType='application/json',buffer=content))
             p.wait_for_selector('#sbExchange[open]')
