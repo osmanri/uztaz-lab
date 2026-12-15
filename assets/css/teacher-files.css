@@ -163,3 +163,10 @@
 html:lang(kk) #matNav a:nth-child(3){flex:.6}
 html:lang(kk) #matNav a:last-child{flex:1.25}
 @media(max-width:650px){#mainContent .materials{padding-top:23px}}
+.lf-checklist{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.lf-checklist li{padding:12px;background:white;border-radius:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.lf-checklist span{grid-column:1;color:#35485d}
+.lf-checklist :is(a,button){grid-column:2;grid-row:1/3}
+@media(max-width:640px){
+ .lf-checklist li{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+}

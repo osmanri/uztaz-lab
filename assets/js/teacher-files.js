@@ -1,6 +1,6 @@
-import {organizer,el,hasCopy} from './lesson-files.js?v=4';
-import {guide,receiveShare} from './lesson-guide.js?v=5';
-import {command,offerBoard,closeBoard} from './lesson-board.js?v=4';
+import {organizer,el,hasCopy} from './lesson-files.js?v=5';
+import {guide,receiveShare} from './lesson-guide.js?v=6';
+import {command,offerBoard,closeBoard} from './lesson-board.js?v=5';
 import {mountNearby} from './nearby.js?v=4';
 let localReader=null;
 import {pack,unpack} from './offline-folder.js?v=1';
@@ -257,7 +257,7 @@ function enter(session) {
     } catch { message(T('Браузер не разрешает сохранение.','Браузер сақтауға рұқсат бермейді.')); }
   }));
   folderControls(ctx);
-  ctx.org=organizer(ctx,{draw,show,get:getFile,stored,valid,viewer:checkViewer,working:()=>working});
+  ctx.org=organizer(ctx,{draw,show,get:getFile,stored,valid,viewer:checkViewer,working:()=>working,refresh:()=>sync(ctx)});
   $('Pick').onchange=()=>{
     const files=Array.from($('Pick').files);
     $('Pick').value='';
@@ -550,8 +550,8 @@ async function checkViewer(){
     const page=await (await caches.open('ul-pages')).match('/my');
     if(!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
     const assets=await caches.open('ul-files');
-    const urls=[import.meta.url,'./lesson-guide.js?v=5','./lesson-board.js?v=4','./lesson-files.js?v=4','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=4','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
-      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=26','../css/teacher-files.css?v=6'];
+    const urls=[import.meta.url,'./lesson-guide.js?v=6','./lesson-board.js?v=5','./lesson-files.js?v=5','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=4','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
+      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=26','../css/teacher-files.css?v=7'];
     const found=await Promise.all(urls.map(u=>assets.match(new URL(u,import.meta.url),{ignoreVary:true})));
     if(found.some(r=>!r?.ok)) throw Error();
     ready.className='tf-ready';

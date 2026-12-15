@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {unzipSync} from 'fflate';
-import {selectFiles,makeArchive,verify} from '../assets/js/lesson-files.js';
+import {selectFiles,makeArchive,verify,inspectCopies} from '../assets/js/lesson-files.js';
 
 const a={name:'Дроби.pdf',classroom:'5А',planned:'2026-12-15',opened:1,path:'a',size:3};
 const b={name:'Первый.pptx',classroom:'6Б',opened:5,path:'b',size:2};
@@ -44,4 +44,14 @@ test('Offline readiness rejects a different version even at equal byte length',a
   const local=new Map([['a',{id:'old',blob:new Blob(['abc'])}]]);
   assert.deepEqual(await verify([{...a,id:'new'}],local),[a.name]);
   assert.deepEqual(await verify([{...a,id:'old'}],local),[]);
+});
+
+test('Readiness distinguishes duplicate names and unreadable copies by path',async()=>{
+  const rows=[a,{...a,path:'b'},{...a,path:'c'}];
+  const local=new Map([
+    ['a',{blob:new Blob(['abc'])}],
+    ['b',{blob:{size:3,arrayBuffer:async()=>{throw Error('unreadable');}}}]
+  ]);
+  const report=await inspectCopies(rows,local);
+  assert.deepEqual(report.map(({file,available})=>[file.path,available]),[['a',true],['b',false],['c',false]]);
 });

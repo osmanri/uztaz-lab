@@ -48,18 +48,35 @@ export function hasCopy(file,local){
   const row=local.get(file.path);
   return !!file.size && row?.blob?.size===file.size && (!row.id || !file.id || row.id===file.id);
 }
-export async function verify(rows,local){
-  const missing=[];
-  for(const f of rows){
-    try{
-      const blob=local.get(f.path)?.blob;
-      if(!hasCopy(f,local))throw Error();
-      await blob.arrayBuffer();
-    }catch{missing.push(f.name);}
+// Compare by storage path. Two uploads may have the same display name.
+export async function inspectCopies(rows,local){
+  const results=[];
+  for(const file of rows){
+    let available=false;
+    if(hasCopy(file,local)){
+      try{
+        const data=await local.get(file.path).blob.arrayBuffer();
+        available=data.byteLength===file.size;
+      }catch{ /* A file can disappear while this page is open. */ }
+    }
+    results.push({file,available});
   }
-  return missing;
+  return results;
 }
-export function organizer(ctx,{draw,show,get,stored,valid,viewer,working}){
+export async function verify(rows,local){
+  return (await inspectCopies(rows,local)).filter(item=>!item.available).map(item=>item.file.name);
+}
+function displayHint(name){
+  switch(name.split('.').pop().toLowerCase()){
+    case 'docx':return T('На доске только текст без оформления','Тақтада тек пішімсіз мәтін');
+    case 'pptx':return T('Упрощённые слайды. Проверьте вёрстку','Жеңілдетілген слайдтар. Пішімін тексеріңіз');
+    case 'txt':return T('На доске текст до 1 МБ','Тақтада 1 МБ дейінгі мәтін');
+    case 'pdf':case 'png':case 'jpg':case 'jpeg':case 'webp':
+      return T('Формат поддерживается на доске','Бұл пішімді тақтада көрсетуге болады');
+    default:return T('Скачайте оригинал и откройте в приложении','Түпнұсқаны жүктеп алып, қолданбада ашыңыз');
+  }
+}
+export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh}){
   const root=document.getElementById('tfPanel'),search=document.getElementById('tfSearch');
   const filters=el('div',null,'lf-row'),ops=el('div',null,'lf-row'),status=el('div',null,'lf-result');
   status.setAttribute('role','status');
@@ -157,6 +174,7 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working}){
   let renderedDate=day();
   function render(){
     renderedDate=day();
+    if(status.querySelector(".lf-checklist"))status.replaceChildren();
     version++;apply();filters.replaceChildren();ops.replaceChildren();
     rows=selectFiles(ctx.files,group,search.value);
     const available=ctx.files.filter(f=>hasCopy(f,ctx.local));
@@ -215,20 +233,44 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working}){
       try{
         if(ctx.trusted)local=new Map((await stored('readonly',s=>s.getAll())).map(f=>[f.path,f]));
         await viewer();
-        const missing=await verify(rows,local);
+        const results=await inspectCopies(rows,local);
         if(!valid(ctx)||v!==version)return;
         const site=document.getElementById('tfReady').classList.contains('tf-ready');
         status.replaceChildren(el('p',site?T('✓ Сайт доступен без сети','✓ Сайт желісіз ашылады'):T('Оставьте сайт открытым с интернетом до готовности.','Дайын болғанша сайтты интернетпен ашық қалдырыңыз.')));
         if(rows.length<ctx.files.length){
           status.append(el('p',T('Проверены только файлы в списке','Тек тізімдегі файлдар тексерілді')+' · '+rows.length+' / '+ctx.files.length));
         }
-        if(missing.length){
-          status.append(el('p',T('Нет копии на устройстве · ','Құрылғыда көшірме жоқ · ')+missing.join(', ')));
-          status.append(el('p',ctx.trusted?T('Подключитесь к сети и нажмите «Обновить».','Желіге қосылып, «Жаңарту» түймесін басыңыз.'):T('На общем ПК скачайте ZIP. На своём нажмите «Сохранить на личном ПК».','Ортақ компьютерде ZIP жүктеңіз. Жеке компьютерде сақтауды қосыңыз.')));
-        }else if(site){
-          status.append(el('strong',(rows.length<ctx.files.length?T('✓ В списке доступны · ','✓ Тізімде қолжетімді · '):T('✓ К уроку готовы · ','✓ Сабаққа дайын · '))+rows.length+' / '+rows.length),action(T('Начать урок','Сабақты бастау'),()=>show(ctx,rows[0]),'tf-main'));
+        const missing=results.filter(item=>!item.available);
+        const saved=results.filter(item=>item.available);
+        status.append(el('strong',T('Проверено копий на устройстве','Құрылғыда тексерілген көшірмелер')+' · '+saved.length+' / '+results.length));
+        const list=el('ul',null,'lf-checklist');
+        for(const {file,available} of [...missing,...saved]){
+          const row=el('li');
+          row.append(el('b',file.name));
+          let control;
+          if(available){
+            row.append(el('span',T('✓ Есть копия','✓ Көшірме бар')+' · '+displayHint(file.name)));
+            control=action(T('Открыть','Ашу'),()=>show(ctx,file));
+          }else{
+            row.append(el('span',T('Нет доступной копии на устройстве','Құрылғыда қолжетімді көшірме жоқ')));
+            if(!navigator.onLine){
+              control=el('a',T('Принять с телефона','Телефоннан қабылдау'),'tf-main');
+              control.href='#receive';
+            }else if(ctx.trusted){
+              control=action(T('Обновить файлы','Файлдарды жаңарту'),refresh);
+            }else{
+              control=action(T('Открыть из облака','Бұлттан ашу'),()=>show(ctx,file));
+            }
+          }
+          control.setAttribute('aria-label',control.textContent+' · '+file.name);
+          row.append(control);
+          list.append(row);
         }
-      }catch{status.textContent=T('Проверка не завершена. Проверьте доступ к хранилищу.','Тексеру аяқталмады. Сақтау орнын тексеріңіз.');}
+        status.append(list);
+        if(!missing.length && site){
+          status.append(action(T('Начать урок','Сабақты бастау'),()=>show(ctx,results[0].file),'tf-main'));
+        }
+      }catch{if(!valid(ctx)||v!==version)return;status.textContent=T('Проверка не завершена. Проверьте доступ к хранилищу.','Тексеру аяқталмады. Сақтау орнын тексеріңіз.');}
     },'tf-main');
     const zip=action(T('Скачать ZIP','ZIP жүктеу')+' · '+rows.length,async()=>{
       zip.disabled=true;
