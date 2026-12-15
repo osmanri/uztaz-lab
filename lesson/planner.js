@@ -1,3 +1,4 @@
+import { saveContext } from './classes.js?v=1';
 import {
   $,
   value,
@@ -108,7 +109,7 @@ function validate(c) {
     }
   return true;
 }
-export function planner(transfer) {
+export function planner(transfer, updateClasses) {
   $('memory').innerHTML = `<article>
     <div class="row"><h2>${t('Как прошёл урок?', 'Сабақ қалай өтті?')}</h2>
       ${btn('demo', t('Заполнить пример', 'Үлгімен толтыру'), 'small')}</div>
@@ -164,11 +165,12 @@ export function planner(transfer) {
       note: $('note').placeholder,
     };
     for (const [k, v] of Object.entries(fields)) $(k).value = v;
-    write('context', context());
+    saveContext();
     $('note').oninput();
     refresh();
   };
   function refresh() {
+    updateClasses();
     const history = load(),
       c = context();
     for (const [id, k] of [
@@ -220,7 +222,7 @@ export function planner(transfer) {
   }
   function reopen(r) {
     for (const k of ['grade', 'subject', 'topic']) $(k).value = r[k] || '';
-    write('context', context());
+    saveContext();
     refresh();
     go(panels[r.task]);
     show(r);
@@ -345,7 +347,7 @@ export function planner(transfer) {
         $('grade').value = parallel ? r.parallel : r.grade;
         $('subject').value = r.subject;
         $('topic').value = r.topic;
-        write('context', context());
+        saveContext();
         refresh();
         $('previous').value = r.id;
         go('bundle');
@@ -354,7 +356,7 @@ export function planner(transfer) {
       find('reuse').onclick = () => {
         if (value('note') && !confirm(t('Заменить черновик?', 'Жобаны ауыстыру керек пе?'))) return;
         for (const k of ['subject', 'grade', 'topic', 'parallel', 'note']) $(k).value = r[k];
-        write('context', context());
+        saveContext();
         $('note').oninput();
         refresh();
         $('note').focus();
@@ -414,7 +416,7 @@ export function planner(transfer) {
           $('grade').value = r.grade;
           $('topic').value = r.parts[k].split('\n')[0].slice(0, 200);
           $('wishes').value = r.parts[k].slice(0, 600);
-          write('context', context());
+          saveContext();
           refresh();
           go('bundle');
         };
@@ -422,7 +424,7 @@ export function planner(transfer) {
     if (find('runquiz'))
       find('runquiz').onclick = () => {
         for (const k of ['subject', 'grade', 'topic']) $(k).value = r[k];
-        write('context', context());
+        saveContext();
         refresh();
         $('questions').value = r.parts.quiz;
         go('game');
@@ -495,7 +497,7 @@ export function planner(transfer) {
       const r = { ...sample(task), date: localDate(), start: value('start') || start, id: recordId() };
       // The sample belongs to its own class and topic: show them in the fields too.
       for (const k of ['grade', 'subject', 'topic']) $(k).value = r[k];
-      write('context', context());
+      saveContext();
       update(r, personalAccount());
       refresh();
       show(r);

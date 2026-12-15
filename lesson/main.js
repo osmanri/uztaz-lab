@@ -1,5 +1,6 @@
-import { $, value, lang, t, context, read, write, formatDate } from './common.js';
-import { planner } from './planner.js?v=10';
+import { setupClasses, initialContext, saveContext } from './classes.js?v=1';
+import { $, value, lang, t, read, formatDate } from './common.js';
+import { planner } from './planner.js?v=11';
 import { norm } from './model.js';
 import { games } from './games.js';
 import { board } from './board.js?v=6';
@@ -39,21 +40,22 @@ $('context').innerHTML =
 <label>${t('Класс', 'Сынып')}<input id="grade" list="classes" placeholder="5А" maxlength="20"></label>
 <label>${t('Предмет', 'Пән')}<input id="subject" list="subjects" maxlength="80" placeholder="Математика"></label>
 <label>${t('Тема', 'Тақырып')}<input id="topic" list="topics" maxlength="200" placeholder="${t('Сложение дробей', 'Бөлшектерді қосу')}"></label>
-</div><datalist id="classes"></datalist><datalist id="subjects"></datalist><datalist id="topics"></datalist>`;
+</div><div id="myClasses"></div><datalist id="classes"></datalist><datalist id="subjects"></datalist><datalist id="topics"></datalist>`;
 $('today').textContent = formatDate(new Date());
 try {
   $('pro').value = localStorage.getItem('ai_code') || '';
 } catch {}
 const transfer = read('remedy', null, 'sessionStorage');
-const initial = transfer || read('context', {});
+const initial = transfer || initialContext();
 for (const k of ['subject', 'grade', 'topic']) $(k).value = initial[k] || '';
-const refresh = planner(transfer);
+const updateClasses = setupClasses();
+const refresh = planner(transfer, updateClasses);
 if (transfer) {
-  write('context', context());
+  saveContext();
   sessionStorage.removeItem('ul_remedy');
 }
 $('context').oninput = (e) => {
-  if (e.target.id === 'pro') return;
+  if ($('myClasses').contains(e.target) || e.target.id === 'pro') return;
   // Keep the material on screen while the teacher types; just say when it belongs to other class data.
   if (e.target.id === 'grade') $('parallel').value = '';
   const now = ['grade', 'subject', 'topic'].map((k) => norm(value(k))).join('|');
@@ -62,7 +64,7 @@ $('context').oninput = (e) => {
       note = out.querySelector('.stale');
     if (note) note.hidden = out.dataset.ctx === now;
   }
-  write('context', context());
+  saveContext();
   refresh();
 };
 games();

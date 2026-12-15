@@ -762,3 +762,20 @@ body:has(dialog[open]) {
   border-color: #334155;
   border-bottom-color: #fbbf24;
 }
+
+#lesson #myClasses button { min-height: 44px; }
+#lesson #classChoices:empty { display: none; }
+#lesson #classChoices button[aria-pressed="true"] {
+  background: var(--ls-green);
+  color: white;
+}
+#lesson #classChoices button[aria-pressed="true"]::before { content: "✓ "; }
+#lesson #newClass:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+  margin-top: 12px;
+}
+#lesson #newClass label { flex: 1 1 150px; min-width: 0; }
+#lesson #classHint:not([hidden]) { display: block; margin-top: 8px; }
