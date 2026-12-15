@@ -320,7 +320,13 @@
       });
     }
 
-    document.addEventListener('DOMContentLoaded', () => setLanguage(window.UL_I18N?.lang === 'kk' ? 'kk' : 'ru'));
+    document.addEventListener('DOMContentLoaded', () => {
+      setLanguage(window.UL_I18N?.lang === 'kk' ? 'kk' : 'ru');
+      // first screen shows an example (3/4) so the page is not empty; the teacher just changes the numbers
+      document.getElementById('numerator').value = 3;
+      document.getElementById('denominator').value = 4;
+      drawFraction();
+    });
   </script>
 <script src="/assets/js/i18n.js?v=56"></script>
 <script src="/assets/js/brand.js?v=25" defer></script>
