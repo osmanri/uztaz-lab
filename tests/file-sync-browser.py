@@ -36,7 +36,7 @@ with sync_playwright() as w:
         c.route('**/*', route)
 
         def login(personal):
-            p.evaluate("personal=>{(personal?localStorage:sessionStorage).setItem('teacher-session',JSON.stringify({user:{id:personal?'demo':'other',email:'Test@users.ustaz.invalid'},access_token:'fake',expires_at:Date.now()/1000+3600}))}", personal)
+            p.evaluate("personal=>{(personal?localStorage:sessionStorage).setItem('teacher-session',JSON.stringify({user:{id:personal?'demo':'other',email:personal?'Test@users.ustaz.invalid':undefined},access_token:'fake',expires_at:Date.now()/1000+3600}))}", personal)
             p.reload(wait_until='domcontentloaded', timeout=30000)
         p.goto(base + '/my?lang=' + lang, wait_until='domcontentloaded', timeout=30000)
         tomorrow = p.evaluate('''() => {
@@ -103,6 +103,7 @@ with sync_playwright() as w:
         p.wait_for_selector('#tfLogin')
         login(False)
         p.wait_for_selector('.tf-delete:enabled')
+        assert p.inner_text('#tfUser') == ('Мой аккаунт' if lang == 'ru' else 'Менің аккаунтым')
         assert '0 / 3' in p.inner_text('.mat-copies')
         p.click('.lf-row .fa-check-circle >> ..')
         items.first.wait_for()

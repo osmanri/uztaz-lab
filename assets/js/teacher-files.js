@@ -243,7 +243,9 @@ function enter(session) {
     <div class="tf-row" id="tfActions"><input type="file" multiple hidden id="tfPick" accept="${Object.keys(types).map(x=>'.'+x).join(',')}"></div>
     <details class="mat-formats"><summary>${T('Форматы и ограничения','Пішімдер мен шектеулер')}</summary><p>${T('PDF, Word, PowerPoint, Excel, TXT, JPG, PNG, WebP · до 20 МБ каждый. Не загружайте личные данные учеников.','PDF, Word, PowerPoint, Excel, TXT, JPG, PNG, WebP · әрқайсысы 20 МБ дейін. Оқушылардың жеке деректерін жүктемеңіз.')}</p></details>
     <input type="search" id="tfSearch" placeholder="${T('Найти по имени файла','Атауы бойынша іздеу')}" aria-label="${T('Поиск файлов','Файл іздеу')}">`;
-  $('User').textContent=session.user.app_metadata?.provider==='google'?session.user.email:session.user.email.split('@')[0];
+  const email=typeof session.user.email==='string'?session.user.email.trim():'';
+  const label=session.user.app_metadata?.provider==='google'?email:email.split('@')[0];
+  $('User').textContent=label || T('Мой аккаунт','Менің аккаунтым');
   $('User').after(button(T('Выйти','Шығу'),()=>window.ULFilesExit()));
   $('Actions').append(button(T('↑ Загрузить файлы','↑ Файл жүктеу'),()=>$('Pick').click(),'tf-main'),button(T('↻ Обновить','↻ Жаңарту'),()=>sync(ctx)));
   if(!ctx.trusted) $('Actions').append(button(T('Сохранить на личном ПК','Жеке компьютерге сақтау'),()=>{
