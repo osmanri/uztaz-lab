@@ -22,6 +22,10 @@
 4. **Сообщения.** `ulToast(text, 'ok' | 'info' | 'err')` — одна полоса внизу, `role=status`, появление 180 мс, галочка рисуется 220 мс, без движения при `prefers-reduced-motion`. `ULToolUI.copy(text)` — «Скопировано» или понятный выход, если браузер отказал.
 5. **Нажатие.** На сенсорных экранах и до 600 px кнопки, селекты и текстовые поля не ниже 44 px; плотные сетки (12 и более одинаковых кнопок в одном контейнере) не растягиваются. Поля на ширине до 768 px получают 16 px, чтобы iOS не увеличивала страницу. Ссылка-бренд внизу и ссылки в шапке — 44 px. Масштабирование страницы не отключалось.
 6. Видимый фокус с клавиатуры, сокращённые переходы при `prefers-reduced-motion`.
+7. **Системные `alert()` показываются в странице.** `window.alert` в `tool-ui.js` заменён: короткое сообщение (до 140 знаков, без переноса строки) идёт полосой `ulToast` с видом «ошибка / информация / готово» по тексту, длинное — окном `dialog.ul-notice` с одной кнопкой «Понятно». В KK текст переводится через `UL_I18N.t`. Около 75 вызовов `alert()` в инструментах не менялись. Строки без перевода в `kk-app.js` остаются на русском (см. «Для другого агента»).
+8. **Буфер обмена.** Обёртка над `navigator.clipboard.writeText`: сначала штатный вызов, затем `execCommand('copy')`, иначе красное сообщение, а не необработанная ошибка (так падал `coordinate-trainer` при отказе браузера).
+9. **Печать вместо PDF.** Под кнопкой «Распечатать / Сохранить в PDF» появляется строка: «Откроется окно печати. Чтобы получить файл, выберите принтер «Сохранить как PDF»» (RU, KK, EN). Проверено, что строка добавляется в `math-examples`, `card-constructor`, `crossword-generator`; вид на экране с открытой панелью глазами не проверялся (панели скрыты при загрузке).
+10. Ползунки и выбор цвета на сенсорных экранах не ниже 44 px.
 
 ## Группа 1 · таймер, жеребьёвка, колесо, группы
 
@@ -49,7 +53,37 @@
 - `node --test tests/*.test.js`: 51 из 52. Падает `tests/lesson-files.test.js`: `Cannot find package 'fflate'`. Пакет не установлен в `node_modules` локальной копии; к изменениям это не относится (`npm ci` не выполнялся).
 - `git diff --check`: замечаний нет.
 
+## Общий аудит раскладки остальных 44 инструментов
+
+Автоматический проход (Playwright, Chromium): 320, 375/390, 768, 1366 px на RU и 390 px на KK. Считались: область нажатия меньше 44 px, кнопки без названия, поля меньше 16 px, горизонтальная прокрутка страницы, элементы за краем экрана, эмодзи в кнопках, строки KK, совпавшие с RU, подписи меньше 12 px. Нажатие каждой видимой кнопки по разу (поиск ошибок JS): ошибок нет, кроме отказа буфера в `coordinate-trainer` (исправлено общей обёрткой). Обход `visual-schedule`, `word-cloud`, `word-match` в первом запуске мог быть не завершён.
+
+Найдено и исправлено в самих страницах (стили добавлены в `<style>` страницы, логика не менялась):
+
+| Инструмент | Было | Сделано |
+|---|---|---|
+| adapted-task-builder | страница шире экрана 320 px (330) из-за шапки; кнопки действий не переносились | шапка и строка действий переносятся |
+| differentiated-tasks, math-task-generator | шапка шире 320 px | на ширине до 400 px заголовок уменьшается и переносится; у math-task-generator остаётся собственная прокручиваемая лента вкладок |
+| escape-room | баннер и выбор сложности шире 320 px (351) | текст и выбор переносятся, баннер компактнее |
+| grammar-trainer, history-timeline | кнопки меню 40 px | 44 px на сенсорных и до 600 px |
+| idea-board | кнопки панели 42 px, кнопки на заметках 24 px | 44 px и 36 px |
+| card-constructor | иконки «Дублировать», «Удалить», «Вверх», «Вниз» 28 px по ширине | 44 px |
+| kazakhstan-map | страница шире 320 px (384): строка «Экскурсия» не переносилась; меню 40 px | перенос строки, 44 px |
+| board-game | кнопка закрытия окна 42 px | `min-size: 44px`; в автоматическом замере всё ещё 42 px (вероятно, окно в момент замера увеличивается анимацией): нужна ручная проверка |
+| photosynthesis-simulator, pythagorean-theorem, qr-generator | ползунки и выбор цвета ниже 44 px | общее правило в `tool-ui.css` |
+
+После исправлений повторный замер (RU и KK 390): областей меньше 44 px нет, кроме `board-game` (см. выше). Остаются элементы «за краем экрана» у `idea-board` (заметки на большой доске, доска прокручивается сама), `photosynthesis-simulator`, `math-task-generator` (собственная лента), `kazakhstan-map` (меню с собственной прокруткой); горизонтальной прокрутки страницы нет.
+
+Не исправлялось, нужно отдельное решение или правка по каждой странице:
+
+- Эмодзи как значки кнопок: board-game, cell-structure, escape-room, electric-circuits, history-timeline, photosynthesis-simulator, grammar-trainer, lens-simulator, detective-game, motion-simulator, molecule-constructor, kazakhstan-map, qr-generator, math-task-generator и ещё несколько. Автозамена на лету отклонена: она ломает ключи переводов в `i18n.js`. Заменять нужно в самих страницах вместе с KK.
+- Строки KK, совпавшие с RU (проверить переводчику, часть — общие слова): differentiated-tasks 19, kazakhstan-map 38, molecule-constructor 26, escape-room 7, crossword-generator 7, qr-generator 5, lens-simulator 5.
+- Системные окна: `confirm()` в card-constructor, `prompt()` в economic-simulator (вклад, кредит), idea-board (новая колонка), electric-circuits, lens-simulator, motion-simulator, probability-simulator. Их надо заменять диалогом страницы, как сделано в randomizer.
+- Подписи экспорта: «Экспорт JSON», «Экспорт CSV», «PNG» нужно сделать понятнее («Сохранить набор в файл (.json)», «Таблица для Excel (.csv)»).
+
 ## Для другого агента и владельца (вне моей зоны)
+
+- Версию `i18n.js?v=` нужно поднять после добавления пар в `kk_extra.json` (файл защищён от моих правок). Пока строки сообщений, заменяющих `alert()`, в KK остаются на русском, если их нет в словаре.
+- `sw.js` пересобирается другим агентом: появились `assets/css/tool-ui.css` и `assets/js/tool-ui.js`, без новой сборки тест `tests/offline.test.js` пишет «sw.js is out of date».
 
 - В `an-buttons.css` значки внутри кнопок видов start, slide, shine, work, duo, ripple скрыты `display:none!important`, и без `tool-ui.css` значки в таких кнопках не видны. Нужна договорённость, нужен ли этот скрытый слой.
 - Нижняя панель «Назад» и «В основное меню» ведёт на один адрес `/for-teachers/app` в spinner (и, вероятно, в других инструментах). Одну из кнопок стоит убрать; текст переводит `kk-app.js`.
@@ -75,4 +109,4 @@
 | 3 | fraction-simulator, coordinate-trainer, equation-trainer, function-plotter, pythagorean-theorem, math-examples, math-loto, math-shop, math-task-generator, mental-math, number-composition, probability-simulator, time-trainer | не начато |
 | 4 | python-trainer, code-debugger, qr-generator | не начато |
 | 5 | cell-structure, photosynthesis-simulator, molecule-constructor, periodic-table, electric-circuits, lens-simulator, motion-simulator | не начато |
-| 6 | остальные: aac-board, adapted-task-builder, adaptive-reader, differentiated-tasks, grammar-trainer, history-timeline, kazakhstan-map, economic-simulator, reading-comprehension, syllable-builder, visual-schedule | не начато |
+| 6 | остальные: aac-board, adapted-task-builder, adaptive-reader, differentiated-tasks, grammar-trainer, history-timeline, kazakhstan-map, economic-simulator, reading-comprehension, syllable-builder, visual-schedule | не начато (только общий слой и правки раскладки, см. выше) |

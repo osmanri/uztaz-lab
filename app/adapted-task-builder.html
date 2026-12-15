@@ -227,9 +227,18 @@
         min-width: 0;
         padding: 1rem;
       }
-      .header-inner, .header-controls {
+      .header-container, .header-controls {
         flex-wrap: wrap;
         min-width: 0;
+      }
+      /* the header used to stay pinned and took 40% of a small screen; the controls now sit in one row under the title */
+      .app-header {
+        position: static;
+        padding: 0.6rem 0.75rem;
+      }
+      .header-controls {
+        width: 100%;
+        justify-content: flex-end;
       }
     }
 
@@ -784,7 +793,7 @@
             <button class="view-tab-btn" id="tabViewCompare" data-i18n="tab_compare">Сравнение: Было / Стало</button>
           </div>
 
-          <div style="display: flex; gap: 0.5rem;">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
             <button class="btn-secondary" id="btnAddStepBtn">
               <i class="fas fa-plus"></i> <span data-i18n="btn_add_step">Добавить шаг</span>
             </button>

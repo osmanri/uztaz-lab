@@ -151,6 +151,7 @@
     if (el.nodeType !== 1 || !el.matches('button,a.btn,[role=button]')) return;
     if (el.matches(SKIP) || el.closest(SKIP) || el.querySelector('div,p,h1,h2,h3,h4,img.card-img')) return;
     var had = el.__ulic;
+    printHint(el);
     var pl = plan(el);
     if (!pl || dense(el) || chooser(el)) { if (had) clear(el); return; }
     // emoji or a symbol used as the icon: leave it, the tool decides
@@ -167,6 +168,18 @@
     el.insertBefore(node, el.firstChild);
     el.setAttribute('data-ul-ic', key);
     el.__ulic = key; el.__ulnode = node;
+  }
+  // "Print / Save as PDF" only opens the browser's print window: say where the PDF comes from
+  var PDF_PRINT = /(печат[^]*pdf|pdf[^]*печат|басып[^]*pdf|pdf[^]*(басып|сақта)|print[^]*pdf)/;
+  function printHint(el) {
+    if (!el.matches('button,a.btn') || el.__ulhint || !PDF_PRINT.test(label(el))) return;
+    el.__ulhint = 1;
+    var n = document.createElement('span');
+    n.className = 'ul-hint ul-hint-print';
+    n.textContent = T('Откроется окно печати. Чтобы получить файл, выберите принтер «Сохранить как PDF».',
+      'Басып шығару терезесі ашылады. Файл алу үшін «PDF ретінде сақтау» принтерін таңдаңыз.',
+      'The print window opens. To get a file, choose the printer “Save as PDF”.');
+    if (el.parentNode) el.parentNode.insertBefore(n, el.nextSibling);
   }
   function clear(el) {
     if (el.__ulnode && el.__ulnode.parentNode === el) el.removeChild(el.__ulnode);
@@ -220,7 +233,7 @@
     }
     toastEl.appendChild(document.createTextNode(msg));
     toastEl.classList.remove('on'); void toastEl.offsetWidth; toastEl.classList.add('on');
-    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, kind === 'err' ? 5000 : 2400);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, Math.min(7000, Math.max(kind === 'err' ? 4000 : 2400, msg.length * 55)));
   }
   // Copy text with the same answer everywhere: "Скопировано" or a way out when the browser refuses
   function copy(text, okMsg) {
@@ -233,6 +246,59 @@
       return Promise.resolve(done ? ok() : fail());
     } catch (e) { return Promise.resolve(fail()); }
   }
+
+  /* Several tools copy without handling a refusal (permission denied, frames, old browsers): nothing happened and nothing was said.
+     Now a refused copy is retried the old way, and if that fails too the teacher gets one clear message; the tool's "copied" text is not shown for a copy that did not happen. */
+  (function () {
+    var cb = navigator.clipboard, orig = cb && cb.writeText ? cb.writeText.bind(cb) : null;
+    function legacy(text) {
+      try {
+        var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy'); ta.remove(); return ok;
+      } catch (e) { return false; }
+    }
+    function safe(text) {
+      var attempt = orig ? orig(text) : Promise.reject(new Error('no clipboard'));
+      return attempt.catch(function (err) {
+        if (legacy(String(text))) return;
+        toast(T('Не удалось скопировать. Выделите текст и нажмите Ctrl+C.', 'Көшіру мүмкін болмады. Мәтінді белгілеп, Ctrl+C басыңыз.', 'Could not copy. Select the text and press Ctrl+C.'), 'err');
+        return new Promise(function () {});
+      });
+    }
+    try {
+      if (cb) cb.writeText = safe;
+      else Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: safe}});
+    } catch (e) {}
+  })();
+
+  /* ---------- alert(): the browser's blocking window becomes a message inside the page ---------- */
+  function tr(s) { try { return lang() === 'kk' && window.UL_I18N && UL_I18N.t ? UL_I18N.t(s) : s; } catch (e) { return s; } }
+  function kindOf(s) {
+    if (/ошибок нет|қателер жоқ/i.test(s)) return 'ok';
+    if (/ошибк|не удалось|не найден|недостаточно|нельзя|заполните|введите|добавьте|выберите|должн|пожалуйста|не осталось|пуст|не сходится|қате|мүмкін емес|толтырыңыз|енгізіңіз|error|invalid|failed/i.test(s)) return 'err';
+    if (/успешн|скопирован|сохран|сәтті|көшірілді|saved|copied|правильно|верно|отлично/i.test(s)) return 'ok';
+    return 'info';
+  }
+  function notice(msg) {
+    var s = tr(String(msg == null ? '' : msg));
+    if (!document.body) return;
+    if (s.length <= 140 && s.indexOf('\n') < 0) return toast(s, kindOf(s));
+    var d = document.createElement('dialog');
+    d.className = 'ul-notice';
+    var p = document.createElement('p'); p.textContent = s;
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = T('Понятно', 'Түсінікті', 'OK');
+    b.setAttribute('data-an', 'none');
+    d.appendChild(p); d.appendChild(b);
+    function done() { if (d.open) d.close(); d.remove(); }
+    b.addEventListener('click', done);
+    d.addEventListener('cancel', function () { setTimeout(done, 0); });
+    document.body.appendChild(d);
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    b.focus();
+  }
+  window.alert = notice;
 
   function init() {
     sprite();
