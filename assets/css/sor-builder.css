@@ -111,3 +111,22 @@ html[lang=kk] .sb-review::after{content:"Тексеріңіз"}
 @media (prefers-reduced-motion:reduce){.sb-a:active:not(:disabled){transform:none}}
 @media print{.site-header,.tabbar,.site-footer{display:none}}
 .view-note.sb-key-warning{padding:10px 12px;border-left:4px solid #b45309;border-radius:8px;color:#78350f;background:#fff7df;font-weight:600}
+
+/* Template review stays in the browser until the teacher confirms. */
+#sbExchange{width:min(640px,94vw);max-height:90dvh;overflow:auto;margin:auto;border:0;border-radius:18px;padding:clamp(16px,4vw,28px);color:#18263b;background:white;overflow-wrap:anywhere}
+#sbExchange::backdrop{background:#0d1d38a3}
+#sbExchange h2{margin:0 0 10px;font-size:1.35rem}
+#sbExchangeBody{background:#f3f7fc;border-radius:12px;padding:14px;white-space:pre-wrap}
+#sbExchangeBody:empty,#sbExchange [hidden]{display:none!important}
+#sbExchangeBody p{margin:10px 0 0;border-top:1px solid #cedaea;padding-top:10px}
+#sbExchangeBody b{display:block;color:#184684}
+#sbReview{display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin:16px 0}
+#sbExchange #sbReviewed{width:22px;height:22px;flex:none;margin:0}
+#sbExchangeError{color:#a22120}
+#sbExchange button{min-height:44px;white-space:normal}
+#sbExchange button:disabled{opacity:.55;cursor:not-allowed}
+#sbExchange #sbAccept{color:white;background:#154db7}
+#sbExchange .sb-ex-head{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:1;background:white}
+#sbExchange .sb-ex-head h2{margin:0}
+#sbDismiss{border:0;border-radius:50%;background:#eef3fa;color:#23385a;font-size:26px;flex:none;width:44px;cursor:pointer}
+#sbExchangeBody textarea{background:white}

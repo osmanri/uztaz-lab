@@ -56,7 +56,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/animata.css?v=40">
 <link rel="stylesheet" href="/assets/css/school.css?v=49">
-<link rel="stylesheet" href="/assets/css/sor-builder.css?v=10">
+<link rel="stylesheet" href="/assets/css/sor-builder.css?v=11">
 <link rel="stylesheet" href="/assets/css/shell.css?v=28">
 <link rel="stylesheet" href="/assets/css/an-buttons.css?v=8">
 <style>
@@ -119,6 +119,8 @@
  <div class="sb-bar-acts">
   <button type="button" class="ai-btn" id="sbNew" data-action="new-work"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span class="ui-lbl">Новая работа</span></button>
   <button type="button" class="ai-btn" id="sbExample"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/></svg><span class="ui-lbl">Открыть пример</span></button>
+  <button type="button" class="ai-btn" id="sbImport" data-noi18n></button>
+  <input type="file" id="sbTemplateFile" accept=".json,application/json" hidden>
   <button type="button" class="ai-btn" id="sbDup" hidden><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg><span class="ui-lbl">Создать копию работы</span></button>
   <button type="button" class="ai-btn" id="sbDelWork" hidden data-ui="delete"><span class="ui-lbl">Удалить работу</span></button>
  </div>
@@ -166,6 +168,7 @@
 <p class="view-note" id="sbViewNote" role="status"></p>
 <div class="qz-actions sb-exp">
  <button type="button" class="ai-btn" id="sbWord">Скачать в Word</button>
+ <button type="button" class="ai-btn" id="sbTemplate" data-noi18n></button>
  <button type="button" class="ai-btn" id="sbPrint">Распечатать</button>
 </div>
 <div class="sb-paper" id="sbPreviewWrap" role="tabpanel" aria-label="Лист ученика" tabindex="0"><div class="sb-doc" id="sbPreview" data-noi18n></div></div>
@@ -173,7 +176,19 @@
 <h2 class="sb-h">После работы</h2>
 <button type="button" class="ai-btn ui-next" id="sbToCheck" data-action="to-check"><span class="ui-lbl">Проверить результаты класса</span></button>
 <p class="qz-hint">Откроется анализ СОР и СОЧ с этими заданиями, баллами и целями: останется ввести баллы учеников.</p>
-<p class="qz-hint">Работы хранятся только в этом браузере. Чтобы перенести работу на другой компьютер, скачайте её в Word.</p>
+<p class="qz-hint" id="sbTransferHint" data-noi18n></p>
+<dialog id="sbExchange" aria-labelledby="sbExchangeTitle" data-noi18n>
+ <div class="sb-ex-head"><h2 id="sbExchangeTitle"></h2><button type="button" id="sbDismiss">×</button></div>
+ <p id="sbExchangeInfo"></p>
+ <div id="sbExchangeBody"></div>
+ <label id="sbReview"><input type="checkbox" id="sbReviewed"><span id="sbReviewText"></span></label>
+ <p id="sbExchangeError" role="alert"></p>
+ <div class="qz-actions">
+  <button type="button" class="ai-btn" id="sbCancel"></button>
+  <button type="button" class="ai-btn" id="sbSend"></button>
+  <button type="button" class="ai-btn" id="sbAccept"></button>
+ </div>
+</dialog>
 </div>
 </div></section>
 </main><!-- /#mainContent -->
@@ -302,6 +317,6 @@
 <script src="/assets/js/docx.js?v=6"></script>
 <script src="/assets/js/shell.js?v=26" defer></script>
 <script src="/assets/js/an-buttons.js?v=3" defer></script>
-<script type="module" src="/assets/js/sor-builder.js?v=11"></script>
+<script type="module" src="/assets/js/sor-builder.js?v=12"></script>
 </body>
 </html>

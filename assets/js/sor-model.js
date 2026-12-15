@@ -385,3 +385,43 @@ export function parseWorkLines(text) {
   });
   return tasks.slice(0, 15);
 }
+
+// Exchange files are a projection, never a serialized local work or its history.
+export const templateLimit = 1024 * 1024;
+export function readTemplate(source) {
+  const invalid = () => { throw new Error('Invalid Ustaz template'); };
+  const fields = (obj, keys) => {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj) ||
+        Object.keys(obj).length !== keys.length || !keys.every(k => Object.hasOwn(obj, k))) invalid();
+  };
+  const text = (s, max) => typeof s === 'string' && s.length <= max && s.trim() &&
+    !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u202a-\u202e\u2066-\u2069]/u.test(s);
+  if (typeof source !== 'string' || new Blob([source]).size > templateLimit) invalid();
+  const data = JSON.parse(source);
+  fields(data, ['format','kind','subject','section','tasks']);
+  if (data.format !== 'ustaz-assessment-v1' || !['СОР','СОЧ'].includes(data.kind) ||
+      !text(data.subject,80) || !text(data.section,120) || /[\r\n]/.test(data.subject + data.section) ||
+      !Array.isArray(data.tasks) || !data.tasks.length || data.tasks.length > 100) invalid();
+  for (const task of data.tasks) {
+    fields(task,['text','points']);
+    if (!text(task.text,1500) || !Array.isArray(task.points) || !task.points.length ||
+        task.points.length > 50 || task.points.some(n => !Number.isInteger(n) || n < 1 || n > 20)) invalid();
+  }
+  return data;
+}
+
+export function assessmentTemplate(work) {
+  const {kind,subject,section} = work;
+  const tasks = work.tasks.map(t => ({
+    text: maskLabeledKey(t.textA,t.answerA),
+    points: t.descriptors.map(d => Number(d.points)),
+  }));
+  return readTemplate(JSON.stringify({format:'ustaz-assessment-v1',kind,subject,section,tasks}));
+}
+
+export function workFromTemplate(data) {
+  const {kind,subject,section,tasks} = readTemplate(JSON.stringify(data));
+  return {...newWork(),kind,subject,section,tasks:tasks.map(t => ({
+    ...newTask(), textA:t.text, descriptors:t.points.map(points => ({text:'',points})),
+  }))};
+}

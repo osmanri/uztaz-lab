@@ -3,9 +3,10 @@
 // updated only after the teacher confirms, and the student and teacher versions as Word, PDF and print.
 // Works are kept in this browser (ul_sor_works); nothing is sent anywhere except the AI requests the teacher starts.
 import {
+  assessmentTemplate, readTemplate, workFromTemplate, templateLimit,
   newWork, newTask, copyAssessment, example, check, variantB, findExample, format, points, total, LEVELS,
   studentHtml, teacherHtml, parseVariantLines, parseWorkLines, uid,
-} from './sor-model.js?v=6';
+} from './sor-model.js?v=7';
 
 const $ = (id) => document.getElementById(id);
 const KK = document.documentElement.lang === 'kk';
@@ -37,6 +38,154 @@ window.addEventListener('pagehide', () => {
   if (saveTimer && !cleared) save(true);
 });
 
+function bindTemplates() {
+  const dialog = $('sbExchange'), body = $('sbExchangeBody'), picker = $('sbTemplateFile');
+  const accept = $('sbAccept'), send = $('sbSend'), reviewed = $('sbReviewed');
+  const error = $('sbExchangeError'), info = $('sbExchangeInfo');
+  const label = (id, ru, kk) => { $(id).textContent = T(ru,kk); };
+  label('sbImport','Открыть шаблон','Үлгіні ашу');
+  label('sbTemplate','Шаблон для коллеги','Әріптеске арналған үлгі');
+  label('sbTransferHint','Для печати скачайте Word. Чтобы коллега мог редактировать задания, передайте файл шаблона. Его можно открыть здесь через «Открыть шаблон».',
+    'Басып шығару үшін Word файлын жүктеңіз. Әріптесіңіз тапсырмаларды өңдей алуы үшін үлгі файлын жіберіңіз. Оны осында «Үлгіні ашу» арқылы ашуға болады.');
+  label('sbCancel','Закрыть','Жабу');
+  label('sbReviewText','Я проверил текст и убрал личные данные и ответы.','Мәтінді тексердім, жеке деректер мен жауаптарды алып тастадым.');
+  label('sbSend','Поделиться файлом','Файлмен бөлісу');
+  $('sbDismiss').setAttribute('aria-label',T('Закрыть','Жабу'));
+  $('sbCancel').onclick = $('sbDismiss').onclick = () => dialog.close();
+  $('sbTemplate').insertAdjacentHTML('afterbegin',icon('share'));
+  $('sbImport').insertAdjacentHTML('afterbegin',icon('folderPlus'));
+  function reset(importing) {
+    body.replaceChildren();
+    error.textContent = info.textContent = '';
+    reviewed.checked = false;
+    $('sbReview').hidden = accept.hidden = send.hidden = true;
+    accept.disabled = send.disabled = true;
+    label('sbExchangeTitle', importing?'Шаблон коллеги':'Что получит коллега', importing?'Әріптестің үлгісі':'Әріптес не алады?');
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  function display(data, importing) {
+    info.textContent = importing
+      ? T('Будет создана отдельная работа в этом браузере. Укажите свой класс и время, добавьте цели, критерии, дескрипторы и ответы.',
+          'Осы браузерде бөлек жұмыс жасалады. Сынып пен уақытты көрсетіп, мақсаттарды, критерийлерді, дескрипторлар мен жауаптарды қосыңыз.')
+      : T('Только вариант А. Поля класса, ответов и заметок исключены. Проверьте имена и ответы внутри текста. Правки здесь изменят только шаблон.',
+          'Тек А нұсқасы. Сынып, жауап пен жазба өрістері кірмейді. Мәтіндегі есімдер мен жауаптарды тексеріңіз. Мұндағы өзгерістер тек үлгіге енгізіледі.');
+    const type = document.createElement('b');
+    type.textContent = T(data.kind) + ' · ' + T('Вариант А','А нұсқасы');
+    const sum = data.tasks.reduce((n,t) => n+t.points.reduce((a,b)=>a+b,0),0);
+    type.textContent += ' · ' + T('Всего баллов','Жалпы балл') + ' ' + sum;
+    body.append(type);
+    function entry(obj,field,title,max) {
+      const row = document.createElement('p');
+      const heading = document.createElement('b');
+      heading.textContent = title;
+      row.append(heading);
+      body.append(row);
+      if (importing) row.append(document.createTextNode(obj[field]));
+      else {
+        const input = document.createElement(field==='text'?'textarea':'input');
+        input.maxLength = max;
+        if (field==='text') input.rows = 3;
+        input.setAttribute('aria-label',title);
+        input.value = obj[field];
+        row.append(input);
+        function fit() {
+          if (field !== 'text') return;
+          input.style.height = 'auto';
+          input.style.height = input.scrollHeight + 4 + 'px';
+        }
+        fit();
+        input.oninput = () => {
+          fit();
+          obj[field] = input.value;
+          reviewed.checked = false;
+          accept.disabled = send.disabled = true;
+          error.textContent = '';
+        };
+      }
+    }
+    entry(data,'subject',T('Предмет','Пән'),80);
+    entry(data,'section',data.kind==='СОР'?T('Раздел','Бөлім'):T('Четверть','Тоқсан'),120);
+    data.tasks.forEach((task,i) => entry(task,'text',T('Задание ','Тапсырма ')+(i+1)+' · '+T('Баллы','Балл')+' '+task.points.join(' + '),1500));
+    accept.hidden = false;
+    if (importing) {
+      accept.disabled = false;
+      accept.textContent = T('Создать отдельную работу','Бөлек жұмыс жасау');
+      accept.onclick = () => {
+        const next = workFromTemplate(data);
+        if (!persistBeforeLeaving()) { error.textContent = $('sbSaved').textContent; return; }
+        const previous = work;
+        work = next;
+        if (!save(true)) {
+          work = previous;
+          drawWorks();
+          error.textContent = $('sbSaved').textContent;
+          return;
+        }
+        dialog.close();
+        fillMeta(); draw(); preview();
+        $('sbGrade').focus();
+        say(T('Шаблон открыт. Укажите класс и проверьте время.','Үлгі ашылды. Сынып пен уақытты тексеріңіз.'));
+      };
+      return;
+    }
+    $('sbReview').hidden = false;
+    accept.textContent = T('Скачать шаблон','Үлгіні жүктеу');
+    const file = () => new File([JSON.stringify(data)],'Ustaz-Lab.ustaz.json',{type:'application/json'});
+    try { send.hidden = !(navigator.share && navigator.canShare?.({files:[file()]})); } catch {}
+    reviewed.onchange = () => {
+      accept.disabled = send.disabled = true;
+      if (!reviewed.checked) return;
+      try { readTemplate(JSON.stringify(data)); }
+      catch {
+        reviewed.checked = false;
+        error.textContent = T('Проверьте предмет, раздел и текст каждого задания.','Пәнді, бөлімді және әр тапсырманың мәтінін тексеріңіз.');
+        return;
+      }
+      error.textContent = '';
+      accept.disabled = send.disabled = false;
+    };
+    accept.onclick = () => {
+      if (!reviewed.checked) return;
+      const link = document.createElement('a'), blob = file();
+      link.download = blob.name;
+      link.href = URL.createObjectURL(blob);
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+      dialog.close();
+    };
+    send.onclick = async () => {
+      if (!reviewed.checked) return;
+      try { await navigator.share({files:[file()]}); dialog.close(); }
+      catch (e) {
+        if (e.name!=='AbortError') error.textContent=T('Скачайте шаблон и отправьте его как файл.','Үлгіні жүктеп, файл ретінде жіберіңіз.');
+      }
+    };
+  }
+  $('sbTemplate').onclick = () => {
+    reset(false);
+    try { display(assessmentTemplate(work),false); }
+    catch { error.textContent=T('Заполните предмет, раздел или четверть, все задания А и баллы от 1 до 20 за каждый дескриптор.',
+      'Пәнді, бөлімді немесе тоқсанды, А нұсқасындағы барлық тапсырмаларды және әр дескрипторға 1–20 балл енгізіңіз.'); }
+  };
+  $('sbImport').onclick = () => picker.click();
+  picker.onchange = async () => {
+    const file = picker.files[0];
+    picker.value = '';
+    if (!file) return;
+    try {
+      if (file.size > templateLimit) throw Error();
+      const data = readTemplate(await file.text());
+      reset(true);
+      display(data,true);
+    } catch {
+      if (!dialog.open) reset(true);
+      error.textContent=T('Выберите файл шаблона Ustaz Lab (.ustaz.json) до 1 МБ. Текущая работа не изменена.',
+        '1 МБ дейінгі Ustaz Lab үлгісін (.ustaz.json) таңдаңыз. Ағымдағы жұмыс өзгерген жоқ.');
+    }
+  };
+}
+
 function init() {
   const all = readAll();
   let cur;
@@ -47,6 +196,7 @@ function init() {
   draw();
   bind();
   setupTabs();
+  bindTemplates();
   preview();
   if (new URLSearchParams(location.search).get('example') && empty(work)) loadExample();
 }
