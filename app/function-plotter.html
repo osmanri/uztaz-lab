@@ -308,10 +308,13 @@
     }
 
     window.onload = () => {
+      // first screen: a ready example instead of an empty field and a red "enter a function" message
+      const eq = document.getElementById("equation");
+      if (eq && !eq.value.trim()) eq.value = "x^2";
       setLanguage(currentLang);
     };
   </script>
 <script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=24" defer></script>
+<script src="/assets/js/brand.js?v=25" defer></script>
 </body>
 </html>

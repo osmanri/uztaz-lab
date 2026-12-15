@@ -26,6 +26,8 @@
 8. **Буфер обмена.** Обёртка над `navigator.clipboard.writeText`: сначала штатный вызов, затем `execCommand('copy')`, иначе красное сообщение, а не необработанная ошибка (так падал `coordinate-trainer` при отказе браузера).
 9. **Печать вместо PDF.** Под кнопкой «Распечатать / Сохранить в PDF» появляется строка: «Откроется окно печати. Чтобы получить файл, выберите принтер «Сохранить как PDF»» (RU, KK, EN). Проверено, что строка добавляется в `math-examples`, `card-constructor`, `crossword-generator`; вид на экране с открытой панелью глазами не проверялся (панели скрыты при загрузке).
 10. Ползунки и выбор цвета на сенсорных экранах не ниже 44 px.
+11. **Эмодзи в кнопках → SVG.** Если подпись кнопки, вкладки меню (`.nav-btn`, `.tab-btn`, `[role=tab]`) или `label.btn` начинается с функционального эмодзи (принтер, корзина, скачать, загрузить, звук, на весь экран, пауза, домик, ракета, цель, книга, молния, весы, график, корона, глобус…), слой убирает эмодзи из подписи и ставит иконку из общего набора. Это таблица `EMO` в `tool-ui.js`: 60 знаков, значок берётся по тексту кнопки (корзина для «Очистить»), иначе по эмодзи. В KK подпись сначала переводится целиком (в словаре ключи с эмодзи), потом эмодзи убирается. Кнопка только с эмодзи получает `aria-label` из `title`. Предметные эмодзи (📐 Математика, 🌿 Биология, 🐾, 📱 и т. п.) и страницы с пиктограммами (`aac-board`, `visual-schedule`, `syllable-builder`) не трогаются. Проверено поиском: в коде нет сравнений вида `textContent === '…эмодзи…'`. Контрольный подсчёт кнопок и вкладок с ведущим эмодзи по 47 страницам (RU, 1366 px): было 410, стало 78; остались предметные значки (📐 🌿 🐾 📱 💻), флаги и пиктограммы `aac-board`. Кнопка со своим значком Font Awesome внутри обёртки (`<span class="btn-icon"><i class="fas …">`) теперь не получает второй значок: обёртка скрывается (`.ul-own-ic`); проверка «два значка в одной кнопке» по 47 страницам — 0 случаев. Ссылки `a.btn-icon` и `a.icon-ctrl-btn` («Каталог приложений») получили значок «сетка».
+12. **Окна ввода вместо `prompt()`.** `ULToolUI.ask(текст, {type, min, max, value, ok, validate})` возвращает введённую строку или `null`; ошибка показывается в окне, Enter подтверждает, Esc отменяет. `ULToolUI.showText(текст, строка)` показывает выделенный текст для ручного копирования. Если браузер отказал в копировании, окно с текстом открывается само.
 
 ## Группа 1 · таймер, жеребьёвка, колесо, группы
 
@@ -53,6 +55,26 @@
 - `node --test tests/*.test.js`: 51 из 52. Падает `tests/lesson-files.test.js`: `Cannot find package 'fflate'`. Пакет не установлен в `node_modules` локальной копии; к изменениям это не относится (`npm ci` не выполнялся).
 - `git diff --check`: замечаний нет.
 
+## Группа 2 · викторины, карточки, игры, интерактивные задания
+
+Что сделано (общий слой плюс правки страниц):
+
+| Инструмент | Было | Сделано |
+|---|---|---|
+| quiz-battle, detective-game, escape-room, board-game, word-match, sentence-builder, crossword-generator, word-cloud, card-constructor, idea-board | эмодзи вместо значков в кнопках (🚀 ✏️ 📥 🖨️ 🔊 ⛶ и др.), разнобой значков одного действия | эмодзи кнопок заменены на SVG из общего набора, подписи в KK сохранены (см. п. 11 выше) |
+| board-game | кнопка закрытия «✕»: 23 × 29 px на ПК, символ вместо значка | кнопка 40 px (44 px на сенсорных), значок SVG, `aria-label` «Закрыть». Замер 42 px в автопроверке был ложным: окно в скрытом состоянии уменьшено на 0,96 |
+| card-constructor, sentence-builder, aac-board | подписи вкладок режимов и категорий налезали друг на друга на телефоне (кнопки сжимались ниже ширины текста) | кнопки в строке с собственной прокруткой не сжимаются (`flex-shrink:0`), строка прокручивается |
+| card-constructor | системное `confirm()` при импорте набора поверх существующего | диалог страницы (`ulConfirm`) |
+| idea-board | системное `prompt()` «название колонки» | колонка создаётся сразу, название выделено для правки на месте |
+| все с «Распечатать / Сохранить в PDF» | непонятно, откуда берётся PDF | строка-пояснение под кнопкой (в строке заголовка кнопка не ломается: подсказка идёт под всей строкой) |
+| grammar-trainer, history-timeline, escape-room | кнопка «Звук» меняет эмодзи 🔊/🔇 | значок меняется на «звук включён/выключен» (SVG), переключение проверено |
+
+Проверено: нажатие каждой видимой кнопки на 47 страницах (RU, 1100 px) без ошибок JS, кроме найденной и исправленной регрессии «Звук» (значок звука удалялся вместе со своим элементом, страница обращалась к нему по id). Повторная проверка переключения звука: ошибок нет.
+
+Дополнительно по страницам: `quiz-battle` — шапка на телефоне не имела высоты под вторую строку кнопок, и ссылка-каталог налезала на заголовок (высота шапки теперь автоматическая); `math-loto` — кнопки языка лежали поверх названия, поле 4 × 80 px было шире экрана 320 px (кнопки языка в потоке, колонки гибкие); `function-plotter` — при открытии стояла красная надпись «Введите функцию!» и пустой график (в поле подставляется `x^2`); `time-trainer`, `kazakhstan-map` — страница шире экрана 320 px (исправлено, повторный замер: прокрутки нет); `visual-schedule` — кнопки «Удалить» 30 × 44 px (теперь 44 × 44). Окна ввода: `economic-simulator` (депозит и кредит) и `visual-schedule` (новое расписание) вместо `prompt()`; сценарий проверен: ошибка ввода показывается в окне, Enter подтверждает, отмена ничего не списывает, при отказе браузера в копировании открывается окно с выделенным текстом (`lens-simulator`, `electric-circuits`, `motion-simulator`, `probability-simulator`).
+
+Не сделано в группе 2 (нужен отдельный проход): полный игровой цикл `quiz-battle`, `detective-game`, `escape-room`, `board-game` (раунд до итогов), режим проектора для викторин (крупный текст, выход по Esc), проверка экспорта и импорта JSON на реальных файлах учителей.
+
 ## Общий аудит раскладки остальных 44 инструментов
 
 Автоматический проход (Playwright, Chromium): 320, 375/390, 768, 1366 px на RU и 390 px на KK. Считались: область нажатия меньше 44 px, кнопки без названия, поля меньше 16 px, горизонтальная прокрутка страницы, элементы за краем экрана, эмодзи в кнопках, строки KK, совпавшие с RU, подписи меньше 12 px. Нажатие каждой видимой кнопки по разу (поиск ошибок JS): ошибок нет, кроме отказа буфера в `coordinate-trainer` (исправлено общей обёрткой). Обход `visual-schedule`, `word-cloud`, `word-match` в первом запуске мог быть не завершён.
@@ -77,7 +99,7 @@
 
 - Эмодзи как значки кнопок: board-game, cell-structure, escape-room, electric-circuits, history-timeline, photosynthesis-simulator, grammar-trainer, lens-simulator, detective-game, motion-simulator, molecule-constructor, kazakhstan-map, qr-generator, math-task-generator и ещё несколько. Автозамена на лету отклонена: она ломает ключи переводов в `i18n.js`. Заменять нужно в самих страницах вместе с KK.
 - Строки KK, совпавшие с RU (проверить переводчику, часть — общие слова): differentiated-tasks 19, kazakhstan-map 38, molecule-constructor 26, escape-room 7, crossword-generator 7, qr-generator 5, lens-simulator 5.
-- Системные окна: `prompt()` в economic-simulator (вклад, кредит), electric-circuits, lens-simulator, motion-simulator, probability-simulator нужно заменять диалогом страницы, как сделано в randomizer. Уже заменены: `confirm()` при импорте набора в card-constructor (теперь `ulConfirm`), `prompt()` «название колонки» в idea-board (колонка создаётся сразу, название выделено для правки на месте). Проверено сценарием на 390 px: системных окон нет, ошибок консоли нет.
+- Системные окна: `prompt()` больше нигде не вызывается (economic-simulator, visual-schedule, idea-board и четыре запасных «скопируйте вручную» заменены). Заменены также: `confirm()` при импорте набора в card-constructor (теперь `ulConfirm`), `prompt()` «название колонки» в idea-board (колонка создаётся сразу, название выделено для правки на месте). Проверено сценарием на 390 px: системных окон нет, ошибок консоли нет.
 - Подписи экспорта: «Экспорт JSON», «Экспорт CSV», «PNG» нужно сделать понятнее («Сохранить набор в файл (.json)», «Таблица для Excel (.csv)»).
 
 ## Для другого агента и владельца (вне моей зоны)
@@ -93,8 +115,8 @@
 
 ## Следующие шаги
 
-1. Группа 2: quiz-battle, card-constructor, word-match, sentence-builder, escape-room, detective-game, board-game, crossword-generator, idea-board, word-cloud.
-2. Эмодзи вместо иконок в кнопках (board-game, cell-structure, grammar-trainer, history-timeline, molecule-constructor, periodic-table, photosynthesis-simulator, escape-room, kazakhstan-map, sentence-builder, word-match) заменять в самих страницах, вместе с переводами.
+1. Группа 2: полные игровые циклы (quiz-battle, detective-game, escape-room, board-game), проектор, экспорт и импорт на реальных файлах.
+2. Эмодзи в кнопках заменены общим слоем (п. 11); остаются предметные значки в заголовках карточек и `aac-board`.
 3. Подписи экспорта: «Экспорт JSON» заменить на «Сохранить набор в файл (.json)», у «Распечатать / Сохранить в PDF» добавить пояснение про окно печати (card-constructor, crossword-generator, math-examples).
 4. Группы 3–6 по плану.
 
@@ -105,7 +127,7 @@
 | Группа | Инструменты | Статус |
 |---|---|---|
 | 1 | countdown, randomizer, spinner | готово |
-| 2 | quiz-battle, card-constructor, word-match, sentence-builder, escape-room, detective-game, board-game, crossword-generator, idea-board, word-cloud | не начато (только общий слой) |
+| 2 | quiz-battle, card-constructor, word-match, sentence-builder, escape-room, detective-game, board-game, crossword-generator, idea-board, word-cloud | общий слой, значки вместо эмодзи, окна вместо `confirm`/`prompt`, раскладка на 320–1366 px; игровой цикл и режим проектора не пройдены |
 | 3 | fraction-simulator, coordinate-trainer, equation-trainer, function-plotter, pythagorean-theorem, math-examples, math-loto, math-shop, math-task-generator, mental-math, number-composition, probability-simulator, time-trainer | не начато |
 | 4 | python-trainer, code-debugger, qr-generator | не начато |
 | 5 | cell-structure, photosynthesis-simulator, molecule-constructor, periodic-table, electric-circuits, lens-simulator, motion-simulator | не начато |

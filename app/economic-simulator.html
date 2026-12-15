@@ -2140,18 +2140,19 @@
             updateUI();
         }
 
-        function openDeposit(duration, rate) {
-            const amount = parseInt(prompt(`Сумма депозита на ${duration} месяцев под ${rate}% (минимум 1,000₸):`));
-            
-            if (isNaN(amount) || amount < 1000) {
-                alert('Минимальная сумма депозита: 1,000₸');
-                return;
-            }
-            
-            if (amount > gameState.balance) {
-                alert('Недостаточно денег!');
-                return;
-            }
+        async function openDeposit(duration, rate) {
+            const answer = await ULToolUI.ask(`Сумма депозита на ${duration} месяцев под ${rate}% (минимум 1,000₸):`, {
+                type: 'number', min: 1000, step: 1000, value: Math.min(Math.max(1000, Math.floor(gameState.balance / 2 / 1000) * 1000), Math.max(1000, gameState.balance)),
+                ok: 'Открыть депозит',
+                validate: function (v) {
+                    const n = parseInt(v);
+                    if (isNaN(n) || n < 1000) return 'Минимальная сумма депозита: 1,000₸';
+                    if (n > gameState.balance) return 'Недостаточно денег! На счёте ' + formatMoney(gameState.balance) + '₸';
+                    return '';
+                }
+            });
+            if (answer === null) return;
+            const amount = parseInt(answer);
             
             gameState.balance -= amount;
             gameState.totalSpent += amount;
@@ -2165,13 +2166,16 @@
             updateUI();
         }
 
-        function takeCredit(fixedAmount, fixedRate) {
-            const duration = parseInt(prompt(`Срок кредита ${formatMoney(fixedAmount)}₸ под ${fixedRate}% (6-36 месяцев):`));
-            
-            if (isNaN(duration) || duration < 6 || duration > 36) {
-                alert('Срок кредита должен быть от 6 до 36 месяцев');
-                return;
-            }
+        async function takeCredit(fixedAmount, fixedRate) {
+            const answer = await ULToolUI.ask(`Срок кредита ${formatMoney(fixedAmount)}₸ под ${fixedRate}% (6-36 месяцев):`, {
+                type: 'number', min: 6, max: 36, step: 1, value: 12, ok: 'Взять кредит',
+                validate: function (v) {
+                    const n = parseInt(v);
+                    return (isNaN(n) || n < 6 || n > 36) ? 'Срок кредита должен быть от 6 до 36 месяцев' : '';
+                }
+            });
+            if (answer === null) return;
+            const duration = parseInt(answer);
             
             const monthlyRate = fixedRate / 100 / 12;
             const monthlyPayment = Math.round(fixedAmount * monthlyRate / (1 - Math.pow(1 + monthlyRate, -duration)));
@@ -2407,6 +2411,6 @@
         });
     </script>
 <script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=24" defer></script>
+<script src="/assets/js/brand.js?v=25" defer></script>
 </body>
 </html>

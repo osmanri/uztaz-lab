@@ -42,8 +42,43 @@
     filter: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
     help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/>',
     bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>',
-    home: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>'
+    home: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+    minus: '<path d="M5 12h14"/>',
+    volume: '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+    dice: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/>',
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+    bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+    tools: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    chart: '<path d="M18 20V10M12 20V4M6 20v-6"/>',
+    scale: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+    trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-1.02 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98 1.02 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+    rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+    target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+    folder: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/>',
+    file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h8"/>',
+    flask: '<path d="M10 2v7.31L4.5 19a2 2 0 0 0 1.73 3h11.54A2 2 0 0 0 19.5 19L14 9.31V2M8.5 2h7M7 16h10"/>',
+    map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    crown: '<path d="m2 4 3 12h14l3-12-6 3-4-5-4 5z"/><path d="M5 20h14"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+    volumeOff: '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/>',
+    pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'
   };
+  /* Emoji that tools used as button icons -> the same icon set (only functional ones; content emoji such as subjects stay as they are) */
+  var EMO = {
+    '✕': 'close', '✖': 'close', '❌': 'close', '🖨': 'print', '🔍': 'search', '✏': 'pencil', '🔄': 'repeat', '🔁': 'repeat',
+    '↺': 'restart', '↻': 'restart', '🎯': 'target', '📥': 'download', '📤': 'upload', '🗑': 'trash', '🚀': 'rocket',
+    '📖': 'book', '📚': 'book', '🔊': 'volume', '🔈': 'volume', '🔇': 'volumeOff', '🛠': 'tools', '🔧': 'tools', '⚡': 'bolt', '📋': 'copy', '🏠': 'home',
+    '⚖': 'scale', '💡': 'bulb', '🏆': 'trophy', '⛶': 'expand', '🎲': 'dice', '➕': 'plus', '➖': 'minus', '💾': 'save',
+    '🖼': 'image', '📷': 'image', '📊': 'chart', '📈': 'chart', '📉': 'chart', '⏸': 'pause', '▶': 'play', '🚪': 'back',
+    '↩': 'back', '📁': 'folder', '📄': 'file', '📑': 'file', '🧪': 'flask', '🔬': 'flask', '🗺': 'map', '⚙': 'gear',
+    '❓': 'help', '✅': 'check', '👁': 'eye', '📍': 'pin', '🌐': 'globe', '🌍': 'globe', '🌎': 'globe', '🌏': 'globe', '👑': 'crown', '⏳': 'clock', '⏱': 'clock'
+  };
+  // Pages where emoji are the content (pictograms, cards), not button decoration
+  var EMO_OFF = /\/app\/(aac-board|visual-schedule|syllable-builder)(\.html)?$/;
+  var EMO_RE = /^[\s ]*((?:\p{Extended_Pictographic}|[✕✖✗✘⛶↺↻⟲⟳▶◀▸◂⏸⏹])(?:️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*)[\s ]*/u;
   var SPRITE_ID = 'ulToolIcons';
   function sprite() {
     if (document.getElementById(SPRITE_ID) || !document.body) return;
@@ -86,6 +121,7 @@
     ['save', /^(сохранить|сақта|save)/],
     ['plus', /^(добавить|добавь|создать|создай|новый|новая|новое|қосу|қос|жаңа|құру|add|create|new)(\s|$)/],
     ['back', /^(назад|артқа|back|вернуться|предыдущ|алдыңғы|previous)/],
+    ['grid', /^(каталог приложений|каталог|қолданбалар каталогы)/],
     ['home', /^(в основное меню|в главное меню|на главную|в каталог|басты мәзір|каталог)/],
     ['gear', /(настройк|баптау|settings)/],
     ['eyeOff', /^(скрыть ответ|жауапты жасыр|hide answer)/],
@@ -147,16 +183,74 @@
     for (i = 0; i < RULES.length; i++) if (RULES[i][1].test(t)) return {name: RULES[i][0]};
     return null;
   }
+  var BTN = 'button,a.btn,label.btn,a.btn-icon,a.icon-ctrl-btn,[role=button],[role=tab],.nav-btn,.tab-btn';
+  var SKIP_EMO = '.ul-confirm,dialog,.leaflet-control,.ul-no-ic,[role=switch],[role=radio],[role=option],[role=menuitem],.lang-switcher,[data-site-languages],.preset-pill,.stepper-btn,.ui-switch,.nav-mode-btn';
+  var ARIA = {
+    close: ['Закрыть', 'Жабу', 'Close'], expand: ['На весь экран', 'Толық экран', 'Full screen'], volume: ['Озвучить', 'Дыбыстау', 'Play sound'],
+    plus: ['Добавить', 'Қосу', 'Add'], minus: ['Убрать', 'Алу', 'Remove'], print: ['Печать', 'Басып шығару', 'Print'], trash: ['Удалить', 'Жою', 'Delete'],
+    restart: ['Заново', 'Қайтадан', 'Restart'], repeat: ['Повторить', 'Қайталау', 'Repeat'], pencil: ['Изменить', 'Өзгерту', 'Edit'],
+    help: ['Подсказка', 'Көмек', 'Help'], search: ['Найти', 'Іздеу', 'Search'], copy: ['Копировать', 'Көшіру', 'Copy'], back: ['Назад', 'Артқа', 'Back'],
+    bulb: ['Подсказка', 'Кеңес', 'Hint'], pause: ['Пауза', 'Кідіріс', 'Pause'], play: ['Старт', 'Бастау', 'Start'], gear: ['Настройки', 'Баптаулар', 'Settings'],
+    save: ['Сохранить', 'Сақтау', 'Save'], eye: ['Показать', 'Көрсету', 'Show']
+  };
+  function firstText(el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) if (/\S/.test(n.data)) return n;
+    return null;
+  }
+  function leadEmoji(el) {
+    if (EMO_OFF.test(location.pathname)) return null;
+    var n = firstText(el);
+    if (!n) return null;
+    // the emoji must come before any element that carries text (icons are not text)
+    var m = EMO_RE.exec(n.data);
+    if (!m) return null;
+    return {node: n, key: m[1].replace(/️/g, ''), re: m};
+  }
+  var kkWait = 0;
+  // Remove the emoji from the label. In Kazakh the full label is translated first, because the dictionary keys include the emoji.
+  function stripEmoji(el, em) {
+    var n = em.node, v = n.data;
+    if (lang() === 'kk') {
+      if (!window.UL_KK && kkWait++ < 40) { setTimeout(function () { if (el.isConnected) enhance(el); }, 150); return false; }
+      var one = v.replace(/\s+/g, ' ').trim(), t = tr(one);
+      if (t && t !== one) v = ' ' + t + ' ';
+    }
+    var rest = v.replace(EMO_RE, '');
+    n.data = rest;
+    var p = n.parentNode;
+    // the emoji sat alone in its own element (often one the tool updates later, e.g. a sound on/off mark): keep the element, only hide it
+    if (!/\S/.test(rest) && p && p !== el && p.childNodes.length === 1) p.style.display = 'none';
+    return true;
+  }
   function enhance(el) {
-    if (el.nodeType !== 1 || !el.matches('button,a.btn,[role=button]')) return;
-    if (el.matches(SKIP) || el.closest(SKIP) || el.querySelector('div,p,h1,h2,h3,h4,img.card-img')) return;
+    if (el.nodeType !== 1 || !el.matches(BTN)) return;
+    if (el.closest('.ul-confirm,dialog,.leaflet-control,.ul-no-ic') || el.querySelector('div,p,h1,h2,h3,h4,img.card-img')) return;
     var had = el.__ulic;
     printHint(el);
-    var pl = plan(el);
-    if (!pl || dense(el) || chooser(el)) { if (had) clear(el); return; }
-    // emoji or a symbol used as the icon: leave it, the tool decides
-    var raw = (el.textContent || '').trim();
-    if (/^[^\p{L}\p{N}]/u.test(raw) && !el.querySelector(SIDE_ICON)) return;
+    var skipped = el.matches(SKIP) || el.closest(SKIP);
+    var pl = skipped ? null : plan(el);
+    var ok = pl && !dense(el) && !chooser(el);
+    var hasSide = el.querySelector(SIDE_ICON);
+    var em = (!hasSide && !el.matches(SKIP_EMO) && !el.closest(SKIP_EMO)) ? leadEmoji(el) : null;
+    if (em && !EMO[em.key]) em = null;
+    if (!ok) pl = em ? {name: EMO[em.key]} : (el.__ulemo && el.__ulemoText === (el.textContent || '') ? {name: el.__ulemo} : null);
+    if (!pl) { if (had) clear(el); return; }
+    // a symbol (not an emoji we know) used as the icon: leave it, the tool decides
+    if (!em) {
+      var raw = (el.textContent || '').trim();
+      if (!(el.__ulemo && el.__ulemoText === (el.textContent || '')) && /^[^\p{L}\p{N}]/u.test(raw) && !hasSide) return;
+    }
+    if (em) {
+      if (!stripEmoji(el, em)) return;
+      if (!ok) { el.__ulemo = pl.name; }
+      else el.__ulemo = null;
+      el.__ulemoText = el.textContent || '';
+      if (!/[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(el.__ulemoText) && !el.getAttribute('aria-label')) {
+        var a = ARIA[ok ? pl.name : EMO[em.key]];
+        el.setAttribute('aria-label', el.getAttribute('title') || (a ? T(a[0], a[1], a[2]) : ''));
+      }
+    }
     var key = pl.doc ? 'doc-' + pl.doc[0] : pl.name;
     if (had === key && el.__ulnode && el.__ulnode.parentNode === el) return;
     clear(el);
@@ -166,6 +260,13 @@
       node.className = 'ul-doc ul-doc-' + pl.doc[0]; node.setAttribute('aria-hidden', 'true'); node.textContent = pl.doc[1];
     } else node = icon(pl.name);
     el.insertBefore(node, el.firstChild);
+    // the tool's own icon sitting inside a wrapper (<span class="btn-icon"><i class="fas ..."></i></span>) is hidden too: one icon per button
+    var own = el.querySelectorAll('i[class*="fa-"],svg:not(.ul-ic)');
+    for (var q = 0; q < own.length; q++) {
+      var w = own[q];
+      while (w.parentNode && w.parentNode !== el) w = w.parentNode;
+      if (w !== node && w.parentNode === el && w !== own[q] && !(w.textContent || '').trim()) w.classList.add('ul-own-ic');
+    }
     el.setAttribute('data-ul-ic', key);
     el.__ulic = key; el.__ulnode = node;
   }
@@ -179,10 +280,21 @@
     n.textContent = T('Откроется окно печати. Чтобы получить файл, выберите принтер «Сохранить как PDF».',
       'Басып шығару терезесі ашылады. Файл алу үшін «PDF ретінде сақтау» принтерін таңдаңыз.',
       'The print window opens. To get a file, choose the printer “Save as PDF”.');
-    if (el.parentNode) el.parentNode.insertBefore(n, el.nextSibling);
+    var par = el.parentNode;
+    if (!par) return;
+    var ps = par.nodeType === 1 ? getComputedStyle(par) : null;
+    if (ps && /flex/.test(ps.display) && ps.flexDirection.indexOf('row') === 0 && par.children.length > 1 && par.parentNode) {
+      // button sits in a title/button row: the hint goes under the whole row, so the row keeps its layout
+      n.className += ' ul-hint-row';
+      par.parentNode.insertBefore(n, par.nextSibling);
+    } else {
+      par.insertBefore(n, el.nextSibling);
+    }
   }
   function clear(el) {
     if (el.__ulnode && el.__ulnode.parentNode === el) el.removeChild(el.__ulnode);
+    var hid = el.querySelectorAll('.ul-own-ic');
+    for (var h = 0; h < hid.length; h++) hid[h].classList.remove('ul-own-ic');
     el.removeAttribute('data-ul-ic'); el.__ulic = null; el.__ulnode = null;
   }
 
@@ -207,8 +319,8 @@
 
   function scan(root) {
     if (!root || root.nodeType !== 1) return;
-    if (root.matches && root.matches('button,a.btn,[role=button]')) enhance(root);
-    var list = root.querySelectorAll ? root.querySelectorAll('button,a.btn,[role=button]') : [];
+    if (root.matches && root.matches(BTN)) enhance(root);
+    var list = root.querySelectorAll ? root.querySelectorAll(BTN) : [];
     for (var i = 0; i < list.length; i++) enhance(list[i]);
     markDense(root); fixInputs(root);
   }
@@ -263,7 +375,8 @@
       var attempt = orig ? orig(text) : Promise.reject(new Error('no clipboard'));
       return attempt.catch(function (err) {
         if (legacy(String(text))) return;
-        toast(T('Не удалось скопировать. Выделите текст и нажмите Ctrl+C.', 'Көшіру мүмкін болмады. Мәтінді белгілеп, Ctrl+C басыңыз.', 'Could not copy. Select the text and press Ctrl+C.'), 'err');
+        // the browser refused: show the text, already selected, so it can be copied by hand
+        showText(T('Не удалось скопировать автоматически. Скопируйте текст вручную (Ctrl+C):', 'Автоматты көшіру мүмкін болмады. Мәтінді қолмен көшіріңіз (Ctrl+C):', 'Could not copy automatically. Copy the text by hand (Ctrl+C):'), String(text));
         return new Promise(function () {});
       });
     }
@@ -300,6 +413,62 @@
   }
   window.alert = notice;
 
+  /* ask(): replaces prompt(). Resolves with the entered text, or null when cancelled.
+     o: {value, type:'number'|'text', min, max, step, ok, validate(text)->error text or ''} */
+  function ask(message, o) {
+    o = o || {};
+    return new Promise(function (done) {
+      var d = document.createElement('dialog'); d.className = 'ul-notice ul-ask';
+      var p = document.createElement('p'); p.textContent = tr(String(message));
+      var inp = document.createElement('input'); inp.type = o.type || 'text';
+      if (o.type === 'number') inp.inputMode = 'numeric';
+      ['min', 'max', 'step'].forEach(function (k) { if (o[k] != null) inp[k] = o[k]; });
+      if (o.value != null) inp.value = o.value;
+      inp.setAttribute('aria-label', p.textContent);
+      var err = document.createElement('p'); err.className = 'ul-ask-err'; err.setAttribute('role', 'alert');
+      var row = document.createElement('div'); row.className = 'ul-ask-row';
+      var no = document.createElement('button'); no.type = 'button'; no.className = 'ul-ask-no'; no.setAttribute('data-an', 'none'); no.textContent = T('Отмена', 'Болдырмау', 'Cancel');
+      var yes = document.createElement('button'); yes.type = 'button'; yes.setAttribute('data-an', 'none'); yes.textContent = o.ok || T('Готово', 'Дайын', 'OK');
+      row.appendChild(no); row.appendChild(yes);
+      d.appendChild(p); d.appendChild(inp); d.appendChild(err); d.appendChild(row);
+      var opener = document.activeElement, fin = false;
+      function finish(v) {
+        if (fin) return; fin = true;
+        if (d.open) d.close(); d.remove();
+        if (opener && opener.focus) opener.focus();
+        done(v);
+      }
+      function submit() {
+        var v = inp.value.trim(), msg = o.validate ? o.validate(v) : '';
+        if (msg) { err.textContent = msg; inp.focus(); return; }
+        finish(v);
+      }
+      yes.addEventListener('click', submit);
+      no.addEventListener('click', function () { finish(null); });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+      d.addEventListener('cancel', function (e) { e.preventDefault(); finish(null); });
+      d.addEventListener('click', function (e) { if (e.target === d) finish(null); });
+      document.body.appendChild(d);
+      if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+      inp.focus(); if (inp.select) inp.select();
+    });
+  }
+  /* showText(): replaces prompt('Copy by hand:', text). The text is selected so Ctrl+C works. */
+  function showText(message, text) {
+    var d = document.createElement('dialog'); d.className = 'ul-notice ul-ask';
+    var p = document.createElement('p'); p.textContent = tr(String(message));
+    var ta = document.createElement('textarea'); ta.readOnly = true; ta.value = text; ta.setAttribute('aria-label', p.textContent);
+    var row = document.createElement('div'); row.className = 'ul-ask-row';
+    var ok = document.createElement('button'); ok.type = 'button'; ok.setAttribute('data-an', 'none'); ok.textContent = T('Закрыть', 'Жабу', 'Close');
+    row.appendChild(ok); d.appendChild(p); d.appendChild(ta); d.appendChild(row);
+    function done() { if (d.open) d.close(); d.remove(); }
+    ok.addEventListener('click', done);
+    d.addEventListener('cancel', function () { setTimeout(done, 0); });
+    document.body.appendChild(d);
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    ta.focus(); ta.select();
+  }
+
   function init() {
     sprite();
     scan(document.body);
@@ -316,10 +485,10 @@
           for (var j = 0; j < m.addedNodes.length; j++) {
             var n = m.addedNodes[j];
             if (n.nodeType === 1 && !(n.classList && (n.classList.contains('ul-ic') || n.classList.contains('ul-doc') || n.classList.contains('ul-toast')))) queue.push(n);
-            else if (n.nodeType === 3 && m.target.nodeType === 1) queue.push(m.target.closest('button,a.btn,[role=button]') || m.target);
+            else if (n.nodeType === 3 && m.target.nodeType === 1) queue.push(m.target.closest(BTN) || m.target);
           }
         } else if (m.type === 'characterData' && m.target.parentElement) {
-          var b = m.target.parentElement.closest('button,a.btn,[role=button]');
+          var b = m.target.parentElement.closest(BTN);
           if (b) queue.push(b);
         }
       }
@@ -329,6 +498,6 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  window.ULToolUI = {toast: toast, copy: copy, icon: icon, scan: scan};
+  window.ULToolUI = {toast: toast, copy: copy, icon: icon, scan: scan, ask: ask, showText: showText};
   window.ulToast = toast;
 })();

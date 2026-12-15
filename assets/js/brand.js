@@ -6,9 +6,9 @@
   var s = document.createElement('script'); s.src = '/assets/js/an-buttons.js?v=3'; s.defer = true;
   document.head.appendChild(s);
   // Icons for actions, document marks and messages, the same on every tool (tools only)
-  var c = document.createElement('link'); c.rel = 'stylesheet'; c.href = '/assets/css/tool-ui.css?v=1';
+  var c = document.createElement('link'); c.rel = 'stylesheet'; c.href = '/assets/css/tool-ui.css?v=2';
   document.head.appendChild(c);
-  var u = document.createElement('script'); u.src = '/assets/js/tool-ui.js?v=1'; u.defer = true;
+  var u = document.createElement('script'); u.src = '/assets/js/tool-ui.js?v=2'; u.defer = true;
   document.head.appendChild(u);
 })();
 /* CSV for Excel in Kazakhstan and Russia: the tools write ordinary comma CSV; ulExcelCsv turns it into what Excel opens

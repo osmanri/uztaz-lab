@@ -2114,7 +2114,7 @@
       navigator.clipboard.writeText(text).then(() => {
         alert('Сводка расчёта скопирована в буфер обмена!');
       }).catch(() => {
-        prompt('Скопируйте вручную:', text);
+        ULToolUI.showText('Скопируйте вручную (Ctrl+C):', text);
       });
     },
 
@@ -2162,6 +2162,6 @@
   });
   </script>
 <script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=24" defer></script>
+<script src="/assets/js/brand.js?v=25" defer></script>
 </body>
 </html>
