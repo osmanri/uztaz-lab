@@ -182,12 +182,26 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working}){
       return rows;
     }
     if(!rows.length){ops.textContent=T('Здесь пока нет файлов. Выберите «Все» или измените поиск.','Файлдар жоқ. «Барлығы» бөлімін таңдаңыз немесе іздеуді өзгертіңіз.');return rows;}
-    const count=rows.filter(f=>!hasCopy(f,ctx.local)).length;
+
+    // The offline filter hides missing documents, but they still matter for preparation.
+    const offlineView=group==='offline';
+    const scope=offlineView?ctx.files:rows;
+    const pending=scope.filter(f=>!hasCopy(f,ctx.local));
+    const coverage=(scope.length-pending.length)+' / '+scope.length;
     const copies=el('div',null,'mat-copies');
-    copies.append(el('i',null,'fa fa-'+(count?'cloud':'download')),
-      el('strong',T('На этом устройстве','Осы құрылғыда')+' · '+(rows.length-count)+' / '+rows.length));
-    if(count)copies.append(el('span',T('Только в облаке','Тек бұлтта')+' · '+count));
-    if(count && !navigator.onLine){
+    copies.append(el('i',null,'fa fa-'+(pending.length?'cloud':'download')),
+      el('strong',T('На этом устройстве','Осы құрылғыда')+' · '+coverage));
+    if(pending.length){
+      const details=el('details');
+      details.append(el('summary',T('Без копии на устройстве','Құрылғыда көшірмесі жоқ')+' · '+pending.length));
+      const names=el('ul');
+      for(const file of pending)names.append(el('li',file.name));
+      details.append(names,el('p',ctx.trusted
+        ? T('При подключении к интернету нажмите «Обновить».','Интернетке қосылғанда «Жаңарту» түймесін басыңыз.')
+        : T('На общем ПК скачайте нужные файлы с интернетом.','Ортақ компьютерде қажетті файлдарды интернет арқылы жүктеңіз.')));
+      copies.append(details);
+    }
+    if(pending.length && !navigator.onLine){
       const receive=el('a',T('Принять с телефона','Телефоннан қабылдау'));
       receive.href='#receive';
       copies.append(el('span',T('Если файл есть на телефоне, передайте его на этот ПК.','Файл телефонда болса, оны осы компьютерге жіберіңіз.')),receive);
@@ -205,11 +219,14 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working}){
         if(!valid(ctx)||v!==version)return;
         const site=document.getElementById('tfReady').classList.contains('tf-ready');
         status.replaceChildren(el('p',site?T('✓ Сайт доступен без сети','✓ Сайт желісіз ашылады'):T('Оставьте сайт открытым с интернетом до готовности.','Дайын болғанша сайтты интернетпен ашық қалдырыңыз.')));
+        if(rows.length<ctx.files.length){
+          status.append(el('p',T('Проверены только файлы в списке','Тек тізімдегі файлдар тексерілді')+' · '+rows.length+' / '+ctx.files.length));
+        }
         if(missing.length){
           status.append(el('p',T('Нет копии на устройстве · ','Құрылғыда көшірме жоқ · ')+missing.join(', ')));
           status.append(el('p',ctx.trusted?T('Подключитесь к сети и нажмите «Обновить».','Желіге қосылып, «Жаңарту» түймесін басыңыз.'):T('На общем ПК скачайте ZIP. На своём нажмите «Сохранить на личном ПК».','Ортақ компьютерде ZIP жүктеңіз. Жеке компьютерде сақтауды қосыңыз.')));
         }else if(site){
-          status.append(el('strong',T('✓ К уроку готовы · ','✓ Сабаққа дайын · ')+rows.length+' / '+rows.length),action(T('Начать урок','Сабақты бастау'),()=>show(ctx,rows[0]),'tf-main'));
+          status.append(el('strong',(rows.length<ctx.files.length?T('✓ В списке доступны · ','✓ Тізімде қолжетімді · '):T('✓ К уроку готовы · ','✓ Сабаққа дайын · '))+rows.length+' / '+rows.length),action(T('Начать урок','Сабақты бастау'),()=>show(ctx,rows[0]),'tf-main'));
         }
       }catch{status.textContent=T('Проверка не завершена. Проверьте доступ к хранилищу.','Тексеру аяқталмады. Сақтау орнын тексеріңіз.');}
     },'tf-main');
@@ -228,7 +245,7 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working}){
     zip.prepend(el('i',null,'fa fa-file-archive'));
     zip.classList.add('lf-zip');
     ops.append(check);
-    if(!count || navigator.onLine)ops.append(zip);
+    if(offlineView || !pending.length || navigator.onLine)ops.append(zip);
     return rows;
   }
   search.oninput=()=>{status.replaceChildren();draw(ctx);};
