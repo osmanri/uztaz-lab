@@ -22,7 +22,7 @@ import {
 } from './common.js';
 import { groups, localDate, matching, norm, parseBlocks } from './model.js';
 import { sample } from './sample.js';
-import { immediate } from './cards.js';
+import { immediate } from './cards.js?v=2';
 
 const names = {
   bridge: t('Память класса', 'Сынып күнделігі'),

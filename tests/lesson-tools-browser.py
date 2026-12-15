@@ -11,6 +11,19 @@ def check(page, lang):
     def visit(tool):
         page.goto(f'{BASE}app/{tool}.html?lang={lang}')
 
+    page.goto(f'{BASE}lesson/?lang={lang}#memory')
+    page.click('#demo')
+    cases = [
+        ('Вычитание дробей', 'Бөлшектерді азайту', '5/6 − 1/4'),
+        ('Сравнение дробей', 'Бөлшектерді салыстыру', '1/7'),
+        ('Вычитание десятичных дробей', 'Ондық бөлшектерді азайту', '0,7 − 0,28'),
+    ]
+    for ru, kk, expression in cases:
+        page.fill('#topic', kk if lang == 'kk' else ru)
+        page.fill('#note', 'Сравнение десятичных дробей · Периметр')
+        page.click('#quick')
+        page.locator('#result-bridge .result').filter(has_text=expression).first.wait_for()
+
     visit('fraction-simulator')
     page.fill('#denominator', '4')
     page.fill('#numerator', '0')
