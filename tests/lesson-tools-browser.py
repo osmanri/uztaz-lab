@@ -24,6 +24,28 @@ def check(page, lang):
         page.click('#quick')
         page.locator('#result-bridge .result').filter(has_text=expression).first.wait_for()
 
+    visit('equation-trainer')
+    page.click('#modeBtnCustom')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.fill('#customEqInput', '2х = 3')
+    page.press('#customEqInput', 'Enter')
+    assert page.evaluate("document.activeElement.id === 'stepInputField'")
+    solved = int(page.inner_text('#statSolvedTotal'))
+    xp = page.inner_text('#statXpCount')
+    for step in ['2x=3', 'x=1.5.8', 'x=1,5,8']:
+        page.fill('#stepInputField', step)
+        page.press('#stepInputField', 'Enter')
+        assert page.inner_text('#statXpCount') == xp
+        assert page.is_enabled('#stepInputField')
+    page.fill('#stepInputField', 'х=1,5')
+    page.press('#stepInputField', 'Enter')
+    assert page.is_disabled('#stepInputField')
+    assert int(page.inner_text('#statSolvedTotal')) == solved + 1
+    assert page.inner_text('#stepPromptText') == ('Теңдеу шешілді!' if lang == 'kk' else 'Уравнение решено!')
+    page.click('.lang-btn[data-lang="ru" ]' if lang == 'kk' else '.lang-btn[data-lang="kz"]')
+    assert int(page.inner_text('#statSolvedTotal')) == solved + 1
+    assert page.inner_text('#stepPromptText') == ('Уравнение решено!' if lang == 'kk' else 'Теңдеу шешілді!')
+
     visit('fraction-simulator')
     page.fill('#denominator', '4')
     page.fill('#numerator', '0')

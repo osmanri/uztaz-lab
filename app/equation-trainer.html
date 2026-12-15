@@ -3,7 +3,7 @@
 <head>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Тренажёр решения уравнений — Пошаговое обучение и практика 5–9 классы | Ұстаз Лаб</title>
   <meta name="description" content="Интерактивный пошаговый тренажёр решения линейных уравнений для школьников 5–9 классов: перенос слагаемых, скобки, дроби, особые случаи (0x=0, 0x=c), проверка допустимости каждого шага, эталонные решения и генератор задач.">
   <link rel="canonical" href="https://uztaz-lab.vercel.app/app/equation-trainer.html">
@@ -322,7 +322,10 @@
       }
     }
 
+    #customEqInput { min-width: 0; }
     @media (max-width: 640px) {
+      #customEqBanner > div { flex-direction: column; }
+      #btnApplyCustomEq { min-height: 44px; white-space: normal; }
       .input-form-row {
         flex-direction: column;
       }
@@ -953,7 +956,7 @@
         </div>
 
         <!-- ЯЗЫКОВОЙ ПЕРЕКЛЮЧАТЕЛЬ -->
-        <div class="lang-switcher">
+        <div class="lang-switcher" data-site-languages>
           <button class="lang-btn active" data-lang="ru">RU</button>
           <button class="lang-btn" data-lang="kz">KZ</button>
           <button class="lang-btn" data-lang="en">EN</button>
@@ -1173,7 +1176,16 @@
     (() => {
       'use strict';
 
+      const requested = new URLSearchParams(location.search).get('lang');
       let currentLang = 'ru';
+      try {
+        if ((requested || localStorage.getItem('ul_lang')) === 'kk') currentLang = 'kz';
+      } catch {}
+      const tr = (ru, kz, en) => currentLang === 'kz' ? kz : currentLang === 'en' ? en : ru;
+      function normalizeInput(value) {
+        return value.trim().replace(/[хХX]/g, 'x').replace(/,/g, '.')
+          .replace(/[×·•]/g, '*').replace(/÷|:/g, '/').replace(/−/g, '-');
+      }
       let currentMode = 'learn'; // 'learn' | 'practice' | 'custom'
       let currentLevel = 1;
 
@@ -1210,7 +1222,8 @@
               numStr += str[i];
               i++;
             }
-            tokens.push({ type: 'NUM', val: parseFloat(numStr) });
+            if (!Number.isFinite(Number(numStr))) return null;
+            tokens.push({ type: 'NUM', val: Number(numStr) });
           } else if (c.toLowerCase() === 'x') {
             tokens.push({ type: 'VAR', val: 'x' });
             i++;
@@ -1353,7 +1366,7 @@
         if (parts.length !== 2) return null;
         const left = parseExpr(parts[0].trim());
         const right = parseExpr(parts[1].trim());
-        if (!left || !right) return null;
+        if (!left || !right || ![left.a, left.b, right.a, right.b].every(Number.isFinite)) return null;
 
         const A = left.a - right.a;
         const B = right.b - left.b;
@@ -1368,6 +1381,7 @@
           }
         } else {
           root = B / A;
+          if (!Number.isFinite(root)) return null;
         }
 
         return {
@@ -1848,9 +1862,7 @@
           stepPromptBanner.style.background = 'var(--color-success-bg)';
           stepPromptBanner.style.borderColor = 'var(--color-success)';
           stepPromptBanner.style.color = '#000';
-          stepPromptText.textContent = I18N[currentLang].practice_score_text
-            ? 'Поздравляем! Уравнение полностью решено. Нажмите «Новое уравнение» для перехода к следующему заданию.'
-            : 'Equation solved!';
+          stepPromptText.textContent = tr('Уравнение решено!', 'Теңдеу шешілді!', 'Equation solved!');
           return;
         }
 
@@ -1870,15 +1882,24 @@
         } else if (Math.abs(parsed.A - 1) > 1e-9 && parsed.A !== 0) {
           stepPromptText.textContent = I18N[currentLang].rule_division;
         } else {
-          stepPromptText.textContent = 'Приведите подобные слагаемые и найдите корень уравнения.';
+          stepPromptText.textContent = tr('Приведите подобные слагаемые и найдите корень уравнения.', 'Ұқсас мүшелерді біріктіріп, теңдеудің түбірін табыңыз.', 'Combine like terms and find the root.');
         }
       }
 
       // 5. Обработка шага ученика
       btnSubmitStep.addEventListener('click', () => {
-        const stepVal = stepInputField.value.trim();
+        const stepVal = normalizeInput(stepInputField.value);
         if (!stepVal) return;
 
+        const compact = value => normalizeInput(value).replace(/\s+/g, '');
+        if ([currentOriginalEquation, ...stepsHistory].some(step => compact(step) === compact(stepVal))) {
+          stepFeedbackBox.style.display = 'flex';
+          stepFeedbackBox.className = 'feedback-alert-box error';
+          feedbackIcon.className = 'fa fa-circle-info';
+          feedbackMessageText.textContent = tr('Этот шаг уже есть. Запишите следующее преобразование.',
+            'Бұл қадам бар. Келесі түрлендіруді жазыңыз.', 'This step is already shown. Enter the next transformation.');
+          return;
+        }
         totalAttempts++;
         const res = evaluateStep(currentStepEquation, stepVal);
 
@@ -1889,7 +1910,7 @@
           currentStepEquation = stepVal;
           stepsHistory.push(stepVal);
 
-          addStepToTimeline(stepsHistory.length, stepVal, res.isFinished ? 'Решено!' : 'Верно');
+          addStepToTimeline(stepsHistory.length, stepVal, res.isFinished ? tr('Решено!', 'Шешілді!', 'Solved!') : tr('Верно', 'Дұрыс', 'Correct'));
           stepInputField.value = '';
           updateStepsCount();
 
@@ -2018,18 +2039,20 @@
       modeBtnPractice.addEventListener('click', () => setMode('practice'));
       modeBtnCustom.addEventListener('click', () => setMode('custom'));
 
+      customEqInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.repeat) btnApplyCustomEq.click();
+      });
       btnApplyCustomEq.addEventListener('click', () => {
-        const customVal = customEqInput.value.trim();
-        if (!customVal || !customVal.includes('=')) {
-          alert('Введите корректное уравнение со знаком равенства (=). Например: 2*(x - 3) = 14');
-          return;
-        }
-        const parsed = parseEquation(customVal);
-        if (!parsed) {
-          alert('Не удалось распознать уравнение. Проверьте переменную x, числа и скобки.');
+        const customVal = normalizeInput(customEqInput.value);
+        if (!parseEquation(customVal)) {
+          alert(tr('Проверьте числа, скобки и знак равенства. Например, 2х = 3,5.',
+            'Сандарды, жақшаларды және теңдік белгісін тексеріңіз. Мысалы, 2х = 3,5.',
+            'Check numbers, brackets and the equals sign. Example: 2x = 3.5.'));
+          customEqInput.focus();
           return;
         }
         setEquation(customVal, I18N[currentLang].mode_custom);
+        stepInputField.focus();
       });
 
       btnNextEquation.addEventListener('click', () => {
@@ -2054,6 +2077,9 @@
       // 10. Локализация (RU, KZ, EN)
       function applyLanguage(lang) {
         currentLang = lang;
+        document.documentElement.lang = lang === 'kz' ? 'kk' : lang;
+        stepFeedbackBox.style.display = 'none';
+        updateStepsCount();
         document.querySelectorAll('.lang-btn').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-lang') === lang);
         });
@@ -2075,6 +2101,7 @@
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           applyLanguage(btn.getAttribute('data-lang'));
+          try { if (currentLang !== 'en') localStorage.setItem('ul_lang',document.documentElement.lang); } catch {}
         });
       });
 
@@ -2094,6 +2121,7 @@
 
       // Инициализация
       loadStorage();
+      applyLanguage(currentLang);
       startNewEquation();
 
     })();
