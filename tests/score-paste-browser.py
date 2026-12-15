@@ -69,5 +69,8 @@ with sync_playwright() as w:
   assert p.input_value('#topic')==choice and 'TestOne' not in p.input_value('#note')
   p.click('#quick')
   p.locator('#result-bridge .result').filter(has_text='5/6 − 1/4').wait_for()
+  parts = p.evaluate('JSON.parse(localStorage.ul_planner)[0].parts')
+  assert '7/9 − 1/6' in parts['retry'] and '11/18' not in parts['retry']
+  assert '11/18' in parts['key']
   assert not errors,errors
   print('PASS',lang,width)
