@@ -145,6 +145,9 @@
  <h3>Результаты</h3>
  <div id="anNums" data-noi18n></div>
  <p id="anFocus" data-noi18n></p>
+ <div id="anGoalPicker" data-noi18n hidden>
+  <label class="ai-l"><span id="anGoalLabel"></span><select id="anGoalChoice"></select></label>
+ </div>
  <button type="button" class="ai-btn ui-next" id="anRemedy" data-action="to-remedy"><span class="ui-lbl">К работе над ошибками</span></button>
  <div class="qz-actions"><label class="ai-l an-inline">Язык текста<select id="anLang"><option value="ru">Русский</option><option value="kk">Қазақша</option></select></label><label class="ai-l an-inline">Код Pro<input id="anCode" maxlength="60" placeholder="если есть"></label></div>
  <div class="qz-actions"><button type="button" class="ai-btn" id="anAi" data-ai>Написать текст анализа</button><button type="button" class="ai-btn" id="anWord">Скачать в Word</button><button type="button" class="ai-btn" id="anPrint">Печать</button><button type="button" class="ai-btn" id="anCsv" data-kk="Аты-жөнсіз CSV">CSV без имён</button></div>
@@ -309,7 +312,7 @@
 <script src="/assets/js/animata.js?v=31" defer></script>
 <script src="/assets/js/pdf.js?v=7" defer></script>
 <script src="/assets/js/docx.js?v=6"></script>
-<script type="module" src="/assets/js/analysis.js?v=45"></script>
+<script type="module" src="/assets/js/analysis.js?v=46"></script>
 <script type="module" src="/assets/js/school-report.js?v=16"></script>
 <script src="/assets/js/shell.js?v=26" defer></script>
 <script src="/assets/js/an-buttons.js?v=3" defer></script>

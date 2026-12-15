@@ -44,6 +44,7 @@ with sync_playwright() as w:
   assert row.locator('input').nth(0).input_value()=='TestTwo' and row.locator('[aria-invalid=true]').count()
   paste(2,'0\n1\nН')
   assert len(messages)==3 and not decisions
+  choice = p.locator('.sg-goals input').nth(2).input_value()
   p.click('#anGo')
   p.wait_for_selector('#anNums table')
   print(p.inner_text('#anNums table')[:220])
@@ -53,10 +54,20 @@ with sync_playwright() as w:
   assert all(x not in txt for x in ['TestOne','TestTwo','Черновик собран','Жоба ЖИ-сіз'])
   assert '№2' in txt and '25%' in txt and '70%' in txt and not errors
   assert p.evaluate('document.documentElement.scrollWidth')<=width
+  assert p.is_visible('#anGoalPicker')
+  print('choices',p.locator('#anGoalChoice').inner_text())
   previous = snapshot()
   decisions.append(True)
   paste(2,'\n'.join(['1','0','Ж'] + ['0']*22))
   assert '1–25' in messages[-1] and snapshot() != previous
   p.click('#anSheet [data-do=undo]')
   assert snapshot()==previous and not errors
+  p.click('#anGo')
+  p.select_option('#anGoalChoice','3')
+  p.click('#anRemedy')
+  p.wait_for_selector('#note')
+  assert p.input_value('#topic')==choice and 'TestOne' not in p.input_value('#note')
+  p.click('#quick')
+  p.locator('#result-bridge .result').filter(has_text='5/6 − 1/4').wait_for()
+  assert not errors,errors
   print('PASS',lang,width)

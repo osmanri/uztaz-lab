@@ -116,6 +116,10 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
       if (!s) return false;
       if (stats && stats.rows === s.rows) { $('anRes').scrollIntoView({ block: 'start' }); return true; }
       stats = { ...s };
+      const choices = weakTopics(s.tasks, s.goals);
+      $('anGoalPicker').hidden = choices.length < 2;
+      $('anGoalLabel').textContent = tr('Что повторить за 5 минут?', '5 минутта нені қайталау керек?');
+      $('anGoalChoice').replaceChildren(...choices.map(item => new Option(taskLine(item), String(item.number))));
       $('anRes').hidden = false;
       renderReport(s);
       $('anRes').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -125,7 +129,9 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
 
   $('anRemedy').addEventListener('click',()=>{
     if(!stats)return;
-    const targets=weakTopics(stats.tasks,stats.goals).slice(0,3);
+    const choices=weakTopics(stats.tasks,stats.goals);
+    const selected=choices.find(item=>String(item.number)===$('anGoalChoice').value) || choices[0];
+    const targets=selected?[selected]:[];
     const low=lowestTask(stats.tasks,stats.goals);
     const notes=targets.length
       ? targets.map(item=>tr('Нужно повторить: задание ','Қайталау керек: тапсырма ')+taskLine(item))
