@@ -236,7 +236,24 @@ export function grid(prefix, onChange) {
       notice.textContent = tr('Слишком много строк. Максимум ', 'Жол саны шектен асты. Ең көбі ') + limit;
       return;
     }
-    backup = data();
+    const before = data();
+    let changed = 0, cleared = 0;
+    // Sparse clipboard columns are intentionally skipped by forEach.
+    block.forEach((line,i) => line.forEach((value,k) => {
+      const old = before[start+i]?.[k]?.trim();
+      if (!old || old === value) return;
+      if (value) changed++;
+      else cleared++;
+    }));
+    if (changed || cleared) {
+      const question = tr(
+        `Вставить строки ${start+1}–${start+block.length}?\nЗаполненных ячеек будет заменено: ${changed}. Очищено: ${cleared}.\nНоль считается результатом. Пустая ячейка удалит прежнее значение.`,
+        `${start+1}–${start+block.length} жолдарына қою керек пе?\nТолтырылған ұяшықтардың ${changed} мәні ауысады, ${cleared} мәні өшеді.\nНөл нәтиже болып саналады. Бос ұяшық бұрынғы мәнді өшіреді.`
+      );
+      if (!confirm(question)) return;
+    }
+    backup = before;
+    undo.textContent = tr('Отменить вставку','Қоюды болдырмау');
     block.forEach((line, i) => {
       if (start + i >= body.rows.length) addRow();
       const inputs = body.rows[start+i].querySelectorAll('input');
@@ -271,6 +288,7 @@ export function grid(prefix, onChange) {
       if (!confirm(question)) return;
     }
     backup = before;
+    undo.textContent = tr('Отменить','Болдырмау');
     if (action === 'absence') {
       const row = event.target.closest('tr');
       const scores = row.querySelectorAll('.sg-score');
