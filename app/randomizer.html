@@ -1367,19 +1367,19 @@
       handleParticipantsInput();
     }
 
-    function insertDemoStudents() {
-      if (getCleanParticipantsList().length && !confirm({
+    async function insertDemoStudents() {
+      if (getCleanParticipantsList().length && !(await ulConfirm({
         ru:'Заменить ваш список примером?',kz:'Тізімді үлгімен ауыстыру керек пе?',en:'Replace your list with the example?'
-      }[currentLang])) return;
+      }[currentLang], {ok:{ru:'Заменить',kz:'Ауыстыру',en:'Replace'}[currentLang]}))) return;
       document.getElementById('groupParticipantsInput').value = DEMO_STUDENTS.join('\n');
       rosterChanged();
       showToast(translations[currentLang].participantsCount(DEMO_STUDENTS.length));
     }
 
-    function clearParticipantsInput() {
-      if (getCleanParticipantsList().length && !confirm({
+    async function clearParticipantsInput() {
+      if (getCleanParticipantsList().length && !(await ulConfirm({
         ru:'Очистить список и группы?',kz:'Тізім мен топтарды тазалау керек пе?',en:'Clear the list and groups?'
-      }[currentLang])) return;
+      }[currentLang], {ok:{ru:'Очистить',kz:'Тазалау',en:'Clear'}[currentLang]}))) return;
       document.getElementById('groupParticipantsInput').value = '';
       rosterChanged();
     }
@@ -1440,7 +1440,8 @@
       const t = translations[currentLang];
 
       if (namesList.length < 2) {
-        alert(t.emptyInputAlert);
+        ulToast(t.emptyInputAlert,'err');
+        document.getElementById('groupParticipantsInput').focus();
         return;
       }
 
@@ -1761,7 +1762,7 @@
         const t = translations[currentLang];
         showToast(t.copiedToast);
       } catch (e) {
-        alert("Не удалось скопировать автоматически. Пожалуйста, выделите и скопируйте текст вручную.");
+        ulToast({ru:'Не удалось скопировать. Выделите текст и нажмите Ctrl+C.',kz:'Көшіру мүмкін болмады. Мәтінді белгілеп, Ctrl+C басыңыз.',en:'Could not copy. Select the text and press Ctrl+C.'}[currentLang],'err');
       }
       document.body.removeChild(textarea);
     }
@@ -1814,7 +1815,8 @@
         }
 
         if (items.length === 0) {
-          alert(t.emptyInputAlert);
+          ulToast(t.emptyInputAlert,'err');
+          document.getElementById('singleNamesInput').focus();
           return;
         }
 
@@ -1823,7 +1825,7 @@
           // Each roster row gets a turn, including pupils with the same name.
           const available = items.map((_,i) => i).filter(i => !singleUsedRows.has(i));
           if (available.length === 0) {
-            alert(t.singleAllUsed);
+            ulToast(t.singleAllUsed,'info');
             return;
           }
           const chosen = available[Math.floor(Math.random() * available.length)];
@@ -1849,16 +1851,16 @@
       }
     }
 
-    function resetSingleChoice() {
+    async function resetSingleChoice() {
       if (document.getElementById('singleTypeSelect').value === 'numbers') {
         document.getElementById('singleNumFrom').value = 1;
         document.getElementById('singleNumTo').value = 30;
         newRound();
         return;
       }
-      if (document.getElementById('singleNamesInput').value.trim() && !confirm({
+      if (document.getElementById('singleNamesInput').value.trim() && !(await ulConfirm({
         ru:'Удалить весь список жребия?',kz:'Жеребе тізімін толық тазалау керек пе?',en:'Clear all names from the draw?'
-      }[currentLang])) return;
+      }[currentLang], {ok:{ru:'Очистить',kz:'Тазалау',en:'Clear'}[currentLang]}))) return;
       document.getElementById('singleNamesInput').value = '';
       newRound();
     }
@@ -1889,6 +1891,6 @@
     });
   </script>
 <script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=23" defer></script>
+<script src="/assets/js/brand.js?v=24" defer></script>
 </body>
 </html>

@@ -89,6 +89,9 @@
     #winnerModalLabel {
       font-weight: bold;
     }
+    .names-block{max-width:650px;margin:0 auto;text-align:left}
+    #wheelCanvas:focus-visible{outline:3px solid #2563eb;outline-offset:4px;border-radius:50%}
+    #wheelCanvas{cursor:pointer}
     .winner-name {
       font-size: 2rem;
       color: #198754;
@@ -114,8 +117,15 @@
       <button class="btn btn-outline-secondary btn-sm" data-language="en" onclick="setLanguage('en')">Eng</button>
     </div>
 
+    <!-- Names first: type them, then spin -->
+    <div class="names-block mb-3">
+      <label for="namesInput" class="form-label" id="inputLabel">Введите имена (через запятую или с новой строки):</label>
+      <textarea id="namesInput" class="form-control" rows="3" placeholder="Алина, Руслан, Жанар..."></textarea>
+      <button type="button" class="btn btn-outline-secondary btn-sm mt-2" id="demoBtn" onclick="fillDemoNames()"><span id="demoLbl">Подставить пример</span></button>
+    </div>
+
     <!-- Wheel -->
-    <canvas id="wheelCanvas" width="400" height="400"></canvas>
+    <canvas id="wheelCanvas" width="400" height="400" tabindex="0" role="button" aria-label="Вращать"></canvas>
 
     <!-- Buttons -->
     <div class="control-buttons mt-3">
@@ -124,14 +134,6 @@
       <button class="btn btn-dark" onclick="toggleFullscreen()"><i class="fas fa-expand"></i> <span id="fsBtn">На весь экран</span></button>
     </div>
   </main>
-
-  <!-- Input block at the bottom -->
-  <footer class="container mt-4">
-    <div class="mb-3">
-      <label for="namesInput" class="form-label" id="inputLabel">Введите имена (через запятую или с новой строки):</label>
-      <textarea id="namesInput" class="form-control" rows="3" placeholder="Алина, Руслан, Жанар..."></textarea>
-    </div>
-  </footer>
 
   <dialog id="winnerModal" aria-labelledby="winnerModalLabel" aria-describedby="winnerName" data-noi18n>
     <h2 id="winnerModalLabel"></h2>
@@ -161,7 +163,14 @@
         spin: "Вращать",
         reset: "Сброс",
         fullscreen: "На весь экран",
-        winner: "Колесо выбрало..."
+        winner: "Колесо выбрало...",
+        demo: "Подставить пример",
+        emptyHint: "Введите имена ниже",
+        need2: "Введите минимум два значения.",
+        replaceDemo: "Заменить ваш список примером?",
+        replaceOk: "Заменить",
+        clearAsk: "Очистить список?",
+        clearOk: "Очистить"
       },
       kz: {
         title: "Бақыт дөңгелегі",
@@ -169,7 +178,14 @@
         spin: "Айналдыру",
         reset: "Қалпына келтіру",
         fullscreen: "Толық экран",
-        winner: "Дөңгелек таңдады..."
+        winner: "Дөңгелек таңдады...",
+        demo: "Үлгіні қою",
+        emptyHint: "Аттарды төменге енгізіңіз",
+        need2: "Кемінде екі мән енгізіңіз.",
+        replaceDemo: "Тізімді үлгімен ауыстыру керек пе?",
+        replaceOk: "Ауыстыру",
+        clearAsk: "Тізімді тазалау керек пе?",
+        clearOk: "Тазалау"
       },
       en: {
         title: "Wheel of Fortune",
@@ -177,7 +193,14 @@
         spin: "Spin",
         reset: "Reset",
         fullscreen: "Fullscreen",
-        winner: "The wheel chose..."
+        winner: "The wheel chose...",
+        demo: "Insert an example",
+        emptyHint: "Enter names below",
+        need2: "Enter at least two entries.",
+        replaceDemo: "Replace your list with the example?",
+        replaceOk: "Replace",
+        clearAsk: "Clear the list?",
+        clearOk: "Clear"
       }
     };
 
@@ -192,6 +215,9 @@
       document.getElementById('title').innerText = translations[lang].title;
       document.getElementById('inputLabel').innerText = translations[lang].inputLabel;
       document.getElementById('spinBtn').innerText = translations[lang].spin;
+      document.getElementById('demoLbl').innerText = translations[lang].demo;
+      canvas.setAttribute('aria-label', translations[lang].spin);
+      drawWheel(names.length ? names : [""]);
       document.getElementById('resetBtn').innerText = translations[lang].reset;
       document.getElementById('fsBtn').innerText = translations[lang].fullscreen;
       document.getElementById('winnerModalLabel').innerText = "🎯 " + translations[lang].winner;
@@ -210,8 +236,21 @@
       ctx.clearRect(0, 0, size, size);
       const radius = size / 2;
       const step = (2 * Math.PI) / data.length;
+      const blank = data.length === 1 && !data[0];
 
-      for (let i = 0; i < data.length; i++) {
+      if (blank) {
+        // No names yet: a calm wheel that says what to do instead of a solid colour disc
+        ctx.beginPath();
+        ctx.arc(radius, radius, radius, 0, 2 * Math.PI);
+        ctx.fillStyle = '#e8edf5';
+        ctx.fill();
+        ctx.fillStyle = '#334155';
+        ctx.textAlign = 'center';
+        ctx.font = '600 22px "Golos Text", system-ui, sans-serif';
+        ctx.fillText(translations[currentLang].emptyHint, radius, radius + 8);
+      }
+
+      for (let i = 0; i < (blank ? 0 : data.length); i++) {
         const angle = currentAngle + i * step;
         ctx.beginPath();
         ctx.moveTo(radius, radius);
@@ -225,8 +264,15 @@
         ctx.rotate(angle + step / 2);
         ctx.textAlign = "right";
         ctx.fillStyle = "#000";
-        ctx.font = "16px sans-serif";
-        ctx.fillText(data[i], radius - 10, 5);
+        // the name shrinks to fit its slice and is cut with "…" only when it still does not fit
+        const room = radius - 40;
+        let px = data.length <= 6 ? 22 : data.length <= 12 ? 18 : data.length > 24 ? 12 : 16;
+        ctx.font = `600 ${px}px "Golos Text", system-ui, sans-serif`;
+        let label = String(data[i]);
+        while (ctx.measureText(label).width > room && px > 11) { px--; ctx.font = `600 ${px}px "Golos Text", system-ui, sans-serif`; }
+        while (ctx.measureText(label).width > room && label.length > 1) label = label.slice(0, -1);
+        if (label !== String(data[i])) label = label.replace(/\s*$/, '') + '…';
+        ctx.fillText(label, radius - 12, px / 3);
         ctx.restore();
       }
 
@@ -243,7 +289,7 @@
       if (isSpinning) return;
       names = parseInput();
       if (names.length < 2) {
-        alert({ru:'Введите минимум два значения.',kz:'Кемінде екі мән енгізіңіз.',en:'Enter at least two entries.'}[currentLang]);
+        ulToast(translations[currentLang].need2, 'err');
         document.getElementById('namesInput').focus();
         return;
       }
@@ -296,14 +342,25 @@
       document.getElementById('winnerModal').showModal();
     }
 
-    function resetWheel() {
+    async function resetWheel() {
       if (isSpinning) return;
-      if (parseInput().length && !confirm({ru:'Очистить список?',kz:'Тізімді тазалау керек пе?',en:'Clear the list?'}[currentLang])) return;
+      const tr = translations[currentLang];
+      if (parseInput().length && !(await ulConfirm(tr.clearAsk, {ok: tr.clearOk}))) return;
       document.getElementById('namesInput').value = "";
       names = [];
       currentAngle = 0;
       document.getElementById("winnerName").textContent = "";
       drawWheel([""]);
+    }
+
+    async function fillDemoNames() {
+      if (isSpinning) return;
+      const tr = translations[currentLang];
+      if (parseInput().length && !(await ulConfirm(tr.replaceDemo, {ok: tr.replaceOk}))) return;
+      document.getElementById('namesInput').value = ['Алина', 'Руслан', 'Жанар', 'Данияр', 'Айгерим', 'Тимур'].join('\n');
+      names = parseInput();
+      currentAngle = 0;
+      drawWheel(names);
     }
 
     function toggleFullscreen() {
@@ -315,6 +372,7 @@
     }
 
     canvas.addEventListener("click", spinWheel);
+    canvas.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spinWheel(); } });
     document.getElementById('namesInput').addEventListener("input", () => {
       names = parseInput();
       currentAngle = 0;
@@ -346,6 +404,6 @@
 	</div>
 
 <script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=23" defer></script>
+<script src="/assets/js/brand.js?v=24" defer></script>
 </body>
 </html>
