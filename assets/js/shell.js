@@ -589,18 +589,15 @@
   var fromSaved = false;
   try { var nav = performance.getEntriesByType('navigation')[0]; fromSaved = !!(nav && nav.serverTiming && nav.serverTiming.some(function (t) { return t.name === 'ul-saved'; })); } catch (e) {}
   function offStrip() {
-    var bar = document.getElementById('ulOffline');
-    if (navigator.onLine && !fromSaved) { if (bar) bar.remove(); return; }
-    if (bar) return;
-    bar = document.createElement('div');
-    bar.id = 'ulOffline'; bar.className = 'off-strip'; bar.setAttribute('role', 'status');
-    bar.innerHTML = svg('wifiOff') + '<span><b>' + T('Нет интернета.', 'Интернет жоқ.') + '</b><i> ' + T('Доступны сохранённые на этом устройстве файлы и страницы.', 'Осы құрылғыда сақталған файлдар мен беттер қолжетімді.') + '</i></span><button type="button" aria-label="' + T('Свернуть', 'Жию') + '">' + svg('close') + '</button>';
-    // after a few seconds it folds into a small badge in the corner so it never covers buttons; a tap opens it again
-    function fold(on) { bar.classList.toggle('off-mini', on); }
-    bar.querySelector('button').onclick = function (e) { e.stopPropagation(); fold(true); };
-    bar.onclick = function () { if (bar.classList.contains('off-mini')) { fold(false); clearTimeout(bar._t); bar._t = setTimeout(function () { fold(true); }, 8000); } };
-    bar._t = setTimeout(function () { fold(true); }, 8000);
-    document.body.appendChild(bar);
+    var bar=document.getElementById('ulOffline');
+    if(navigator.onLine&&!fromSaved){if(bar)bar.remove();return;}
+    if(bar)return;
+    bar=document.createElement('details');bar.id='ulOffline';bar.className='ul-site-offline';bar.setAttribute('data-noi18n','');
+    var summary=document.createElement('summary');summary.textContent=T('Нет интернета','Интернет жоқ');
+    var message=document.createElement('p');message.textContent=T('Доступны сохранённые на этом устройстве страницы и файлы.','Осы құрылғыда сақталған беттер мен файлдар қолжетімді.');
+    bar.append(summary,message);
+    var main=document.querySelector('main');
+    if(main)main.before(bar);else document.body.prepend(bar);
   }
   window.addEventListener('offline', offStrip);
   window.addEventListener('online', function () { fromSaved = false; offStrip(); toast(T('Интернет снова есть.', 'Интернет қайта қосылды.')); offPost({ type: 'status' }); });

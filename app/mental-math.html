@@ -88,6 +88,7 @@
     }
 
     /* ШАПКА */
+    #btnSkipTask[hidden],#btnRetryMistakes[hidden]{display:none!important}
     .app-header {
       background: var(--brand-gradient);
       box-shadow: 0 4px 20px rgba(99, 0, 202, 0.25);
@@ -848,7 +849,7 @@
         <div class="form-group" id="groupCount">
           <label class="form-label" data-i18n="count_label">Количество примеров:</label>
           <select class="form-select" id="selectCount">
-            <option value="10" selected>10 примеров</option>
+            <option value="5">5</option><option value="10" selected>10 примеров</option>
             <option value="15">15 примеров</option>
             <option value="20">20 примеров</option>
             <option value="30">30 примеров</option>
@@ -915,7 +916,7 @@
         </div>
 
         <!-- ОБРАТНАЯ СВЯЗЬ / РАЗБОР -->
-        <div class="feedback-panel" id="feedbackPanel"></div>
+        <div class="feedback-panel" id="feedbackPanel" role="status"></div><button type="button" class="btn-action-main" id="btnSkipTask" data-i18n="btn_skip">Пропустить</button>
 
         <!-- ЭКРАННАЯ ЦИФРОВАЯ КЛАВИАТУРА -->
         <div class="numpad-container" id="numpadContainer">
@@ -957,14 +958,14 @@
               <span class="summary-stat-value" style="color:var(--color-error);" id="sumErrors">2</span>
             </div>
             <div class="summary-stat-item">
-              <span class="summary-stat-label" data-i18n="stats_avg_speed">Средняя скорость:</span>
+              <span class="summary-stat-label" data-i18n="stats_skipped">Пропущено:</span><span class="summary-stat-value" id="sumSkipped">0</span></div><div class="summary-stat-item"><span class="summary-stat-label" data-i18n="stats_avg_speed">Средняя скорость:</span>
               <span class="summary-stat-value" style="color:var(--brand-purple);" id="sumSpeed">3.2 с</span>
             </div>
           </div>
           <div style="font-family:var(--font-heading); font-size:1.6rem; font-weight:700; color:var(--brand-purple);" id="sumMarkBadge">
             Отлично (5)
           </div>
-          <button class="btn-action-main" id="btnSummaryRestart">
+          <button type="button" class="btn-action-main" id="btnRetryMistakes" data-i18n="retry_mistakes" hidden>Повторить ошибки</button><button class="btn-action-main" id="btnSummaryRestart">
             <i class="fa fa-rotate-right"></i> <span data-i18n="btn_restart">Начать заново</span>
           </button>
         </div>
@@ -987,7 +988,7 @@
 
   <!-- СКРИПТ ПРИЛОЖЕНИЯ -->
   <script>
-    const I18N = {"ru":{"back_catalog":"Каталог","app_title":"Устный счёт","app_subtitle":"Интерактивный тренажёр быстрого устного счёта и математических цепочек","tab_standard":"Примеры","tab_chain":"Математическая цепочка","tab_sprint":"Спринт на время","tab_zen":"Без таймера","settings_title":"Параметры счёта","grade_label":"Класс обучения:","grade_1_2":"1–2 класс (в пределах 10–20)","grade_3_4":"3–4 класс (в пределах 100, таблица)","grade_5_6":"5–6 класс (в пределах 1000)","grade_7_9":"7–9 класс (Алгебра и отрицательные)","range_label":"Диапазон чисел:","range_10":"В пределах 10","range_20":"В пределах 20","range_100":"В пределах 100","range_1000":"В пределах 1000","ops_label":"Арифметические действия:","op_add":"Сложение (+)","op_sub":"Вычитание (−)","op_mul":"Умножение (×)","op_div":"Деление (÷)","diff_label":"Сложность:","diff_easy":"Базовый уровень","diff_medium":"Стандартный","diff_hard":"Повышенный","count_label":"Количество примеров:","time_label":"Время спринта:","btn_start":"Начать тренировку","btn_restart":"Начать заново","btn_next":"Дальше","btn_check":"Ответить","btn_clear":"Стереть","score_label":"Решено:","accuracy_label":"Точность:","streak_label":"Серия:","timer_label":"Время:","input_placeholder":"Ответ...","feedback_correct":"Верно! Отличная скорость!","feedback_wrong":"Ошибка! Правильный ответ:","chain_title":"Цепочка действий:","results_title":"Результаты тренировки","stats_total":"Всего примеров:","stats_correct":"Правильно:","stats_errors":"Ошибок:","stats_time":"Затрачено времени:","stats_avg_speed":"Среднее время на ответ:","mark_5":"Отлично (5)","mark_4":"Хорошо (4)","mark_3":"Удовлетворительно (3)","mark_2":"Нужно потренироваться (2)","footer_copy":"© Ұстаз Лаб — Образовательное веб-приложение «Устный счёт»","footer_catalog":"Каталог приложений","footer_home":"Главная"},"kz":{"back_catalog":"Каталог","app_title":"Ауызша есептеу","app_subtitle":"Жылдам ауызша есептеу мен математикалық тізбектер тренажёры","tab_standard":"Мысалдар","tab_chain":"Математикалық тізбек","tab_sprint":"Уақытқа жарыс","tab_zen":"Таймерсіз","settings_title":"Есептеу баптаулары","grade_label":"Оқу сыныбы:","grade_1_2":"1–2 сынып (10–20 шегінде)","grade_3_4":"3–4 сынып (100 шегінде, кесте)","grade_5_6":"5–6 сынып (1000 шегінде)","grade_7_9":"7–9 сынып (Алгебра және теріс сандар)","range_label":"Сандар ауқымы:","range_10":"10 шегінде","range_20":"20 шегінде","range_100":"100 шегінде","range_1000":"1000 шегінде","ops_label":"Арифметикалық амалдар:","op_add":"Қосу (+)","op_sub":"Азайту (−)","op_mul":"Көбейту (×)","op_div":"Бөлу (÷)","diff_label":"Күрделілігі:","diff_easy":"Базалық деңгей","diff_medium":"Стандартты","diff_hard":"Күрделі","count_label":"Мысалдар саны:","time_label":"Спринт уақыты:","btn_start":"Жаттығуды бастау","btn_restart":"Қайта бастау","btn_next":"Келесі","btn_check":"Жауап беру","btn_clear":"Өшіру","score_label":"Шешілді:","accuracy_label":"Дәлдік:","streak_label":"Серия:","timer_label":"Уақыт:","input_placeholder":"Жауап...","feedback_correct":"Дұрыс! Керемет жылдамдық!","feedback_wrong":"Қате! Дұрыс жауап:","chain_title":"Амалдар тізбегі:","results_title":"Жаттығу нәтижелері","stats_total":"Барлық мысалдар:","stats_correct":"Дұрыс:","stats_errors":"Қателер:","stats_time":"Жұмсалған уақыт:","stats_avg_speed":"Орташа жауап беру жылдамдығы:","mark_5":"Өте жақсы (5)","mark_4":"Жақсы (4)","mark_3":"Қанағаттанарлық (3)","mark_2":"Қайталау қажет (2)","footer_copy":"© Ұстаз Лаб — Образовательное веб-приложение «Устный счёт»","footer_catalog":"Каталог приложений","footer_home":"Главная"},"en":{"back_catalog":"Catalog","app_title":"Mental Math","app_subtitle":"Interactive Fast Mental Arithmetic & Math Chains Trainer","tab_standard":"Equations","tab_chain":"Math Chain","tab_sprint":"Speed Sprint","tab_zen":"Untimed Mode","settings_title":"Math Settings","grade_label":"Target Grade:","grade_1_2":"Grades 1–2 (Within 10–20)","grade_3_4":"Grades 3–4 (Within 100, Times Tables)","grade_5_6":"Grades 5–6 (Within 1000)","grade_7_9":"Grades 7–9 (Algebra & Negatives)","range_label":"Number Range:","range_10":"Within 10","range_20":"Within 20","range_100":"Within 100","range_1000":"Within 1000","ops_label":"Arithmetic Operations:","op_add":"Addition (+)","op_sub":"Subtraction (−)","op_mul":"Multiplication (×)","op_div":"Division (÷)","diff_label":"Difficulty:","diff_easy":"Basic Level","diff_medium":"Standard","diff_hard":"Advanced","count_label":"Number of Tasks:","time_label":"Sprint Duration:","btn_start":"Start Trainer","btn_restart":"Restart","btn_next":"Next","btn_check":"Submit","btn_clear":"Clear","score_label":"Solved:","accuracy_label":"Accuracy:","streak_label":"Streak:","timer_label":"Time:","input_placeholder":"Answer...","feedback_correct":"Correct! Great mental speed!","feedback_wrong":"Incorrect! The right answer is:","chain_title":"Operations Chain:","results_title":"Training Summary","stats_total":"Total Tasks:","stats_correct":"Correct:","stats_errors":"Mistakes:","stats_time":"Time Spent:","stats_avg_speed":"Average Speed per Task:","mark_5":"Excellent (A)","mark_4":"Good (B)","mark_3":"Satisfactory (C)","mark_2":"Needs Practice (D)","footer_copy":"© Ұстаз Лаб — Educational Web Application 'Mental Math'","footer_catalog":"Apps Catalog","footer_home":"Home"}};
+    const I18N = {"ru":{"back_catalog":"Каталог","app_title":"Устный счёт","app_subtitle":"Интерактивный тренажёр быстрого устного счёта и математических цепочек","tab_standard":"Примеры","tab_chain":"Математическая цепочка","tab_sprint":"Спринт на время","tab_zen":"Без таймера","settings_title":"Параметры счёта","grade_label":"Класс обучения:","grade_1_2":"1–2 класс (в пределах 10–20)","grade_3_4":"3–4 класс (в пределах 100, таблица)","grade_5_6":"5–6 класс (в пределах 1000)","grade_7_9":"7–9 класс (Алгебра и отрицательные)","range_label":"Диапазон чисел:","range_10":"В пределах 10","range_20":"В пределах 20","range_100":"В пределах 100","range_1000":"В пределах 1000","ops_label":"Арифметические действия:","op_add":"Сложение (+)","op_sub":"Вычитание (−)","op_mul":"Умножение (×)","op_div":"Деление (÷)","diff_label":"Сложность:","diff_easy":"Базовый уровень","diff_medium":"Стандартный","diff_hard":"Повышенный","count_label":"Количество примеров:","time_label":"Время спринта:","btn_start":"Начать тренировку","btn_restart":"Начать заново","btn_next":"Дальше","btn_check":"Ответить","btn_clear":"Стереть","score_label":"Решено:","accuracy_label":"Точность:","streak_label":"Серия:","timer_label":"Время:","input_placeholder":"Ответ...","feedback_correct":"Верно! Отличная скорость!","feedback_wrong":"Ошибка! Правильный ответ:","chain_title":"Цепочка действий:","results_title":"Результаты тренировки","stats_total":"Всего примеров:","stats_correct":"Правильно:","stats_errors":"Ошибок:","btn_skip":"Пропустить","stats_skipped":"Пропущено:","retry_mistakes":"Повторить ошибки","stats_time":"Затрачено времени:","stats_avg_speed":"Среднее время на ответ:","mark_5":"Отлично (5)","mark_4":"Хорошо (4)","mark_3":"Удовлетворительно (3)","mark_2":"Нужно потренироваться (2)","footer_copy":"© Ұстаз Лаб — Образовательное веб-приложение «Устный счёт»","footer_catalog":"Каталог приложений","footer_home":"Главная"},"kz":{"back_catalog":"Каталог","app_title":"Ауызша есептеу","app_subtitle":"Жылдам ауызша есептеу мен математикалық тізбектер тренажёры","tab_standard":"Мысалдар","tab_chain":"Математикалық тізбек","tab_sprint":"Уақытқа жарыс","tab_zen":"Таймерсіз","settings_title":"Есептеу баптаулары","grade_label":"Оқу сыныбы:","grade_1_2":"1–2 сынып (10–20 шегінде)","grade_3_4":"3–4 сынып (100 шегінде, кесте)","grade_5_6":"5–6 сынып (1000 шегінде)","grade_7_9":"7–9 сынып (Алгебра және теріс сандар)","range_label":"Сандар ауқымы:","range_10":"10 шегінде","range_20":"20 шегінде","range_100":"100 шегінде","range_1000":"1000 шегінде","ops_label":"Арифметикалық амалдар:","op_add":"Қосу (+)","op_sub":"Азайту (−)","op_mul":"Көбейту (×)","op_div":"Бөлу (÷)","diff_label":"Күрделілігі:","diff_easy":"Базалық деңгей","diff_medium":"Стандартты","diff_hard":"Күрделі","count_label":"Мысалдар саны:","time_label":"Спринт уақыты:","btn_start":"Жаттығуды бастау","btn_restart":"Қайта бастау","btn_next":"Келесі","btn_check":"Жауап беру","btn_clear":"Өшіру","score_label":"Шешілді:","accuracy_label":"Дәлдік:","streak_label":"Серия:","timer_label":"Уақыт:","input_placeholder":"Жауап...","feedback_correct":"Дұрыс! Керемет жылдамдық!","feedback_wrong":"Қате! Дұрыс жауап:","chain_title":"Амалдар тізбегі:","results_title":"Жаттығу нәтижелері","stats_total":"Барлық мысалдар:","stats_correct":"Дұрыс:","stats_errors":"Қателер:","btn_skip":"Өткізіп жіберу","stats_skipped":"Өткізілгендер:","retry_mistakes":"Қателерді қайталау","stats_time":"Жұмсалған уақыт:","stats_avg_speed":"Орташа жауап беру жылдамдығы:","mark_5":"Өте жақсы (5)","mark_4":"Жақсы (4)","mark_3":"Қанағаттанарлық (3)","mark_2":"Қайталау қажет (2)","footer_copy":"© Ұстаз Лаб — Образовательное веб-приложение «Устный счёт»","footer_catalog":"Каталог приложений","footer_home":"Главная"},"en":{"back_catalog":"Catalog","app_title":"Mental Math","app_subtitle":"Interactive Fast Mental Arithmetic & Math Chains Trainer","tab_standard":"Equations","tab_chain":"Math Chain","tab_sprint":"Speed Sprint","tab_zen":"Untimed Mode","settings_title":"Math Settings","grade_label":"Target Grade:","grade_1_2":"Grades 1–2 (Within 10–20)","grade_3_4":"Grades 3–4 (Within 100, Times Tables)","grade_5_6":"Grades 5–6 (Within 1000)","grade_7_9":"Grades 7–9 (Algebra & Negatives)","range_label":"Number Range:","range_10":"Within 10","range_20":"Within 20","range_100":"Within 100","range_1000":"Within 1000","ops_label":"Arithmetic Operations:","op_add":"Addition (+)","op_sub":"Subtraction (−)","op_mul":"Multiplication (×)","op_div":"Division (÷)","diff_label":"Difficulty:","diff_easy":"Basic Level","diff_medium":"Standard","diff_hard":"Advanced","count_label":"Number of Tasks:","time_label":"Sprint Duration:","btn_start":"Start Trainer","btn_restart":"Restart","btn_next":"Next","btn_check":"Submit","btn_clear":"Clear","score_label":"Solved:","accuracy_label":"Accuracy:","streak_label":"Streak:","timer_label":"Time:","input_placeholder":"Answer...","feedback_correct":"Correct! Great mental speed!","feedback_wrong":"Incorrect! The right answer is:","chain_title":"Operations Chain:","results_title":"Training Summary","stats_total":"Total Tasks:","stats_correct":"Correct:","stats_errors":"Mistakes:","btn_skip":"Skip","stats_skipped":"Skipped:","retry_mistakes":"Retry mistakes","stats_time":"Time Spent:","stats_avg_speed":"Average Speed per Task:","mark_5":"Excellent (A)","mark_4":"Good (B)","mark_3":"Satisfactory (C)","mark_2":"Needs Practice (D)","footer_copy":"© Ұстаз Лаб — Educational Web Application 'Mental Math'","footer_catalog":"Apps Catalog","footer_home":"Home"}};
 
     // Экспортируемый генератор арифметических примеров и цепочек
     const MentalMathEngine = (() => {
@@ -1171,6 +1172,7 @@
       let currentTab = 'standard'; // 'standard' | 'chain' | 'sprint' | 'zen'
       let currentTask = null;
       let userEnteredText = '';
+      let skippedCount=0, pending=null, locked=false, mistakes=[], retryQueue=null;
 
       // Метрики
       let totalCount = 0;
@@ -1250,7 +1252,10 @@
       }
 
       // Старт новой тренировки
-      function startNewSession() {
+      function startNewSession(retry = null) {
+        if (pending !== null) clearTimeout(pending);
+        pending=null; locked=false; currentTask=null;
+        skippedCount=0; mistakes=[]; retryQueue=Array.isArray(retry) ? [...retry] : null;
         totalCount = 0;
         correctCount = 0;
         errorCount = 0;
@@ -1259,6 +1264,8 @@
         sessionStartTime = Date.now();
 
         targetTasksTotal = parseInt(document.getElementById('selectCount').value, 10);
+        if (retryQueue) targetTasksTotal=retryQueue.length;
+        document.getElementById('btnSkipTask').hidden=false;
         updateMetricsDisplay();
         hideFeedback();
 
@@ -1266,7 +1273,8 @@
         document.getElementById('equationWrap').style.display = 'flex';
         document.getElementById('numpadContainer').style.display = 'grid';
 
-        if (currentTab === 'sprint') {
+        if (retryQueue) { stopTimer(); document.getElementById('metricTimer').style.display='none'; }
+        else if (currentTab === 'sprint') {
           sprintSecondsLeft = parseInt(document.getElementById('selectSprintTime').value, 10);
           startSprintTimer();
         } else if (currentTab === 'zen') {
@@ -1281,11 +1289,12 @@
 
       // Генерация следующего вопроса
       function nextQuestion() {
-        if (currentTab !== 'sprint' && currentTab !== 'zen' && totalCount >= targetTasksTotal && targetTasksTotal < 900) {
+        if ((retryQueue && retryQueue.length===0) || (!retryQueue && currentTab !== 'sprint' && currentTab !== 'zen' && totalCount >= targetTasksTotal && targetTasksTotal < 900)) {
           finishSession();
           return;
         }
 
+        locked=false; pending=null;
         userEnteredText = '';
         updateAnswerSlot();
         hideFeedback();
@@ -1295,9 +1304,10 @@
         const chainTrack = document.getElementById('chainTrack');
         const eqText = document.getElementById('equationQuestionText');
 
-        if (currentTab === 'chain') {
+        const task=retryQueue ? retryQueue.shift() : null;
+        if ((task && task.chainSteps) || (!task && currentTab === 'chain')) {
           chainTrack.style.display = 'flex';
-          const chain = MentalMathEngine.generateChain(opts);
+          const chain = task || MentalMathEngine.generateChain(opts);
           currentTask = chain;
 
           chainTrack.innerHTML = '';
@@ -1321,7 +1331,7 @@
 
         } else {
           chainTrack.style.display = 'none';
-          const eq = MentalMathEngine.generateEquation(opts);
+          const eq = task || MentalMathEngine.generateEquation(opts);
           currentTask = eq;
           eqText.textContent = eq.questionText;
         }
@@ -1329,7 +1339,7 @@
 
       // Ввод ответа
       function handleNumpadKey(key) {
-        if (!currentTask) return;
+        if (!currentTask || locked) return;
 
         if (key === 'clear') {
           userEnteredText = '';
@@ -1360,7 +1370,8 @@
 
       // Проверка ответа
       function checkAnswer() {
-        if (userEnteredText === '' || !currentTask) return;
+        if (userEnteredText === '' || !currentTask || locked) return;
+        locked=true;
 
         const enteredVal = parseInt(userEnteredText, 10);
         const expectedVal = currentTask.answer;
@@ -1379,21 +1390,18 @@
           showFeedback('success', I18N[currentLang].feedback_correct);
           SoundFX.correct();
 
-          setTimeout(() => {
-            nextQuestion();
-          }, 450);
+          pending=setTimeout(nextQuestion,450);
 
         } else {
           errorCount++;
+          mistakes.push(currentTask);
           streakCount = 0;
           slot.className = 'answer-slot-box wrong';
           const hint = currentTask.stepHint || (currentTask.questionText + ' ' + expectedVal);
           showFeedback('error', I18N[currentLang].feedback_wrong + ' ' + expectedVal + '<br><small style="font-size:0.85rem; font-weight:500;">' + hint + '</small>');
           SoundFX.wrong();
 
-          setTimeout(() => {
-            nextQuestion();
-          }, 1400);
+          pending=setTimeout(nextQuestion,1400);
         }
 
         updateMetricsDisplay();
@@ -1407,6 +1415,7 @@
       function showFeedback(type, htmlContent) {
         const p = document.getElementById('feedbackPanel');
         p.className = 'feedback-panel ' + type;
+        p.style.display='block';
         p.innerHTML = htmlContent;
       }
 
@@ -1420,6 +1429,7 @@
       function startStopwatch() {
         stopTimer();
         document.getElementById('metricTimer').style.display = 'flex';
+        document.getElementById('valTimer').textContent='00:00';
         timerInterval = setInterval(() => {
           const sec = Math.floor((Date.now() - sessionStartTime) / 1000);
           const m = Math.floor(sec / 60);
@@ -1433,8 +1443,9 @@
         stopTimer();
         document.getElementById('metricTimer').style.display = 'flex';
         updateSprintTimerDisplay();
+        const deadline=Date.now()+sprintSecondsLeft*1000;
         timerInterval = setInterval(() => {
-          sprintSecondsLeft--;
+          sprintSecondsLeft=Math.max(0,Math.ceil((deadline-Date.now())/1000));
           updateSprintTimerDisplay();
           if (sprintSecondsLeft <= 0) {
             stopTimer();
@@ -1459,7 +1470,10 @@
 
       // Завершение сессии и показ итогов
       function finishSession() {
+        if(pending!==null)clearTimeout(pending); pending=null; locked=true; currentTask=null;
         stopTimer();
+        document.getElementById('btnSkipTask').hidden=true;
+        document.getElementById('btnRetryMistakes').hidden=mistakes.length===0;
         document.getElementById('equationWrap').style.display = 'none';
         document.getElementById('numpadContainer').style.display = 'none';
         document.getElementById('chainTrack').style.display = 'none';
@@ -1471,11 +1485,13 @@
         const total = totalCount;
         const correct = correctCount;
         const errors = errorCount;
-        const avgSec = total > 0 ? (totalTaskTimesMs / total / 1000).toFixed(1) : '0';
+        const answered=total-skippedCount;
+        const avgSec = answered > 0 ? (totalTaskTimesMs / answered / 1000).toFixed(1) : '0';
 
         document.getElementById('sumTotal').textContent = total;
         document.getElementById('sumCorrect').textContent = correct;
         document.getElementById('sumErrors').textContent = errors;
+        document.getElementById('sumSkipped').textContent = skippedCount;
         document.getElementById('sumSpeed').textContent = avgSec + ' с';
 
         const pct = total > 0 ? (correct / total) * 100 : 0;
@@ -1548,6 +1564,7 @@
 
       // Физическая клавиатура
       window.addEventListener('keydown', (e) => {
+        if(e.repeat || e.target.matches('input,select,textarea') || (e.key==='Enter' && e.target.closest('button,a')))return;
         if (e.key >= '0' && e.key <= '9') {
           handleNumpadKey(e.key);
         } else if (e.key === 'Backspace') {
@@ -1557,9 +1574,17 @@
         }
       });
 
+      document.getElementById('btnSkipTask').addEventListener('click',()=>{
+        if(!currentTask||locked)return;
+        skippedCount++;totalCount++;streakCount=0;
+        updateMetricsDisplay();nextQuestion();
+        document.getElementById(currentTask?'btnSubmitAnswer':'btnSummaryRestart').focus({preventScroll:true});
+      });
+      document.getElementById('btnRetryMistakes').addEventListener('click',()=>{startNewSession(mistakes);document.getElementById('btnSubmitAnswer').focus({preventScroll:true});});
+
       // Кнопки перезапуска
       document.getElementById('btnRestart').addEventListener('click', startNewSession);
-      document.getElementById('btnSummaryRestart').addEventListener('click', startNewSession);
+      document.getElementById('btnSummaryRestart').addEventListener('click',()=>{startNewSession();document.getElementById('btnSubmitAnswer').focus({preventScroll:true});});
 
       // Изменение селектов
       ['selectGrade', 'selectRange', 'selectDifficulty', 'selectCount', 'selectSprintTime'].forEach(id => {
@@ -1569,6 +1594,8 @@
       // Язык
       function applyLanguage(lang) {
         currentLang = lang;
+        document.documentElement.lang=lang==='kz'?'kk':lang;
+        try{if(lang!=='en')localStorage.setItem('ul_lang',document.documentElement.lang)}catch{}
         document.querySelectorAll('.lang-btn').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-lang') === lang);
         });
@@ -1580,7 +1607,6 @@
           }
         });
 
-        startNewSession();
       }
 
       document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -1606,11 +1632,11 @@
       });
 
       // Старт
-      startNewSession();
+      document.addEventListener('DOMContentLoaded',()=>{applyLanguage(window.UL_I18N?.lang==='kk'?'kz':'ru');startNewSession();});
 
     })();
   </script>
-<script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=23" defer></script>
+<script src="/assets/js/i18n.js?v=60"></script>
+<script src="/assets/js/brand.js?v=26" defer></script>
 </body>
 </html>

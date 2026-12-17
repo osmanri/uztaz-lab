@@ -48,11 +48,7 @@
   </script>
 
   <link rel="icon" type="image/svg+xml" href="images/fav-pythagorean-theorem.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
 
   <style>
     :root {
@@ -75,7 +71,7 @@
       /* Цвета сторон и квадратов */
       --color-side-a: #9C00AE;
       --color-side-b: #2563eb;
-      --color-side-c: #10b981;
+      --color-side-c: #047857;
       --bg-sq-a: rgba(156, 0, 174, 0.15);
       --bg-sq-b: rgba(37, 99, 235, 0.15);
       --bg-sq-c: rgba(16, 185, 129, 0.18);
@@ -94,6 +90,72 @@
     }
 
     main { flex: 1; }
+
+    /* Keep the lab and calculator layout available in a cold offline session. */
+    .container-fluid, .container { width: 100%; max-width: 1480px; margin-inline: auto; }
+    .container { padding-inline: 1rem; }
+    .row { display: flex; flex-wrap: wrap; gap: var(--gap, 1rem); }
+    .row > * { min-width: 0; width: 100%; }
+    .row > .col-6 { width: calc((100% - var(--gap, 1rem)) / 2); }
+    .g-2 { --gap: .5rem; } .g-3 { --gap: .75rem; } .g-4 { --gap: 1.25rem; }
+    @media (min-width: 768px) {
+      .row > .col-md-6 { width: calc((100% - var(--gap, 1rem)) / 2); }
+      .px-md-4 { padding-inline: 1.5rem; }
+      .d-none.d-md-inline { display: inline !important; }
+      .d-none.d-md-inline-flex { display: inline-flex !important; }
+    }
+    @media (min-width: 992px) {
+      .row > .col-lg-4 { width: calc((100% - var(--gap, 1rem)) / 3); }
+      .row > .col-lg-8 { width: calc(100% - (100% - var(--gap, 1rem))/3 - var(--gap, 1rem)); }
+      .row > .col-lg-5 { width: calc((100% - var(--gap, 1rem)) * 5/12); }
+      .row > .col-lg-7 { width: calc((100% - var(--gap, 1rem)) * 7/12); }
+      .row > .col-lg-6 { width: calc((100% - var(--gap, 1rem)) / 2); }
+    }
+    @media (min-width: 576px) { .d-none.d-sm-inline { display: inline !important; } }
+    .d-flex { display: flex; min-width: 0; } .d-block { display: block; } .flex-wrap { flex-wrap: wrap; }
+    .align-items-center { align-items: center; } .justify-content-between { justify-content: space-between; }
+    .flex-grow-1 { flex-grow: 1; } .w-100 { width: 100%; } .h-100 { height: 100%; }
+    .gap-2 { gap: .5rem; } .gap-3 { gap: .75rem; } .gap-4 { gap: 1rem; }
+    .mb-0 { margin-bottom: 0; } .mb-1 { margin-bottom: .25rem; } .mb-2 { margin-bottom: .5rem; } .mb-3 { margin-bottom: 1rem; }
+    .mt-1 { margin-top: .25rem; } .mt-2 { margin-top: .5rem; } .mt-3 { margin-top: 1rem; } .mt-4 { margin-top: 1.5rem; }
+    .me-1 { margin-inline-end: .25rem; } .me-2 { margin-inline-end: .5rem; } .my-3 { margin-block: 1rem; }
+    .p-2 { padding: .5rem; } .p-3 { padding: .85rem; } .p-4 { padding: 1.25rem; }
+    .px-3 { padding-inline: .85rem; } .px-4 { padding-inline: 1.25rem; }
+    .py-2 { padding-block: .5rem; } .py-4 { padding-block: 1.25rem; } .pb-2 { padding-bottom: .5rem; } .pt-3 { padding-top: .85rem; }
+    .small { font-size: .875rem; } .h5, .fs-5 { font-size: 1.15rem; } .h6, .fs-6 { font-size: 1rem; }
+    h1, h2, h3, h4, p { margin-top: 0; } .fw-bold { font-weight: 700; } .lead { font-size: 1.1rem; }
+    .text-muted { color: #475569; } .text-primary { color: #5141a5; } .text-success { color: #08734e; }
+    .text-danger { color: #a51e28; } .text-dark { color: #0f172a; } .text-center { text-align: center; }
+    .bg-white { background: #fff; } .bg-light { background: #f8fafc; }
+    .font-monospace { font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+    .border { border: 1px solid #dbe3ed; } .border-bottom { border-bottom: 1px solid #dbe3ed; }
+    .rounded, .rounded-3 { border-radius: 8px; }
+    .badge { display: inline-block; border-radius: 7px; color: #fff; padding: .2rem .45rem; font-weight: 700; }
+    .bg-primary { background: #5141a5; } .bg-success { background: #08734e; }
+    .form-label { display: inline-block; }
+    .form-range, .form-control, .form-select { width: 100%; min-width: 0; max-width: 100%; min-height: 44px; font: inherit; }
+    .form-control, .form-select, .btn-outline-secondary {
+      color: #0f172a; background: #fff; border: 1px solid #aab8cc; border-radius: 8px; padding: .4rem .55rem;
+    }
+    .form-control[aria-invalid="true"] { border-color: #a51e28; }
+    .btn { text-decoration: none; align-items: center; justify-content: center; cursor: pointer; }
+    .btn, .btn-ustazlab-primary, .btn-ustazlab-outline, .nav-link-btn, .lang-btn { min-height: 44px; }
+    :where(button,a,input,select):focus-visible { outline: 2px solid #6300ca; outline-offset: 2px; }
+    .list-group { list-style: none; padding-inline-start: 0; } .list-group-item { padding: .65rem; border-bottom: 1px solid #dbe3ed; }
+    .alert-warning { background: #fff7dd; border: 1px solid #f2d986; padding: .85rem; border-radius: 8px; }
+    .side-readout { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: center; margin: .5rem 0 0; }
+    .side-readout span { font-weight: 700; font-family: ui-monospace, monospace; }
+    .pythagoras-svg text { paint-order: stroke; stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; }
+    .solver-direction { margin-bottom: .65rem; }
+    @media (max-width: 576px) {
+      .modes-navbar { position: static; }
+      .nav-pills-custom .nav-link-btn { padding-inline: .55rem; }
+      .app-header .d-flex { flex-wrap: wrap; }
+      #geomCanvasWrapper { min-height: 0; padding: .45rem; }
+      .pythagoras-svg text { font-size: 24px; }
+      .lu-card { padding: .85rem; }
+      .math-formula-box { font-size: 1rem; }
+    }
 
     /* Шапка сайта */
     .app-header {
@@ -377,12 +439,14 @@
 
       .app-header,
       .modes-navbar,
+      #ulOffline,
+      .lang-switch,
       .no-print,
       .btn {
         display: none !important;
       }
 
-      .print-page-container {
+      .print-page-container.d-none {
         display: block !important;
       }
 
@@ -623,7 +687,7 @@
             <!-- Катет A -->
             <div class="mb-3">
               <div class="d-flex justify-content-between align-items-center mb-1">
-                <label class="form-label small fw-bold text-muted mb-0">Катет a (горизонтальный):</label>
+                <label class="form-label small fw-bold text-muted mb-0" for="sliderA" id="sliderLabelA">Катет a (горизонтальный):</label>
                 <span class="badge bg-primary fs-6 font-monospace" id="labelValA">3</span>
               </div>
               <input type="range" class="form-range" id="sliderA" min="1" max="20" step="1" value="3">
@@ -632,7 +696,7 @@
             <!-- Катет B -->
             <div class="mb-3">
               <div class="d-flex justify-content-between align-items-center mb-1">
-                <label class="form-label small fw-bold text-muted mb-0">Катет b (вертикальный):</label>
+                <label class="form-label small fw-bold text-muted mb-0" for="sliderB" id="sliderLabelB">Катет b (вертикальный):</label>
                 <span class="badge bg-primary fs-6 font-monospace" id="labelValB">4</span>
               </div>
               <input type="range" class="form-range" id="sliderB" min="1" max="20" step="1" value="4">
@@ -640,7 +704,7 @@
 
             <!-- Режим отображения -->
             <div class="mb-3">
-              <label class="form-label small fw-bold text-muted mb-1" data-i18n="displayModeLabel">Отображение на чертеже:</label>
+              <label class="form-label small fw-bold text-muted mb-1" for="selectDisplayMode" data-i18n="displayModeLabel">Отображение на чертеже:</label>
               <select id="selectDisplayMode" class="form-select form-select-sm">
                 <option value="both" selected data-i18n="modeBoth">Треугольник и квадраты площадей</option>
                 <option value="triangle" data-i18n="modeOnlyTri">Только треугольник</option>
@@ -682,12 +746,13 @@
               </div>
             </div>
             <span class="badge bg-success fs-6 px-3 py-2">
-              <i class="fa-solid fa-check me-1"></i>Верно (Sₐ + Sᵦ = S꜀)
+              <i class="fa-solid fa-check me-1"></i><span id="equalityBadge">Верно (Sₐ + Sᵦ = S꜀)</span>
             </span>
           </div>
 
           <div class="geom-canvas-wrapper" id="geomCanvasWrapper">
-            <svg id="pythagorasSvg" class="pythagoras-svg" viewBox="0 0 650 520"></svg>
+            <svg id="pythagorasSvg" class="pythagoras-svg" viewBox="0 0 650 520" role="img" aria-labelledby="triangleTitle triangleDescription"></svg>
+            <p class="side-readout" id="sideReadout" aria-live="polite"></p>
           </div>
         </div>
       </div>
@@ -699,14 +764,14 @@
     <div id="viewSolver" class="mode-view d-none">
       <div class="row g-4">
         <div class="col-lg-5 no-print">
-          <div class="lu-card">
+          <form class="lu-card" id="solverForm" novalidate data-noi18n>
             <h2 class="lu-card-title mb-3">
               <i class="fa-solid fa-calculator text-primary"></i>
               <span data-i18n="solverTitle">Калькулятор неизвестной стороны</span>
             </h2>
 
             <div class="mb-3">
-              <label class="form-label small fw-bold text-muted mb-1" data-i18n="solverModeLabel">Что требуется найти?</label>
+              <label class="form-label small fw-bold text-muted mb-1" for="solverTargetSelect" data-i18n="solverModeLabel">Что требуется найти?</label>
               <select id="solverTargetSelect" class="form-select">
                 <option value="c" selected data-i18n="solveC">Найти гипотенузу (c) по катетам a и b</option>
                 <option value="a" data-i18n="solveA">Найти катет (a) по гипотенузе c и катету b</option>
@@ -716,20 +781,20 @@
 
             <div class="row g-2 mb-3">
               <div class="col-6" id="inputBox1">
-                <label class="form-label small fw-bold text-muted mb-1" id="labelInput1">Катет a:</label>
-                <input type="number" id="numInput1" class="form-control" value="6" min="0.1" step="any">
+                <label class="form-label small fw-bold text-muted mb-1" id="labelInput1" for="numInput1">Катет a:</label>
+                <input type="number" id="numInput1" class="form-control" value="6" min="0.000001" max="1000000000000" step="any" inputmode="decimal" required aria-describedby="solverOutputBox">
               </div>
               <div class="col-6" id="inputBox2">
-                <label class="form-label small fw-bold text-muted mb-1" id="labelInput2">Катет b:</label>
-                <input type="number" id="numInput2" class="form-control" value="8" min="0.1" step="any">
+                <label class="form-label small fw-bold text-muted mb-1" id="labelInput2" for="numInput2">Катет b:</label>
+                <input type="number" id="numInput2" class="form-control" value="8" min="0.000001" max="1000000000000" step="any" inputmode="decimal" required aria-describedby="solverOutputBox">
               </div>
             </div>
 
-            <button id="btnCalculateSolver" class="btn-ustazlab-primary w-100">
+            <button id="btnCalculateSolver" type="submit" class="btn-ustazlab-primary w-100">
               <i class="fa-solid fa-calculator me-1"></i>
               <span data-i18n="btnCalc">Рассчитать с разбором</span>
             </button>
-          </div>
+          </form>
         </div>
 
         <div class="col-lg-7">
@@ -739,7 +804,7 @@
               <span data-i18n="solutionTitle">Пошаговое решение</span>
             </h3>
 
-            <div id="solverOutputBox" class="p-4 bg-light rounded-3 border">
+            <div id="solverOutputBox" class="p-4 bg-light rounded-3 border" role="status" aria-live="polite" data-noi18n>
               <div class="text-muted small">Введите параметры слева и нажмите «Рассчитать с разбором».</div>
             </div>
           </div>
@@ -981,6 +1046,7 @@
 
         // Solver
         solverTarget: 'c', // 'c', 'a', 'b'
+        solverAttempted: false,
 
         // Тренажер
         currentProblem: null, // { type, question, answer, solution, hint }
@@ -990,6 +1056,22 @@
       };
 
       const STORAGE_KEY = 'ustazlab_pythagorean_v1';
+      const MIN_SOLVER_SIDE = 1e-6;
+      const MAX_SOLVER_SIDE = 1e12;
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const sideColors = { a: '#9c00ae', b: '#2563eb', c: '#047857' };
+      const squareFills = { a: '#f8e7fb', b: '#e5eeff', c: '#def6ed' };
+
+      function words(ru, kz, en) { return ({ru, kz, en})[STATE.lang]; }
+
+      function formatLength(number, maxDigits = 12) {
+        const locale = words('ru-RU', 'kk-KZ', 'en');
+        if (number !== 0 && Math.abs(number) < 1e-4 || Math.abs(number) >= 1e14) {
+          return new Intl.NumberFormat(locale, { notation: 'scientific', maximumSignificantDigits: maxDigits }).format(number);
+        }
+        return new Intl.NumberFormat(locale, { useGrouping: false, maximumSignificantDigits: maxDigits }).format(number);
+      }
+
 
       // ==========================================
       // ГЕОМЕТРИЧЕСКИЙ РЕНДЕР МОДЕЛИ ПИФАГОРА В SVG
@@ -1001,18 +1083,30 @@
 
         const a = STATE.a;
         const b = STATE.b;
-        const c = Math.sqrt(a * a + b * b);
+        const c = Math.hypot(a, b);
+        const cExact = Number.isInteger(c);
+        const cLabel = 'c ' + (cExact ? '= ' : '≈ ') + formatLength(c, 4);
+        const sideLabels = ['a = ' + a, 'b = ' + b, cLabel];
+        const summary = document.getElementById('sideReadout');
+        summary.replaceChildren(...sideLabels.map(label => {
+          const item = document.createElement('span');
+          item.textContent = label;
+          return item;
+        }));
+        const title = document.createElementNS(SVG_NS, 'title');
+        title.id = 'triangleTitle';
+        title.textContent = words('Прямоугольный треугольник', 'Тікбұрышты үшбұрыш', 'Right triangle');
+        const desc = document.createElementNS(SVG_NS, 'desc');
+        desc.id = 'triangleDescription';
+        desc.textContent = sideLabels.join('; ') + '. ' + a * a + ' + ' + b * b + ' = ' + (a * a + b * b);
+        svg.append(title, desc);
 
-        // Динамический масштаб, чтобы фигура идеально помещалась в холст 650x520
-        const maxDim = a + b + c;
-        const scale = Math.min(22, 420 / (maxDim * 0.95));
-
+        // All three outer squares occupy [-b, a+b] × [-a-b, a] around the right angle.
+        const scale = Math.min(550 / (a + 2 * b), 420 / (2 * a + b));
         const scaledA = a * scale;
         const scaledB = b * scale;
-
-        // Положение вершины прямого угла (центр смещён вниз и влево)
-        const x0 = 190 + Math.max(0, (20 - b) * 4);
-        const y0 = 310 + Math.max(0, (10 - a) * 3);
+        const x0 = 325 - scaledA / 2;
+        const y0 = 260 + scaledB / 2;
 
         const V_right = { x: x0, y: y0 };
         const V_a = { x: x0 + scaledA, y: y0 };
@@ -1047,24 +1141,24 @@
         // 1. Отрисовка квадратов
         if (STATE.displayMode === 'both' || STATE.displayMode === 'areas') {
           // Квадрат A
-          drawPolygonSvg(svg, Sq_a, 'var(--bg-sq-a)', 'var(--color-side-a)', 2);
-          // Квадрат B
-          drawPolygonSvg(svg, Sq_b, 'var(--bg-sq-b)', 'var(--color-side-b)', 2);
-          // Квадрат C
-          drawPolygonSvg(svg, Sq_c, 'var(--bg-sq-c)', 'var(--color-side-c)', 2.5);
+          drawPolygonSvg(svg, Sq_a, 'a');
+          drawPolygonSvg(svg, Sq_b, 'b');
+          drawPolygonSvg(svg, Sq_c, 'c');
 
-          // Подписи площадей в центрах квадратов
-          drawAreaBadge(svg, x0 + scaledA / 2, y0 + scaledA / 2, `Sₐ = ${Math.round(a * a)}`, 'var(--color-side-a)');
-          drawAreaBadge(svg, x0 - scaledB / 2, y0 - scaledB / 2, `Sᵦ = ${Math.round(b * b)}`, 'var(--color-side-b)');
+          // For very small squares move the badge out of the tiny interior, not on top of a side label.
+          drawAreaBadge(svg, x0 + scaledA / 2, y0 + Math.max(scaledA / 2, 58), `Sₐ = ${a*a}`, 'a', x0 + scaledA / 2, y0 + scaledA / 2);
+          drawAreaBadge(svg, x0 - Math.max(scaledB / 2, 46),
+            scaledB < 90 ? y0 + 40 : y0 - scaledB / 2, `Sᵦ = ${b*b}`, 'b', x0 - scaledB / 2, y0 - scaledB / 2);
           const centerC_x = (Sq_c[0].x + Sq_c[2].x) / 2;
           const centerC_y = (Sq_c[0].y + Sq_c[2].y) / 2;
-          drawAreaBadge(svg, centerC_x, centerC_y, `S꜀ = ${Math.round(c * c)}`, 'var(--color-side-c)');
+          drawAreaBadge(svg, centerC_x, centerC_y, `S꜀ = ${a*a+b*b}`, 'c', centerC_x, centerC_y);
         }
 
         // 2. Отрисовка прямоугольного треугольника
         if (STATE.displayMode === 'both' || STATE.displayMode === 'triangle') {
           const triPoly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
           triPoly.setAttribute('points', `${V_right.x},${V_right.y} ${V_a.x},${V_a.y} ${V_b.x},${V_b.y}`);
+          triPoly.setAttribute('data-triangle', '');
           triPoly.setAttribute('fill', 'rgba(15, 23, 42, 0.04)');
           triPoly.setAttribute('stroke', '#0f172a');
           triPoly.setAttribute('stroke-width', '2.5');
@@ -1088,26 +1182,70 @@
           svg.appendChild(raDot);
 
           // Подписи сторон треугольника
-          drawSideLabel(svg, x0 + scaledA / 2, y0 + 16, `a = ${a}`, 'var(--color-side-a)');
-          drawSideLabel(svg, x0 - 12, y0 - scaledB / 2, `b = ${b}`, 'var(--color-side-b)', 'end');
-          const midHypX = (V_a.x + V_b.x) / 2 + 10;
-          const midHypY = (V_a.y + V_b.y) / 2 - 10;
-          const cFormatted = (c % 1 === 0) ? String(c) : c.toFixed(2);
-          drawSideLabel(svg, midHypX, midHypY, `c = ${cFormatted}`, 'var(--color-side-c)');
+          drawSideLabel(svg, x0 + scaledA / 2, y0 + 21, sideLabels[0], 'a', x0 + scaledA / 2, y0);
+          drawSideLabel(svg, x0 - 10, y0 - scaledB - 14, sideLabels[1], 'b', x0, y0 - scaledB / 2, 'end');
+          const midHypX = (V_a.x + V_b.x) / 2 + 20;
+          const midHypY = (V_a.y + V_b.y) / 2 - 19;
+          drawSideLabel(svg, midHypX, midHypY, cLabel, 'c', midHypX - 20, midHypY + 19);
+        }
+        spreadLabels(svg);
+      }
+
+      function spreadLabels(svg) {
+        const labels = [...svg.querySelectorAll('text[data-side], text[data-area]')];
+        const placed = [];
+        const steps = [0, -32, 32, -62, 62, -92, 92, -125, 125, -165, 165, -210, 210];
+        const offsets = steps.flatMap(dy => steps.map(dx => ({dx, dy})))
+          .sort((a, b) => a.dx*a.dx + a.dy*a.dy - b.dx*b.dx - b.dy*b.dy);
+
+        for (const label of labels) {
+          const x = Number(label.getAttribute('x')), y = Number(label.getAttribute('y'));
+          const box = label.getBBox();
+          if (!(box.width && box.height)) continue;
+          const gap = 10;
+          const collides = (left, top, right, bottom) => placed.some(other =>
+            left < other.right + gap && right > other.left - gap &&
+            top < other.bottom + gap && bottom > other.top - gap);
+          const offset = offsets.find(({dx, dy}) => {
+            const left = box.x + dx, right = left + box.width;
+            const top = box.y + dy, bottom = top + box.height;
+            return left >= 6 && right <= 644 && top >= 6 && bottom <= 514 &&
+              !collides(left, top, right, bottom);
+          });
+          if (!offset) continue;
+          const { dx, dy } = offset;
+          const left = box.x + dx, right = left + box.width;
+          const top = box.y + dy, bottom = top + box.height;
+          placed.push({ left, right, top, bottom });
+          if (!dx && !dy) continue;
+          label.setAttribute('x', x + dx);
+          label.setAttribute('y', y + dy);
+          const anchorX = Number(label.dataset.anchorX), anchorY = Number(label.dataset.anchorY);
+          const line = document.createElementNS(SVG_NS, 'line');
+          line.setAttribute('x1', anchorX);
+          line.setAttribute('y1', anchorY);
+          line.setAttribute('x2', Math.max(left - 3, Math.min(anchorX, right + 3)));
+          line.setAttribute('y2', Math.max(top - 3, Math.min(anchorY, bottom + 3)));
+          line.setAttribute('stroke', label.getAttribute('fill'));
+          line.setAttribute('stroke-width', '1');
+          line.setAttribute('stroke-dasharray', '2 2');
+          line.setAttribute('aria-hidden', 'true');
+          svg.insertBefore(line, labels[0]);
         }
       }
 
-      function drawPolygonSvg(svg, pts, fill, stroke, strokeWidth) {
-        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+      function drawPolygonSvg(svg, pts, side) {
+        const poly = document.createElementNS(SVG_NS, 'polygon');
         poly.setAttribute('points', pts.map(p => `${p.x},${p.y}`).join(' '));
-        poly.setAttribute('fill', fill);
-        poly.setAttribute('stroke', stroke);
-        poly.setAttribute('stroke-width', strokeWidth);
+        poly.setAttribute('data-square', side);
+        poly.setAttribute('fill', squareFills[side]);
+        poly.setAttribute('stroke', sideColors[side]);
+        poly.setAttribute('stroke-width', side === 'c' ? '2.5' : '2');
         poly.setAttribute('stroke-dasharray', '4 2');
         svg.appendChild(poly);
       }
 
-      function drawAreaBadge(svg, x, y, text, color) {
+      function drawAreaBadge(svg, x, y, text, side, anchorX, anchorY) {
         const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
         t.setAttribute('x', x);
         t.setAttribute('y', y + 5);
@@ -1115,12 +1253,15 @@
         t.setAttribute('font-family', 'JetBrains Mono, monospace');
         t.setAttribute('font-size', '14');
         t.setAttribute('font-weight', '700');
-        t.setAttribute('fill', color);
+        t.setAttribute('data-area', side);
+        t.dataset.anchorX = anchorX;
+        t.dataset.anchorY = anchorY;
+        t.setAttribute('fill', sideColors[side]);
         t.textContent = text;
         svg.appendChild(t);
       }
 
-      function drawSideLabel(svg, x, y, text, color, anchor = 'middle') {
+      function drawSideLabel(svg, x, y, text, side, anchorX, anchorY, anchor = 'middle') {
         const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
         t.setAttribute('x', x);
         t.setAttribute('y', y);
@@ -1128,7 +1269,10 @@
         t.setAttribute('font-family', 'JetBrains Mono, monospace');
         t.setAttribute('font-size', '14');
         t.setAttribute('font-weight', '800');
-        t.setAttribute('fill', color);
+        t.setAttribute('data-side', side);
+        t.dataset.anchorX = anchorX;
+        t.dataset.anchorY = anchorY;
+        t.setAttribute('fill', sideColors[side]);
         t.textContent = text;
         svg.appendChild(t);
       }
@@ -1150,77 +1294,91 @@
       // ==========================================
       function updateSolverInputsUI() {
         const target = STATE.solverTarget;
-        const l1 = document.getElementById('labelInput1');
-        const l2 = document.getElementById('labelInput2');
-
-        if (target === 'c') {
-          l1.textContent = 'Катет a:';
-          l2.textContent = 'Катет b:';
-        } else if (target === 'a') {
-          l1.textContent = 'Гипотенуза c:';
-          l2.textContent = 'Катет b:';
-        } else if (target === 'b') {
-          l1.textContent = 'Гипотенуза c:';
-          l2.textContent = 'Катет a:';
-        }
+        document.getElementById('labelInput1').textContent = target === 'c'
+          ? words('Катет a:', 'a катеті:', 'Leg a:') : words('Гипотенуза c:', 'c гипотенузасы:', 'Hypotenuse c:');
+        document.getElementById('labelInput2').textContent = target === 'b'
+          ? words('Катет a:', 'a катеті:', 'Leg a:') : words('Катет b:', 'b катеті:', 'Leg b:');
       }
 
-      function solvePythagoreanProblem() {
-        const target = STATE.solverTarget;
-        const val1 = parseFloat(document.getElementById('numInput1').value);
-        const val2 = parseFloat(document.getElementById('numInput2').value);
+      function solverMessage(id, message, isError = false) {
         const out = document.getElementById('solverOutputBox');
+        const line = document.createElement('p');
+        line.className = isError ? 'text-danger fw-bold mb-0' : 'text-muted small mb-0';
+        if (id) line.id = id;
+        line.textContent = message;
+        out.replaceChildren(line);
+      }
 
-        if (isNaN(val1) || isNaN(val2) || val1 <= 0 || val2 <= 0) {
-          out.innerHTML = '<div class="text-danger fw-bold">Ошибка: Длины сторон должны быть строго положительными числами!</div>';
+      function clearSolverFeedback() {
+        STATE.solverAttempted = false;
+        document.getElementById('numInput1').removeAttribute('aria-invalid');
+        document.getElementById('numInput2').removeAttribute('aria-invalid');
+        solverMessage(null, words('Введите две длины и нажмите «Рассчитать с разбором».',
+          'Екі ұзындықты енгізіп, «Талдаумен есептеу» түймесін басыңыз.',
+          'Enter two lengths and select Calculate with Steps.'));
+      }
+
+      function solvePythagoreanProblem(shouldFocusError = false) {
+        STATE.solverAttempted = true;
+        const first = document.getElementById('numInput1');
+        const second = document.getElementById('numInput2');
+        const val1 = first.valueAsNumber;
+        const val2 = second.valueAsNumber;
+        const valid = n => Number.isFinite(n) && n >= MIN_SOLVER_SIDE && n <= MAX_SOLVER_SIDE;
+        const fields = [first, second];
+        const lengths = [val1, val2];
+        fields.forEach(field => field.removeAttribute('aria-invalid'));
+        if (!lengths.every(valid)) {
+          const bad = fields.filter((_, idx) => !valid(lengths[idx]));
+          bad.forEach(field => field.setAttribute('aria-invalid', 'true'));
+          solverMessage('solverError', words('Ошибка: введите положительные длины от 0,000001 до 10¹².',
+            'Қате: ұзындықтар 0,000001 мен 10¹² аралығындағы оң сандар болуы керек.',
+            'Error: enter positive lengths from 0.000001 to 10¹².'), true);
+          if (shouldFocusError) bad[0].focus();
           return;
         }
 
-        if (target === 'c') {
-          const a = val1;
-          const b = val2;
-          const a2 = Math.round(a * a * 100) / 100;
-          const b2 = Math.round(b * b * 100) / 100;
-          const c2 = Math.round((a2 + b2) * 100) / 100;
-          const c = Math.sqrt(c2);
-          const cRound = Math.round(c * 100) / 100;
-
-          out.innerHTML = `
-            <h4 class="h6 fw-bold text-success mb-3"><i class="fa-solid fa-check me-2"></i>Нахождение гипотенузы c:</h4>
-            <div class="font-monospace mb-2">1. Основная формула: c² = a² + b² ➔ c = √(a² + b²)</div>
-            <div class="font-monospace mb-2">2. Подставляем значения: c = √(${a}² + ${b}²) = √(${a2} + ${b2})</div>
-            <div class="font-monospace mb-2">3. Сумма квадратов: c = √(${c2})</div>
-            <div class="fw-bold fs-5 text-success mt-3 font-monospace">Ответ: c = ${cRound} ${c % 1 !== 0 ? `(точное: √${c2})` : ''}</div>
-          `;
-        } else {
-          // Ищем катет a или b
-          const c = val1; // гипотенуза введена первой
-          const otherLeg = val2;
-          const legName = target;
-
-          if (c <= otherLeg) {
-            out.innerHTML = `
-              <div class="text-danger fw-bold">
-                <i class="fa-solid fa-triangle-exclamation me-1"></i> Ошибка геометрии: Гипотенуза c (${c}) обязана быть строго больше катета (${otherLeg})!
-              </div>
-            `;
-            return;
-          }
-
-          const c2 = Math.round(c * c * 100) / 100;
-          const leg2 = Math.round(otherLeg * otherLeg * 100) / 100;
-          const diff2 = Math.round((c2 - leg2) * 100) / 100;
-          const resLeg = Math.sqrt(diff2);
-          const resRound = Math.round(resLeg * 100) / 100;
-
-          out.innerHTML = `
-            <h4 class="h6 fw-bold text-primary mb-3"><i class="fa-solid fa-check me-2"></i>Нахождение катета ${legName}:</h4>
-            <div class="font-monospace mb-2">1. Основная формула: ${legName}² = c² − ${target === 'a' ? 'b' : 'a'}² ➔ ${legName} = √(c² − ${target === 'a' ? 'b' : 'a'}²)</div>
-            <div class="font-monospace mb-2">2. Подставляем значения: ${legName} = √(${c}² − ${otherLeg}²) = √(${c2} − ${leg2})</div>
-            <div class="font-monospace mb-2">3. Разность квадратов: ${legName} = √(${diff2})</div>
-            <div class="fw-bold fs-5 text-primary mt-3 font-monospace">Ответ: ${legName} = ${resRound} ${resLeg % 1 !== 0 ? `(точное: √${diff2})` : ''}</div>
-          `;
+        const target = STATE.solverTarget;
+        const forward = target === 'c';
+        if (!forward && val1 <= val2) {
+          first.setAttribute('aria-invalid', 'true');
+          solverMessage('solverError', words('Ошибка: гипотенуза должна быть строго больше катета.',
+            'Қате: гипотенуза катеттен міндетті түрде ұзын болуы керек.',
+            'Error: the hypotenuse must be strictly longer than the given leg.'), true);
+          if (shouldFocusError) first.focus();
+          return;
         }
+
+        const knownLeg = target === 'a' ? 'b' : 'a';
+        const sum = forward ? val1 * val1 + val2 * val2 : (val1 - val2) * (val1 + val2);
+        const result = forward ? Math.hypot(val1, val2) : Math.sqrt(sum);
+        const out = document.getElementById('solverOutputBox');
+        const heading = document.createElement('h4');
+        heading.className = 'h6 fw-bold mb-3 solver-direction';
+        heading.textContent = forward ? words('Найти гипотенузу c', 'c гипотенузасын табу', 'Find hypotenuse c') :
+          words('Найти катет ' + target, target + ' катетін табу', 'Find leg ' + target);
+        const formula = document.createElement('p');
+        formula.className = 'font-monospace mb-2';
+        formula.textContent = forward ? 'c² = a² + b²; c = √(a² + b²)' :
+          target + '² = c² − ' + knownLeg + '²; ' + target + ' = √(c² − ' + knownLeg + '²)';
+        const substitution = document.createElement('p');
+        substitution.className = 'font-monospace mb-2';
+        const n1 = formatLength(val1), n2 = formatLength(val2);
+        substitution.textContent = forward
+          ? 'c² = ' + n1 + '² + ' + n2 + '² ≈ ' + formatLength(sum)
+          : target + '² = (' + n1 + ' − ' + n2 + ') · (' + n1 + ' + ' + n2 + ') ≈ ' + formatLength(sum);
+        if (Number.isSafeInteger(sum) && lengths.every(Number.isSafeInteger)) {
+          substitution.textContent = substitution.textContent.replace('≈', '=');
+        }
+        const answer = document.createElement('p');
+        answer.id = 'solverResult';
+        answer.dataset.side = target;
+        answer.dataset.value = result;
+        answer.className = 'fw-bold fs-5 text-success mt-3 mb-0 font-monospace';
+        const exact = Number.isSafeInteger(result) && Number.isSafeInteger(sum) && lengths.every(Number.isSafeInteger);
+        answer.textContent = words('Ответ: ', 'Жауабы: ', 'Answer: ') + target +
+          (exact ? ' = ' : ' ≈ ') + formatLength(result);
+        out.replaceChildren(heading, formula, substitution, answer);
       }
 
       // ==========================================
@@ -1403,9 +1561,12 @@
       }
 
       function setLanguage(lang) {
+        if (!Object.hasOwn(I18N, lang)) return;
         STATE.lang = lang;
+        document.documentElement.lang = lang === 'kz' ? 'kk' : lang;
         document.querySelectorAll('.lang-btn').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.lang === lang);
+          btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
         });
 
         const dict = I18N[lang] || I18N.ru;
@@ -1416,6 +1577,20 @@
           }
         });
 
+        document.getElementById('sliderLabelA').textContent =
+          words('Катет a (горизонтальный):', 'a катеті (көлденең):', 'Leg a (horizontal):');
+        document.getElementById('sliderLabelB').textContent =
+          words('Катет b (вертикальный):', 'b катеті (тік):', 'Leg b (vertical):');
+        document.getElementById('equalityBadge').textContent =
+          words('Верно (Sₐ + Sᵦ = S꜀)', 'Дұрыс (Sₐ + Sᵦ = S꜀)', 'True (Sₐ + Sᵦ = S꜀)');
+        const resetLabel = words('Сбросить треугольник', 'Үшбұрышты қалпына келтіру', 'Reset triangle');
+        const reset = document.getElementById('btnResetLab');
+        reset.title = resetLabel;
+        reset.setAttribute('aria-label', resetLabel);
+        updateSolverInputsUI();
+        if (STATE.solverAttempted) solvePythagoreanProblem();
+        else clearSolverFeedback();
+        renderPythagorasSvg();
         saveToLocalStorage();
       }
 
@@ -1478,10 +1653,11 @@
           if (raw) {
             const data = JSON.parse(raw);
             if (data && typeof data === 'object') {
-              STATE.lang = data.lang || 'ru';
-              if (data.a) STATE.a = data.a;
-              if (data.b) STATE.b = data.b;
-              if (data.displayMode) STATE.displayMode = data.displayMode;
+              if (Object.hasOwn(I18N, data.lang)) STATE.lang = data.lang;
+              const validLabSide = value => Number.isInteger(Number(value)) && Number(value) >= 1 && Number(value) <= 20;
+              if (validLabSide(data.a)) STATE.a = Number(data.a);
+              if (validLabSide(data.b)) STATE.b = Number(data.b);
+              if (['both', 'triangle', 'areas'].includes(data.displayMode)) STATE.displayMode = data.displayMode;
               return true;
             }
           }
@@ -1495,7 +1671,11 @@
       // ИНИЦИАЛИЗАЦИЯ
       // ==========================================
       function init() {
-        loadFromLocalStorage();
+        const hadSettings = loadFromLocalStorage();
+        const requested = new URLSearchParams(location.search).get('lang');
+        if (requested === 'kk') STATE.lang = 'kz';
+        else if (requested === 'ru' || requested === 'en') STATE.lang = requested;
+        else if (!hadSettings && window.UL_I18N?.lang === 'kk') STATE.lang = 'kz';
 
         document.getElementById('sliderA').value = STATE.a;
         document.getElementById('sliderB').value = STATE.b;
@@ -1504,8 +1684,10 @@
         document.getElementById('selectDisplayMode').value = STATE.displayMode;
 
         setLanguage(STATE.lang);
-        renderPythagorasSvg();
         updateLabEqualityBanner();
+        window.matchMedia('(max-width: 576px)').addEventListener('change', () => {
+          if (STATE.mode === 'lab') renderPythagorasSvg();
+        });
 
         // Слушатели языков
         document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -1585,8 +1767,15 @@
         document.getElementById('solverTargetSelect').onchange = (e) => {
           STATE.solverTarget = e.target.value;
           updateSolverInputsUI();
+          clearSolverFeedback();
         };
-        document.getElementById('btnCalculateSolver').onclick = solvePythagoreanProblem;
+        document.getElementById('solverForm').addEventListener('submit', e => {
+          e.preventDefault();
+          solvePythagoreanProblem(true);
+        });
+        for (const id of ['numInput1', 'numInput2']) {
+          document.getElementById(id).addEventListener('input', clearSolverFeedback);
+        }
 
         // Тренажер
         document.getElementById('btnNewProblem').onclick = generatePracticeProblem;
@@ -1604,7 +1793,7 @@
       document.addEventListener('DOMContentLoaded', init);
     })();
   </script>
-<script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=23" defer></script>
+<script src="/assets/js/i18n.js?v=60"></script>
+<script src="/assets/js/brand.js?v=26" defer></script>
 </body>
 </html>

@@ -409,11 +409,20 @@
       border-radius: 4px;
       padding: 2px 4px;
       flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      max-height: 6em;
+      overflow-y: auto;
     }
 
     .column-title-editable:focus {
       background: #ffffff;
       border-color: var(--brand-purple);
+    }
+
+    .column-header > .note-action-btn,
+    .column-badge {
+      flex-shrink: 0;
     }
 
     .column-badge {
@@ -436,6 +445,7 @@
     }
 
     .column-add-btn {
+      min-height: 44px;
       margin: 8px 12px 12px;
       border: 2px dashed #cbd5e1;
       background: #ffffff;
@@ -459,6 +469,7 @@
     }
 
     .add-column-card {
+      font-family: inherit;
       min-width: 280px;
       width: 280px;
       background: rgba(255, 255, 255, 0.6);
@@ -1052,6 +1063,7 @@
     // 2. Отрисовка режима колонок
     function renderColumnsWorkspace() {
       const workspace = document.getElementById('columnsWorkspace');
+      const kk = document.documentElement.lang === 'kk';
       workspace.innerHTML = '';
 
       boardState.columns.forEach(col => {
@@ -1124,7 +1136,8 @@
         // Кнопка быстрого добавления в колонку
         const addBtn = document.createElement('button');
         addBtn.className = 'column-add-btn';
-        addBtn.innerHTML = '<i class="fas fa-plus"></i> Добавить заметку';
+        addBtn.type = 'button';
+        addBtn.innerHTML = `<i class="fas fa-plus" aria-hidden="true"></i> ${kk ? 'Жазба қосу' : 'Добавить заметку'}`;
         addBtn.addEventListener('click', () => addNewNote(0, 0, col.id));
         colEl.appendChild(addBtn);
 
@@ -1132,9 +1145,10 @@
       });
 
       // Кнопка добавления новой колонки
-      const addColCard = document.createElement('div');
+      const addColCard = document.createElement('button');
+      addColCard.type = 'button';
       addColCard.className = 'add-column-card';
-      addColCard.innerHTML = '<i class="fas fa-plus-circle fa-2x"></i> Новая колонка';
+      addColCard.innerHTML = `<i class="fas fa-plus-circle fa-2x" aria-hidden="true"></i> ${kk ? 'Жаңа баған' : 'Новая колонка'}`;
       addColCard.addEventListener('click', addNewColumn);
       workspace.appendChild(addColCard);
     }
@@ -1301,14 +1315,7 @@
       saveStateToStorage();
       renderBoard();
 
-      // Автофокус в созданную заметку
-      setTimeout(() => {
-        const noteEl = document.getElementById(`note_${id}`);
-        if (noteEl) {
-          const ta = noteEl.querySelector('.note-content-area');
-          if (ta) ta.focus();
-        }
-      }, 50);
+      document.getElementById(`note_${id}`)?.querySelector('.note-content-area')?.focus();
     }
 
     function deleteNote(id) {
@@ -1336,14 +1343,21 @@
     }
 
     // --- ОПЕРАЦИИ НАД КОЛОНКАМИ ---
-    function addNewColumn() {
-      const title = prompt("Введите название новой колонки:", "Новая колонка");
-      if (!title || !title.trim()) return;
+    function addNewColumn(event) {
+      const trigger = event.currentTarget;
+      const kk = document.documentElement.lang === 'kk';
+      const title = prompt(kk ? 'Жаңа бағанның атауын енгізіңіз:' : 'Введите название новой колонки:',
+        kk ? 'Жаңа баған' : 'Новая колонка');
+      if (!title || !title.trim()) {
+        trigger.focus();
+        return;
+      }
 
       const colId = `col_${Date.now()}`;
       boardState.columns.push({ id: colId, title: title.trim() });
       saveStateToStorage();
       renderBoard();
+      document.querySelector(`[data-column-id="${colId}"] .column-add-btn`)?.focus();
     }
 
     async function deleteColumn(colId) {
@@ -1574,7 +1588,7 @@
     // --- ПЕРВОНАЧАЛЬНЫЙ СТАРТ ---
     document.addEventListener('DOMContentLoaded', initBoard);
   </script>
-<script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=23" defer></script>
+<script src="/assets/js/i18n.js?v=60"></script>
+<script src="/assets/js/brand.js?v=26" defer></script>
 </body>
 </html>

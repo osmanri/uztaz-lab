@@ -69,6 +69,14 @@
     #fractionForm label {font-weight:600}
     #fractionForm .mode-toggle {margin:6px auto 12px}
     #fractionForm [data-key=draw]{background:#126745;color:white;border:0;padding:10px 18px;border-radius:10px}
+    #fractionForm [hidden] { display:none !important; }
+    #compareFields { min-inline-size:0; border:1px solid #cbd5e1; border-radius:8px; margin:8px 0; padding:6px 12px; }
+    #compareFields label { display:block; }
+    .fraction-actions, .fraction-comparison { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+    .fraction-actions button { min-height:44px; }
+    .fraction-comparison { width:100%; align-items:flex-start; }
+    #svgContainer .fraction-group { flex:0 1 320px; min-width:0; max-width:100%; }
+    .fraction-group svg { margin-inline:auto; }
     .form-control {
       max-width: 200px;
       margin: 10px auto;
@@ -106,7 +114,18 @@
           <input class="form-check-input" type="checkbox" id="modeToggle" onchange="if (hasResult) drawFraction()">
           <label class="form-check-label" for="modeToggle" id="modeLabel" data-key="mode">Круг / Прямоугольник</label>
         </div>
-        <button class="btn btn-success mt-2" type="submit" data-key="draw">Показать дробь</button>
+        <label><input id="compareToggle" type="checkbox"> <span data-key="compare">Сравнить две дроби</span></label>
+        <fieldset id="compareFields" hidden disabled>
+          <legend data-key="second">Вторая дробь</legend>
+          <label for="secondNumerator" data-key="ph-num"></label>
+          <input type="number" class="form-control" id="secondNumerator" min="0" data-key="ph-num">
+          <label for="secondDenominator" data-key="ph-den"></label>
+          <input type="number" class="form-control" id="secondDenominator" min="1" data-key="ph-den">
+        </fieldset>
+        <div class="fraction-actions">
+          <button class="btn btn-success" type="submit" data-key="draw">Показать дробь</button>
+          <button class="btn btn-outline-secondary" id="btnClearFractions" type="button" data-key="clear">Очистить</button>
+        </div>
       </form>
     </div>
     <div aria-live="polite" data-noi18n>
@@ -155,42 +174,90 @@
       event.preventDefault();
       if (drawFraction()) playSound();
     });
+    const compare = document.getElementById('compareToggle');
+    const compareFields = document.getElementById('compareFields');
+    const inputs = [...form.querySelectorAll('input[type="number"]')];
+
+    function clearResult() {
+      hasResult = false;
+      result.value = hint.textContent = '';
+      container.replaceChildren();
+    }
     form.addEventListener('input', event => {
       if (event.target.type !== 'number') return;
-      hasResult = false;
-      result.value = hint.textContent = '';
-      container.replaceChildren();
-      event.target.removeAttribute('aria-invalid');
+      clearResult();
+      inputs.forEach(input => input.removeAttribute('aria-invalid'));
     });
-    function drawFraction() {
-      const a = document.getElementById('numerator');
-      const b = document.getElementById('denominator');
-      const n = a.valueAsNumber, d = b.valueAsNumber;
-      const dict = translations[currentLang];
-      container.replaceChildren();
-      result.value = hint.textContent = '';
-      hasResult = false;
-      for (const input of [a,b]) {
+    compare.addEventListener('change', () => {
+      compareFields.hidden = compareFields.disabled = !compare.checked;
+      inputs.forEach(input => input.removeAttribute('aria-invalid'));
+      clearResult();
+    });
+    document.getElementById('btnClearFractions').addEventListener('click', () => {
+      for (const input of inputs) {
+        input.value = '';
         input.removeAttribute('aria-invalid');
-        if (!Number.isSafeInteger(input.valueAsNumber) || input.valueAsNumber < Number(input.min)) {
-          hint.textContent = input === a ? dict.invalidNum : dict.invalidDen;
+      }
+      clearResult();
+      inputs[0].focus();
+    });
+
+    function drawFraction() {
+      const dict = translations[currentLang];
+      const count = compare.checked ? 4 : 2;
+      clearResult();
+      inputs.forEach(input => input.removeAttribute('aria-invalid'));
+      for (let i = 0; i < count; i++) {
+        const input = inputs[i];
+        if (!/^\d+$/.test(input.value) || !Number.isSafeInteger(input.valueAsNumber) || input.valueAsNumber < Number(input.min)) {
+          hint.textContent = i % 2 ? dict.invalidDen : dict.invalidNum;
           input.setAttribute('aria-invalid','true');
           input.focus();
           return false;
         }
       }
       hasResult = true;
-      const rest = n % d;
-      const whole = (n - rest) / d;
-      result.value = n + '/' + d + (!rest ? ' = ' + whole : whole ? ' = ' + whole + ' ' + rest + '/' + d : '');
-      // More subdivisions would be unreadable on a classroom display.
-      if (d > 100 || whole + Number(rest > 0) > 12) {
-        hint.textContent = dict.large;
+      const [n, d, n2, d2] = inputs.map(input => input.valueAsNumber);
+      if (!compare.checked) {
+        const rest = n % d;
+        const whole = (n - rest) / d;
+        result.value = n + '/' + d + (!rest ? ' = ' + whole : whole ? ' = ' + whole + ' ' + rest + '/' + d : '');
+        if (!drawShapes(container, n, d)) hint.textContent = dict.large;
         return true;
       }
+
+      // Safe integers on input; BigInt cross-products remain exact even when the products exceed 2^53.
+      const left = BigInt(n) * BigInt(d2);
+      const right = BigInt(n2) * BigInt(d);
+      const relation = left === right ? '=' : left < right ? '<' : '>';
+      result.value = `${n}/${d} ${relation} ${n2}/${d2}`;
+
+      const figures = document.createElement('div');
+      figures.className = 'fraction-comparison';
+      for (const [num, den] of [[n,d],[n2,d2]]) {
+        const group = document.createElement('section');
+        group.className = 'fraction-group';
+        const label = document.createElement('h2');
+        label.textContent = `${num}/${den}`;
+        group.append(label);
+        if (!drawShapes(group, num, den)) {
+          const note = document.createElement('p');
+          note.textContent = dict.large;
+          group.append(note);
+        }
+        figures.append(group);
+      }
+      container.append(figures);
+      return true;
+    }
+
+    function drawShapes(target, n, d) {
+      const rest = n % d;
+      const whole = (n - rest) / d;
+      if (d > 100 || whole + Number(rest > 0) > 12) return false;
       const draw = document.getElementById('modeToggle').checked ? createRectSvg : createCircleSvg;
-      for (let i = 0; i < whole; i++) container.append(draw(d,d));
-      if (rest || n === 0) container.append(draw(rest,d));
+      for (let i = 0; i < whole; i++) target.append(draw(d,d));
+      if (rest || n === 0) target.append(draw(rest,d));
       return true;
     }
 
@@ -273,7 +340,8 @@
         home: "Главная страница",
         "ph-num": "Числитель",
         "ph-den": "Знаменатель",
-        mode: "Круг / Прямоугольник"
+        mode: "Круг / Прямоугольник",
+        compare: "Сравнить две дроби", second: "Вторая дробь", clear: "Очистить"
       },
       kk: {
         invalidNum: "Алымына нөл немесе оң бүтін сан енгізіңіз.",
@@ -286,7 +354,8 @@
         home: "Басты бет",
         "ph-num": "Алымы",
         "ph-den": "Бөлімі",
-        mode: "Шеңбер / Тіктөртбұрыш"
+        mode: "Шеңбер / Тіктөртбұрыш",
+        compare: "Екі бөлшекті салыстыру", second: "Екінші бөлшек", clear: "Тазалау"
       },
       en: {
         invalidNum: "Enter a whole numerator of zero or more.",
@@ -299,7 +368,8 @@
         home: "Home Page",
         "ph-num": "Numerator",
         "ph-den": "Denominator",
-        mode: "Circle / Rectangle"
+        mode: "Circle / Rectangle",
+        compare: "Compare two fractions", second: "Second fraction", clear: "Clear"
       }
     };
 
@@ -322,7 +392,7 @@
 
     document.addEventListener('DOMContentLoaded', () => setLanguage(window.UL_I18N?.lang === 'kk' ? 'kk' : 'ru'));
   </script>
-<script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=23" defer></script>
+<script src="/assets/js/i18n.js?v=60"></script>
+<script src="/assets/js/brand.js?v=26" defer></script>
 </body>
 </html>

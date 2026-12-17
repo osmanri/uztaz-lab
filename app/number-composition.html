@@ -1041,7 +1041,7 @@
       </div>
 
       <!-- СООБЩЕНИЕ ОБ УСПЕХЕ ИЛИ ОШИБКЕ -->
-      <div class="feedback-banner" id="feedbackBanner"></div>
+      <div class="feedback-banner" id="feedbackBanner" role="status"></div>
 
       <!-- ВИД 1 И 2: ЧИСЛОВОЙ ДОМИК -->
       <div id="viewHouse" class="house-stage">
@@ -1067,6 +1067,9 @@
         </p>
 
         <!-- ПОЛКА С ФИШКАМИ -->
+        <label for="splitRange" data-i18n="split_label">Число фишек в первой группе</label>
+        <input id="splitRange" type="range" min="0" max="7" value="3" style="width:min(95%,360px)">
+        <button id="swapParts" class="btn-action-main" type="button" data-i18n="swap_parts">Поменять части местами</button>
         <div class="chips-shelf" id="chipsShelf"></div>
 
         <!-- ЧИСЛОВАЯ ГРОЗДЬ / СХЕМА -->
@@ -1082,7 +1085,7 @@
           </div>
         </div>
 
-        <div style="text-align:center; font-family:var(--font-heading); font-size:1.8rem; font-weight:700; color:var(--text-main);" id="bondFormulaText">
+        <div style="text-align:center; font-family:var(--font-heading); font-size:1.8rem; font-weight:700; color:var(--text-main);" id="bondFormulaText" role="status">
           3 + 4 = 7
         </div>
       </div>
@@ -1127,7 +1130,7 @@
 
   <!-- СКРИПТ ПРИЛОЖЕНИЯ -->
   <script>
-    const I18N = {"ru":{"back_catalog":"Каталог","app_title":"Состав числа","app_subtitle":"Интерактивный тренажёр и числовые домики для 1–2 классов","tab_house":"Числовые домики","tab_practice":"Тренажёр заданий","tab_sprint":"Спринт на время","tab_chips":"Схемы и фишки","settings_title":"Параметры урока","range_label":"Диапазон чисел:","range_5_10":"Числа от 5 до 10 (1 класс)","range_10_20":"Числа от 10 до 20 (1–2 класс)","range_20_100":"Числа от 20 до 100 (2 класс)","select_number_label":"Выбрать число для изучения:","addends_label":"Количество слагаемых:","addends_2":"2 слагаемых (A + B)","addends_3":"3 слагаемых (A + B + C)","tasks_count_label":"Количество заданий:","btn_new_task":"Новое число","btn_check":"Проверить","btn_hint":"Подсказка","btn_clear":"Очистить","btn_start_sprint":"Начать спринт (60 сек)","btn_stop_sprint":"Остановить","sprint_score_label":"Очки:","sprint_streak_label":"Серия:","sprint_time_label":"Время:","score_summary_title":"Отличная работа!","score_label":"Правильно:","visual_split_hint":"Нажимайте на фишки, чтобы разделить число на части:","house_roof_label":"Состав числа","feedback_correct":"Молодец! Верно!","feedback_wrong":"Попробуй ещё раз! Сумма должна быть равна","feedback_hint":"Подсказка: чтобы получить","footer_copy":"© Ұстаз Лаб — Образовательное веб-приложение «Состав числа»","footer_catalog":"Каталог приложений","footer_home":"Главная"},"kz":{"back_catalog":"Каталог","app_title":"Санның құрамы","app_subtitle":"1–2 сыныптарға арналған сан үйшіктері мен интерактивті жаттықтырушы","tab_house":"Сан үйшіктері","tab_practice":"Тапсырмалар","tab_sprint":"Уақытқа спринт","tab_chips":"Фишкалар мен сызба","settings_title":"Сабақ баптаулары","range_label":"Сандар ауқымы:","range_5_10":"5-тен 10-ға дейін (1 сынып)","range_10_20":"10-нан 20-ға дейін (1–2 сынып)","range_20_100":"20-дан 100-ге дейін (2 сынып)","select_number_label":"Зерттелетін санды таңдау:","addends_label":"Қосылғыштар саны:","addends_2":"2 қосылғыш (A + B)","addends_3":"3 қосылғыш (A + B + C)","tasks_count_label":"Тапсырмалар саны:","btn_new_task":"Жаңа сан","btn_check":"Тексеру","btn_hint":"Көмек","btn_clear":"Тазалау","btn_start_sprint":"Спринтті бастау (60 сек)","btn_stop_sprint":"Тоқтату","sprint_score_label":"Ұпай:","sprint_streak_label":"Серия:","sprint_time_label":"Уақыт:","score_summary_title":"Жарайсың! Керемет жұмыс!","score_label":"Дұрыс:","visual_split_hint":"Санды бөліктерге бөлу үшін фишкаларды басыңыз:","house_roof_label":"Сан құрамы","feedback_correct":"Жарайсың! Дұрыс!","feedback_wrong":"Қайтадан көр! Қосынды тең болуы керек:","feedback_hint":"Нұсқау: алу үшін","footer_copy":"© Ұстаз Лаб — Образовательное веб-приложение «Состав числа»","footer_catalog":"Каталог приложений","footer_home":"Главная"},"en":{"back_catalog":"Catalog","app_title":"Number Composition","app_subtitle":"Interactive Number Houses & Bonds for Grades 1–2","tab_house":"Number Houses","tab_practice":"Task Practice","tab_sprint":"Speed Sprint","tab_chips":"Counters & Bonds","settings_title":"Lesson Settings","range_label":"Number Range:","range_5_10":"Numbers 5 to 10 (Grade 1)","range_10_20":"Numbers 10 to 20 (Grades 1–2)","range_20_100":"Numbers 20 to 100 (Grade 2)","select_number_label":"Target Number to Explore:","addends_label":"Number of Addends:","addends_2":"2 Addends (A + B)","addends_3":"3 Addends (A + B + C)","tasks_count_label":"Task Count:","btn_new_task":"New Number","btn_check":"Check Answer","btn_hint":"Hint","btn_clear":"Clear","btn_start_sprint":"Start Sprint (60s)","btn_stop_sprint":"Stop","sprint_score_label":"Score:","sprint_streak_label":"Streak:","sprint_time_label":"Time:","score_summary_title":"Great Job!","score_label":"Correct:","visual_split_hint":"Tap on any counter to partition the target number:","house_roof_label":"Composition of","feedback_correct":"Well done! Correct!","feedback_wrong":"Try again! The sum must equal","feedback_hint":"Hint: To make","footer_copy":"© Ұстаз Лаб — Educational Web Application 'Number Composition'","footer_catalog":"Apps Catalog","footer_home":"Home"}};
+    const I18N = {"ru":{"back_catalog":"Каталог","app_title":"Состав числа","app_subtitle":"Интерактивный тренажёр и числовые домики для 1–2 классов","tab_house":"Числовые домики","tab_practice":"Тренажёр заданий","tab_sprint":"Спринт на время","tab_chips":"Схемы и фишки","settings_title":"Параметры урока","range_label":"Диапазон чисел:","range_5_10":"Числа от 5 до 10 (1 класс)","range_10_20":"Числа от 10 до 20 (1–2 класс)","range_20_100":"Числа от 20 до 100 (2 класс)","select_number_label":"Выбрать число для изучения:","addends_label":"Количество слагаемых:","addends_2":"2 слагаемых (A + B)","addends_3":"3 слагаемых (A + B + C)","tasks_count_label":"Количество заданий:","btn_new_task":"Новое число","btn_check":"Проверить","btn_hint":"Подсказка","btn_clear":"Очистить","btn_start_sprint":"Начать спринт (60 сек)","btn_stop_sprint":"Остановить","sprint_score_label":"Очки:","sprint_streak_label":"Серия:","sprint_time_label":"Время:","score_summary_title":"Отличная работа!","score_label":"Правильно:","visual_split_hint":"Нажимайте на фишки, чтобы разделить число на части:","split_label":"Фишек в первой группе","swap_parts":"Поменять части местами","house_roof_label":"Состав числа","feedback_correct":"Молодец! Верно!","feedback_wrong":"Попробуй ещё раз! Сумма должна быть равна","feedback_hint":"Подсказка: чтобы получить","footer_copy":"© Ұстаз Лаб — Образовательное веб-приложение «Состав числа»","footer_catalog":"Каталог приложений","footer_home":"Главная"},"kz":{"back_catalog":"Каталог","app_title":"Санның құрамы","app_subtitle":"1–2 сыныптарға арналған сан үйшіктері мен интерактивті жаттықтырушы","tab_house":"Сан үйшіктері","tab_practice":"Тапсырмалар","tab_sprint":"Уақытқа спринт","tab_chips":"Фишкалар мен сызба","settings_title":"Сабақ баптаулары","range_label":"Сандар ауқымы:","range_5_10":"5-тен 10-ға дейін (1 сынып)","range_10_20":"10-нан 20-ға дейін (1–2 сынып)","range_20_100":"20-дан 100-ге дейін (2 сынып)","select_number_label":"Зерттелетін санды таңдау:","addends_label":"Қосылғыштар саны:","addends_2":"2 қосылғыш (A + B)","addends_3":"3 қосылғыш (A + B + C)","tasks_count_label":"Тапсырмалар саны:","btn_new_task":"Жаңа сан","btn_check":"Тексеру","btn_hint":"Көмек","btn_clear":"Тазалау","btn_start_sprint":"Спринтті бастау (60 сек)","btn_stop_sprint":"Тоқтату","sprint_score_label":"Ұпай:","sprint_streak_label":"Серия:","sprint_time_label":"Уақыт:","score_summary_title":"Жарайсың! Керемет жұмыс!","score_label":"Дұрыс:","visual_split_hint":"Санды бөліктерге бөлу үшін фишкаларды басыңыз:","split_label":"Бірінші топтағы фишкалар","swap_parts":"Бөліктерді алмастыру","house_roof_label":"Сан құрамы","feedback_correct":"Жарайсың! Дұрыс!","feedback_wrong":"Қайтадан көр! Қосынды тең болуы керек:","feedback_hint":"Нұсқау: алу үшін","footer_copy":"© Ұстаз Лаб — Образовательное веб-приложение «Состав числа»","footer_catalog":"Каталог приложений","footer_home":"Главная"},"en":{"back_catalog":"Catalog","app_title":"Number Composition","app_subtitle":"Interactive Number Houses & Bonds for Grades 1–2","tab_house":"Number Houses","tab_practice":"Task Practice","tab_sprint":"Speed Sprint","tab_chips":"Counters & Bonds","settings_title":"Lesson Settings","range_label":"Number Range:","range_5_10":"Numbers 5 to 10 (Grade 1)","range_10_20":"Numbers 10 to 20 (Grades 1–2)","range_20_100":"Numbers 20 to 100 (Grade 2)","select_number_label":"Target Number to Explore:","addends_label":"Number of Addends:","addends_2":"2 Addends (A + B)","addends_3":"3 Addends (A + B + C)","tasks_count_label":"Task Count:","btn_new_task":"New Number","btn_check":"Check Answer","btn_hint":"Hint","btn_clear":"Clear","btn_start_sprint":"Start Sprint (60s)","btn_stop_sprint":"Stop","sprint_score_label":"Score:","sprint_streak_label":"Streak:","sprint_time_label":"Time:","score_summary_title":"Great Job!","score_label":"Correct:","visual_split_hint":"Tap on any counter to partition the target number:","split_label":"Counters in first group","swap_parts":"Swap parts","house_roof_label":"Composition of","feedback_correct":"Well done! Correct!","feedback_wrong":"Try again! The sum must equal","feedback_hint":"Hint: To make","footer_copy":"© Ұстаз Лаб — Educational Web Application 'Number Composition'","footer_catalog":"Apps Catalog","footer_home":"Home"}};
 
     // Экспортируемый модуль математических разложений
     const NumberCompositionEngine = (() => {
@@ -1136,7 +1139,7 @@
       // Получение всех допустимых пар (A, B) для числа N (0 <= A <= N, B = N - A)
       function getPairs(n) {
         const pairs = [];
-        for (let a = 1; a < n; a++) {
+        for (let a = 0; a <= n; a++) {
           pairs.push([a, n - a]);
         }
         return pairs;
@@ -1234,6 +1237,7 @@
       };
 
       // Метрики
+      let transitionTimer=null, answerLocked=false;
       let scoreCount = 0;
       let streakCount = 0;
       let sprintActive = false;
@@ -1255,12 +1259,14 @@
 
         nums.forEach(num => {
           const btn = document.createElement('button');
+          btn.type='button';
           btn.className = 'num-pill-btn' + (num === currentTargetNumber ? ' active' : '');
           btn.textContent = num;
           btn.addEventListener('click', () => {
             currentTargetNumber = num;
             renderQuickNumberPills();
             loadCurrentTarget();
+            [...grid.querySelectorAll('button')].find(b=>b.textContent===String(num))?.focus();
           });
           grid.appendChild(btn);
         });
@@ -1268,6 +1274,7 @@
 
       // Загрузка текущего целевого числа во все компоненты
       function loadCurrentTarget() {
+        if(transitionTimer!==null)clearTimeout(transitionTimer);transitionTimer=null;answerLocked=false;
         document.getElementById('houseRoofNumber').textContent = currentTargetNumber;
         document.getElementById('bondTargetNum').textContent = currentTargetNumber;
 
@@ -1348,7 +1355,8 @@
       }
 
       function createFloorCell(val, isHidden, fullCombo) {
-        const cell = document.createElement('div');
+        const cell = document.createElement(isHidden?'button':'div');
+        if(isHidden)cell.type='button';
         cell.className = 'window-cell';
 
         if (!isHidden) {
@@ -1375,8 +1383,9 @@
       }
 
       // Ввод с виртуальной экранной клавиатуры
+      function answerable(){return currentTab==='practice'||(currentTab==='sprint'&&sprintActive)}
       function handleKeypadInput(key) {
-        if (!activeInputEl) return;
+        if (!answerable() || !activeInputEl || answerLocked) return;
 
         if (key === 'backspace') {
           const cur = activeInputEl.textContent;
@@ -1405,6 +1414,7 @@
 
       // Физическая клавиатура
       window.addEventListener('keydown', (e) => {
+        if(e.repeat || e.target.matches('input,select,textarea') || (e.key==='Enter' && e.target.closest('button,a')))return;
         if (e.key >= '0' && e.key <= '9') {
           handleKeypadInput(e.key);
         } else if (e.key === 'Backspace') {
@@ -1416,6 +1426,7 @@
 
       // Проверка ответов
       function checkCurrentAnswers() {
+        if(!answerable() || answerLocked)return;
         const emptyCells = document.querySelectorAll('.window-cell[data-expected]');
         if (emptyCells.length === 0) return;
 
@@ -1441,6 +1452,7 @@
         });
 
         if (allOk && answeredAny) {
+          answerLocked=true;
           scoreCount++;
           streakCount++;
           document.getElementById('valScore').textContent = scoreCount;
@@ -1448,10 +1460,7 @@
           showFeedback('success', I18N[currentLang].feedback_correct);
           SoundFX.correct();
 
-          setTimeout(() => {
-            // Переходим к следующему числу
-            pickNextNumber();
-          }, 900);
+          transitionTimer=setTimeout(()=>{transitionTimer=null;if(currentTab!=='sprint'||sprintActive)pickNextNumber();},900);
         } else {
           streakCount = 0;
           document.getElementById('valStreak').textContent = streakCount;
@@ -1478,6 +1487,7 @@
       function showFeedback(type, text) {
         const banner = document.getElementById('feedbackBanner');
         banner.className = 'feedback-banner ' + type;
+        banner.style.display='block';
         banner.innerHTML = (type === 'success' ? '<i class="fa fa-circle-check"></i> ' : '<i class="fa fa-triangle-exclamation"></i> ') + text;
       }
 
@@ -1494,23 +1504,24 @@
         const shelf = document.getElementById('chipsShelf');
         shelf.innerHTML = '';
 
-        if (chipsSplitIndex >= currentTargetNumber) {
-          chipsSplitIndex = Math.floor(currentTargetNumber / 2);
-        }
+        chipsSplitIndex=Math.min(currentTargetNumber,Math.max(0,chipsSplitIndex));
+        const slider=document.getElementById('splitRange'); slider.max=currentTargetNumber; slider.value=chipsSplitIndex;
 
         const countA = chipsSplitIndex;
         const countB = currentTargetNumber - chipsSplitIndex;
 
         for (let i = 0; i < currentTargetNumber; i++) {
-          const chip = document.createElement('div');
+          const chip = document.createElement('button');
+          chip.type='button';
           const isGroupA = i < countA;
           chip.className = 'math-chip ' + (isGroupA ? 'chip-group-a' : 'chip-group-b');
           chip.textContent = i + 1;
-          chip.title = 'Нажмите, чтобы разделить здесь';
+          chip.setAttribute('aria-label',String(i+1));
 
           chip.addEventListener('click', () => {
             chipsSplitIndex = i + 1;
             renderChipsMode();
+            shelf.children[i]?.focus();
           });
 
           shelf.appendChild(chip);
@@ -1521,8 +1532,12 @@
         document.getElementById('bondFormulaText').textContent = countA + ' + ' + countB + ' = ' + currentTargetNumber;
       }
 
+      document.getElementById('splitRange').addEventListener('input',e=>{chipsSplitIndex=Number(e.target.value);renderChipsMode();});
+      document.getElementById('swapParts').addEventListener('click',()=>{chipsSplitIndex=currentTargetNumber-chipsSplitIndex;renderChipsMode();});
+
       // ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК
       function switchTab(tab) {
+        if(transitionTimer!==null)clearTimeout(transitionTimer);transitionTimer=null;answerLocked=false;
         currentTab = tab;
         document.querySelectorAll('.mode-btn').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-tab') === tab);
@@ -1535,6 +1550,7 @@
         const btnSprintToggle = document.getElementById('btnSprintToggle');
 
         if (tab === 'chips') {
+          activeInputEl=null;
           viewHouse.style.display = 'none';
           viewChips.style.display = 'flex';
           touchKeypad.style.display = 'none';
@@ -1624,6 +1640,8 @@
       // Локализация
       function applyLanguage(lang) {
         currentLang = lang;
+        document.documentElement.lang=lang==='kz'?'kk':lang;
+        try{if(lang!=='en')localStorage.setItem('ul_lang',document.documentElement.lang)}catch{}
         document.querySelectorAll('.lang-btn').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-lang') === lang);
         });
@@ -1664,12 +1682,11 @@
       });
 
       // Инициализация
-      renderQuickNumberPills();
-      loadCurrentTarget();
+      document.addEventListener('DOMContentLoaded',()=>{applyLanguage(window.UL_I18N?.lang==='kk'?'kz':'ru');renderQuickNumberPills();loadCurrentTarget();});
 
     })();
   </script>
-<script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=23" defer></script>
+<script src="/assets/js/i18n.js?v=60"></script>
+<script src="/assets/js/brand.js?v=26" defer></script>
 </body>
 </html>

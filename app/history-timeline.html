@@ -573,6 +573,11 @@
 
     .timeline-event-node {
       position: absolute;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font: inherit;
       transform: translateX(-50%);
       cursor: pointer;
       transition: var(--transition-fast);
@@ -606,11 +611,20 @@
       box-shadow: var(--shadow-sm);
       transition: var(--transition-fast);
     }
+    .timeline-event-node.is-selected .node-label-card,
+    .timeline-event-node:focus-visible .node-label-card,
     .timeline-event-node:hover .node-label-card {
       border-color: var(--brand-magenta);
       background: var(--bg-surface-light);
       box-shadow: var(--shadow-glow);
     }
+
+    .node-year-badge, .vert-event-date, #mEventDate, #mEventTitle {
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+    #mEventTitle { min-width: 0; }
+    #eventDetailModal .modal-close-btn { flex-shrink: 0; }
 
     .node-year-badge {
       font-size: 11px;
@@ -686,6 +700,16 @@
     .vert-item.right::after {
       left: -7px;
     }
+
+    .vert-event-card {
+      display: block; width: 100%; background: var(--bg-surface);
+      border: 1px solid var(--border-color); border-radius: var(--radius-md);
+      padding: 16px; text-align: inherit; color: inherit; font: inherit; cursor: pointer;
+    }
+    .vert-event-card span { display: block; }
+    .vert-event-date { font-size: 12px; font-weight: 800; color: var(--text-gold); }
+    .vert-event-title { color: #fff; font-size: 16px; font-weight: 700; margin: 4px 0; overflow-wrap: anywhere; }
+    .vert-event-description { color: var(--text-muted); font-size: 13px; }
 
     /* Comparison Parallel Timelines */
     .compare-container {
@@ -1085,6 +1109,12 @@
     .app-header { position: static; }
     .header-inner { justify-content: center; }
     .header-nav .nav-btn { flex: 1 1 125px; justify-content: center; }
+    .timeline-view-header, .timeline-view-header > :last-child { flex-wrap: wrap; min-width: 0; }
+    .timeline-view-header .btn { white-space: normal; }
+    .timeline-meta-title { min-width: 0; overflow-wrap: anywhere; }
+    .vertical-timeline-container::before { left: 10px; }
+    .vert-item.left, .vert-item.right { width: 100%; left: 0; text-align: left; padding: 0 0 0 24px; }
+    .vert-item.left::after, .vert-item.right::after { left: 3px; right: auto; }
   }
 </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
@@ -1400,10 +1430,10 @@
        DETAIL MODAL
        ========================================================================== -->
   <div class="modal-backdrop" id="eventDetailModal">
-    <div class="modal-dialog">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="mEventTitle">
       <div class="modal-header">
         <h3 id="mEventTitle">Событие</h3>
-        <button class="modal-close-btn" onclick="App.closeModal()">✕</button>
+        <button class="modal-close-btn" type="button" aria-label="Закрыть" onclick="App.closeModal()">✕</button>
       </div>
       <div style="margin-bottom:12px;">
         <span class="tl-card-epoch" id="mEventBadge">Эпоха</span>
@@ -1418,7 +1448,7 @@
       </div>
 
       <div style="display:flex; justify-content:flex-end;">
-        <button class="btn btn-outline btn-sm" onclick="App.closeModal()">Закрыть</button>
+        <button class="btn btn-outline btn-sm" data-i18n="btn_close" onclick="App.closeModal()">Закрыть</button>
       </div>
     </div>
   </div>
@@ -1482,6 +1512,9 @@
       ru: {
         nav_home: "Главная",
         nav_timeline: "Лента времени",
+        tl_vertical: "Вертикальный вид",
+        tl_horizontal: "Горизонтальный вид",
+        btn_close: "Закрыть",
         nav_compare: "Сравнение",
         nav_figures: "Личности",
         nav_trainer: "Тренировка",
@@ -1498,6 +1531,9 @@
       kz: {
         nav_home: "Басты бет",
         nav_timeline: "Уақыт таспасы",
+        tl_vertical: "Тік көрініс",
+        tl_horizontal: "Көлденең көрініс",
+        btn_close: "Жабу",
         nav_compare: "Салыстыру",
         nav_figures: "Тұлғалар",
         nav_trainer: "Жаттығу",
@@ -1514,6 +1550,9 @@
       en: {
         nav_home: "Home",
         nav_timeline: "Timeline",
+        tl_vertical: "Vertical view",
+        tl_horizontal: "Horizontal view",
+        btn_close: "Close",
         nav_compare: "Comparison",
         nav_figures: "Figures",
         nav_trainer: "Practice",
@@ -1669,6 +1708,8 @@
       currentView: 'home',
       activeTimelineId: 'kz_history',
       activeTimeline: null,
+      activeEventId: null,
+      eventModalTrigger: null,
       zoomLevel: 1.0,
       isVerticalView: false,
       trainerScore: 0,
@@ -1679,6 +1720,9 @@
 
       init() {
         this.loadState();
+        const siteLang = window.UL_I18N?.lang;
+        if (new URLSearchParams(location.search).has('lang') && siteLang) this.currentLang = siteLang === 'kk' ? 'kz' : 'ru';
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === this.currentLang));
         this.renderCatalog();
         this.renderFigures();
         this.renderCustomEventsList();
@@ -1737,6 +1781,9 @@
 
       applyLanguage() {
         const dict = I18N[this.currentLang];
+        document.documentElement.lang = this.currentLang === 'kz' ? 'kk' : this.currentLang;
+        document.getElementById('viewModeLabel').textContent = dict[this.isVerticalView ? 'tl_horizontal' : 'tl_vertical'];
+        document.querySelector('#eventDetailModal .modal-close-btn').setAttribute('aria-label', dict.btn_close);
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const key = el.getAttribute('data-i18n');
           if (dict[key]) el.textContent = dict[key];
@@ -1774,6 +1821,7 @@
         TIMELINE_SETS.forEach(set => {
           const card = document.createElement('div');
           card.className = 'tl-set-card';
+          card.dataset.timelineId = set.id;
           card.onclick = () => App.openTimelineSet(set.id);
           card.innerHTML = `
             <div>
@@ -1795,16 +1843,19 @@
       },
 
       openTimelineSet(setId) {
-        this.activeTimelineId = setId;
         const set = TIMELINE_SETS.find(s => s.id === setId);
         if (!set) return;
+        const changed = this.activeTimelineId !== setId;
+        if (changed) this.activeEventId = null;
+        this.activeTimelineId = setId;
         this.activeTimeline = set;
 
         document.getElementById('activeTlTitle').textContent = set.title;
         document.getElementById('activeTlDesc').textContent = set.desc;
 
-        this.renderTimelineNodes();
+        this.filterActiveTimeline();
         this.showView('timeline');
+        if (changed) document.getElementById('horizontalTimelineWrapper').scrollLeft = 0;
       },
 
       toggleTimelineViewMode() {
@@ -1817,15 +1868,16 @@
         if (this.isVerticalView) {
           horiz.style.display = 'none';
           vert.style.display = 'block';
-          lbl.textContent = 'Горизонтальный вид';
+          lbl.textContent = I18N[this.currentLang].tl_horizontal;
           icon.textContent = '↔️';
           this.renderVerticalTimeline();
         } else {
           horiz.style.display = 'block';
           vert.style.display = 'none';
-          lbl.textContent = 'Вертикальный вид';
+          lbl.textContent = I18N[this.currentLang].tl_vertical;
           icon.textContent = '↕️';
           this.renderTimelineNodes();
+          this.restoreTimelineAnchor();
         }
       },
 
@@ -1866,10 +1918,14 @@
           const posX = 80 + ratio * (totalWidth - 160);
           const isAbove = (idx % 2 === 0);
 
-          const node = document.createElement('div');
+          const node = document.createElement('button');
+          node.type = 'button';
           node.className = 'timeline-event-node ' + (isAbove ? 'pos-above' : 'pos-below');
+          node.classList.toggle('is-selected', ev.id === this.activeEventId);
+          node.dataset.eventId = ev.id;
+          node.dataset.year = ev.yearNumeric;
           node.style.left = posX + 'px';
-          node.onclick = () => App.openEventDetail(ev);
+          node.onclick = () => App.openEventDetail(ev, node);
 
           node.innerHTML = `
             ${isAbove ? `
@@ -1913,25 +1969,46 @@
           const side = idx % 2 === 0 ? 'left' : 'right';
           const item = document.createElement('div');
           item.className = 'vert-item ' + side;
-          item.innerHTML = `
-            <div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:16px; cursor:pointer;" onclick="App.openEventDetail(${JSON.stringify(ev).replace(/"/g, '&quot;')})">
-              <span style="font-size:12px; font-weight:800; color:var(--text-gold);">${ev.dateStr}</span>
-              <h4 style="color:#fff; font-size:16px; margin:4px 0;">${ev.title}</h4>
-              <p style="color:var(--text-muted); font-size:13px;">${ev.desc}</p>
-            </div>
-          `;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'vert-event-card';
+          card.dataset.eventId = ev.id;
+          card.dataset.year = ev.yearNumeric;
+          card.onclick = () => App.openEventDetail(ev, card);
+          for (const [className, text] of [['vert-event-date', ev.dateStr], ['vert-event-title', ev.title], ['vert-event-description', ev.desc]]) {
+            const label = document.createElement('span');
+            label.className = className;
+            label.textContent = text;
+            card.appendChild(label);
+          }
+          item.appendChild(card);
           container.appendChild(item);
         });
       },
 
+      restoreTimelineAnchor() {
+        if (this.isVerticalView || !this.activeEventId) return;
+        const wrapper = document.getElementById('horizontalTimelineWrapper');
+        const node = [...wrapper.querySelectorAll('[data-event-id]')].find(item => item.dataset.eventId === this.activeEventId);
+        if (!node || !wrapper.clientWidth) return;
+        const bounds = node.getBoundingClientRect();
+        wrapper.scrollLeft += bounds.left + bounds.width / 2 - wrapper.getBoundingClientRect().left - wrapper.clientWidth / 2;
+      },
+
       zoomTimeline(factor) {
         this.zoomLevel = Math.max(0.6, Math.min(3.0, this.zoomLevel * factor));
-        this.renderTimelineNodes();
+        if (!this.isVerticalView) {
+          this.renderTimelineNodes();
+          this.restoreTimelineAnchor();
+        }
       },
 
       resetZoomTimeline() {
         this.zoomLevel = 1.0;
-        this.renderTimelineNodes();
+        if (!this.isVerticalView) {
+          this.renderTimelineNodes();
+          this.restoreTimelineAnchor();
+        }
       },
 
       filterActiveTimeline() {
@@ -1942,7 +2019,9 @@
         }
       },
 
-      openEventDetail(ev) {
+      openEventDetail(ev, trigger = document.activeElement) {
+        if (this.currentView === 'timeline') this.activeEventId = ev.id;
+        this.eventModalTrigger = trigger;
         AudioEngine.playClick();
         document.getElementById('mEventTitle').textContent = ev.title;
         document.getElementById('mEventDate').textContent = ev.dateStr;
@@ -1952,11 +2031,15 @@
         document.getElementById('mEventEffects').textContent = ev.effects || '—';
         document.getElementById('mEventFigures').textContent = ev.figures || '—';
 
-        document.getElementById('eventDetailModal').classList.add('open');
+        const modal = document.getElementById('eventDetailModal');
+        modal.classList.add('open');
+        modal.querySelector('.modal-close-btn').focus();
       },
 
       closeModal() {
         document.getElementById('eventDetailModal').classList.remove('open');
+        this.eventModalTrigger?.focus({preventScroll: true});
+        this.eventModalTrigger = null;
       },
 
       // --- Comparison Mode Rendering ---
@@ -2248,9 +2331,24 @@
     // Initialize application on DOM ready
     window.addEventListener('DOMContentLoaded', () => {
       App.init();
+      document.addEventListener('keydown', event => {
+        const modal = document.getElementById('eventDetailModal');
+        if (!modal.classList.contains('open')) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          App.closeModal();
+        } else if (event.key === 'Tab') {
+          const controls = [...modal.querySelectorAll('button')];
+          const end = event.shiftKey ? controls[0] : controls.at(-1);
+          if (document.activeElement === end) {
+            event.preventDefault();
+            (event.shiftKey ? controls.at(-1) : controls[0]).focus();
+          }
+        }
+      });
     });
   </script>
-<script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=23" defer></script>
+<script src="/assets/js/i18n.js?v=60"></script>
+<script src="/assets/js/brand.js?v=26" defer></script>
 </body>
 </html>

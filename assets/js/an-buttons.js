@@ -1,7 +1,7 @@
-/* Every button gets the Animata button that matches what it does (see an-buttons.css).
+/* Mapped actions use the shared calm workspace button family (see an-buttons.css).
    Site pages are mapped by their own classes and ids; the tools by class names and words in the label.
    Buttons drawn later (results, dialogs, new rows) are mapped as they appear.
-   The effects (AI particles, ripple dot, icon ripple) follow Animata (animata.design, MIT License, (c) Animata). */
+   Mapping vocabulary retains the Animata source attribution (animata.design, MIT License, (c) Animata). */
 (function () {
   'use strict';
   if (window.ULAnButtons) return;
@@ -10,7 +10,7 @@
 
   // Not buttons in the design sense: page chrome, tabs, switches, menu rows, map controls, small marks.
   var SKIP = [
-    '.hdr-icon', '.lang-switch', '.lang-btn', '.tabbar *', '.scroll-to-top', '#scrollToTopBtn', '[role=tab]', '[role=menuitem]',
+    '.hdr-icon', '#fsExit', '.floating-exit-zen-btn', '.lang-switch', '.lang-btn', '.tabbar *', '.scroll-to-top', '#scrollToTopBtn', '[role=tab]', '[role=menuitem]',
     '[role=switch]', '[role=option]', '.ui-switch', '.ui-row', '.profile-close', '.catalog-chip', '.fav-filter', 'summary',
     '.my-card', '.td-act', '.sb-x', '.entry-del', '[class*=leaflet]', '.app-guide-close', '.catalog-search-clear', '[data-open]',
     '.view-tabs *', '.lesson-tabs *', '.nav-link', '.navbar *', '.breadcrumb *', '.footer-legal-menu *', '.luxury-social-squircle',
@@ -22,6 +22,7 @@
   var FIRST = [
     ['ai', '.ui-ai-ready,[data-ai],.ai-go,.ai-revise button'],
     ['blue', '.hero-search button,.td-search button,.catalog-search-btn,[data-an=blue]'],
+    ['duo', '#runCodeBtn,#btnRunEditor,#btnMainAction'],
     ['duo', '.pl-go,#plStart,#timer,#quizMode,#flashMode,#sprintMode,#pairMode,[data-an=duo]'],
     ['ripple', '.pl-opt,[data-an=ripple]'],
     ['follow', '.fav-btn,[data-an=follow]']
@@ -47,7 +48,7 @@
     ['ai', /^(ии|ai)(\s|-|$)|(\s)(ии|ai)$|жасанды интеллект/i, null],
     ['blue', /^(найти|поиск|іздеу|search)/i, /(^|[\s_-])search/],
     ['slide', /^(в главное меню|главная страница|на главную|к списку|назад|меню$|в каталог|каталог|каталогқа|catalog|back|артқа|мәзір|басты бет)/i, null],
-    ['duo', /^(старт|начать|бастау|играть|сыграть|ойна|start|play|запуск|запустить|быстрый старт|новая игра|жаңа ойын)|^(вращать|крутить|айналдыру)!?$/i, null],
+    ['duo', /^(старт|начать|бастау|іске қосу|орындау|играть|сыграть|ойна|start|play|запуск|запустить|быстрый старт|новая игра|жаңа ойын)|^(вращать|крутить|айналдыру)!?$/i, null],
     ['shine', /^pro$|премиум|premium/i, /premium/],
     ['work', /заказ|тапсырыс|связаться|байланысу|order now|contact us/i, null],
     ['status', /провер|тексер|сохран|сақта|отправ|жібер|рассчит|есепте|вычисл|создать|құру|сгенерир|сформир|генерац|построить|салу|применить|подтверд|раста|check|submit|save|generate|create|calculate|build|apply|confirm/i, /(^|[\s_-])(submit|check|save|generate|calc|calculate|create|build|confirm)([\s_-]|$)/],
@@ -77,7 +78,8 @@
       var w = WORDS[j];
       if ((w[1] && w[1].test(text)) || (w[2] && w[2].test(cls))) return w[0];
     }
-    if (/btn-primary|primary|cta/i.test(cls) && el.matches('a')) return 'start';
+    if (el.matches('a') && /btn-primary|primary|cta/i.test(cls)) return 'start';
+    if (el.matches('button,input[type=submit]') && /(^|[\s_-])(primary|btn-run)([\s_-]|$)/i.test(cls)) return 'status';
     return 'white';
   }
   // A row of 3+ buttons where one is marked as chosen is a tab bar or a mode switch.
@@ -123,7 +125,6 @@
     el.classList.add('an', 'an-' + k);
     if (k === 'white' && (/удал|өшір|delete|remove/i.test(l.text) || el.matches('[data-ui=delete],.sb-danger,.my-del,.qz-del,.btn-danger'))) el.classList.add('an-danger');
     if (k === 'white' && el.matches('.sb-a,.sg-btn,.small,.btn-sm')) el.classList.add('an-sm');
-    if (k === 'ai') aiSky(el);
   }
   // Labels drawn as buttons inside a card link: they get the same look, and the card's hover drives it.
   var LOOKS = [['start', '.td-go']];
@@ -139,84 +140,6 @@
     if (candidate(root)) apply(root);
     var list = root.querySelectorAll('button,input[type=submit],input[type=button],a[class],[role=button]');
     for (var i = 0; i < list.length; i++) apply(list[i]);
-  }
-
-  // ---- AI Button: four-pointed stars drawn toward the centre while the pointer is over it ----
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var COLORS = ['#7c3aed', '#bae6fd', '#a78bfa', '#93c5fd', '#0284c7', '#fafafa', '#38bdf8'];
-  function aiSky(b) {
-    if (reduce || b.querySelector('.an-ai-sky') || b.matches('input')) return;
-    var c = document.createElement('canvas'), ctx = c.getContext && c.getContext('2d'), raf = 0, parts = [], last = 0;
-    if (!ctx) return;
-    c.className = 'an-ai-sky'; c.setAttribute('aria-hidden', 'true');
-    b.appendChild(c);
-    function star(x, y, r, a) {
-      ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.beginPath();
-      for (var i = 0; i < 8; i++) { var rr = i % 2 ? r * 0.38 : r, t = i * Math.PI / 4; ctx.lineTo(Math.cos(t) * rr, Math.sin(t) * rr); }
-      ctx.closePath(); ctx.fill(); ctx.restore();
-    }
-    function frame(ts) {
-      var w = c.width, h = c.height, cx = w / 2, cy = h / 2;
-      if (ts - last > 500 || !last) {          // 5 new stars every half second, from a band around the button
-        last = ts;
-        for (var i = 0; i < 5 && parts.length < 20; i++) {
-          var ang = Math.random() * Math.PI * 2;
-          parts.push({ x: cx + Math.cos(ang) * w * 0.48, y: cy + Math.sin(ang) * h * 0.46, r: (1 + Math.random() * 3) * devicePixelRatio,
-            a: Math.random() * 6.3, s: (Math.random() * 0.5 + 0.2) * devicePixelRatio, col: COLORS[(Math.random() * COLORS.length) | 0] });
-        }
-      }
-      ctx.clearRect(0, 0, w, h);
-      parts = parts.filter(function (p) {
-        var dx = cx - p.x, dy = cy - p.y, d = Math.sqrt(dx * dx + dy * dy);
-        if (d < 5 * devicePixelRatio) return false;   // the centre swallows them
-        p.x += dx / d * p.s; p.y += dy / d * p.s; p.a += 0.17;
-        ctx.globalAlpha = 0.8; ctx.fillStyle = p.col; star(p.x, p.y, p.r, p.a);
-        return true;
-      });
-      raf = requestAnimationFrame(frame);
-    }
-    b.addEventListener('mouseenter', function () {
-      if (b.disabled) return;
-      c.width = c.offsetWidth * devicePixelRatio; c.height = c.offsetHeight * devicePixelRatio;
-      parts = []; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
-    });
-    b.addEventListener('mouseleave', function () { cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, c.width, c.height); });
-  }
-
-  // ---- Ripple Button: one dark circle appears under the pointer, follows it, shrinks on leave ----
-  function dotOf(b) {
-    var d = b.querySelector(':scope > .an-ripple-dot');
-    if (!d) { d = document.createElement('span'); d.className = 'an-ripple-dot'; d.setAttribute('aria-hidden', 'true'); b.appendChild(d); }
-    return d;
-  }
-  function placeDot(b, d, e) {
-    var r = b.getBoundingClientRect(), size = Math.max(r.width, r.height) * 2;
-    d.style.width = d.style.height = size + 'px';
-    d.style.left = (e.clientX - r.left - size / 2) + 'px';
-    d.style.top = (e.clientY - r.top - size / 2) + 'px';
-  }
-  if (!reduce) {
-    document.addEventListener('mouseover', function (e) {
-      var b = e.target.closest && e.target.closest('.an-ripple');
-      if (!b || b.disabled || (e.relatedTarget && b.contains(e.relatedTarget))) return;
-      var d = dotOf(b); placeDot(b, d, e); d.classList.remove('out'); d.classList.add('in');
-    });
-    document.addEventListener('mousemove', function (e) {
-      var b = e.target.closest && e.target.closest('.an-ripple');
-      if (b && !b.disabled) { var d = b.querySelector(':scope > .an-ripple-dot'); if (d) placeDot(b, d, e); }
-    });
-    document.addEventListener('mouseout', function (e) {
-      var b = e.target.closest && e.target.closest('.an-ripple');
-      if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return;
-      var d = b.querySelector(':scope > .an-ripple-dot');
-      if (d) { placeDot(b, d, e); d.classList.remove('in'); d.classList.add('out'); }
-    });
-    // a pressed answer gets its result colour, so the dark circle goes away at once
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest && e.target.closest('.an-ripple');
-      var d = b && b.querySelector(':scope > .an-ripple-dot');
-      if (d) setTimeout(function () { if (b.disabled) d.classList.remove('in', 'out'); }, 0);
-    });
   }
 
   // ---- Icon Ripple: the listening microphone / sound sensor gets a pinging ring ----

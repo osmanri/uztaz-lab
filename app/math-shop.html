@@ -524,6 +524,12 @@
       border-color: var(--brand-purple);
     }
 
+    #checkoutPaid{display:block;width:100%;min-height:44px;padding:.5rem;border:1px solid var(--border-color);border-radius:8px;font:inherit}
+    #checkoutPaid[aria-invalid="true"]{border-color:#b91c1c}
+    .checkout-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.65rem}
+    .checkout-actions button{min-height:44px}
+    #checkoutStatus{padding:.5rem;color:#991b1b;background:#fef2f2}
+    #checkoutStatus[data-kind=paid]{color:#065f46;background:#ecfdf5}
     /* БЛОК КОРЗИНЫ ПОКУПОК */
     .cart-checkout-card {
       background: #FFFFFF;
@@ -896,10 +902,15 @@
         <div id="cartItemsList" style="font-size:0.9rem; color:var(--text-muted); min-height: 50px;">
           Корзина пуста
         </div>
-        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
-          <button class="btn-secondary" id="btnClearCart" style="flex: 1;" data-i18n="btn_clear_cart">Очистить</button>
-          <button class="btn-action-main" id="btnCheckout" style="flex: 1.5;" data-i18n="btn_pay">Оплатить</button>
-        </div>
+        <form id="checkoutForm" novalidate>
+          <label for="checkoutPaid" data-i18n="checkout_label">Сколько денег вы даёте (₸)?</label>
+          <input type="number" id="checkoutPaid" min="0" step="0.01" required aria-describedby="checkoutStatus">
+          <div class="checkout-actions">
+            <button class="btn-secondary" id="btnClearCart" type="button" style="flex: 1;" data-i18n="btn_clear_cart">Очистить</button>
+            <button class="btn-action-main" id="btnCheckout" type="submit" style="flex: 1.5;" data-i18n="btn_pay">Оплатить</button>
+          </div>
+          <p id="checkoutStatus" role="status" hidden data-noi18n></p>
+        </form>
       </div>
 
       <!-- ПОДСКАЗКА -->
@@ -1198,6 +1209,27 @@
       let currentCashierTask = null;
       let currentQuest = null;
       let scoreCount = 0;
+      let checkoutNotice = null;
+      const amountInput=document.getElementById('checkoutPaid'), checkoutStatus=document.getElementById('checkoutStatus');
+      const checkoutWords={
+        ru:{checkout_label:'Сколько денег вы даёте (₸)?',cart_add:'В корзину',checkout_missing:'Введите сумму оплаты.',checkout_invalid:'Введите неотрицательную сумму, не более двух знаков после запятой.',checkout_empty:'Добавьте товары.',checkout_short:'Не хватает {short}. Корзина не изменена.',checkout_paid:'Чек: сумма {due}. Внесено {paid}. Сдача: {change}.'},
+        kz:{checkout_label:'Қанша ақша бересіз (₸)?',cart_add:'Себетке',checkout_missing:'Төлем сомасын енгізіңіз.',checkout_invalid:'Теріс емес соманы енгізіңіз, үтірден кейін екі таңбаға дейін.',checkout_empty:'Себетке тауар қосыңыз.',checkout_short:'{short} жетіспейді. Себет өзгерген жоқ.',checkout_paid:'Чек: сомасы {due}. Төленді {paid}. Қайтарым: {change}.'},
+        en:{checkout_label:'How much are you paying (₸)?',cart_add:'Add to cart',checkout_missing:'Enter the amount paid.',checkout_invalid:'Enter a nonnegative amount with up to two decimals.',checkout_empty:'Add items first.',checkout_short:'You need {short} more.',checkout_paid:'Receipt: total {due}. Paid {paid}. Change: {change}.'}};
+      for (const l of Object.keys(checkoutWords)) Object.assign(I18N[l],checkoutWords[l]);
+      function renderCheckoutNotice(){
+        checkoutStatus.hidden=!checkoutNotice;
+        if(!checkoutNotice){checkoutStatus.textContent='';delete checkoutStatus.dataset.kind;return}
+        checkoutStatus.dataset.kind=checkoutNotice.kind;
+        const format=c=>(c%100===0?String(c/100):(c/100).toFixed(2))+' ₸';
+        checkoutStatus.textContent=I18N[currentLang]['checkout_'+checkoutNotice.kind].replace(/\{(due|paid|change|short)\}/g,(_,key)=>format(checkoutNotice[key]));
+      }
+      function clearCheckoutNotice(){checkoutNotice=null;amountInput.removeAttribute('aria-invalid');renderCheckoutNotice()}
+      function parsePaymentCents(value){
+        if(!/^\d+(?:\.\d{1,2})?$/.test(value))return null;
+        const [whole,fraction='']=value.split('.');
+        const cents=Number(whole)*100+Number(fraction.padEnd(2,'0'));
+        return Number.isSafeInteger(cents)?cents:null;
+      }
 
       // Звуковой синтезатор
       const SoundFX = {
@@ -1267,7 +1299,7 @@
             <div class="product-title">${getName(item)}</div>
             <div class="product-price-badge">${item.price} ₸</div>
             <button class="btn-add-cart" id="btnAdd_${item.id}">
-              <i class="fa fa-cart-plus"></i> + ${I18N[currentLang].tab_shop === 'Себет' ? 'Себетке' : 'В корзину'}
+              <i class="fa fa-cart-plus"></i> + ${I18N[currentLang].cart_add}
             </button>
           `;
 
@@ -1288,6 +1320,7 @@
           cart.push({ ...item, qty: 1 });
         }
         SoundFX.coin();
+        clearCheckoutNotice();
         updateCartView();
       }
 
@@ -1327,26 +1360,20 @@
         if (cart[idx].qty <= 0) {
           cart.splice(idx, 1);
         }
+        if(!cart.length)amountInput.value='';clearCheckoutNotice();
         updateCartView();
       };
 
-      document.getElementById('btnClearCart').addEventListener('click', () => {
-        cart = [];
-        updateCartView();
-      });
-
-      document.getElementById('btnCheckout').addEventListener('click', () => {
-        if (cart.length === 0) {
-          alert('Сначала добавьте товары в корзину!');
-          return;
-        }
-        const total = MathShopEngine.calculateCartTotal(cart);
-        const bill = Math.ceil(total / 500) * 500 || 500;
-        const change = bill - total;
-
-        alert('Чек оплачен! Сумма: ' + total + ' ₸. Внесено: ' + bill + ' ₸. Ваша сдача: ' + change + ' ₸. Спасибо за покупку!');
-        cart = [];
-        updateCartView();
+      document.getElementById('btnClearCart').addEventListener('click',()=>{cart=[];amountInput.value='';clearCheckoutNotice();updateCartView()});
+      amountInput.addEventListener('input',clearCheckoutNotice);
+      document.getElementById('checkoutForm').addEventListener('submit',event=>{
+        event.preventDefault();
+        if(!cart.length){checkoutNotice={kind:'empty'};renderCheckoutNotice();return}
+        const val=amountInput.value.trim(),paid=parsePaymentCents(val),due=Math.round(MathShopEngine.calculateCartTotal(cart)*100);
+        if(paid===null||!Number.isSafeInteger(due))checkoutNotice={kind:!val&&!amountInput.validity.badInput?'missing':'invalid'};
+        else if(paid<due)checkoutNotice={kind:'short',short:due-paid};
+        else {checkoutNotice={kind:'paid',due,paid,change:paid-due};amountInput.value='';amountInput.removeAttribute('aria-invalid');cart=[];updateCartView();renderCheckoutNotice();return}
+        amountInput.setAttribute('aria-invalid','true');renderCheckoutNotice();amountInput.focus();
       });
 
       // РЕЖИМ 2: КАССИР
@@ -1636,6 +1663,7 @@
       // Переключение языков
       function applyLanguage(lang) {
         currentLang = lang;
+        document.documentElement.lang=lang==='kz'?'kk':lang;
         document.querySelectorAll('.lang-btn').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-lang') === lang);
         });
@@ -1649,11 +1677,13 @@
 
         renderCatalog();
         updateCartView();
+        renderCheckoutNotice();
       }
 
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           applyLanguage(btn.getAttribute('data-lang'));
+          try{if(currentLang!=='en')localStorage.setItem('ul_lang',document.documentElement.lang)}catch{}
         });
       });
 
@@ -1676,12 +1706,13 @@
       });
 
       // Старт
-      renderCatalog();
-      updateCartView();
+      let initialLocale='ru';
+      try{if((new URLSearchParams(location.search).get('lang')||localStorage.getItem('ul_lang'))==='kk')initialLocale='kz'}catch{}
+      applyLanguage(initialLocale);
 
     })();
   </script>
-<script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=23" defer></script>
+<script src="/assets/js/i18n.js?v=60"></script>
+<script src="/assets/js/brand.js?v=26" defer></script>
 </body>
 </html>
