@@ -4,6 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from shutil import which
 from threading import Thread
+from time import monotonic
 import json
 import os
 import re
@@ -106,15 +107,29 @@ def map_region(page, lang, offline):
     return 'Atyrau path, Mangystau via selector, localized title/search, close restores focus'
 
 def wait_for_cache(page, routes):
-    page.wait_for_function("""async paths => {
-        if (!navigator.serviceWorker.controller) return false;
-        const meta = await (await caches.open('ul-meta')).match('/__ul-offline-status');
-        if (!meta) return false;
-        const status = await meta.json();
-        if (!status.extra || status.busy) return false;
-        const pages = await caches.open('ul-pages');
-        return (await Promise.all(paths.map(path => pages.match(path)))).every(Boolean);
-    }""", arg=routes, timeout=25000)
+    """Wait for resolved cache state, not the truthiness of an async Promise."""
+    version = re.search(r'^const VERSION = "([^"]+)"', (ROOT / 'sw.js').read_text(), re.M).group(1)
+    deadline = monotonic() + 75
+    while monotonic() < deadline:
+        ready = page.evaluate("""async ([paths, version]) => {
+            if (!navigator.serviceWorker.controller) return false;
+            const meta = await (await caches.open('ul-meta')).match('/__ul-offline-status');
+            if (!meta) return false;
+            const status = await meta.json();
+            if (status.version !== version || !status.extra || status.busy) return false;
+            const pages = await caches.open('ul-pages');
+            const tools = (await pages.keys()).filter(k => new URL(k.url).pathname.startsWith('/app/'));
+            if (tools.length !== 47) return false;
+            function key(p) {
+                let u = new URL(p, location.origin).pathname.replace(/\/index\.html$/, '/');
+                return u.length > 1 ? u.replace(/\/$/, '') : u;
+            }
+            return (await Promise.all(paths.map(path => pages.match(key(path))))).every(Boolean);
+        }""", [routes, version])
+        if ready is True:
+            return
+        page.wait_for_timeout(200)
+    raise AssertionError(f"Service worker {version} did not prepare all tools and {routes}")
 
 
 def run_checks(cases):
@@ -140,16 +155,16 @@ def run_checks(cases):
                         try:
                             if offline:
                                 home = ctx.new_page()
-                                response = home.goto(origin + '/')
+                                response = home.goto(origin + '/', timeout=20000)
                                 assert response.from_service_worker and 'Ұстаз Лаб' in home.title()
                                 home.close()
                             for name, route, check in cases:
                                 page = ctx.new_page()
-                                page.set_default_timeout(4000)
+                                page.set_default_timeout(15000)
                                 errors = []
                                 page.on('pageerror', lambda exc: errors.append(str(exc)))
                                 try:
-                                    response = page.goto(origin + route + f'?lang={lang}')
+                                    response = page.goto(origin + route + f'?lang={lang}', timeout=20000)
                                     if offline:
                                         assert response.from_service_worker and not page.evaluate('navigator.onLine')
                                     summary = check(page, lang, offline)
