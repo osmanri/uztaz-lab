@@ -49,7 +49,11 @@ import { grid, tr } from './score-grid.js?v=11';
   function cellClass(g, all) { return g.kach < all.kach - 10 ? 'sc-low' : g.kach > all.kach + 10 ? 'sc-high' : ''; }
 
   function tableHtml(r) {
-    var h = '<div class="ai-tablewrap"><table class="an-table sc-table"><thead><tr><th>' + T('Класс') + '</th><th>' + T('Предмет') + '</th><th>' + T('Писали') + '</th><th>«5»</th><th>«4»</th><th>«3»</th><th>«2»</th><th>' + T('Успеваемость') + '</th><th>' + T('Качество знаний') + '</th><th>' + T('СОУ') + '</th><th>' + T('Средняя оценка') + '</th></tr></thead><tbody>';
+    // Word keeps its full A4 text width, but the eleven columns are not interchangeable.
+    // Keep more space for subject names and written-out statistics than for single-digit marks.
+    var shares = [765, 2005, 1100, 460, 460, 460, 460, 1370, 970, 640, 910];
+    var cols = '<colgroup>' + shares.map(w => '<col data-w="' + w + '">').join('') + '</colgroup>';
+    var h = '<div class="ai-tablewrap"><table class="an-table sc-table" data-docx-compact>' + cols + '<thead><tr><th>' + T('Класс') + '</th><th>' + T('Предмет') + '</th><th>' + T('Писали') + '</th><th>«5»</th><th>«4»</th><th>«3»</th><th>«2»</th><th>' + T('Успеваемость') + '</th><th>' + T('Качество знаний') + '</th><th>' + T('СОУ') + '</th><th>' + T('Средняя оценка') + '</th></tr></thead><tbody>';
     r.list.forEach(function (g) {
       h += '<tr class="' + cellClass(g, r.all) + '"><td>' + esc(g.cls) + '</td><td>' + esc(g.subj) + '</td><td>' + g.n + '</td><td>' + g.g[5] + '</td><td>' + g.g[4] + '</td><td>' + g.g[3] + '</td><td>' + g.g[2] + '</td><td>' + dc(g.usp) + '%</td><td>' + dc(g.kach) + '%</td><td>' + dc(g.sou) + '%</td><td>' + dc(g.avg) + '</td></tr>';
     });
@@ -135,20 +139,20 @@ import { grid, tr } from './score-grid.js?v=11';
   });
 
   function docHtml() {
-    var title = esc(tr('Сводный отчёт по итогам ', 'Жиынтық есеп ') + $('scKind').value + ' ' + $('scPeriod').value);
-    return { title: title, html: '<h3>' + title + '</h3>' + $('scOut').innerHTML + $('scText').innerHTML };
+    var title = [tr('Сводный отчёт по итогам', 'Жиынтық есеп'), $('scKind').value.trim(), $('scPeriod').value.trim()].filter(Boolean).join(' ');
+    return { title: title, html: $('scOut').innerHTML + $('scText').innerHTML };
   }
   $('scWord').addEventListener('click', function () {
     if (!rep) return;
     var d = docHtml();
-    var file = window.ULDocx.download('svodnyj-otchet-' + new Date().toISOString().slice(0, 10), d.html);
+    var file = window.ULDocx.download('svodnyj-otchet-' + new Date().toISOString().slice(0, 10), d.html, d.title);
     if (window.ULToast) window.ULToast(tr('Начато скачивание: ', 'Жүктеу басталды: ') + file);
   });
   $('scPrint').addEventListener('click', function () {
     if (!rep) return;
     var d = docHtml(), w = window.open('', '_blank');
     if (!w) return;
-    w.document.write('<!doctype html><meta charset="utf-8"><title>' + d.title + '</title><style>body{font:13px/1.45 Calibri,Arial,sans-serif;margin:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #666;padding:3px 5px}th{background:#eee}h4{margin:12px 0 3px}.sc-low td{background:#fdecc8}.sc-high td{background:#dcefdc}.sc-total td{font-weight:700}</style>' + d.html);
+    w.document.write('<!doctype html><meta charset="utf-8"><title>' + esc(d.title) + '</title><style>body{font:13px/1.45 Calibri,Arial,sans-serif;margin:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #666;padding:3px 5px}th{background:#eee}h4{margin:12px 0 3px}.sc-low td{background:#fdecc8}.sc-high td{background:#dcefdc}.sc-total td{font-weight:700}</style><h3>' + esc(d.title) + '</h3>' + d.html);
     w.document.close(); w.focus(); setTimeout(function () { w.print(); }, 250);
   });
 })();

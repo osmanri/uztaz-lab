@@ -45,10 +45,13 @@
     node.childNodes.forEach(function (n) {
       if (n.nodeType === 3) {
         var t = n.nodeValue.replace(/\s+/g, ' ');
-        if (t) out += '<w:r>' + (fmt.b || fmt.i ? '<w:rPr>' + (fmt.b ? '<w:b/>' : '') + (fmt.i ? '<w:i/>' : '') + '</w:rPr>' : '') + '<w:t xml:space="preserve">' + x(t) + '</w:t></w:r>';
+        if (t) {
+          var props = (fmt.b ? '<w:b/>' : '') + (fmt.i ? '<w:i/>' : '') + (fmt.size ? '<w:sz w:val="' + fmt.size + '"/>' : '');
+          out += '<w:r>' + (props ? '<w:rPr>' + props + '</w:rPr>' : '') + '<w:t xml:space="preserve">' + x(t) + '</w:t></w:r>';
+        }
       } else if (n.nodeType === 1 && !skip(n)) {
         if (n.tagName === 'BR') out += '<w:r><w:br/></w:r>';
-        else out += runs(n, { b: fmt.b || /^(B|STRONG|TH)$/.test(n.tagName), i: fmt.i || /^(I|EM)$/.test(n.tagName) });
+        else out += runs(n, { b: fmt.b || /^(B|STRONG|TH)$/.test(n.tagName), i: fmt.i || /^(I|EM)$/.test(n.tagName), size: fmt.size });
       }
     });
     return out;
@@ -61,6 +64,8 @@
   // Header rows (thead, or leading rows of th) repeat on every page; a row is never split between pages;
   // colspan becomes a merged cell.
   function table(t) {
+    var compact = t.hasAttribute('data-docx-compact');
+    var margin = compact ? 35 : 80;
     var rows = Array.prototype.filter.call(t.querySelectorAll('tr'), function (r) { return r.closest('table') === t; });
     var span = function (c) { return Math.max(1, Math.min(20, +c.getAttribute('colspan') || 1)); };
     var cols = rows.reduce(function (m, r) { return Math.max(m, Array.prototype.reduce.call(r.cells, function (s, c) { return s + span(c); }, 0)); }, 1);
@@ -70,7 +75,7 @@
     var widths = shares.map(function (v) { return Math.round(TOTAL * v / sum); });
     var out = '<w:tbl><w:tblPr><w:tblW w:w="' + TOTAL + '" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders>' +
       ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(function (b) { return '<w:' + b + ' w:val="single" w:sz="4" w:color="666666"/>'; }).join('') +
-      '</w:tblBorders><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' +
+      '</w:tblBorders><w:tblCellMar><w:left w:w="' + margin + '" w:type="dxa"/><w:right w:w="' + margin + '" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' +
       widths.map(function (w) { return '<w:gridCol w:w="' + w + '"/>'; }).join('') + '</w:tblGrid>';
     var heading = true;
     rows.forEach(function (r) {
@@ -82,8 +87,15 @@
         if (at >= cols) return;
         var n = Math.min(span(c), cols - at), w = widths.slice(at, at + n).reduce(function (s, v) { return s + v; }, 0), head = c.tagName === 'TH';
         at += n;
-        var body = head && !hasBlock(c) ? '' : blocks(c);   // a plain header cell is one bold paragraph
-        if (!/<w:p[ >]/.test(body)) body = '<w:p>' + runs(c, { b: head }) + '</w:p>';
+        var nested = hasBlock(c);
+        var body;
+        if (compact && !nested) {
+          body = '<w:p><w:pPr><w:spacing w:before="60" w:after="60" w:line="240" w:lineRule="auto"/></w:pPr>' +
+            runs(c, { b: head, size: 21 }) + '</w:p>';
+        } else {
+          body = head && !nested ? '' : blocks(c);   // a plain header cell is one bold paragraph
+          if (!/<w:p[ >]/.test(body)) body = '<w:p>' + runs(c, { b: head }) + '</w:p>';
+        }
         out += '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + (n > 1 ? '<w:gridSpan w:val="' + n + '"/>' : '') + (head ? '<w:shd w:val="clear" w:color="auto" w:fill="E9EFE6"/>' : '') + '</w:tcPr>' + body + '</w:tc>';
       });
       for (; at < cols; at++) out += '<w:tc><w:tcPr><w:tcW w:w="' + widths[at] + '" w:type="dxa"/></w:tcPr><w:p/></w:tc>';

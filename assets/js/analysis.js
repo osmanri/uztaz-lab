@@ -9,6 +9,10 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
   var stats = null;
   const reportLang = (ru, kk) => $('anLang').value === 'kk' ? kk : ru;
   const kindLabel = () => $('anKind').value === 'СОР' ? reportLang('СОР','БЖБ') : reportLang('СОЧ','ТЖБ');
+  const heading = () => [
+    [reportLang('Анализ','Талдау'), kindLabel()].join(' '),
+    ...['anPeriod','anSubj','anGrade'].map(id => $(id).value.trim())
+  ].filter(Boolean).join(' · ');
   let texts = {};
   const readyCopy = {
     anCountLabel: tr('Проверено работ', 'Тексерілген жұмыс'),
@@ -28,7 +32,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
   }
   function renderReport(s) {
     const grade=$('anGrade').value.trim();
-    $('anPrintHeading').textContent=[reportLang('Анализ','Талдау'),kindLabel(),$('anPeriod').value.trim(),$('anSubj').value.trim(),grade].filter(Boolean).join(' · ');
+    $('anPrintHeading').textContent=heading();
     $('anReadyTitle').textContent=tr('Готовый отчёт','Дайын есеп')+(grade?' · '+grade:'');
     $('anCountVal').textContent=s.n;$('anSuccessVal').textContent=dc(s.usp)+'%';$('anQualityVal').textContent=dc(s.kach)+'%';
     $('anNums').innerHTML = table(s) + bars(s);
@@ -100,7 +104,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
   }
   // Draft written here from the numbers, without AI: the teacher gets a text even with no free AI requests left.
   function localDraft(s) {
-    const who = [kindLabel(), $('anPeriod').value, $('anSubj').value.trim(), $('anGrade').value.trim()].filter(Boolean).join(', ');
+    const who = [kindLabel(), ...['anPeriod','anSubj','anGrade'].map(id => $(id).value.trim())].filter(Boolean).join(', ');
     const lines = [reportLang('### Анализ результатов', '### Нәтижелерді талдау') + (who ? ': ' + who : ''),
       reportLang('Работу писали ', 'Жұмысты жазғандар: ') + s.n + reportLang(' учащихся', ' оқушы') + (s.absent ? reportLang(', отсутствовали ', ', келмегендер: ') + s.absent : '') + '.',
       '- ' + reportLang('Успеваемость ', 'Үлгерім ') + dc(s.usp) + '%, ' + reportLang('качество знаний ', 'білім сапасы ') + dc(s.kach) + '%, ' + reportLang('СОУ ', 'ОДД ') + dc(s.sou) + '%.',
@@ -231,7 +235,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
     const lang=$('anLang').value,t=performance.now();
     const format=window.ULDocx.toPdf?'pdf':'docx',last=recentDownloads.get(format);
     if(last?.stats===stats && last.lang===lang && t-last.time<1000)return;
-    var title = reportLang('Анализ ', 'Талдау ') + kindLabel() + ' ' + $('anPeriod').value + ', ' + $('anSubj').value + ' ' + $('anGrade').value;
+    var title = heading();
     const report = $('anText').cloneNode(true);
     if (!texts[$('anLang').value]) report.querySelector('.an-note:last-child')?.remove();
     var file = window.ULDocx.download(title, $('anNums').querySelector('table').outerHTML + report.innerHTML, title);
