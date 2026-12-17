@@ -10,7 +10,27 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
   const reportLang = (ru, kk) => $('anLang').value === 'kk' ? kk : ru;
   const kindLabel = () => $('anKind').value === 'СОР' ? reportLang('СОР','БЖБ') : reportLang('СОЧ','ТЖБ');
   let texts = {};
+  const readyCopy = {
+    anCountLabel: tr('Проверено работ', 'Тексерілген жұмыс'),
+    anSuccessLabel: tr('Успеваемость','Үлгерім'), anQualityLabel: tr('Качество знаний','Білім сапасы'),
+    anWord: tr('Скачать в Word','Word жүктеу'), anBackToScores:tr('К таблице баллов','Балдар кестесіне'),
+    anReportLangLabel: tr('Язык отчёта','Есеп тілі'), anLongSummary:tr('Текст анализа','Талдау мәтіні'),
+    anChanged: tr('Данные изменились. Нажмите «Проверить работы», чтобы обновить отчёт.', 'Деректер өзгерді. Есепті жаңарту үшін «Жұмыстарды тексеру» батырмасын басыңыз.')
+  };
+  Object.entries(readyCopy).forEach(([id,txt])=>$(id).textContent=txt);
+  $('anBackToScores').addEventListener('click',event=>{
+    const first=$('anSheet').querySelector('.sg-score');if(!first)return;
+    event.preventDefault();first.focus({preventScroll:true});first.scrollIntoView({block:'center',behavior:'instant'});
+  });
+  function revealReady(){
+    $('anChanged').hidden=true;$('anReadyTitle').focus({preventScroll:true});
+    $('anRes').scrollIntoView({block:'start',behavior:'instant'});
+  }
   function renderReport(s) {
+    const grade=$('anGrade').value.trim();
+    $('anPrintHeading').textContent=[reportLang('Анализ','Талдау'),kindLabel(),$('anPeriod').value.trim(),$('anSubj').value.trim(),grade].filter(Boolean).join(' · ');
+    $('anReadyTitle').textContent=tr('Готовый отчёт','Дайын есеп')+(grade?' · '+grade:'');
+    $('anCountVal').textContent=s.n;$('anSuccessVal').textContent=dc(s.usp)+'%';$('anQualityVal').textContent=dc(s.kach)+'%';
     $('anNums').innerHTML = table(s) + bars(s);
     $('anText').innerHTML = texts[$('anLang').value] || md(localDraft(s));
     $('anFocus').textContent = focusText(s);
@@ -25,6 +45,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
 
 
   const read = grid('an', function () {
+    if(stats){$('anChanged').hidden=false;$('anAnalysisDetails').open=false;}
     stats = null;
     texts = {};
     $('anRes').hidden = true;
@@ -114,7 +135,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
     }, function () {
       s = read();
       if (!s) return false;
-      if (stats && stats.rows === s.rows) { $('anRes').scrollIntoView({ block: 'start' }); return true; }
+      if (stats && stats.rows === s.rows) { revealReady(); return true; }
       stats = { ...s };
       const choices = weakTopics(s.tasks, s.goals);
       $('anGoalPicker').hidden = choices.length < 2;
@@ -122,7 +143,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
       $('anGoalChoice').replaceChildren(...choices.map(item => new Option(taskLine(item), String(item.number))));
       $('anRes').hidden = false;
       renderReport(s);
-      $('anRes').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      revealReady();
       return true;
     });
   });
@@ -204,16 +225,24 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
     }).catch(function () { if (requested === stats && !job.cancelled) err('Нет связи с сервером.'); }).then(function () { job.stop(); });
   });
 
+  const recentDownloads=new Map();
   $('anWord').addEventListener('click', function () {
     if (!stats) return;
+    const lang=$('anLang').value,t=performance.now();
+    const format=window.ULDocx.toPdf?'pdf':'docx',last=recentDownloads.get(format);
+    if(last?.stats===stats && last.lang===lang && t-last.time<1000)return;
     var title = reportLang('Анализ ', 'Талдау ') + kindLabel() + ' ' + $('anPeriod').value + ', ' + $('anSubj').value + ' ' + $('anGrade').value;
     const report = $('anText').cloneNode(true);
     if (!texts[$('anLang').value]) report.querySelector('.an-note:last-child')?.remove();
     var file = window.ULDocx.download(title, $('anNums').querySelector('table').outerHTML + report.innerHTML, title);
+    recentDownloads.set(format,{stats,lang,time:t});
     if (window.ULToast) window.ULToast(tr('Начато скачивание: ', 'Жүктеу басталды: ') + file);
   });
 
 
+  let recloseAnalysis=false;
+  window.addEventListener('beforeprint',()=>{if(stats&&!$('anAnalysisDetails').open){recloseAnalysis=true;$('anAnalysisDetails').open=true;}});
+  window.addEventListener('afterprint',()=>{if(recloseAnalysis)$('anAnalysisDetails').open=false;recloseAnalysis=false;});
   $('anPrint').addEventListener('click', function () { if (stats) window.print(); });
 
   $('anCsv').addEventListener('click', function () {

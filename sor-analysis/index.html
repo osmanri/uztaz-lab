@@ -67,6 +67,34 @@
 .sor-pick small{color:#636363;font-size:13.5px}
 .sor-pick:focus-visible{outline:3px solid #2161bc;outline-offset:2px}
 @media(max-width:560px){.sor-choice{grid-template-columns:1fr}}
+#anReady{border-bottom:1px solid #cbd5e1;padding:0 0 1rem;margin:0 0 1rem;color:#172d50}
+#anReady h3{margin:0 0 .65rem;font:700 clamp(1.15rem,3vw,1.5rem)/1.25 var(--ul-sans,system-ui,sans-serif);overflow-wrap:anywhere}
+.an-ready-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:42rem;margin:0;padding:.75rem .6rem;gap:.4rem;border-radius:12px;background:#f0f5fc}
+.an-ready-metrics div{min-width:0}.an-ready-metrics dt{font-size:.83rem;line-height:1.25;color:#405674;overflow-wrap:anywhere}
+.an-ready-metrics dd{margin:.22rem 0 0;font-size:1.25rem;font-weight:700;line-height:1.2;color:#172d50}
+.an-ready-actions{display:flex;gap:.5rem 1rem;align-items:center;flex-wrap:wrap;margin:.75rem 0 .35rem}
+.an-ready-actions a{display:inline-flex;align-items:center;min-height:44px;color:#184a91;font-weight:650;text-decoration:underline;text-underline-offset:.15em}
+#anReady .an-report-lang{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0;font-size:.87rem}
+#anReady select{width:auto;max-width:100%;min-height:44px;padding:.3rem .5rem}
+#anReady :focus-visible,#anLongSummary:focus-visible{outline:3px solid #1c5a9e;outline-offset:3px}
+#anAnalysisDetails{margin:.9rem 0;border-top:1px solid #d9e2ed;border-bottom:1px solid #d9e2ed}
+#anLongSummary{padding:.75rem .25rem;cursor:pointer;font-weight:650;color:#214e7d}
+.an-long-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+#anChanged{color:#793f16}
+@media(max-width:450px){
+ .an-ready-metrics{grid-template-columns:minmax(0,1fr);gap:.22rem;padding:.6rem .7rem}
+ .an-ready-metrics div{display:flex;align-items:baseline;justify-content:space-between;gap:.65rem}
+ .an-ready-metrics dd{margin:0;font-size:1.04rem}
+}
+.an-print-heading{display:none}
+@media print{
+ #anPrintHeading{display:block!important}body:has(#anRes:not([hidden]))>div[role="status"],#anText .an-note{display:none!important}
+ #anReady,#anRes .qz-actions,#anRes #anGoalPicker,#anRes #anRemedy,#anRes .an-long-controls,#anRes .qz-hint,#anLongSummary{display:none!important}
+ body:has(#anRes:not([hidden])) .board{display:block!important;padding:0!important}
+ body:has(#anRes:not([hidden])) :is(#school,.site-header,.tabbar,.site-footer,#ulOffline,#backToTop),body:has(#anRes:not([hidden])) .board>.container>:not(#anRes){display:none!important}
+ #anRes:not([hidden]){display:block!important;box-shadow:none;padding:0;margin:0}
+ #anAnalysisDetails{border:0}#anAnalysisDetails::details-content{display:contents;content-visibility:visible}
+}
 </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
@@ -133,6 +161,7 @@
   </details>
   <label class="ai-l">Какие задания или цели вызвали трудности <span class="ai-o">для текста анализа</span><textarea id="anHard" rows="3" maxlength="600" placeholder="Например: задание 4 (текстовая задача на движение), цель 7.2.1.3 — половина класса не перевела условие в уравнение"></textarea></label>
   <button type="button" class="btn btn-primary ui-main" id="anGo" data-action="check-results"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v2h8V3M8 12l3 3 5-6"/></svg><span class="ui-lbl">Проверить работы</span></button>
+  <p id="anChanged" class="qz-hint" role="status" data-noi18n hidden></p>
   <p class="qz-err" id="anErr" role="alert" hidden></p>
  </div>
  <aside class="qz-ai">
@@ -142,17 +171,33 @@
  </aside>
 </div>
 <div class="qz-main an-res" id="anRes" hidden>
- <h3>Результаты</h3>
+ <h3 class="an-print-heading" id="anPrintHeading" data-noi18n></h3>
+ <div class="an-ready" id="anReady" data-noi18n>
+  <h3 id="anReadyTitle" tabindex="-1"></h3>
+  <dl class="an-ready-metrics">
+   <div><dt id="anCountLabel"></dt><dd id="anCountVal"></dd></div>
+   <div><dt id="anSuccessLabel"></dt><dd id="anSuccessVal"></dd></div>
+   <div><dt id="anQualityLabel"></dt><dd id="anQualityVal"></dd></div>
+  </dl>
+  <div class="an-ready-actions">
+   <button type="button" class="btn btn-primary" data-an="blue" id="anWord">Скачать в Word</button>
+   <a href="#anSheet" id="anBackToScores"></a>
+  </div>
+  <label class="ai-l an-report-lang"><span id="anReportLangLabel"></span> <select id="anLang"><option value="ru">Русский</option><option value="kk">Қазақша</option></select></label>
+ </div>
  <div id="anNums" data-noi18n></div>
  <p id="anFocus" data-noi18n></p>
  <div id="anGoalPicker" data-noi18n hidden>
   <label class="ai-l"><span id="anGoalLabel"></span><select id="anGoalChoice"></select></label>
  </div>
  <button type="button" class="ai-btn ui-next" id="anRemedy" data-action="to-remedy"><span class="ui-lbl">К работе над ошибками</span></button>
- <div class="qz-actions"><label class="ai-l an-inline">Язык текста<select id="anLang"><option value="ru">Русский</option><option value="kk">Қазақша</option></select></label><label class="ai-l an-inline">Код Pro<input id="anCode" maxlength="60" placeholder="если есть"></label></div>
- <div class="qz-actions"><button type="button" class="ai-btn" id="anAi" data-ai>Написать текст анализа</button><button type="button" class="ai-btn" id="anWord">Скачать в Word</button><button type="button" class="ai-btn" id="anPrint">Печать</button><button type="button" class="ai-btn" id="anCsv" data-kk="Аты-жөнсіз CSV">CSV без имён</button></div>
- <div class="ai-out an-text" id="anText" data-noi18n></div>
- <p class="qz-hint">Текст — черновик. Проверьте выводы и план коррекции перед сдачей.</p>
+ <details id="anAnalysisDetails"><summary data-noi18n id="anLongSummary"></summary>
+  <div class="an-long-controls"><label class="ai-l an-inline">Код Pro<input id="anCode" maxlength="60" placeholder="если есть"></label>
+   <button type="button" class="ai-btn" id="anAi" data-ai>Написать текст анализа</button></div>
+  <div class="ai-out an-text" id="anText" data-noi18n></div>
+  <p class="qz-hint">Текст — черновик. Проверьте выводы и план коррекции перед сдачей.</p>
+ </details>
+ <div class="qz-actions"><button type="button" class="ai-btn" id="anPrint">Печать</button><button type="button" class="ai-btn" id="anCsv" data-kk="Аты-жөнсіз CSV">CSV без имён</button></div>
 </div>
 </div></section>
 <section class="section cork" id="school"><div class="container">
@@ -312,7 +357,7 @@
 <script src="/assets/js/animata.js?v=31" defer></script>
 <script src="/assets/js/pdf.js?v=7" defer></script>
 <script src="/assets/js/docx.js?v=6"></script>
-<script type="module" src="/assets/js/analysis.js?v=46"></script>
+<script type="module" src="/assets/js/analysis.js?v=47"></script>
 <script type="module" src="/assets/js/school-report.js?v=16"></script>
 <script src="/assets/js/shell.js?v=27" defer></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
