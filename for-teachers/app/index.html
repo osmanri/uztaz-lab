@@ -153,6 +153,8 @@
 <style>
 .catalog-group-title { grid-column: 1 / -1; margin: 18px 0 -6px; font-size: 22px; color: #000; }
 .catalog-group-title[hidden] { display: none; }
+#apps-catalog .catalog-chip[data-group] { min-height:44px; }
+#apps-catalog .catalog-chip .chip-count {font-variant-numeric:tabular-nums;}
 .catalog-more-filters { margin: 6px 0 4px; }
 .catalog-more-filters > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; color: #000; }
 .catalog-more-filters[open] > summary { margin-bottom: 10px; }
@@ -357,18 +359,18 @@
 
             <!-- 3. Быстрые чипсы-предметы (Quick Chips) -->
             <nav class="catalog-quick-chips" aria-label="Группы инструментов">
-                <button type="button" class="catalog-chip active" data-group="all"><i class="fa fa-th-large"></i> Все (47)</button>
-                <button type="button" class="catalog-chip" data-group="lesson"><i class="fa fa-chalkboard-teacher"></i> Экран урока (3)</button>
-                <button type="button" class="catalog-chip" data-group="tasks"><i class="fa fa-tasks"></i> Задания для класса (4)</button>
-                <button type="button" class="catalog-chip" data-group="discuss"><i class="fa fa-comments"></i> Обсуждение и ссылки (3)</button>
-                <button type="button" class="catalog-chip" data-group="math"><i class="fa fa-calculator"></i> Математика (8)</button>
-                <button type="button" class="catalog-chip" data-group="science"><i class="fa fa-flask"></i> Физика, химия, биология (7)</button>
-                <button type="button" class="catalog-chip" data-group="lang"><i class="fa fa-book-open"></i> Языки и чтение (3)</button>
-                <button type="button" class="catalog-chip" data-group="history"><i class="fa fa-landmark"></i> История и география (2)</button>
-                <button type="button" class="catalog-chip" data-group="it"><i class="fa fa-code"></i> Информатика и финансы (3)</button>
-                <button type="button" class="catalog-chip" data-group="primary"><i class="fa fa-shapes"></i> Начальная школа (6)</button>
-                <button type="button" class="catalog-chip" data-group="access"><i class="fa fa-universal-access"></i> Доступность и ООП (4)</button>
-                <button type="button" class="catalog-chip" data-group="more"><i class="fa fa-puzzle-piece"></i> Ещё: игры на весь урок (4)</button>
+                <button type="button" class="catalog-chip active" data-group="all" data-noi18n aria-pressed="true"><i class="fa fa-th-large" aria-hidden="true"></i> <span class="lesson-ru" lang="ru">Все</span><span class="lesson-kk" lang="kk">Барлығы</span> <span class="chip-count">(47)</span></button>
+                <button type="button" class="catalog-chip" data-group="lesson" data-noi18n aria-pressed="false"><i class="fa fa-chalkboard-teacher" aria-hidden="true"></i> <span class="lesson-ru" lang="ru">Экран урока</span><span class="lesson-kk" lang="kk">Сабақ экраны</span> <span class="chip-count">(3)</span></button>
+                <button type="button" class="catalog-chip" data-group="tasks" data-noi18n aria-pressed="false"><i class="fa fa-tasks" aria-hidden="true"></i> <span class="lesson-ru" lang="ru">Задания для класса</span><span class="lesson-kk" lang="kk">Сыныпқа арналған тапсырмалар</span> <span class="chip-count">(4)</span></button>
+                <button type="button" class="catalog-chip" data-group="discuss" data-noi18n aria-pressed="false"><i class="fa fa-comments" aria-hidden="true"></i> <span class="lesson-ru" lang="ru">Обсуждение и ссылки</span><span class="lesson-kk" lang="kk">Талқылау және сілтемелер</span> <span class="chip-count">(3)</span></button>
+                <button type="button" class="catalog-chip" data-group="math" data-noi18n aria-pressed="false"><i class="fa fa-calculator" aria-hidden="true"></i> <span class="lesson-ru" lang="ru">Математика</span><span class="lesson-kk" lang="kk">Математика</span> <span class="chip-count">(8)</span></button>
+                <button type="button" class="catalog-chip" data-group="science" data-noi18n aria-pressed="false"><i class="fa fa-flask" aria-hidden="true"></i> <span class="lesson-ru" lang="ru">Физика, химия, биология</span><span class="lesson-kk" lang="kk">Физика, химия, биология</span> <span class="chip-count">(7)</span></button>
+                <button type="button" class="catalog-chip" data-group="lang" data-noi18n aria-pressed="false"><i class="fa fa-book-open" aria-hidden="true"></i> <span class="lesson-ru" lang="ru">Языки и чтение</span><span class="lesson-kk" lang="kk">Тілдер және оқу</span> <span class="chip-count">(3)</span></button>
+                <button type="button" class="catalog-chip" data-group="history" data-noi18n aria-pressed="false"><i class="fa fa-landmark" aria-hidden="true"></i> <span class="lesson-ru" lang="ru">История и география</span><span class="lesson-kk" lang="kk">Тарих және география</span> <span class="chip-count">(2)</span></button>
+                <button type="button" class="catalog-chip" data-group="it" data-noi18n aria-pressed="false"><i class="fa fa-code" aria-hidden="true"></i> <span class="lesson-ru" lang="ru">Информатика и финансы</span><span class="lesson-kk" lang="kk">Информатика және қаржы</span> <span class="chip-count">(3)</span></button>
+                <button type="button" class="catalog-chip" data-group="primary" data-noi18n aria-pressed="false"><i class="fa fa-shapes" aria-hidden="true"></i> <span class="lesson-ru" lang="ru">Начальная школа</span><span class="lesson-kk" lang="kk">Бастауыш сынып</span> <span class="chip-count">(6)</span></button>
+                <button type="button" class="catalog-chip" data-group="access" data-noi18n aria-pressed="false"><i class="fa fa-universal-access" aria-hidden="true"></i> <span class="lesson-ru" lang="ru">Доступность и ООП</span><span class="lesson-kk" lang="kk">Қолжетімділік және ЕБҚ</span> <span class="chip-count">(4)</span></button>
+                <button type="button" class="catalog-chip" data-group="more" data-noi18n aria-pressed="false"><i class="fa fa-puzzle-piece" aria-hidden="true"></i> <span class="lesson-ru" lang="ru">Ещё: игры на весь урок</span><span class="lesson-kk" lang="kk">Тағы: бүкіл сабаққа арналған ойындар</span> <span class="chip-count">(4)</span></button>
             </nav>
 
             <!-- 4. Строка статуса и кнопка сброса -->
@@ -2805,8 +2807,13 @@
         const taskSelect = document.getElementById('catalogTaskSelect');
         const quickChips = document.querySelectorAll('.catalog-chip[data-group]');
         let selectedGroup = 'all';
-        const GROUP_NAMES = {"lesson": "Экран урока", "tasks": "Задания для класса", "discuss": "Обсуждение и ссылки", "math": "Математика", "science": "Физика, химия, биология", "lang": "Языки и чтение", "history": "История и география", "it": "Информатика и финансы", "primary": "Начальная школа", "access": "Доступность и ООП", "more": "Ещё: игры на весь урок"};
-        const headings = Object.keys(GROUP_NAMES).map((g, i) => { const h = document.createElement('h3'); h.className = 'catalog-group-title'; h.dataset.group = g; h.style.order = String(i * 100); h.textContent = GROUP_NAMES[g]; return h; });
+        const kk=document.documentElement.lang==='kk';
+        // Static controls and generated headings share one bilingual label; counts never go through translation.
+        const GROUP_NAMES = new Map(Array.from(quickChips,chip=>[chip.dataset.group,chip.querySelector(kk?'.lesson-kk':'.lesson-ru').textContent]));
+        const headings = Array.from(GROUP_NAMES.keys()).filter(g=>g!=='all').map((g,i)=>{
+            const h=document.createElement('h3');h.className='catalog-group-title';h.dataset.group=g;h.setAttribute('data-noi18n','');
+            h.style.order=String(i*100);h.textContent=GROUP_NAMES.get(g);return h;
+        });
         const countDisplay = document.getElementById('catalogFoundCount');
         const resetBtn = document.getElementById('catalogResetBtn');
         const emptyResetBtn = document.getElementById('catalogEmptyResetBtn');
@@ -2872,7 +2879,6 @@
             return query.split(/[\s,.;:!?«»"()]+/).filter(w => w && !STOP.has(w)).map(variants);
         }
 
-        const kk=document.documentElement.lang==='kk';
         searchInput.placeholder=kk?'Іздеу · БЖБ, файл, таймер…':'Найти · СОР, файлы, таймер…';
         searchInput.setAttribute('aria-label',kk?'Сайттан іздеу':'Поиск по сайту');
         const actionsBox=document.createElement('div');
@@ -2945,6 +2951,7 @@
             const actionCount = showActions(onlyFav?'':query);
             shortcuts.hidden=onlyFav || !!query;
             const matches=[];
+            const groupCounts=new Map(Array.from(GROUP_NAMES.keys(),g=>[g,0]));
             const exactPhoto=/(^|\s)фото(\s|$)/.test(query);
             const plainBrowse=!query && !onlyFav && selectedGroup==='all' && selectedSubject==='all' && selectedFormat==='all' && selectedTask==='all';
 
@@ -2969,9 +2976,18 @@
 
                 const matchesGroup = selectedGroup === 'all' || card.getAttribute('data-group') === selectedGroup;
                 const relevant=!exactPhoto || card.dataset.id!=='photosynthesis-simulator';
-                if(matchesSearch && matchesSubject && matchesFormat && matchesTask && matchesGroup && relevant && !card.classList.contains('fav-hide'))matches.push(card);
+                if(matchesSearch && matchesSubject && matchesFormat && matchesTask && relevant && !card.classList.contains('fav-hide')){
+                    const group=card.dataset.group;
+                    groupCounts.set('all',groupCounts.get('all')+1);
+                    if(groupCounts.has(group))groupCounts.set(group,groupCounts.get(group)+1);
+                    if(matchesGroup)matches.push(card);
+                }
                 card.classList.add('is-hidden');
             });
+            for(const chip of quickChips){
+                const badge=chip.querySelector('.chip-count'),n='('+groupCounts.get(chip.dataset.group)+')';
+                if(badge.textContent!==n)badge.textContent=n;
+            }
             const visibleCount=matches.length;
             matches.sort((a,b)=>Number(a.style.order)-Number(b.style.order));
             const shown=plainBrowse?matches.slice(0,limit):matches;
@@ -3020,13 +3036,21 @@
                 document.getElementById('search').scrollIntoView({block:'start'});
             }
         });
-        // If a query came from the home page, keep that URL accurate after editing or clearing it.
+        // Retain the exact query and filters for Back / locale reload, not in persistent search history.
+        function filterState(){
+            return {group:selectedGroup,q:searchInput.value,subject:subjectSelect.value,format:formatSelect.value,task:taskSelect.value,
+                favorites:document.querySelector('.fav-filter')?.getAttribute('aria-pressed')==='true'};
+        }
         function syncQuery(){
-            const url=new URL(location.href);
-            if(!url.searchParams.has('q'))return;
-            if(searchInput.value.trim())url.searchParams.set('q',searchInput.value.trim());
-            else url.searchParams.delete('q');
-            history.replaceState(history.state,'',url);
+            const url=new URL(location.href),oldURL=url.href,state=filterState(),old=history.state;
+            // Preserve the existing deep-link behavior; do not add a typed search to an unrelated URL.
+            if(url.searchParams.has('q')){
+                if(state.q.trim())url.searchParams.set('q',state.q);
+                else url.searchParams.delete('q');
+            }
+            if(oldURL!==url.href || JSON.stringify(old?.ulCatalog)!==JSON.stringify(state)){
+                try{history.replaceState({...old,ulCatalog:state},'',url);}catch{/* Filtering works if history is unavailable. */}
+            }
         }
         // События ввода и изменений
         if (searchInput) {
@@ -3055,14 +3079,22 @@
         // Keyboard traversal should follow the visual order of the sections.
         cards.sort((a,b)=>Number(a.dataset.order)-Number(b.dataset.order));
         grid.append(...[...cards,...headings].sort((a,b)=>Number(a.dataset.order || a.style.order)-Number(b.dataset.order || b.style.order)));
-        // Search from the home page: /for-teachers/app?q=...
-        const startQuery = new URLSearchParams(location.search).get('q');
-        if (startQuery && searchInput && !searchInput.value) {
-            searchInput.value = startQuery.slice(0, 80);
-            setTimeout(() => {
-                const target = document.getElementById('search');
-                window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 80 });
-            }, 60);
+        // A draft accompanies locale reload; session history accompanies Back, including without the back/forward cache.
+        const previous=window.UL_I18N?.draft('catalogFilters',filterState) || history.state?.ulCatalog;
+        if(previous){
+            if(GROUP_NAMES.has(previous.group))selectedGroup=previous.group;
+            if(typeof previous.q==='string')searchInput.value=previous.q.slice(0,80);
+            for(const [select,key] of [[subjectSelect,'subject'],[formatSelect,'format'],[taskSelect,'task']]){
+                if(Array.from(select.options).some(o=>o.value===previous[key]))select.value=previous[key];
+            }
+            const fav=document.querySelector('.fav-filter');
+            if(previous.favorites && fav?.getAttribute('aria-pressed')==='false' && document.querySelector('.fav-btn[aria-pressed=true]'))fav.click();
+        }else{
+            const startQuery = new URLSearchParams(location.search).get('q');
+            if(startQuery && !searchInput.value){
+                searchInput.value=startQuery.slice(0,80);
+                setTimeout(()=>document.getElementById('search').scrollIntoView({block:'start'}),60);
+            }
         }
         if (location.hash === '#search' && searchInput) setTimeout(() => searchInput.focus(), 80);
 
