@@ -91,8 +91,11 @@
 
   function msg(cls, text) { $('pMsg').className = 'msg ' + cls; $('pMsg').textContent = text; }
   $('pSend').addEventListener('click', function () {
-    var data = collect(), b = this;
-    var any = data.tasks.some(function (t) { return t.result || t.note; }) || Object.keys(data.about).some(function (k) { return k !== 'version' && data.about[k]; });
+    const all=collect(), b=this;
+    const compact = row=>Object.fromEntries(Object.entries(row).filter(([,v])=>v!=='' && v!=null));
+    const data={about:compact(all.about),first:all.first.filter(f=>f.click||f.ok||f.sec||f.back||f.hint).map(compact),
+      tasks:all.tasks.filter(t=>t.result||t.time||t.note).map(compact)};
+    const any=data.first.length||data.tasks.length||Object.keys(data.about).some(k=>k!=='version');
     if (!any) { msg('err', 'Ответьте хотя бы на один вопрос.'); return; }
     msg('', '');
     // Status Button: success only after the server accepted the answers

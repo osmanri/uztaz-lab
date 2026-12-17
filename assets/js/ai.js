@@ -148,7 +148,9 @@
   // School documents: no subject or goals, the topic field is reused as "who / what about"
   var DOCS = {
     parents: { label: 'Кому и о чём', ph: 'Например: родителям 5 «Б» о подготовке к СОЧ', notes: 'Что важно сообщить: даты, просьбы, тон (мягкий или строгий)' },
-    character: { label: 'Ученик', ph: 'Например: Айдар, 7 класс (без фамилии)', notes: 'Успеваемость, интересы, сильные стороны, над чем работать, поведение' },
+    character: window.UL_I18N?.lang==='kk'
+      ? {label:'Аты-жөнін көрсетпей сипаттаңыз',ph:'Мысалы: 7-сынып оқушысы',notes:'Жеке бағаларсыз сипаттаңыз: қызығушылығы, жетістігі, келесі қадам.'}
+      : {label:'О ком (без имени)',ph:'Например: ученик 7 класса',notes:'Общие интересы, успехи и следующий шаг. Без индивидуальных оценок.'},
     protocol: { label: 'Тема собрания', ph: 'Например: Итоги 2 четверти, подготовка к СОЧ', notes: 'Повестка, кто выступал, принятые решения, сколько человек присутствовало' },
     report: { label: 'Класс и четверть', ph: 'Например: 6 «А», 2 четверть', notes: 'Успеваемость, посещаемость, мероприятия, проблемы, планы на следующую четверть' }
   };
@@ -170,7 +172,7 @@
     document.getElementById('aiTopicOpt').hidden = m.topic !== 'opt';
     document.getElementById('aiGoalsL').hidden = !!MODES[v] || !!doc;
     document.getElementById('aiSubjL').hidden = !!doc;
-    document.getElementById('aiPrivacy').hidden = !doc;
+    document.getElementById('aiPrivacy').hidden = false;
     var sorNote = document.getElementById('aiSorNote'); if (sorNote) sorNote.hidden = v !== 'sor';
     form.subject.required = v !== 'translate' && !doc;
     document.getElementById('aiLangL').textContent = m.lang || 'Язык';
@@ -182,11 +184,11 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var data = {};
-    new FormData(form).forEach(function (v, k) { data[k] = v; });
-    // fields hidden for this mode are not sent
-    if (document.getElementById('aiSourceL').hidden) delete data.source;
-    if (document.getElementById('aiTopicL').hidden) delete data.topic;
-    if (document.getElementById('aiGoalsL').hidden) delete data.goals;
+    // Only visible fields for the chosen action. Never serialize a whole form or an attachment.
+    ['task','subject','grade','topic','source','goals','lang','notes','code'].forEach(function (key) {
+      const el=form.elements.namedItem(key);
+      if(el && !el.disabled && !el.closest('[hidden]') && typeof el.value==='string' && el.value.trim())data[key]=el.value;
+    });
     lastText = '';
     lastId = null;
     run(data);
