@@ -102,3 +102,8 @@
 @media(prefers-reduced-motion:reduce){
   #apps-catalog #catalogGrid .catalog-card,#apps-catalog #catalogGrid .catalog-card .catalog-card-actions>a.btn-primary{transition:none!important}
 }
+
+/* D02: make the catalog search boundary, focus and clear target visible. */
+#apps-catalog #catalogSearchInput{border-color:#64748b!important;padding-inline-end:65px!important}
+#apps-catalog #catalogSearchInput:focus-visible{outline:3px solid #1d4ed8!important;outline-offset:2px}
+#apps-catalog .catalog-search-clear{width:44px;height:44px;right:8px}

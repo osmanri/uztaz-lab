@@ -26,7 +26,7 @@ test('photo checking is distinct from photosynthesis',()=>{
 });
 test('offline bundle contains the new help page and the search dependencies',()=>{
   const sw=read('sw.js');
-  for(const path of ['/help/','/assets/js/catalog-search.js?v=2','/assets/css/catalog-find.css?v=2','/assets/js/fav.js?v=8'])assert.ok(sw.includes('"'+path+'"'),path);
+  for(const path of ['/help/','/assets/js/catalog-search.js?v=2','/assets/css/catalog-find.css?v=3','/assets/js/fav.js?v=8'])assert.ok(sw.includes('"'+path+'"'),path);
   assert.ok(read('index.html').includes('href="/help" class="hdr-icon hdr-help"'));
   assert.ok(read('index.html').includes('href="/for-teachers/help"'));
   assert.ok(read('help/index.html').includes('href="/my#remote"'));
