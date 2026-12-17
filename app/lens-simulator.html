@@ -48,7 +48,7 @@
   </script>
 
   <link rel="icon" type="image/svg+xml" href="images/fav-lens-simulator.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
 
   <style>
     :root {
@@ -70,7 +70,7 @@
 
       --color-object: #2563eb;
       --color-image-real: #dc2626;
-      --color-image-virt: #f97316;
+      --color-image-virt: #c2410c;
       --color-ray1: #e11d48;
       --color-ray2: #16a34a;
       --color-ray3: #9333ea;
@@ -618,6 +618,29 @@
       .lu-card { box-shadow: none; border: 1px solid #999; page-break-inside: avoid; }
       .tab-section { display: block !important; }
     }
+  /* Keep the workbook readable at phone widths without changing the desktop layout. */
+    .content-container { width: 100%; }
+    .grid-2col > *, .lu-card, .lu-card-header > *, .control-slider { min-width: 0; }
+    .lu-card-header > *, .lu-card-header select { max-width: 100%; }
+    .lu-card-title, .stat-pill { overflow-wrap: anywhere; }
+    #labGuide, #labWarning, #diagramNote { margin: .5rem 0 .85rem; line-height: 1.5; font-size: .92rem; }
+    #labGuide { color: #394d68; } #labWarning { color: #982d13; }
+    #diagramNote { padding: .65rem .85rem; background: #eff5ff; border-radius: .65rem; color: #243f65; }
+    .svg-stage { height: auto; aspect-ratio: 2; }
+    #tab-lab :is(button,.control-num-input,.control-slider), #tab-calc :is(select,input) { min-height: 44px; }
+    .lens-display label { display: inline-flex; align-items: center; gap: .25rem; min-height: 44px; }
+    .preset-chip { font-family: inherit; }
+    #calcStepByStep { overflow-wrap: anywhere; }
+    @media (max-width: 600px) {
+      .content-container { padding-inline: 10px; }
+      .lu-card { padding: 14px; }
+      #tab-theory [style*="minmax(260px"] { grid-template-columns: minmax(0, 1fr) !important; }
+      #tab-lab .lu-card-header > div, #tab-trainer .quiz-card > div { flex-wrap: wrap; }
+      .modes-navbar { position: static; }
+      .control-label-group { flex-wrap: wrap; gap: .3rem; }
+      .stat-pill { min-width: 0; } .control-slider { width: 0; }
+    }
+    @media (prefers-reduced-motion:reduce) { .tab-section { animation:none; } }
   </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
@@ -629,7 +652,7 @@
     <div class="header-container">
       <div style="display: flex; align-items: center; gap: 12px;">
         <span class="app-brand-badge">Ұстаз Лаб • uztaz-lab.vercel.app</span>
-        <h1 style="font-size: 1.35rem; margin: 0;" class="app-title-gradient" id="uiAppTitle">Симулятор линз</h1>
+        <h1 style="font-size: 1.35rem; margin: 0;" class="app-title-gradient" data-noi18n id="uiAppTitle">Симулятор линз</h1>
       </div>
       <div style="display: flex; align-items: center; gap: 12px;">
         <div class="lang-btn-group">
@@ -728,7 +751,7 @@
     </section>
 
     <!-- 2. ИНТЕРАКТИВНАЯ ОПТИЧЕСКАЯ ЛАБОРАТОРИЯ -->
-    <section id="tab-lab" class="tab-section">
+    <section id="tab-lab" data-noi18n class="tab-section">
       <div class="grid-2col">
         <!-- SVG схема лучей -->
         <div class="lu-card">
@@ -740,20 +763,22 @@
             </div>
           </div>
 
+          <p id="labGuide"></p>
           <!-- Готовые сценарии -->
           <div class="preset-chips-row">
-            <span class="preset-chip active" data-preset="far" onclick="lensApp.setPreset('far')">u &gt; 2F (Действ., уменьш.)</span>
-            <span class="preset-chip" data-preset="2f" onclick="lensApp.setPreset('2f')">u = 2F (Равное)</span>
-            <span class="preset-chip" data-preset="mid" onclick="lensApp.setPreset('mid')">F &lt; u &lt; 2F (Увелич.)</span>
-            <span class="preset-chip" data-preset="inf" onclick="lensApp.setPreset('inf')">u = F (Бесконечность)</span>
-            <span class="preset-chip" data-preset="lupa" onclick="lensApp.setPreset('lupa')">u &lt; F (Лупа / Мнимое)</span>
-            <span class="preset-chip" data-preset="diverg" onclick="lensApp.setPreset('diverg')">Рассеивающая линза</span>
+            <button type="button" class="preset-chip active" data-preset="far" onclick="lensApp.setPreset('far')">u &gt; 2F (Действ., уменьш.)</button>
+            <button type="button" class="preset-chip" data-preset="2f" onclick="lensApp.setPreset('2f')">u = 2F (Равное)</button>
+            <button type="button" class="preset-chip" data-preset="mid" onclick="lensApp.setPreset('mid')">F &lt; u &lt; 2F (Увелич.)</button>
+            <button type="button" class="preset-chip" data-preset="inf" onclick="lensApp.setPreset('inf')">u = F (Бесконечность)</button>
+            <button type="button" class="preset-chip" data-preset="lupa" onclick="lensApp.setPreset('lupa')">u &lt; F (Лупа / Мнимое)</button>
+            <button type="button" class="preset-chip" data-preset="diverg" onclick="lensApp.setPreset('diverg')">Рассеивающая линза</button>
           </div>
 
           <div class="svg-stage-wrapper">
-            <svg id="opticalSvg" class="svg-stage" viewBox="-400 -200 800 400"></svg>
+            <svg id="opticalSvg" class="svg-stage" role="img" aria-labelledby="labCardTitle" aria-describedby="diagramNote" viewBox="-400 -200 800 400"></svg>
           </div>
 
+          <p id="diagramNote"></p>
           <div class="legend-row">
             <div class="legend-item"><div class="legend-dot" style="background: var(--color-object);"></div><span>Предмет (u, h)</span></div>
             <div class="legend-item"><div class="legend-dot" style="background: var(--color-image-real);"></div><span>Изображение (v, h')</span></div>
@@ -778,44 +803,45 @@
           <!-- Фокусное расстояние f -->
           <div class="control-row">
             <div class="control-label-group">
-              <span>Фокусное расстояние (|f|):</span>
+              <label id="nameF" for="numF">Фокусное расстояние (|f|):</label>
               <span id="labelFVal">10.0 см</span>
             </div>
             <div class="control-input-group">
-              <input type="range" class="control-slider" id="sliderF" min="4" max="30" step="1" value="10" oninput="lensApp.onParamChange('f', this.value)">
-              <input type="number" class="control-num-input" id="numF" min="4" max="30" step="1" value="10" onchange="lensApp.onParamChange('f', this.value)">
+              <input type="range" class="control-slider" id="sliderF" aria-labelledby="nameF" aria-describedby="labGuide" min="4" max="30" step="1" value="10" oninput="lensApp.onParamChange('f', this.value)">
+              <input type="number" class="control-num-input" id="numF" aria-labelledby="nameF" aria-describedby="labGuide" min="4" max="30" step="1" value="10" onchange="lensApp.onParamChange('f', this.value)">
             </div>
           </div>
 
           <!-- Расстояние до предмета u -->
           <div class="control-row">
             <div class="control-label-group">
-              <span>Расстояние до предмета (u):</span>
+              <label id="nameU" for="numU">Расстояние до предмета (u):</label>
               <span id="labelUVal">30.0 см</span>
             </div>
             <div class="control-input-group">
-              <input type="range" class="control-slider" id="sliderU" min="2" max="80" step="1" value="30" oninput="lensApp.onParamChange('u', this.value)">
-              <input type="number" class="control-num-input" id="numU" min="2" max="100" step="1" value="30" onchange="lensApp.onParamChange('u', this.value)">
+              <input type="range" class="control-slider" id="sliderU" aria-labelledby="nameU" aria-describedby="labGuide" min="2" max="100" step="1" value="30" oninput="lensApp.onParamChange('u', this.value)">
+              <input type="number" class="control-num-input" id="numU" aria-labelledby="nameU" aria-describedby="labGuide" min="2" max="100" step="1" value="30" onchange="lensApp.onParamChange('u', this.value)">
             </div>
           </div>
 
           <!-- Высота предмета h -->
           <div class="control-row">
             <div class="control-label-group">
-              <span>Высота предмета (h):</span>
+              <label id="nameH" for="numH">Высота предмета (h):</label>
               <span id="labelHVal">4.0 см</span>
             </div>
             <div class="control-input-group">
-              <input type="range" class="control-slider" id="sliderH" min="1" max="10" step="0.5" value="4" oninput="lensApp.onParamChange('h', this.value)">
-              <input type="number" class="control-num-input" id="numH" min="1" max="10" step="0.5" value="4" onchange="lensApp.onParamChange('h', this.value)">
+              <input type="range" class="control-slider" id="sliderH" aria-labelledby="nameH" aria-describedby="labGuide" min="1" max="10" step="0.5" value="4" oninput="lensApp.onParamChange('h', this.value)">
+              <input type="number" class="control-num-input" id="numH" aria-labelledby="nameH" aria-describedby="labGuide" min="1" max="10" step="0.5" value="4" onchange="lensApp.onParamChange('h', this.value)">
             </div>
           </div>
 
+          <p id="labWarning" role="status" hidden></p>
           <!-- Переключатели отображения -->
-          <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; font-weight: 600; color: #475569; margin: 12px 0 16px;">
-            <label style="cursor: pointer;"><input type="checkbox" id="chkShowRays" checked onchange="lensApp.render()"> Лучи</label>
-            <label style="cursor: pointer;"><input type="checkbox" id="chkShowLabels" checked onchange="lensApp.render()"> Подписи</label>
-            <label style="cursor: pointer;"><input type="checkbox" id="chkShowGrid" checked onchange="lensApp.render()"> Сетка</label>
+          <div class="lens-display" style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; font-weight: 600; color: #475569; margin: 12px 0 16px;">
+            <label style="cursor: pointer;"><input type="checkbox" id="chkShowRays" checked onchange="lensApp.render();lensApp.saveSettings()"> <span id="nameRays">Лучи</span></label>
+            <label style="cursor: pointer;"><input type="checkbox" id="chkShowLabels" checked onchange="lensApp.render();lensApp.saveSettings()"> <span id="nameLabels">Подписи</span></label>
+            <label style="cursor: pointer;"><input type="checkbox" id="chkShowGrid" checked onchange="lensApp.render();lensApp.saveSettings()"> <span id="nameGrid">Сетка</span></label>
           </div>
 
           <!-- Результаты расчёта -->
@@ -839,7 +865,7 @@
             </div>
           </div>
 
-          <div id="imageExplanationBox" style="background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 12px; padding: 12px 16px; font-size: 0.9rem; color: #581c87; line-height: 1.5;">
+          <div id="imageExplanationBox" role="status" style="background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 12px; padding: 12px 16px; font-size: 0.9rem; color: #581c87; line-height: 1.5;">
             Изображение <strong>действительное</strong>, <strong>перевёрнутое</strong>, <strong>уменьшенное</strong>.
           </div>
         </div>
@@ -847,11 +873,11 @@
     </section>
 
     <!-- 3. КАЛЬКУЛЯТОР ЛИНЗ -->
-    <section id="tab-calc" class="tab-section">
+    <section id="tab-calc" data-noi18n class="tab-section">
       <div class="lu-card">
         <div class="lu-card-header">
           <h2 class="lu-card-title">🧮 <span id="calcCardTitle">Калькулятор формулы тонкой линзы</span></h2>
-          <select id="calcModeSelect" onchange="lensApp.onCalcModeChange()" style="padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 600; font-size: 0.85rem;">
+          <select id="calcModeSelect" aria-labelledby="calcCardTitle" onchange="lensApp.onCalcModeChange()" style="padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-weight: 600; font-size: 0.85rem;">
             <option value="findV">Найти расстояние до изображения (v) по f и u</option>
             <option value="findU">Найти расстояние до предмета (u) по f и v</option>
             <option value="findF">Найти фокусное расстояние (f) по u и v</option>
@@ -861,22 +887,22 @@
         <div class="grid-2col">
           <div>
             <div class="control-row">
-              <div class="control-label-group"><span id="calcInp1Label">Фокусное расстояние (f, см):</span></div>
+              <div class="control-label-group"><label for="calcInp1" id="calcInp1Label">Фокусное расстояние (f, см):</label></div>
               <input type="number" step="0.1" class="control-num-input" id="calcInp1" value="10" style="width: 100%; text-align: left;" oninput="lensApp.calculateManual()">
             </div>
             <div class="control-row">
-              <div class="control-label-group"><span id="calcInp2Label">Расстояние до предмета (u, см):</span></div>
+              <div class="control-label-group"><label for="calcInp2" id="calcInp2Label">Расстояние до предмета (u, см):</label></div>
               <input type="number" step="0.1" class="control-num-input" id="calcInp2" value="30" style="width: 100%; text-align: left;" oninput="lensApp.calculateManual()">
             </div>
             <div class="control-row">
-              <div class="control-label-group"><span>Высота предмета (h, см):</span></div>
+              <div class="control-label-group"><label for="calcInpH" id="calcHLabel">Высота предмета (h, см):</label></div>
               <input type="number" step="0.1" class="control-num-input" id="calcInpH" value="5" style="width: 100%; text-align: left;" oninput="lensApp.calculateManual()">
             </div>
           </div>
 
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px;">
             <h3 style="margin-top: 0; font-size: 1.05rem; color: #0f172a;" id="calcResultHeading">Пошаговое решение:</h3>
-            <div id="calcStepByStep" style="font-size: 0.95rem; line-height: 1.6; color: #334155;"></div>
+            <div id="calcStepByStep" role="status" style="font-size: 0.95rem; line-height: 1.6; color: #334155;"></div>
           </div>
         </div>
       </div>
@@ -1009,26 +1035,286 @@
       }
     },
 
+    labels: {
+  "labTitle": "#labCardTitle",
+  "guide": "#labGuide",
+  "params": "#labParamsTitle",
+  "random": "button[onclick=\"lensApp.randomizeParams()\"]",
+  "reset": "button[onclick=\"lensApp.resetLab()\"]",
+  "conv": "#btnLensConv",
+  "div": "#btnLensDiv",
+  "f": "#nameF",
+  "u": "#nameU",
+  "h": "#nameH",
+  "rays": "#nameRays",
+  "labels": "#nameLabels",
+  "grid": "#nameGrid",
+  "features": "#tab-lab h3",
+  "calcTitle": "#calcCardTitle",
+  "calcH": "#calcHLabel",
+  "steps": "#calcResultHeading"
+},
+    opticsText: {
+  "ru": {
+    "labTitle": "Оптическая схема тонкой линзы",
+    "guide": "Выберите собирающую линзу. При f = 10 см меняйте u стрелками на ползунке: 11 → 10 → 9 см. С какой стороны окажется изображение?",
+    "params": "Параметры линзы и предмета",
+    "random": "Случайно",
+    "reset": "Сброс",
+    "conv": "Собирающая (+)",
+    "div": "Рассеивающая (−)",
+    "f": "Фокусное расстояние |f|, см",
+    "u": "Расстояние до предмета u, см",
+    "h": "Высота предмета h, см",
+    "rays": "Лучи",
+    "labels": "Подписи",
+    "grid": "Сетка",
+    "features": "Характеристики изображения",
+    "calcTitle": "Калькулятор формулы тонкой линзы",
+    "calcH": "Высота предмета h, см",
+    "steps": "Пошаговое решение",
+    "presets": [
+      "u > 2F · уменьшенное",
+      "u = 2F · равное",
+      "F < u < 2F · увеличенное",
+      "u = F · в фокусе",
+      "u < F · лупа",
+      "Рассеивающая линза"
+    ],
+    "legend": [
+      "A · предмет",
+      "A′ · изображение",
+      "1 · параллельно оси до линзы",
+      "2 · через центр O",
+      "3 · параллельно оси после линзы"
+    ],
+    "stats": [
+      "Расстояние v",
+      "Увеличение m",
+      "Высота h′",
+      "Оптическая сила D"
+    ],
+    "modes": [
+      "Найти v по f и u",
+      "Найти u по f и v",
+      "Найти f по u и v"
+    ],
+    "cm": "см",
+    "dp": "дптр",
+    "image": "Изображение",
+    "real": "действительное",
+    "virtual": "мнимое",
+    "upright": "прямое",
+    "inverted": "перевёрнутое",
+    "magnified": "увеличенное",
+    "diminished": "уменьшенное",
+    "equal": "равное предмету по размеру",
+    "atFocus": "Предмет в фокусе (u = f). Лучи после линзы параллельны: на экране на конечном расстоянии изображение не получить.",
+    "offRight": "Изображение находится справа за границей схемы.",
+    "offLeft": "Изображение находится слева за границей схемы.",
+    "offVertical": "Вершина изображения выходит за границу схемы.",
+    "right": "Изображение справа от линзы.",
+    "left": "Изображение слева от линзы, со стороны предмета.",
+    "range": "Допустимый диапазон",
+    "step": "шаг",
+    "unchanged": "Схема не изменена.",
+    "calcF": "Фокусное расстояние f (со знаком), см",
+    "calcU": "Расстояние до предмета u, см",
+    "calcV": "Расстояние до изображения v (со знаком), см",
+    "finite": "Введите конечные числа: u и h должны быть положительными, f и v не могут быть нулём.",
+    "noU": "v = f: предмет на бесконечности; конечного u нет.",
+    "noF": "u + v = 0: конечного фокусного расстояния нет, D = 0 дптр.",
+    "virtualObj": "Эти значения соответствуют мнимому предмету. Здесь рассматриваются только реальные предметы (u > 0).",
+    "unstable": "Числа выходят за диапазон расчёта. Попробуйте значения ближе к учебному примеру."
+  },
+  "kz": {
+    "labTitle": "Жұқа линзадағы сәулелердің жолы",
+    "guide": "Жинағыш линзаны таңдаңыз. f = 10 см болғанда, жүгірткідегі көрсеткі пернелерімен u мәнін өзгертіңіз: 11 → 10 → 9 см. Кескін қай жақта пайда болады?",
+    "params": "Линза мен дененің параметрлері",
+    "random": "Кездейсоқ",
+    "reset": "Бастапқы күйге келтіру",
+    "conv": "Жинағыш (+)",
+    "div": "Шашыратқыш (−)",
+    "f": "Фокус аралығы |f|, см",
+    "u": "Денеге дейінгі қашықтық u, см",
+    "h": "Дененің биіктігі h, см",
+    "rays": "Сәулелер",
+    "labels": "Белгілер",
+    "grid": "Тор",
+    "features": "Кескіннің сипаттамалары",
+    "calcTitle": "Жұқа линза формуласының калькуляторы",
+    "calcH": "Дененің биіктігі h, см",
+    "steps": "Шешу жолы",
+    "presets": [
+      "u > 2F · кішірейтілген",
+      "u = 2F · өлшемі бірдей",
+      "F < u < 2F · үлкейтілген",
+      "u = F · фокуста",
+      "u < F · ұлғайтқыш",
+      "Шашыратқыш линза"
+    ],
+    "legend": [
+      "A · дене",
+      "A′ · кескін",
+      "1 · линзаға дейін оське параллель",
+      "2 · O центрі арқылы",
+      "3 · линзадан кейін оське параллель"
+    ],
+    "stats": [
+      "Қашықтық v",
+      "Үлкейту m",
+      "Биіктік h′",
+      "Оптикалық күш D"
+    ],
+    "modes": [
+      "f және u бойынша v табу",
+      "f және v бойынша u табу",
+      "u және v бойынша f табу"
+    ],
+    "cm": "см",
+    "dp": "дптр",
+    "image": "Кескін",
+    "real": "шын",
+    "virtual": "жалған",
+    "upright": "тура",
+    "inverted": "төңкерілген",
+    "magnified": "үлкейтілген",
+    "diminished": "кішірейтілген",
+    "equal": "өлшемі денемен бірдей",
+    "atFocus": "Дене фокуста (u = f). Линзадан шыққан сәулелер өзара параллель: шекті қашықтықтағы экранда кескін алынбайды.",
+    "offRight": "Кескін сызбаның оң жақ шекарасынан тыс орналасқан.",
+    "offLeft": "Кескін сызбаның сол жақ шекарасынан тыс орналасқан.",
+    "offVertical": "Кескіннің төбесі сызбаның шекарасынан шығып тұр.",
+    "right": "Кескін линзаның оң жағында.",
+    "left": "Кескін линзаның сол жағында, дене орналасқан жақта.",
+    "range": "Рұқсат етілген аралық",
+    "step": "қадам",
+    "unchanged": "Сызба өзгерген жоқ.",
+    "calcF": "Фокус аралығы f (таңбасымен), см",
+    "calcU": "Денеге дейінгі қашықтық u, см",
+    "calcV": "Кескінге дейінгі қашықтық v (таңбасымен), см",
+    "finite": "Шекті сандар енгізіңіз: u және h оң болуы керек, f пен v нөлге тең болмауы керек.",
+    "noU": "v = f: дене шексіз алыста, u мәні шекті емес.",
+    "noF": "u + v = 0: шекті фокус аралығы жоқ, D = 0 дптр.",
+    "virtualObj": "Бұл мәндер жалған денеге сәйкес келеді. Мұнда тек нақты денелер қарастырылады (u > 0).",
+    "unstable": "Сандар есептеу ауқымынан тыс. Оқу мысалындағы мәндерге жақын сандарды енгізіңіз."
+  },
+  "en": {
+    "labTitle": "Thin-lens ray diagram",
+    "guide": "Choose the converging lens. At f = 10 cm, use the slider arrow keys to move u from 11 to 10 to 9 cm. Which side is the image on?",
+    "params": "Lens and object settings",
+    "random": "Randomize",
+    "reset": "Reset",
+    "conv": "Converging (+)",
+    "div": "Diverging (−)",
+    "f": "Focal length |f|, cm",
+    "u": "Object distance u, cm",
+    "h": "Object height h, cm",
+    "rays": "Rays",
+    "labels": "Labels",
+    "grid": "Grid",
+    "features": "Image properties",
+    "calcTitle": "Thin-lens calculator",
+    "calcH": "Object height h, cm",
+    "steps": "Solution",
+    "presets": [
+      "u > 2F · smaller",
+      "u = 2F · same size",
+      "F < u < 2F · larger",
+      "u = F · at focus",
+      "u < F · magnifier",
+      "Diverging lens"
+    ],
+    "legend": [
+      "A · object",
+      "A′ · image",
+      "1 · parallel before the lens",
+      "2 · through center O",
+      "3 · parallel after the lens"
+    ],
+    "stats": [
+      "Distance v",
+      "Magnification m",
+      "Height h′",
+      "Optical power D"
+    ],
+    "modes": [
+      "Find v from f and u",
+      "Find u from f and v",
+      "Find f from u and v"
+    ],
+    "cm": "cm",
+    "dp": "D",
+    "image": "Image",
+    "real": "real",
+    "virtual": "virtual",
+    "upright": "upright",
+    "inverted": "inverted",
+    "magnified": "enlarged",
+    "diminished": "reduced",
+    "equal": "same size as object",
+    "atFocus": "The object is at the focus (u = f). Refracted rays are parallel: no image can be projected onto a screen at a finite distance.",
+    "offRight": "The image lies beyond the right edge of the diagram.",
+    "offLeft": "The image lies beyond the left edge of the diagram.",
+    "offVertical": "The tip of the image extends beyond the diagram.",
+    "right": "The image is to the right of the lens.",
+    "left": "The image is to the left, on the object side.",
+    "range": "Allowed range",
+    "step": "step",
+    "unchanged": "Diagram unchanged.",
+    "calcF": "Signed focal length f, cm",
+    "calcU": "Object distance u, cm",
+    "calcV": "Signed image distance v, cm",
+    "finite": "Enter finite numbers: u and h must be positive, and f and v must be nonzero.",
+    "noU": "v = f: the object is at infinity; no finite u.",
+    "noF": "u + v = 0: there is no finite focal length; D = 0.",
+    "virtualObj": "These values imply a virtual object. This model accepts only real objects (u > 0).",
+    "unstable": "These values exceed the calculation range. Try values closer to the classroom example."
+  }
+},
+    get words() { return this.opticsText[this.lang]; },
     init() {
       this.loadSettings();
-      this.render();
+      this.applyLanguage();
+      this.syncLab();
       this.onCalcModeChange();
       this.generateProblem();
       this.generateQuizQuestion();
-      this.applyLanguage();
+      const draft = window.UL_I18N?.draft?.('lensTab', () => this.activeTab);
+      if (['theory','lab','calc','trainer','quiz'].includes(draft)) this.switchTab(draft);
     },
 
     setLanguage(lang) {
+      if (!['ru','kz','en'].includes(lang)) return;
       this.lang = lang;
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
-      });
-      this.applyLanguage();
       this.saveSettings();
+      const siteLang = lang === 'kz' ? 'kk' : lang;
+      if (lang !== 'en' && window.UL_I18N && window.UL_I18N.lang !== siteLang) {
+        window.UL_I18N.set(siteLang); return;
+      }
+      const url = new URL(location.href);
+      url.searchParams.set('lang', siteLang);
+      history.replaceState(history.state,'',url);
+      this.applyLanguage();
+      this.syncLab();
+      this.onCalcModeChange(false);
     },
 
     applyLanguage() {
-      const t = this.i18n[this.lang];
+      const t = this.i18n[this.lang], d = this.words;
+      document.documentElement.lang = this.lang === 'kz' ? 'kk' : this.lang;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const selected = btn.dataset.lang === this.lang;
+        btn.classList.toggle('active',selected);
+        btn.setAttribute('aria-pressed',String(selected));
+      });
+      for (const [key, selector] of Object.entries(this.labels)) {
+        document.querySelector(selector).textContent = d[key];
+      }
+      for (const [selector, names] of [
+        ['.preset-chip',d.presets],['.legend-item span',d.legend],
+        ['#tab-lab .stat-pill-label',d.stats],['#calcModeSelect option',d.modes]
+      ]) document.querySelectorAll(selector).forEach((el,i)=>el.textContent=names[i]);
       document.getElementById('uiAppTitle').textContent = t.appTitle;
       document.getElementById('tabTheoryTitle').textContent = t.tabTheory;
       document.getElementById('tabLabTitle').textContent = t.tabLab;
@@ -1063,7 +1349,7 @@
       let m = 0;
       let h_img = 0;
 
-      if (Math.abs(diff) < 1e-7) {
+      if (diff === 0) {
         isInfinity = true;
       } else {
         v = (u * signedF) / diff;
@@ -1078,7 +1364,7 @@
       let isReal = v > 0;
       let isUpright = m > 0;
       let sizeType = 'equal';
-      if (Math.abs(Math.abs(m) - 1) > 0.05) {
+      if (Math.abs(Math.abs(m) - 1) > 1e-12) {
         sizeType = Math.abs(m) > 1 ? 'magnified' : 'diminished';
       }
 
@@ -1089,87 +1375,62 @@
       return this.lab.type === 'converging' ? this.lab.f : -this.lab.f;
     },
 
-    setLensType(type) {
-      this.lab.type = type;
-      document.getElementById('btnLensConv').className =
-        type === 'converging' ? 'btn-lu-primary btn-lu-sm' : 'btn-lu-outline btn-lu-sm';
-      document.getElementById('btnLensDiv').className =
-        type === 'diverging' ? 'btn-lu-primary btn-lu-sm' : 'btn-lu-outline btn-lu-sm';
-      this.render();
-      this.saveSettings();
+    ranges: { f:[4,30,1], u:[2,100,1], h:[1,10,.5] },
+    presets: { far:30, '2f':20, mid:15, inf:10, lupa:6, diverg:25 },
+    validParam(key,n) {
+      const [lo,hi,step]=this.ranges[key];
+      return Number.isFinite(n) && n>=lo && n<=hi && Number.isInteger((n-lo)/step);
     },
-
-    onParamChange(param, val) {
-      const num = parseFloat(val);
-      if (isNaN(num)) return;
-
-      if (param === 'f') {
-        this.lab.f = Math.max(2, num);
-        document.getElementById('sliderF').value = num;
-        document.getElementById('numF').value = num;
-        document.getElementById('labelFVal').textContent = `${num.toFixed(1)} см`;
-      } else if (param === 'u') {
-        this.lab.u = Math.max(1, num);
-        document.getElementById('sliderU').value = num;
-        document.getElementById('numU').value = num;
-        document.getElementById('labelUVal').textContent = `${num.toFixed(1)} см`;
-      } else if (param === 'h') {
-        this.lab.h = Math.max(0.5, num);
-        document.getElementById('sliderH').value = num;
-        document.getElementById('numH').value = num;
-        document.getElementById('labelHVal').textContent = `${num.toFixed(1)} см`;
+    syncLab() {
+      const d=this.words;
+      document.getElementById('labWarning').hidden=true;
+      for (const key of Object.keys(this.ranges)) {
+        const suffix=key.toUpperCase(), n=this.lab[key];
+        document.getElementById('slider'+suffix).value=n;
+        const field=document.getElementById('num'+suffix);
+        field.value=n;
+        field.removeAttribute('aria-invalid');
+        document.getElementById('label'+suffix+'Val').textContent=n.toFixed(1)+' '+d.cm;
       }
-
-      this.render();
-      this.saveSettings();
-    },
-
-    setPreset(preset) {
-      document.querySelectorAll('.preset-chip').forEach(ch => {
-        ch.classList.toggle('active', ch.dataset.preset === preset);
+      for (const [id,type] of [['btnLensConv','converging'],['btnLensDiv','diverging']]) {
+        const btn=document.getElementById(id), active=this.lab.type===type;
+        btn.className=(active?'btn-lu-primary':'btn-lu-outline')+' btn-lu-sm';
+        btn.setAttribute('aria-pressed',String(active));
+      }
+      document.querySelectorAll('.preset-chip').forEach(btn=>{
+        const p=btn.dataset.preset, active=this.lab.f===10 && this.lab.u===this.presets[p] &&
+          this.lab.type===(p==='diverg'?'diverging':'converging');
+        btn.classList.toggle('active',active); btn.setAttribute('aria-pressed',String(active));
       });
-
-      if (preset === 'far') {
-        this.setLensType('converging');
-        this.onParamChange('f', 10);
-        this.onParamChange('u', 30);
-      } else if (preset === '2f') {
-        this.setLensType('converging');
-        this.onParamChange('f', 10);
-        this.onParamChange('u', 20);
-      } else if (preset === 'mid') {
-        this.setLensType('converging');
-        this.onParamChange('f', 10);
-        this.onParamChange('u', 15);
-      } else if (preset === 'inf') {
-        this.setLensType('converging');
-        this.onParamChange('f', 10);
-        this.onParamChange('u', 10);
-      } else if (preset === 'lupa') {
-        this.setLensType('converging');
-        this.onParamChange('f', 10);
-        this.onParamChange('u', 6);
-      } else if (preset === 'diverg') {
-        this.setLensType('diverging');
-        this.onParamChange('f', 10);
-        this.onParamChange('u', 25);
+      this.render();
+    },
+    updateLab(values) {
+      Object.assign(this.lab,values);
+      this.syncLab(); this.saveSettings();
+    },
+    setLensType(type) { this.updateLab({type}); },
+    onParamChange(key,value) {
+      const n=String(value).trim()===''?NaN:Number(value);
+      if (!this.validParam(key,n)) {
+        const d=this.words,[lo,hi,step]=this.ranges[key];
+        const warning=document.getElementById('labWarning');
+        warning.textContent=key+': '+d.range+' '+lo+'–'+hi+' '+d.cm+' ('+d.step+' '+step+'). '+d.unchanged;
+        warning.hidden=false;
+        document.getElementById('num'+key.toUpperCase()).setAttribute('aria-invalid','true');
+        return;
       }
+      this.updateLab({[key]:n});
     },
-
+    setPreset(preset) {
+      if (Object.hasOwn(this.presets,preset)) this.updateLab({type:preset==='diverg'?'diverging':'converging',f:10,u:this.presets[preset]});
+    },
     randomizeParams() {
-      const type = Math.random() < 0.6 ? 'converging' : 'diverging';
-      const f = Math.floor(Math.random() * 15) + 6;
-      const u = Math.floor(Math.random() * 45) + 5;
-      const h = Math.floor(Math.random() * 5) + 2;
-
-      this.setLensType(type);
-      this.onParamChange('f', f);
-      this.onParamChange('u', u);
-      this.onParamChange('h', h);
+      this.updateLab({type:Math.random()<.6?'converging':'diverging',f:6+Math.floor(Math.random()*15),
+        u:5+Math.floor(Math.random()*45),h:2+Math.floor(Math.random()*5)});
     },
-
     resetLab() {
-      this.setPreset('far');
+      for (const key of ['Rays','Labels','Grid']) document.getElementById('chkShow'+key).checked=true;
+      this.updateLab({type:'converging',f:10,u:30,h:4});
     },
 
     /* ========================================================================
@@ -1179,26 +1440,23 @@
       const signedF = this.getSignedF();
       const res = this.calculateOptics(signedF, this.lab.u, this.lab.h);
 
-      // Обновление числовых плашек
-      if (res.isInfinity) {
-        document.getElementById('resV').textContent = '∞ (в бесконечности)';
-        document.getElementById('resM').textContent = '—';
-        document.getElementById('resH').textContent = '—';
-        document.getElementById('imageExplanationBox').innerHTML =
-          'Предмет находится в фокусе (u = F). Преломлённые лучи параллельны друг другу. <strong>Изображение формируется на бесконечности.</strong>';
-      } else {
-        document.getElementById('resV').textContent = `${res.v > 0 ? '+' : ''}${res.v.toFixed(1)} см`;
-        document.getElementById('resM').textContent = `${res.m > 0 ? '+' : ''}${res.m.toFixed(2)}x`;
-        document.getElementById('resH').textContent = `${res.h_img > 0 ? '+' : ''}${res.h_img.toFixed(1)} см`;
-
-        const typeStr = res.isReal ? 'действительное' : 'мнимое';
-        const orientStr = res.isUpright ? 'прямое' : 'перевёрнутое';
-        const sizeStr = res.sizeType === 'magnified' ? 'увеличенное' : res.sizeType === 'diminished' ? 'уменьшенное' : 'равное по размеру';
-
-        document.getElementById('imageExplanationBox').innerHTML =
-          `Изображение <strong>${typeStr}</strong>, <strong>${orientStr}</strong>, <strong>${sizeStr}</strong>. Линейное увеличение: <strong>${Math.abs(res.m).toFixed(2)}</strong>.`;
+      const d=this.words;
+      const signed=(n,places)=>(n>0?'+':'')+n.toFixed(places);
+      const set=(id,text)=>document.getElementById(id).textContent=text;
+      set('resV',res.isInfinity?'∞':signed(res.v,1)+' '+d.cm);
+      set('resM',res.isInfinity?'—':signed(res.m,2)+'×');
+      set('resH',res.isInfinity?'—':signed(res.h_img,1)+' '+d.cm);
+      set('resD',signed(res.D,1)+' '+d.dp);
+      set('imageExplanationBox',res.isInfinity?d.atFocus:
+        d.image+': '+[res.isReal?d.real:d.virtual,res.isUpright?d.upright:d.inverted,d[res.sizeType]].join(', ')+'.');
+      // Keep the object and both focal markers in frame, while keeping near-focus distance comparisons readable.
+      this.lab.scale=Math.min(6,360/this.lab.u,350/(2*this.lab.f));
+      let note=res.isInfinity?d.atFocus:(res.v>0?d.right:d.left);
+      if (!res.isInfinity) {
+        if (Math.abs(res.v*this.lab.scale)>=380) note=res.v>0?d.offRight:d.offLeft;
+        else if (Math.abs(res.h_img*this.lab.scale)>180) note+=' '+d.offVertical;
       }
-      document.getElementById('resD').textContent = `${res.D > 0 ? '+' : ''}${res.D.toFixed(1)} дптр`;
+      set('diagramNote',note);
 
       // Генерация SVG геометрии
       this.drawSvgDiagram(res);
@@ -1253,10 +1511,10 @@
 
       // Фокусы F, F', 2F, 2F'
       const fPoints = [
-        { x: -fDist, label: 'F' },
-        { x: -fDist * 2, label: '2F' },
-        { x: fDist, label: "F'" },
-        { x: fDist * 2, label: "2F'" }
+        { x: -fDist, label: res.signedF>0 ? 'F' : "F'" },
+        { x: -fDist * 2, label: res.signedF>0 ? '2F' : "2F'" },
+        { x: fDist, label: res.signedF>0 ? "F'" : 'F' },
+        { x: fDist * 2, label: res.signedF>0 ? "2F'" : '2F' }
       ];
 
       fPoints.forEach(pt => {
@@ -1270,8 +1528,8 @@
 
       // Предмет: синяя стрелка
       svgHtml += `
-        <line x1="${objX}" y1="0" x2="${objX}" y2="${objY}" stroke="var(--color-object)" stroke-width="4" stroke-linecap="round" />
-        <polygon points="${objX},${objY - (objY < 0 ? 8 : -8)} ${objX - 6},${objY} ${objX + 6},${objY}" fill="var(--color-object)" />
+        <line data-shape="object" x1="${objX}" y1="0" x2="${objX}" y2="${objY}" stroke="var(--color-object)" stroke-width="4" stroke-linecap="round" />
+        <polygon points="${objX},${objY} ${objX - 5},${objY*.72} ${objX + 5},${objY*.72}" fill="var(--color-object)" />
         ${showLabels ? `<text x="${objX}" y="${objY - 10}" font-size="12" font-weight="700" fill="var(--color-object)" text-anchor="middle">A</text>` : ''}
       `;
 
@@ -1284,8 +1542,8 @@
 
         if (Math.abs(imgX) < 380) {
           svgHtml += `
-            <line x1="${imgX}" y1="0" x2="${imgX}" y2="${imgY}" stroke="${imgColor}" stroke-width="4" stroke-linecap="round" ${dashAttr} />
-            <polygon points="${imgX},${imgY + (imgY > 0 ? 8 : -8)} ${imgX - 6},${imgY} ${imgX + 6},${imgY}" fill="${imgColor}" />
+            <line data-shape="image" x1="${imgX}" y1="0" x2="${imgX}" y2="${imgY}" stroke="${imgColor}" stroke-width="4" stroke-linecap="round" ${dashAttr} />
+            <polygon points="${imgX},${imgY} ${imgX - 5},${imgY-Math.sign(imgY)*Math.min(8,Math.abs(imgY)*.32)} ${imgX + 5},${imgY-Math.sign(imgY)*Math.min(8,Math.abs(imgY)*.32)}" fill="${imgColor}" />
             ${showLabels ? `<text x="${imgX}" y="${imgY + (imgY > 0 ? 20 : -10)}" font-size="12" font-weight="700" fill="${imgColor}" text-anchor="middle">A'</text>` : ''}
           `;
         }
@@ -1337,6 +1595,11 @@
           const slope2Div = (0 - objY) / (0 - objX);
           svgHtml += `<line x1="${objX}" y1="${objY}" x2="380" y2="${objY + slope2Div * (380 - objX)}" stroke="var(--color-ray2)" stroke-width="2" />`;
           svgHtml += `<line x1="0" y1="0" x2="-380" y2="${slope2Div * -380}" stroke="var(--color-ray2)" stroke-width="1.5" stroke-dasharray="5,4" />`;
+          // A ray aimed at the far focal point leaves a diverging lens parallel to the axis.
+          const yAtLens = objY * fDist / (fDist - objX);
+          svgHtml += `<line x1="${objX}" y1="${objY}" x2="0" y2="${yAtLens}" stroke="var(--color-ray3)" stroke-width="2" />`;
+          svgHtml += `<line x1="0" y1="${yAtLens}" x2="380" y2="${yAtLens}" stroke="var(--color-ray3)" stroke-width="2" />`;
+          svgHtml += `<line x1="0" y1="${yAtLens}" x2="-380" y2="${yAtLens}" stroke="var(--color-ray3)" stroke-width="1.5" stroke-dasharray="5,4" />`;
         }
       }
 
@@ -1346,90 +1609,44 @@
     /* ========================================================================
        КАЛЬКУЛЯТОР ЛИНЗ
     ======================================================================== */
-    onCalcModeChange() {
-      const mode = document.getElementById('calcModeSelect').value;
-      const l1 = document.getElementById('calcInp1Label');
-      const l2 = document.getElementById('calcInp2Label');
-
-      if (mode === 'findV') {
-        l1.textContent = 'Фокусное расстояние (f, см, >0 собир., <0 расс.):';
-        l2.textContent = 'Расстояние до предмета (u, см):';
-        document.getElementById('calcInp1').value = 10;
-        document.getElementById('calcInp2').value = 30;
-      } else if (mode === 'findU') {
-        l1.textContent = 'Фокусное расстояние (f, см):';
-        l2.textContent = 'Расстояние до изображения (v, см):';
-        document.getElementById('calcInp1').value = 10;
-        document.getElementById('calcInp2').value = 15;
-      } else if (mode === 'findF') {
-        l1.textContent = 'Расстояние до предмета (u, см):';
-        l2.textContent = 'Расстояние до изображения (v, см):';
-        document.getElementById('calcInp1').value = 30;
-        document.getElementById('calcInp2').value = 15;
+    onCalcModeChange(reset=true) {
+      const mode=document.getElementById('calcModeSelect').value,d=this.words;
+      document.getElementById('calcInp1Label').textContent=mode==='findF'?d.calcU:d.calcF;
+      document.getElementById('calcInp2Label').textContent=mode==='findV'?d.calcU:d.calcV;
+      if (reset) {
+        document.getElementById('calcInp1').value=mode==='findF'?30:10;
+        document.getElementById('calcInp2').value=mode==='findV'?30:15;
       }
       this.calculateManual();
     },
-
     calculateManual() {
-      const mode = document.getElementById('calcModeSelect').value;
-      const v1 = parseFloat(document.getElementById('calcInp1').value);
-      const v2 = parseFloat(document.getElementById('calcInp2').value);
-      const h = parseFloat(document.getElementById('calcInpH').value) || 5;
-      const resBox = document.getElementById('calcStepByStep');
-
-      if (isNaN(v1) || isNaN(v2)) {
-        resBox.innerHTML = '<span style="color:#ef4444;">Введите корректные числа.</span>';
-        return;
+      const byId=id=>document.getElementById(id), box=byId('calcStepByStep'), d=this.words;
+      const mode=byId('calcModeSelect').value, a=byId('calcInp1').valueAsNumber,
+        b=byId('calcInp2').valueAsNumber, h=byId('calcInpH').valueAsNumber;
+      if (![a,b,h].every(Number.isFinite) || h<=0 || a===0 || b===0 ||
+           (mode==='findV' && b<=0) || (mode==='findF' && a<=0)) {box.textContent=d.finite;return;}
+      const fmt=n=>n!==0&&(Math.abs(n)<.005||Math.abs(n)>=1e8)?n.toExponential(2):n.toFixed(2);
+      const line=(formula,n,unit='')=>formula+' = '+fmt(n)+(unit?' '+unit:'');
+      let rows,finite;
+      if (mode==='findV') {
+        if (a===b) {box.textContent=d.atFocus;return;}
+        const v=a*b/(b-a), m=-v/b, H=m*h, D=100/a;
+        finite=[v,m,H,D]; rows=['1/v = 1/f − 1/u',line('v',v,d.cm)+' · '+(v>0?d.real:d.virtual),
+          line('m = −v/u',m)+' · '+(m<0?d.inverted:d.upright),line('h′ = m·h',H,d.cm),line('D = 100/f',D,d.dp)];
+      } else if (mode==='findU') {
+        if (a===b) {box.textContent=d.noU;return;}
+        const u=a*b/(b-a), m=-b/u;
+        if (u<0) {box.textContent=d.virtualObj;return;}
+        finite=[u,m]; rows=['1/u = 1/f − 1/v',line('u',u,d.cm),line('m = −v/u',m)];
+      } else {
+        if (a===-b) {box.textContent=d.noF;return;}
+        const f=a*b/(a+b), D=100/f;
+        finite=[f,D]; rows=['1/f = 1/u + 1/v',line('f',f,d.cm),line('D = 100/f',D,d.dp)];
       }
-
-      if (mode === 'findV') {
-        // v1 = f, v2 = u
-        const f = v1, u = v2;
-        if (Math.abs(u - f) < 1e-6) {
-          resBox.innerHTML = 'u = f: Изображение находится в бесконечности (лучи параллельны).';
-          return;
-        }
-        const v = (u * f) / (u - f);
-        const m = -v / u;
-        const h_img = m * h;
-        const D = 100 / f;
-
-        resBox.innerHTML = `
-          1. Формула: 1/v = 1/f − 1/u = 1/${f} − 1/${u} = ${(1/f - 1/u).toFixed(4)} см⁻¹<br>
-          2. Расстояние до изображения: <strong>v = ${v.toFixed(2)} см</strong> (${v > 0 ? 'действительное' : 'мнимое'})<br>
-          3. Линейное увеличение: <strong>m = −v/u = ${m.toFixed(2)}x</strong> (${m < 0 ? 'перевёрнутое' : 'прямое'}, ${Math.abs(m) > 1 ? 'увеличенное' : 'уменьшенное'})<br>
-          4. Высота изображения: <strong>h' = ${Math.abs(h_img).toFixed(2)} см</strong><br>
-          5. Оптическая сила: <strong>D = ${D.toFixed(2)} дптр</strong>
-        `;
-      } else if (mode === 'findU') {
-        // v1 = f, v2 = v
-        const f = v1, v = v2;
-        if (Math.abs(v - f) < 1e-6) {
-          resBox.innerHTML = 'v = f: предмет на бесконечности.';
-          return;
-        }
-        const u = (v * f) / (v - f);
-        const m = -v / u;
-        resBox.innerHTML = `
-          1. Формула: 1/u = 1/f − 1/v = 1/${f} − 1/${v}<br>
-          2. Расстояние до предмета: <strong>u = ${u.toFixed(2)} см</strong><br>
-          3. Увеличение: <strong>m = ${m.toFixed(2)}x</strong>
-        `;
-      } else if (mode === 'findF') {
-        // v1 = u, v2 = v
-        const u = v1, v = v2;
-        if (Math.abs(u + v) < 1e-6) {
-          resBox.innerHTML = 'u + v = 0: некорректная конфигурация.';
-          return;
-        }
-        const f = (u * v) / (u + v);
-        const D = 100 / f;
-        resBox.innerHTML = `
-          1. Формула: 1/f = 1/u + 1/v = 1/${u} + 1/${v}<br>
-          2. Фокусное расстояние: <strong>f = ${f.toFixed(2)} см</strong> (${f > 0 ? 'собирающая' : 'рассеивающая'} линза)<br>
-          3. Оптическая сила: <strong>D = ${D.toFixed(2)} дптр</strong>
-        `;
-      }
+      if (!finite.every(n=>Number.isFinite(n)&&n!==0)) {box.textContent=d.unstable;return;}
+      const list=document.createElement('ol'); list.style.paddingInlineStart='1.3em';
+      for(const text of rows){const li=document.createElement('li');li.textContent=text;list.append(li);}
+      box.replaceChildren(list);
     },
 
     /* ========================================================================
@@ -1645,23 +1862,27 @@
           type: this.lab.type,
           f: this.lab.f,
           u: this.lab.u,
-          h: this.lab.h
+          h: this.lab.h,
+          drawing: Object.fromEntries(['Rays','Labels','Grid'].map(key=>[key,document.getElementById('chkShow'+key).checked]))
         };
         localStorage.setItem('ustazlab_lens_simulator_v1', JSON.stringify(payload));
       } catch (e) {}
     },
 
     loadSettings() {
+      let stored={},siteLang;
       try {
-        const saved = localStorage.getItem('ustazlab_lens_simulator_v1');
-        if (!saved) return;
-        const d = JSON.parse(saved);
-        if (d.lang) this.lang = d.lang;
-        if (d.type) this.lab.type = d.type;
-        if (d.f) this.lab.f = d.f;
-        if (d.u) this.lab.u = d.u;
-        if (d.h) this.lab.h = d.h;
-      } catch (e) {}
+        stored=JSON.parse(localStorage.getItem('ustazlab_lens_simulator_v1')||'{}')||{};
+        siteLang=localStorage.getItem('ul_lang');
+      } catch {}
+      const qs=new URLSearchParams(location.search).get('lang');
+      const preferred=[qs,siteLang,stored.lang,'ru'].find(l=>['ru','kk','kz','en'].includes(l));
+      this.lang=preferred==='kk'?'kz':preferred;
+      if (['converging','diverging'].includes(stored.type)) this.lab.type=stored.type;
+      for (const key of Object.keys(this.ranges)) if(this.validParam(key,stored[key])) this.lab[key]=stored[key];
+      for (const key of ['Rays','Labels','Grid']) {
+        if(typeof stored.drawing?.[key]==='boolean') document.getElementById('chkShow'+key).checked=stored.drawing[key];
+      }
     }
   };
 
