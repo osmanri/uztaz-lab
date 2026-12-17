@@ -78,7 +78,17 @@ def spinner(page, lang, offline):
         page.clock.run_for(450)
         expect(modal).to_be_visible();found.append(winner.inner_text());expect(close).to_be_focused()
         assert page.evaluate('window.t03Opens')==3+idx
-        page.keyboard.press('Escape');expect(modal).to_be_hidden()
+        if idx in (0,1):
+            if idx==1:page.clock.run_for(600)
+            target=close.bounding_box()
+            (page.touchscreen.tap if touch else page.mouse.click)(target['x']+target['width']/2,target['y']+target['height']/2)
+            if idx==0:
+                expect(modal).to_be_visible()
+                assert page.evaluate('window.t03Opens')==3
+                expect(close).to_be_focused()
+                close.press('Enter')
+        else:page.keyboard.press('Escape')
+        expect(modal).to_be_hidden()
         if idx<2:count(2-idx);expect(spin).to_be_focused()
     assert set(found)==set(participant),found
     expect(status).to_contain_text('Айналым аяқталды' if lang=='kk' else 'Круг завершён')

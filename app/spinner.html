@@ -163,6 +163,7 @@
     let isSpinning = false;
     let spinFrame = 0;
     let spinTimer = 0;
+    let pointerCloseAfter = 0;
     let preSpin = null;
     const roundWinners = new Set();
     const noRepeat = document.getElementById('noRepeat');
@@ -329,6 +330,7 @@
       const turn = 2 * Math.PI;
       const totalRotation = 10 * turn + Math.random() * turn;
       const startAngle = currentAngle;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       function finish() {
         if (!isSpinning) return;
         currentAngle = startAngle + totalRotation;
@@ -337,10 +339,10 @@
         const winnerIndex = Math.floor(correctedAngle / turn * names.length) % names.length;
         const winner = names[winnerIndex];
         if (singleRound) roundWinners.add(winner);
-        stopSpin(); showWinner(winner);
+        stopSpin(); showWinner(winner,reduced);
       }
       // A static reduced-motion guard lets an accidental second tap land before the modal.
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (reduced) {
         spinTimer = setTimeout(finish, 350); return;
       }
       spinSound.currentTime = 0; spinSound.play().catch(() => {});
@@ -356,9 +358,10 @@
       }
       spinFrame = requestAnimationFrame(animate);
     }
-    function showWinner(name) {
+    function showWinner(name, reduced) {
       winnerSound.currentTime = 0; winnerSound.play().catch(() => {});
       document.getElementById('winnerName').textContent = name;
+      pointerCloseAfter = reduced ? performance.now() + 500 : 0;
       winnerModal.showModal();
     }
     function resetWheel() {
@@ -386,6 +389,9 @@
       refreshWheel();
       spinButton.focus();
     });
+    document.getElementById('closeWinner').addEventListener('click', event => {
+      if (event.detail > 0 && performance.now() < pointerCloseAfter) event.preventDefault();
+    }, true);
     winnerModal.addEventListener('close', () => (spinButton.disabled ? newRoundBtn : spinButton).focus());
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || !isSpinning || event.defaultPrevented) return;
