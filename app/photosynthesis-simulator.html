@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Интерактивный симулятор фотосинтеза для школьников: свет, CO2, температура, графики и эксперименты онлайн.">
   <meta name="twitter:image" content="https://uztaz-lab.vercel.app/images/screenshot_photosynthesis-simulator.jpg">
     <link rel="icon" type="image/svg+xml" href="images/fav-photosynthesis-simulator.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
   <style>
     :root {
       --primary: #059669;
@@ -726,6 +726,28 @@
         gap: 8px !important;
       }
     }
+  #lightComparison { margin:0 0 1.15rem; padding:1rem; border:1px solid #cfdfed;
+      background:#f4f8fc; color:#293f58; border-radius:12px; font-size:.88rem; line-height:1.5; }
+    #lightComparison h2 {font-size:1.06rem; margin:0; color:#172e4b;}
+    #lightComparison p {margin:.55rem 0;} .comparison-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin-top:.65rem;}
+    .comparison-pair>div {background:white;border:1px solid #d3deea;padding:.6rem;border-radius:8px;}
+    .comparison-pair b,.comparison-pair span {display:block;} .comparison-pair span {font-variant-numeric:tabular-nums;}
+    #modelDelta {font-weight:700;} #modelVerdict {color:#214f43;} #modelLimit {padding-top:.55rem;border-top:1px solid #d3deea;}
+    #lightComparison summary {cursor:pointer;font-weight:600;} #teacherBioSource {color:#19509a;}
+    #tab-lab .grid-2>* {min-width:0;} #tab-lab .slider-input {height:44px; margin:0; background:linear-gradient(#b9c7d8,#b9c7d8) center/100% 6px no-repeat;}
+    #tab-lab .slider-input:focus-visible,#lightComparison summary:focus-visible {outline:2px solid #2457a0;outline-offset:2px;}
+    #tab-lab :is(button,summary) {min-height:44px;} #lightComparison summary {padding:.55rem 0;}
+    .preset-card {font:inherit;text-align:left;color:inherit;}
+    @media(max-width:600px) {
+      header {position:static;padding:.8rem .9rem;} main {padding-inline:.65rem;} #tab-lab .card {padding:.8rem;}
+      header .header-container,header .header-actions,.scene-controls,.slider-header,.card-title {flex-wrap:wrap;}
+      .scene-controls {gap:.3rem;} .grid-2>*,.card,.table-container {min-width:0;}
+      #lightComparison {padding:.75rem;} .tabs-nav {position:static;}
+      .lab-metrics-bar {grid-template-columns:repeat(2,minmax(0,1fr));}
+      .metric-label,.comparison-pair {overflow-wrap:anywhere;}
+      .chart-canvas-wrap {max-width:100%;}
+    }
+    @media(prefers-reduced-motion:reduce){.tab-pane.active {animation:none;}}
   </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
@@ -744,10 +766,10 @@
       </div>
       <div class="header-actions">
         <button class="btn btn-outline btn-sm no-print" id="btnRandomExp" title="Случайный эксперимент" data-i18n-title="randomExp">
-          🎲 <span data-i18n="randomExpBtn">Случайный опыт</span>
+          <span data-i18n="randomExpBtn">🎲 Случайный опыт</span>
         </button>
         <button class="btn btn-outline btn-sm no-print" id="btnResetAll" title="Сброс симулятора" data-i18n-title="resetBtn">
-          🔄 <span data-i18n="resetBtn">Сброс</span>
+          <span data-i18n="resetBtn">🔄 Сброс</span>
         </button>
         <div class="lang-switcher">
           <button class="lang-btn active" data-lang="ru">RU</button>
@@ -761,7 +783,7 @@
   <!-- Balanced Formula Banner -->
   <div class="equation-bar">
     <span data-i18n="equationLabel">Сбалансированное уравнение фотосинтеза:</span>
-    <span class="formula-badge">6CO₂ + 6H₂O + свет ➔ C₆H₁₂O₆ + 6O₂</span>
+    <span class="formula-badge" id="summaryEquation">6CO₂ + 6H₂O + свет ➔ C₆H₁₂O₆ + 6O₂</span>
   </div>
 
   <!-- Navigation Tabs -->
@@ -792,10 +814,10 @@
   <main>
 
     <!-- TAB 1: LABORATORY -->
-    <div id="tab-lab" class="tab-pane active">
+    <div id="tab-lab" data-noi18n class="tab-pane active">
       
       <!-- Limiting factor banner -->
-      <div class="limiting-factor-card" id="limitingCard">
+      <div class="limiting-factor-card" data-noi18n id="limitingCard">
         <div class="limiting-icon" id="limitingIcon">⚠️</div>
         <div class="limiting-content">
           <h3 id="limitingTitle">Ограничивающий фактор: Интенсивность освещения</h3>
@@ -824,24 +846,24 @@
           <!-- Live metrics -->
           <div class="lab-metrics-bar">
             <div class="metric-box highlight">
-              <div class="metric-label" data-i18n="rateLabel">Скорость фотосинтеза</div>
-              <div class="metric-value" id="valRate">72.4</div>
+              <div class="metric-label" data-i18n="rateLabel">Индекс скорости</div>
+              <div class="metric-value" id="valRate">—</div>
               <div class="metric-sub" data-i18n="rateUnit">усл. ед.</div>
             </div>
             <div class="metric-box">
               <div class="metric-label" data-i18n="percentMaxLabel">От максимума</div>
-              <div class="metric-value" id="valPercent">72%</div>
+              <div class="metric-value" id="valPercent">—</div>
               <div class="metric-sub">max: 100%</div>
             </div>
             <div class="metric-box">
               <div class="metric-label" data-i18n="o2Label">Выделено O₂</div>
-              <div class="metric-value" id="valO2">148</div>
-              <div class="metric-sub" data-i18n="bubblesUnit">усл. пузырьков</div>
+              <div class="metric-value" id="valO2">0</div>
+              <div class="metric-sub" data-i18n="bubblesUnit">метки анимации</div>
             </div>
             <div class="metric-box">
               <div class="metric-label" data-i18n="sugarLabel">Синтез сахара</div>
-              <div class="metric-value" id="valSugar">24.6</div>
-              <div class="metric-sub" data-i18n="sugarUnit">усл. мг глюкозы</div>
+              <div class="metric-value" id="valSugar">0</div>
+              <div class="metric-sub" data-i18n="sugarUnit">метки анимации</div>
             </div>
           </div>
         </div>
@@ -856,50 +878,64 @@
           <!-- 1. Light Slider -->
           <div class="slider-item">
             <div class="slider-header">
-              <span class="slider-title">☀️ <span data-i18n="sliderLight">Интенсивность света</span></span>
+              <span class="slider-title">☀️ <span id="nameLight" data-i18n="sliderLight">Интенсивность света</span></span>
               <span class="slider-value" id="numLight">80%</span>
             </div>
-            <input type="range" min="0" max="100" value="80" class="slider-input" id="sliderLight">
+            <input type="range" min="0" max="100" value="80" class="slider-input" id="sliderLight" aria-labelledby="nameLight" aria-describedby="compareLightGuide">
             <div class="slider-desc" data-i18n="sliderLightDesc">Энергия фотонов для фотолиза воды и синтеза АТФ в тилакоидах. При 0% фотосинтез прекращается.</div>
           </div>
 
+          <section id="lightComparison" data-noi18n aria-labelledby="compareLightTitle">
+            <h2 id="compareLightTitle"></h2><p id="compareLightGuide"></p>
+            <button type="button" class="btn btn-outline btn-sm" id="btnAnchorLight"></button>
+            <div class="comparison-pair">
+              <div><b id="modelLabelA"></b><span id="modelRateA"></span></div>
+              <div><b id="modelLabelB"></b><span id="modelRateB"></span></div>
+            </div>
+            <p id="modelDelta"></p><p id="modelChanged"></p><p id="modelFixed"></p>
+            <p id="modelVerdict" role="status"></p>
+            <p id="modelLimit"></p>
+            <details><summary id="modelMethod"></summary><p id="modelAssumptions"></p>
+              <p id="teacherPrompt"></p><a id="teacherBioSource" href="https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis"></a>
+            </details>
+          </section>
           <!-- 2. CO2 Slider -->
           <div class="slider-item">
             <div class="slider-header">
-              <span class="slider-title">💨 <span data-i18n="sliderCo2">Концентрация CO₂</span></span>
+              <span class="slider-title">💨 <span id="nameCo2" data-i18n="sliderCo2">Концентрация CO₂</span></span>
               <span class="slider-value" id="numCo2">400 ppm</span>
             </div>
-            <input type="range" min="0" max="1000" step="10" value="400" class="slider-input" id="sliderCo2">
+            <input type="range" min="0" max="1000" step="10" value="400" class="slider-input" id="sliderCo2" aria-labelledby="nameCo2">
             <div class="slider-desc" data-i18n="sliderCo2Desc">Углекислый газ поступает через устьица и является источником углерода для цикла Кальвина.</div>
           </div>
 
           <!-- 3. Temp Slider -->
           <div class="slider-item">
             <div class="slider-header">
-              <span class="slider-title">🌡️ <span data-i18n="sliderTemp">Температура воздуха</span></span>
+              <span class="slider-title">🌡️ <span id="nameTemp" data-i18n="sliderTemp">Температура воздуха</span></span>
               <span class="slider-value" id="numTemp">25 °C</span>
             </div>
-            <input type="range" min="0" max="50" step="1" value="25" class="slider-input" id="sliderTemp">
+            <input type="range" min="0" max="50" step="1" value="25" class="slider-input" id="sliderTemp" aria-labelledby="nameTemp">
             <div class="slider-desc" data-i18n="sliderTempDesc">Ферментативный оптимум ~25–30°C (фермент Рубиско). При температуре >42°C начинается тепловая денатурация.</div>
           </div>
 
           <!-- 4. Water Slider -->
           <div class="slider-item">
             <div class="slider-header">
-              <span class="slider-title">💧 <span data-i18n="sliderWater">Доступность воды</span></span>
+              <span class="slider-title">💧 <span id="nameWater" data-i18n="sliderWater">Доступность воды</span></span>
               <span class="slider-value" id="numWater">80%</span>
             </div>
-            <input type="range" min="0" max="100" value="80" class="slider-input" id="sliderWater">
+            <input type="range" min="0" max="100" value="80" class="slider-input" id="sliderWater" aria-labelledby="nameWater">
             <div class="slider-desc" data-i18n="sliderWaterDesc">Вода участвует в фотолизе. При засухе устьица закрываются, резко снижая поступление CO₂.</div>
           </div>
 
           <!-- 5. Chlorophyll Slider -->
           <div class="slider-item">
             <div class="slider-header">
-              <span class="slider-title">🌿 <span data-i18n="sliderChl">Содержание хлорофилла</span></span>
+              <span class="slider-title">🌿 <span id="nameChl" data-i18n="sliderChl">Содержание хлорофилла</span></span>
               <span class="slider-value" id="numChl">100%</span>
             </div>
-            <input type="range" min="0" max="100" value="100" class="slider-input" id="sliderChl">
+            <input type="range" min="0" max="100" value="100" class="slider-input" id="sliderChl" aria-labelledby="nameChl">
             <div class="slider-desc" data-i18n="sliderChlDesc">Зелёный пигмент мембран тилакоидов. При хлорозе способность листа улавливать фотоны света снижается.</div>
           </div>
 
@@ -987,10 +1023,10 @@
     </div>
 
     <!-- TAB 3: FACTORS & ANALYSIS -->
-    <div id="tab-factors" class="tab-pane">
+    <div id="tab-factors" data-noi18n class="tab-pane">
       <div class="card">
         <div class="card-title">
-          <span data-i18n="chartsTitle">📊 Графики зависимости скорости фотосинтеза</span>
+          <span id="chartTitle39" data-i18n="chartsTitle">📊 Графики зависимости скорости фотосинтеза</span>
           <div style="display: flex; gap: 0.5rem;">
             <button class="btn btn-sm btn-outline" id="btnExportChartPng" data-i18n="exportPng">📥 Экспорт графика в PNG</button>
           </div>
@@ -1004,10 +1040,10 @@
         </div>
 
         <div class="chart-canvas-wrap">
-          <canvas id="analysisChartCanvas" class="chart-canvas"></canvas>
+          <canvas id="analysisChartCanvas" role="img" aria-describedby="chartAnnotation" aria-labelledby="chartTitle39" class="chart-canvas"></canvas>
         </div>
 
-        <div style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;" id="chartAnnotation">
+        <div style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted); line-height: 1.4;" data-noi18n id="chartAnnotation">
           <!-- Dynamic chart commentary -->
         </div>
       </div>
@@ -1024,7 +1060,7 @@
     </div>
 
     <!-- TAB 4: EXPERIMENTS -->
-    <div id="tab-experiments" class="tab-pane">
+    <div id="tab-experiments" data-noi18n class="tab-pane">
       <div class="card">
         <div class="card-title">
           <span>🚀 <span data-i18n="presetsTitle">Готовые экспериментальные сценарии</span></span>
@@ -1039,7 +1075,7 @@
       <!-- Results Table -->
       <div class="card">
         <div class="card-title">
-          <span>📋 <span data-i18n="tableTitle">Журнал наблюдений и измерений</span></span>
+          <span>📋 <span data-i18n="tableTitle">Журнал расчётных сценариев</span></span>
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
             <button class="btn btn-sm btn-primary" id="btnRecordTable" data-i18n="recordBtn">➕ Записать текущий опыт</button>
             <button class="btn btn-sm btn-outline" id="btnExportCsv" data-i18n="exportCsv">📁 Экспорт CSV</button>
@@ -1054,16 +1090,16 @@
               <tr>
                 <th>#</th>
                 <th data-i18n="thCond">Условия опыта</th>
-                <th>Свет</th>
+                <th id="lightTableHead">Свет</th>
                 <th>CO₂</th>
                 <th>T, °C</th>
                 <th>H₂O</th>
-                <th>Хлорофилл</th>
+                <th id="chlTableHead">Хлорофилл</th>
                 <th data-i18n="thRate">Скорость (усл. ед.)</th>
                 <th data-i18n="thLimiting">Ограничивающий фактор</th>
               </tr>
             </thead>
-            <tbody id="expTableBody">
+            <tbody data-noi18n id="expTableBody">
               <!-- Rows added dynamically -->
             </tbody>
           </table>
@@ -1147,13 +1183,13 @@
         dayMode: "День",
         nightMode: "Ночь",
         copyData: "Копировать",
-        rateLabel: "Скорость фотосинтеза",
+        rateLabel: "Индекс скорости",
         rateUnit: "усл. ед.",
-        percentMaxLabel: "От максимума",
-        o2Label: "Выделено O₂",
-        bubblesUnit: "усл. пузырьков",
-        sugarLabel: "Синтез сахара",
-        sugarUnit: "усл. мг глюкозы",
+        percentMaxLabel: "Доля шкалы",
+        o2Label: "Счётчик O₂",
+        bubblesUnit: "метки анимации",
+        sugarLabel: "Счётчик сахара",
+        sugarUnit: "метки анимации",
         controlsTitle: "⚙️ Регулируемые параметры среды",
         resetSliders: "Сбросить",
         sliderLight: "Интенсивность света",
@@ -1161,7 +1197,7 @@
         sliderCo2: "Концентрация CO₂",
         sliderCo2Desc: "Углекислый газ поступает через устьица и является источником углерода для цикла Кальвина.",
         sliderTemp: "Температура воздуха",
-        sliderTempDesc: "Ферментативный оптимум ~25–30°C (фермент Рубиско). При температуре >42°C начинается тепловая денатурация.",
+        sliderTempDesc: "В модели максимум при 28 °C. У реальных растений температурный отклик различается.",
         sliderWater: "Доступность воды",
         sliderWaterDesc: "Вода участвует в фотолизе. При засухе устьица закрываются, резко снижая поступление CO₂.",
         sliderChl: "Содержание хлорофилла",
@@ -1183,17 +1219,17 @@
         graphCo2Btn: "💨 Зависимость от CO₂",
         graphTempBtn: "🌡️ Зависимость от температуры",
         liebigTitle: "Закон лимитирующего фактора (Закон минимума Либиха)",
-        liebigText: "Интенсивность фотосинтеза определяется тем фактором среды, который находится в наибольшем недостатке по отношению к оптимуму. Например, если в воздухе не хватает углекислого газа, увеличение освещённости не приведёт к росту скорости процесса, пока не будет восполнен дефицит CO₂.",
+        liebigText: "В этой схеме ресурсы сравниваются по правилу минимума, а температура действует отдельно как множитель. Реальные взаимодействия сложнее.",
         presetsTitle: "🚀 Готовые экспериментальные сценарии",
         presetsHint: "Нажмите на карточку для мгновенной загрузки условий",
-        tableTitle: "📋 Журнал наблюдений и измерений",
+        tableTitle: "Журнал расчётных сценариев",
         recordBtn: "➕ Записать текущий опыт",
         exportCsv: "📁 Экспорт CSV",
         printSheet: "🖨️ Печать листа A4",
         clearTable: "🗑️ Очистить",
         thCond: "Условия опыта",
-        thRate: "Скорость (усл. ед.)",
-        thLimiting: "Ограничивающий фактор",
+        thRate: "Индекс (усл. ед.)",
+        thLimiting: "Ограничение модели",
         emptyNotice: "Журнал пока пуст. Изменяйте параметры и нажимайте «Записать текущий опыт»!",
         trainerHeader: "Интерактивный биологический тренажёр",
         tier1: "Уровень 1: Базовый",
@@ -1221,13 +1257,13 @@
         dayMode: "Күндіз",
         nightMode: "Түн",
         copyData: "Көшіру",
-        rateLabel: "Фотосинтез жылдамдығы",
+        rateLabel: "Жылдамдық индексі",
         rateUnit: "шартты бірлік",
-        percentMaxLabel: "Максимумнан үлес",
-        o2Label: "Бөлінген O₂",
-        bubblesUnit: "шартты көпіршік",
-        sugarLabel: "Қант түзілуі",
-        sugarUnit: "мг глюкоза",
+        percentMaxLabel: "Шкала үлесі",
+        o2Label: "O₂ санауышы",
+        bubblesUnit: "анимация белгілері",
+        sugarLabel: "Қант санауышы",
+        sugarUnit: "анимация белгілері",
         controlsTitle: "⚙️ Ортаның реттелетін параметрлері",
         resetSliders: "Қалпына келтіру",
         sliderLight: "Жарық қарқындылығы",
@@ -1235,7 +1271,7 @@
         sliderCo2: "CO₂ концентрациясы",
         sliderCo2Desc: "Көмірқышқыл газы лептесіктер арқылы енеді және Кальвин циклі үшін көміртектің негізгі көзі болып табылады.",
         sliderTemp: "Ауа температурасы",
-        sliderTempDesc: "Ферменттік оптимум ~25–30°C (Рубиско ферменті). >42°C кезінде ферменттердің денатурациясы басталады.",
+        sliderTempDesc: "Модельде ең жоғары мән 28 °C кезінде алынады. Нақты өсімдіктердің температураға жауабы әртүрлі.",
         sliderWater: "Судың қолжетімділігі",
         sliderWaterDesc: "Су фотолизге қатысады. Құрғақшылық кезінде лептесіктер жабылып, CO₂ келуін күрт азайтады.",
         sliderChl: "Хлорофилл мөлшері",
@@ -1257,17 +1293,17 @@
         graphCo2Btn: "💨 CO₂-ге тәуелділік",
         graphTempBtn: "🌡️ Температураға тәуелділік",
         liebigTitle: "Шектеуші фактор заңы (Либихтің минимум заңы)",
-        liebigText: "Фотосинтез қарқындылығы оңтайлы мәнге қатысты ең аз мөлшерде тұрған шектеуші фактормен анықталады. Егер көмірқышқыл газы жетіспесе, жарықты қанша арттырса да үдеріс жылдамдығы өспейді.",
+        liebigText: "Бұл сызбада ресурстар минимум ережесі арқылы салыстырылады, ал температура жеке көбейткіш ретінде әсер етеді. Табиғи өзара байланыстар күрделірек.",
         presetsTitle: "🚀 Дайын тәжірибелік сценарийлер",
         presetsHint: "Шарттарды бірден жүктеу үшін карточканы басыңыз",
-        tableTitle: "📋 Бақылаулар мен өлшеулер журналы",
+        tableTitle: "Есептік нұсқалар журналы",
         recordBtn: "➕ Ағымдағы тәжірибені жазу",
         exportCsv: "📁 CSV экспорт",
         printSheet: "🖨️ A4 парағын басып шығару",
         clearTable: "🗑️ Тазалау",
         thCond: "Тәжірибе шарты",
-        thRate: "Жылдамдық (шартты бірлік)",
-        thLimiting: "Шектеуші фактор",
+        thRate: "Индекс (шартты бірлік)",
+        thLimiting: "Модельдегі шектеу",
         emptyNotice: "Журнал әзірге бос. Параметрлерді өзгертіп, «Ағымдағы тәжірибені жазу» түймесін басыңыз!",
         trainerHeader: "Интерактивті биологиялық жаттықтырғыш",
         tier1: "1-деңгей: Базалық",
@@ -1295,13 +1331,13 @@
         dayMode: "Day",
         nightMode: "Night",
         copyData: "Copy",
-        rateLabel: "Photosynthetic Rate",
+        rateLabel: "Rate index",
         rateUnit: "rel. units",
-        percentMaxLabel: "% of Maximum",
-        o2Label: "O₂ Released",
-        bubblesUnit: "rel. bubbles",
-        sugarLabel: "Sugar Produced",
-        sugarUnit: "rel. mg glucose",
+        percentMaxLabel: "Share of scale",
+        o2Label: "O₂ counter",
+        bubblesUnit: "animation tokens",
+        sugarLabel: "Sugar counter",
+        sugarUnit: "animation tokens",
         controlsTitle: "⚙️ Environmental Controls",
         resetSliders: "Reset",
         sliderLight: "Light Intensity",
@@ -1309,7 +1345,7 @@
         sliderCo2: "CO₂ Concentration",
         sliderCo2Desc: "Carbon dioxide enters through stomata and serves as the carbon source for the Calvin Cycle.",
         sliderTemp: "Air Temperature",
-        sliderTempDesc: "Enzymatic optimum ~25–30°C (RuBisCO enzyme). At >42°C thermal denaturation occurs.",
+        sliderTempDesc: "The model peaks at 28 °C. Real plants differ in their temperature response.",
         sliderWater: "Water Availability",
         sliderWaterDesc: "Water participates in photolysis. During drought, stomata close, drastically reducing CO₂ intake.",
         sliderChl: "Chlorophyll Content",
@@ -1331,17 +1367,17 @@
         graphCo2Btn: "💨 CO₂ Curve",
         graphTempBtn: "🌡️ Temperature Curve",
         liebigTitle: "Law of the Limiting Factor (Liebig's Minimum)",
-        liebigText: "The photosynthetic rate is controlled by the factor that is nearest to its minimum. If CO₂ is deficient, increasing light intensity will not elevate the rate until the CO₂ deficit is addressed.",
+        liebigText: "Resources enter this teaching rule through a minimum; temperature acts separately as a multiplier. Natural interactions are more complex.",
         presetsTitle: "🚀 Predefined Experimental Scenarios",
         presetsHint: "Click any scenario card to instantly load parameters",
-        tableTitle: "📋 Observation & Measurement Log",
+        tableTitle: "Calculated scenario log",
         recordBtn: "➕ Record Current Trial",
         exportCsv: "📁 Export CSV",
         printSheet: "🖨️ Print A4 Sheet",
         clearTable: "🗑️ Clear",
         thCond: "Conditions",
-        thRate: "Rate (rel. units)",
-        thLimiting: "Limiting Factor",
+        thRate: "Index (rel. units)",
+        thLimiting: "Model constraint",
         emptyNotice: "Log is currently empty. Adjust sliders and click 'Record Current Trial'!",
         trainerHeader: "Interactive Biology Trainer",
         tier1: "Tier 1: Basic",
@@ -1356,22 +1392,134 @@
       }
     };
 
+    const MODEL_WORDS = {
+  "ru": {
+    "ct": "Сравните освещённость",
+    "guide": "A — исходные условия, B — текущие. Измените только свет, например с 80% до 20%. Сравните индекс скорости, а не число пузырьков.",
+    "snap": "Взять текущие условия за A",
+    "a": "Исходный вариант A",
+    "b": "Текущий вариант B",
+    "delta": "Разница B − A",
+    "changed": "Изменилось",
+    "fixed": "Без изменений",
+    "none": "ничего",
+    "ident": "Пока A и B совпадают. Измените освещённость.",
+    "lightOnly": "Изменился только свет: разницу можно отнести к нему в этой модели.",
+    "sameRate": "Изменился только свет, но индекс на показанной шкале прежний. Проверьте, достигнуто ли плато.",
+    "mixed": "Свет не единственное различие: по этой паре нельзя выделить его влияние.",
+    "limitNote": "Это расчётный индекс 0–100, не измерение растения. Счётчики O₂ и сахара иллюстрируют анимацию, а не объём или массу.",
+    "teach": "Учителю: как устроена модель",
+    "meth": "Модель берёт меньший из трёх коэффициентов (свет с учётом хлорофилла, CO₂, вода), умножает его на температурный коэффициент и на 100. Верхняя точка температурной кривой задана при 28 °C. Дыхание, различия видов и адаптация не моделируются.",
+    "prompt": "Для обсуждения: почему при слабом свете его прибавка меняет индекс, а при дальнейшем увеличении он может перестать расти?",
+    "source": "О биологии процесса: OpenStax, Biology 2e, §8.1 (не источник коэффициентов)",
+    "names": [
+      "свет",
+      "CO₂",
+      "температура",
+      "вода",
+      "хлорофилл"
+    ],
+    "units": "усл. ед.",
+    "coefficient": "Наименьший ресурсный коэффициент",
+    "capture": "свет с учётом хлорофилла",
+    "all": "ресурсы на верхней границе шкалы",
+    "thermal": "Температурный коэффициент",
+    "zeroTemp": "При этой температуре расчётный индекс равен нулю.",
+    "formula": "Индекс модели",
+    "trial": "Сценарий",
+    "chartNote": "Кривая — расчёт для показанных условий, а не результаты наблюдений. Меняется один параметр. Плато возможно, когда дальнейший рост этого фактора уже не увеличивает итоговый индекс.",
+    "tempChart": "Расчётный максимум температурной кривой задан при 28 °C. Это не универсальный оптимум и не диагноз повреждения растения."
+  },
+  "kz": {
+    "ct": "Жарық деңгейін салыстырыңыз",
+    "guide": "A — бастапқы, B — ағымдағы жағдай. Тек жарықты өзгертіңіз, мысалы, 80%-дан 20%-ға дейін. Көпіршік санын емес, жылдамдық индексін салыстырыңыз.",
+    "snap": "Ағымдағы жағдайды A ретінде алу",
+    "a": "Бастапқы A нұсқасы",
+    "b": "Ағымдағы B нұсқасы",
+    "delta": "Айырмасы B − A",
+    "changed": "Өзгерді",
+    "fixed": "Өзгеріссіз",
+    "none": "жоқ",
+    "ident": "Әзірше A мен B бірдей. Жарық деңгейін өзгертіңіз.",
+    "lightOnly": "Тек жарық өзгерді: осы модельдегі айырманы жарықтың әсерімен байланыстыруға болады.",
+    "sameRate": "Тек жарық өзгерді, бірақ көрсетілген шкаладағы индекс сол күйінде. Қисықтың тұрақты бөлігіне жеткен-жетпегенін тексеріңіз.",
+    "mixed": "Жалғыз айырмашылық жарық емес: бұл екі жағдайдан жарықтың жеке әсерін анықтау мүмкін емес.",
+    "limitNote": "Бұл 0–100 аралығындағы есептік индекс, өсімдіктен алынған өлшем емес. O₂ мен қант санауыштары анимацияны көрсетеді, көлемді не массаны өлшемейді.",
+    "teach": "Мұғалімге: модель қалай жұмыс істейді",
+    "meth": "Модель үш коэффициенттің (хлорофилл ескерілген жарық, CO₂, су) ең кішісін алып, оны температура коэффициентіне және 100-ге көбейтеді. Температура қисығының ең жоғары нүктесі 28 °C деп алынған. Тыныс алу, түр айырмашылығы және бейімделу ескерілмейді.",
+    "prompt": "Талқылауға: жарық әлсіз болғанда оны арттыру индексті неге өзгертеді? Жарықты одан әрі күшейткенде индекс неге өспей қалуы мүмкін?",
+    "source": "Үдерістің биологиясы: OpenStax, Biology 2e, §8.1 (коэффициенттердің дереккөзі емес)",
+    "names": [
+      "жарық",
+      "CO₂",
+      "температура",
+      "су",
+      "хлорофилл"
+    ],
+    "units": "шартты бірлік",
+    "coefficient": "Ең төмен ресурс коэффициенті",
+    "capture": "хлорофилл ескерілген жарық",
+    "all": "ресурстар шкаланың жоғарғы шегінде",
+    "thermal": "Температура коэффициенті",
+    "zeroTemp": "Бұл температурада есептік индекс нөлге тең.",
+    "formula": "Модель индексі",
+    "trial": "Нұсқа",
+    "chartNote": "Қисық — көрсетілген шарттар бойынша есеп, бақылау нәтижесі емес. Бір параметр өзгереді. Бұл фактордың артуы индексті енді көтермесе, қисық тұрақты болады.",
+    "tempChart": "Температура қисығының ең жоғары нүктесі модельде 28 °C деп алынған. Бұл барлық өсімдікке ортақ оңтайлы температура немесе зақымдану белгісі емес."
+  },
+  "en": {
+    "ct": "Compare light levels",
+    "guide": "A is the reference and B the current setting. Change only light, for example from 80% to 20%. Compare the rate index, not the bubble count.",
+    "snap": "Use current settings as A",
+    "a": "Reference A",
+    "b": "Current B",
+    "delta": "Difference B − A",
+    "changed": "Changed",
+    "fixed": "Held constant",
+    "none": "none",
+    "ident": "A and B match. Change the light setting.",
+    "lightOnly": "Only light changed: within this model the difference can be attributed to light.",
+    "sameRate": "Only light changed, but the displayed index stayed the same. Check for a plateau.",
+    "mixed": "Light is not the only difference: this pair cannot isolate its effect.",
+    "limitNote": "This is a calculated 0–100 index, not a plant measurement. Oxygen and sugar counters illustrate the animation, not an actual volume or mass.",
+    "teach": "For teachers: how the model works",
+    "meth": "The model takes the smallest of three resource factors (light adjusted for chlorophyll, CO₂ and water), then multiplies by a temperature factor and 100. Its temperature curve peaks at 28 °C by design. It does not represent respiration, species differences or acclimation.",
+    "prompt": "Discussion: why can extra light increase the index at first, but then stop changing it?",
+    "source": "Process biology: OpenStax, Biology 2e, §8.1 (not the source of model coefficients)",
+    "names": [
+      "light",
+      "CO₂",
+      "temperature",
+      "water",
+      "chlorophyll"
+    ],
+    "units": "rel. units",
+    "coefficient": "Lowest resource factor",
+    "capture": "light adjusted for chlorophyll",
+    "all": "all resources at the top of the scale",
+    "thermal": "Temperature factor",
+    "zeroTemp": "At this temperature the model index is zero.",
+    "formula": "Model index",
+    "trial": "Scenario",
+    "chartNote": "This curve is calculated with the displayed settings. It is not experimental data. One parameter varies; the index may plateau once that factor no longer limits the result.",
+    "tempChart": "This model’s temperature curve peaks at 28 °C by design. It is not a universal optimum or a diagnosis of plant damage."
+  }
+};
+    const DEFAULTS=Object.freeze({light:80,co2:400,temp:25,water:80,chlorophyll:100});
+    const ENV={light:['Light',100,1,'%'],co2:['Co2',1000,10,' ppm'],temp:['Temp',50,1,' °C'],water:['Water',100,1,'%'],chlorophyll:['Chl',100,1,'%']};
+    const validParam=(k,n)=>Number.isFinite(n)&&Number.isInteger(n)&&n>=0&&n<=ENV[k][1]&&n%ENV[k][2]===0;
+    const validSet=p=>p&&Object.keys(ENV).every(k=>validParam(k,p[k]));
     // --- APPLICATION STATE ---
     const STATE = {
       lang: 'ru',
       activeTab: 'lab',
-      isPlaying: true,
+      isPlaying: !matchMedia('(prefers-reduced-motion: reduce)').matches,
       isDay: true,
-      params: {
-        light: 80,
-        co2: 400,
-        temp: 25,
-        water: 80,
-        chlorophyll: 100
-      },
+      params: {...DEFAULTS},
+      anchor: {...DEFAULTS},
       currentRate: 0,
-      totalO2: 120,
-      totalSugar: 20,
+      totalO2: 0,
+      totalSugar: 0,
       limitingKey: 'light',
       selectedGraph: 'light',
       selectedPhase: 'light',
@@ -1387,66 +1535,19 @@
     function calculatePhotosynthesis(params) {
       const { light, co2, temp, water, chlorophyll } = params;
 
-      // Light factor with saturation
-      if (light <= 0 || chlorophyll <= 0) {
-        return { rate: 0, limiting: 'light', factors: { fL: 0, fC: 0, fW: 0, fT: 0 } };
-      }
-      const kL = 25;
-      const fL_raw = (light / (light + kL)) * ((100 + kL) / 100);
-      const fL = Math.max(0, Math.min(1, fL_raw * (chlorophyll / 100)));
-
-      // CO2 factor with saturation (0 - 1000 ppm)
-      if (co2 <= 0) {
-        return { rate: 0, limiting: 'co2', factors: { fL, fC: 0, fW: 0, fT: 0 } };
-      }
-      const kC = 200;
-      const fC_raw = (co2 / (co2 + kC)) * ((1000 + kC) / 1000);
-      const fC = Math.max(0, Math.min(1, fC_raw));
-
-      // Water factor
-      if (water <= 0) {
-        return { rate: 0, limiting: 'water', factors: { fL, fC, fW: 0, fT: 0 } };
-      }
-      const kW = 18;
-      const fW_raw = (water / (water + kW)) * ((100 + kW) / 100);
-      const fW = Math.max(0, Math.min(1, fW_raw));
-
-      // Temperature enzymatic bell-curve
-      let fT = 0;
-      if (temp > 0 && temp < 48) {
-        if (temp <= 28) {
-          fT = Math.exp(-Math.pow(temp - 28, 2) / (2 * 11 * 11));
-        } else {
-          fT = Math.exp(-Math.pow(temp - 28, 2) / (2 * 7 * 7));
-        }
-      }
-      fT = Math.max(0, Math.min(1, fT));
-
-      if (fT <= 0.001) {
-        return { rate: 0, limiting: 'temp', factors: { fL, fC, fW, fT: 0 } };
-      }
-
-      // Substrate by Liebig Law
-      const substrate = Math.min(fL, fC, fW);
-      const rate = Math.round(100 * substrate * fT * 10) / 10;
-
-      // Limiting factor determination
-      const list = [
-        { key: 'light', val: fL },
-        { key: 'co2', val: fC },
-        { key: 'water', val: fW },
-        { key: 'temp', val: fT }
-      ];
-      if (chlorophyll < 40 && fL < fC && fL < fW) {
-        list[0].key = 'chlorophyll';
-      }
-      list.sort((a, b) => a.val - b.val);
-
-      return {
-        rate: Math.max(0, Math.min(100, rate)),
-        limiting: list[0].key,
-        factors: { fL, fC, fW, fT }
-      };
+      // Normalized classroom coefficients. The score is not a gas-exchange model.
+      const saturate=(x,k,top)=>x/(x+k)*(top+k)/top;
+      const fL=saturate(light,25,100)*chlorophyll/100;
+      const fC=saturate(co2,200,1000),fW=saturate(water,18,100);
+      const fT=temp>0&&temp<48?Math.exp(-.5*((temp-28)/(temp<=28?11:7))**2):0;
+      const min=Math.min(fL,fC,fW);
+      const rate=Math.max(0,Math.min(100,Math.round(1000*min*fT)/10));
+      const capture=chlorophyll===100 || (light===0&&chlorophyll>0)?'light':
+        (light===100 || (chlorophyll===0&&light>0)?'chlorophyll':'capture');
+      const constraints=min>=1-1e-12?[]:[[capture,fL],['co2',fC],['water',fW]]
+        .filter(([,n])=>Math.abs(n-min)<1e-10).map(([key])=>key);
+      const limiting=fT===0?['temp',...(min===0?constraints:[])].join('+'):(constraints.join('+')||(fT<1?'temp':'none'));
+      return {rate,limiting,constraints,min,factors:{fL,fC,fW,fT}};
     }
 
     // --- 10 PRESET EXPERIMENTS ---
@@ -1454,8 +1555,8 @@
       {
         id: 'ideal',
         icon: '🌟',
-        title: { ru: 'Идеальные условия', kz: 'Оңтайлы жағдайлар', en: 'Optimal Conditions' },
-        desc: { ru: 'Высокий свет, достаток CO₂ и воды, температура 26°C. Максимальный фотосинтез.', kz: 'Жоғары жарық, жеткілікті CO₂ мен су, 26°C. Максималды фотосинтез.', en: 'High light, abundant CO₂ & water, 26°C. Peak photosynthesis.' },
+        title: {"ru": "Достаток ресурсов", "kz": "Ресурстар жеткілікті", "en": "Abundant resources"},
+        desc: {"ru": "Много света и ресурсов. Сравните расчётный индекс с верхней границей шкалы.", "kz": "Жарық пен ресурстар жеткілікті. Есептік индексті шкаланың жоғарғы шегімен салыстырыңыз.", "en": "Light and resources are abundant. Compare the calculated index with the top of its scale."},
         params: { light: 85, co2: 700, temp: 26, water: 90, chlorophyll: 100 }
       },
       {
@@ -1490,7 +1591,7 @@
         id: 'overheating',
         icon: '🔥',
         title: { ru: 'Перегрев растения', kz: 'Өсімдіктің қызып кетуі', en: 'Thermal Overheating' },
-        desc: { ru: 'Температура 45°C. Тепловая денатурация белков-ферментов стромы хлоропласта.', kz: 'Температура 45°C. Хлоропласт стромасы ферменттерінің денатурациясы.', en: 'Temperature 45°C. Thermal denaturation of stroma enzymes.' },
+        desc: {"ru": "При 45 °C температурный множитель модели низок. Это не измерение повреждения листа.", "kz": "45 °C кезінде модельдегі температура көбейткіші төмен. Бұл жапырақтың зақымдануын өлшемейді.", "en": "At 45 °C the model has a small temperature multiplier. It is not measuring actual leaf damage."},
         params: { light: 85, co2: 450, temp: 45, water: 75, chlorophyll: 100 }
       },
       {
@@ -2137,6 +2238,10 @@
     // --- APPLICATION LOGIC & CONTROLLER ---
     document.addEventListener('DOMContentLoaded', () => {
       initStorage();
+      let siteLang;try {siteLang=localStorage.getItem('ul_lang');}catch{}
+      const preferred=[new URLSearchParams(location.search).get('lang'),siteLang,STATE.lang,'ru'].find(l=>['ru','kk','kz','en'].includes(l));
+      STATE.lang=preferred==='kk'?'kz':preferred;
+      STATE.isDay=STATE.params.light>0;
       setupLocalization();
       setupTabs();
       setupSliders();
@@ -2150,6 +2255,8 @@
 
       // Initial simulation cycle & canvas loop
       updateSimulationMetrics();
+      const tab=window.UL_I18N?.draft?.('photosynthesisTab',()=>STATE.activeTab);
+      if(typeof tab==='string'&&document.getElementById('tab-'+tab)?.matches('.tab-pane'))switchTab(tab);
       startAnimationLoop();
       renderChloroplast();
       renderMoleculesScheme();
@@ -2163,9 +2270,12 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (parsed.params) Object.assign(STATE.params, parsed.params);
+          if(parsed.params) for(const k of Object.keys(ENV)) if(validParam(k,parsed.params[k]))STATE.params[k]=parsed.params[k];
+          if(validSet(parsed.anchor))STATE.anchor=Object.fromEntries(Object.keys(ENV).map(k=>[k,parsed.anchor[k]]));
           if (parsed.lang && ['ru', 'kz', 'en'].includes(parsed.lang)) STATE.lang = parsed.lang;
-          if (Array.isArray(parsed.experiments)) STATE.experiments = parsed.experiments;
+          if(Array.isArray(parsed.experiments)) STATE.experiments=parsed.experiments.filter(row=>
+            row && Number.isSafeInteger(row.id) && row.id>0 && Number.isFinite(row.rate) && row.rate>=0 && row.rate<=100 &&
+            validSet({light:row.light,co2:row.co2,temp:row.temp,water:row.water,chlorophyll:row.chl}));
         }
       } catch (e) {
         console.warn('Storage load failed', e);
@@ -2175,6 +2285,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           params: STATE.params,
+          anchor: STATE.anchor,
           lang: STATE.lang,
           experiments: STATE.experiments
         }));
@@ -2190,6 +2301,9 @@
         btn.addEventListener('click', () => {
           const lang = btn.getAttribute('data-lang');
           setLanguage(lang);
+          const site=lang==='kz'?'kk':lang;
+          if(site!=='en'&&window.UL_I18N&&window.UL_I18N.lang!==site)window.UL_I18N.set(site);
+          else{const url=new URL(location.href);url.searchParams.set('lang',site);history.replaceState(history.state,'',url);}
         });
       });
       setLanguage(STATE.lang);
@@ -2198,8 +2312,9 @@
     function setLanguage(lang) {
       if (!I18N[lang]) return;
       STATE.lang = lang;
+      document.documentElement.lang=lang==='kz'?'kk':lang;
       document.querySelectorAll('.lang-btn').forEach(b => {
-        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        b.classList.toggle('active',b.dataset.lang===lang);b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
       });
 
       // Update text nodes with data-i18n
@@ -2218,6 +2333,11 @@
         }
       });
 
+      document.getElementById('summaryEquation').textContent='6CO₂ + 6H₂O + '+({ru:'свет',kz:'жарық',en:'light'}[lang])+' → C₆H₁₂O₆ + 6O₂';
+      document.getElementById('lightTableHead').textContent=MODEL_WORDS[lang].names[0];
+      document.getElementById('chlTableHead').textContent=MODEL_WORDS[lang].names[4];
+      syncSceneControls();
+      showComparison();
       // Update current dynamic elements
       updateLimitingFactorBanner();
       updatePhaseDescription();
@@ -2260,124 +2380,41 @@
 
     // --- SLIDERS & CONTROLS ---
     function setupSliders() {
-      const lightInput = document.getElementById('sliderLight');
-      const co2Input = document.getElementById('sliderCo2');
-      const tempInput = document.getElementById('sliderTemp');
-      const waterInput = document.getElementById('sliderWater');
-      const chlInput = document.getElementById('sliderChl');
-
-      function syncInputs() {
-        lightInput.value = STATE.params.light;
-        document.getElementById('numLight').innerText = STATE.params.light + '%';
-
-        co2Input.value = STATE.params.co2;
-        document.getElementById('numCo2').innerText = STATE.params.co2 + ' ppm';
-
-        tempInput.value = STATE.params.temp;
-        document.getElementById('numTemp').innerText = STATE.params.temp + ' °C';
-
-        waterInput.value = STATE.params.water;
-        document.getElementById('numWater').innerText = STATE.params.water + '%';
-
-        chlInput.value = STATE.params.chlorophyll;
-        document.getElementById('numChl').innerText = STATE.params.chlorophyll + '%';
+      function reset(full){
+        STATE.params={...DEFAULTS};STATE.anchor={...DEFAULTS};
+        if(full){STATE.totalO2=0;STATE.totalSugar=0;STATE.bubbles=[];}
+        updateSimulationMetrics();
       }
-
-      syncInputs();
-
-      lightInput.addEventListener('input', (e) => {
-        STATE.params.light = parseInt(e.target.value);
-        document.getElementById('numLight').innerText = STATE.params.light + '%';
-        if (STATE.params.light > 0 && !STATE.isDay) setDayNight(true);
-        updateSimulationMetrics();
+      for(const [k,[suffix]] of Object.entries(ENV)){
+        const el=document.getElementById('slider'+suffix);
+        el.addEventListener('input',()=>{if(validParam(k,el.valueAsNumber)){
+          STATE.params[k]=el.valueAsNumber;updateSimulationMetrics();
+        }});
+      }
+      document.getElementById('btnAnchorLight').addEventListener('click',()=>{
+        STATE.anchor={...STATE.params};showComparison();saveStorage();
       });
-
-      co2Input.addEventListener('input', (e) => {
-        STATE.params.co2 = parseInt(e.target.value);
-        document.getElementById('numCo2').innerText = STATE.params.co2 + ' ppm';
-        updateSimulationMetrics();
-      });
-
-      tempInput.addEventListener('input', (e) => {
-        STATE.params.temp = parseInt(e.target.value);
-        document.getElementById('numTemp').innerText = STATE.params.temp + ' °C';
-        updateSimulationMetrics();
-      });
-
-      waterInput.addEventListener('input', (e) => {
-        STATE.params.water = parseInt(e.target.value);
-        document.getElementById('numWater').innerText = STATE.params.water + '%';
-        updateSimulationMetrics();
-      });
-
-      chlInput.addEventListener('input', (e) => {
-        STATE.params.chlorophyll = parseInt(e.target.value);
-        document.getElementById('numChl').innerText = STATE.params.chlorophyll + '%';
-        updateSimulationMetrics();
-      });
-
-      document.getElementById('btnResetSliders').addEventListener('click', () => {
-        STATE.params = { light: 80, co2: 400, temp: 25, water: 80, chlorophyll: 100 };
-        syncInputs();
-        updateSimulationMetrics();
-      });
-
-      document.getElementById('btnResetAll').addEventListener('click', () => {
-        STATE.params = { light: 80, co2: 400, temp: 25, water: 80, chlorophyll: 100 };
-        STATE.totalO2 = 0;
-        STATE.totalSugar = 0;
-        setDayNight(true);
-        syncInputs();
-        updateSimulationMetrics();
-      });
-
-      document.getElementById('btnRandomExp').addEventListener('click', () => {
-        STATE.params.light = Math.floor(Math.random() * 101);
-        STATE.params.co2 = Math.floor(Math.random() * 95) * 10 + 50;
-        STATE.params.temp = Math.floor(Math.random() * 45) + 3;
-        STATE.params.water = Math.floor(Math.random() * 95) + 5;
-        STATE.params.chlorophyll = Math.floor(Math.random() * 80) + 20;
-        syncInputs();
+      document.getElementById('btnResetSliders').addEventListener('click',()=>reset(false));
+      document.getElementById('btnResetAll').addEventListener('click',()=>reset(true));
+      document.getElementById('btnRandomExp').addEventListener('click',()=>{
+        for(const [key,[,max,step]] of Object.entries(ENV)) STATE.params[key]=Math.floor(Math.random()*(max/step+1))*step;
         updateSimulationMetrics();
       });
     }
-
     function setDayNight(isDay) {
-      STATE.isDay = isDay;
-      const scene = document.getElementById('simScene');
-      const btn = document.getElementById('btnDayNight');
-      if (isDay) {
-        scene.classList.remove('night-mode');
-        btn.innerHTML = '☀️ ' + I18N[STATE.lang].dayMode;
-        if (STATE.params.light === 0) {
-          STATE.params.light = 80;
-          document.getElementById('sliderLight').value = 80;
-          document.getElementById('numLight').innerText = '80%';
-        }
-      } else {
-        scene.classList.add('night-mode');
-        btn.innerHTML = '🌙 ' + I18N[STATE.lang].nightMode;
-        STATE.params.light = 0;
-        document.getElementById('sliderLight').value = 0;
-        document.getElementById('numLight').innerText = '0%';
-      }
+      STATE.params.light=isDay?(STATE.params.light||80):0;
       updateSimulationMetrics();
     }
-
+    function syncSceneControls() {
+      STATE.isDay=STATE.params.light>0;
+      const d=I18N[STATE.lang], day=document.getElementById('btnDayNight'),play=document.getElementById('btnPlayPause');
+      document.getElementById('simScene').classList.toggle('night-mode',!STATE.isDay);
+      day.textContent=STATE.isDay?'☀️ '+d.dayMode:'🌙 '+d.nightMode;
+      play.textContent=(STATE.isPlaying?'⏸ '+d.pause:'▶ '+d.resume);play.setAttribute('aria-pressed',String(STATE.isPlaying));
+    }
     function setupSceneControls() {
-      const btnPlay = document.getElementById('btnPlayPause');
-      btnPlay.addEventListener('click', () => {
-        STATE.isPlaying = !STATE.isPlaying;
-        btnPlay.innerHTML = STATE.isPlaying 
-          ? ('⏸️ ' + I18N[STATE.lang].pause) 
-          : ('▶️ ' + I18N[STATE.lang].resume);
-      });
-
-      const btnDayNight = document.getElementById('btnDayNight');
-      btnDayNight.addEventListener('click', () => {
-        setDayNight(!STATE.isDay);
-      });
-
+      document.getElementById('btnPlayPause').addEventListener('click',()=>{STATE.isPlaying=!STATE.isPlaying;syncSceneControls();});
+      document.getElementById('btnDayNight').addEventListener('click',()=>setDayNight(!STATE.isDay));
       const btnCopy = document.getElementById('btnCopyData');
       btnCopy.addEventListener('click', () => {
         const text = `[Ұстаз Лаб Photosynthesis Simulator]\n` +
@@ -2402,16 +2439,40 @@
       document.getElementById('valO2').innerText = Math.floor(STATE.totalO2);
       document.getElementById('valSugar').innerText = (STATE.totalSugar).toFixed(1);
 
+      for(const [k,[suffix,,,unit]] of Object.entries(ENV)){
+        const el=document.getElementById('slider'+suffix),text=STATE.params[k]+unit;
+        el.value=STATE.params[k];el.setAttribute('aria-valuetext',text);document.getElementById('num'+suffix).textContent=text;
+      }
+      syncSceneControls();showComparison();
       updateLimitingFactorBanner();
       renderAnalysisChart();
       saveStorage();
     }
 
     function updateLimitingFactorBanner() {
-      const info = LIMITING_INFO[STATE.limitingKey] || LIMITING_INFO.light;
-      document.getElementById('limitingIcon').innerText = info.icon;
-      document.getElementById('limitingTitle').innerText = info.title[STATE.lang];
-      document.getElementById('limitingDesc').innerText = info.desc[STATE.lang];
+      const d=MODEL_WORDS[STATE.lang],calc=calculatePhotosynthesis(STATE.params),res=calc.constraints;
+      document.getElementById('limitingIcon').textContent=({light:'☀️',water:'💧',co2:'💨',chlorophyll:'🌿',temp:'🌡️'})[calc.limiting]||'🌱';
+      document.getElementById('limitingTitle').textContent=d.coefficient+': '+(res.length?res.map(factorName).join(' + '):d.all);
+      document.getElementById('limitingDesc').textContent=d.thermal+': '+calc.factors.fT.toFixed(3)+'. '+d.formula+': '+calc.rate.toFixed(1)+' / 100.'+(calc.factors.fT===0?' '+d.zeroTemp:'');
+    }
+    function factorName(key){
+      const d=MODEL_WORDS[STATE.lang],i=Object.keys(ENV).indexOf(key);
+      return i>=0?d.names[i]:key==='capture'?d.capture:key==='none'?d.all:'—';
+    }
+    function showComparison() {
+      const d=MODEL_WORDS[STATE.lang],a=STATE.anchor,b=STATE.params;
+      const ra=calculatePhotosynthesis(a).rate,rb=calculatePhotosynthesis(b).rate;
+      const changed=Object.keys(ENV).filter(k=>a[k]!==b[k]),fixed=Object.keys(ENV).filter(k=>a[k]===b[k]);
+      const val=(k,n)=>String(n)+ENV[k][3], set=(id,text)=>document.getElementById(id).textContent=text;
+      for(const [id,key] of Object.entries({compareLightTitle:'ct',compareLightGuide:'guide',btnAnchorLight:'snap',modelLabelA:'a',modelLabelB:'b',
+        modelLimit:'limitNote',modelMethod:'teach',modelAssumptions:'meth',teacherPrompt:'prompt',teacherBioSource:'source'}))set(id,d[key]);
+      set('modelRateA',val('light',a.light)+' → '+ra.toFixed(1)+' '+d.units);
+      set('modelRateB',val('light',b.light)+' → '+rb.toFixed(1)+' '+d.units);
+      const diff=Math.round(10*(rb-ra))/10;
+      set('modelDelta',d.delta+': '+(diff>0?'+':'')+diff.toFixed(1)+' '+d.units);
+      set('modelChanged',d.changed+': '+(changed.map(k=>factorName(k)+' '+val(k,a[k])+' → '+val(k,b[k])).join('; ')||d.none)+'.');
+      set('modelFixed',d.fixed+': '+(fixed.map(k=>factorName(k)+' '+val(k,b[k])).join('; ')||d.none)+'.');
+      set('modelVerdict',changed.length===0?d.ident:changed.length===1&&changed[0]==='light'?(ra===rb?d.sameRate:d.lightOnly):d.mixed);
     }
 
     // --- SIMULATION CANVAS ANIMATION LOOP ---
@@ -2444,7 +2505,7 @@
       }
 
       function loop(now) {
-        const dt = (now - lastTime) / 1000;
+        const dt = document.hidden?0:Math.min(.15,Math.max(0,(now-lastTime)/1000));
         lastTime = now;
 
         if (STATE.isPlaying) {
@@ -2998,7 +3059,7 @@
         xLabel = STATE.lang === 'ru' ? 'Интенсивность света (%)' : (STATE.lang === 'kz' ? 'Жарық қарқындылығы (%)' : 'Light Intensity (%)');
         maxX = 100;
         currX = STATE.params.light;
-        curveColor = '#f59e0b';
+        curveColor = '#a6470d';
       } else if (STATE.selectedGraph === 'co2') {
         xLabel = STATE.lang === 'ru' ? 'Концентрация CO₂ (ppm)' : (STATE.lang === 'kz' ? 'CO₂ концентрациясы (ppm)' : 'CO₂ Concentration (ppm)');
         maxX = 1000;
@@ -3011,8 +3072,11 @@
         curveColor = '#dc2626';
       }
 
-      ctx.fillText(xLabel, padL + plotW / 2, h - 12);
+      ctx.fillText(xLabel, padL + plotW / 2, h - 8);
+      ctx.font='11px sans-serif';
+      for(let i=0;i<=4;i++)ctx.fillText(String(maxX*i/4),padL+plotW*i/4,h-padB+17);
 
+      ctx.font="bold 12px sans-serif";
       // Y-axis label
       ctx.save();
       ctx.translate(16, padT + plotH / 2);
@@ -3026,7 +3090,7 @@
       ctx.beginPath();
 
       const steps = 60;
-      let currPointY = 0;
+
 
       for (let s = 0; s <= steps; s++) {
         const testVal = (maxX / steps) * s;
@@ -3042,9 +3106,7 @@
         if (s === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
 
-        if (Math.abs(testVal - currX) < (maxX / steps)) {
-          currPointY = py;
-        }
+
       }
       ctx.stroke();
 
@@ -3052,7 +3114,7 @@
       const ptX = padL + (currX / maxX) * plotW;
       const ptY = padT + plotH - (STATE.currentRate / 100) * plotH;
 
-      ctx.fillStyle = '#f43f5e';
+      ctx.fillStyle = '#a62944';
       ctx.beginPath();
       ctx.arc(ptX, ptY, 7, 0, Math.PI * 2);
       ctx.fill();
@@ -3064,29 +3126,15 @@
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 11px sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText(`(${currX}, ${STATE.currentRate})`, ptX + 10, ptY - 8);
+      const pointText='('+currX+', '+STATE.currentRate+')';
+      const textWidth=ctx.measureText(pointText).width;
+      ctx.fillText(pointText,Math.min(w-textWidth-2,Math.max(2,ptX+9)),Math.max(14,ptY-9));
 
       // Annotation text under graph
-      const ann = document.getElementById('chartAnnotation');
-      if (STATE.selectedGraph === 'light') {
-        ann.innerHTML = STATE.lang === 'ru' 
-          ? '<strong>Кривая светового насыщения:</strong> при слабом освещении скорость линейно растет. При высокой интенсивности света кривая выходит на плато (насыщение фотосистем).'
-          : (STATE.lang === 'kz'
-            ? '<strong>Жарық қанығу қисығы:</strong> әлсіз жарықта жылдамдық түзу өседі. Жоғары қарқындылықта қанығу деңгейіне шығады.'
-            : '<strong>Light saturation curve:</strong> initial linear rise transitioning into an asymptote as photochemical turnover saturates.');
-      } else if (STATE.selectedGraph === 'co2') {
-        ann.innerHTML = STATE.lang === 'ru'
-          ? '<strong>Зависимость от CO₂:</strong> повышение углекислого газа увеличивает скорость до насыщения карбоксилирования Рубиско (около 800–1000 ppm).'
-          : (STATE.lang === 'kz'
-            ? '<strong>CO₂-ге тәуелділік:</strong> көмірқышқыл газын арттыру Рубиско ферментінің қанығу деңгейіне дейін жылдамдықты өсіреді.'
-            : '<strong>CO₂ response curve:</strong> hyperbolic saturation as RuBisCO active sites become fully occupied with substrate.');
-      } else {
-        ann.innerHTML = STATE.lang === 'ru'
-          ? '<strong>Температурный колокол:</strong> рост активности ферментов достигает оптимума при 26–29°C. При дальнейшем нагреве (>40°C) происходит необратимая денатурация белков.'
-          : (STATE.lang === 'kz'
-            ? '<strong>Температуралық қисық:</strong> ферменттер белсенділігі 26–29°C кезінде оптимумға жетеді. 40°C-тан жоғары нәруыздар денатурацияға ұшырайды.'
-            : '<strong>Temperature bell-curve:</strong> Arrhenius thermal acceleration peaking at ~28°C followed by steep enzymatic denaturation above 42°C.');
-      }
+      const d=MODEL_WORDS[STATE.lang],selected=STATE.selectedGraph, fixed=Object.keys(ENV).filter(k=>k!==selected)
+        .map(k=>factorName(k)+' '+STATE.params[k]+ENV[k][3]).join('; ');
+      document.getElementById('chartAnnotation').textContent=(selected==='temp'?d.tempChart:d.chartNote)+' '+
+        factorName(selected)+': '+currX+ENV[selected][3]+' → '+STATE.currentRate.toFixed(1)+' '+d.units+'. '+d.fixed+': '+fixed+'.';
     }
 
     // --- TAB 4: EXPERIMENTS & PRESETS ---
@@ -3098,23 +3146,12 @@
       const grid = document.getElementById('presetsGrid');
       grid.innerHTML = '';
       PRESETS.forEach(p => {
-        const card = document.createElement('div');
+        const card = document.createElement('button');card.type='button';card.dataset.preset=p.id;
         card.className = 'preset-card';
         card.innerHTML = `<div class="preset-title">${p.icon} <span>${p.title[STATE.lang]}</span></div>` +
           `<div class="preset-desc">${p.desc[STATE.lang]}</div>`;
         card.addEventListener('click', () => {
           Object.assign(STATE.params, p.params);
-          document.getElementById('sliderLight').value = STATE.params.light;
-          document.getElementById('sliderCo2').value = STATE.params.co2;
-          document.getElementById('sliderTemp').value = STATE.params.temp;
-          document.getElementById('sliderWater').value = STATE.params.water;
-          document.getElementById('sliderChl').value = STATE.params.chlorophyll;
-          document.getElementById('numLight').innerText = STATE.params.light + '%';
-          document.getElementById('numCo2').innerText = STATE.params.co2 + ' ppm';
-          document.getElementById('numTemp').innerText = STATE.params.temp + ' °C';
-          document.getElementById('numWater').innerText = STATE.params.water + '%';
-          document.getElementById('numChl').innerText = STATE.params.chlorophyll + '%';
-          setDayNight(STATE.params.light > 0);
           updateSimulationMetrics();
           switchTab('lab');
         });
@@ -3189,16 +3226,9 @@
 
       STATE.experiments.forEach(r => {
         const tr = document.createElement('tr');
-        const limitTitle = LIMITING_INFO[r.limiting] ? LIMITING_INFO[r.limiting].title[STATE.lang] : r.limiting;
-        tr.innerHTML = `<td>${r.id}</td>` +
-          `<td>Опыт #${r.id}</td>` +
-          `<td>${r.light}%</td>` +
-          `<td>${r.co2} ppm</td>` +
-          `<td>${r.temp}°C</td>` +
-          `<td>${r.water}%</td>` +
-          `<td>${r.chl}%</td>` +
-          `<td><strong>${r.rate}</strong></td>` +
-          `<td><span class="badge" style="background:#e0f2fe;color:#0369a1;">${limitTitle}</span></td>`;
+        const limitTitle=String(r.limiting||'').split('+').map(factorName).join(' + ');
+        const cells=[r.id,MODEL_WORDS[STATE.lang].trial+' #'+r.id,r.light+'%',r.co2+' ppm',r.temp+' °C',r.water+'%',r.chl+'%',r.rate,limitTitle];
+        cells.forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});
         tbody.appendChild(tr);
       });
     }
