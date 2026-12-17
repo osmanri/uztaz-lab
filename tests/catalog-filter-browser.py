@@ -64,7 +64,8 @@ def verify(p,lang,offline):
     hit(chip('tasks'));special='  ӘіҢ 42  ';inp.fill(special);count('tasks',0);assert ids()==[]
     expect(q('#catalogEmptyState')).to_be_visible()
     switch(lang);expect(inp).to_have_value(special);selected('tasks');count('tasks',0);assert ids()==[]
-    hit('#catalogEmptyResetBtn');selected('all');expect(inp).to_have_value('');labels(lang);count('lesson',3);count('tasks',4);count('all',47)
+    hit('#catalogEmptyResetBtn');selected('all');expect(inp).to_have_value(special);labels(lang);count('all',0)
+    hit('#catalogResetBtn');expect(inp).to_have_value('');count('lesson',3);count('tasks',4);count('all',47)
     # Dropdown facets and the visible results also use the same prospect counts.
     hit('.catalog-more-filters>summary');q('#catalogSubjectSelect').select_option('math')
     matches=q('#catalogGrid .catalog-card:not(.is-hidden)').evaluate_all('es=>es.map(e=>e.dataset.group)')

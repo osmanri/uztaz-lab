@@ -2108,7 +2108,7 @@
                      data-subjects="math,primary"
                      data-formats="generator,constructor"
                      data-tasks="assessment,practice,lesson_management"
-                     data-search="генератор математических задач и бланков печать карточек и решений а4 конструктор текстовых сюжетных математических задач и примеров для 1–6 классов. мгновенная генерация уникальных вариантов, настройка типа сюжета, печать готовых раздаточных бланков с ответами для учителя. генератор задач, математические задачи, печать карточек по математике, задачи на движение, задачи на работу, есептер құрастыру, math task generator математика и алгебра начальная школа генераторы конструкторы проверка знаний закрепление знаний организация урока">
+                     data-search="генератор математических задач и бланков печать карточек и решений а4 конструктор текстовых сюжетных математических задач и примеров для 1–6 классов. мгновенная генерация уникальных вариантов, настройка типа сюжета, печать готовых раздаточных бланков с ответами для учителя. генератор задач, математические задачи, печать карточек по математике, задачи на движение, задачи на работу, математикалық есептер, есеп шығару, есептер құрастыру, math task generator математика и алгебра начальная школа генераторы конструкторы проверка знаний закрепление знаний организация урока">
                     <div>
                         <!-- Изображение с бейджем формата -->
                         <div class="catalog-card-image-wrap">
@@ -2782,9 +2782,7 @@
             <h3 class="catalog-empty-title" data-noi18n><span class="lesson-ru">Совпадений нет</span><span class="lesson-kk">Ештеңе табылмады</span></h3>
             <p class="catalog-empty-text" data-noi18n><span class="lesson-ru">Сбросьте фильтры или попробуйте одно слово, например «дроби».</span><span class="lesson-kk">Сүзгілерді өшіріңіз немесе «бөлшек» сияқты бір сөзді қолданып көріңіз.</span></p>
             <div class="catalog-empty-actions">
-                <button type="button" id="catalogEmptyResetBtn" class="btn btn-secondary">
-                    <i class="fa fa-redo-alt"></i> Сбросить фильтры
-                </button>
+                <button type="button" id="catalogEmptyResetBtn" class="btn btn-secondary" data-noi18n></button>
             </div>
         </div>
     </div>
@@ -2793,7 +2791,7 @@
 <!-- ==============================================================================
      ИЗОЛИРОВАННЫЙ СКРИПТ ПОИСКА И МНОГОКРИТЕРИАЛЬНОЙ ФИЛЬТРАЦИИ КАТАЛОГА
      ============================================================================== -->
-<script src="/assets/js/catalog-search.js?v=1"></script>
+<script src="/assets/js/catalog-search.js?v=2"></script>
 <script src="/assets/js/i18n.js?v=60"></script>
 <script>
 (() => {
@@ -2891,6 +2889,10 @@
             const found=window.teacherActions(query,kk,fromLatin);
             actionsBox.hidden=!found.length;
             actionsBox.replaceChildren();
+            if(found.length){
+                const heading=document.createElement('p');heading.className='catalog-actions-title';
+                heading.textContent=kk?'Сайттағы әрекеттер':'Действия на сайте';actionsBox.append(heading);
+            }
             for(const a of found){
                 const link=document.createElement('a');
                 link.className='catalog-action';
@@ -2924,7 +2926,7 @@
             syncQuery();
             const onlyFav=document.querySelector('.fav-filter')?.getAttribute('aria-pressed')==='true';
             const rawQuery = searchInput ? searchInput.value : '';
-            const query = normalizeText(rawQuery);
+            const query = window.teacherSearchQuery(rawQuery);
             const selectedSubject = subjectSelect ? subjectSelect.value : 'all';
             const selectedFormat = formatSelect ? formatSelect.value : 'all';
             const selectedTask = taskSelect ? taskSelect.value : 'all';
@@ -2953,6 +2955,7 @@
             const matches=[];
             const groupCounts=new Map(Array.from(GROUP_NAMES.keys(),g=>[g,0]));
             const exactPhoto=/(^|\s)фото(\s|$)/.test(query);
+            const hasFacet=onlyFav || selectedGroup!=='all' || selectedSubject!=='all' || selectedFormat!=='all' || selectedTask!=='all';
             const plainBrowse=!query && !onlyFav && selectedGroup==='all' && selectedSubject==='all' && selectedFormat==='all' && selectedTask==='all';
 
 
@@ -3010,7 +3013,13 @@
 
             // Переключение между сеткой и блоком пустого результата
             if (visibleCount === 0) {
-                if (emptyState) emptyState.style.display = actionCount ? 'none' : 'block';
+                if (emptyState) {
+                    emptyState.style.display = actionCount ? 'none' : 'block';
+                    const help=emptyState.querySelector('.catalog-empty-text');
+                    help.textContent=hasFacet?(kk?'Сүзгілерді алып тастасаңыз, іздеу мәтіні сақталады.':'Снимите фильтры: текст запроса сохранится.')
+                      :(kk?'Басқа сөзді қолданып көріңіз, мысалы «бөлшек».':'Попробуйте другое слово, например «дроби».');
+                    emptyResetBtn.textContent=hasFacet?(kk?'Сүзгілерді алып тастау':'Снять фильтры'):(kk?'Сұрауды өзгерту':'Изменить запрос');
+                }
                 if (grid) grid.style.display = 'none';
             } else {
                 if (emptyState) emptyState.style.display = 'none';
@@ -3018,8 +3027,8 @@
             }
         }
 
-        function resetAllFilters() {
-            if (searchInput) searchInput.value = '';
+        function resetAllFilters(keepQuery=false) {
+            if (searchInput && keepQuery!==true) searchInput.value = '';
             if (subjectSelect) subjectSelect.value = 'all';
             if (formatSelect) formatSelect.value = 'all';
             if (taskSelect) taskSelect.value = 'all';
@@ -3100,7 +3109,8 @@
 
         // Кнопки сброса
         if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
-        if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAllFilters);
+        // Empty-state recovery removes only restrictions. The separate global reset still starts from scratch.
+        if (emptyResetBtn) emptyResetBtn.addEventListener('click', () => resetAllFilters(true));
 
         // Первоначальная инициализация фильтрации (применяет значения при перезагрузке страницы)
         applyFilters();

@@ -23,17 +23,28 @@
     ['недел апта','/lesson#week','calendar-alt','План на неделю','Аптаға жоспар','Распределите уроки по дням','Сабақтарды күндерге бөліңіз'],
     ['заметк память жазба','/lesson#memory','book','Заметки по классам','Сынып жазбалары','Что повторить на следующем уроке','Келесі сабақта нені қайталау керек']
   ];
+  // Normalize lookup only: the input, URL/back state and the teacher's spelling stay untouched.
+  const lookup = value => String(value || '').normalize('NFC').toLowerCase().replace(/ё/g,'е').trim().replace(/\s+/gu,' ')
+    .replace(/(^| )(1|3|5|10|15) минут(?:а|ы|у)?(?= |$)/gu,'$1таймер');
+  window.teacherSearchQuery = lookup;
   window.teacherActions = (query, kk, layout) => {
+    query=lookup(query);
     const words = query.toLowerCase().replace(/ё/g,'е').split(/[^\p{L}\d]+/u).filter(Boolean).flatMap(w=>[w,layout(w)]).filter(Boolean);
     if(/(?:^|\s)с телефона(?:\s|$)/i.test(query))words.push('отправить');
     const ranked = [];
     for(const [stems,href,icon,ru,kz,info,more] of actions){
+      // «Есеп» alone can mean a report or a math problem. Explicit math phrases mean the exercise generator.
+      if(href==='/sor-analysis' && /^(?:математикалық есеп(?:тер)?|есеп(?:тер)? шығару)$/u.test(query))continue;
       const keys=stems.split(' ');
       const hits=words.filter(w=>keys.some(k=> w===k || (k!=='фото' && k.length>=4 && w.startsWith(k))));
       if(!hits.length)continue;
       const specific=hits.filter(w=>!['сор','соч','бжб','тжб','файл','файлы','документ','документы'].includes(w));
       ranked.push({href,icon,title:kk?kz:ru,text:kk?more:info,score:hits.length+specific.length+(href==='/my#tfPanel'?0:2)});
     }
-    return ranked.sort((a,b)=>b.score-a.score).slice(0,3);
+    const seen=new Set();
+    return ranked.sort((a,b)=>b.score-a.score).filter(a=>{
+      if(seen.has(a.href))return false;
+      seen.add(a.href);return true;
+    }).slice(0,3);
   };
 })();
