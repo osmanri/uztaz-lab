@@ -39,3 +39,66 @@
 #apps-catalog .catalog-reset-btn{background:transparent!important;box-shadow:none!important;color:#1d4ca1!important;padding:8px!important;min-height:40px}
 #apps-catalog .catalog-more-filters>summary:before{content:'+';font-size:20px;margin-right:8px;color:#2159ba}
 #apps-catalog .catalog-more-filters[open]>summary:before{content:'−'}
+
+/* V6: Glowing Card and Shining Button interactions adapted in native CSS.
+   https://animata.design/docs/card/glowing-card ; https://animata.design/docs/button/shining-button
+   Animata upstream, MIT: https://github.com/codse/animata/blob/main/LICENSE.md */
+#apps-catalog #catalogGrid .catalog-card[data-group]{
+  --catalog-tone:#22529b;--catalog-tint:#eaf2ff;
+  --catalog-rim:color-mix(in srgb,var(--catalog-tone) 30%,white);
+  --catalog-ink:color-mix(in srgb,var(--catalog-tone) 73%,#102139);
+  --catalog-well:color-mix(in srgb,var(--catalog-tint) 68%,white);
+  background:linear-gradient(150deg,#fff 34%,var(--catalog-well) 110%)!important;
+  border-color:var(--catalog-rim)!important;border-top-color:var(--catalog-tone)!important;
+  box-shadow:0 7px 16px -13px var(--catalog-tone);
+}
+#apps-catalog #catalogGrid .catalog-card[data-group=tasks]{--catalog-tone:#47449b;--catalog-tint:#eeedff}
+#apps-catalog #catalogGrid .catalog-card[data-group=discuss]{--catalog-tone:#16627a;--catalog-tint:#e2f3f8}
+#apps-catalog #catalogGrid .catalog-card[data-group=more]{--catalog-tone:#983a60;--catalog-tint:#fbeaf2}
+#apps-catalog #catalogGrid .catalog-card[data-group=access]{--catalog-tone:#14645d;--catalog-tint:#e2f4ee}
+#apps-catalog #catalogGrid .catalog-card[data-group=it]{--catalog-tone:#5f429b;--catalog-tint:#f0eafd}
+#apps-catalog #catalogGrid .catalog-card:is([data-subjects="math"],[data-subjects^="math,"]){--catalog-tone:#254f9a;--catalog-tint:#e7f1ff}
+#apps-catalog #catalogGrid .catalog-card:is([data-subjects="physics"],[data-subjects^="physics,"]){--catalog-tone:#126273;--catalog-tint:#e2f5fa}
+#apps-catalog #catalogGrid .catalog-card:is([data-subjects="chemistry"],[data-subjects^="chemistry,"]){--catalog-tone:#684499;--catalog-tint:#f3ecfe}
+#apps-catalog #catalogGrid .catalog-card:is([data-subjects="biology"],[data-subjects^="biology,"]){--catalog-tone:#28654c;--catalog-tint:#e5f4eb}
+#apps-catalog #catalogGrid .catalog-card:is([data-subjects="languages"],[data-subjects^="languages,"]){--catalog-tone:#974c22;--catalog-tint:#fff0e3}
+#apps-catalog #catalogGrid .catalog-card:is([data-subjects="history"],[data-subjects^="history,"],[data-subjects="geography"],[data-subjects^="geography,"]){--catalog-tone:#815522;--catalog-tint:#fff3df}
+#apps-catalog #catalogGrid .catalog-card:is([data-subjects="informatics"],[data-subjects^="informatics,"]){--catalog-tone:#5c419a;--catalog-tint:#eee9ff}
+#apps-catalog #catalogGrid .catalog-card .catalog-card-image-wrap{background:var(--catalog-well);box-shadow:0 0 0 1px var(--catalog-rim)}
+#apps-catalog #catalogGrid .catalog-card .catalog-card-badge{
+  display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 20px);
+  padding:3px 9px 3px 4px;border:1px solid var(--catalog-rim);border-radius:12px;
+  background:#fff;color:var(--catalog-ink);backdrop-filter:none;-webkit-backdrop-filter:none;
+  letter-spacing:normal;white-space:normal;overflow-wrap:anywhere;
+}
+#apps-catalog #catalogGrid .catalog-card .catalog-card-badge i{
+  flex:0 0 23px;height:23px;display:inline-grid;place-items:center;margin:0!important;
+  border-radius:8px;background:var(--catalog-tint);color:var(--catalog-tone)!important;
+}
+#apps-catalog #catalogGrid .catalog-card .catalog-subject-tag{background:var(--catalog-tint)!important;color:var(--catalog-ink)!important}
+#apps-catalog #catalogGrid .catalog-card .catalog-card-actions>a.btn-primary{
+  --catalog-highlight:color-mix(in srgb,var(--catalog-tone) 95%,white);
+  color:#fff!important;border-color:var(--catalog-tone)!important;
+  background:linear-gradient(110deg,transparent 36%,#ffffff0c 50%,transparent 65%) 100% 0/220% 100% no-repeat,
+      linear-gradient(135deg,var(--catalog-highlight),var(--catalog-tone))!important;
+  transform:none!important;box-shadow:none!important;
+}
+#apps-catalog #catalogGrid .catalog-card .catalog-card-actions>a.btn-primary:focus-visible{background-position:42% 0,0 0!important}
+#apps-catalog #catalogGrid .catalog-card .fav-btn{
+  color:var(--catalog-ink)!important;background:#fff!important;border-color:var(--catalog-rim)!important;
+}
+#apps-catalog #catalogGrid .catalog-card .fav-btn[aria-pressed=true]{background:var(--catalog-tint)!important;border-color:var(--catalog-tone)!important}
+#apps-catalog #catalogGrid .catalog-card:focus-within{box-shadow:0 10px 24px -13px var(--catalog-tone)}
+#apps-catalog .find-links a{box-shadow:inset 0 0 0 1px currentColor;border-radius:14px;transform:none!important}
+#apps-catalog .find-links a i{opacity:.95}
+@media(hover:hover) and (pointer:fine){
+  #apps-catalog #catalogGrid .catalog-card:hover{box-shadow:0 10px 24px -13px var(--catalog-tone);transform:none}
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-actions>a.btn-primary:hover{background-position:42% 0,0 0!important}
+}
+@media(prefers-reduced-motion:no-preference){
+  #apps-catalog #catalogGrid .catalog-card{transition:box-shadow 160ms ease}
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-actions>a.btn-primary{transition:background-position 165ms ease!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #apps-catalog #catalogGrid .catalog-card,#apps-catalog #catalogGrid .catalog-card .catalog-card-actions>a.btn-primary{transition:none!important}
+}
