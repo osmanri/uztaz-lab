@@ -111,7 +111,7 @@ def wait_for_cache(page, routes):
     version = re.search(r'^const VERSION = "([^"]+)"', (ROOT / 'sw.js').read_text(), re.M).group(1)
     deadline = monotonic() + 75
     while monotonic() < deadline:
-        ready = page.evaluate("""async ([paths, version]) => {
+        ready = page.evaluate(r"""async ([paths, version]) => {
             if (!navigator.serviceWorker.controller) return false;
             const meta = await (await caches.open('ul-meta')).match('/__ul-offline-status');
             if (!meta) return false;

@@ -86,6 +86,17 @@ def differentiated(page, lang, offline):
     expect(p('#ulBrand img')).to_have_attribute('src','/images/logo.svg?v=7')
     page.wait_for_function('document.querySelector("#ulBrand img")?.naturalWidth>0')
     expect(button('diffPrivacy')).to_contain_text('браузер')
+    persisted_topic='Алдын ала сақталған оқу тақырыбы' if kk else 'Учебная тема из прежнего сеанса'
+    persisted_prompt=('Ені 2 см. Ұзындығы 4 см. Периметрін тап. COLD_DRAFT_T43' if kk else
+                      'Ширина 2 см. Длина 4 см. Найди периметр. COLD_DRAFT_T43')
+    if offline:
+        # This content was actually authored during a disconnect in the prior,
+        # now closed browser process. Assert restore before modifying any fields.
+        expect(button('diffDraftStatus')).to_have_attribute('data-state','restored')
+        expect(button('diffNetworkStatus')).to_have_attribute('data-state','offline')
+        expect(button('inputCustomTopic')).to_have_value(persisted_topic)
+        expect(button('selectGrade')).to_have_value('4')
+        expect(button('promptLevelA')).to_have_text(persisted_prompt)
     if draft() and draft()['edited']:
         choose('btnPresetMath',True)
     else:
@@ -158,13 +169,18 @@ def differentiated(page, lang, offline):
     expect(button('inputCustomTopic')).to_have_value(topic)
     expect(button('promptLevelA')).to_have_text(prompt)
     p('.lang-btn[data-lang="'+('kz' if kk else 'ru')+'"]').press('Enter')
-    before_reload=cache_report(page)
-    assert before_reload.get('exact'),before_reload
-    resp=page.reload(wait_until='domcontentloaded',timeout=15000)
-    assert resp.from_service_worker and resp.headers.get('server-timing')=='ul-saved', (resp.status,before_reload,cache_report(page))
-    assert button('diffMain').count()==1,(before_reload,cache_report(page))
-    expect(button('diffDraftStatus')).to_have_attribute('data-state','restored')
-    expect(button('diffNetworkStatus')).to_have_attribute('data-state','offline')
+    if not offline:
+        # The editor has now worked with no connection. Resume connectivity and
+        # perform an ordinary reload; the separately reopened cold case proves
+        # restoration directly from a real offline service-worker navigation.
+        page.context.set_offline(False)
+        expect(button('diffNetworkStatus')).to_have_attribute('data-state','online')
+        resp=page.reload(wait_until='domcontentloaded',timeout=15000)
+        assert resp.ok,resp.status
+        expect(button('diffMain')).to_be_visible()
+        expect(button('diffDraftStatus')).to_have_attribute('data-state','restored')
+    else:
+        expect(button('diffNetworkStatus')).to_have_attribute('data-state','offline')
     expect(button('inputCustomTopic')).to_have_value(topic)
     expect(button('selectGrade')).to_have_value('4')
     expect(button('promptLevelA')).to_have_text(prompt)
@@ -233,9 +249,15 @@ def differentiated(page, lang, offline):
     choose('btnPresetMath',True)
     expect(button('objectiveContentText')).to_have_text(common_goal)
     if not offline:
+        page.context.set_offline(True)
+        expect(button('diffNetworkStatus')).to_have_attribute('data-state','offline')
+        button('inputCustomTopic').fill(persisted_topic)
+        button('selectGrade').select_option('4')
+        button('promptLevelA').fill(persisted_prompt)
+        expect(button('diffDraftStatus')).to_have_attribute('data-state','saved')
         page.context.set_offline(False)
         expect(button('diffNetworkStatus')).to_have_attribute('data-state','online')
-    return 'one skill in four examples, local drafts after offline reload, manual entry, error/cancel/repeat and pupil PDF without keys'
+    return 'one skill in four examples, draft across network loss/reopen, manual entry, error/cancel/repeat and pupil PDF without keys'
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -283,8 +305,8 @@ def run_matrix():
                                     proof={'url':response.url,'from_worker':response.from_service_worker,
                                       'status':response.status,'timing':response.headers.get('server-timing')}
                                     assert response.from_service_worker and response.headers.get('server-timing')=='ul-saved',proof
-                                    assert page.locator('#diffMain').count()==1,(proof,cache_report(page))
-                                    assert cache_report(page).get('exact'),cache_report(page)
+                                    assert hashlib.sha256(response.body()).hexdigest()==SOURCE_SHA,proof
+                                    expect(page.locator('#diffMain')).to_be_visible()
                                 else:
                                     prepare_real_cache(page)
                                 summary=differentiated(page,lang,offline)
