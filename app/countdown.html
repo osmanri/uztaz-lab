@@ -670,6 +670,7 @@
 .lang-switcher button.active{background:#183d86;color:white}
 .time-field-input{box-sizing:border-box;max-width:18vw}
 #fsExit{display:none}
+#btnSkipStage[hidden],#btnAddMinute[hidden]{display:none!important}
 :fullscreen #fsExit{display:block;position:fixed;top:10px;right:12px;z-index:1000;background:white;color:#193b73;border:1px solid #9caeca;border-radius:10px;padding:10px;min-height:44px}
 .timer-digits.with-hours{font-size:min(3.1rem,10vw)}
 .preset-pill:disabled{opacity:.58;cursor:default}
@@ -809,7 +810,7 @@
         <button type="button" class="btn-timer-secondary" id="btnSkipStage" onclick="handleSkipStage()" title="Перейти к следующему интервалу">
           <i class="fas fa-forward"></i> <span id="labelSkip">Пропустить</span>
         </button>
-        <button type="button" class="btn-timer-secondary" id="btnAddMinute" onclick="addOneMinute()" style="display: none;" title="Добавить 1 минуту">
+        <button type="button" class="btn-timer-secondary" id="btnAddMinute" onclick="addOneMinute()" hidden title="Добавить 1 минуту">
           <i class="fas fa-plus"></i> <span id="labelAddMin">+1 мин</span>
         </button>
       </div>
@@ -1159,8 +1160,8 @@
 
       document.getElementById('pomodoroDots').style.display = (mode === 'pomodoro') ? 'flex' : 'none';
       document.getElementById('countdownInputsBox').style.display = (mode === 'countdown') ? 'flex' : 'none';
-      document.getElementById('btnSkipStage').style.display = (mode === 'pomodoro') ? 'inline-flex' : 'none';
-      document.getElementById('btnAddMinute').style.display = (mode === 'countdown') ? 'inline-flex' : 'none';
+      document.getElementById('btnSkipStage').hidden = mode !== 'pomodoro';
+      document.getElementById('btnAddMinute').hidden = mode !== 'countdown';
 
       handleReset();
     }
