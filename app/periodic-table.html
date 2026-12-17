@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Интерактивная периодическая таблица химических элементов Менделеева: 118 элементов, электронные оболочки, свойства и викторина.">
   <meta name="twitter:image" content="https://uztaz-lab.vercel.app/images/screenshot_periodic-table.jpg">
     <link rel="icon" type="image/svg+xml" href="images/fav-periodic-table.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
   <style>
     :root {
       --primary: #4361ee;
@@ -321,6 +321,45 @@
       background: var(--primary-hover);
     }
 
+    .element-browser {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:.8rem 0;}
+    .element-view {display:inline-flex;gap:.35rem;flex-wrap:wrap;}
+    .element-view button, #openMatch, .element-result {min-height:44px;}
+    .element-view button[aria-pressed="true"] {background:#e6edff!important;border:1px solid #31579b!important;color:#203963!important;}
+    #matchStatus {margin:0;color:#334963;font-weight:600;}
+    #elementList {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.5rem;margin:0 0 1rem;padding:0;list-style:none;}
+    #tab-table [hidden] {display:none!important;}
+    .element-result {width:100%;display:grid;grid-template-columns:3.2rem minmax(0,1fr) auto;align-items:center;gap:.3rem;padding:.55rem .75rem;
+      border:1px solid #a6b5cc;border-radius:.75rem;background:white;color:#203451;text-align:left;font:inherit;cursor:pointer;}
+    .element-result:hover {background:#eff5ff;}
+    .element-result b {font-size:1.1rem;} .element-result small {font-variant-numeric:tabular-nums;color:#425870;}
+    #tab-table :focus-visible,#elementModal :focus-visible {outline:3px solid #174b9b;outline-offset:2px;}
+    #tab-table .element-cell {font-family:inherit;text-align:left;}
+    #tab-table .element-symbol {color:#1b3555!important;}
+    #tab-table .legend-item {background:transparent;color:#304963;font:inherit;border:0;}
+    #tab-table .search-clear {width:44px;height:44px;right:0;}
+    #tab-table .search-input {min-height:44px;padding-right:46px;}
+    #tab-table .filters-group {min-width:0;max-width:100%;}
+    #tab-table select {max-width:100%;}
+    #elementModal {margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:transparent;backdrop-filter:none;}
+    #elementModal::backdrop {background:rgba(15,23,42,.62);}
+    #elementModal .modal-card {overscroll-behavior:contain;}
+    #elementModal .modal-header {background:#253958;border-top:4px solid var(--modal-category,#7c90b9);}
+    #elementModal .modal-header :focus-visible {outline:3px solid #fff;outline-offset:2px;}
+    #elementModal .modal-close-btn {flex-shrink:0;min-width:44px;min-height:44px;}
+    #elementModal .modal-nav-btn {min-height:44px;}
+    #elementModal .modal-title-area,#elementModal .modal-names {min-width:0;}
+    #elementModal .bohr-section {flex-wrap:wrap;}
+    @media(max-width:600px){
+      #elementModal {padding:.5rem;}
+      #elementModal .modal-title-area {flex-wrap:wrap;gap:.65rem;}
+      #elementModal .modal-header,#elementModal .modal-body {padding:1rem;}
+      #elementModal .modal-names {overflow-wrap:anywhere;}
+      #elementModal .modal-nav-btns {flex-wrap:wrap;}
+      #elementModal .properties-grid {grid-template-columns:minmax(0,1fr);}
+      #elementModal .bohr-visual {max-width:100%;}
+    }
+    @media(prefers-reduced-motion:reduce){.tab-pane.active,.modal-overlay.open {animation:none!important;} .element-cell {transition:none!important;}}
+    @media print {#elementModal:not([open]),.element-browser {display:none!important;}}
     /* Dynamic Legend */
     .legend-bar {
       background: var(--card-bg);
@@ -912,13 +951,13 @@
     <div class="header-container">
       <div class="logo-area">
         <span class="badge">Ұстаз Лаб</span>
-        <div class="header-title">
+        <div class="header-title" data-noi18n>
           <h1 id="txt-app-title">Периодическая таблица Менделеева</h1>
           <p id="txt-app-subtitle">Интерактивная система 118 химических элементов</p>
         </div>
       </div>
       <div class="header-controls">
-        <div class="lang-switcher">
+        <div class="lang-switcher" data-site-languages>
           <button class="lang-btn active" data-lang="ru">RU</button>
           <button class="lang-btn" data-lang="kz">KZ</button>
           <button class="lang-btn" data-lang="en">EN</button>
@@ -928,7 +967,7 @@
   </header>
 
   <!-- Navigation Tabs -->
-  <nav class="tabs-nav">
+  <nav class="tabs-nav" data-noi18n>
     <div class="tabs-container">
       <button class="tab-btn active" data-tab="tab-table">
         <span>🧪</span> <span id="tab-title-table">Таблица</span>
@@ -952,14 +991,14 @@
   <main>
 
     <!-- Tab 1: Periodic Table -->
-    <div id="tab-table" class="tab-pane active">
+    <div id="tab-table" class="tab-pane active" data-noi18n>
       
       <!-- Controls -->
       <div class="controls-panel">
         <div class="search-box">
-          <span class="search-icon">🔍</span>
+          <span class="search-icon" aria-hidden="true">🔍</span>
           <input type="text" id="searchInput" class="search-input" placeholder="Поиск (название, символ, номер)...">
-          <button id="searchClear" class="search-clear">✕</button>
+          <button id="searchClear" type="button" class="search-clear an-skip" aria-label="Очистить поиск">✕</button>
         </div>
 
         <div class="filters-group">
@@ -1021,13 +1060,22 @@
         </div>
       </div>
 
+      <div class="element-browser">
+        <div class="element-view" role="group" aria-label="Вид результатов">
+          <button type="button" id="viewGrid" class="btn btn-secondary an-skip" aria-controls="elementGridPanel">Таблица</button>
+          <button type="button" id="viewList" class="btn btn-secondary an-skip" aria-controls="elementList">Список</button>
+        </div>
+        <p id="matchStatus" role="status"></p>
+        <button id="openMatch" type="button" class="btn btn-secondary" hidden></button>
+      </div>
+      <ul id="elementList" hidden></ul>
       <!-- Dynamic Legend -->
       <div id="legendBar" class="legend-bar">
         <!-- Rendered by JS based on active color scheme -->
       </div>
 
       <!-- Table Viewport -->
-      <div class="table-viewport">
+      <div class="table-viewport" id="elementGridPanel">
         <div id="tableGrid" class="table-grid">
           <!-- Rendered by JS -->
         </div>
@@ -1259,7 +1307,7 @@
   </main>
 
   <!-- Element Detail Modal -->
-  <div id="elementModal" class="modal-overlay">
+  <dialog id="elementModal" class="modal-overlay" aria-labelledby="modalName" aria-describedby="modalNumber modalSymbol" data-noi18n>
     <div class="modal-card">
       <div id="modalHeader" class="modal-header">
         <div class="modal-title-area">
@@ -1375,10 +1423,10 @@
         </button>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- Tooltip -->
-  <div id="tooltip"></div>
+  <div id="tooltip" aria-hidden="true" data-noi18n></div>
 
   <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
   <footer class="app-footer no-print">
@@ -1600,6 +1648,7 @@
         filterBlock: 'all',
         searchQuery: '',
         isCompact: false,
+        view: 'grid',
         selectedElement: null,
         compareElements: [1, 6, 8],
         trainer: {
@@ -1624,9 +1673,10 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (parsed.lang) state.lang = parsed.lang;
-          if (parsed.colorMode) state.colorMode = parsed.colorMode;
-          if (parsed.isCompact !== undefined) state.isCompact = parsed.isCompact;
+          if (['ru','kz','en'].includes(parsed?.lang)) state.lang = parsed.lang;
+          if (parsed?.view === 'list') state.view = 'list';
+          if (['category','block','state','period'].includes(parsed?.colorMode)) state.colorMode=parsed.colorMode;
+          if (typeof parsed?.isCompact === 'boolean') state.isCompact=parsed.isCompact;
           if (parsed.trainer) state.trainer = Object.assign(state.trainer, parsed.trainer);
         }
       } catch (e) {
@@ -1639,11 +1689,20 @@
             lang: state.lang,
             colorMode: state.colorMode,
             isCompact: state.isCompact,
+            view: state.view,
             trainer: { score: state.trainer.score, total: state.trainer.total, level: state.trainer.level }
           }));
         } catch (e) {}
       }
 
+      const siteLocale = new URLSearchParams(location.search).get('lang');
+      let sharedLocale;
+      try { sharedLocale = localStorage.getItem('ul_lang'); } catch {}
+      const normalize = l => l === 'kk' || l === 'kz' ? 'kz' : l === 'en' ? 'en' : l === 'ru' ? 'ru' : null;
+      state.lang = normalize(siteLocale) || normalize(sharedLocale) || state.lang;
+      const tr = (ru,kk,en) => state.lang === 'kz' ? kk : state.lang === 'en' ? en : ru;
+      let matches = [], rovingNumber = 1;
+      const $ = id => document.getElementById(id);
       // Helper to get element by atomic number
       function getEl(num) {
         return ELEMENTS_DATA[num - 1] || null;
@@ -1718,20 +1777,20 @@
             // Check if there is an element at (p, g)
             // Special handling for lanthanides & actinides placeholders at (6, 3) and (7, 3)
             if (p === 6 && g === 3) {
-              const phCell = document.createElement('div');
-              phCell.className = 'f-block-placeholder';
+              const phCell = document.createElement('button');
+              phCell.type = 'button'; phCell.className = 'f-block-placeholder an-skip';
               phCell.innerHTML = '57-71<br>La-Lu';
-              phCell.title = 'Лантаноиды';
-              phCell.onclick = () => openElementModal(57);
+              phCell.onclick = () => openElementModal(57,phCell);
+              phCell.title = I18N[state.lang].categories.lanthanide;
               tableGrid.appendChild(phCell);
               continue;
             }
             if (p === 7 && g === 3) {
-              const phCell = document.createElement('div');
-              phCell.className = 'f-block-placeholder';
+              const phCell = document.createElement('button');
+              phCell.type = 'button'; phCell.className = 'f-block-placeholder an-skip';
               phCell.innerHTML = '89-103<br>Ac-Lr';
-              phCell.title = 'Актиноиды';
-              phCell.onclick = () => openElementModal(89);
+              phCell.onclick = () => openElementModal(89,phCell);
+              phCell.title = I18N[state.lang].categories.actinide;
               tableGrid.appendChild(phCell);
               continue;
             }
@@ -1785,8 +1844,10 @@
 
       // Create an individual element cell
       function createElementCell(el) {
-        const cell = document.createElement('div');
-        cell.className = 'element-cell';
+        const cell = document.createElement('button');
+        cell.type = 'button'; cell.className = 'element-cell an-skip';
+        cell.setAttribute('aria-haspopup','dialog');
+        cell.setAttribute('aria-label', `${getName(el)}, ${el.sym}, ${tr('атомный номер','атомдық нөмірі','atomic number')} ${el.num}`);
         cell.id = 'cell-' + el.num;
         cell.dataset.num = el.num;
 
@@ -1809,8 +1870,12 @@
         cell.addEventListener('mouseleave', hideTooltip);
 
         // Click to open modal
+        cell.addEventListener('focus', () => {
+          tableGrid.querySelectorAll('.element-cell[tabindex="0"]').forEach(b => b.tabIndex=-1);
+          cell.tabIndex=0; rovingNumber=el.num;
+        });
         cell.addEventListener('click', () => {
-          openElementModal(el.num);
+          openElementModal(el.num,cell);
         });
 
         return cell;
@@ -1843,43 +1908,76 @@
 
       // Filtering & Search
       function applyFilters() {
-        const q = state.searchQuery.trim().toLowerCase();
-        const cat = state.filterCategory;
-        const st = state.filterState;
-        const blk = state.filterBlock;
-
-        ELEMENTS_DATA.forEach(el => {
-          const cell = document.getElementById('cell-' + el.num);
-          if (!cell) return;
-
-          let match = true;
-
-          // Search match
-          if (q) {
-            const numMatch = el.num.toString() === q;
-            const symMatch = el.sym.toLowerCase().includes(q);
-            const ruMatch = el.nameRu.toLowerCase().includes(q);
-            const kzMatch = el.nameKz.toLowerCase().includes(q);
-            const enMatch = el.nameEn.toLowerCase().includes(q);
-            if (!numMatch && !symMatch && !ruMatch && !kzMatch && !enMatch) {
-              match = false;
-            }
-          }
-
-          // Category match
-          if (cat !== 'all' && el.cat !== cat) match = false;
-          // State match
-          if (st !== 'all' && el.st !== st) match = false;
-          // Block match
-          if (blk !== 'all' && el.blk !== blk) match = false;
-
-          if (match) {
-            cell.classList.remove('dimmed');
-          } else {
-            cell.classList.add('dimmed');
-          }
+        const norm = value => String(value).normalize('NFKC').toLowerCase().trim();
+        const q = norm(state.searchQuery);
+        const alias = {'оттегі':8,'сутегі':1}[q];
+        const exact = q ? ELEMENTS_DATA.find(el => norm(el.sym) === q || String(el.num) === q || el.num === alias) : null;
+        matches = ELEMENTS_DATA.filter(el =>
+          (!q || (exact ? el === exact : [el.nameRu,el.nameKz,el.nameEn,el.sym].some(v => norm(v).includes(q)))) &&
+          (state.filterCategory === 'all' || el.cat === state.filterCategory) &&
+          (state.filterState === 'all' || el.st === state.filterState) &&
+          (state.filterBlock === 'all' || el.blk === state.filterBlock));
+        const ids = new Set(matches.map(el => el.num));
+        if (!ids.has(rovingNumber)) rovingNumber = matches[0]?.num || 0;
+        tableGrid.querySelectorAll('.element-cell').forEach(cell => {
+          const num=Number(cell.dataset.num),hit=ids.has(num);
+          cell.classList.toggle('dimmed', !hit);
+          cell.disabled = !hit;
+          cell.tabIndex = hit && num===rovingNumber ? 0 : -1;
         });
+        tableGrid.querySelectorAll('.f-block-placeholder').forEach((btn,i) => {
+          btn.disabled = !ids.has(i===0 ? 57 : 89);
+        });
+        const n = matches.length;
+        $('matchStatus').textContent = n ? tr('Найдено элементов: ','Табылған элементтер: ','Elements found: ') + n :
+          tr('Ничего не найдено. Измените запрос или сбросьте фильтры.','Элемент табылмады. Сұрауды өзгертіңіз немесе сүзгілерді тазалаңыз.','No elements found. Change the search or reset the filters.');
+        const isList = state.view === 'list';
+        $('viewGrid').setAttribute('aria-pressed',String(!isList));
+        $('viewList').setAttribute('aria-pressed',String(isList));
+        $('elementGridPanel').hidden = isList;
+        $('legendBar').hidden = isList;
+        $('elementList').hidden = !isList;
+        $('openMatch').hidden = !q || n !== 1 || isList;
+        if (n === 1) $('openMatch').textContent = tr('Открыть: ','Ашу: ','Open: ') + matches[0].sym + ' · ' + getName(matches[0]);
+        $('elementList').replaceChildren();
+        if (isList) {
+          const items = document.createDocumentFragment();
+          matches.forEach(el => {
+            const li = document.createElement('li'), b = document.createElement('button');
+            b.type='button'; b.className='element-result an-skip'; b.dataset.num=el.num; b.setAttribute('aria-haspopup','dialog');
+            b.setAttribute('aria-label',$('cell-'+el.num).getAttribute('aria-label'));
+            for (const [tag,label] of [['b',el.sym],['span',getName(el)],['small','#'+el.num]]) {
+              const node=document.createElement(tag); node.textContent=label; b.append(node);
+            }
+            b.onclick=()=>openElementModal(el.num,b);
+            li.append(b); items.append(li);
+          });
+          $('elementList').append(items);
+        }
       }
+
+      tableGrid.addEventListener('keydown',e => {
+        const cell=e.target.closest('.element-cell');
+        if (!cell || e.altKey || e.ctrlKey || e.metaKey || !['Home','End','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) return;
+        e.preventDefault();
+        const buttons=[...tableGrid.querySelectorAll('.element-cell:not(:disabled)')];
+        let next;
+        if (e.key==='Home' || e.key==='End') next=$('cell-'+matches[e.key==='Home'?0:matches.length-1].num);
+        else {
+          const r=cell.getBoundingClientRect(), horiz=e.key==='ArrowLeft'||e.key==='ArrowRight', sign=['ArrowDown','ArrowRight'].includes(e.key)?1:-1;
+          const candidates=buttons.filter(b=>b!==cell).map(b=>{
+            const t=b.getBoundingClientRect(),x=t.left-r.left,y=t.top-r.top;
+            return {b, step:(horiz?x:y)*sign, cross:Math.abs(horiz?y:x)};
+          }).filter(o=>o.step>1 && (!horiz || o.cross<3));
+          candidates.sort((a,b)=>a.step-b.step || a.cross-b.cross);
+          next=candidates[0]?.b;
+        }
+        if(next) next.focus();
+      });
+      $('openMatch').onclick=()=>{ if(matches.length===1) openElementModal(matches[0].num,$('openMatch')); };
+      for (const [id,view] of [['viewGrid','grid'],['viewList','list']]) $(id).onclick=()=>{
+        state.view=view; saveState(); applyFilters();
+      };
 
       // Render Dynamic Legend
       const legendBar = document.getElementById('legendBar');
@@ -1925,8 +2023,9 @@
         }
 
         items.forEach(it => {
-          const pill = document.createElement('div');
-          pill.className = 'legend-item';
+          const pill = document.createElement(state.colorMode === 'period' ? 'span' : 'button');
+          if(pill.tagName === 'BUTTON') pill.type='button';
+          pill.className = 'legend-item an-skip';
           pill.innerHTML = `
             <span class="legend-color-dot" style="background: ${it.color};"></span>
             <span>${it.name} (${it.count})</span>
@@ -1960,9 +2059,12 @@
       const modalName = document.getElementById('modalName');
       const modalSubnames = document.getElementById('modalSubnames');
 
-      function openElementModal(num) {
+      let opener = null;
+      function openElementModal(num,trigger) {
         const el = getEl(num);
         if (!el) return;
+        if (!modal.open) opener = trigger || document.activeElement;
+        hideTooltip();
         state.selectedElement = el;
 
         // Visual selection on table
@@ -1971,12 +2073,12 @@
         if (activeCell) activeCell.classList.add('selected');
 
         const catColor = `var(--cat-${el.cat})`;
-        modalHeader.style.background = `linear-gradient(135deg, ${catColor}, #1e1b4b)`;
+        modalHeader.style.setProperty('--modal-category',catColor);
         modalSymbol.textContent = el.sym;
         modalNumber.textContent = '#' + el.num;
         modalName.textContent = getName(el);
 
-        const subnames = `${el.nameRu} · ${el.nameKz} · ${el.nameEn} | ${el.mass} ${state.lang === 'en' ? 'u' : 'а.е.м.'}`;
+        const subnames = `${el.nameRu} · ${el.nameKz} · ${el.nameEn} | ${el.mass} ${tr('а.е.м.','м.а.б.','u')}`;
         modalSubnames.textContent = subnames;
 
         // Properties
@@ -1986,9 +2088,10 @@
         const posText = el.grp ? 
           `${state.lang === 'ru' ? 'Период ' : state.lang === 'kz' ? 'Период ' : 'Period '}${el.per}, ${state.lang === 'ru' ? 'Группа ' : state.lang === 'kz' ? 'Топ ' : 'Group '}${el.grp}` :
           `${state.lang === 'ru' ? 'Период ' : state.lang === 'kz' ? 'Период ' : 'Period '}${el.per} (${catName})`;
-        document.getElementById('modalPropPos').textContent = posText;
+        document.getElementById('modalPropPos').textContent = state.lang === 'kz'
+          ? el.per+'-период, '+(el.grp ? el.grp+'-топ' : catName) : posText;
 
-        document.getElementById('modalPropBlock').textContent = (I18N[state.lang].blocks[el.blk] || el.blk) + ' (d-орбитали)';
+        document.getElementById('modalPropBlock').textContent = (I18N[state.lang].blocks[el.blk] || el.blk);
         document.getElementById('modalPropState').textContent = I18N[state.lang].states[el.st] || el.st;
 
         document.getElementById('modalPropDensity').textContent = el.d || I18N[state.lang].unknown;
@@ -2009,7 +2112,7 @@
         });
 
         const valenceCount = el.shells[el.shells.length - 1];
-        document.getElementById('modalValenceInfo').textContent = `${I18N[state.lang].valenceElec} ${valenceCount}`;
+        document.getElementById('modalValenceInfo').textContent = `${tr('Электронов на внешней оболочке:','Сыртқы қабаттағы электрондар:','Electrons in the outermost shell:')} ${valenceCount}`;
 
         renderBohrSvg(el);
 
@@ -2018,19 +2121,32 @@
         document.getElementById('modalApplications').textContent = getApp(el);
         document.getElementById('modalDiscovery').textContent = el.yr || I18N[state.lang].unknown;
 
-        modal.classList.add('open');
+        const prev = $('modalBtnPrev'), next = $('modalBtnNext');
+        const focused = document.activeElement;
+        prev.disabled=el.num<=1; next.disabled=el.num>=118;
+        if (!modal.open) {
+          modal.classList.add('open'); modal.showModal(); modalClose.focus();
+          modal.querySelector('.modal-card').scrollTop=0;
+        } else if ((focused === prev && prev.disabled) || (focused === next && next.disabled)) modalClose.focus();
+
       }
 
       function closeModal() {
-        modal.classList.remove('open');
+        if (!modal.open) return;
+        modal.classList.remove('open'); modal.close();
+        const restore = opener?.isConnected && !opener.disabled ? opener : $('searchInput');
+        opener=null; restore.focus();
+
       }
 
+      modal.addEventListener('cancel',e=>{e.preventDefault();closeModal();});
       modalClose.addEventListener('click', closeModal);
       modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeModal();
+        if (!modal.open) return;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') e.preventDefault();
         if (modal.classList.contains('open')) {
           if (e.key === 'ArrowLeft' && state.selectedElement && state.selectedElement.num > 1) {
             openElementModal(state.selectedElement.num - 1);
@@ -2652,6 +2768,13 @@
       const searchInput = document.getElementById('searchInput');
       const searchClear = document.getElementById('searchClear');
 
+      searchInput.addEventListener('keydown',e=>{
+        if(e.key==='Enter' && !e.isComposing && matches.length && searchInput.value.trim()){
+          e.preventDefault();
+          if(matches.length===1) openElementModal(matches[0].num, searchInput);
+          else (state.view==='list' ? $('elementList').querySelector('button') : $('cell-'+matches[0].num)).focus();
+        }
+      });
       searchInput.addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
         searchClear.classList.toggle('visible', !!state.searchQuery);
@@ -2713,10 +2836,14 @@
       // Language switcher
       function updateLanguage(newLang) {
         state.lang = newLang;
+        const locale = newLang==='kz' ? 'kk' : newLang;
+        document.documentElement.lang=locale;
+        try { localStorage.setItem('ul_lang',locale==='kk'?'kk':'ru'); } catch {}
         saveState();
 
         document.querySelectorAll('.lang-btn').forEach(b => {
           b.classList.toggle('active', b.dataset.lang === newLang);
+          b.setAttribute('aria-pressed',String(b.dataset.lang===newLang));
         });
 
         // Update header & tabs
@@ -2733,14 +2860,45 @@
         document.getElementById('txt-compact-toggle').textContent = I18N[newLang].compact;
         document.getElementById('txt-print-table').textContent = I18N[newLang].print;
 
+        const t=I18N[newLang];
+        const text = {
+          viewList:tr('Список','Тізім','List'),viewGrid:t.table,'txt-modal-prev':t.prev,'txt-modal-next':t.next,
+          'txt-modal-copy':t.copy,'txt-modal-print':t.print,'txt-modal-png':t.exportPng,'txt-modal-compare':t.inCompare,
+          'lbl-prop-cat':tr('Категория','Санаты','Category'),'lbl-prop-pos':tr('Положение в таблице','Кестедегі орны','Position in the table'),
+          'lbl-prop-block':tr('Электронный блок','Электрондық блок','Electron block'),
+          'lbl-prop-state':tr('Агрегатное состояние','Агрегаттық күйі','Physical state'),
+          'lbl-prop-density':t.density,'lbl-prop-mp':t.mp,'lbl-prop-bp':t.bp,'lbl-prop-en':t.en,
+          'lbl-bohr-head':tr('Электронное строение','Электрондық құрылысы','Electron structure'),
+          'lbl-shells-desc':tr('Распределение электронов по оболочкам:','Электрондардың қабаттар бойынша таралуы:','Electrons by shell:'),
+          'lbl-desc-head':tr('Описание','Сипаттамасы','Description'),'lbl-app-head':tr('Применение','Қолданылуы','Applications'),'lbl-discovery-head':t.discovery
+        };
+        for(const [id,label] of Object.entries(text)) $(id).textContent=label;
+        $('searchInput').setAttribute('aria-label',t.searchPlaceholder);
+        $('searchClear').setAttribute('aria-label',tr('Очистить поиск','Іздеуді тазалау','Clear search'));
+        $('modalClose').setAttribute('aria-label',tr('Закрыть карточку','Карточканы жабу','Close element card'));
+        $('btnResetFilters').title=tr('Сбросить фильтры','Сүзгілерді тазалау','Reset filters');
+        document.querySelector('.element-view').setAttribute('aria-label',tr('Вид результатов','Нәтижелер көрінісі','Results view'));
+        for(const [id,all,entries] of [
+          ['filterCategory',tr('Все категории','Барлық санаттар','All categories'),t.categories],
+          ['filterState',tr('Все состояния','Барлық күйлер','All states'),t.states],
+          ['filterBlock',tr('Все блоки','Барлық блоктар','All blocks'),t.blocks],
+          ['colorModeSelect',t.colorMode,{category:t.colorCat,block:t.colorBlock,state:t.colorState,period:t.colorPeriod}]
+        ]){
+          $(id).setAttribute('aria-label',all);
+          for(const opt of $(id).options) opt.textContent=entries[opt.value]||all;
+        }
+        $('colorModeSelect').value=state.colorMode;
         renderTable();
-        if (state.selectedElement) {
+        if (modal.open && state.selectedElement) {
           openElementModal(state.selectedElement.num);
         }
       }
 
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+          const locale=btn.dataset.lang==='kz'?'kk':btn.dataset.lang;
+          const url = new URL(location.href); url.searchParams.set('lang',locale);
+          try { history.replaceState(history.state,'',url); } catch {}
           updateLanguage(btn.dataset.lang);
         });
       });
