@@ -313,6 +313,39 @@
       cursor: not-allowed;
     }
 
+    .molecule-atom-controls, .molecule-composition {
+      min-width: 0;
+      padding: 0.7rem;
+      border: 1px solid #dbe5f2;
+      border-radius: 12px;
+      background: #f6f9ff;
+      color: #172d50;
+    }
+    .molecule-atom-controls p, .molecule-composition p { margin: 0.35rem 0 0; overflow-wrap: anywhere; }
+    .molecule-atom-controls p, #moleculeActionHint { font-size: 0.8rem; color: #4b6280; }
+    .molecule-atom-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 4px; max-height: 9rem; overflow-y: auto; }
+    .molecule-atom-buttons:empty { display: none; }
+    .element-btn, .molecule-atom-buttons .tool-btn, #btnAddAtom { min-height: 44px; min-width: 44px; }
+    .element-btn:focus-visible, .molecule-atom-controls button:focus-visible,
+    .molecule-atom-controls:focus-visible, .toolbar-bar button:focus-visible {
+      outline: 3px solid #1d4ed8; outline-offset: 2px;
+    }
+    #moleculeWaterStatus[data-state="complete"] { color: #166534; font-weight: 700; }
+    #moleculeWaterStatus[data-state="incomplete"] { color: #7a3b10; }
+    .valence-item { gap: 0.4rem; flex-wrap: wrap; }
+    .v-badge.check { background: #fef3c7; color: #92400e; }
+    @media screen and (max-width: 700px) {
+      /* Wrapped category tabs must not overlay the graph or its touch targets. */
+      body > header, .tabs-nav { position: static; }
+      #tab-constructor .svg-canvas-wrapper { height: auto; }
+      #tab-constructor #moleculeCanvas { height: auto; aspect-ratio: 900 / 550; }
+      #tab-constructor .canvas-hint { position: static; border-radius: 0; background: #172d50; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .element-btn { transition: none; }
+      .element-btn:hover { transform: none; }
+    }
+
     /* SVG Canvas */
     .svg-canvas-wrapper {
       background: var(--card-bg);
@@ -573,7 +606,7 @@
 
     /* Print Styles */
     @media print {
-      header, .tabs-nav, .toolbar-bar, .atoms-palette, .modal-actions, footer, .btn { display: none !important; }
+      header, .tabs-nav, .toolbar-bar, .molecule-atom-controls, .atoms-palette, .modal-actions, footer, .btn { display: none !important; }
       body { background: white; color: black; }
       .constructor-layout { grid-template-columns: 1fr !important; }
       .svg-canvas-wrapper { border: 1px solid #000; box-shadow: none; height: 500px; }
@@ -625,7 +658,7 @@
     <div class="header-container">
       <div class="logo-area">
         <span class="badge">Ұстаз Лаб</span>
-        <div class="header-title">
+        <div class="header-title" data-noi18n>
           <h1 id="txt-app-title">Конструктор молекул</h1>
           <p id="txt-app-subtitle">Интерактивное моделирование химических связей и формул</p>
         </div>
@@ -672,7 +705,7 @@
   <main>
 
     <!-- Tab 1: Interactive Constructor -->
-    <div id="tab-constructor" class="tab-pane active">
+    <div id="tab-constructor" class="tab-pane active" data-noi18n>
       <div class="constructor-layout">
         
         <!-- Left: Atoms Palette -->
@@ -722,9 +755,24 @@
             </div>
           </div>
 
+          <section class="molecule-atom-controls no-print" tabindex="-1" id="moleculeAtomControls" aria-labelledby="moleculeAtomListTitle">
+            <button type="button" class="tool-btn" id="btnAddAtom">Добавить атом C</button>
+            <p id="moleculeAtomListTitle"><strong>Атомы на холсте</strong></p>
+            <p id="moleculeActionHint">Чтобы выбрать атом или применить инструмент, нажмите его кнопку.</p>
+            <div class="molecule-atom-buttons" id="moleculeAtomButtons" role="group" aria-labelledby="moleculeAtomListTitle" aria-describedby="moleculeActionHint"></div>
+          </section>
+          <section class="molecule-composition" aria-labelledby="moleculeCompositionTitle">
+            <strong id="moleculeCompositionTitle">Состав модели</strong>
+            <div role="status" aria-atomic="true">
+              <p id="moleculeComposition">—</p>
+              <p id="moleculeWaterStatus" data-state="empty"></p>
+            </div>
+          </section>
+
           <!-- Interactive SVG Canvas -->
           <div class="svg-canvas-wrapper">
-            <svg id="moleculeCanvas" viewBox="0 0 900 550">
+            <svg id="moleculeCanvas" viewBox="0 0 900 550" role="img" aria-labelledby="moleculeCanvasTitle" aria-describedby="moleculeComposition moleculeWaterStatus">
+              <title id="moleculeCanvasTitle">Схема молекулы</title>
               <defs>
                 <pattern id="gridPattern" width="30" height="30" patternUnits="userSpaceOnUse">
                   <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#f1f5f9" stroke-width="1.5"/>
@@ -780,8 +828,8 @@
 
           <div>
             <h4 style="font-size: 0.9rem; font-weight: 700; display: flex; justify-content: space-between;" id="lbl-valence-title">
-              <span>Проверка валентности</span>
-              <span id="valenceOverallStatus" style="font-size: 0.75rem; font-weight: 700; color: var(--success);">OK</span>
+              <span id="valenceTitleText">Проверка валентности</span>
+              <span id="valenceOverallStatus" data-state="empty" style="font-size: 0.75rem; font-weight: 700;">—</span>
             </h4>
             <div class="valence-list" id="valenceList">
               <div style="font-size: 0.8rem; color: var(--text-muted); text-align: center; padding: 1rem 0;" id="txt-no-atoms">
@@ -1058,7 +1106,7 @@
           tTrainer: "Тренажёр",
           tQuiz: "Викторина",
           paletteTitle: "Библиотека атомов",
-          paletteHint: "Выберите элемент и кликните по холсту:",
+          paletteHint: "Выберите элемент, затем нажмите на холст или кнопку добавления:",
           toolSelect: "Выбор",
           toolBond1: "Одинарная",
           toolBond2: "Двойная",
@@ -1102,7 +1150,7 @@
           tTrainer: "Тренажер",
           tQuiz: "Викторина",
           paletteTitle: "Атомдар кітапханасы",
-          paletteHint: "Элементті таңдап, алаңға басыңыз:",
+          paletteHint: "Элементті таңдап, сызбаны немесе атом қосу батырмасын басыңыз:",
           toolSelect: "Таңдау",
           toolBond1: "Дара",
           toolBond2: "Қос",
@@ -1146,7 +1194,7 @@
           tTrainer: "Trainer",
           tQuiz: "Quiz",
           paletteTitle: "Atoms Palette",
-          paletteHint: "Select an element and click on canvas:",
+          paletteHint: "Choose an element. Click the canvas or use the Add atom button:",
           toolSelect: "Select",
           toolBond1: "Single",
           toolBond2: "Double",
@@ -1180,6 +1228,45 @@
         }
       };
 
+      const EDITOR_TEXT = {
+        ru: {
+          add: 'Добавить атом', atoms: 'Атомы на холсте', composition: 'Состав модели', diagram: 'Схема молекулы',
+          select: 'Выберите атом на холсте или нажмите его кнопку ниже.',
+          bond: 'Выберите первый и второй атомы. Esc отменяет начатую связь.',
+          next: 'Выберите второй атом. Esc отменяет начатую связь.',
+          remove: 'Выберите атом для удаления. Удалятся и его связи.',
+          noAtoms: 'На холсте нет атомов.', needAtoms: 'Для воды нужны два атома H и один атом O.',
+          needBonds: 'Состав H₂O верный. Соедините O с каждым H одинарной связью.',
+          water: 'Модель воды собрана: две одинарные связи O–H.', waterType: 'Кислород соединён с каждым водородом одинарной связью.',
+          custom: 'Схема на холсте', formula: 'Химическая формула', metrics: 'Параметры структуры', check: 'Проверить',
+          undo: 'Отменить действие', redo: 'Повторить отменённое действие', valence: 'валентность', allowed: 'допустимо'
+        },
+        kz: {
+          add: 'Атом қосу', atoms: 'Сызбадағы атомдар', composition: 'Модельдің құрамы', diagram: 'Молекула сызбасы',
+          select: 'Сызбадағы атомды немесе төмендегі оның батырмасын басыңыз.',
+          bond: 'Бірінші және екінші атомды таңдаңыз. Esc бастаған байланысты болдырмайды.',
+          next: 'Екінші атомды таңдаңыз. Esc бастаған байланысты болдырмайды.',
+          remove: 'Жоятын атомды таңдаңыз. Оның байланыстары да жойылады.',
+          noAtoms: 'Сызбада атомдар жоқ.', needAtoms: 'Су үшін екі H атомы және бір O атомы қажет.',
+          needBonds: 'H₂O құрамы дұрыс. O атомын әр H атомымен дара байланыспен қосыңыз.',
+          water: 'Су моделі құрастырылды: екі дара O–H байланысы.', waterType: 'Оттек әр сутек атомымен дара байланыс арқылы қосылған.',
+          custom: 'Сызбадағы құрылым', formula: 'Химиялық формула', metrics: 'Құрылым параметрлері', check: 'Тексеру',
+          undo: 'Әрекетті болдырмау', redo: 'Болдырмаған әрекетті қайталау', valence: 'валенттілік', allowed: 'рұқсат етіледі'
+        },
+        en: {
+          add: 'Add atom', atoms: 'Atoms on the canvas', composition: 'Model composition', diagram: 'Molecular diagram',
+          select: 'Select an atom on the canvas or use its button below.',
+          bond: 'Select the first and second atoms. Escape cancels the pending bond.',
+          next: 'Select the second atom. Escape cancels the pending bond.',
+          remove: 'Select an atom to remove it and its bonds.',
+          noAtoms: 'There are no atoms on the canvas.', needAtoms: 'Water needs two H atoms and one O atom.',
+          needBonds: 'The H₂O composition is correct. Connect O to each H with a single bond.',
+          water: 'Water model complete: two single O–H bonds.', waterType: 'Oxygen is joined to each hydrogen by a single bond.',
+          custom: 'Structure on the canvas', formula: 'Chemical formula', metrics: 'Structure parameters', check: 'Check',
+          undo: 'Undo action', redo: 'Redo action', valence: 'valence', allowed: 'allowed'
+        }
+      };
+
       // 3. Application State
       const state = {
         lang: 'ru',
@@ -1205,14 +1292,20 @@
 
       const STORAGE_KEY = 'ustazlab_molecule_constructor_v1';
 
-      // Load state
+      // A newcomer gets the water example; an explicitly cleared saved canvas stays empty.
+      let hasSavedWorkspace = false;
       try {
+        const siteLanguage = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ul_lang');
+        if (siteLanguage === 'kk') state.lang = 'kz';
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (parsed.lang) state.lang = parsed.lang;
-          if (parsed.atoms && Array.isArray(parsed.atoms)) state.atoms = parsed.atoms;
-          if (parsed.bonds && Array.isArray(parsed.bonds)) state.bonds = parsed.bonds;
+          if (parsed && Object.hasOwn(I18N, parsed.lang)) state.lang = parsed.lang;
+          if (parsed && Array.isArray(parsed.atoms) && Array.isArray(parsed.bonds)) {
+            state.atoms = parsed.atoms;
+            state.bonds = parsed.bonds;
+            hasSavedWorkspace = true;
+          }
         }
       } catch (e) {}
 
@@ -1278,6 +1371,15 @@
         return f.replace(/(\d+)/g, '<sub>$1</sub>');
       }
 
+      // Counts alone do not prove connectivity: H–H–O and O=H are not water.
+      function isWaterStructure(atoms, bonds, formula = computeFormula(atoms)) {
+        if (formula !== 'H2O' || atoms.length !== 3 || bonds.length !== 2) return false;
+        const oxygen = atoms.find(atom => atom.element === 'O').id;
+        return atoms.filter(atom => atom.element === 'H').every(atom => bonds.some(bond =>
+          bond.order === 1 && ((bond.source === oxygen && bond.target === atom.id) ||
+                              (bond.target === oxygen && bond.source === atom.id))));
+      }
+
       // Molecule Recognizer
       function identifyMolecule(atoms, bonds) {
         const formula = computeFormula(atoms);
@@ -1298,7 +1400,7 @@
         if (formula === 'HCl' && numAtoms === 2 && numBonds === 1) {
           return { id: 'HCl', formula: 'HCl', nameRu: 'Хлороводород', nameKz: 'Хлорсутек', nameEn: 'Hydrogen chloride', type: 'Газ, образует соляную кислоту' };
         }
-        if (formula === 'H2O' && numAtoms === 3 && numBonds === 2) {
+        if (isWaterStructure(atoms, bonds, formula)) {
           return { id: 'H2O', formula: 'H2O', nameRu: 'Вода', nameKz: 'Су', nameEn: 'Water', type: 'Универсальный растворитель, основа жизни' };
         }
         if (formula === 'CO2' && numAtoms === 3 && numBonds === 2) {
@@ -1405,16 +1507,14 @@
             e.stopPropagation();
             if (state.tool === 'delete') {
               state.bonds = state.bonds.filter(item => item.id !== b.id);
-              pushHistory();
-              renderCanvas();
-              updateInfo();
+              cancelBond();
+              finishEdit();
             } else if (state.tool.startsWith('bond')) {
               // Cycle order
               const newOrder = state.tool === 'bond1' ? 1 : state.tool === 'bond2' ? 2 : 3;
               b.order = newOrder;
-              pushHistory();
-              renderCanvas();
-              updateInfo();
+              cancelBond();
+              finishEdit();
             }
           };
 
@@ -1505,6 +1605,7 @@
           // Valence health dot badge
           const statusColors = {
             valid: '#10b981',
+            check: '#f59e0b',
             underfilled: '#f59e0b',
             exceeded: '#ef4444',
             unbonded: '#94a3b8'
@@ -1527,168 +1628,204 @@
         });
       }
 
-      // Atom interaction: drag & bond connection
-      let isDragging = false;
-      let dragAtom = null;
-      let dragOffset = { x: 0, y: 0 };
-      let dragMoved = false;
+      // Atom operations are shared by the SVG and the accessible button list.
+      const atomButtons = document.getElementById('moleculeAtomButtons');
+      const addButton = document.getElementById('btnAddAtom');
+      const editorText = () => EDITOR_TEXT[state.lang];
+      const elementName = el => state.lang === 'kz' ? el.nameKz : state.lang === 'en' ? el.nameEn : el.nameRu;
+      let drag = null;
 
-      function getSvgPoint(evt) {
-        const pt = svgCanvas.createSVGPoint();
-        if (evt.touches && evt.touches.length > 0) {
-          pt.x = evt.touches[0].clientX;
-          pt.y = evt.touches[0].clientY;
-        } else {
-          pt.x = evt.clientX;
-          pt.y = evt.clientY;
-        }
-        return pt.matrixTransform(svgCanvas.getScreenCTM().inverse());
+      function updateActionHint() {
+        const d = editorText();
+        const hint = state.tool === 'delete' ? d.remove : state.tool === 'select' ? d.select :
+          state.bondStartAtomId ? d.next : d.bond;
+        document.getElementById('moleculeActionHint').textContent = hint;
+        document.getElementById('canvasHint').textContent = hint;
       }
 
-      function setupAtomInteraction(groupEl, atom) {
-        const onDown = (e) => {
-          e.stopPropagation();
-          const p = getSvgPoint(e);
-
-          if (state.tool === 'delete') {
-            // Delete atom and connected bonds
-            state.atoms = state.atoms.filter(a => a.id !== atom.id);
-            state.bonds = state.bonds.filter(b => b.source !== atom.id && b.target !== atom.id);
-            if (state.selectedAtomId === atom.id) state.selectedAtomId = null;
-            pushHistory();
-            renderCanvas();
-            updateInfo();
-            return;
-          }
-
-          if (state.tool.startsWith('bond')) {
-            // Connecting mode
-            if (!state.bondStartAtomId) {
-              state.bondStartAtomId = atom.id;
-              ghostBondLine.setAttribute('x1', atom.x);
-              ghostBondLine.setAttribute('y1', atom.y);
-              ghostBondLine.setAttribute('x2', p.x);
-              ghostBondLine.setAttribute('y2', p.y);
-              ghostBondLine.style.display = 'block';
-            } else if (state.bondStartAtomId !== atom.id) {
-              createBond(state.bondStartAtomId, atom.id);
-              state.bondStartAtomId = null;
-              ghostBondLine.style.display = 'none';
-            }
-            return;
-          }
-
-          // Select & Drag mode
-          isDragging = true;
-          dragAtom = atom;
-          dragMoved = false;
-          dragOffset.x = p.x - atom.x;
-          dragOffset.y = p.y - atom.y;
-          state.selectedAtomId = atom.id;
-          groupEl.style.cursor = 'grabbing';
-        };
-
-        groupEl.addEventListener('mousedown', onDown);
-        groupEl.addEventListener('touchstart', onDown, { passive: false });
+      function cancelBond() {
+        state.bondStartAtomId = null;
+        ghostBondLine.style.display = 'none';
       }
 
-      function createBond(sourceId, targetId) {
-        if (sourceId === targetId) return; // Prevent self-bond
-        // Check if bond already exists
-        const existing = state.bonds.find(b => 
-          (b.source === sourceId && b.target === targetId) ||
-          (b.source === targetId && b.target === sourceId)
-        );
-        const order = state.tool === 'bond2' ? 2 : state.tool === 'bond3' ? 3 : 1;
-        if (existing) {
-          // Update order if bond exists
-          existing.order = order;
-        } else {
-          state.bonds.push({
-            id: 'b_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
-            source: sourceId,
-            target: targetId,
-            order: order
-          });
-        }
+      function finishEdit() {
+        clearBuildFeedback();
         pushHistory();
         renderCanvas();
         updateInfo();
       }
 
-      // Canvas general pointer events
-      svgCanvas.addEventListener('mousedown', (e) => {
-        if (e.target === svgCanvas || e.target.tagName === 'rect') {
-          const p = getSvgPoint(e);
-          if (state.tool === 'select') {
-            // Add selected element atom at point
-            const newAtom = {
-              id: 'a_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
-              element: state.selectedElement,
-              x: Math.round(p.x),
-              y: Math.round(p.y)
-            };
-            state.atoms.push(newAtom);
-            state.selectedAtomId = newAtom.id;
-            pushHistory();
+      function renderAtomButtons() {
+        const focused = atomButtons.contains(document.activeElement) ? document.activeElement.dataset.atomId : null;
+        const index = focused ? Array.from(atomButtons.children).indexOf(document.activeElement) : -1;
+        atomButtons.replaceChildren();
+        state.atoms.forEach((atom, i) => {
+          const el = ELEMENTS_DB[atom.element] || ELEMENTS_DB.C;
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'tool-btn' + (state.selectedAtomId === atom.id ? ' active' : '');
+          button.dataset.atomId = atom.id;
+          button.dataset.element = atom.element;
+          const label = atom.element + (i + 1);
+          button.textContent = label;
+          button.setAttribute('aria-label', label + ': ' + elementName(el));
+          button.setAttribute('aria-pressed', String(state.selectedAtomId === atom.id));
+          button.addEventListener('click', () => useAtom(atom));
+          atomButtons.appendChild(button);
+        });
+        if (focused) {
+          const next = Array.from(atomButtons.children).find(button => button.dataset.atomId === focused) ||
+            atomButtons.children[Math.min(index, atomButtons.children.length - 1)] || addButton;
+          next.focus({ preventScroll: true });
+        }
+      }
+
+      function useAtom(atom, point = atom) {
+        if (state.tool === 'delete') {
+          state.atoms = state.atoms.filter(a => a.id !== atom.id);
+          state.bonds = state.bonds.filter(b => b.source !== atom.id && b.target !== atom.id);
+          if (state.selectedAtomId === atom.id) state.selectedAtomId = null;
+          cancelBond();
+          finishEdit();
+          return;
+        }
+        state.selectedAtomId = atom.id;
+        if (state.tool.startsWith('bond')) {
+          const first = state.bondStartAtomId;
+          if (!first) {
+            state.bondStartAtomId = atom.id;
+            ghostBondLine.setAttribute('x1', atom.x);
+            ghostBondLine.setAttribute('y1', atom.y);
+            ghostBondLine.setAttribute('x2', point.x);
+            ghostBondLine.setAttribute('y2', point.y);
+            ghostBondLine.style.display = 'block';
+          } else if (first === atom.id) {
+            cancelBond();
+          } else {
+            cancelBond();
+            createBond(first, atom.id);
+            return;
+          }
+        }
+        renderCanvas();
+        renderAtomButtons();
+        updateActionHint();
+      }
+
+      function getSvgPoint(event) {
+        const matrix = svgCanvas.getScreenCTM();
+        return matrix ? new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse()) : null;
+      }
+
+      function setupAtomInteraction(groupEl, atom) {
+        groupEl.addEventListener('pointerdown', event => {
+          if (event.button !== 0 || !event.isPrimary) return;
+          event.stopPropagation();
+          const point = getSvgPoint(event);
+          if (!point) return;
+          if (state.tool !== 'select') {
+            useAtom(atom, point);
+            return;
+          }
+          state.selectedAtomId = atom.id;
+          drag = { atom, x: point.x - atom.x, y: point.y - atom.y, id: event.pointerId, moved: false };
+          groupEl.style.cursor = 'grabbing';
+          svgCanvas.setPointerCapture(event.pointerId);
+        });
+      }
+
+      function createBond(sourceId, targetId) {
+        if (sourceId === targetId) return;
+        const existing = state.bonds.find(b =>
+          (b.source === sourceId && b.target === targetId) ||
+          (b.source === targetId && b.target === sourceId));
+        const order = state.tool === 'bond2' ? 2 : state.tool === 'bond3' ? 3 : 1;
+        if (existing) existing.order = order;
+        else state.bonds.push({ id: 'b_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8), source: sourceId, target: targetId, order });
+        finishEdit();
+      }
+
+      function addAtom(x, y) {
+        cancelBond();
+        const atom = { id: 'a_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8), element: state.selectedElement,
+          x: Math.round(Math.max(30, Math.min(870, x))), y: Math.round(Math.max(30, Math.min(520, y))) };
+        state.atoms.push(atom);
+        state.selectedAtomId = atom.id;
+        finishEdit();
+      }
+
+      addButton.addEventListener('click', () => {
+        const positions = [[450, 200], [320, 320], [580, 320]];
+        for (let y = 65; y <= 485; y += 70) for (let x = 65; x <= 835; x += 70) positions.push([x, y]);
+        const [x, y] = positions.find(([x,y]) => state.atoms.every(atom => Math.hypot(x - atom.x, y - atom.y) > 64)) ||
+          positions[state.atoms.length % positions.length];
+        addAtom(x, y);
+      });
+
+      svgCanvas.addEventListener('pointerdown', event => {
+        if (event.button !== 0 || !event.isPrimary || (event.target !== svgCanvas && event.target.localName !== 'rect')) return;
+        const point = getSvgPoint(event);
+        if (!point || point.x < 0 || point.x > 900 || point.y < 0 || point.y > 550) return;
+        if (state.tool === 'select') addAtom(point.x, point.y);
+        else if (state.bondStartAtomId) { cancelBond(); updateActionHint(); }
+      });
+
+      svgCanvas.addEventListener('pointermove', event => {
+        if (!drag && !state.bondStartAtomId) return;
+        const point = getSvgPoint(event);
+        if (!point) return;
+        if (drag && drag.id === event.pointerId) {
+          const x = Math.max(30, Math.min(870, point.x - drag.x));
+          const y = Math.max(30, Math.min(520, point.y - drag.y));
+          if (x !== drag.atom.x || y !== drag.atom.y) {
+            drag.moved = true;
+            drag.atom.x = x;
+            drag.atom.y = y;
             renderCanvas();
-            updateInfo();
-          } else if (state.bondStartAtomId) {
-            state.bondStartAtomId = null;
-            ghostBondLine.style.display = 'none';
           }
-        }
-      });
-
-      window.addEventListener('mousemove', (e) => {
-        const p = getSvgPoint(e);
-        if (isDragging && dragAtom) {
-          dragMoved = true;
-          dragAtom.x = Math.max(30, Math.min(870, p.x - dragOffset.x));
-          dragAtom.y = Math.max(30, Math.min(520, p.y - dragOffset.y));
-          renderCanvas();
         } else if (state.bondStartAtomId) {
-          ghostBondLine.setAttribute('x2', p.x);
-          ghostBondLine.setAttribute('y2', p.y);
+          ghostBondLine.setAttribute('x2', point.x);
+          ghostBondLine.setAttribute('y2', point.y);
+        }
+      });
+      function finishDrag(event) {
+        if (!drag || event.pointerId !== drag.id) return;
+        const moved = drag.moved;
+        drag = null;
+        if (moved) { pushHistory(); updateInfo(); }
+        else { renderCanvas(); renderAtomButtons(); }
+      }
+      svgCanvas.addEventListener('pointerup', finishDrag);
+      svgCanvas.addEventListener('pointercancel', finishDrag);
+      document.getElementById('tab-constructor').addEventListener('keydown', event => {
+        if (event.key === 'Escape' && state.bondStartAtomId) {
+          event.preventDefault();
+          cancelBond();
+          updateActionHint();
         }
       });
 
-      window.addEventListener('mouseup', () => {
-        if (isDragging) {
-          isDragging = false;
-          dragAtom = null;
-          if (dragMoved) {
-            pushHistory();
-            updateInfo();
-          }
-        }
-      });
-
-      // Touch handlers for mobile
-      svgCanvas.addEventListener('touchmove', (e) => {
-        if (isDragging && dragAtom) {
-          e.preventDefault();
-          const p = getSvgPoint(e);
-          dragAtom.x = Math.max(30, Math.min(870, p.x - dragOffset.x));
-          dragAtom.y = Math.max(30, Math.min(520, p.y - dragOffset.y));
-          renderCanvas();
-        }
-      }, { passive: false });
-
-      svgCanvas.addEventListener('touchend', () => {
-        if (isDragging) {
-          isDragging = false;
-          dragAtom = null;
-          pushHistory();
-          updateInfo();
-        }
-      });
+      function updateComposition(formula) {
+        const counts = new Map(), d = editorText();
+        state.atoms.forEach(atom => counts.set(atom.element, (counts.get(atom.element) || 0) + 1));
+        document.getElementById('moleculeComposition').textContent = counts.size ? [...counts.keys()].sort()
+          .map(symbol => symbol + ' — ' + counts.get(symbol)).join(', ') : d.noAtoms;
+        const status = document.getElementById('moleculeWaterStatus');
+        const isHO = counts.size > 0 && [...counts.keys()].every(symbol => symbol === 'H' || symbol === 'O');
+        const complete = isWaterStructure(state.atoms, state.bonds, formula);
+        status.dataset.state = complete ? 'complete' : isHO ? 'incomplete' : counts.size ? 'other' : 'empty';
+        status.textContent = complete ? d.water : isHO ? (formula === 'H2O' ? d.needBonds : d.needAtoms) : '';
+        status.hidden = !status.textContent;
+      }
 
       // Update Analytics Info
       function updateInfo() {
         const formula = computeFormula(state.atoms);
         const formulaDisplay = document.getElementById('formulaDisplay');
         formulaDisplay.innerHTML = formatFormulaHtml(formula);
+        updateComposition(formula);
+        updateActionHint();
+        renderAtomButtons();
 
         const mol = identifyMolecule(state.atoms, state.bonds);
         const substanceName = document.getElementById('substanceName');
@@ -1699,7 +1836,7 @@
           substanceType.textContent = I18N[state.lang].emptyHint;
         } else if (mol) {
           substanceName.textContent = state.lang === 'kz' ? mol.nameKz : state.lang === 'en' ? mol.nameEn : mol.nameRu;
-          substanceType.textContent = mol.type;
+          substanceType.textContent = mol.id === 'H2O' ? editorText().waterType : mol.id === 'custom' ? editorText().custom : mol.type;
         }
 
         document.getElementById('metricTotalAtoms').textContent = state.atoms.length;
@@ -1715,8 +1852,9 @@
         vList.innerHTML = '';
         if (state.atoms.length === 0) {
           vList.innerHTML = `<div style="font-size: 0.8rem; color: var(--text-muted); text-align: center; padding: 1rem 0;">${I18N[state.lang].noAtoms}</div>`;
-          vOverall.textContent = 'OK';
-          vOverall.style.color = 'var(--success)';
+          vOverall.dataset.state = 'empty';
+          vOverall.textContent = '—';
+          vOverall.style.color = 'var(--text-muted)';
           return;
         }
 
@@ -1732,20 +1870,23 @@
           if (v.status === 'underfilled') statusText = I18N[state.lang].underValence;
           else if (v.status === 'exceeded') statusText = I18N[state.lang].exceededValence;
           else if (v.status === 'unbonded') statusText = I18N[state.lang].unbondedValence;
+          else if (v.status === 'check') statusText = editorText().check;
 
           item.innerHTML = `
-            <span><strong>${a.element}${idx+1}:</strong> вал. ${v.orderSum} (норма: ${v.allowed.join('/')})</span>
+            <span><strong>${a.element}${idx+1}:</strong> ${editorText().valence} ${v.orderSum} (${editorText().allowed}: ${v.allowed.join('/')})</span>
             <span class="v-badge ${v.status}">${statusText}</span>
           `;
           vList.appendChild(item);
         });
 
         if (allValid && state.bonds.length > 0) {
-          vOverall.textContent = 'Соблюдена';
-          vOverall.style.color = 'var(--success)';
+          vOverall.dataset.state = 'valid';
+          vOverall.textContent = I18N[state.lang].validValence;
+          vOverall.style.color = '#166534';
         } else {
-          vOverall.textContent = 'Проверить';
-          vOverall.style.color = 'var(--warning)';
+          vOverall.dataset.state = 'check';
+          vOverall.textContent = editorText().check;
+          vOverall.style.color = '#7a3b10';
         }
       }
 
@@ -1755,86 +1896,80 @@
         paletteContainer.innerHTML = '';
         Object.keys(ELEMENTS_DB).forEach(sym => {
           const el = ELEMENTS_DB[sym];
-          const btn = document.createElement('div');
-          btn.className = 'element-btn' + (state.selectedElement === sym ? ' active' : '');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.element = sym;
+          btn.setAttribute('aria-pressed', String(state.selectedElement === sym));
+          btn.className = 'element-btn an-skip' + (state.selectedElement === sym ? ' active' : '');
           btn.style.background = el.color;
           btn.style.color = el.textColor;
           btn.style.borderColor = el.stroke;
 
-          const name = state.lang === 'kz' ? el.nameKz : state.lang === 'en' ? el.nameEn : el.nameRu;
+          const name = elementName(el);
+          btn.setAttribute('aria-label', el.sym + ': ' + name);
           btn.innerHTML = `
             <span class="el-sym">${el.sym}</span>
             <span class="el-name">${name}</span>
-            <span class="el-val">вал. ${el.valences.join(',')}</span>
+            <span class="el-val">${editorText().valence} ${el.valences.join(',')}</span>
           `;
 
           btn.onclick = () => {
-            document.querySelectorAll('.element-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            paletteContainer.querySelectorAll('button').forEach(b => {
+              b.classList.toggle('active', b === btn);
+              b.setAttribute('aria-pressed', String(b === btn));
+            });
             state.selectedElement = sym;
+            addButton.textContent = editorText().add + ' ' + sym;
           };
           paletteContainer.appendChild(btn);
         });
       }
 
       // Toolbar interactions
-      const tools = ['toolSelect', 'toolBond1', 'toolBond2', 'toolBond3', 'toolDelete'];
-      tools.forEach(tId => {
-        document.getElementById(tId).addEventListener('click', () => {
-          tools.forEach(id => document.getElementById(id).classList.remove('active'));
-          document.getElementById(tId).classList.add('active');
-          if (tId === 'toolSelect') state.tool = 'select';
-          else if (tId === 'toolBond1') state.tool = 'bond1';
-          else if (tId === 'toolBond2') state.tool = 'bond2';
-          else if (tId === 'toolBond3') state.tool = 'bond3';
-          else if (tId === 'toolDelete') state.tool = 'delete';
-
-          state.bondStartAtomId = null;
-          ghostBondLine.style.display = 'none';
-
-          const hint = document.getElementById('canvasHint');
-          if (state.tool === 'select') hint.textContent = I18N[state.lang].canvasHintSelect;
-          else if (state.tool.startsWith('bond')) hint.textContent = I18N[state.lang].canvasHintBond;
-          else if (state.tool === 'delete') hint.textContent = 'Кликните на атом или связь для удаления.';
+      const tools = { toolSelect: 'select', toolBond1: 'bond1', toolBond2: 'bond2', toolBond3: 'bond3', toolDelete: 'delete' };
+      Object.keys(tools).forEach(id => {
+        const button = document.getElementById(id);
+        button.setAttribute('aria-pressed', String(tools[id] === state.tool));
+        button.addEventListener('click', () => {
+          state.tool = tools[id];
+          Object.keys(tools).forEach(key => {
+            const active = key === id, other = document.getElementById(key);
+            other.classList.toggle('active', active);
+            other.setAttribute('aria-pressed', String(active));
+          });
+          cancelBond();
+          updateActionHint();
         });
       });
 
-      // Clear all
+      // Clear, Undo and Redo always clear pending interaction as well as old result state.
+      function resetSelection() {
+        state.selectedAtomId = null;
+        cancelBond();
+      }
       document.getElementById('btnClear').addEventListener('click', () => {
         state.atoms = [];
         state.bonds = [];
-        state.selectedAtomId = null;
-        state.bondStartAtomId = null;
-        ghostBondLine.style.display = 'none';
-        pushHistory();
+        resetSelection();
+        finishEdit();
+      });
+
+      function applyHistory(offset) {
+        const next = state.historyIndex + offset;
+        if (next < 0 || next >= state.history.length) return;
+        state.historyIndex = next;
+        const snap = JSON.parse(state.history[next]);
+        state.atoms = snap.atoms;
+        state.bonds = snap.bonds;
+        resetSelection();
+        clearBuildFeedback();
+        saveStorage();
+        updateUndoRedoBtns();
         renderCanvas();
         updateInfo();
-      });
-
-      // Undo / Redo
-      document.getElementById('btnUndo').addEventListener('click', () => {
-        if (state.historyIndex > 0) {
-          state.historyIndex--;
-          const snap = JSON.parse(state.history[state.historyIndex]);
-          state.atoms = snap.atoms;
-          state.bonds = snap.bonds;
-          updateUndoRedoBtns();
-          renderCanvas();
-          updateInfo();
-        }
-      });
-
-      document.getElementById('btnRedo').addEventListener('click', () => {
-        if (state.historyIndex < state.history.length - 1) {
-          state.historyIndex++;
-          const snap = JSON.parse(state.history[state.historyIndex]);
-          state.atoms = snap.atoms;
-          state.bonds = snap.bonds;
-          updateUndoRedoBtns();
-          renderCanvas();
-          updateInfo();
-        }
-      });
+      }
+      document.getElementById('btnUndo').addEventListener('click', () => applyHistory(-1));
+      document.getElementById('btnRedo').addEventListener('click', () => applyHistory(1));
 
       // Export JSON
       document.getElementById('btnExportJson').addEventListener('click', () => {
@@ -1899,9 +2034,8 @@
 
             state.atoms = validAtoms;
             state.bonds = validBonds;
-            pushHistory();
-            renderCanvas();
-            updateInfo();
+            resetSelection();
+            finishEdit();
           } catch (err) {
             alert('Ошибка при чтении JSON файла.');
           }
@@ -2198,9 +2332,8 @@
           card.querySelector('button').onclick = () => {
             state.atoms = JSON.parse(JSON.stringify(tpl.atoms));
             state.bonds = JSON.parse(JSON.stringify(tpl.bonds));
-            pushHistory();
-            renderCanvas();
-            updateInfo();
+            resetSelection();
+            finishEdit();
             // Switch to constructor tab
             document.querySelector('[data-tab="tab-constructor"]').click();
           };
@@ -2331,6 +2464,13 @@
       const trainerFeedback = document.getElementById('trainerFeedback');
       const btnNextTrainer = document.getElementById('btnNextTrainer');
 
+      function clearBuildFeedback() {
+        if (state.trainer.currentTask?.type !== 'build') return;
+        trainerFeedback.className = 'feedback-box';
+        trainerFeedback.textContent = '';
+        btnNextTrainer.style.display = 'none';
+      }
+
       function generateTrainerTask() {
         btnNextTrainer.style.display = 'none';
         trainerFeedback.className = 'feedback-box';
@@ -2389,18 +2529,19 @@
         if (!task || task.type !== 'build') return;
 
         const currentFormula = computeFormula(state.atoms);
-        const currentMol = identifyMolecule(state.atoms, state.bonds);
         const vData = checkValence(state.atoms, state.bonds);
         const allValencesOk = state.atoms.length > 0 && state.atoms.every(a => vData[a.id] && vData[a.id].status === 'valid');
 
         state.trainer.total++;
-        const isCorrect = (currentFormula === task.formula && allValencesOk);
+        const isCorrect = currentFormula === task.formula && allValencesOk &&
+          (task.formula !== 'H2O' || isWaterStructure(state.atoms, state.bonds, currentFormula));
         if (isCorrect) state.trainer.score++;
         updateTrainerStats();
 
         trainerFeedback.className = 'feedback-box show ' + (isCorrect ? 'correct' : 'wrong');
         if (isCorrect) {
-          trainerFeedback.innerHTML = `✅ <strong>Отлично! Молекула ${task.formula} собрана верно!</strong> ${task.exp}`;
+          trainerFeedback.innerHTML = task.formula === 'H2O' ? editorText().water :
+            `✅ <strong>Отлично! Молекула ${task.formula} собрана верно!</strong> ${task.exp}`;
         } else {
           trainerFeedback.innerHTML = `❌ <strong>Пока не совпадает.</strong> Сейчас собрана формула: "${currentFormula || 'пусто'}". Требуется: "${task.formula}". Убедитесь, что валентности всех атомов соблюдены.`;
         }
@@ -2611,9 +2752,27 @@
 
         document.querySelectorAll('.lang-btn').forEach(b => {
           b.classList.toggle('active', b.dataset.lang === newLang);
+          b.setAttribute('aria-pressed', String(b.dataset.lang === newLang));
         });
 
-        const d = I18N[newLang];
+        const d = I18N[newLang], e = editorText();
+        const tab = document.getElementById('tab-constructor');
+        const languageCode = newLang === 'kz' ? 'kk' : newLang;
+        tab.lang = languageCode;
+        document.querySelector('.header-title').lang = languageCode;
+        document.getElementById('moleculeCanvasTitle').textContent = e.diagram;
+        document.getElementById('moleculeCompositionTitle').textContent = e.composition;
+        document.getElementById('moleculeAtomListTitle').textContent = e.atoms;
+        document.getElementById('lbl-formula-title').textContent = e.formula;
+        document.getElementById('lbl-metrics-title').textContent = e.metrics;
+        document.getElementById('valenceTitleText').textContent = d.valenceTitle;
+        document.getElementById('btnUndo').title = e.undo;
+        document.getElementById('btnRedo').title = e.redo;
+        document.getElementById('btnClear').title = d.toolClear;
+        document.getElementById('importJsonInput').parentElement.title = d.toolImport;
+        Object.keys(tools).forEach(id => document.getElementById(id).title =
+          d[{toolSelect:'toolSelect',toolBond1:'toolBond1',toolBond2:'toolBond2',toolBond3:'toolBond3',toolDelete:'toolDel'}[id]]);
+        addButton.textContent = e.add + ' ' + state.selectedElement;
         document.getElementById('txt-app-title').textContent = d.appTitle;
         document.getElementById('txt-app-subtitle').textContent = d.appSubtitle;
         document.getElementById('tab-t-constructor').textContent = d.tConstructor;
@@ -2652,7 +2811,7 @@
       });
 
       // Initial startup
-      if (state.atoms.length === 0) {
+      if (!hasSavedWorkspace) {
         // Load default Water (H2O) template initially
         const waterTpl = MOLECULE_TEMPLATES[3];
         state.atoms = JSON.parse(JSON.stringify(waterTpl.atoms));
@@ -2660,14 +2819,12 @@
       }
 
       pushHistory();
-      renderPalette();
       renderCanvas();
-      updateInfo();
       updateLanguage(state.lang);
 
     })();
   </script>
 <script src="/assets/js/i18n.js?v=60"></script>
-<script src="/assets/js/brand.js?v=26" defer></script>
+<script src="/assets/js/brand.js?v=27" defer></script>
 </body>
 </html>

@@ -127,26 +127,78 @@ window.ulExcelCsv = function (text) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
 })();
-/* A quiet brand line at the end of every tool: the mark plus a link back to the catalog.
-   It sits in the normal page flow, so it never covers the tool. Hidden in print and with ?embed=1. */
+/* Match the site's wordmark without adding a second Home or Catalog link.
+   Keep the actual tool header, game surfaces, actions and local footer intact. */
 (function () {
-  if (/[?&]embed=1/.test(location.search) || document.getElementById('ulBrand')) return;
+  if (!/^\/app\/[a-z0-9-]+\.html$/.test(location.pathname) ||
+      new URLSearchParams(location.search).get('embed') === '1') return;
   function add() {
     if (document.getElementById('ulBrand')) return;
-    var a = document.createElement('a');
-    a.id = 'ulBrand';
-    a.href = '/for-teachers/app';
-    a.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 14px;padding:6px 12px;width:max-content;max-width:92%;border-radius:20px;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#000;background:rgba(255,255,255,.95);text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.18)';
-    var i = document.createElement('img');
-    i.src = '/images/favicon.svg?v=6'; i.alt = ''; i.width = 22; i.height = 22;
-    i.style.cssText = 'display:block;width:22px;height:22px;border-radius:6px';
-    var t = document.createElement('span');
-    t.textContent = 'Ustaz Lab · все инструменты';
-    a.appendChild(i); a.appendChild(t);
-    var s = document.createElement('style');
-    s.textContent = '@media print{#ulBrand{display:none!important}}';
-    document.head.appendChild(s);
-    document.body.appendChild(a);
+    var footer = document.querySelector('footer.app-footer');
+    var home = footer && footer.querySelector('a[href="/"]');
+    if (!home) {
+      var homes = document.querySelectorAll('a[href="/"]');
+      if (homes.length !== 1) return;
+      home = homes[0]; // Spinner uses a separate navigation row below its form.
+    }
+    var styles = document.createElement('link');
+    styles.rel = 'stylesheet'; styles.href = '/assets/css/tool-brand.css?v=1';
+    document.head.appendChild(styles);
+    var kk = document.documentElement.lang === 'kk' || (window.UL_I18N && window.UL_I18N.lang === 'kk');
+    var strip = document.createElement('div'), inner = document.createElement('div');
+    strip.className = 'ul-tool-brand-strip no-print';
+    home.id = 'ulBrand'; home.className = 'an-skip';
+    home.removeAttribute('data-key'); // Function Plotter otherwise rewrites the wordmark as plain text.
+    home.setAttribute('data-noi18n', '');
+    home.setAttribute('aria-label', kk ? 'Ұстаз Лаб — басты бет' : 'Ұстаз Лаб — главная страница');
+    home.replaceChildren();
+    var logo = document.createElement('img');
+    logo.src = '/images/logo.svg?v=7'; logo.alt = ''; logo.width = 155; logo.height = 38;
+    var tagline = document.createElement('span');
+    tagline.className = 'ul-tool-brand-tagline'; tagline.setAttribute('aria-hidden', 'true');
+    tagline.textContent = kk ? 'Мұғалімдерге арналған платформа' : 'Платформа для учителей';
+    home.append(logo, tagline);
+    inner.appendChild(home); strip.appendChild(inner);
+    document.body.prepend(strip);
+    if (footer) footer.classList.add('ul-tool-footer');
+
+    // Economy uses two position:fixed screens. Keep the same link in the normal
+    // flow of their active container, not underneath it or hovering over actions.
+    if (location.pathname === '/app/economic-simulator.html') {
+      var menu = document.getElementById('main-menu'), game = document.getElementById('game-screen');
+      var achievements = document.getElementById('achievements-screen');
+      var achievementsContent = achievements && achievements.querySelector('.achievements-container');
+      if (menu && game && achievementsContent) {
+        function mountEconomyBrand() {
+          var destination = game.classList.contains('active') ? game :
+            (achievements.classList.contains('active') ? achievementsContent : document.body);
+          if (strip.parentElement !== destination) destination.prepend(strip);
+        }
+        var observer = new MutationObserver(mountEconomyBrand);
+        [menu, game, achievements].forEach(function (screen) {
+          observer.observe(screen, { attributes: true, attributeFilter: ['class'] });
+        });
+        mountEconomyBrand();
+      }
+    }
+
+    // Nine old fake logo badges: keep a Catalog shortcut if this is its only
+    // header occurrence, and remove only a redundant badge or former host label.
+    var badge = document.querySelector('header.app-header .app-brand-badge');
+    if (badge) {
+      var catalog = badge.closest('a[href="/for-teachers/app"]');
+      var header = badge.closest('header');
+      if (!catalog || Array.prototype.some.call(header.querySelectorAll('a[href="/for-teachers/app"]'),
+        function (a) { return a !== catalog; })) {
+        var superseded = catalog || badge;
+        superseded.hidden = true;
+        superseded.setAttribute('data-ul-replaced-brand', '');
+      } else {
+        catalog.setAttribute('data-noi18n', '');
+        catalog.setAttribute('aria-label', kk ? 'Құралдар каталогы' : 'Каталог инструментов');
+        badge.textContent = kk ? 'Құралдар' : 'Каталог';
+      }
+    }
   }
   if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
 })();

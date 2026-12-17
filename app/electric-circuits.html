@@ -48,7 +48,7 @@
   </script>
 
   <link rel="icon" type="image/svg+xml" href="images/fav-electric-circuits.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
 
   <style>
     :root {
@@ -372,6 +372,28 @@
       cursor: pointer;
     }
 
+    .parameter-error { color:#982a25;line-height:1.45; }
+    .parameter-error:empty { display:none; }
+    [aria-invalid="true"] { outline:2px solid #aa3028; }
+    .content-container { width:min(100%,1240px); container-type:inline-size; }
+    @container (max-width:900px) { #tab-lab > .grid-2col { grid-template-columns:minmax(0,1fr); } }
+    .circuit-state { padding:10px 14px;background:#f3f5fc;border-radius:10px;font-weight:600;color:#253456; }
+    #tab-lab .preset-chip[aria-pressed="true"] { border-color:#34589b!important;background:#e6edff!important;color:#203964!important; }
+    #tab-lab td strong { color:#284162!important; }
+    .circuit-legend { display:flex;flex-wrap:wrap;gap:4px 12px;color:#526076;font-size:.87rem; }
+    #tab-lab .lu-card-header > div { flex-wrap:wrap; }
+    #tab-lab :is(.btn-lu-sm,.preset-chip), :is(#tab-lab,#tab-ohm) .control-num-input { min-height:44px; }
+    :is(#tab-lab,#tab-ohm) .control-slider { height:44px; }
+    #tab-lab :focus-visible, #tab-ohm :focus-visible { outline:3px solid #234482;outline-offset:2px; }
+    :is(#tab-lab,#tab-ohm) .stat-pill-value { color:#253456!important; }
+    @media(max-width:760px), (max-height:650px) { .modes-navbar {position:static!important;} }
+    @media(max-width:600px) {
+      .content-container { width:100%;padding:0 10px; }
+      .lu-card { padding:14px; }
+      .stat-badge-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+      .canvas-stage { height:300px!important; }
+    }
+    @media(prefers-reduced-motion:reduce) { .tab-section {animation:none!important;} }
     .control-num-input {
       width: 80px;
       padding: 6px 8px;
@@ -692,7 +714,7 @@
         <h1 style="font-size: 1.35rem; margin: 0;" class="app-title-gradient" id="uiAppTitle">Электрические цепи</h1>
       </div>
       <div style="display: flex; align-items: center; gap: 12px;">
-        <div class="lang-btn-group">
+        <div class="lang-btn-group" data-site-languages>
           <button class="lang-btn active" data-lang="ru" onclick="circuitApp.setLanguage('ru')">RU</button>
           <button class="lang-btn" data-lang="kz" onclick="circuitApp.setLanguage('kz')">KZ</button>
           <button class="lang-btn" data-lang="en" onclick="circuitApp.setLanguage('en')">EN</button>
@@ -763,7 +785,7 @@
             Для существования тока необходимы: наличие свободных носителей заряда и электрическое поле (разность потенциалов / напряжение).
           </p>
 
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; margin: 18px 0;">
             <div style="background: #f1f5f9; padding: 14px; border-radius: 12px; border-left: 4px solid var(--color-ammeter);">
               <h4 style="margin: 0 0 6px; color: #0f172a;">Сила тока (I)</h4>
               <p style="margin: 0; font-size: 0.9rem;">Количество электрического заряда, протекающего через поперечное сечение проводника в единицу времени. Единица: <strong>Ампер (А)</strong>.</p>
@@ -796,7 +818,7 @@
     </section>
 
     <!-- 2. ВИРТУАЛЬНАЯ ЛАБОРАТОРИЯ (КОНСТРУКТОР ЦЕПЕЙ) -->
-    <section id="tab-lab" class="tab-section">
+    <section id="tab-lab" class="tab-section" data-noi18n>
       <div class="grid-2col">
         <!-- Схема цепи на Canvas -->
         <div class="lu-card">
@@ -804,7 +826,7 @@
             <h2 class="lu-card-title">⚡ <span id="labCardTitle">Схема электрической цепи</span></h2>
             <div style="display: flex; gap: 8px; align-items: center;">
               <button id="btnSwitchToggle" class="btn-lu-primary btn-lu-sm" onclick="circuitApp.toggleSwitch()">Выключатель: ВКЛ</button>
-              <button class="btn-lu-outline btn-lu-sm btn-lu-danger" onclick="circuitApp.resetLab()">Сброс</button>
+              <button type="button" id="btnLabReset" class="btn-lu-outline btn-lu-sm btn-lu-danger" onclick="circuitApp.resetLab()">Сброс</button>
             </div>
           </div>
 
@@ -814,23 +836,25 @@
             <span>ВНИМАНИЕ: Короткое замыкание! Сопротивление цепи близко к нулю. Сработала автоматическая защита!</span>
           </div>
 
+          <p id="circuitState" class="circuit-state" role="status"></p>
           <!-- Готовые схемы -->
           <div class="preset-chips-row">
-            <span class="preset-chip active" data-preset="simple" onclick="circuitApp.loadPreset('simple')">Батарея + Лампа</span>
-            <span class="preset-chip" data-preset="single_r" onclick="circuitApp.loadPreset('single_r')">Один резистор</span>
-            <span class="preset-chip" data-preset="series2" onclick="circuitApp.loadPreset('series2')">Два последовательно</span>
-            <span class="preset-chip" data-preset="parallel2" onclick="circuitApp.loadPreset('parallel2')">Два параллельно</span>
-            <span class="preset-chip" data-preset="mixed" onclick="circuitApp.loadPreset('mixed')">Смешанная цепь</span>
-            <span class="preset-chip" data-preset="meters" onclick="circuitApp.loadPreset('meters')">С приборами (A + V)</span>
+            <button type="button" class="preset-chip active" data-preset="simple" onclick="circuitApp.loadPreset('simple')">Батарея + Лампа</button>
+            <button type="button" class="preset-chip" data-preset="single_r" onclick="circuitApp.loadPreset('single_r')">Один резистор</button>
+            <button type="button" class="preset-chip" data-preset="series2" onclick="circuitApp.loadPreset('series2')">Два последовательно</button>
+            <button type="button" class="preset-chip" data-preset="parallel2" onclick="circuitApp.loadPreset('parallel2')">Два параллельно</button>
+            <button type="button" class="preset-chip" data-preset="mixed" onclick="circuitApp.loadPreset('mixed')">Смешанная цепь</button>
+            <button type="button" class="preset-chip" data-preset="meters" onclick="circuitApp.loadPreset('meters')">С приборами (A + V)</button>
           </div>
 
           <div class="canvas-stage-wrapper">
-            <canvas id="circuitCanvas" class="canvas-stage"></canvas>
+            <canvas id="circuitCanvas" class="canvas-stage" role="img" aria-labelledby="labCardTitle" aria-describedby="circuitState"></canvas>
           </div>
 
-          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #64748b; margin-top: 8px;">
+          <p id="idealModel" class="circuit-legend"></p>
+          <div class="circuit-legend">
             <span>🟡 Жёлтые точки показывают движение условных положительных зарядов (от + к −).</span>
-            <span>Скорость анимации пропорциональна току I.</span>
+            <span>Чем больше ток, тем быстрее движутся точки.</span>
           </div>
         </div>
 
@@ -843,49 +867,53 @@
           <!-- Напряжение источника U -->
           <div class="control-row">
             <div class="control-label-group">
-              <span>Напряжение источника (U):</span>
+              <label id="fieldLabelU" for="numU">Напряжение источника (U):</label>
               <span id="labelUVal">12.0 В</span>
             </div>
             <div class="control-input-group">
-              <input type="range" class="control-slider" id="sliderU" min="1" max="24" step="0.5" value="12" oninput="circuitApp.onParamChange('U', this.value)">
-              <input type="number" class="control-num-input" id="numU" min="1" max="24" step="0.5" value="12" onchange="circuitApp.onParamChange('U', this.value)">
+              <input type="range" class="control-slider" id="sliderU" aria-labelledby="fieldLabelU" aria-describedby="hintU" min="1" max="24" step="0.5" value="12" oninput="circuitApp.onParamChange('U', this.value)">
+              <input type="number" class="control-num-input" required id="numU" aria-labelledby="fieldLabelU" aria-describedby="hintU" min="1" max="24" step="0.5" value="12" onchange="circuitApp.onParamChange('U', this.value)">
             </div>
+              <small id="hintU" class="parameter-error" aria-live="polite" data-noi18n></small>
           </div>
 
           <!-- Резистор R1 -->
           <div class="control-row" id="rowR1">
             <div class="control-label-group">
-              <span>Сопротивление R₁:</span>
+              <label id="fieldLabelR1" for="numR1">Сопротивление R₁:</label>
               <span id="labelR1Val">6.0 Ом</span>
             </div>
             <div class="control-input-group">
-              <input type="range" class="control-slider" id="sliderR1" min="1" max="100" step="1" value="6" oninput="circuitApp.onParamChange('R1', this.value)">
-              <input type="number" class="control-num-input" id="numR1" min="1" max="1000" step="1" value="6" onchange="circuitApp.onParamChange('R1', this.value)">
+              <input type="range" class="control-slider" id="sliderR1" aria-labelledby="fieldLabelR1" aria-describedby="hintR1" min="1" max="1000" step="1" value="6" oninput="circuitApp.onParamChange('R1', this.value)">
+              <input type="number" class="control-num-input" required id="numR1" aria-labelledby="fieldLabelR1" aria-describedby="hintR1" min="1" max="1000" step="1" value="6" onchange="circuitApp.onParamChange('R1', this.value)">
             </div>
+              <small id="hintR1" class="parameter-error" aria-live="polite" data-noi18n></small>
           </div>
 
           <!-- Резистор R2 -->
           <div class="control-row" id="rowR2">
             <div class="control-label-group">
-              <span>Сопротивление R₂:</span>
+              <label id="fieldLabelR2" for="numR2">Сопротивление R₂:</label>
               <span id="labelR2Val">3.0 Ом</span>
             </div>
             <div class="control-input-group">
-              <input type="range" class="control-slider" id="sliderR2" min="1" max="100" step="1" value="3" oninput="circuitApp.onParamChange('R2', this.value)">
-              <input type="number" class="control-num-input" id="numR2" min="1" max="1000" step="1" value="3" onchange="circuitApp.onParamChange('R2', this.value)">
+              <input type="range" class="control-slider" id="sliderR2" aria-labelledby="fieldLabelR2" aria-describedby="hintR2" min="1" max="1000" step="1" value="3" oninput="circuitApp.onParamChange('R2', this.value)">
+              <input type="number" class="control-num-input" required id="numR2" aria-labelledby="fieldLabelR2" aria-describedby="hintR2" min="1" max="1000" step="1" value="3" onchange="circuitApp.onParamChange('R2', this.value)">
             </div>
+              <small id="hintR2" class="parameter-error" aria-live="polite" data-noi18n></small>
           </div>
 
           <!-- Резистор R3 -->
           <div class="control-row" id="rowR3" style="display: none;">
             <div class="control-label-group">
-              <span>Сопротивление R₃:</span>
+              <label id="fieldLabelR3" for="numR3">Сопротивление R₃:</label>
               <span id="labelR3Val">3.0 Ом</span>
             </div>
             <div class="control-input-group">
-              <input type="range" class="control-slider" id="sliderR3" min="1" max="100" step="1" value="3" oninput="circuitApp.onParamChange('R3', this.value)">
-              <input type="number" class="control-num-input" id="numR3" min="1" max="1000" step="1" value="3" onchange="circuitApp.onParamChange('R3', this.value)">
+              <input type="range" class="control-slider" id="sliderR3" aria-labelledby="fieldLabelR3" aria-describedby="hintR3" min="1" max="1000" step="1" value="3" oninput="circuitApp.onParamChange('R3', this.value)">
+              <input type="number" class="control-num-input" required id="numR3" aria-labelledby="fieldLabelR3" aria-describedby="hintR3" min="1" max="1000" step="1" value="3" onchange="circuitApp.onParamChange('R3', this.value)">
             </div>
+              <small id="hintR3" class="parameter-error" aria-live="polite" data-noi18n></small>
           </div>
 
           <!-- Лампа: визуализация яркости -->
@@ -910,7 +938,7 @@
               <div class="stat-pill-value" id="statTotalR" style="color: var(--color-resistor);">6.00 Ом</div>
             </div>
             <div class="stat-pill">
-              <div class="stat-pill-label">Напряжение (U)</div>
+              <div class="stat-pill-label">Напряжение источника (U)</div>
               <div class="stat-pill-value" id="statTotalU" style="color: var(--color-voltmeter);">12.0 В</div>
             </div>
             <div class="stat-pill">
@@ -948,24 +976,26 @@
           <div>
             <div class="control-row">
               <div class="control-label-group">
-                <span>Напряжение U:</span>
+                <label id="fieldLabelOhmU" for="numOhmU">Напряжение U:</label>
                 <span id="labelOhmU">12.0 В</span>
               </div>
               <div class="control-input-group">
-                <input type="range" class="control-slider" id="sliderOhmU" min="1" max="24" step="0.5" value="12" oninput="circuitApp.onOhmChange('U', this.value)">
-                <input type="number" class="control-num-input" id="numOhmU" min="1" max="24" step="0.5" value="12" onchange="circuitApp.onOhmChange('U', this.value)">
+                <input type="range" class="control-slider" id="sliderOhmU" aria-labelledby="fieldLabelOhmU" aria-describedby="hintOhmU" min="1" max="24" step="0.5" value="12" oninput="circuitApp.onOhmChange('U', this.value)">
+                <input type="number" class="control-num-input" required id="numOhmU" aria-labelledby="fieldLabelOhmU" aria-describedby="hintOhmU" min="1" max="24" step="0.5" value="12" onchange="circuitApp.onOhmChange('U', this.value)">
               </div>
+              <small id="hintOhmU" class="parameter-error" aria-live="polite" data-noi18n></small>
             </div>
 
             <div class="control-row">
               <div class="control-label-group">
-                <span>Сопротивление R:</span>
+                <label id="fieldLabelOhmR" for="numOhmR">Сопротивление R:</label>
                 <span id="labelOhmR">6.0 Ом</span>
               </div>
               <div class="control-input-group">
-                <input type="range" class="control-slider" id="sliderOhmR" min="1" max="100" step="1" value="6" oninput="circuitApp.onOhmChange('R', this.value)">
-                <input type="number" class="control-num-input" id="numOhmR" min="1" max="1000" step="1" value="6" onchange="circuitApp.onOhmChange('R', this.value)">
+                <input type="range" class="control-slider" id="sliderOhmR" aria-labelledby="fieldLabelOhmR" aria-describedby="hintOhmR" min="1" max="1000" step="1" value="6" oninput="circuitApp.onOhmChange('R', this.value)">
+                <input type="number" class="control-num-input" required id="numOhmR" aria-labelledby="fieldLabelOhmR" aria-describedby="hintOhmR" min="1" max="1000" step="1" value="6" onchange="circuitApp.onOhmChange('R', this.value)">
               </div>
+              <small id="hintOhmR" class="parameter-error" aria-live="polite" data-noi18n></small>
             </div>
 
             <div class="stat-badge-grid" style="grid-template-columns: repeat(2, 1fr); margin-top: 20px;">
@@ -1236,34 +1266,83 @@
       }
     },
 
+    tr(ru, kk, en) { return this.lang === 'kz' ? kk : this.lang === 'en' ? en : ru; },
+
     init() {
       this.loadSettings();
-      this.initCharges();
-      this.updateCircuitCalculations();
-      this.updateOhmCalculations();
-      this.drawCircuit();
-      this.drawOhmCharts();
-      this.generateQuestion();
+      const q = new URLSearchParams(location.search);
+      let shared;
+      try { shared = localStorage.getItem('ul_lang'); } catch {}
+      const locale = q.get('lang') || (['ru','kk'].includes(shared) ? shared : this.lang);
+      this.lang = locale === 'kk' || locale === 'kz' ? 'kz' : locale === 'en' ? 'en' : 'ru';
+      document.documentElement.lang = this.lang === 'kz' ? 'kk' : this.lang;
       this.applyLanguage();
-
-      // Цикл анимации движения зарядов через requestAnimationFrame
-      const loop = (ts) => {
-        this.animateCharges(ts);
-        requestAnimationFrame(loop);
-      };
-      requestAnimationFrame(loop);
+      this.initCharges();
+      this.refreshLab();
+      this.syncField('OhmU',this.ohm.U); this.syncField('OhmR',this.ohm.R);
+      this.updateOhmCalculations();
+      this.generateQuestion();
+      this.motion = matchMedia('(prefers-reduced-motion: reduce)');
+      this.motion.addEventListener('change', () => { this.animateWhenNeeded(); this.drawCircuit(); });
+      document.addEventListener('visibilitychange', () => this.animateWhenNeeded());
+      new ResizeObserver(() => {
+        if (this.activeTab === 'lab') this.drawCircuit();
+        else if (this.activeTab === 'ohm') this.drawOhmCharts();
+      }).observe(document.querySelector('.content-container'));
+      const view = q.get('view');
+      if (view && [...document.querySelectorAll('.nav-link-btn')].some(b => b.dataset.tab === view)) this.switchTab(view);
     },
 
     setLanguage(lang) {
+      if (lang === this.lang || !Object.hasOwn(this.i18n, lang)) return;
       this.lang = lang;
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
-      });
-      this.applyLanguage();
       this.saveSettings();
+      const url = new URL(location.href);
+      url.searchParams.set('lang', lang === 'kz' ? 'kk' : lang);
+      url.searchParams.set('view', this.activeTab);
+      location.assign(url);
     },
 
     applyLanguage() {
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.dataset.lang === this.lang;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      const labLabels = {
+        "#idealModel": ["Учебная модель: сопротивление лампы постоянно; источник, провода и измерительные приборы идеальны.", "Оқу моделі: шамның кедергісі тұрақты; ток көзі, сымдар және өлшеуіш аспаптар идеал деп есептеледі.", "Teaching model: the lamp has constant resistance; the source, wires and meters are ideal."],
+        "#labCardTitle": ["Схема электрической цепи", "Электр тізбегінің сызбасы", "Circuit diagram"],
+        "#labParamsTitle": ["Параметры элементов", "Элементтердің параметрлері", "Component settings"],
+        "#btnLabReset": ["Сброс", "Бастапқы күйге қайтару", "Reset"],
+        "#lampTitle": ["Лампа накаливания", "Қыздыру шамы", "Lamp"],
+        "#tab-lab h3": ["Общие характеристики цепи", "Тізбектің жалпы сипаттамалары", "Circuit measurements"],
+        "#tab-lab .circuit-legend span:first-child": ["Жёлтые точки показывают условное направление тока от + к −.", "Сары нүктелер токтың шартты бағытын көрсетеді: + полюстен − полюске қарай.", "Yellow dots show conventional current from + to −."],
+        "#tab-lab .circuit-legend span:last-child": ["Чем больше ток, тем быстрее движутся точки.", "Ток артқан сайын нүктелер жылдамырақ қозғалады.", "Higher current makes the dots move faster."],
+        "#fieldLabelU": ["Напряжение источника (U), В", "Ток көзінің кернеуі (U), В", "Source voltage (U), V"],
+        "#fieldLabelOhmU": ["Напряжение (U), В", "Кернеу (U), В", "Voltage (U), V"],
+        "#fieldLabelOhmR": ["Сопротивление (R), Ом", "Кедергі (R), Ом", "Resistance (R), Ω"],
+        "#fieldLabelR1": ["Сопротивление R₁, Ом", "R₁ кедергісі, Ом", "Resistance R₁, Ω"],
+        "#fieldLabelR2": ["Сопротивление R₂, Ом", "R₂ кедергісі, Ом", "Resistance R₂, Ω"],
+        "#fieldLabelR3": ["Сопротивление R₃, Ом", "R₃ кедергісі, Ом", "Resistance R₃, Ω"],
+        "#tab-lab .stat-pill:nth-child(1) .stat-pill-label": ["Общий ток (I)", "Жалпы ток күші (I)", "Total current (I)"],
+        "#tab-lab .stat-pill:nth-child(2) .stat-pill-label": ["Общее сопротивление (R)", "Жалпы кедергі (R)", "Total resistance (R)"],
+        "#tab-lab .stat-pill:nth-child(3) .stat-pill-label": ["Напряжение источника (U)", "Ток көзінің кернеуі (U)", "Source voltage (U)"],
+        "#tab-lab .stat-pill:nth-child(4) .stat-pill-label": ["Общая мощность (P)", "Жалпы қуат (P)", "Total power (P)"],
+        "#tab-lab th:nth-child(1)": ["Элемент", "Элемент", "Component"],
+        "#tab-lab th:nth-child(2)": ["Сопротивление", "Кедергі", "Resistance"],
+        "#tab-lab th:nth-child(3)": ["Ток (I)", "Ток күші (I)", "Current (I)"],
+        "#tab-lab th:nth-child(4)": ["Напряжение (U)", "Кернеу (U)", "Voltage (U)"],
+        "#tab-lab th:nth-child(5)": ["Мощность (P)", "Қуат (P)", "Power (P)"],
+        "#tab-lab .preset-chip:nth-child(1)": ["Батарея + Лампа", "Батарея мен шам", "Battery + lamp"],
+        "#tab-lab .preset-chip:nth-child(2)": ["Один резистор", "Бір резистор", "Single resistor"],
+        "#tab-lab .preset-chip:nth-child(3)": ["Два последовательно", "Екі резистор тізбектей", "Two in series"],
+        "#tab-lab .preset-chip:nth-child(4)": ["Два параллельно", "Екі резистор параллель", "Two in parallel"],
+        "#tab-lab .preset-chip:nth-child(5)": ["Смешанная цепь", "Аралас тізбек", "Mixed circuit"],
+        "#tab-lab .preset-chip:nth-child(6)": ["С приборами (A + V)", "Өлшеуіш аспаптармен (A + V)", "With meters (A + V)"]
+      };
+      for (const [selector, terms] of Object.entries(labLabels)) {
+        document.querySelector(selector).textContent = this.tr(...terms);
+      }
       const t = this.i18n[this.lang];
       document.getElementById('uiAppTitle').textContent = t.appTitle;
       document.getElementById('tabTheoryTitle').textContent = t.tabTheory;
@@ -1287,6 +1366,7 @@
         sec.classList.toggle('active', sec.id === 'tab-' + tabId);
       });
 
+      this.animateWhenNeeded();
       if (tabId === 'lab') this.drawCircuit();
       if (tabId === 'ohm') this.drawOhmCharts();
     },
@@ -1302,7 +1382,7 @@
           Req: Infinity,
           Itotal: 0,
           Ptotal: 0,
-          elements: []
+          elements: this.calculateCircuit(preset,U,R1,R2,R3,true).elements.map(e => ({ ...e, I:0, U:0, P:0 }))
         };
       }
 
@@ -1355,9 +1435,9 @@
         // Схема с приборами: амперметр (последовательно) + вольтметр (параллельно R1)
         Req = Math.max(0.1, R1);
         Itotal = U / Req;
-        elements.push({ name: 'Амперметр (A)', R: 0.001, U: Itotal * 0.001, I: Itotal, P: 0 });
+        elements.push({ name: 'Амперметр (A)', R: 0, U: 0, I: Itotal, P: 0 });
         elements.push({ name: 'Резистор R₁', R: R1, U: U, I: Itotal, P: U * Itotal });
-        elements.push({ name: 'Вольтметр (V)', R: 1000000, U: U, I: 0.000012, P: 0 });
+        elements.push({ name: 'Вольтметр (V)', R: Infinity, U: U, I: 0, P: 0 });
       }
 
       // Защита от короткого замыкания (если Req < 0.1 Ом)
@@ -1382,14 +1462,28 @@
       const c = this.circuit;
       const calc = this.calculateCircuit(c.preset, c.U, c.R1, c.R2, c.R3, c.switchClosed);
 
+      const T = (ru,kk,en) => this.tr(ru,kk,en);
+      const amp = T('А','А','A'), volt = T('В','В','V'), watt = T('Вт','Вт','W'), ohm = T('Ом','Ом','Ω');
+      const power = T('Мощность','Қуат','Power'), current = T('Ток','Ток күші','Current');
+      const status = document.getElementById('circuitState');
+      const selected = document.querySelector('.preset-chip[aria-pressed="true"]');
+      const state = c.switchClosed
+        ? T('Цепь замкнута','Тізбек тұйық','Closed circuit') + ': I = U / R = ' + c.U + ' ' + volt + ' / ' + Number(calc.Req.toFixed(2)) + ' ' + ohm + (Number(calc.Req.toFixed(2)) === calc.Req && Number(calc.Itotal.toFixed(2)) === calc.Itotal ? ' = ' : ' ≈ ') + calc.Itotal.toFixed(2) + ' ' + amp + '.'
+        : T('Цепь разомкнута: ток не течёт. Напряжение источника сохраняется.',
+            'Тізбек ажыратылған: ток жүрмейді. Ток көзінің кернеуі сақталады.',
+            'Open circuit: no current flows. The source voltage is unchanged.');
+      status.textContent = (selected ? selected.textContent + '. ' : '') + state;
+      const sw = document.getElementById('btnSwitchToggle');
+      sw.textContent = c.switchClosed ? T('Разомкнуть цепь','Тізбекті ажырату','Open circuit') : T('Замкнуть цепь','Тізбекті тұйықтау','Close circuit');
+      sw.setAttribute('aria-describedby','circuitState');
       // Проверка КЗ
       document.getElementById('shortCircuitAlert').style.display = calc.isShortCircuit ? 'flex' : 'none';
 
       // Плашки
-      document.getElementById('statTotalI').textContent = `${calc.Itotal.toFixed(2)} А`;
-      document.getElementById('statTotalR').textContent = `${calc.isClosed ? calc.Req.toFixed(2) : '∞'} Ом`;
-      document.getElementById('statTotalU').textContent = `${c.U.toFixed(1)} В`;
-      document.getElementById('statTotalP').textContent = `${calc.Ptotal.toFixed(1)} Вт`;
+      document.getElementById('statTotalI').textContent = `${calc.Itotal.toFixed(2)} ${amp}`;
+      document.getElementById('statTotalR').textContent = `${calc.isClosed ? calc.Req.toFixed(2) : '∞'} ${ohm}`;
+      document.getElementById('statTotalU').textContent = `${c.U.toFixed(1)} ${volt}`;
+      document.getElementById('statTotalP').textContent = `${calc.Ptotal.toFixed(1)} ${watt}`;
 
       // Лампа
       const lampBulb = document.getElementById('lampBulb');
@@ -1399,14 +1493,14 @@
         const bright = Math.min(1, calc.Ptotal / 48); // нормализация до 48 Вт
         lampBulb.style.background = `rgb(${Math.round(250 * bright + 50)}, ${Math.round(200 * bright + 50)}, 50)`;
         lampBulb.style.boxShadow = `0 0 ${Math.round(30 * bright)}px rgba(250, 204, 21, ${bright})`;
-        document.getElementById('lampPowerLabel').textContent = `Мощность: ${calc.Ptotal.toFixed(1)} Вт`;
-        document.getElementById('lampCurrentLabel').textContent = `Ток: ${calc.Itotal.toFixed(2)} А`;
+        document.getElementById('lampPowerLabel').textContent = `${power}: ${calc.Ptotal.toFixed(1)} ${watt}`;
+        document.getElementById('lampCurrentLabel').textContent = `${current}: ${calc.Itotal.toFixed(2)} ${amp}`;
       } else if (c.preset === 'simple') {
         lampSect.style.display = 'flex';
         lampBulb.style.background = '#334155';
         lampBulb.style.boxShadow = 'none';
-        document.getElementById('lampPowerLabel').textContent = 'Мощность: 0.0 Вт';
-        document.getElementById('lampCurrentLabel').textContent = 'Ток: 0.00 А';
+        document.getElementById('lampPowerLabel').textContent = `${power}: 0.0 ${watt}`;
+        document.getElementById('lampCurrentLabel').textContent = `${current}: 0.00 ${amp}`;
       } else {
         lampSect.style.display = 'none';
       }
@@ -1415,11 +1509,11 @@
       const tbody = document.getElementById('circuitElementsTableBody');
       tbody.innerHTML = calc.elements.map(el => `
         <tr>
-          <td><strong>${el.name}</strong></td>
-          <td>${el.R >= 10000 ? '1 МОм (V)' : el.R.toFixed(2) + ' Ом'}</td>
-          <td><strong style="color: var(--color-ammeter);">${el.I.toFixed(2)} А</strong></td>
-          <td><strong style="color: var(--color-voltmeter);">${el.U.toFixed(2)} В</strong></td>
-          <td>${el.P.toFixed(1)} Вт</td>
+          <td><strong>${this.componentName(el.name)}</strong></td>
+          <td>${Number.isFinite(el.R) ? el.R.toFixed(2) : '∞'} ${ohm}</td>
+          <td><strong style="color: var(--color-ammeter);">${el.I.toFixed(2)} ${amp}</strong></td>
+          <td><strong style="color: var(--color-voltmeter);">${el.U.toFixed(2)} ${volt}</strong></td>
+          <td>${el.P.toFixed(1)} ${watt}</td>
         </tr>
       `).join('');
 
@@ -1473,78 +1567,99 @@
       `;
     },
 
-    loadPreset(presetName) {
-      this.circuit.preset = presetName;
+    componentName(name) {
+      if (name === 'Лампа накаливания') return this.tr(name,'Қыздыру шамы','Lamp');
+      if (name.startsWith('Ветвь ')) return this.tr(name,name.slice(6)+' тармағы','Branch '+name.slice(6));
+      if (name.startsWith('Резистор ')) return this.tr(name,name.slice(9)+' резисторы','Resistor '+name.slice(9));
+      if (name.startsWith('Вольтметр')) return this.tr(name,'Вольтметр (V)','Voltmeter (V)');
+      return this.tr(name,'Амперметр (A)','Ammeter (A)');
+    },
+
+    syncField(key, value) {
+      const isOhm = key.startsWith('Ohm'), voltage = key.endsWith('U');
+      for (const id of ['slider','num']) document.getElementById(id + key).value = value;
+      document.getElementById('label' + key + (isOhm ? '' : 'Val')).textContent =
+        value.toFixed(1) + ' ' + (voltage ? this.tr('В','В','V') : this.tr('Ом','Ом','Ω'));
+      document.getElementById('hint' + key).textContent = '';
+      document.getElementById('num' + key).removeAttribute('aria-invalid');
+    },
+
+    validField(key, val) {
+      if (typeof val !== 'number' && (typeof val !== 'string' || !val.trim())) return false;
+      const n = Number(val), voltage = key.endsWith('U');
+      return Number.isFinite(n) && n >= 1 && n <= (voltage ? 24 : 1000) && Number.isInteger(n * (voltage ? 2 : 1));
+    },
+
+    changeField(key, value) {
+      if (!this.validField(key,value)) {
+        const range = key.endsWith('U') ? this.tr('1–24 В; шаг 0,5 В','1–24 В; қадамы 0,5 В','1–24 V; step 0.5 V') :
+          this.tr('1–1000 Ом; целое число','1–1000 Ом; бүтін сан','1–1000 Ω; whole numbers');
+        document.getElementById('hint' + key).textContent = this.tr('Допустимо: ','Рұқсат етілген мән: ','Enter: ') + range + '.';
+        document.getElementById('num' + key).setAttribute('aria-invalid','true');
+        return false;
+      }
+      this.syncField(key, Number(value));
+      return true;
+    },
+
+    refreshLab() {
+      const c = this.circuit;
+      for (const p of ['U','R1','R2','R3']) this.syncField(p,c[p]);
       document.querySelectorAll('.preset-chip').forEach(ch => {
-        ch.classList.toggle('active', ch.dataset.preset === presetName);
+        const active = ch.dataset.preset === c.preset;
+        ch.classList.toggle('active', active);
+        ch.setAttribute('aria-pressed', String(active));
       });
-
-      // Отображение нужных инпутов
-      document.getElementById('rowR1').style.display = 'flex';
-      document.getElementById('rowR2').style.display = (presetName === 'series2' || presetName === 'parallel2' || presetName === 'mixed') ? 'flex' : 'none';
-      document.getElementById('rowR3').style.display = (presetName === 'mixed') ? 'flex' : 'none';
-
+      document.getElementById('rowR2').style.display = ['series2','parallel2','mixed'].includes(c.preset) ? 'flex' : 'none';
+      document.getElementById('rowR3').style.display = c.preset === 'mixed' ? 'flex' : 'none';
       this.updateCircuitCalculations();
       this.drawCircuit();
+      this.animateWhenNeeded();
+    },
+
+    loadPreset(preset) {
+      this.circuit.preset = preset;
+      this.refreshLab();
       this.saveSettings();
     },
 
     toggleSwitch() {
       this.circuit.switchClosed = !this.circuit.switchClosed;
-      document.getElementById('btnSwitchToggle').innerHTML =
-        this.circuit.switchClosed ? 'Выключатель: ВКЛ' : 'Выключатель: ВЫКЛ';
-      this.circuit.switchClosed ?
-        document.getElementById('btnSwitchToggle').classList.replace('btn-lu-danger', 'btn-lu-primary') :
-        document.getElementById('btnSwitchToggle').classList.replace('btn-lu-primary', 'btn-lu-danger');
-
       this.updateCircuitCalculations();
       this.drawCircuit();
+      this.animateWhenNeeded();
+      this.saveSettings();
     },
 
     onParamChange(param, val) {
-      const num = parseFloat(val);
-      if (isNaN(num)) return;
-
-      if (param === 'U') {
-        this.circuit.U = num;
-        document.getElementById('sliderU').value = num;
-        document.getElementById('numU').value = num;
-        document.getElementById('labelUVal').textContent = `${num.toFixed(1)} В`;
-      } else if (param === 'R1') {
-        this.circuit.R1 = Math.max(0.1, num);
-        document.getElementById('sliderR1').value = num;
-        document.getElementById('numR1').value = num;
-        document.getElementById('labelR1Val').textContent = `${num.toFixed(1)} Ом`;
-      } else if (param === 'R2') {
-        this.circuit.R2 = Math.max(0.1, num);
-        document.getElementById('sliderR2').value = num;
-        document.getElementById('numR2').value = num;
-        document.getElementById('labelR2Val').textContent = `${num.toFixed(1)} Ом`;
-      } else if (param === 'R3') {
-        this.circuit.R3 = Math.max(0.1, num);
-        document.getElementById('sliderR3').value = num;
-        document.getElementById('numR3').value = num;
-        document.getElementById('labelR3Val').textContent = `${num.toFixed(1)} Ом`;
-      }
-
+      if (!this.changeField(param, val)) return;
+      this.circuit[param] = Number(val);
       this.updateCircuitCalculations();
       this.drawCircuit();
       this.saveSettings();
     },
 
-    resetLab() {
-      this.circuit.switchClosed = true;
-      document.getElementById('btnSwitchToggle').innerHTML = 'Выключатель: ВКЛ';
-      this.onParamChange('U', 12);
-      this.onParamChange('R1', 6);
-      this.onParamChange('R2', 3);
-      this.onParamChange('R3', 3);
-      this.loadPreset('simple');
+    async resetLab() {
+      const text = this.tr('Вернуть исходную схему с лампой (12 В, 6 Ом)?','Шамы бар бастапқы тізбекке (12 В, 6 Ом) қайту керек пе?','Restore the original lamp circuit (12 V, 6 Ω)?');
+      const ok = this.tr('Сбросить','Қайтару','Reset');
+      if (!(typeof window.ulConfirm === 'function' ? await window.ulConfirm(text,{ok}) : window.confirm(text))) return;
+      Object.assign(this.circuit,{preset:'simple',U:12,R1:6,R2:3,R3:3,switchClosed:true});
+      this.refreshLab();
+      this.saveSettings();
     },
 
-    /* ========================================================================
-       АНИМАЦИЯ ЗАРЯДОВ И ОТРИСОВКА СХЕМЫ
-    ======================================================================== */
+    animateWhenNeeded() {
+      if (this.frame) cancelAnimationFrame(this.frame);
+      this.frame = null;
+      this.circuit.lastAnimTime = null;
+      if (this.activeTab !== 'lab' || !this.motion || this.motion.matches || document.hidden || !this.circuit.switchClosed) return;
+      const tick = ts => {
+        this.animateCharges(ts);
+        this.frame = requestAnimationFrame(tick);
+      };
+      this.frame = requestAnimationFrame(tick);
+    },
+
     initCharges() {
       this.circuit.charges = [];
       for (let i = 0; i < 24; i++) {
@@ -1584,33 +1699,26 @@
       const calc = this.calculateCircuit(this.circuit.preset, this.circuit.U, this.circuit.R1, this.circuit.R2, this.circuit.R3, this.circuit.switchClosed);
 
       // Контур прямоугольной цепи
-      const padX = 60 * window.devicePixelRatio;
-      const padY = 50 * window.devicePixelRatio;
-      const left = padX;
-      const right = w - padX;
-      const top = padY;
-      const bottom = h - padY;
-
-      // 1. Провода (линии)
+      const ratio = window.devicePixelRatio;
+      const padX = Math.min(60, w / ratio * .18) * ratio;
+      const padY = 50 * ratio;
+      const left = padX, right = w - padX, top = padY, bottom = h - padY;
+      const dx = right - left, dy = bottom - top, preset = this.circuit.preset;
+      const split = preset === 'mixed' ? left + dx*.47 : left + dx*.10;
+      const join = right - dx*.10, branchY = top + dy*.28;
       ctx.strokeStyle = '#334155';
-      ctx.lineWidth = 4 * window.devicePixelRatio;
+      ctx.lineWidth = 3 * ratio;
       ctx.lineJoin = 'round';
-      ctx.beginPath();
-      ctx.strokeRect(left, top, right - left, bottom - top);
-
-      // Внутренние ветви для параллельного/смешанного соединения
-      if (this.circuit.preset === 'parallel2' || this.circuit.preset === 'mixed') {
-        const midY = (top + bottom) / 2;
-        ctx.beginPath();
-        ctx.moveTo(left + (right - left) * 0.45, midY);
-        ctx.lineTo(right, midY);
-        ctx.stroke();
+      ctx.strokeRect(left, top, dx, dy);
+      if (['parallel2','mixed','meters'].includes(preset)) {
+        ctx.beginPath(); ctx.moveTo(split, top); ctx.lineTo(split, branchY);
+        ctx.lineTo(join, branchY); ctx.lineTo(join,top); ctx.stroke();
       }
 
       // 2. Источник питания (слева, вертикально)
       const batY = (top + bottom) / 2;
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(left - 15 * window.devicePixelRatio, batY - 30 * window.devicePixelRatio, 30 * window.devicePixelRatio, 60 * window.devicePixelRatio);
+      ctx.fillRect(left - 15 * window.devicePixelRatio, batY - 10 * window.devicePixelRatio, 30 * window.devicePixelRatio, 20 * window.devicePixelRatio);
 
       // Пластины батареи: длинная тонкая (+), короткая толстая (-)
       ctx.strokeStyle = '#0284c7';
@@ -1629,19 +1737,23 @@
 
       ctx.fillStyle = '#0284c7';
       ctx.font = `bold ${12 * window.devicePixelRatio}px Inter, sans-serif`;
-      ctx.textAlign = 'right';
-      ctx.fillText(`${this.circuit.U} В`, left - 24 * window.devicePixelRatio, batY + 4 * window.devicePixelRatio);
-      ctx.fillText('+', left - 24 * window.devicePixelRatio, batY - 8 * window.devicePixelRatio);
-      ctx.fillText('−', left - 24 * window.devicePixelRatio, batY + 16 * window.devicePixelRatio);
+      const sourceText = this.circuit.U + ' ' + this.tr('В','В','V');
+      const inside = left - 24*ratio < ctx.measureText(sourceText).width + 5*ratio;
+      const labelX = left + (inside ? 24 : -24)*ratio;
+      ctx.textAlign = inside ? 'left' : 'right';
+      ctx.fillText(sourceText,labelX,batY + 4*ratio);
+      ctx.fillText('+',labelX,batY - 8*ratio);
+      ctx.fillText('−',labelX,batY + 16*ratio);
 
       // 3. Выключатель (снизу)
       const swX = (left + right) / 2;
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(swX - 25 * window.devicePixelRatio, bottom - 10 * window.devicePixelRatio, 50 * window.devicePixelRatio, 20 * window.devicePixelRatio);
+      ctx.fillRect(swX - 18 * ratio, bottom - 10 * ratio, 36 * ratio, 20 * ratio);
 
       ctx.strokeStyle = '#334155';
       ctx.lineWidth = 3 * window.devicePixelRatio;
       // Контакты
+      ctx.fillStyle = '#334155';
       ctx.beginPath();
       ctx.arc(swX - 18 * window.devicePixelRatio, bottom, 3 * window.devicePixelRatio, 0, Math.PI * 2);
       ctx.arc(swX + 18 * window.devicePixelRatio, bottom, 3 * window.devicePixelRatio, 0, Math.PI * 2);
@@ -1663,7 +1775,7 @@
       if (this.circuit.preset === 'simple') {
         // Лампа (круг с крестиком)
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(topCenterX - 25 * window.devicePixelRatio, top - 25 * window.devicePixelRatio, 50 * window.devicePixelRatio, 50 * window.devicePixelRatio);
+        ctx.fillRect(topCenterX - 18 * ratio, top - 18 * ratio, 36 * ratio, 36 * ratio);
 
         ctx.strokeStyle = '#ca8a04';
         ctx.lineWidth = 3 * window.devicePixelRatio;
@@ -1687,15 +1799,15 @@
         this.drawResistorSymbol(ctx, r2X, top, `R₂ = ${this.circuit.R2} Ом`);
       } else if (this.circuit.preset === 'parallel2') {
         // Резистор на верхней линии и резистор на средней
-        const midY = (top + bottom) / 2;
-        const rX = left + (right - left) * 0.7;
+        const midY = branchY;
+        const rX = (split+join)/2;
         this.drawResistorSymbol(ctx, rX, top, `R₁ = ${this.circuit.R1} Ом`);
         this.drawResistorSymbol(ctx, rX, midY, `R₂ = ${this.circuit.R2} Ом`);
       } else if (this.circuit.preset === 'mixed') {
         // R1 слева наверху, R2 и R3 в параллельном блоке
-        const r1X = left + (right - left) * 0.25;
-        const midY = (top + bottom) / 2;
-        const rBranchX = left + (right - left) * 0.7;
+        const r1X = (left + split) / 2;
+        const midY = branchY;
+        const rBranchX = (split+join)/2;
         this.drawResistorSymbol(ctx, r1X, top, `R₁ = ${this.circuit.R1} Ом`);
         this.drawResistorSymbol(ctx, rBranchX, top, `R₂ = ${this.circuit.R2} Ом`);
         this.drawResistorSymbol(ctx, rBranchX, midY, `R₃ = ${this.circuit.R3} Ом`);
@@ -1704,9 +1816,14 @@
       // Приборы при режиме meters
       if (this.circuit.preset === 'meters') {
         // Амперметр справа последовательно
+        const vx = (split+join)/2;
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#047857'; ctx.lineWidth = 2.5 * ratio;
+        ctx.beginPath(); ctx.arc(vx,branchY,16*ratio,0,2*Math.PI); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#047857'; ctx.font = 'bold '+(14*ratio)+'px sans-serif'; ctx.textAlign='center';
+        ctx.fillText('V',vx,branchY+5*ratio);
         const rightMidY = (top + bottom) / 2;
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(right - 20 * window.devicePixelRatio, rightMidY - 20 * window.devicePixelRatio, 40 * window.devicePixelRatio, 40 * window.devicePixelRatio);
+        ctx.fillRect(right - 16 * ratio, rightMidY - 16 * ratio, 32 * ratio, 32 * ratio);
         ctx.strokeStyle = '#ef4444';
         ctx.lineWidth = 2.5 * window.devicePixelRatio;
         ctx.beginPath();
@@ -1758,7 +1875,7 @@
       const rw = 40 * window.devicePixelRatio;
       const rh = 18 * window.devicePixelRatio;
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(cx - rw/2 - 4, cy - rh/2 - 4, rw + 8, rh + 8);
+      ctx.fillRect(cx - rw/2, cy - rh/2, rw, rh);
 
       ctx.strokeStyle = '#8b5cf6';
       ctx.lineWidth = 2.5 * window.devicePixelRatio;
@@ -1782,27 +1899,17 @@
     },
 
     onOhmChange(param, val) {
-      const num = parseFloat(val);
-      if (isNaN(num)) return;
-      if (param === 'U') {
-        this.ohm.U = num;
-        document.getElementById('sliderOhmU').value = num;
-        document.getElementById('numOhmU').value = num;
-        document.getElementById('labelOhmU').textContent = `${num.toFixed(1)} В`;
-      } else {
-        this.ohm.R = Math.max(1, num);
-        document.getElementById('sliderOhmR').value = num;
-        document.getElementById('numOhmR').value = num;
-        document.getElementById('labelOhmR').textContent = `${num.toFixed(1)} Ом`;
-      }
+      if (!this.changeField('Ohm'+param, val)) return;
+      this.ohm[param] = Number(val);
       this.updateOhmCalculations();
+      this.saveSettings();
     },
 
     drawOhmCharts() {
       // 1. График I(U)
       this.plotChart('chartOhmIU', (u) => u / this.ohm.R, 24, 'U (В)', 'I (А)', '#2563eb', this.ohm.U);
       // 2. График I(R)
-      this.plotChart('chartOhmIR', (r) => this.ohm.U / r, 50, 'R (Ом)', 'I (А)', '#9C00AE', this.ohm.R);
+      this.plotChart('chartOhmIR', (r) => this.ohm.U / r, Math.max(50, Math.ceil(this.ohm.R / 50) * 50), 'R (Ом)', 'I (А)', '#9C00AE', this.ohm.R);
     },
 
     plotChart(canvasId, fn, maxX, xLabel, yLabel, color, currentX) {
@@ -1821,8 +1928,9 @@
 
       const samples = 50;
       const pts = [];
-      for (let i = 1; i <= samples; i++) {
-        const x = (i / samples) * maxX;
+      const minX = canvasId === 'chartOhmIR' ? 1 : 0;
+      for (let i = 0; i <= samples; i++) {
+        const x = minX + (i / samples) * (maxX - minX);
         pts.push({ x: x, y: fn(x) });
       }
 
@@ -1973,20 +2081,19 @@
        5. СЕРВИСНЫЕ ФУНКЦИИ
     ======================================================================== */
     copySummary() {
-      const c = this.circuit;
-      const calc = this.calculateCircuit(c.preset, c.U, c.R1, c.R2, c.R3, c.switchClosed);
-      const text = `Ұстаз Лаб — Электрические цепи
-Схема: ${c.preset}
-Напряжение источника: ${c.U} В
-Общее сопротивление: ${calc.isClosed ? calc.Req.toFixed(2) : 'Разрыв'} Ом
-Общий ток: ${calc.Itotal.toFixed(2)} А
-Общая мощность: ${calc.Ptotal.toFixed(1)} Вт`;
-
-      navigator.clipboard.writeText(text).then(() => {
-        alert('Сводка измерений скопирована в буфер обмена!');
-      }).catch(() => {
-        prompt('Скопируйте вручную:', text);
-      });
+      const text = [
+        'Ұстаз Лаб · ' + this.i18n[this.lang].appTitle,
+        document.getElementById('circuitState').textContent,
+        ...['#statTotalU','#statTotalR','#statTotalI','#statTotalP'].map(id => {
+          const val = document.querySelector(id);
+          return val.previousElementSibling.textContent + ': ' + val.textContent;
+        })
+      ].join('\n');
+      const manual = () => prompt(this.tr('Скопируйте вручную:','Қолмен көшіріңіз:','Copy manually:'),text);
+      if (!navigator.clipboard?.writeText) { manual(); return; }
+      navigator.clipboard.writeText(text).then(() =>
+        alert(this.tr('Сводка скопирована.','Нәтижелер көшірілді.','Measurements copied.'))
+      ).catch(manual);
     },
 
     exportCSV() {
@@ -1994,7 +2101,7 @@
       const calc = this.calculateCircuit(c.preset, c.U, c.R1, c.R2, c.R3, c.switchClosed);
       let csv = 'Элемент,Сопротивление_Ом,Ток_А,Напряжение_В,Мощность_Вт\n';
       calc.elements.forEach(el => {
-        csv += `${el.name},${el.R},${el.I.toFixed(2)},${el.U.toFixed(2)},${el.P.toFixed(1)}\n`;
+        csv += `${this.componentName(el.name)},${Number.isFinite(el.R) ? el.R : '∞'},${el.I.toFixed(2)},${el.U.toFixed(2)},${el.P.toFixed(1)}\n`;
       });
 
       const blob = new Blob([ulExcelCsv(csv)], { type: 'text/csv;charset=utf-8;' });
@@ -2024,6 +2131,9 @@
           U: this.circuit.U,
           R1: this.circuit.R1,
           R2: this.circuit.R2,
+          ohmU: this.ohm.U,
+          ohmR: this.ohm.R,
+          switchClosed: this.circuit.switchClosed,
           R3: this.circuit.R3
         };
         localStorage.setItem('ustazlab_electric_circuits_v1', JSON.stringify(payload));
@@ -2035,12 +2145,13 @@
         const saved = localStorage.getItem('ustazlab_electric_circuits_v1');
         if (!saved) return;
         const d = JSON.parse(saved);
-        if (d.lang) this.lang = d.lang;
-        if (d.preset) this.circuit.preset = d.preset;
-        if (d.U) this.circuit.U = d.U;
-        if (d.R1) this.circuit.R1 = d.R1;
-        if (d.R2) this.circuit.R2 = d.R2;
-        if (d.R3) this.circuit.R3 = d.R3;
+        if (!d || Array.isArray(d) || typeof d !== 'object') return;
+        if (['ru','kz','en','kk'].includes(d.lang)) this.lang = d.lang === 'kk' ? 'kz' : d.lang;
+        if (['simple','single_r','series2','parallel2','mixed','meters'].includes(d.preset)) this.circuit.preset = d.preset;
+        for (const p of ['U','R1','R2','R3']) if (this.validField(p, d[p])) this.circuit[p] = Number(d[p]);
+        if (this.validField('OhmU',d.ohmU)) this.ohm.U = Number(d.ohmU);
+        if (this.validField('OhmR',d.ohmR)) this.ohm.R = Number(d.ohmR);
+        if (typeof d.switchClosed === 'boolean') this.circuit.switchClosed = d.switchClosed;
       } catch (e) {}
     }
   };
@@ -2050,6 +2161,6 @@
   });
   </script>
 <script src="/assets/js/i18n.js?v=60"></script>
-<script src="/assets/js/brand.js?v=26" defer></script>
+<script src="/assets/js/brand.js?v=27" defer></script>
 </body>
 </html>

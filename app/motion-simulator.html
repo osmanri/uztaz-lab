@@ -48,7 +48,7 @@
   </script>
 
   <link rel="icon" type="image/svg+xml" href="images/fav-motion-simulator.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
 
   <style>
     :root {
@@ -626,6 +626,31 @@
       .lu-card { box-shadow: none; border: 1px solid #999; page-break-inside: avoid; }
       .tab-section { display: block !important; }
     }
+  .content-container { width: 100%; }
+    #tab-linear .grid-2col > *, .lu-card-header > *, .control-slider { min-width: 0; }
+    #tab-linear .playback-btn-group { flex-wrap: wrap; }
+    #linGuide, #linSceneReadout, #linError { margin: .5rem 0 .8rem; line-height: 1.45; }
+    #linGuide, #linSeekLabel, .lin-rate { color:#354c67; }
+    #linTrack { background: #f2f7fb; } #linearCanvas { cursor:default; }
+    .lin-graph-box { margin:0 0 .75rem; border:1px solid #d6e3f1; border-radius:12px; background:#fff; }
+    .lin-graph-box figcaption { padding:.8rem .9rem 0; font-weight:700; color:#25415f; }
+    #linGraph { width:100%; height:178px; display:block; }
+    #linSceneReadout { padding: 0 .9rem; color:#812f11; font-variant-numeric:tabular-nums; }
+    #linSeek { display:block; width:100%; min-height:44px; margin:0; accent-color:#1d4ed8; }
+    .lin-rate { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; }
+    #linRate { font:inherit; padding: 0 .6rem; border:1px solid #aebed3; border-radius:8px; color:#213956; background:white; }
+    #tab-linear :is(button,select,input) { min-height:44px; }
+    #linError { color:#982c14; }
+    #tab-linear .stat-pill { overflow-wrap:anywhere; }
+    @media(max-width:600px){
+      .content-container { padding-inline:10px; }
+      #tab-linear .lu-card { padding:14px; }
+      #tab-linear .control-label-group { flex-wrap:wrap; gap:.3rem; }
+      #tab-linear .control-slider { width:0; }
+      #tab-linear .stat-badge-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+      .modes-navbar { position:static; }
+    }
+    @media(prefers-reduced-motion:reduce){ .tab-section { animation:none; } }
   </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
@@ -660,7 +685,7 @@
           <span>🎯</span> <span id="tabProjectileTitle">Бросок под углом</span>
         </button>
         <button class="nav-link-btn" data-tab="linear" onclick="motionApp.switchTab('linear')">
-          <span>🚗</span> <span id="tabLinearTitle">1D Движение</span>
+          <span>🚗</span> <span data-noi18n id="tabLinearTitle">1D Движение</span>
         </button>
         <button class="nav-link-btn" data-tab="compare" onclick="motionApp.switchTab('compare')">
           <span>📐</span> <span id="tabCompareTitle">Сравнение углов</span>
@@ -904,7 +929,7 @@
     </section>
 
     <!-- 3. ЭКСПЕРИМЕНТ: 1D ДВИЖЕНИЕ (РАВНОМЕРНОЕ И РАВНОУСКОРЕННОЕ) -->
-    <section id="tab-linear" class="tab-section">
+    <section id="tab-linear" data-noi18n class="tab-section">
       <div class="grid-2col">
         <!-- Левая часть: 1D Трек -->
         <div class="lu-card">
@@ -915,10 +940,23 @@
             </div>
           </div>
 
-          <div class="canvas-stage-wrapper" style="height: 240px;">
-            <canvas id="linearCanvas" class="canvas-stage" style="height: 240px;"></canvas>
+          <p id="linGuide"></p>
+          <div class="canvas-stage-wrapper" id="linTrack" style="height: 130px;">
+            <canvas id="linearCanvas" class="canvas-stage" role="img" aria-labelledby="linearCardTitle" aria-describedby="linSceneReadout" style="height: 128px;"></canvas>
           </div>
 
+          <figure class="lin-graph-box">
+            <figcaption id="linGraphTitle">График координаты x(t)</figcaption>
+            <svg id="linGraph" role="img" aria-labelledby="linGraphTitle" aria-describedby="linSceneReadout">
+              <g id="linAxes"></g>
+              <path id="linCurve" fill="none" stroke="#3164a5" stroke-width="2.4"/>
+              <line id="linGuideLine" stroke="#a74012" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle id="linPoint" r="5" fill="#a74012" stroke="white" stroke-width="1.5"/>
+            </svg>
+            <p id="linSceneReadout"></p>
+          </figure>
+          <label id="linSeekLabel" for="linSeek"></label>
+          <input id="linSeek" type="range" min="0" max="10" step="0.1" value="0" oninput="motionApp.seekLinear(this.value)">
           <div class="playback-toolbar">
             <div class="playback-btn-group">
               <button id="btnPlayPauseLinear" class="btn-lu-primary btn-lu-sm" onclick="motionApp.togglePlayLinear()">▶ Запуск</button>
@@ -927,6 +965,9 @@
             </div>
           </div>
 
+          <label class="lin-rate" for="linRate"><span id="linRateLabel"></span>
+            <select id="linRate" onchange="motionApp.setLinearRate(this.value)"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+          </label>
           <!-- Показатели 1D -->
           <div class="stat-badge-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 16px;">
             <div class="stat-pill">
@@ -967,51 +1008,52 @@
             </div>
           </div>
 
+          <p id="linError" role="status" hidden></p>
           <!-- Начальная координата x0 -->
           <div class="control-row">
             <div class="control-label-group">
-              <span>Начальная координата (x₀):</span>
+              <label for="numLinX0" id="linLabelX0">Начальная координата (x₀):</label>
               <span id="labelLinX0Val">0.0 м</span>
             </div>
             <div class="control-input-group">
-              <input type="range" class="control-slider" id="sliderLinX0" min="-50" max="50" step="1" value="0" oninput="motionApp.onLinearParamChange('x0', this.value)">
-              <input type="number" class="control-num-input" id="numLinX0" min="-50" max="50" step="1" value="0" onchange="motionApp.onLinearParamChange('x0', this.value)">
+              <input type="range" class="control-slider" id="sliderLinX0" aria-labelledby="linLabelX0" min="-50" max="50" step="1" value="0" oninput="motionApp.onLinearParamChange('x0', this.value)">
+              <input type="number" class="control-num-input" id="numLinX0" aria-labelledby="linLabelX0" min="-50" max="50" step="1" value="0" onchange="motionApp.onLinearParamChange('x0', this.value)">
             </div>
           </div>
 
           <!-- Начальная скорость v0 -->
           <div class="control-row">
             <div class="control-label-group">
-              <span>Начальная скорость (v₀):</span>
-              <span id="labelLinV0Val">10.0 м/с</span>
+              <label for="numLinV0" id="linLabelV0">Начальная скорость (v₀):</label>
+              <span id="labelLinV0Val">2.0 м/с</span>
             </div>
             <div class="control-input-group">
-              <input type="range" class="control-slider" id="sliderLinV0" min="-30" max="30" step="1" value="10" oninput="motionApp.onLinearParamChange('v0', this.value)">
-              <input type="number" class="control-num-input" id="numLinV0" min="-30" max="30" step="1" value="10" onchange="motionApp.onLinearParamChange('v0', this.value)">
+              <input type="range" class="control-slider" id="sliderLinV0" aria-labelledby="linLabelV0" min="-30" max="30" step="1" value="2" oninput="motionApp.onLinearParamChange('v0', this.value)">
+              <input type="number" class="control-num-input" id="numLinV0" aria-labelledby="linLabelV0" min="-30" max="30" step="1" value="2" onchange="motionApp.onLinearParamChange('v0', this.value)">
             </div>
           </div>
 
           <!-- Ускорение a -->
           <div class="control-row">
             <div class="control-label-group">
-              <span>Ускорение (a):</span>
+              <label for="numLinA" id="linLabelA">Ускорение (a):</label>
               <span id="labelLinAVal">0.0 м/с²</span>
             </div>
             <div class="control-input-group">
-              <input type="range" class="control-slider" id="sliderLinA" min="-10" max="10" step="0.5" value="0" oninput="motionApp.onLinearParamChange('a', this.value)">
-              <input type="number" class="control-num-input" id="numLinA" min="-10" max="10" step="0.5" value="0" onchange="motionApp.onLinearParamChange('a', this.value)">
+              <input type="range" class="control-slider" id="sliderLinA" aria-labelledby="linLabelA" min="-10" max="10" step="0.5" value="0" oninput="motionApp.onLinearParamChange('a', this.value)">
+              <input type="number" class="control-num-input" id="numLinA" aria-labelledby="linLabelA" min="-10" max="10" step="0.5" value="0" onchange="motionApp.onLinearParamChange('a', this.value)">
             </div>
           </div>
 
           <!-- Предельное время наблюдения -->
           <div class="control-row">
             <div class="control-label-group">
-              <span>Время наблюдения (t_макс):</span>
+              <label for="numLinMaxT" id="linLabelMaxT">Время наблюдения (t_макс):</label>
               <span id="labelLinMaxTVal">10.0 с</span>
             </div>
             <div class="control-input-group">
-              <input type="range" class="control-slider" id="sliderLinMaxT" min="2" max="25" step="1" value="10" oninput="motionApp.onLinearParamChange('maxT', this.value)">
-              <input type="number" class="control-num-input" id="numLinMaxT" min="2" max="25" step="1" value="10" onchange="motionApp.onLinearParamChange('maxT', this.value)">
+              <input type="range" class="control-slider" id="sliderLinMaxT" aria-labelledby="linLabelMaxT" min="2" max="25" step="1" value="10" oninput="motionApp.onLinearParamChange('maxT', this.value)">
+              <input type="number" class="control-num-input" id="numLinMaxT" aria-labelledby="linLabelMaxT" min="2" max="25" step="1" value="10" onchange="motionApp.onLinearParamChange('maxT', this.value)">
             </div>
           </div>
 
@@ -1182,9 +1224,10 @@
     // Физическая модель: 1D Движение
     linear: {
       x0: 0,        // м
-      v0: 10,       // м/с
+      v0: 2,        // м/с
       a: 0,         // м/с²
       maxT: 10,     // с
+      rate: 1,      // playback rate; not physical velocity
       t: 0,         // с
       isPlaying: false,
       lastTimestamp: null
@@ -1236,6 +1279,17 @@
 
     init() {
       this.loadSettings();
+      let globalLanguage;
+      try { globalLanguage=localStorage.getItem('ul_lang'); } catch {}
+      const preferred=[new URLSearchParams(location.search).get('lang'),globalLanguage,this.lang,'ru']
+        .find(l=>['ru','kk','kz','en'].includes(l));
+      this.lang=preferred==='kk'?'kz':preferred;
+      this.loadLinear();
+      document.addEventListener('visibilitychange',()=>{if(document.hidden && this.linear.isPlaying) this.pauseLinear();});
+      window.addEventListener('pagehide',()=>this.saveLinear());
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(()=>{if(this.activeTab==='linear')this.drawLinearFrame();}).observe(document.getElementById('linGraph'));
+      }
       this.updateProjectileCalculations();
       this.drawProjectileFrame();
       this.drawLinearFrame();
@@ -1243,6 +1297,8 @@
       this.drawCharts();
       this.generateProblem();
       this.applyLanguage();
+      const tab=window.UL_I18N?.draft?.('motionTab',()=>this.activeTab);
+      if(typeof tab==='string' && document.getElementById('tab-'+tab)?.matches('section.tab-section')) this.switchTab(tab);
 
       // Цикл анимации через requestAnimationFrame
       const loop = (ts) => {
@@ -1253,16 +1309,19 @@
     },
 
     setLanguage(lang) {
-      this.lang = lang;
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.lang === lang);
-      });
+      if(!['ru','kz','en'].includes(lang)) return;
+      this.lang=lang; this.saveSettings(); this.saveLinear();
+      const site=lang==='kz'?'kk':lang;
+      if(site!=='en' && window.UL_I18N && window.UL_I18N.lang!==site) {window.UL_I18N.set(site);return;}
+      const url=new URL(location.href);url.searchParams.set('lang',site);history.replaceState(history.state,'',url);
       this.applyLanguage();
-      this.saveSettings();
     },
 
     applyLanguage() {
       const t = this.i18n[this.lang];
+      document.documentElement.lang=this.lang==='kz'?'kk':this.lang;
+      document.querySelectorAll('.lang-btn').forEach(b=>{const on=b.dataset.lang===this.lang;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
+      this.translateLinear();
       document.getElementById('uiAppTitle').textContent = t.appTitle;
       document.getElementById('tabTheoryTitle').textContent = t.tabTheory;
       document.getElementById('tabProjectileTitle').textContent = t.tabProjectile;
@@ -1275,6 +1334,7 @@
     },
 
     switchTab(tabId) {
+      if(this.activeTab==='linear' && tabId!=='linear' && this.linear.isPlaying) this.pauseLinear();
       this.activeTab = tabId;
       document.querySelectorAll('.nav-link-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabId);
@@ -1447,21 +1507,14 @@
         if (this.activeTab === 'projectile') this.drawProjectileFrame();
       }
 
-      // 2. 1D Линейное движение
       if (this.linear.isPlaying) {
-        if (!this.linear.lastTimestamp) this.linear.lastTimestamp = ts;
-        const dt = (ts - this.linear.lastTimestamp) / 1000;
-        this.linear.lastTimestamp = ts;
-
-        this.linear.t += dt;
-        if (this.linear.t >= this.linear.maxT) {
-          this.linear.t = this.linear.maxT;
-          this.linear.isPlaying = false;
-          document.getElementById('btnPlayPauseLinear').innerHTML = '▶ Запуск';
-        }
-
-        this.updateLinearStats();
-        if (this.activeTab === 'linear') this.drawLinearFrame();
+        const lin=this.linear;
+        // One model clock drives both the cart and the point; changing playback rate never changes v₀.
+        const dt=lin.lastTimestamp===null?0:Math.max(0,ts-lin.lastTimestamp)/1000;
+        lin.lastTimestamp=ts;
+        lin.t=Math.min(lin.maxT,lin.t+dt*lin.rate);
+        if(lin.t===lin.maxT){lin.isPlaying=false;lin.lastTimestamp=null;this.saveLinear();}
+        this.drawLinearFrame();
       }
     },
 
@@ -1665,174 +1718,280 @@
       return { x, v, disp, path, a };
     },
 
-    updateLinearStats() {
-      const lin = this.linear;
-      const cur = this.calcLinearAtTime(lin.t, lin.x0, lin.v0, lin.a);
-
-      document.getElementById('linCurT').textContent = `${lin.t.toFixed(2)} с`;
-      document.getElementById('linCurX').textContent = `${cur.x.toFixed(1)} м`;
-      document.getElementById('linCurV').textContent = `${cur.v.toFixed(1)} м/с`;
-      document.getElementById('linCurA').textContent = `${lin.a.toFixed(1)} м/с²`;
-      document.getElementById('linCurDisp').textContent = `${cur.disp.toFixed(1)} м`;
-      document.getElementById('linCurPath').textContent = `${cur.path.toFixed(1)} м`;
+    linearText: {
+  "ru": {
+    "linearCardTitle": "Прямолинейное движение",
+    "linearParamsTitle": "Параметры движения",
+    "linGuide": "Выберите «Равномерное» и переместите время к 5 с. При скорости 2 м/с тележка пройдёт 10 м. Сравните тележку и точку на графике.",
+    "linGraphTitle": "Координата от времени · x(t)",
+    "linSeekLabel": "Момент времени t, с",
+    "linRateLabel": "Скорость воспроизведения",
+    "linLabelX0": "Начальная координата x₀, м",
+    "linLabelV0": "Начальная скорость v₀, м/с",
+    "linLabelA": "Ускорение a, м/с²",
+    "linLabelMaxT": "Время наблюдения, с",
+    "stats": [
+      "Время t",
+      "Координата x",
+      "Скорость v",
+      "Ускорение a",
+      "Перемещение Δx",
+      "Пройденный путь s"
+    ],
+    "presets": [
+      "Равномерное",
+      "С ускорением",
+      "Торможение"
+    ],
+    "play": "▶ Пуск",
+    "pause": "⏸ Пауза",
+    "again": "▶ Повторить",
+    "reset": "К началу",
+    "repeat": "↺ Заново",
+    "step": "+0,1 с",
+    "s": "с",
+    "m": "м",
+    "v": "м/с",
+    "a": "м/с²",
+    "point": "Тележка и точка",
+    "error": "Допустимый диапазон",
+    "inc": "шаг",
+    "unchanged": "Параметры не изменены."
+  },
+  "kz": {
+    "linearCardTitle": "Түзусызықты қозғалыс",
+    "linearParamsTitle": "Қозғалыс параметрлері",
+    "linGuide": "«Бірқалыпты» режимін таңдап, уақытты 5 с-қа жылжытыңыз. 2 м/с жылдамдықпен арбаша 10 м жол жүреді. Арбаша мен графиктегі нүктені салыстырыңыз.",
+    "linGraphTitle": "Координатаның уақытқа тәуелділігі · x(t)",
+    "linSeekLabel": "Уақыт мезеті t, с",
+    "linRateLabel": "Ойнату жылдамдығы",
+    "linLabelX0": "Бастапқы координата x₀, м",
+    "linLabelV0": "Бастапқы жылдамдық v₀, м/с",
+    "linLabelA": "Үдеу a, м/с²",
+    "linLabelMaxT": "Бақылау уақыты, с",
+    "stats": [
+      "Уақыт t",
+      "Координата x",
+      "Жылдамдық v",
+      "Үдеу a",
+      "Орын ауыстыру Δx",
+      "Жүрілген жол s"
+    ],
+    "presets": [
+      "Бірқалыпты",
+      "Үдемелі",
+      "Тежелу"
+    ],
+    "play": "▶ Бастау",
+    "pause": "⏸ Кідірту",
+    "again": "▶ Қайталау",
+    "reset": "Басына оралу",
+    "repeat": "↺ Қайтадан",
+    "step": "+0,1 с",
+    "s": "с",
+    "m": "м",
+    "v": "м/с",
+    "a": "м/с²",
+    "point": "Арбаша және нүкте",
+    "error": "Рұқсат етілген аралық",
+    "inc": "қадам",
+    "unchanged": "Параметрлер өзгерген жоқ."
+  },
+  "en": {
+    "linearCardTitle": "Motion on a straight line",
+    "linearParamsTitle": "Motion settings",
+    "linGuide": "Choose Uniform and move the time slider to 5 s. At 2 m/s the cart travels 10 m. Compare the cart to the point on the graph.",
+    "linGraphTitle": "Position against time · x(t)",
+    "linSeekLabel": "Observation time t, s",
+    "linRateLabel": "Playback speed",
+    "linLabelX0": "Initial position x₀, m",
+    "linLabelV0": "Initial velocity v₀, m/s",
+    "linLabelA": "Acceleration a, m/s²",
+    "linLabelMaxT": "Observation duration, s",
+    "stats": [
+      "Time t",
+      "Position x",
+      "Velocity v",
+      "Acceleration a",
+      "Displacement Δx",
+      "Distance travelled s"
+    ],
+    "presets": [
+      "Uniform",
+      "Accelerated",
+      "Braking"
+    ],
+    "play": "▶ Start",
+    "pause": "⏸ Pause",
+    "again": "▶ Replay",
+    "reset": "Back to start",
+    "repeat": "↺ Restart",
+    "step": "+0.1 s",
+    "s": "s",
+    "m": "m",
+    "v": "m/s",
+    "a": "m/s²",
+    "point": "Cart and point",
+    "error": "Allowed range",
+    "inc": "step",
+    "unchanged": "Parameters unchanged."
+  }
+},
+    get linWords() { return this.linearText[this.lang] || this.linearText.ru; },
+    linFields: {x0:['X0',-50,50,1,'m'],v0:['V0',-30,30,1,'v'],a:['A',-10,10,.5,'a'],maxT:['MaxT',2,25,1,'s']},
+    linPresets: {uniform:[0,2,0],accel:[0,2,3],brake:[-20,15,-2.5]},
+    validLinear(key,n) {
+      const [,lo,hi,step]=this.linFields[key];
+      return Number.isFinite(n)&&n>=lo&&n<=hi&&Number.isInteger((n-lo)/step);
     },
-
-    onLinearParamChange(param, val) {
-      const num = parseFloat(val);
-      if (isNaN(num)) return;
-
-      if (param === 'x0') {
-        this.linear.x0 = num;
-        document.getElementById('sliderLinX0').value = num;
-        document.getElementById('numLinX0').value = num;
-        document.getElementById('labelLinX0Val').textContent = `${num.toFixed(1)} м`;
-      } else if (param === 'v0') {
-        this.linear.v0 = num;
-        document.getElementById('sliderLinV0').value = num;
-        document.getElementById('numLinV0').value = num;
-        document.getElementById('labelLinV0Val').textContent = `${num.toFixed(1)} м/с`;
-      } else if (param === 'a') {
-        this.linear.a = num;
-        document.getElementById('sliderLinA').value = num;
-        document.getElementById('numLinA').value = num;
-        document.getElementById('labelLinAVal').textContent = `${num.toFixed(1)} м/с²`;
-      } else if (param === 'maxT') {
-        this.linear.maxT = num;
-        document.getElementById('sliderLinMaxT').value = num;
-        document.getElementById('numLinMaxT').value = num;
-        document.getElementById('labelLinMaxTVal').textContent = `${num.toFixed(1)} с`;
+    translateLinear() {
+      const d=this.linWords, section=document.getElementById('tab-linear');
+      for(const key of Object.keys(d)){
+        const e=document.getElementById(key);if(e && section.contains(e))e.textContent=d[key];
       }
-
-      this.resetLinear();
+      section.querySelectorAll('.stat-pill-label').forEach((e,i)=>e.textContent=d.stats[i]);
+      section.querySelectorAll('[onclick*="setLinearPreset"]').forEach((e,i)=>e.textContent=d.presets[i]);
+      section.querySelectorAll('[onclick="motionApp.resetLinear()"]').forEach((e,i)=>e.textContent=i?d.repeat:d.reset);
+      section.querySelector('[onclick*="stepForwardLinear"]').textContent=d.step;
+      this.syncLinearControls();this.drawLinearFrame();
     },
-
+    syncLinearControls() {
+      const lin=this.linear,d=this.linWords;
+      for(const [key,fieldInfo] of Object.entries(this.linFields)){
+        const suffix=fieldInfo[0],unit=fieldInfo[4];
+        const n=lin[key];const field=document.getElementById('numLin'+suffix);
+        field.value=n;field.removeAttribute('aria-invalid');
+        document.getElementById('sliderLin'+suffix).value=n;
+        document.getElementById('labelLin'+suffix+'Val').textContent=n.toFixed(1)+' '+d[unit];
+      }
+      document.getElementById('linError').hidden=true;
+      document.getElementById('linSeek').max=lin.maxT;
+      document.getElementById('linRate').value=String(lin.rate);
+      const buttons=document.querySelectorAll('#tab-linear [onclick*="setLinearPreset"]');
+      Object.values(this.linPresets).forEach(([x0,v0,a],i)=>buttons[i].setAttribute('aria-pressed',String(lin.x0===x0&&lin.v0===v0&&lin.a===a)));
+    },
+    onLinearParamChange(key,value) {
+      const n=String(value).trim()===''?NaN:Number(value),[suffix,lo,hi,step,unit]=this.linFields[key];
+      if(!this.validLinear(key,n)){
+        const d=this.linWords,w=document.getElementById('linError');
+        w.textContent=d.error+': '+lo+' … '+hi+' '+d[unit]+' ('+d.inc+' '+step+'). '+d.unchanged;
+        w.hidden=false;document.getElementById('numLin'+suffix).setAttribute('aria-invalid','true');
+        this.pauseLinear();return;
+      }
+      this.linear[key]=n;this.syncLinearControls();this.resetLinear();
+    },
     setLinearPreset(preset) {
-      if (preset === 'uniform') {
-        this.onLinearParamChange('x0', 0);
-        this.onLinearParamChange('v0', 10);
-        this.onLinearParamChange('a', 0);
-      } else if (preset === 'accel') {
-        this.onLinearParamChange('x0', 0);
-        this.onLinearParamChange('v0', 2);
-        this.onLinearParamChange('a', 3);
-      } else if (preset === 'brake') {
-        this.onLinearParamChange('x0', -20);
-        this.onLinearParamChange('v0', 15);
-        this.onLinearParamChange('a', -2.5);
-      }
+      if (!Object.hasOwn(this.linPresets,preset))return;
+      const [x0,v0,a]=this.linPresets[preset];
+      Object.assign(this.linear,{x0,v0,a,maxT:10});this.syncLinearControls();this.resetLinear();
     },
-
+    pauseLinear() {
+      this.linear.isPlaying=false;this.linear.lastTimestamp=null;this.drawLinearFrame();this.saveLinear();
+    },
     togglePlayLinear() {
-      this.linear.isPlaying = !this.linear.isPlaying;
-      document.getElementById('btnPlayPauseLinear').innerHTML =
-        this.linear.isPlaying ? '⏸ Пауза' : '▶ Запуск';
-      this.linear.lastTimestamp = null;
+      const lin=this.linear;
+      if(lin.isPlaying){this.pauseLinear();return;}
+      if(lin.t>=lin.maxT)lin.t=0;
+      lin.isPlaying=true;lin.lastTimestamp=null;this.drawLinearFrame();
     },
-
-    stepForwardLinear() {
-      this.linear.isPlaying = false;
-      document.getElementById('btnPlayPauseLinear').innerHTML = '▶ Запуск';
-      this.linear.t = Math.min(this.linear.t + 0.1, this.linear.maxT);
-      this.updateLinearStats();
-      this.drawLinearFrame();
+    seekLinear(t) {
+      const n=Number(t);if(!Number.isFinite(n))return;
+      this.linear.t=Math.max(0,Math.min(this.linear.maxT,n));
+      this.pauseLinear();
     },
-
-    resetLinear() {
-      this.linear.isPlaying = false;
-      this.linear.t = 0;
-      this.linear.lastTimestamp = null;
-      document.getElementById('btnPlayPauseLinear').innerHTML = '▶ Запуск';
-      this.updateLinearStats();
-      this.drawLinearFrame();
+    setLinearRate(value){
+      const rate=Number(value);if(![.5,1,2].includes(rate))return;
+      this.linear.rate=rate;this.linear.lastTimestamp=null;this.saveLinear();
     },
-
+    stepForwardLinear() { this.seekLinear(Math.round((this.linear.t+.1)*1e9)/1e9); },
+    resetLinear() { this.seekLinear(0); },
+    saveLinear() {
+      const {x0,v0,a,maxT,t,rate}=this.linear;
+      try{localStorage.setItem('ustazlab_linear_v1',JSON.stringify({x0,v0,a,maxT,t,rate}));}catch{}
+    },
+    loadLinear() {
+      try {
+        const snapshot=JSON.parse(localStorage.getItem('ustazlab_linear_v1')||'null');
+        if(!snapshot||typeof snapshot!=='object')return;
+        for(const key of Object.keys(this.linFields))if(this.validLinear(key,snapshot[key]))this.linear[key]=snapshot[key];
+        if([.5,1,2].includes(snapshot.rate))this.linear.rate=snapshot.rate;
+        if(Number.isFinite(snapshot.t)&&snapshot.t>=0&&snapshot.t<=this.linear.maxT)this.linear.t=snapshot.t;
+      } catch {}
+    },
+    // Include the turning point: on a reversal, neither endpoint need be the furthest position.
+    linearDomain() {
+      const {x0,v0,a,maxT}=this.linear,ext=[0,x0,this.calcLinearAtTime(maxT,x0,v0,a).x];
+      if(a!==0){const turn=-v0/a;if(turn>0&&turn<maxT)ext.push(this.calcLinearAtTime(turn,x0,v0,a).x);}
+      const low=Math.min(...ext),high=Math.max(...ext),unit=Math.max(high-low,4)/4;
+      const power=10**Math.floor(Math.log10(unit));
+      const step=([1,2,5,10].find(k=>k*power>=unit)||10)*power;
+      const min=low===high?low-2*step:Math.floor(low/step)*step;
+      const max=low===high?high+2*step:Math.ceil(high/step)*step;
+      return {min,max,step};
+    },
+    // A single sample, including the observation time, feeds both pictures and every number.
     drawLinearFrame() {
-      const canvas = document.getElementById('linearCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width = canvas.clientWidth * window.devicePixelRatio || 600;
-      const h = canvas.height = canvas.clientHeight * window.devicePixelRatio || 240;
-
-      ctx.clearRect(0, 0, w, h);
-
-      const trackY = h / 2;
-      const minX = -60, maxX = 60;
-
-      const toScreenX = (x) => 50 * window.devicePixelRatio + ((x - minX) / (maxX - minX)) * (w - 100 * window.devicePixelRatio);
-
-      // 1. Дорожка
-      ctx.fillStyle = '#f1f5f9';
-      ctx.fillRect(20 * window.devicePixelRatio, trackY - 30 * window.devicePixelRatio, w - 40 * window.devicePixelRatio, 60 * window.devicePixelRatio);
-
-      // Ось X
-      ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 2 * window.devicePixelRatio;
-      ctx.beginPath();
-      ctx.moveTo(30 * window.devicePixelRatio, trackY);
-      ctx.lineTo(w - 30 * window.devicePixelRatio, trackY);
-      ctx.stroke();
-
-      // Стрелка оси
-      ctx.fillStyle = '#0f172a';
-      ctx.beginPath();
-      ctx.moveTo(w - 30 * window.devicePixelRatio, trackY - 6 * window.devicePixelRatio);
-      ctx.lineTo(w - 15 * window.devicePixelRatio, trackY);
-      ctx.lineTo(w - 30 * window.devicePixelRatio, trackY + 6 * window.devicePixelRatio);
-      ctx.fill();
-
-      // Деления шкалы
-      for (let x = -50; x <= 50; x += 10) {
-        const sx = toScreenX(x);
-        ctx.strokeStyle = x === 0 ? '#dc2626' : '#64748b';
-        ctx.lineWidth = x === 0 ? 2 * window.devicePixelRatio : 1 * window.devicePixelRatio;
-        ctx.beginPath();
-        ctx.moveTo(sx, trackY - 8 * window.devicePixelRatio);
-        ctx.lineTo(sx, trackY + 8 * window.devicePixelRatio);
-        ctx.stroke();
-
-        ctx.fillStyle = x === 0 ? '#dc2626' : '#475569';
-        ctx.font = `bold ${10 * window.devicePixelRatio}px Inter, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.fillText(`${x}`, sx, trackY + 22 * window.devicePixelRatio);
+      const lin=this.linear,d=this.linWords,t=lin.t,cur=this.calcLinearAtTime(t,lin.x0,lin.v0,lin.a);
+      const set=(id,value)=>{const el=document.getElementById(id);if(el.textContent!==value)el.textContent=value;};
+      const tText=t.toFixed(2)+' '+d.s,xText=cur.x.toFixed(1)+' '+d.m;
+      set('linCurT',tText);set('linCurX',xText);set('linCurV',cur.v.toFixed(1)+' '+d.v);
+      set('linCurA',cur.a.toFixed(1)+' '+d.a);set('linCurDisp',cur.disp.toFixed(1)+' '+d.m);set('linCurPath',cur.path.toFixed(1)+' '+d.m);
+      set('linSceneReadout',d.point+': t = '+tText+' · x = '+xText);
+      set('btnPlayPauseLinear',lin.isPlaying?d.pause:t===lin.maxT?d.again:d.play);
+      document.getElementById('btnPlayPauseLinear').setAttribute('aria-pressed',String(lin.isPlaying));
+      document.getElementById('linSeek').value=String(t);
+      if(this.activeTab!=='linear')return;
+      const domain=this.linearDomain();
+      this.drawLinearTrack(cur,domain);
+      this.drawLinearGraph(cur,t,domain);
+    },
+    drawLinearTrack(cur,{min,max,step}) {
+      const el=document.getElementById('linearCanvas'),ctx=el.getContext('2d');
+      const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;
+      const px=window.devicePixelRatio||1,bw=Math.round(w*px),bh=Math.round(h*px);
+      if(el.width!==bw || el.height!==bh){el.width=bw;el.height=bh;}
+      ctx.setTransform(bw/w,0,0,bh/h,0,0);ctx.clearRect(0,0,w,h);
+      const pad=34,y=h*.55,sx=x=>pad+(x-min)*(w-2*pad)/(max-min);
+      ctx.fillStyle='#e1eaf4';ctx.fillRect(pad-14,y-2,w-2*pad+28,7);
+      ctx.strokeStyle='#526781';ctx.lineWidth=1;ctx.font='12px system-ui';ctx.textAlign='center';
+      for(let x=min;x<=max+step/2;x+=step){const p=sx(x);ctx.beginPath();ctx.moveTo(p,y+3);ctx.lineTo(p,y+11);ctx.stroke();ctx.fillStyle='#344a62';ctx.fillText(String(+x.toFixed(2)),p,y+25);}
+      ctx.fillStyle='#263f5d';ctx.textAlign='right';ctx.fillText('x, '+this.linWords.m,w-8,h-6);
+      const x=sx(cur.x);
+      ctx.fillStyle='#285fa5';ctx.fillRect(x-13,y-18,26,12);
+      ctx.fillStyle='#182d48';
+      for(const dx of [-8,8]){ctx.beginPath();ctx.arc(x+dx,y-4,3.5,0,2*Math.PI);ctx.fill();}
+      // A center mark identifies exactly where to read the coordinates of the cart.
+      ctx.strokeStyle='#a74012';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y-19);ctx.lineTo(x,y+7);ctx.stroke();
+      if(Math.abs(cur.v)>.01){
+        const length=Math.sign(cur.v)*Math.min(29,Math.max(10,Math.abs(cur.v)*1.7));
+        ctx.strokeStyle='#207158';ctx.lineWidth=2;const ay=y-27;ctx.beginPath();ctx.moveTo(x,ay);ctx.lineTo(x+length,ay);
+        ctx.lineTo(x+length-Math.sign(length)*5,ay-3);ctx.moveTo(x+length,ay);ctx.lineTo(x+length-Math.sign(length)*5,ay+3);ctx.stroke();
       }
-
-      // 2. Тело (машинка / тележка)
-      const cur = this.calcLinearAtTime(this.linear.t, this.linear.x0, this.linear.v0, this.linear.a);
-      const cartX = toScreenX(cur.x);
-      const cartW = 34 * window.devicePixelRatio;
-      const cartH = 20 * window.devicePixelRatio;
-
-      // Корпус
-      ctx.fillStyle = '#3b82f6';
-      ctx.fillRect(cartX - cartW/2, trackY - cartH - 4 * window.devicePixelRatio, cartW, cartH);
-      ctx.strokeStyle = '#1d4ed8';
-      ctx.strokeRect(cartX - cartW/2, trackY - cartH - 4 * window.devicePixelRatio, cartW, cartH);
-
-      // Колёса
-      ctx.fillStyle = '#0f172a';
-      ctx.beginPath();
-      ctx.arc(cartX - cartW/3, trackY - 2 * window.devicePixelRatio, 4 * window.devicePixelRatio, 0, Math.PI * 2);
-      ctx.arc(cartX + cartW/3, trackY - 2 * window.devicePixelRatio, 4 * window.devicePixelRatio, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Вектор скорости v
-      if (Math.abs(cur.v) > 0.5) {
-        const arrowLen = cur.v * 2 * window.devicePixelRatio;
-        ctx.strokeStyle = '#10b981';
-        ctx.lineWidth = 2.5 * window.devicePixelRatio;
-        ctx.beginPath();
-        ctx.moveTo(cartX, trackY - cartH - 10 * window.devicePixelRatio);
-        ctx.lineTo(cartX + arrowLen, trackY - cartH - 10 * window.devicePixelRatio);
-        ctx.stroke();
-
-        ctx.fillStyle = '#10b981';
-        ctx.beginPath();
-        const headDir = cur.v > 0 ? 1 : -1;
-        ctx.moveTo(cartX + arrowLen, trackY - cartH - 10 * window.devicePixelRatio);
-        ctx.lineTo(cartX + arrowLen - headDir * 5 * window.devicePixelRatio, trackY - cartH - 14 * window.devicePixelRatio);
-        ctx.lineTo(cartX + arrowLen - headDir * 5 * window.devicePixelRatio, trackY - cartH - 6 * window.devicePixelRatio);
-        ctx.fill();
+    },
+    drawLinearGraph(cur,t,{min,max,step}) {
+      const el=document.getElementById('linGraph'),w=el.clientWidth,h=el.clientHeight;
+      if(!w||!h)return;
+      const l=48,r=w-20,top=22,b=h-33,{x0,v0,a,maxT}=this.linear,d=this.linWords;
+      const px=s=>l+(r-l)*s/maxT,py=x=>b-(b-top)*(x-min)/(max-min);
+      const geometry=[w,h,min,max,step,x0,v0,a,maxT,this.lang].join('/');
+      if(el.dataset.geometry!==geometry){
+        el.dataset.geometry=geometry;el.setAttribute('viewBox','0 0 '+w+' '+h);
+        const axes=document.getElementById('linAxes');axes.replaceChildren();
+        const add=(name,attrs,text)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',name);
+          for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;axes.append(n);};
+        const caption=(x,y,text,anchor)=>add('text',{x,y,'text-anchor':anchor,fill:'#334c66','font-size':12},text);
+        for(let x=min;x<=max+step/2;x+=step){const y=py(x);add('line',{x1:l,y1:y,x2:r,y2:y,stroke:x===0?'#657b95':'#d5e0ec'});caption(l-6,y+4,String(+x.toFixed(2)),'end');}
+        add('line',{x1:l,y1:top,x2:l,y2:b,stroke:'#657b95'});
+        for(let i=0;i<=4;i++){const ti=maxT*i/4;
+          add('line',{x1:px(ti),x2:px(ti),y1:b,y2:b+4,stroke:'#657b95'});caption(px(ti),b+17,String(+ti.toFixed(2)),'middle');}
+        caption(l-4,top-6,'x, '+d.m,'end');caption(r,h-1,'t, '+d.s,'end');
+        const xMid=this.calcLinearAtTime(maxT/2,x0,v0,a).x,xEnd=this.calcLinearAtTime(maxT,x0,v0,a).x;
+        const control=2*py(xMid)-(py(x0)+py(xEnd))/2;
+        document.getElementById('linCurve').setAttribute('d','M '+l+' '+py(x0)+' Q '+px(maxT/2)+' '+control+' '+r+' '+py(xEnd));
       }
+      const point=document.getElementById('linPoint'),guide=document.getElementById('linGuideLine');
+      point.setAttribute('cx',px(t));point.setAttribute('cy',py(cur.x));
+      guide.setAttribute('x1',px(t));guide.setAttribute('x2',px(t));guide.setAttribute('y1',b);guide.setAttribute('y2',py(cur.x));
     },
 
     /* ========================================================================
@@ -2162,6 +2321,6 @@
   });
   </script>
 <script src="/assets/js/i18n.js?v=60"></script>
-<script src="/assets/js/brand.js?v=26" defer></script>
+<script src="/assets/js/brand.js?v=27" defer></script>
 </body>
 </html>

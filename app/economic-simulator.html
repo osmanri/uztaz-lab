@@ -839,6 +839,32 @@
             }
         }
 
+        /* T32: a report remains readable inside the actual center column, not just by viewport size. */
+        .monthly-report { background: #172d50; padding: clamp(12px, 3vw, 24px); }
+        .monthly-report .report-content { grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr)); gap: 12px; }
+        .monthly-report .report-section { min-width: 0; padding: 12px; backdrop-filter: none; }
+        .monthly-report .report-item { gap: 6px 10px; flex-wrap: wrap; }
+        .monthly-report .report-item-label { min-width: 0; overflow-wrap: anywhere; }
+        .monthly-report .report-item-value { white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .monthly-report .report-summary { grid-column: 1 / -1; min-width: 0; padding: 14px; }
+        .monthly-report .positive { color: #a9f0cc; }
+        .monthly-report .negative { color: #ffc0bb; }
+        .econ-model {width:calc(100% - 32px);max-width:1210px;margin:0 auto 20px;padding:14px 16px;border:1px solid #cbd9ee;border-radius:16px;background:#f4f8ff;color:#172d50}
+        .econ-model h2{font-size:1.125rem;margin:0 0 4px}.econ-model p{overflow-wrap:anywhere}
+        .econ-model form{margin:10px 0}.econ-model label{display:block;font-weight:650;margin-bottom:4px}
+        .econ-model-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+        .econ-model :is(input,button){font:inherit;max-width:100%;min-height:44px;padding:8px 12px;border:1px solid #64748b;border-radius:12px;background:#fff;color:#172d50}
+        .econ-model input{width:9rem;min-width:0}.econ-model button{cursor:pointer;font-weight:650}
+        .econ-model button[type=submit]{background:#1d4ed8;border-color:#1d4ed8;color:white}
+        .econ-model :is(input,button):focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+        .econ-model input[aria-invalid=true]{border:2px solid #a8261b}
+        .econ-model-feedback{color:#8b241c}.econ-model-feedback:not(:empty){margin-top:6px}
+        .econ-model-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:6px 14px}
+        .econ-model-results dt{font-size:.9rem}.econ-model-results dd{font-weight:750;margin:0;font-variant-numeric:tabular-nums}
+        .action-buttons,.sidebar-tabs,.product-details{flex-wrap:wrap}
+        .game-content>*{min-width:0}
+        @media (min-width:769px) and (max-width:1100px){.game-content{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:15px}.right-panel{grid-column:1/-1}}
+        @media (max-width:768px){.game-content{grid-template-columns:minmax(0,1fr)}}
         .app-footer {
             background: #ffffff;
             border-top: 1px solid #e2e8f0;
@@ -921,6 +947,24 @@
                 </div>
             </div>
 
+            <section id="econModel" class="econ-model" aria-labelledby="econModelTitle" data-noi18n>
+                <h2 id="econModelTitle" data-econ="title">Учебная модель: бюджет на месяц</h2>
+                <p id="econAssumptions" data-econ="assumptions">Начальный баланс 3 000 ₸; сравнение за один месяц без доходов, покупок и случайных событий. Исходные расходы: 2 500 ₸/месяц.</p>
+                <form id="econExpenseForm" novalidate>
+                    <label for="econExpenseInput" data-econ="expense">Базовые расходы, ₸/месяц</label>
+                    <div class="econ-model-controls">
+                        <input id="econExpenseInput" type="text" inputmode="numeric" value="2500" autocomplete="off" aria-describedby="econAssumptions econExpenseFeedback">
+                        <button type="submit" data-econ="apply">Применить</button>
+                        <button type="button" id="econExpenseCancel" data-econ="cancel">Отмена</button>
+                    </div>
+                    <p class="econ-model-feedback" id="econExpenseFeedback" role="status"></p>
+                </form>
+                <dl class="econ-model-results" aria-live="polite">
+                    <div><dt data-econ="baseline">Исходный остаток</dt><dd id="econBaselineBalance">500 ₸</dd></div>
+                    <div><dt data-econ="compared">Остаток с новыми расходами</dt><dd id="econComparedBalance">500 ₸</dd></div>
+                    <div><dt data-econ="difference">Разница с исходным</dt><dd id="econDifference">0 ₸</dd></div>
+                </dl>
+            </section>
             <!-- Основной контент -->
             <div class="game-content">
                 <!-- Левая панель -->
@@ -1083,8 +1127,10 @@
 
     <script>
         // === ОСНОВНОЕ СОСТОЯНИЕ ИГРЫ ===
-        let gameState = {
-            balance: 3000,
+        const INITIAL_BALANCE = 3000, BASE_EXPENSE = 2500, MAX_BASE_EXPENSE = 1000000;
+        const initialSituation = document.querySelector('.main-area').innerHTML;
+        function freshGame() { return {
+            balance: INITIAL_BALANCE,
             age: 17,
             month: 0,
             year: 2025,
@@ -1114,8 +1160,10 @@
             achievements: [],
             eventHistory: [],
             completedCourses: [],
-            monthlyExpenses: 2500
-        };
+            monthlyExpenses: BASE_EXPENSE, // legacy save field; devices are still itemized separately
+            baseMonthlyExpense: BASE_EXPENSE
+        }; }
+        let gameState = freshGame();
 
         // === ДАННЫЕ ===
         const availableJobs = [
@@ -1349,20 +1397,62 @@
             return new Intl.NumberFormat('ru-KZ').format(amount);
         }
 
+        const ECON_KK = {
+            title:'Оқу моделі: бір айлық бюджет',
+            assumptions:'Бастапқы қаражат 3 000 ₸. Бір айды табыссыз, сатып алусыз және кездейсоқ оқиғасыз салыстырамыз. Бастапқы шығын: айына 2 500 ₸.',
+            expense:'Негізгі шығын, ₸/ай',apply:'Қолдану',cancel:'Болдырмау',
+            baseline:'Бастапқы қалдық',compared:'Жаңа шығыннан кейінгі қалдық',difference:'Бастапқы нұсқамен айырмасы'
+        };
+        const econKK=()=>document.documentElement.lang==='kk';
+        const expenseInput=document.getElementById('econExpenseInput');
+        const expenseFeedback=document.getElementById('econExpenseFeedback');
+        const expenseForm=document.getElementById('econExpenseForm');
+        function validBaseExpense(value) { return Number.isSafeInteger(value) && value>=0 && value<=MAX_BASE_EXPENSE; }
+        function clearExpenseFeedback(){ expenseInput.removeAttribute('aria-invalid'); expenseFeedback.textContent=''; }
+        function updateExpenseModel(){
+            const amount=gameState.baseMonthlyExpense;
+            expenseInput.value=String(amount);
+            clearExpenseFeedback();
+            document.getElementById('econBaselineBalance').textContent=formatMoney(INITIAL_BALANCE-BASE_EXPENSE)+' ₸';
+            document.getElementById('econComparedBalance').textContent=formatMoney(INITIAL_BALANCE-amount)+' ₸';
+            const difference=BASE_EXPENSE-amount;
+            document.getElementById('econDifference').textContent=(difference>0?'+':'')+formatMoney(difference)+' ₸';
+        }
+        expenseForm.addEventListener('submit',event=>{
+            event.preventDefault();
+            const raw=expenseInput.value.trim();
+            const number=/^[0-9]+$/.test(raw)?Number(raw):NaN;
+            if(!validBaseExpense(number)){
+                expenseInput.setAttribute('aria-invalid','true');
+                expenseFeedback.textContent=raw
+                    ? (econKK()?'0 мен 1 000 000 аралығындағы бүтін санды енгізіңіз.':'Введите целое число от 0 до 1 000 000.')
+                    : (econKK()?'Айлық шығынды енгізіңіз.':'Укажите расходы за месяц.');
+                expenseInput.focus();return;
+            }
+            gameState.baseMonthlyExpense=number;
+            updateExpenseModel();
+        });
+        expenseInput.addEventListener('input',clearExpenseFeedback);
+        function cancelExpense(){updateExpenseModel();expenseInput.focus();}
+        document.getElementById('econExpenseCancel').addEventListener('click',cancelExpense);
+        expenseForm.addEventListener('keydown',event=>{
+            if(event.key==='Escape'){event.preventDefault();cancelExpense();}
+        });
+
         function getCurrentDate() {
-            const months = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+            const months = econKK() ? ['Қаңтар','Ақпан','Наурыз','Сәуір','Мамыр','Маусым','Шілде','Тамыз','Қыркүйек','Қазан','Қараша','Желтоқсан'] : ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
                            'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
             return `${months[gameState.month]} ${gameState.year}`;
         }
 
         // Массив для отслеживания уведомлений
-        let notificationsList = [];
+        let notificationsList = [], notificationSeq=0;
         const MAX_NOTIFICATIONS = 8; // Максимум уведомлений в панели
 
         function showNotification(message) {
             // Добавляем уведомление в массив
             const notification = {
-                id: Date.now(),
+                id: ++notificationSeq,
                 message: message,
                 timestamp: new Date().toLocaleTimeString('ru-KZ', { 
                     hour: '2-digit', 
@@ -1692,14 +1782,14 @@
             mainArea.innerHTML = `
                 <div class="monthly-report">
                     <div class="report-header">
-                        <h3><i class="fas fa-chart-line"></i> Месячный отчет</h3>
+                        <h3 data-noi18n><i class="fas fa-chart-line"></i> ${econKK()?'Айлық есеп':'Месячный отчёт'}</h3>
                         <p class="report-subtitle">${getCurrentDate()}</p>
                     </div>
                     
                     <div class="report-content">
                         <!-- Доходы -->
                         <div class="report-section">
-                            <h4><i class="fas fa-arrow-up"></i> Доходы</h4>
+                            <h4 data-noi18n><i class="fas fa-arrow-up"></i> ${econKK()?'Кірістер':'Доходы'}</h4>
                             ${reportData.income.map(item => `
                                 <div class="report-item">
                                     <span class="report-item-label">
@@ -1715,13 +1805,13 @@
                         
                         <!-- Расходы -->
                         <div class="report-section">
-                            <h4><i class="fas fa-arrow-down"></i> Расходы</h4>
+                            <h4 data-noi18n><i class="fas fa-arrow-down"></i> ${econKK()?'Шығыстар':'Расходы'}</h4>
                             ${reportData.expenses.map(item => `
                                 <div class="report-item">
                                     <span class="report-item-label">
                                         <i class="${item.icon}"></i> ${item.label}
                                     </span>
-                                    <span class="report-item-value negative">-${formatMoney(item.amount)}₸</span>
+                                    <span class="report-item-value negative"${item.key==='base'?' id="econReportBase"':''}>−${formatMoney(item.amount)} ₸</span>
                                 </div>
                             `).join('')}
                         </div>
@@ -1743,7 +1833,7 @@
                         
                         <!-- Прогресс -->
                         <div class="report-section">
-                            <h4><i class="fas fa-chart-bar"></i> Прогресс</h4>
+                            <h4 data-noi18n><i class="fas fa-chart-bar"></i> ${econKK()?'Ілгерілеу':'Прогресс'}</h4>
                             ${reportData.progress.map(item => `
                                 <div class="report-item">
                                     <span class="report-item-label">
@@ -1760,7 +1850,7 @@
                                 <i class="fas fa-wallet"></i> Изменение баланса: 
                                 ${reportData.balanceChange >= 0 ? '+' : ''}${formatMoney(reportData.balanceChange)}₸
                             </div>
-                            <p>Текущий баланс: <strong>${formatMoney(gameState.balance)}₸</strong></p>
+                            <p data-noi18n>${econKK()?'Ағымдағы қалдық:':'Текущий баланс:'} <strong id="econReportClosing">${formatMoney(gameState.balance)} ₸</strong></p>
                             <button class="continue-btn" onclick="hideMonthlyReport()">
                                 <i class="fas fa-play"></i> Продолжить игру
                             </button>
@@ -1852,13 +1942,13 @@
             }
             
             // Ежемесячные расходы (детализированно)
-            const baseExpenses = 2500; // Базовые жизненные расходы
+            const baseExpenses = gameState.baseMonthlyExpense;
             
             // Базовые расходы на жизнь
             expenses.push({
                 icon: 'fas fa-home',
-                label: 'Базовые расходы',
-                amount: baseExpenses
+                label: econKK()?'Негізгі шығын':'Базовые расходы',
+                key:'base', amount: baseExpenses
             });
             gameState.balance -= baseExpenses;
             gameState.totalSpent += baseExpenses;
@@ -2356,7 +2446,14 @@
             try {
                 const savedGame = localStorage.getItem('economicSimulatorSave');
                 if (savedGame) {
-                    gameState = JSON.parse(savedGame);
+                    const next=JSON.parse(savedGame);
+                    if(!next||typeof next!=='object'||Array.isArray(next)||
+                        !['balance','age','month','year','totalEarned','totalSpent','jobsCount','coursesCompleted','courseProgress'].every(k=>Number.isFinite(next[k]))||
+                        !Number.isInteger(next.month)||next.month<0||next.month>=12||
+                        !next.items||typeof next.items!=='object'||!next.skills||typeof next.skills!=='object'||
+                        !['deposits','credits','achievements','eventHistory','completedCourses'].every(k=>Array.isArray(next[k]))) throw new Error('invalid save');
+                    gameState={...next,baseMonthlyExpense:validBaseExpense(next.baseMonthlyExpense)?next.baseMonthlyExpense:BASE_EXPENSE};
+                    resetScenarioView();
                     showGame();
                     showNotification('📂 Игра загружена!');
                 } else {
@@ -2367,52 +2464,29 @@
             }
         }
 
+        function resetScenarioView() {
+            document.querySelector('.main-area').innerHTML = initialSituation;
+            notificationsList = [];
+            switchTab('bank-tab');
+            updateExpenseModel();
+        }
+
         function startNewGame() {
-            gameState = {
-                balance: 3000,
-                age: 17,
-                month: 0,
-                year: 2025,
-                totalEarned: 0,
-                totalSpent: 0,
-                jobsCount: 0,
-                coursesCompleted: 0,
-                skills: {
-                    communication: 0,
-                    computer: 0,
-                    design: 0,
-                    programming: 0,
-                    business: 0,
-                    knowledge: 0
-                },
-                currentJob: null,
-                currentCourse: null,
-                courseProgress: 0,
-                deposits: [],
-                credits: [],
-                items: {
-                    hasPhone: false,
-                    hasComputer: false,
-                    hasTablet: false,
-                    hasInternet: false
-                },
-                achievements: [],
-                eventHistory: [],
-                completedCourses: [],
-                monthlyExpenses: 2500
-            };
-            
+            gameState = freshGame();
+            resetScenarioView();
             showGame();
-            showNotification('🚀 Добро пожаловать в симулятор экономики!');
+            showNotification(econKK() ? '🚀 Экономика симуляторына қош келдіңіз!' : '🚀 Добро пожаловать в симулятор экономики!');
         }
 
         // === ИНИЦИАЛИЗАЦИЯ ===
         document.addEventListener('DOMContentLoaded', function() {
+            if(econKK()) document.querySelectorAll('[data-econ]').forEach(el=>{el.textContent=ECON_KK[el.dataset.econ];});
             showScreen('main-menu');
+            updateExpenseModel();
             updateUI();
         });
     </script>
 <script src="/assets/js/i18n.js?v=60"></script>
-<script src="/assets/js/brand.js?v=26" defer></script>
+<script src="/assets/js/brand.js?v=27" defer></script>
 </body>
 </html>
