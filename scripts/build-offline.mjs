@@ -13,7 +13,7 @@ const SKIP_DIRS = new Set(['admin', 'api', 'docs', 'i18n-work', 'node_modules', 
 
 // Site pages: every index.html outside the skipped folders, plus the lesson screen and the 404/offline pages.
 function sitePages() {
-  const out = ['/', '/lesson/', '/404.html', '/offline.html'];
+  const out = ['/', '/lesson/', '/404.html', '/offline.html', '/student-screen.html'];
   (function walk(rel) {
     for (const name of readdirSync(join(ROOT, rel))) {
       const r = rel ? rel + '/' + name : name;

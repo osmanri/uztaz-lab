@@ -1,3 +1,4 @@
+import {projectStudent} from '../assets/js/student-screen.js?v=1';
 export const $ = (id) => document.getElementById(id);
 export const value = (id) => $(id).value.trim();
 export const { esc, render, wordDownload, copyText } = window.ULLib;
@@ -74,13 +75,15 @@ export function print(html) {
   $('print').innerHTML = html;
   window.print();
 }
-export function display(pages, caption) {
+export function display(pages, caption, allowStudent=false) {
   let index = 0;
   const dialog = $('show');
   function draw() {
-    $('stage').innerHTML = `<div class="row"><b>${esc(caption)}</b>${btn('closeShow', '×')}</div>
+    $('stage').innerHTML = `<div class="row"><b>${t('Предпросмотр учителя','Мұғалімнің алдын ала қарауы')} · ${esc(caption)}</b>${btn('closeShow', '×')}</div>
       <div class="screen">${esc(pages[index])}</div><div class="row center">
-      ${btn('prev', '←')} ${index + 1} / ${pages.length} ${btn('next', '→')}</div>`;
+      ${btn('prev', '←')} ${index + 1} / ${pages.length} ${btn('next', '→')}</div>
+      ${allowStudent?btn('projectShown',t('Разрешить и показать только эту страницу','Тек осы бетті көрсетуге рұқсат беру')):''}`;
+    if(allowStudent)$('projectShown').onclick=()=>{const text=String(pages[index]||'');if(text)projectStudent({text},()=>{dialog.showModal();$('projectShown').focus();});};
     $('prev').disabled = index === 0;
     $('next').disabled = index === pages.length - 1;
     $('prev').onclick = () => {

@@ -1,9 +1,10 @@
+import { projectStudent } from '../assets/js/student-screen.js?v=1';
 import { $, value, t, btn, esc, notify, read, write } from './common.js';
 import { shuffle } from './model.js';
 export function board() {
   const panel = $('board');
   panel.innerHTML = `<article class="lesson-board">
-    <div class="row"><h2>${t('Экран урока', 'Сабақ экраны')}</h2>${btn('expand', t('На весь экран', 'Толық экран'))}</div>
+    <div class="row"><h2>${t('Экран урока', 'Сабақ экраны')}</h2>${btn('expand', t('Показать задание классу', 'Тапсырманы сыныпқа көрсету'))}</div>
     <textarea rows="2" id="instruction" maxlength="500" placeholder="${t('Напишите задание для класса…', 'Сыныпқа тапсырма жазыңыз…')}"></textarea>
     <div class="tiles"><div><div id="clock">05:00</div>
     <div class="actions center">${[1, 3, 5, 10, 15].map((n) => btn('time' + n, n + ' ' + t('мин', 'мин'), 'small')).join('')}</div>
@@ -18,19 +19,10 @@ export function board() {
     <div id="teams"></div>
     <p>${t('Уровень звука приблизительный. Аудио не сохраняется.', 'Дыбыс деңгейі шамамен көрсетіледі. Дыбыс сақталмайды.')}</p>
   </article>`;
-  $('expand').onclick = async () => {
-    if (document.fullscreenElement) return document.exitFullscreen();
-    if (panel.classList.contains('wide')) return panel.classList.remove('wide');
-    try {
-      await panel.requestFullscreen();
-    } catch {
-      panel.classList.add('wide');
-    }
-  };
-  let minutes = 5,
-    left = 300000,
-    timer = null,
-    deadline;
+  let minutes=5,left=300000,timer=null,deadline;
+  $('expand').onclick=()=>{stopAudio();projectStudent({
+    text:value('instruction'),seconds:Math.ceil((timer?Math.max(0,deadline-Date.now()):left)/1000),running:!!timer
+  },()=>$('expand').focus());};
   function draw() {
     const seconds = Math.ceil(left / 1000);
     $('clock').textContent = seconds
@@ -63,6 +55,10 @@ export function board() {
     }, 150);
     draw();
   };
+  const forgetInstruction=()=>{$('instruction').value='';};
+  for(const id of ['grade','subject'])$(id)?.addEventListener('input',forgetInstruction);
+  window.addEventListener('teacher-exit',forgetInstruction);
+  window.addEventListener('storage',e=>{if(!e.key||e.key==='teacher-session'||e.key==='teacher-signout'||e.key==='ul_context'||e.key.startsWith('ul_classes_'))forgetInstruction();});
   function students() {
     const list = value('names')
       .split('\n')

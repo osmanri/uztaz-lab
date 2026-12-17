@@ -1,10 +1,10 @@
-import sys
+import sys, os
 from shutil import which
 from playwright.sync_api import sync_playwright
 
 base=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8150'
 with sync_playwright() as w:
-    b=w.chromium.launch(executable_path=which('chromium'),args=['--no-sandbox','--ignore-certificate-errors'])
+    b=w.chromium.launch(executable_path=os.environ.get('CHROME') or which('chromium'),args=['--no-sandbox','--ignore-certificate-errors'])
     for lang,width in [('ru',390),('kk',1280)]:
         c=b.new_context(service_workers='block',viewport={'width':width,'height':850},reduced_motion='reduce')
         c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
@@ -32,14 +32,17 @@ with sync_playwright() as w:
         p.locator('.lf-screen').filter(has_text='SECOND').wait_for()
         p.click('.lf-present')
         p.locator('.lf-board button').filter(has_text='1 мин').click()
-        assert 'SECOND' in p.inner_text('.lf-screen') and 'PRIVATE' not in p.inner_text('#tfDialog')
+        assert 'SECOND' in p.inner_text('.lf-screen') and 'PRIVATE' not in p.inner_text('#p07Surface')
         p.focus('.lf-board input')
         p.keyboard.press('Escape')
-        p.wait_for_timeout(300)
-        print(lang,width,'file open',p.is_visible('#tfDialog'),'board open',p.is_visible('.lf-board'),errors)
-        assert p.is_visible('#tfDialog') and not p.is_visible('.lf-board') and not errors
+        p.wait_for_selector('#p07Neutral')
+        assert not p.is_visible('#tfDialog') and 'SECOND' not in p.inner_text('#p07Surface')
+        p.click('#p07Return')
+        assert p.is_visible('#tfDialog') and not p.is_visible('.lf-board')
         p.click('#tfDialog .tf-row .tf-main')
-        p.wait_for_selector('.lf-screen pre')
-        p.locator('.lf-board button').filter(has_text='Выйти' if lang=='ru' else 'шығу').click()
+        p.wait_for_selector('.lf-present:enabled')
+        assert not p.evaluate('document.fullscreenElement')
+        p.locator('#tfDialog .lf-board button').filter(has_text='Выйти' if lang=='ru' else 'шығу').click()
         assert p.is_visible('#tfDialog') and not p.is_visible('.lf-board') and not errors
+        print(lang,width,'explicit one-page approval, neutral exit and teacher return')
         c.close()

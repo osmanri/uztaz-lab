@@ -1,3 +1,4 @@
+import { projectStudent } from '../assets/js/student-screen.js?v=1';
 import { saveContext } from './classes.js?v=1';
 import {
   $,
@@ -110,6 +111,16 @@ function validate(c) {
   return true;
 }
 export function planner(transfer, updateClasses) {
+  function discardProjectionDrafts(){
+    document.querySelectorAll('.p07-publish').forEach(box=>{
+      box.querySelector('.p07-task').value='';box.querySelector('.p07-project').disabled=true;
+    });
+  }
+  for(const id of ['grade','subject'])$(id)?.addEventListener('input',discardProjectionDrafts);
+  window.addEventListener('teacher-exit',discardProjectionDrafts);
+  window.addEventListener('storage',e=>{
+    if(!e.key||e.key==='teacher-session'||e.key==='teacher-signout'||e.key==='ul_context'||e.key.startsWith('ul_classes_'))discardProjectionDrafts();
+  });
   $('memory').innerHTML = `<article>
     <div class="row"><h2>${t('Как прошёл урок?', 'Сабақ қалай өтті?')}</h2>
       ${btn('demo', t('Заполнить пример', 'Үлгімен толтыру'), 'small')}</div>
@@ -300,17 +311,24 @@ export function planner(transfer, updateClasses) {
       <button type="button" role="tab" aria-selected="true" data-view="student">${icon('student')}<span>${t('Лист ученика', 'Оқушы парағы')}</span></button>
       <button type="button" role="tab" aria-selected="false" data-view="key" data-key>${icon('key')}<span>${t('Ответы учителю', 'Мұғалімге жауаптар')}</span></button></div>
       <p class="view-note" role="status"></p>` : ''}
+    <details class="p07-publish" data-noi18n><summary>${t('Задание на экран ученика','Оқушы экранына тапсырма')}</summary>
+      <label>${t('Напишите только то, что должен увидеть класс. Ключ, список оценок и заметки не переносятся.','Сыныпқа көрсетілетін тапсырманы ғана жазыңыз. Жауап кілті, бағалар мен жеке жазбалар көшірілмейді.')}
+      <textarea class="p07-task" maxlength="1500" rows="3"></textarea></label>
+      <button type="button" class="p07-project" disabled>${t('Показать задание классу','Тапсырманы сыныпқа көрсету')}</button></details>
     ${groups[r.task]
       .map(
         (k) => `<div class="part" data-part="${k}">
       <div class="row"><h3>${esc(label(r, k))}</h3><div class="actions">
-      ${k === 'quiz' ? btn('runquiz', t('Открыть в играх', 'Ойындарда ашу'), 'ui-next') : k === 'key' || k.startsWith('day') ? '' : btn('show-' + k, t('На экран', 'Экранға'), 'small')}
+      ${k === 'quiz' ? btn('runquiz', t('Открыть в играх', 'Ойындарда ашу'), 'ui-next') : k === 'key' || k.startsWith('day') ? '' : btn('show-' + k, (['slides','sheet','levels'].includes(k)?t('Предпросмотр и показ','Алдын ала қарау және көрсету'):t('Предпросмотр учителя','Мұғалімнің алдын ала қарауы')), 'small')}
       ${k.startsWith('day') ? btn('make-' + k, t('Собрать урок', 'Сабақ жасау'), 'ui-next') : ''}
       ${btn('edit-' + k, t('Изменить', 'Өзгерту'), 'small')}
       ${btn('print-' + k, t('Печать', 'Басып шығару'), 'small')}</div></div>
       <div class="content">${render(printablePart(r, k))}</div></div>`,
       )
       .join('')}</div>`;
+    const publicInput=out.querySelector('.p07-task'),launch=out.querySelector('.p07-project');
+    publicInput.oninput=()=>{launch.disabled=!publicInput.value.trim();};
+    launch.onclick=()=>{if(publicInput.value.trim())projectStudent({text:publicInput.value.trim()},()=>launch.focus());};
     const find = (id) => out.querySelector('#' + id);
     find('word-' + r.task).onclick = () =>
       wordDownload(title(r) + (view === 'key' ? ' ' + t('ответы', 'жауаптар') : ''), render(textFor()));
@@ -409,7 +427,7 @@ export function planner(transfer, updateClasses) {
         print(`<h2>${esc(title(r))}</h2><h3>${esc(label(r, k))}</h3>` + render(printablePart(r, k)));
       if (find('show-' + k))
         find('show-' + k).onclick = () =>
-          display(k === 'slides' ? r.parts[k].split(/\n+/) : [r.parts[k]], r.topic);
+          display(k === 'slides' ? r.parts[k].split(/\n+/) : [r.parts[k]], r.topic, ['slides','sheet','levels'].includes(k));
       if (k.startsWith('day'))
         find('make-' + k).onclick = () => {
           $('subject').value = r.subject;

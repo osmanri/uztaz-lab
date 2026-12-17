@@ -1,6 +1,6 @@
 import {organizer,el,hasCopy} from './lesson-files.js?v=6';
 import {guide,receiveShare} from './lesson-guide.js?v=7';
-import {command,offerBoard,closeBoard} from './lesson-board.js?v=7';
+import {command,offerBoard,closeBoard} from './lesson-board.js?v=8';
 import {mountNearby} from './nearby.js?v=4';
 let localReader=null;
 import {pack,unpack} from './offline-folder.js?v=1';
@@ -511,7 +511,7 @@ const target=el('div');
 control.append(el('summary',T('Пульт для доски','Тақта пульті')),el('p',T('Оба устройства в одной сети Wi-Fi. На ПК подключите пульт, на телефоне считайте QR и покажите ответный код камере ПК. Управление работает в режиме «На доску».','Екі құрылғы бір Wi-Fi желісінде болуы керек. Компьютерде пультті қосып, телефонмен QR оқыңыз. Жауап кодын компьютерге көрсетіңіз. «Тақтаға» режимінде қолданыңыз.')),target);
 $('Nearby').after(control);
 mountNearby({host:target,remote:key=>{
-  if(dialog.classList.contains('lf-show')){
+  if(dialog.classList.contains('lf-show')||document.documentElement.hasAttribute('data-projector')){
     if(current&&!current.trusted)sessionStorage.setItem('teacher-last-active',String(Date.now()));
     command(key);
   }
@@ -550,10 +550,11 @@ async function checkViewer(){
   try{
     if(!navigator.serviceWorker?.controller) throw Error();
     const page=await (await caches.open('ul-pages')).match('/my');
-    if(!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
+    const neutral=await (await caches.open('ul-pages')).match('/student-screen.html');
+    if(!neutral?.ok||!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
     const assets=await caches.open('ul-files');
-    const urls=[import.meta.url,'./lesson-guide.js?v=7','./lesson-board.js?v=7','./lesson-files.js?v=6','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=4','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
-      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=26','../css/teacher-files.css?v=8'];
+    const urls=[import.meta.url,'./student-screen.js?v=1','./lesson-guide.js?v=7','./lesson-board.js?v=8','./lesson-files.js?v=6','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=4','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
+      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=27','../css/teacher-files.css?v=8'];
     const found=await Promise.all(urls.map(u=>assets.match(new URL(u,import.meta.url),{ignoreVary:true})));
     if(found.some(r=>!r?.ok)) throw Error();
     ready.className='tf-ready';
