@@ -3,7 +3,7 @@
 <head>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quiz Battle — Интеллектуальная битва | Ұстаз Лаб</title>
   <meta name="description" content="Интерактивная образовательная викторина и турнирная битва Ұстаз Лаб: 5 игровых режимов, 8 готовых колод (240 вопросов), дуэли, командные баттлы, редактор викторин и звуковые эффекты на чистом JavaScript.">
   <link rel="canonical" href="https://uztaz-lab.vercel.app/app/quiz-battle.html">
@@ -48,7 +48,7 @@
   </script>
 
     <link rel="icon" type="image/svg+xml" href="images/fav-quiz-battle.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
 
   <style>
 
@@ -1262,6 +1262,33 @@ button, input, select, textarea {
 
   </style>
 <style id="ul-mobile-fix">@media(max-width:600px){.app-header{flex-wrap:wrap;gap:10px}.quiz-header-actions{flex-wrap:wrap;max-width:100%}.hero-title{font-size:clamp(1.6rem,8vw,2.4rem)!important;overflow-wrap:anywhere}}</style>
+<style>
+#setup-wizard-container :is(#btn-team-mode,#btn-indiv-mode,[data-qb-count])[aria-pressed=true]{background:#e3edff!important;color:#173c72!important;border:2px solid #5384bf!important}
+#setup-wizard-container .mode-card{font:inherit;color:inherit;text-align:start;}#setup-wizard-container .mode-card>span{display:block;}
+#setup-wizard-container [data-qb-count]{min-width:44px;min-height:44px}
+#qbResultsWrap{max-width:850px;min-width:0;margin:0 auto 30px;padding:14px;overflow:auto;background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);}
+#qbResultsWrap:focus-visible,#arena-feedback-overlay:focus-visible{outline:3px solid #77abf8;outline-offset:2px}
+#qbResultsWrap th,#qbResultsWrap td{padding:10px;text-align:start;border-bottom:1px solid var(--border-subtle);overflow-wrap:anywhere;}
+#qbResultsWrap thead th{white-space:nowrap;overflow-wrap:normal}#qbResultsWrap table{min-width:600px}#qbResultsWrap tbody th{max-width:19rem}
+#qbResultsHint{font-size:.875rem;color:var(--text-muted)}#qbResultsNote{margin:12px auto;font-weight:600}
+#podium-stage-container[hidden]{display:none!important}
+#view-results .podium-column{min-width:0;overflow-wrap:anywhere;}
+#arena-feedback-overlay [data-message]{font-size:20px;font-weight:750;margin-bottom:8px}
+#arena-feedback-overlay [data-feedback=correct]{color:#80d5b0}#arena-feedback-overlay [data-feedback=wrong]{color:#ffb8a7}
+#qbInputNote:not(:empty){margin:8px 0;color:#fbe8ab}
+#q-options-container [aria-pressed=true]{box-shadow:inset 0 0 0 2px #4c76c9!important}
+@media(max-width:600px){#view-setup .setup-title{font-size:clamp(20px,6vw,28px);overflow-wrap:anywhere;text-wrap:balance;}#view-setup .form-group>div:has(>[data-qb-count]),#view-setup .form-group>div:first-child,#view-setup .setup-container>div:last-child{flex-wrap:wrap;gap:8px}#setup-wizard-container input{min-width:0}#qbResultsWrap{padding:4px}#qbResultsWrap table{min-width:540px}}
+@media(max-width:600px){
+  #qbResultsHint{display:none}
+  #qbResultsWrap{background:transparent;padding:0;border:0;overflow:visible}
+  #qbResultsWrap table,#qbResultsWrap tbody{display:block;width:100%;min-width:0}
+  #qbResultsWrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #qbResultsWrap tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 16px;gap:6px 12px;margin:0 0 10px;border:1px solid var(--border-color);border-radius:var(--radius-md);background:var(--bg-card)}
+  #qbResultsWrap tbody :is(th,td){display:block;min-width:0;padding:4px 0;text-align:start;border:0;font-weight:600;color:var(--text-main)}
+  #qbResultsWrap tbody td::before,#qbResultsWrap tbody th::before{display:block;content:attr(data-label);content:attr(data-label) / "";color:var(--text-muted);font-size:.78rem;font-weight:500;}
+}
+@media(min-width:851px){#qbResultsHint{display:none}}
+</style>
 <style id="ul-lang-dark">.quiz-header-actions button.lang-switch-top{color:#fff}</style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
@@ -1391,13 +1418,13 @@ button, input, select, textarea {
         <div id="q-options-container"></div>
 
         <!-- Feedback Overlay -->
-        <div class="feedback-card-overlay" id="arena-feedback-overlay"></div>
+        <p id="qbInputNote" role="status" data-noi18n></p><div class="feedback-card-overlay" id="arena-feedback-overlay" tabindex="-1" role="region" aria-labelledby="qbFeedbackTitle"></div>
       </div>
 
       <!-- Teacher Bottom Controls -->
       <div class="arena-bottom-controls">
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn-secondary" style="font-size:13px;" onclick="app.timer.running ? app.timer.pause() : app.timer.resume()">⏸️ Пауза</button>
+          <button class="btn-secondary" style="font-size:13px;" id="qbPause" onclick="app.toggleTimer()">⏸️ Пауза</button>
           <button class="btn-secondary" style="font-size:13px;" onclick="app.timer.addTime(10)">+10 сек</button>
           <button class="btn-secondary" style="font-size:13px;" onclick="app.skipCurrentQuestion()">⏭️ Пропустить</button>
         </div>
@@ -1416,10 +1443,10 @@ button, input, select, textarea {
       <p style="color:var(--text-muted); font-size:15px;">Результаты участников, точность ответов и распределение мест</p>
 
       <!-- Podium 3D Stage -->
-      <div class="podium-stage" id="podium-stage-container"></div>
+      <p id="qbResultsNote" role="status" data-noi18n></p><div class="podium-stage" id="podium-stage-container" data-noi18n></div><p id="qbResultsHint" data-noi18n></p>
 
       <!-- Table of Results -->
-      <div style="max-width:850px; margin:0 auto 30px auto; background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:20px; overflow-x:auto;">
+      <div id="qbResultsWrap" role="region" tabindex="0" aria-describedby="qbResultsHint" data-noi18n>
         <table style="width:100%; border-collapse:collapse; text-align:left; font-size:14px;">
           <thead>
             <tr style="border-bottom:1px solid var(--border-color); color:var(--text-muted);">
@@ -5797,7 +5824,20 @@ class BattleTimer {
    ========================================================================== */
 const STORAGE_KEY = 'ustazlab_quiz_battle_v1';
 
+const qbSafe = value => String(value ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qbAttempts = p => p.correctCount+p.wrongCount;
 class QuizBattleApp {
+  local(ru,kz,en) {return this.currentLang==='kz'?kz:this.currentLang==='en'?en:ru;}
+  teamLabel() {return this.local('Команда','Команда','Team');}
+  pointsUnit() {return this.local('очк.','ұпай','pts');}
+  noAnswers() {return this.local('Нет ответов','Жауап жоқ','No answers');}
+  defaultPlayer(i,team) {return (team?this.teamLabel():this.t('playerNamePlaceholder'))+' '+(i+1);}
+  accuracy(p) {return qbAttempts(p)?Math.round(100*p.correctCount/qbAttempts(p))+'%':this.noAnswers();}
+  resultLabels(team) {return [this.local('Место','Орын','Rank'),team?this.teamLabel():this.t('playerNamePlaceholder'),this.local('Очки','Ұпай','Points'),this.local('Верно','Дұрыс','Correct'),this.local('Ошибки','Қате','Wrong'),this.local('Точность','Дәлдік','Accuracy'),this.local('Лучшая серия','Ең ұзақ серия','Best streak')];}
+  rank(sorted,p){return qbAttempts(p)?1+sorted.filter(other=>qbAttempts(other)>0 && other.score>p.score).length:null;}
+  toggleTimer(){if(!this.session || this.session.isAnswerLocked || !this.timer.running)return;this.timer.isPaused?this.timer.resume():this.timer.pause();this.timerControls();}
+  timerControls(){const b=document.getElementById('qbPause');b.disabled=!this.timer.running;b.textContent=(this.timer.isPaused?'▶ ':'⏸ ')+this.t(this.timer.isPaused?'btnResume':'btnPause');b.setAttribute('aria-pressed',String(this.timer.isPaused));}
+
   constructor() {
     this.currentLang = 'ru';
     this.customQuizzes = [];
@@ -5925,11 +5965,11 @@ class QuizBattleApp {
         <label class="form-label">${this.t('modeSelectorTitle')}</label>
         <div class="modes-grid">
           ${QB_MODES.map(m => `
-            <div class="mode-card ${this.setupConfig.mode === m.id ? 'active' : ''}" onclick="app.setSetupMode('${m.id}')">
-              <div class="mode-card-icon">${m.icon}</div>
-              <div class="mode-card-title">${this.t(m.titleKey)}</div>
-              <div class="mode-card-desc">${this.t(m.descKey)}</div>
-            </div>
+            <button type="button" class="mode-card an-skip ${this.setupConfig.mode === m.id ? 'active' : ''}" aria-pressed="${this.setupConfig.mode===m.id}" onclick="app.setSetupMode('${m.id}')">
+              <span class="mode-card-icon">${m.icon}</span>
+              <span class="mode-card-title">${this.t(m.titleKey)}</span>
+              <span class="mode-card-desc">${this.t(m.descKey)}</span>
+            </button>
           `).join('')}
         </div>
       </div>
@@ -5939,15 +5979,15 @@ class QuizBattleApp {
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <label class="form-label" style="margin:0;">${this.t('participantsTitle')}</label>
           <div style="display:flex; gap:8px;">
-            <button class="btn-secondary" style="padding:6px 12px; font-size:12px;" onclick="app.toggleTeamMode(false)" id="btn-indiv-mode">Индивидуальный</button>
-            <button class="btn-secondary" style="padding:6px 12px; font-size:12px;" onclick="app.toggleTeamMode(true)" id="btn-team-mode">Командный</button>
+            <button class="btn-secondary" style="padding:6px 12px; font-size:12px;" onclick="app.toggleTeamMode(false)" id="btn-indiv-mode" aria-pressed="${!this.setupConfig.isTeamMode}">${this.t('modeIndividual')}</button>
+            <button class="btn-secondary" style="padding:6px 12px; font-size:12px;" onclick="app.toggleTeamMode(true)" id="btn-team-mode" aria-pressed="${this.setupConfig.isTeamMode}">${this.t('modeTeam')}</button>
           </div>
         </div>
 
         <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
           <span style="font-size:13px; color:var(--text-muted);">Количество:</span>
           ${[2, 3, 4, 6, 8].map(n => `
-            <button class="btn-icon" style="width:32px; height:32px; font-size:13px; font-weight:700; ${this.setupConfig.playerCount === n ? 'background:var(--brand-gradient); color:#FFF;' : ''}" onclick="app.setSetupPlayerCount(${n})">${n}</button>
+            <button class="btn-icon" style="width:32px; height:32px; font-size:13px; font-weight:700; ${this.setupConfig.playerCount === n ? 'background:var(--brand-gradient); color:#FFF;' : ''}" data-qb-count="${n}" aria-pressed="${n===this.setupConfig.playerCount}" onclick="app.setSetupPlayerCount(${n})">${n}</button>
           `).join('')}
         </div>
 
@@ -6039,6 +6079,8 @@ class QuizBattleApp {
       </div>
     `;
 
+    document.getElementById('setup-time-select').value=this.setupConfig.timeLimit;
+    document.getElementById('setup-diff-select').value=this.setupConfig.difficulty;
     this.renderSetupPlayersList();
   }
 
@@ -6049,6 +6091,8 @@ class QuizBattleApp {
   }
 
   toggleTeamMode(isTeam) {
+    const before=this.setupConfig.isTeamMode;
+    this.setupConfig.players.forEach((p,i)=>{if(!p.name.trim()||p.name===this.defaultPlayer(i,before))p.name=this.defaultPlayer(i,isTeam);});
     this.setupConfig.isTeamMode = isTeam;
     audio.playClick();
     this.renderSetupPlayersList();
@@ -6059,7 +6103,7 @@ class QuizBattleApp {
     while (this.setupConfig.players.length < count) {
       const idx = this.setupConfig.players.length;
       this.setupConfig.players.push({
-        name: `${this.setupConfig.isTeamMode ? 'Команда' : this.t('playerNamePlaceholder')} ${idx + 1}`,
+        name: this.defaultPlayer(idx,this.setupConfig.isTeamMode),
         avatar: QB_AVATARS[idx % QB_AVATARS.length].emoji,
         color: QB_COLORS[idx % QB_COLORS.length].hex
       });
@@ -6075,10 +6119,13 @@ class QuizBattleApp {
     const list = document.getElementById('setup-players-list');
     if (!list) return;
 
+    document.getElementById('btn-team-mode')?.setAttribute('aria-pressed',String(this.setupConfig.isTeamMode));
+    document.getElementById('btn-indiv-mode')?.setAttribute('aria-pressed',String(!this.setupConfig.isTeamMode));
+    document.querySelectorAll('[data-qb-count]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.qbCount===this.setupConfig.playerCount)));
     list.innerHTML = this.setupConfig.players.map((p, idx) => `
       <div class="player-setup-row" style="--p-color:${p.color}">
         <div class="player-avatar-picker" id="setup-av-${idx}" onclick="app.cycleParticipantAvatar(${idx})">${p.avatar}</div>
-        <input type="text" class="form-control" style="padding:6px 10px;" value="${p.name}" onchange="app.setupConfig.players[${idx}].name = this.value">
+        <input type="text" class="form-control" style="padding:6px 10px;" aria-label="${qbSafe(this.defaultPlayer(idx,this.setupConfig.isTeamMode))}" value="${qbSafe(p.name)}" onchange="app.setupConfig.players[${idx}].name = this.value">
       </div>
     `).join('');
   }
@@ -6140,7 +6187,7 @@ class QuizBattleApp {
     // Initialize Participants state
     const players = this.setupConfig.players.map((p, idx) => ({
       id: 'p' + (idx + 1),
-      name: p.name,
+      name: p.name.trim()||this.defaultPlayer(idx,this.setupConfig.isTeamMode),
       avatar: p.avatar,
       color: p.color,
       score: 0,
@@ -6160,6 +6207,7 @@ class QuizBattleApp {
       id: 'game_' + Date.now(),
       startTime: Date.now(),
       mode: this.setupConfig.mode,
+      isTeamMode:this.setupConfig.isTeamMode,
       players: players,
       activePlayerIdx: 0,
       questions: sessionQuestions,
@@ -6196,8 +6244,8 @@ class QuizBattleApp {
       <div class="player-hud-card ${idx === this.session.activePlayerIdx ? 'active-turn' : ''}" style="--p-hud-color:${p.color}">
         <div class="p-hud-avatar">${p.avatar}</div>
         <div>
-          <div class="p-hud-name">${p.name} ${p.streak >= 2 ? `<span class="streak-tag">🔥 x${p.streak}</span>` : ''}</div>
-          <div class="p-hud-score">${p.score} очков</div>
+          <div class="p-hud-name" data-noi18n>${qbSafe(p.name)} ${p.streak >= 2 ? `<span class="streak-tag">🔥 x${p.streak}</span>` : ''}</div>
+          <div class="p-hud-score" data-noi18n>${p.score} ${this.pointsUnit()}</div>
         </div>
       </div>
     `).join('');
@@ -6206,8 +6254,8 @@ class QuizBattleApp {
   renderArenaHUD() {
     const rNum = document.getElementById('hud-round-num');
     const qNum = document.getElementById('hud-question-num');
-    if (rNum) rNum.innerText = `РАУНД ${this.session.currentRound} / ${this.session.totalRounds}`;
-    if (qNum) qNum.innerText = `ВОПРОС ${this.session.currentQuestionIdx + 1} / ${this.session.questions.length}`;
+    if (rNum) rNum.innerText = `${this.t('roundCounter')} ${this.session.currentRound} / ${this.session.totalRounds}`;
+    if (qNum) qNum.innerText = `${this.t('questionCounter')} ${this.session.currentQuestionIdx + 1} / ${this.session.questions.length}`;
   }
 
   loadQuestion(qIdx) {
@@ -6222,8 +6270,8 @@ class QuizBattleApp {
     this.session.activeBuzzerPlayerId = null;
     this.session.activeDoublePoints = false;
 
-    // Advance active turn in classic mode
-    if (this.session.mode === 'classic') {
+    // Buzzer assigns the turn on strike. Other two-team modes alternate fairly.
+    if (this.session.mode === 'classic' || (this.session.isTeamMode && this.session.mode !== 'buzzer')) {
       this.session.activePlayerIdx = qIdx % this.session.players.length;
     }
 
@@ -6233,12 +6281,13 @@ class QuizBattleApp {
     const q = this.session.questions[qIdx];
     const cardWrap = document.getElementById('arena-question-stage');
     const fbOverlay = document.getElementById('arena-feedback-overlay');
-    if (fbOverlay) fbOverlay.classList.remove('show');
+    if (fbOverlay){fbOverlay.classList.remove('show');fbOverlay.replaceChildren();}
+    document.getElementById('qbInputNote').textContent='';
 
     // 1. Render Meta & Prompt
     const basePts = (q.points || 10) * (this.session.mode === 'duel' ? 2 : 1);
     document.getElementById('q-category-badge').innerText = q.cat || QB_QUESTION_TYPES[q.type]?.name.ru || 'Вопрос';
-    document.getElementById('q-reward-badge').innerText = `⭐ ${basePts} БАЛЛОВ ${this.session.mode === 'duel' ? '(ДУЭЛЬ ×2)' : ''}`;
+    document.getElementById('q-reward-badge').innerText = `⭐ ${basePts} ${this.pointsUnit()} ${this.session.mode === 'duel' ? '(ДУЭЛЬ ×2)' : ''}`;
     document.getElementById('q-prompt-text').innerText = q.q;
 
     // 2. Media container (Image / Audio)
@@ -6272,7 +6321,7 @@ class QuizBattleApp {
 
     // 5. Start Resilient Timer
     const limit = this.session.timeLimit;
-    this.timer.start(limit);
+    this.timer.start(limit);this.timerControls();
   }
 
   renderLifelinesBar() {
@@ -6281,7 +6330,7 @@ class QuizBattleApp {
 
     const currPlayer = this.session.players[this.session.activePlayerIdx];
     bar.innerHTML = QB_LIFELINES.map(ll => {
-      const isAvailable = currPlayer.lifelines[ll.id] === true;
+      const isAvailable = currPlayer.lifelines[ll.id] === true && (this.session.mode!=='buzzer'||!!this.session.activeBuzzerPlayerId);
       return `
         <button class="lifeline-btn" ${!isAvailable ? 'disabled' : ''} onclick="app.useLifeline('${ll.id}')" title="${ll.desc}">
           <span>${ll.icon}</span> <span>${this.t(ll.labelKey)}</span>
@@ -6292,7 +6341,7 @@ class QuizBattleApp {
 
   useLifeline(llId) {
     const currPlayer = this.session.players[this.session.activePlayerIdx];
-    if (!currPlayer.lifelines[llId] || this.session.isAnswerLocked) return;
+    if (!currPlayer.lifelines[llId] || this.session.isAnswerLocked || (this.session.mode==='buzzer'&&!this.session.activeBuzzerPlayerId)) return;
 
     currPlayer.lifelines[llId] = false;
     audio.playLifeline();
@@ -6348,7 +6397,7 @@ class QuizBattleApp {
           const btn = document.createElement('button');
           btn.className = 'option-btn';
           btn.setAttribute('data-val', opt);
-          btn.innerHTML = `<span class="option-key-badge">${keys[idx] || (idx + 1)}</span> <span>${opt}</span>`;
+          btn.innerHTML = `<span class="option-key-badge">${keys[idx] || (idx + 1)}</span> <span>${qbSafe(opt)}</span>`;
           btn.onclick = () => {
             if (this.session.isAnswerLocked) return;
             const isCorrect = (opt === q.answer);
@@ -6370,7 +6419,7 @@ class QuizBattleApp {
         btnTrue.className = 'btn-primary';
         btnTrue.style.flex = '1';
         btnTrue.style.padding = '18px';
-        btnTrue.innerHTML = '✅ ВЕРНО / TRUE';
+        btnTrue.textContent='✓ '+this.local('Верно','Дұрыс','True');
         btnTrue.onclick = () => {
           if (this.session.isAnswerLocked) return;
           this.handleAnswerResolution(q.answer === true, basePoints, q.exp);
@@ -6380,7 +6429,7 @@ class QuizBattleApp {
         btnFalse.className = 'btn-secondary';
         btnFalse.style.flex = '1';
         btnFalse.style.padding = '18px';
-        btnFalse.innerHTML = '❌ НЕВЕРНО / FALSE';
+        btnFalse.textContent='× '+this.local('Неверно','Қате','False');
         btnFalse.onclick = () => {
           if (this.session.isAnswerLocked) return;
           this.handleAnswerResolution(q.answer === false, basePoints, q.exp);
@@ -6402,13 +6451,11 @@ class QuizBattleApp {
         q.options.forEach(opt => {
           const row = document.createElement('button');
           row.className = 'option-btn';
-          row.innerHTML = `<input type="checkbox" style="transform:scale(1.3);"> <span>${opt}</span>`;
+          row.setAttribute('aria-pressed','false');row.textContent=opt;
           row.onclick = () => {
             if (this.session.isAnswerLocked) return;
-            const chk = row.querySelector('input');
-            chk.checked = !chk.checked;
-            if (chk.checked) selected.add(opt); else selected.delete(opt);
-            row.classList.toggle('selected', chk.checked);
+            if(selected.has(opt))selected.delete(opt);else selected.add(opt);
+            row.setAttribute('aria-pressed',String(selected.has(opt)));row.classList.toggle('selected',selected.has(opt));
           };
           list.appendChild(row);
         });
@@ -6421,6 +6468,7 @@ class QuizBattleApp {
         subBtn.innerText = this.t('btnSubmitAnswer');
         subBtn.onclick = () => {
           if (this.session.isAnswerLocked) return;
+          if(!selected.size){document.getElementById('qbInputNote').textContent=this.local('Сначала выберите ответ.','Алдымен жауапты таңдаңыз.','Select an answer first.');return;}
           const expected = new Set(q.answer);
           const isCorrect = (selected.size === expected.size && [...selected].every(x => expected.has(x)));
           this.handleAnswerResolution(isCorrect, basePoints, q.exp);
@@ -6444,13 +6492,14 @@ class QuizBattleApp {
         const check = () => {
           if (this.session.isAnswerLocked) return;
           const userVal = inp.value.trim().toLowerCase();
+          if(!userVal){document.getElementById('qbInputNote').textContent=this.local('Сначала введите ответ.','Алдымен жауапты енгізіңіз.','Enter an answer first.');inp.focus();return;}
           const expected = String(q.answer).trim().toLowerCase();
           const isCorrect = (userVal === expected);
           this.handleAnswerResolution(isCorrect, basePoints, q.exp);
         };
         sub.onclick = check;
         inp.onkeydown = (e) => { if (e.key === 'Enter') check(); };
-        setTimeout(() => inp.focus(), 150);
+        inp.focus({preventScroll:true});
         break;
       }
 
@@ -6626,7 +6675,7 @@ class QuizBattleApp {
         ${this.session.players.map((p, idx) => `
           <button class="buzzer-strike-btn" id="b-btn-${p.id}" style="--b-color:${p.color}" onclick="app.strikeBuzzer('${p.id}')">
             <span>${p.avatar}</span>
-            <span>${p.name}</span>
+            <span data-noi18n>${qbSafe(p.name)}</span>
             <span style="font-size:10px; opacity:0.8;">[Клавиша ${idx + 1}]</span>
           </button>
         `).join('')}
@@ -6644,7 +6693,7 @@ class QuizBattleApp {
     if (!player) return;
 
     this.session.activePlayerIdx = this.session.players.indexOf(player);
-    audio.playBuzzerHit();
+    this.renderScoreboardStrip();this.renderLifelinesBar();audio.playBuzzerHit();
 
     document.querySelectorAll('.buzzer-strike-btn').forEach(b => {
       b.disabled = true;
@@ -6655,7 +6704,7 @@ class QuizBattleApp {
 
     const banner = document.getElementById('buzzer-status-banner');
     if (banner) {
-      banner.innerHTML = `🎯 <strong>${this.t('buzzerPressedBy')} <span style="color:${player.color};">${player.name}</span>!</strong>`;
+      banner.innerHTML = `🎯 <strong>${this.t('buzzerPressedBy')} <span style="color:${player.color};">${qbSafe(player.name)}</span>!</strong>`;
     }
 
     // Reveal options and give 10 seconds to answer
@@ -6663,7 +6712,7 @@ class QuizBattleApp {
     if (slot) {
       slot.style.display = 'block';
       const q = this.session.questions[this.session.currentQuestionIdx];
-      const basePts = (q.points || 10) * (this.session.activeDoublePoints ? 2 : 1);
+      const basePts = q.points || 10;
       this.renderQuestionOptions(slot, q, basePts);
     }
 
@@ -6672,7 +6721,7 @@ class QuizBattleApp {
 
   // --- ANSWER RESOLUTION & STREAKS ---
   handleAnswerResolution(isCorrect, basePoints, explanation) {
-    if (this.session.isAnswerLocked) return;
+    if (!this.session || this.session.isAnswerLocked) return;
     this.session.isAnswerLocked = true;
     this.timer.stop();
 
@@ -6692,7 +6741,7 @@ class QuizBattleApp {
       // Speed bonus: up to +5 points if answered quickly
       const speedBonus = this.timer.running ? Math.round(5 * (this.timer.durationMs / 20000)) : 0;
 
-      pointsAwarded = Math.round(basePoints * multiplier) + speedBonus;
+      pointsAwarded = Math.round(basePoints * (this.session.activeDoublePoints ? 2 : 1) * multiplier) + speedBonus;
       player.score += pointsAwarded;
       audio.playSuccess();
     } else {
@@ -6704,35 +6753,28 @@ class QuizBattleApp {
       audio.playPenalty();
     }
 
-    // Show Feedback Banner
-    const fbOverlay = document.getElementById('arena-feedback-overlay');
-    if (fbOverlay) {
-      fbOverlay.classList.add('show');
-      fbOverlay.innerHTML = `
-        <div style="font-size:22px; font-weight:800; margin-bottom:8px; color:${isCorrect ? '#10B981' : '#EF4444'};">
-          ${isCorrect ? '🎉 ' + this.t('feedbackCorrect') + ' (+' + pointsAwarded + ' очков)' : '❌ ' + this.t('feedbackWrong')}
-        </div>
-        <div style="font-size:14px; color:var(--text-muted); line-height:1.5; margin-bottom:16px;">
-          <strong>${this.t('explanationTitle')}</strong> ${explanation || ''}
-        </div>
-        <button class="btn-primary" style="font-size:15px; padding:12px 28px;" onclick="app.advanceToNextQuestion()">
-          ${this.t('btnNextQuestion')} ➔
-        </button>
-      `;
-    }
-
-    this.renderScoreboardStrip();
-    this.saveStorage();
+    this.renderScoreboardStrip();this.saveStorage();
+    this.renderAnswerFeedback(isCorrect?'correct':'wrong',pointsAwarded,explanation);
   }
 
-  advanceToNextQuestion() {
+  renderAnswerFeedback(outcome,points,explanation) {
+    const card=document.getElementById('arena-feedback-overlay');
+    const idx=this.session.currentQuestionIdx;
+    const title=outcome==='correct'?'✓ '+this.t('feedbackCorrect')+' (+'+points+' '+this.pointsUnit()+')':outcome==='wrong'?'× '+this.t('feedbackWrong'):this.local('Время вышло. Ответ не засчитан.','Уақыт аяқталды. Жауап есептелмеді.','Time is up. No answer was recorded.');
+    card.innerHTML=`<div data-message data-feedback="${outcome}" id="qbFeedbackTitle" data-noi18n></div><p><strong>${qbSafe(this.t('explanationTitle'))}</strong> <span></span></p><button type="button" class="btn-primary">${qbSafe(this.t('btnNextQuestion'))} ➔</button>`;
+    card.querySelector('[data-message]').textContent=title;card.querySelector('p span').textContent=explanation||'';
+    card.querySelector('button').onclick=()=>this.advanceToNextQuestion(idx);
+    document.getElementById('qbInputNote').textContent='';card.classList.add('show');this.timerControls();card.focus();
+  }
+
+  advanceToNextQuestion(expected) {
+    if(!this.session || !this.session.isAnswerLocked || (expected!==undefined && expected!==this.session.currentQuestionIdx))return;
     this.loadQuestion(this.session.currentQuestionIdx + 1);
   }
 
   skipCurrentQuestion() {
-    audio.playClick();
-    this.timer.stop();
-    this.advanceToNextQuestion();
+    if(!this.session)return;
+    audio.playClick();this.timer.stop();this.loadQuestion(this.session.currentQuestionIdx+1);
   }
 
   onTimerTick(seconds, fraction) {
@@ -6749,16 +6791,20 @@ class QuizBattleApp {
   }
 
   onTimerExpired() {
-    audio.playPenalty();
-    const q = this.session.questions[this.session.currentQuestionIdx];
-    this.handleAnswerResolution(false, 0, q.exp || "Время на ответ истекло!");
+    if(!this.session || this.session.isAnswerLocked)return;
+    this.session.isAnswerLocked=true;this.timer.stop();
+    const q=this.session.questions[this.session.currentQuestionIdx];
+    this.renderAnswerFeedback('unanswered',0,q?.exp);this.saveStorage();
   }
 
   // --- FINISH SCREEN & PODIUM ---
   finishBattle() {
     this.timer.stop();
-    const sorted = [...this.session.players].sort((a, b) => b.score - a.score);
-    const champ = sorted[0];
+    if(!this.session)return;
+    const sorted=[...this.session.players].sort((a,b)=>Number(qbAttempts(b)>0)-Number(qbAttempts(a)>0)||b.score-a.score);
+    const team=this.session.isTeamMode;
+    const winners=sorted.filter(p=>this.rank(sorted,p)===1);
+    const champ=winners.length===1?winners[0]:null;
 
     const durationSec = Math.round((Date.now() - this.session.startTime) / 1000);
     const durationStr = `${Math.floor(durationSec / 60)} мин. ${durationSec % 60} сек.`;
@@ -6767,8 +6813,8 @@ class QuizBattleApp {
     this.gameHistory.unshift({
       id: 'h_' + Date.now(),
       date: new Date().toLocaleDateString(),
-      winnerName: champ.name,
-      winnerScore: champ.score,
+      winnerName: champ?.name||null,winnerNames:winners.map(p=>p.name),
+      winnerScore:winners[0]?.score||0,isTeamMode:!!team,
       mode: this.session.mode,
       playersCount: this.session.players.length,
       duration: durationStr,
@@ -6778,81 +6824,46 @@ class QuizBattleApp {
     this.saveStorage();
 
     // Render Victory View
-    this.renderVictoryScreen(champ, sorted, durationStr);
+    this.renderVictoryScreen(sorted,team);
     this.switchView('view-results');
     audio.playVictory();
   }
 
-  renderVictoryScreen(champ, sorted, durationStr) {
-    const pContainer = document.getElementById('podium-stage-container');
-    const tableBody = document.getElementById('results-table-body');
-    if (!pContainer || !tableBody) return;
-
-    const p1 = sorted[0];
-    const p2 = sorted[1];
-    const p3 = sorted[2];
-
-    pContainer.innerHTML = `
-      ${p2 ? `
-        <div class="podium-column podium-silver">
-          <div class="podium-avatar-top">${p2.avatar}</div>
-          <div style="font-size:22px; font-weight:800;">2</div>
-          <div style="font-size:12px; font-weight:700;">${p2.name}</div>
-          <div style="font-size:11px; opacity:0.8;">${p2.score} очков</div>
-        </div>
-      ` : ''}
-      <div class="podium-column podium-gold">
-        <div class="podium-avatar-top">${p1.avatar} 👑</div>
-        <div style="font-size:26px; font-weight:800;">1</div>
-        <div style="font-size:14px; font-weight:800;">${p1.name}</div>
-        <div style="font-size:12px; font-weight:800;">${p1.score} очков</div>
-      </div>
-      ${p3 ? `
-        <div class="podium-column podium-bronze">
-          <div class="podium-avatar-top">${p3.avatar}</div>
-          <div style="font-size:18px; font-weight:800;">3</div>
-          <div style="font-size:12px; font-weight:700;">${p3.name}</div>
-          <div style="font-size:11px; opacity:0.8;">${p3.score} очков</div>
-        </div>
-      ` : ''}
-    `;
-
-    tableBody.innerHTML = sorted.map((p, idx) => {
-      const totalAnswers = p.correctCount + p.wrongCount;
-      const acc = totalAnswers > 0 ? Math.round((p.correctCount / totalAnswers) * 100) : 0;
-      return `
-        <tr style="border-bottom:1px solid var(--border-subtle);">
-          <td style="padding:12px; font-weight:800; color:var(--text-gold);">#${idx + 1}</td>
-          <td style="padding:12px; display:flex; align-items:center; gap:8px;">
-            <span>${p.avatar}</span> <strong>${p.name}</strong>
-          </td>
-          <td style="padding:12px; font-weight:800; color:var(--text-gold);">${p.score}</td>
-          <td style="padding:12px;">${p.correctCount} / ${totalAnswers} (${acc}%)</td>
-          <td style="padding:12px; color:#F97316;">🔥 x${p.maxStreak}</td>
-        </tr>
-      `;
-    }).join('');
+  renderVictoryScreen(sorted,team) {
+    if(!sorted?.length)return;
+    const podium=document.getElementById('podium-stage-container'),body=document.getElementById('results-table-body');
+    const labels=this.resultLabels(team),wrap=document.getElementById('qbResultsWrap');
+    wrap.setAttribute('aria-label',this.local('Результаты игры','Ойын нәтижелері','Game results'));
+    document.getElementById('qbResultsHint').textContent=this.local('Прокрутите таблицу вправо, чтобы увидеть все показатели.','Барлық көрсеткішті көру үшін кестені оңға жылжытыңыз.','Scroll the table to see all results.');
+    wrap.querySelector('table').setAttribute('role','table');wrap.querySelectorAll('thead,tbody').forEach(g=>g.setAttribute('role','rowgroup'));
+    wrap.querySelector('thead tr').setAttribute('role','row');
+    const heads=wrap.querySelectorAll('thead th');heads.forEach((h,i)=>{h.scope='col';h.setAttribute('role','columnheader');h.textContent=labels[i];});
+    const ranked=sorted.filter(qbAttempts),winners=ranked.filter(p=>this.rank(sorted,p)===1);
+    const note=document.getElementById('qbResultsNote');
+    note.textContent=!ranked.length?this.local('Нет ответов. Места не присуждались.','Жауап жоқ. Орындар берілген жоқ.','No answers. No places were awarded.'):
+      winners.length>1?this.local('Первое место разделили: ','Бірінші орынды бөлісті: ','Tied for first: ')+winners.map(p=>p.name).join(', '):'';
+    podium.hidden=!ranked.length;podium.replaceChildren();
+    // Only display distinct podium places; the full table includes every tied team.
+    if(ranked.length){const top=ranked.slice(0,3);for(const p of [top[1],top[0],top[2]].filter(Boolean)){
+      const rank=this.rank(sorted,p),col=document.createElement('div');col.className='podium-column podium-'+(['gold','silver','bronze'][rank-1]||'bronze');
+      col.innerHTML=`<div class="podium-avatar-top">${qbSafe(p.avatar)}</div><strong>#${rank}</strong><span>${qbSafe(p.name)}</span><small>${p.score} ${this.pointsUnit()}</small>`;podium.append(col);
+    }}
+    body.replaceChildren();
+    for(const p of sorted){const row=body.insertRow(),r=this.rank(sorted,p);row.setAttribute('role','row');
+      [r?'#'+r:'—',p.name,p.score,p.correctCount,p.wrongCount,this.accuracy(p),p.maxStreak].forEach((v,i)=>{
+        const cell=document.createElement(i===1?'th':'td');if(i===1)cell.scope='row';cell.setAttribute('role',i===1?'rowheader':'cell');cell.dataset.label=labels[i];cell.textContent=v;row.append(cell);
+      });
+    }
   }
 
-  // --- CSV EXPORT ---
   exportResultsCsv() {
-    if (this.gameHistory.length === 0) {
-      alert("Нет данных для экспорта!");
-      return;
-    }
-    const last = this.gameHistory[0];
-    let csv = "Место,Участник,Очки,Правильно,Всего,Макс_Серия\n";
-    last.players.forEach((p, idx) => {
-      const total = p.correctCount + p.wrongCount;
-      csv += `${idx + 1},"${p.name}",${p.score},${p.correctCount},${total},${p.maxStreak}\n`;
-    });
-
-    const blob = new Blob([ulExcelCsv(csv)], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = `quiz-battle-results-${Date.now()}.csv`;
-    link.click();
-    this.showToast("Результаты экспортированы в CSV!", "success");
+    const last=this.gameHistory[0];if(!last)return;
+    const ordered=last.players,headers=this.resultLabels(last.isTeamMode);
+    const rows=[[...headers,this.local('Всего ответов','Барлық жауап','Total answers')],...ordered.map(p=>[this.rank(ordered,p)??'',p.name,p.score,p.correctCount,p.wrongCount,this.accuracy(p),p.maxStreak,qbAttempts(p)])];
+    const csv=rows.map(row=>row.map(v=>{let t=String(v);if(/^[\s]*[=+@-]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"';}).join(',')).join('\n');
+    const file=new Blob([ulExcelCsv(csv)],{type:'text/csv;charset=utf-8;'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(file);a.download='quiz-battle-results-'+Date.now()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    this.showToast(this.t('exportSuccess'),'success');
   }
 
   printQuizSheet() {
@@ -7108,6 +7119,7 @@ class QuizBattleApp {
     });
 
     this.renderMenuDecks();
+    if(document.querySelector('#view-results.active')&&this.gameHistory[0])this.renderVictoryScreen(this.gameHistory[0].players,this.gameHistory[0].isTeamMode);
   }
 
   showToast(msg, type = 'info') {
