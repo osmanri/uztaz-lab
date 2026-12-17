@@ -1,0 +1,53 @@
+/* The site wordmark is shared in the normal document flow, never over a tool. */
+.ul-tool-brand-strip {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: 100%;
+  background: #fff;
+  border-block-end: 1px solid #dbe5f2;
+  color: #172d50;
+}
+.ul-tool-brand-strip > div {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: min(100%, 1240px);
+  padding-inline: clamp(12px, 3vw, 24px);
+  margin-inline: auto;
+}
+.ul-tool-brand-strip #ulBrand {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 5px 4px;
+  border-radius: 8px;
+  color: #172d50;
+  font: 600 12px/1.3 var(--ul-sans, system-ui, sans-serif);
+  text-decoration: none;
+}
+.ul-tool-brand-strip #ulBrand:focus-visible { outline: 3px solid #1d4ed8; outline-offset: -2px; }
+.ul-tool-brand-strip #ulBrand img { display: block; width: 155px; height: 38px; flex: none; object-fit: contain; }
+.ul-tool-brand-strip .ul-tool-brand-tagline { padding-inline-start: 12px; border-inline-start: 1px solid #dbe5f2; color: #4b6280; }
+@media (max-width: 540px) {
+  .ul-tool-brand-strip .ul-tool-brand-tagline { display: none; }
+  .ul-tool-brand-strip #ulBrand img { width: 139px; height: 34px; }
+}
+@media screen {
+  /* A centered fixed panel must not start above the viewport on short screens. */
+  #achievements-screen.active {
+    align-items: flex-start;
+    align-items: safe center;
+    overflow-y: auto;
+  }
+  footer.ul-tool-footer {
+    border-block-start: 2px solid #2563eb;
+    border-image: linear-gradient(44.2deg, #525252 0%, #2563eb 62%, #404040 100%) 1;
+  }
+}
+body [data-ul-replaced-brand][hidden] { display: none !important; }
+html:fullscreen .ul-tool-brand-strip,
+body.zen-reading-mode .ul-tool-brand-strip { display: none !important; }
+@media print { .ul-tool-brand-strip { display: none !important; } }
