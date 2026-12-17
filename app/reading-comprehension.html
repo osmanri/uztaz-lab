@@ -3,7 +3,7 @@
 <head>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Читай и понимай — Тренажёр смыслового чтения 1–4 классов | Ұстаз Лаб</title>
   <meta name="description" content="Интерактивный тренажёр осознанного чтения и понимания текста для начальной школы (1–4 классы). Тесты, маркер для текста, последовательность событий, верно/неверно на русском и казахском языках.">
   <link rel="canonical" href="https://uztaz-lab.vercel.app/app/reading-comprehension.html">
@@ -17,11 +17,7 @@
   <meta property="og:url" content="https://uztaz-lab.vercel.app/app/reading-comprehension.html">
 
   <link rel="icon" type="image/svg+xml" href="images/fav-reading-comprehension.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&display=swap" rel="stylesheet">
-
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
   <style>
     /* ==========================================================================
        ҰСТАЗ ЛАБ DESIGN SYSTEM: LIGHT THEME READING COMPREHENSION
@@ -932,6 +928,45 @@
 </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<style>
+    .reading-grid > *, .header-container > *, .header-controls, .filter-selectors, .filter-group { min-width:0 }
+    .question-actions,.paragraph-actions { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; }
+    .question-actions { margin-top:.4rem; }
+    .paragraph-actions { margin: .15rem 0 1.2rem; }
+    #btnNextStory[hidden], .questions-card [hidden], .paragraph-actions[hidden], [hidden].hint-tip { display:none!important; }
+    .paragraph-actions button,.question-actions button,.option-label,.sequence-order-select,.text-toolbar button,
+    .filter-card button,.filter-select,.header-controls button { min-height:44px; }
+    .paragraph-actions button,.question-actions button { white-space:normal; line-height:1.35; text-align:start; }
+    .reading-grid :focus-visible, #storyBody p:focus { outline:3px solid #312e81; outline-offset:2px; }
+    .story-body p { scroll-margin:6rem 0 1rem; }
+    .story-body p.is-current { background:#f4efff; box-shadow:inset 3px 0 #5b21b6; border-radius:.3rem; padding:.35rem .6rem; }
+    .story-body .paragraph-num { font:700 .78rem/1.4 var(--font-heading); color:#51416a; margin-right:.45rem; }
+    .question-item,.question-prompt,.result-summary-card { scroll-margin-top:6.5rem; }
+    .question-item input,.question-item select { scroll-margin-block:7rem; }
+    .tf-hit { display:grid; place-items:center; min-height:44px; min-width:44px; cursor:pointer; }
+    .tf-hit input { margin:0; }
+    .tf-table td:nth-child(n+2){padding:0;}
+    .tf-table td, .tf-table th, .result-breakdown-list, .option-label span, .story-body { overflow-wrap:anywhere; }
+    .reading-grid .questions-card-header { flex-wrap:wrap; }
+    .reading-grid .hint-tip { display:block; color:#144660; background:#edf7ff; }
+    .question-meta-row,.brand-section,.text-toolbar,.filter-selectors,.action-tools-group {flex-wrap:wrap}
+    .lang-btn:disabled {opacity:.55;cursor:wait;}
+    #hintPolicy {font-size:.9rem;line-height:1.45;color:#3d4e65;}
+    .incomplete-note {margin:.2rem 0 .4rem;color:#78350f;font-size:.9rem;}
+    #finishStatus:not(:empty){ padding:.65rem; border-left:3px solid #61428a; color:#442665; }
+    @media screen and (max-width:1024px){
+      .app-header,.text-card {position:static!important; max-height:none; overflow:visible;}
+      .story-body p,.question-item,.question-prompt,.result-summary-card,.question-item input,.question-item select {scroll-margin-block:1rem; }
+    }
+    @media screen and (max-width:600px){
+      .header-container {flex-wrap:wrap;}.header-controls {flex-wrap:wrap;}.app-main {padding-inline:.65rem;}
+      .reading-grid {grid-template-columns:minmax(0,1fr);}
+      .text-card,.questions-card,.question-item,.result-summary-card {padding:.8rem;}
+      .tf-table th:nth-child(n+2){width:50px;}.tf-table th,.tf-table td{padding:.35rem;}
+      .filter-card {padding:.8rem;}.filter-group,.text-card,.questions-card,.filter-selectors {max-width:100%;}
+      .option-label,.sequence-item {width:100%;} .filter-selectors {display:grid; grid-template-columns:minmax(0,1fr); width:100%}
+    }
+  </style>
 </head>
 <body>
 
@@ -950,8 +985,8 @@
 
       <div class="header-controls">
         <div class="lang-switcher" data-site-languages>
-          <button class="lang-btn active" data-lang="ru">RU</button>
-          <button class="lang-btn" data-lang="kz">KZ</button>
+          <button class="lang-btn active" data-lang="ru" disabled>RU</button>
+          <button class="lang-btn" data-lang="kz" disabled>KZ</button>
         </div>
         <button class="icon-header-btn" id="btnSpeakText" title="Озвучить текст" aria-label="Озвучить текст">
           <i class="fas fa-volume-up" id="speakIcon"></i>
@@ -1034,7 +1069,7 @@
           </div>
         </div>
 
-        <h2 class="story-title" id="storyTitle">Загрузка текста...</h2>
+        <h2 class="story-title" id="storyTitle" tabindex="-1">Загрузка текста...</h2>
         <div class="story-body" id="storyBody"></div>
       </section>
 
@@ -1042,24 +1077,24 @@
       <section class="questions-card">
         <div class="questions-card-header">
           <h2><i class="fas fa-tasks" style="color: var(--brand-purple);"></i> <span data-i18n="title_questions">Вопросы к тексту</span></h2>
-          <span class="progress-pill" id="questionsProgressPill">0 / 0 выполнено</span>
+          <span class="progress-pill" id="questionsProgressPill" aria-live="polite">0 / 0 выполнено</span>
         </div>
 
+        <p id="hintPolicy"></p>
         <!-- СПИСОК ВОПРОСОВ -->
         <div id="questionsContainer" style="display: flex; flex-direction: column; gap: 1rem;"></div>
 
+        <p id="finishStatus" role="status"></p>
         <!-- КНОПКА ПРОВЕРКИ -->
         <div style="display: flex; gap: 0.75rem; margin-top: 0.5rem;" class="no-print">
           <button class="btn-action-main" id="btnCheckAnswers" style="flex: 1;">
             <i class="fas fa-check-circle"></i> <span data-i18n="btn_check">Проверить ответы</span>
           </button>
-          <button class="btn-secondary" id="btnShowHints" style="display: none;">
-            <i class="fas fa-lightbulb"></i> <span data-i18n="btn_hints">Пояснения</span>
-          </button>
+
         </div>
 
         <!-- КАРТОЧКА РЕЗУЛЬТАТОВ -->
-        <div class="result-summary-card" id="resultSummaryCard">
+        <div class="result-summary-card" id="resultSummaryCard" tabindex="-1" role="region" aria-labelledby="scoreFeedback">
           <div class="stars-row" id="starsRow">
             <i class="fas fa-star"></i>
             <i class="fas fa-star"></i>
@@ -1067,8 +1102,10 @@
           </div>
           <div class="score-percentage" id="scorePercentage">100%</div>
           <div class="score-feedback-text" id="scoreFeedback">Отличный результат! Текст понят полностью!</div>
+          <p id="independenceSummary"></p>
           <div class="result-breakdown-list" id="resultBreakdownList"></div>
-          <div style="margin-top: 0.5rem;" class="no-print">
+          <div style="margin-top:.5rem;display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;" class="no-print">
+            <button type="button" class="btn-secondary" id="restartStory" data-i18n="btn_reset_answers">Сбросить ответы</button>
             <button class="btn-action-main" id="btnNextStory">
               <span data-i18n="btn_next_story">Следующий текст</span> <i class="fas fa-arrow-right"></i>
             </button>
@@ -1254,7 +1291,7 @@
             options: ['Қайыңның басында', 'Ескі еменнің астында', 'Өзен жағасында', 'Таудың үстінде'],
             correct: 1,
             hint: 'Кірпі жапырақты қай ағаштың астына тасығанына назар аударыңыз.',
-            explanation: 'Екінші сөйлемде: «ескі еменнің астындағы ініне тасыды» деп жазылған.'
+            explanation: 'Екінші абзацта: «ескі еменнің астындағы ініне тасыды» деп жазылған.'
           },
           {
             id: 'q3',
@@ -1382,7 +1419,7 @@
               'Күні бойы ұйықтайды'
             ],
             correct: [0, 1, 2],
-            hint: 'Үшінші сөйлемдегі аралардың еңбегін еске түсіріңіз.',
+            hint: 'Үшінші абзацтағы аралардың еңбегін еске түсіріңіз.',
             explanation: 'Аралар шырын құяды, қанатымен желпиді және ұяшықты балауызбен жабады.'
           },
           {
@@ -1757,7 +1794,7 @@
         footer_copy: '© Ұстаз Лаб — Образовательное веб-приложение «Читай и понимай»',
         footer_catalog: 'Каталог приложений',
         footer_home: 'Главная',
-        feedback_perfect: 'Превосходно! Все ответы верны. Текст освоен безупречно!',
+        feedback_perfect: 'Все ответы верны!',
         feedback_good: 'Хороший результат! Но в некоторых вопросах есть неточности.',
         feedback_try_again: 'Стоит перечитать текст внимательнее и попробовать снова.',
         q_answered: 'выполнено'
@@ -1814,6 +1851,73 @@
       let currentFontSize = 1.12; // rem
       let userAnswers = {}; // { qId: ... }
       let isChecked = false;
+      const $ = id => document.getElementById(id);
+      const tr = (ru, kk) => currentLang==='kz' ? kk : ru;
+      const memory = {};
+      const prefix = 'ul-reading-route-v1:';
+      function read(key) {
+        if (Object.hasOwn(memory,key)) return memory[key];
+        try { return JSON.parse(sessionStorage.getItem(prefix+key)) || {}; } catch {return {};}
+      }
+      function write(key, val) {
+        memory[key]=val;
+        try { sessionStorage.setItem(prefix+key,JSON.stringify(val)); } catch {}
+      }
+      const pageDraft = () => 'filter-'+currentLang;
+      const storyDraft = () => 'story-'+currentStory.id;
+      let hints={}, place={}, activeField={};
+      function save(){
+        write(pageDraft(), {grade:currentGrade,topic:currentTopic,story:currentStory?.id});
+        if (currentStory) write(storyDraft(),{answers:userAnswers,hints,place,activeField,done:isChecked});
+      }
+      const indices={
+        ru_1_hedgehog:[1,2,1,2], kz_1_hedgehog:[1,2,1,2],
+        ru_2_honeybees:[1,3,1,1], kz_2_honeybees:[1,3,1,1],
+        ru_3_snow_leopard:[1,4,2,5], kz_3_snow_leopard:[1,3,2,4],
+        ru_4_paper:[3,2,3,2], kz_4_paper:[3,1,3,2]
+      };
+      const questionNo = id => currentStory.questions.findIndex(q=>q.id===id)+1;
+      function focusAt(el) {
+        if(!el) return;
+        el.focus({preventScroll:true});
+        el.scrollIntoView({block:el.offsetHeight > innerHeight*.6?'start':'center',behavior:'instant'});
+      }
+      function clearTrip(){
+        $('paragraphActions')?.remove();
+        $('storyBody').querySelector('.is-current')?.classList.remove('is-current');
+      }
+      function returnToQuestion(id, move=true){
+        clearTrip();
+        const wrap=$('qwrap_'+id);
+        if(!wrap)return;
+        const el=wrap.querySelectorAll('input,select')[activeField[id]] || wrap.querySelector('.question-prompt');
+        place={side:'question',id}; save();
+        if(move)focusAt(!el.disabled ? el : wrap.querySelector('.question-prompt'));
+      }
+      function openParagraph(id,number,move=true){
+        clearTrip();
+        const para=$('reading_p'+number);
+        if(!para) return;
+        place={side:'paragraph',id,number};save();
+        para.classList.add('is-current');
+        const bar=document.createElement('div');bar.className='paragraph-actions no-print';bar.id='paragraphActions';
+        const action=(key,label,fn)=>{
+          const btn=document.createElement('button');btn.type='button';btn.id=key;btn.className='btn-secondary';btn.textContent=label;
+          btn.addEventListener('click',fn);bar.append(btn);
+        };
+        action('backToQuestion',tr('К вопросу '+questionNo(id),questionNo(id)+'-сұраққа оралу'),()=>returnToQuestion(id));
+        if(number>1) action('prevParagraph',tr('Предыдущий абзац','Алдыңғы абзац'),()=>openParagraph(id,number-1));
+        if(number<currentStory.body.length)action('nextParagraph',tr('Следующий абзац','Келесі абзац'),()=>openParagraph(id,number+1));
+        para.after(bar);if(move)focusAt(para);
+      }
+      function complete(q){
+        const a=userAnswers[q.id];
+        if(q.type==='single')return Number.isInteger(a)&&a>=0&&a<q.options.length;
+        if(q.type==='multiple')return Array.isArray(a)&&a.length>0;
+        if(q.type==='true_false')return q.statements.every((_,i)=>typeof a?.[i]==='boolean');
+        return q.items.every(item=>!!a?.[item.id]);
+      }
+
 
       // Получение всех историй (встроенные + пользовательские из localStorage)
       function getAllStories() {
@@ -1836,7 +1940,7 @@
       }
 
       // Инициализация выпадающего списка историй
-      function populateStorySelect() {
+      function populateStorySelect(restore=false) {
         const select = document.getElementById('selectStory');
         select.innerHTML = '';
         const list = getFilteredStories();
@@ -1857,38 +1961,50 @@
           select.appendChild(opt);
         });
 
-        // Выбираем первый или текущий
-        if (!currentStory || !list.some(s => s.id === currentStory.id)) {
-          currentStory = list[0];
-        } else {
-          select.value = currentStory.id;
-        }
-
-        renderStory(currentStory);
+        const selected = read(pageDraft()).story;
+        currentStory=list.find(s=>s.id===selected) || list[0];
+        select.value=currentStory.id;
+        renderStory(currentStory,restore);
       }
 
-      // Отрисовка текста рассказа
-      function renderStory(story) {
+      function renderStory(story,restore=false) {
         const titleEl = document.getElementById('storyTitle');
         const bodyEl = document.getElementById('storyBody');
         const badgeText = document.getElementById('storyBadgeText');
-        userAnswers = {};
-        isChecked = false;
+        currentStory=story;
+        const state=story ? read(storyDraft()) : {};
+        userAnswers=state.answers || {}; hints=state.hints || {}; activeField=state.activeField || {};
+        place=state.place || {}; isChecked=!!state.done;
+        $('finishStatus').textContent='';
+        $('btnCheckAnswers').disabled=!story || isChecked;
+        $('btnResetCurrent').disabled=!story;
         document.getElementById('resultSummaryCard').style.display = 'none';
 
         if (!story) {
           titleEl.textContent = currentLang === 'kz' ? 'Мәтін таңдалмады' : 'Текст не выбран';
           bodyEl.innerHTML = '<p style="color:var(--text-muted);">' + (currentLang === 'kz' ? 'Басқа сыныпты немесе тақырыпты таңдаңыз.' : 'Выберите другой класс или тему фильтра.') + '</p>';
-          renderQuestions([]);
+          badgeText.textContent='';$('questionsProgressPill').textContent='0 / 0';renderQuestions([]);save();
           return;
         }
 
         titleEl.textContent = story.title;
-        bodyEl.innerHTML = story.body.map(p => '<p>' + p + '</p>').join('');
+        bodyEl.replaceChildren(...story.body.map((raw,i)=>{
+          const p=document.createElement('p');p.tabIndex=-1;p.id='reading_p'+(i+1);
+          const num=document.createElement('span');num.className='paragraph-num';num.textContent='§ '+(i+1);
+          p.append(num,document.createTextNode(raw));return p;
+        }));
         badgeText.textContent = story.grade + ' ' + (currentLang === 'kz' ? 'сынып' : 'класс') + ' • ' + (Array.from(document.getElementById('selectTopic').options).find(o => o.value === story.topic)?.textContent || story.topic);
 
         renderQuestions(story.questions);
         updateProgress();
+        if(isChecked)showResult(false);
+        if(restore){
+          const pos={...place};
+          if(pos.side==='paragraph' && questionNo(pos.id)) openParagraph(pos.id,pos.number);
+          else if(pos.side==='question' && questionNo(pos.id))returnToQuestion(pos.id);
+          else if(isChecked && pos.side==='result')focusAt($('resultSummaryCard'));
+        }
+        save();
       }
 
       // Отрисовка вопросов
@@ -1927,7 +2043,8 @@
           qWrap.appendChild(metaRow);
 
           const promptEl = document.createElement('div');
-          promptEl.className = 'question-prompt';
+          promptEl.className = 'question-prompt'; promptEl.tabIndex=-1;promptEl.id='prompt_'+q.id;
+          qWrap.setAttribute('role','group');qWrap.setAttribute('aria-labelledby',promptEl.id);
           promptEl.textContent = q.prompt;
           qWrap.appendChild(promptEl);
 
@@ -1941,7 +2058,7 @@
               const input = document.createElement('input');
               input.type = 'radio';
               input.name = 'opt_' + q.id;
-              input.value = optIdx;
+              input.value=optIdx;input.checked=userAnswers[q.id]===optIdx;label.classList.toggle('is-selected',input.checked);
               input.addEventListener('change', () => {
                 userAnswers[q.id] = optIdx;
                 list.querySelectorAll('.option-label').forEach(l => l.classList.remove('is-selected'));
@@ -1963,7 +2080,7 @@
               label.className = 'option-label';
               const input = document.createElement('input');
               input.type = 'checkbox';
-              input.value = optIdx;
+              input.value=optIdx;input.checked=Array.isArray(userAnswers[q.id]) && userAnswers[q.id].includes(optIdx);label.classList.toggle('is-selected',input.checked);
               input.addEventListener('change', () => {
                 if (!Array.isArray(userAnswers[q.id])) userAnswers[q.id] = [];
                 if (input.checked) {
@@ -1990,7 +2107,7 @@
             if (!userAnswers[q.id]) userAnswers[q.id] = {};
 
             q.statements.forEach((st, sIdx) => {
-              const tr = document.createElement('tr');
+              const row = document.createElement('tr');
               const tdText = document.createElement('td');
               tdText.textContent = st.text;
               const tdTrue = document.createElement('td');
@@ -2002,7 +2119,10 @@
                 userAnswers[q.id][sIdx] = true;
                 updateProgress();
               });
-              tdTrue.appendChild(rTrue);
+              rTrue.checked=userAnswers[q.id][sIdx]===true;
+              rTrue.setAttribute('aria-label',st.text+' — '+tr('Верно','Ақиқат'));
+              const hitTrue=document.createElement('label');hitTrue.className='tf-hit';
+              hitTrue.append(rTrue);tdTrue.append(hitTrue);
 
               const tdFalse = document.createElement('td');
               const rFalse = document.createElement('input');
@@ -2013,12 +2133,15 @@
                 userAnswers[q.id][sIdx] = false;
                 updateProgress();
               });
-              tdFalse.appendChild(rFalse);
+              rFalse.checked=userAnswers[q.id][sIdx]===false;
+              rFalse.setAttribute('aria-label',st.text+' — '+tr('Неверно','Жалған'));
+              const hitFalse=document.createElement('label');hitFalse.className='tf-hit';
+              hitFalse.append(rFalse);tdFalse.append(hitFalse);
 
-              tr.appendChild(tdText);
-              tr.appendChild(tdTrue);
-              tr.appendChild(tdFalse);
-              tbody.appendChild(tr);
+              row.appendChild(tdText);
+              row.appendChild(tdTrue);
+              row.appendChild(tdFalse);
+              tbody.appendChild(row);
             });
             table.appendChild(tbody);
             qWrap.appendChild(table);
@@ -2034,6 +2157,7 @@
               select.className = 'sequence-order-select';
               select.setAttribute('aria-label', (window.UL_I18N && UL_I18N.lang === 'kk' ? 'Реттік нөмір: ' : 'Порядковый номер: ') + (item.text || ''));
               select.innerHTML = '<option value="">?</option>' + q.items.map((_, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '</option>').join('');
+              select.value=userAnswers[q.id][item.id]||'';
               select.addEventListener('change', () => {
                 userAnswers[q.id][item.id] = select.value;
                 updateProgress();
@@ -2048,6 +2172,29 @@
             qWrap.appendChild(list);
           }
 
+          const fields=Array.from(qWrap.querySelectorAll('input,select'));
+          fields.forEach((el,i)=>el.addEventListener('focus',()=>{
+            clearTrip(); activeField[q.id]=i;place={side:'question',id:q.id};save();
+          }));
+          qWrap.addEventListener('change',()=>{ $('finishStatus').textContent='';qWrap.querySelector('.incomplete-note')?.remove();save(); });
+          const actions=document.createElement('div');actions.className='question-actions no-print';
+          const go=document.createElement('button');go.type='button';go.className='btn-secondary to-paragraph';
+          const para=indices[currentStory.id]?.[idx] || 1;go.setAttribute('aria-controls','reading_p'+para);
+          go.textContent=tr('Перечитать абзац '+para,para+'-абзацты қайта оқу');
+          go.onclick=()=>openParagraph(q.id,para);
+          actions.append(go);qWrap.append(actions);
+          if(q.hint){
+            const tip=document.createElement('button');tip.type='button';tip.className='btn-secondary use-hint';
+            const box=document.createElement('p');box.id='tip_'+q.id;box.className='question-hint-box hint-tip';box.textContent=q.hint;
+            const sync=()=>{const used=Object.hasOwn(hints,q.id);box.hidden=!used;
+              tip.setAttribute('aria-expanded',String(used));tip.disabled=used||isChecked;
+              tip.textContent=used?tr('Подсказка открыта','Көмек ашылды'):tr('Показать подсказку','Көмекті көрсету');};
+            tip.setAttribute('aria-controls',box.id);
+            tip.onclick=()=>{if(Object.hasOwn(hints,q.id)||isChecked)return;
+              hints[q.id]=complete(q)&&ReadingComprehensionEngine.evaluateQuestion(q,userAnswers[q.id]).isCorrect;
+              place={side:'question',id:q.id};sync();save();box.tabIndex=-1;focusAt(box);};
+            sync();actions.append(tip);qWrap.append(box);
+          }
           // Пояснение / подсказка
           const hintBox = document.createElement('div');
           hintBox.className = 'question-hint-box hint-explanation';
@@ -2063,24 +2210,25 @@
       function updateProgress() {
         if (!currentStory || !currentStory.questions) return;
         const total = currentStory.questions.length;
-        let answered = 0;
-        currentStory.questions.forEach(q => {
-          const ans = userAnswers[q.id];
-          if (ans !== undefined) {
-            if (q.type === 'multiple' && Array.isArray(ans) && ans.length > 0) answered++;
-            else if (q.type === 'true_false' && Object.keys(ans).length === q.statements.length) answered++;
-            else if (q.type === 'sequence' && Object.keys(ans).length === q.items.length && Object.values(ans).every(v => v !== '')) answered++;
-            else if (q.type === 'single') answered++;
-          }
-        });
-
+        const answered=currentStory.questions.filter(complete).length;
         const pill = document.getElementById('questionsProgressPill');
         pill.textContent = answered + ' / ' + total + ' ' + (I18N[currentLang].q_answered || 'выполнено');
       }
 
       // Проверка всех ответов
       function handleCheck() {
-        if (!currentStory || !currentStory.questions) return;
+        if(!currentStory||isChecked)return;
+        const missing=currentStory.questions.find(q=>!complete(q));
+        if(missing){
+          const n=questionNo(missing.id);
+          $('finishStatus').textContent=tr('Сначала завершите вопрос '+n+'.', 'Алдымен '+n+'-сұрақты аяқтаңыз.');
+          $('questionsContainer').querySelectorAll('.incomplete-note').forEach(el=>el.remove());
+          const notice=document.createElement('p');notice.className='incomplete-note';notice.textContent=$('finishStatus').textContent;
+          $('prompt_'+missing.id).after(notice);returnToQuestion(missing.id);return;
+        }
+        isChecked=true;place={side:'result'};clearTrip();save();showResult(true);
+      }
+      function showResult(move){
         const result = ReadingComprehensionEngine.evaluateQuiz(currentStory.questions, userAnswers);
 
         currentStory.questions.forEach(q => {
@@ -2116,13 +2264,21 @@
         else feedbackEl.textContent = I18N[currentLang].feedback_try_again;
 
         const breakdownList = document.getElementById('resultBreakdownList');
-        breakdownList.innerHTML = result.details.map(d => {
-          const icon = d.isCorrect ? '<i class="fas fa-check" style="color:var(--color-success)"></i>' : '<i class="fas fa-times" style="color:var(--color-error)"></i>';
-          return '<div>' + icon + ' <strong>' + (currentLang === 'kz' ? 'Сұрақ ' : 'Вопрос ') + d.num + ':</strong> ' + (d.isCorrect ? (currentLang === 'kz' ? 'Дұрыс' : 'Верно') : (currentLang === 'kz' ? 'Қате' : 'Ошибка')) + ' — ' + d.explanation + '</div>';
-        }).join('');
-
-        card.scrollIntoView({ behavior: 'smooth' });
-        isChecked = true;
+        let independent=0, assisted=0;
+        breakdownList.replaceChildren(...result.details.map(d => {
+          const used=Object.hasOwn(hints,d.questionId);
+          const before=used && hints[d.questionId];
+          if(d.isCorrect){ if(!used || before) independent++; else assisted++; }
+          const mode=used?(before?tr('верно до подсказки','көмекке дейін дұрыс'):tr('с подсказкой','көмекпен')):tr('без подсказки','көмексіз');
+          const row=document.createElement('div'),strong=document.createElement('strong');
+          strong.textContent=tr('Вопрос '+d.num,d.num+'-сұрақ')+': ';
+          row.append(strong,document.createTextNode((d.isCorrect?tr('Верно','Дұрыс'):tr('Неверно','Қате'))+' ('+mode+'). '+(d.explanation||'')));return row;
+        }));
+        $('independenceSummary').textContent=tr('Верно без помощи: '+independent+'. Верно после подсказки: '+assisted+'.','Көмексіз дұрыс: '+independent+'. Көмектен кейін дұрыс: '+assisted+'.');
+        $('questionsContainer').querySelectorAll('input,select,.use-hint').forEach(el=>el.disabled=true);
+        $('btnCheckAnswers').disabled=true;
+        $('btnNextStory').hidden=getFilteredStories().length<2;
+        if(move)focusAt(card);
       }
 
       // Текстовый маркер (выделение мышью)
@@ -2214,7 +2370,7 @@
       }
 
       // Переключение языков
-      function applyLanguage(lang) {
+      function applyLanguage(lang, restore=false) {
         currentLang = lang;
         document.querySelectorAll('.lang-btn').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.lang === lang);
@@ -2228,7 +2384,14 @@
           }
         });
 
-        populateStorySelect();
+        $('hintPolicy').textContent=tr('К тексту можно возвращаться свободно. Если откроешь подсказку, мы отметим, был ли твой ответ верным до неё.','Мәтінді еркін қайта оқи аласың. Көмекті ашсаң, оған дейін дұрыс жауап берген-бермегенің белгіленеді.');
+        for(const [id,ru,kk] of [
+          ['btnSpeakText','Озвучить текст','Мәтінді дыбыстау'],['btnPrintSheet','Печать','Басып шығару'],['btnFullscreen','На весь экран','Толық экран'],
+          ['btnFontSmaller','Уменьшить шрифт','Қаріпті кішірейту'],['btnFontLarger','Увеличить шрифт','Қаріпті үлкейту'],['btnHlYellow','Жёлтый маркер','Сары маркер'],
+          ['btnHlGreen','Зелёный маркер','Жасыл маркер'],['btnClearHl','Очистить выделения','Белгілерді өшіру']]){
+          $(id).title=tr(ru,kk);$(id).setAttribute('aria-label',tr(ru,kk));
+        }
+        populateStorySelect(restore);
       }
 
       // Конструктор добавления текста учителем
@@ -2255,7 +2418,7 @@
             return;
           }
 
-          const paragraphs = bodyRaw.split(new RegExp('\n\s*\n')).map(p => p.trim()).filter(Boolean);
+          const paragraphs = bodyRaw.split(/\r?\n\s*\r?\n/).map(p => p.trim()).filter(Boolean);
 
           const questions = [];
           document.querySelectorAll('#customQuestionsWrap > div').forEach((wrap, qIdx) => {
@@ -2272,7 +2435,7 @@
                   prompt: prompt,
                   options: options,
                   correct: Math.max(0, Math.min(options.length - 1, correctNum - 1)),
-                  explanation: 'Правильный ответ: ' + options[Math.max(0, Math.min(options.length - 1, correctNum - 1))]
+                  explanation: (lang==='kz'?'Дұрыс жауап: ':'Правильный ответ: ') + options[Math.max(0, Math.min(options.length - 1, correctNum - 1))]
                 });
               }
             }
@@ -2305,6 +2468,7 @@
           currentGrade = grade;
           currentTopic = 'all';
           document.getElementById('selectTopic').value = currentTopic;
+          write('filter-'+lang,{grade,topic:'all',story:newStory.id});
           if (lang !== currentLang) UL_I18N.set(lang === 'kz' ? 'kk' : 'ru');
           else applyLanguage(lang);
         });
@@ -2333,9 +2497,11 @@
         });
 
         document.getElementById('btnResetCurrent').addEventListener('click', () => {
-          renderStory(currentStory);
+          if(!currentStory || !confirm(tr('Стереть ответы и подсказки только для этого текста?','Осы мәтіннің жауаптары мен көмек белгілері өшірілсін бе?')))return;
+          write(storyDraft(),{});renderStory(currentStory);focusAt($('storyTitle'));
         });
 
+        $('restartStory').addEventListener('click',()=>$('btnResetCurrent').click());
         document.getElementById('btnCheckAnswers').addEventListener('click', handleCheck);
 
         document.getElementById('btnNextStory').addEventListener('click', () => {
@@ -2369,11 +2535,15 @@
       document.addEventListener('DOMContentLoaded', () => {
         initEvents();
         const filter = UL_I18N.draft('reading', () => ({grade:currentGrade, topic:currentTopic}));
-        if (filter) {
-          document.getElementById('selectGrade').value = currentGrade = filter.grade;
-          document.getElementById('selectTopic').value = currentTopic = filter.topic;
+        currentLang=UL_I18N.lang==='kk'?'kz':'ru';
+        const own=read(pageDraft());
+        const last=filter||own;
+        if(last.grade && last.topic){
+          $('selectGrade').value=currentGrade=last.grade;
+          $('selectTopic').value=currentTopic=last.topic;
         }
-        applyLanguage(UL_I18N.lang === 'kk' ? 'kz' : 'ru');
+        applyLanguage(currentLang,true);
+        document.querySelectorAll('.lang-btn').forEach(btn => {btn.disabled=false;});
       });
 
     })();
