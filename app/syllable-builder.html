@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Собери слово по слогам — Тренажёр чтения для начальной школы | Ұстаз Лаб</title>
-  <meta name="description" content="Интерактивный игровой тренажёр чтения по слогам для 1–2 классов: сборка слов из слоговых карточек, деление на слоги, поиск пропущенных слогов, озвучивание и словари на русском и казахском языках.">
+  <meta name="description" content="70 слов для чтения по слогам: 32 русских, 29 казахских и 9 английских. Четыре упражнения с нажатием или клавиатурой; можно добавить свои слова.">
   <link rel="canonical" href="https://uztaz-lab.vercel.app/app/syllable-builder.html">
 
   <!-- Open Graph -->
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
   <meta property="og:title" content="Собери слово по слогам — Тренажёр чтения для начальной школы">
-  <meta property="og:description" content="Увлекательное составление слов по слогам с озвучкой, примерами деления на слоги и крупными интерактивными плитками.">
+  <meta property="og:description" content="70 слов для чтения по слогам: 32 русских, 29 казахских и 9 английских. Четыре упражнения с нажатием или клавиатурой; можно добавить свои слова.">
   <meta property="og:url" content="https://uztaz-lab.vercel.app/app/syllable-builder.html">
 
   <link rel="icon" type="image/svg+xml" href="images/fav-syllable-builder.svg">
@@ -1576,6 +1576,12 @@
       function applyLanguage(lang) {
         if(!Object.hasOwn(I18N,lang))return;
         currentLang = lang;document.documentElement.lang=locale();
+        const pageCopy = ({"ru": {"title": "Собери слово по слогам — Тренажёр чтения для начальной школы | Ұстаз Лаб", "desc": "70 слов для чтения по слогам: 32 русских, 29 казахских и 9 английских. Четыре упражнения с нажатием или клавиатурой; можно добавить свои слова.", "locale": "ru_RU"}, "kz": {"title": "Буындардан сөз құра — Бастауыш сыныпқа арналған оқу тренажері | Ұстаз Лаб", "desc": "Буынға бөліп оқуға арналған 70 сөз: 32 орысша, 29 қазақша және 9 ағылшынша. Төрт жаттығуды басып немесе пернетақтамен орындауға және өз сөздеріңізді қосуға болады.", "locale": "kk_KZ"}, "en": {"title": "Build a word from syllables — Early reading practice | Ustaz Lab", "desc": "70 words: 32 Russian, 29 Kazakh and 9 English. Four keyboard- or tap-based activities. Add your own word list.", "locale": "en_US"}})[lang];
+        document.title = pageCopy.title;
+        document.querySelector('meta[name="description"]').content = pageCopy.desc;
+        document.querySelector('meta[property="og:title"]').content = pageCopy.title;
+        document.querySelector('meta[property="og:description"]').content = pageCopy.desc;
+        document.querySelector('meta[property="og:locale"]').content = pageCopy.locale;
         customDictionary=bankByLanguage[lang];
         try{
           const saved=sessionStorage.getItem('ul_syllables_teacher_'+lang);

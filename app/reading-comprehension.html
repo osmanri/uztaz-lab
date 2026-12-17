@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Читай и понимай — Тренажёр смыслового чтения 1–4 классов | Ұстаз Лаб</title>
-  <meta name="description" content="Интерактивный тренажёр осознанного чтения и понимания текста для начальной школы (1–4 классы). Тесты, маркер для текста, последовательность событий, верно/неверно на русском и казахском языках.">
+  <meta name="description" content="Короткие тексты для 1–4 классов на русском и казахском языках: маркер, четыре типа вопросов и результаты ответов.">
   <link rel="canonical" href="https://uztaz-lab.vercel.app/app/reading-comprehension.html">
 
   <!-- Open Graph -->
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
   <meta property="og:title" content="Читай и понимай — Тренажёр смыслового чтения для детей">
-  <meta property="og:description" content="Развивайте читательскую грамотность, логику и внимание к деталям на интерактивной панели или ПК.">
+  <meta property="og:description" content="Короткие тексты для 1–4 классов на русском и казахском языках: маркер, четыре типа вопросов и результаты ответов.">
   <meta property="og:url" content="https://uztaz-lab.vercel.app/app/reading-comprehension.html">
 
   <link rel="icon" type="image/svg+xml" href="images/fav-reading-comprehension.svg">
@@ -2372,6 +2372,12 @@
       // Переключение языков
       function applyLanguage(lang, restore=false) {
         currentLang = lang;
+        const pageCopy = ({"ru": {"title": "Читай и понимай — Тренажёр смыслового чтения 1–4 классов | Ұстаз Лаб", "desc": "Короткие тексты для 1–4 классов на русском и казахском языках: маркер, четыре типа вопросов и результаты ответов.", "locale": "ru_RU"}, "kz": {"title": "Оқы және түсін — 1–4-сыныптарға арналған оқу тренажері | Ұстаз Лаб", "desc": "1–4-сыныптарға арналған қазақша және орысша қысқа мәтіндер: маркер, сұрақтың төрт түрі және жауап нәтижелері.", "locale": "kk_KZ"}})[lang];
+        document.title = pageCopy.title;
+        document.querySelector('meta[name="description"]').content = pageCopy.desc;
+        document.querySelector('meta[property="og:title"]').content = pageCopy.title;
+        document.querySelector('meta[property="og:description"]').content = pageCopy.desc;
+        document.querySelector('meta[property="og:locale"]').content = pageCopy.locale;
         document.querySelectorAll('.lang-btn').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.lang === lang);
           btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
@@ -2414,7 +2420,7 @@
           const bodyRaw = document.getElementById('customBody').value.trim();
 
           if (!title || !bodyRaw) {
-            alert(lang === 'kz' ? 'Тақырып пен мәтінді толық толтырыңыз!' : 'Заполните заголовок и текст рассказа!');
+            alert(tr('Заполните заголовок и текст рассказа!', 'Тақырып пен мәтінді толық толтырыңыз!'));
             return;
           }
 
@@ -2442,7 +2448,7 @@
           });
 
           if (questions.length === 0) {
-            alert(lang === 'kz' ? 'Кемінде бір сұрақ қосыңыз!' : 'Добавьте хотя бы один вопрос к тексту!');
+            alert(tr('Добавьте хотя бы один вопрос к тексту!', 'Кемінде бір сұрақ қосыңыз!'));
             return;
           }
 

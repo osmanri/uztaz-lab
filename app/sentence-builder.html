@@ -832,7 +832,7 @@
         <div class="hud-topic-box">
           <span class="hud-level-badge badge-a1" id="hudLevelBadge">A1</span>
           <div>
-            <div style="font-weight: 800; font-size: 1.1rem; color: var(--text);" id="hudSetTitle">A1 — Word Order</div>
+            <div style="font-weight: 800; font-size: 1.1rem; color: var(--text);" id="hudSetTitle" data-noi18n>A1 — Word Order</div>
             <div style="font-size: 0.8rem; color: var(--text-muted);" id="hudExerciseIndex">Задание 1 из 10</div>
           </div>
         </div>
@@ -873,8 +873,8 @@
               <span id="promptInstruction">Составьте грамматически правильное предложение из слов:</span>
               <button class="btn btn-sm btn-outline no-print" id="btnSpeakPrompt" title="Озвучить" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">🔊 Озвучить</button>
             </div>
-            <div class="exercise-prompt-text" id="promptMainText">I eat an apple every morning.</div>
-            <div class="exercise-prompt-sub" id="promptSubText">Перевод: Я ем яблоко каждое утро.</div>
+            <div class="exercise-prompt-text" id="promptMainText" data-noi18n>I eat an apple every morning.</div>
+            <div class="exercise-prompt-sub" id="promptSubText" data-noi18n>Перевод: Я ем яблоко каждое утро.</div>
           </div>
 
           <!-- Dynamic Interaction Mode Container -->
@@ -887,7 +887,7 @@
                 <button type="button" class="btn btn-outline" id="moveLeft"></button><button type="button" class="btn btn-outline" id="moveRight"></button>
                 <button type="button" class="btn btn-outline" id="removeTile"></button><button type="button" class="btn btn-outline" id="undoMove"></button>
               </div>
-              <div id="tokenStatus" role="status" aria-live="polite"></div>
+              <div id="tokenStatus" data-noi18n role="status" aria-live="polite"></div>
               <div class="words-pool" id="wordsPool"></div>
             </div>
 
@@ -2650,7 +2650,7 @@
       } else if (STATE.activeMode === 'translate') {
         instEl.innerText = STATE.lang === 'ru' ? 'Постройте английское предложение по переводу:' : (STATE.lang === 'kz' ? 'Аударма бойынша ағылшын сөйлемін құраңыз:' : 'Translate and build the English sentence:');
         mainEl.innerText = (STATE.lang === 'kz' && ex.kz) ? ex.kz : (ex.ru || ex.target);
-        subEl.innerText = STATE.lang === 'ru' ? 'Выберите слова в правильном порядке' : 'Дұрыс ретпен таңдаңыз';
+        subEl.innerText = tr('Выберите слова в правильном порядке','Дұрыс ретпен таңдаңыз','Choose the words in the correct order');
       } else if (STATE.activeMode === 'blank') {
         instEl.innerText = STATE.lang === 'ru' ? 'Заполните пропущенное слово:' : (STATE.lang === 'kz' ? 'Бос орынды толтырыңыз:' : 'Fill in the blank:');
         const blank = ex.blankWord || ex.tokens[1] || '___';
@@ -2663,7 +2663,7 @@
       } else if (STATE.activeMode === 'blocks') {
         instEl.innerText = STATE.lang === 'ru' ? 'Расположите смысловые блоки в правильном порядке:' : 'Мағыналық блоктарды дұрыс ретпен орналастырыңыз:';
         mainEl.innerText = (STATE.lang === 'kz' && ex.kz) ? ex.kz : (ex.ru || ex.target);
-        subEl.innerText = ex.formula ? `Схема: ${ex.formula}` : '';
+        subEl.textContent = ex.formula ? tr('Схема: ','Сұлба: ','Pattern: ') + ex.formula : '';
       }
     }
 
@@ -2718,7 +2718,7 @@
         return (marks[t.text]?t.text+' · '+marks[t.text]:t.text)+(duplicates.length>1?' · '+tr('копия ','дана ','copy ')+(duplicates.indexOf(t)+1)+' / '+duplicates.length:'')+(placed?' · '+tr('место ','орын ','position ')+(idx+1):'');
       };
       const button=(t,i,placed)=>{
-        const b=document.createElement('button');b.type='button';b.textContent=t.text;b.dataset.id=t.id;b.dataset.an='none';
+        const b=document.createElement('button');b.type='button';b.textContent=t.text;b.dataset.id=t.id;b.dataset.an='none';b.setAttribute('data-noi18n','');
         b.className='word-tile'+(placed?' placed':'')+(!placed&&t.used?' in-pool-used':'')+(STATE.activeMode==='blocks'?' block-tile':'');
         b.disabled=solved||(!placed&&t.used);b.draggable=!b.disabled;
         b.setAttribute('aria-label',name(t,i,placed));if(placed){b.setAttribute('aria-pressed',String(t.id===selectedId));b.classList.toggle('token-error',badIds.has(t.id));if(badIds.has(t.id)){
@@ -2796,7 +2796,7 @@
         if(missing)gaps.push({kind:'punct',after:p===0?null:r.got.wordIds[Math.min(p,r.got.wordIds.length)-1]||null});
         else badIds.add(r.got.markIds[r.m]);
       }
-      if(ok){const t=document.createElement('p');t.lang='en';t.textContent=r.ref;fb.append(t);}
+      if(ok){const t=document.createElement('p');t.setAttribute('data-noi18n','');t.textContent=r.ref;fb.append(t);}
       renderTilesSlots();
     }
     function handleCheckAnswer(){
@@ -2827,23 +2827,21 @@
 
       fb.className = 'feedback-box show hint-box';
 
+      const hint=(label,value)=>{
+        const name=document.createElement('strong'),content=document.createElement('span');
+        name.textContent=label;content.textContent=value;content.setAttribute('data-noi18n','');
+        fb.replaceChildren('💡 ',name,' ',content);
+      };
       if (STATE.hintStage === 1) {
-        // First word hint
-        const firstToken = ex.tokens ? ex.tokens[0] : ex.target.split(' ')[0];
-        fb.innerHTML = `💡 <strong>${STATE.lang === 'ru' ? 'Подсказка 1:' : '1-көмек:'}</strong> Первое слово предложения: <strong>«${firstToken}»</strong>`;
+        hint(tr('Первое слово:','Алғашқы сөз:','First word:'), ex.tokens?.[0] || ex.target.split(' ')[0]);
       } else if (STATE.hintStage === 2) {
-        // Word count hint
-        const count = ex.tokens ? ex.tokens.length : ex.target.split(' ').length;
-        fb.innerHTML = `💡 <strong>${STATE.lang === 'ru' ? 'Подсказка 2:' : '2-көмек:'}</strong> Всего слов в предложении: <strong>${count}</strong>`;
+        hint(tr('Всего слов:','Сөз саны:','Words:'), ex.tokens?.length ?? ex.target.split(' ').length);
       } else if (STATE.hintStage === 3) {
-        // Grammar formula
-        fb.innerHTML = `💡 <strong>${STATE.lang === 'ru' ? 'Грамматическая схема:' : 'Сұлба:'}</strong> ${ex.formula || 'Subject + Verb + Object + Place + Time'}`;
+        hint(tr('Грамматическая схема:','Грамматикалық сұлба:','Grammar pattern:'), ex.formula || 'Subject + Verb + Object + Place + Time');
       } else if (STATE.hintStage === 4) {
-        // Translation
-        fb.innerHTML = `💡 <strong>${STATE.lang === 'ru' ? 'Перевод:' : 'Аударма:'}</strong> ${(STATE.lang === 'kz' && ex.kz) ? ex.kz : (ex.ru || ex.target)}`;
+        hint(tr('Перевод:','Аударма:','Translation:'), (STATE.lang === 'kz' && ex.kz) ? ex.kz : (ex.ru || ex.target));
       } else {
-        // Reveal full sentence
-        fb.innerHTML = `💡 <strong>${STATE.lang === 'ru' ? 'Правильный ответ:' : 'Дұрыс жауап:'}</strong> <span style="font-weight:800;">${ex.target}</span>`;
+        hint(tr('Правильный ответ:','Дұрыс жауап:','Correct answer:'),ex.target);
       }
     }
 
@@ -2950,12 +2948,12 @@
               STATE.customSets = STATE.customSets.concat(parsed.customSets);
               saveStorage();
               renderSetsGrid();
-              alert(`Успешно импортировано наборов: ${parsed.customSets.length}`);
+              alert(tr('Импортировано наборов: ','Импортталған жинақ: ','Imported sets: ')+parsed.customSets.length);
             } else {
-              alert('Ошибка формата файла JSON!');
+              alert(tr('Ошибка формата файла JSON!','JSON файлының пішімі дұрыс емес!','Incorrect JSON file format!'));
             }
           } catch (err) {
-            alert('Не удалось прочитать JSON: ' + err.message);
+            alert(tr('Не удалось прочитать JSON.','JSON файлын оқу мүмкін болмады.','Could not read the JSON file.'));
           }
         };
         reader.readAsText(file);
@@ -2980,16 +2978,20 @@
           <div>
             <div class="set-header">
               <span class="hud-level-badge badge-${(s.level || 'a1').toLowerCase()}">${s.level || 'A1'}</span>
-              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">${s.exercises.length} заданий</span>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">${tr('Заданий: ','Тапсырма: ','Exercises: ')}${s.exercises.length}</span>
             </div>
-            <div class="set-title">${s.title}</div>
-            <div class="set-desc">${s.desc || 'Набор практических предложений.'}</div>
+            <div class="set-title" data-noi18n></div>
+            <div class="set-desc" data-noi18n></div>
           </div>
           <div style="display:flex; justify-content:flex-end;">
-            <button class="btn btn-sm btn-brand">Выбрать ➔</button>
+            <button class="btn btn-sm btn-brand">${tr('Выбрать','Таңдау','Select')} ➔</button>
           </div>
         `;
 
+        card.querySelector('.set-title').textContent = s.title;
+        card.querySelector('.set-desc').textContent = s.desc === 'Пользовательский набор упражнений.'
+          ? tr('Пользовательский набор упражнений.','Өз жаттығулар жинағы.','Custom practice set.')
+          : s.desc || tr('Набор практических предложений.','Жаттығу сөйлемдерінің жинағы.','Practice sentences.');
         card.addEventListener('click', () => {
           loadSetAndStartSession(s.id);
           switchTab('training');
@@ -3054,7 +3056,7 @@
       });
 
       if (exercises.length < 2) {
-        alert('Заполните минимум 2 предложения для набора!');
+        alert(tr('Заполните минимум 2 предложения для набора!','Жинаққа кемінде 2 сөйлем енгізіңіз!','Enter at least 2 sentences for the set!'));
         return;
       }
 
@@ -3068,7 +3070,7 @@
 
       STATE.customSets.push(newSet);
       saveStorage();
-      alert('Набор успешно сохранен!');
+      alert(tr('Набор успешно сохранен!','Жинақ сақталды!','Set saved!'));
       loadSetAndStartSession(newSet.id);
       switchTab('training');
     }
