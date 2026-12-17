@@ -958,6 +958,16 @@ h1, h2, h3, h4, .font-heading {
 }
 
 /* Puzzles */
+#btn-resume-case[hidden], #btn-puzzle-hint[hidden] { display: none !important; }
+#modal-puzzle-runner .btn-icon { flex: 0 0 44px; width: 44px; height: 44px; }
+.puzzle-answer-form { display: flex; flex-wrap: wrap; gap: 12px; }
+.puzzle-answer-form input { flex: 1 1 12rem; min-width: 0; }
+.puzzle-feedback, .report-feedback { margin-top: 12px; color: #FDE68A; }
+.puzzle-feedback:empty, .report-feedback:empty { margin: 0; }
+#puzzle-hint-slot:not(:empty) {
+  background: rgba(251, 191, 36, .15); border: 1px solid rgba(251, 191, 36, .4);
+  border-radius: var(--radius-md); padding: 14px; margin-top: 14px; color: #FDE68A;
+}
 .puzzle-prompt-box {
   background: rgba(0, 0, 0, 0.35);
   border-radius: var(--radius-md);
@@ -1222,6 +1232,7 @@ h1, h2, h3, h4, .font-heading {
         </div>
 
         <div class="hero-actions-row">
+          <button id="btn-resume-case" class="btn-primary" type="button" onclick="app.resumeCase()" hidden></button>
           <button class="btn-primary" style="padding:14px 28px; font-size:16px;" onclick="app.openCase(app.getAllCases()[0].id)">
             <span>🔍</span> <span data-i18n="btnStartGame">Начать расследование</span>
           </button>
@@ -1391,19 +1402,20 @@ h1, h2, h3, h4, .font-heading {
   </div>
 
   <!-- 3. Puzzle Solver Modal -->
-  <div class="modal-overlay" id="modal-puzzle-runner" onclick="if(event.target === this) app.closeModal('modal-puzzle-runner')">
+  <div class="modal-overlay" id="modal-puzzle-runner" role="dialog" aria-modal="true" aria-labelledby="puzzle-modal-title" onclick="if(event.target === this) app.closeModal('modal-puzzle-runner')">
     <div class="modal-dialog-box">
       <div class="modal-header-bar">
         <h3 id="puzzle-modal-title" style="color:#FFF; font-size:18px;">Предметная задача</h3>
-        <button class="btn-icon" onclick="app.closeModal('modal-puzzle-runner')">✕</button>
+        <button class="btn-icon" id="btn-close-puzzle" aria-label="Закрыть" onclick="app.closeModal('modal-puzzle-runner')">✕</button>
       </div>
       <div class="modal-body-content">
         <div class="puzzle-prompt-box" id="puzzle-modal-prompt">Формулировка задачи...</div>
         <div class="puzzle-interactive-slot" id="puzzle-modal-interactive-slot"></div>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <button class="btn-secondary" style="font-size:13px;" onclick="app.requestPuzzleHint(app.currentOpenPuzzleId || app.activeCase.puzzles[0].id)">💡 Получить подсказку</button>
+        <div>
+          <button class="btn-secondary" id="btn-puzzle-hint" type="button" onclick="app.requestPuzzleHint()">💡 Получить подсказку</button>
         </div>
-        <div id="puzzle-hint-slot"></div>
+        <div id="puzzle-hint-slot" role="status"></div>
+        <div id="puzzle-feedback" class="puzzle-feedback" role="status"></div>
       </div>
     </div>
   </div>
@@ -4541,7 +4553,12 @@ class DetectiveGameApp {
     this.userMode = 'student'; // 'student' or 'teacher'
     this.activeCase = null;
     this.activeLocationId = null;
-    this.activeStageTab = 'scene'; // 'scene', 'map', 'pinboard', 'journal', 'report'
+    this.activeStageTab = 'scene';
+    this.caseCompleted = false;
+    this.currentOpenPuzzleId = null;
+    this.puzzleOpener = null;
+    this.hintedPuzzleIds = [];
+    this.reportReasoning = '';
     
     // Case Progress State
     this.discoveredClueIds = [];
@@ -4584,6 +4601,16 @@ class DetectiveGameApp {
           const found = this.getAllCases().find(c => c.id === data.activeCaseId);
           if (found) {
             this.activeCase = found;
+            this.caseCompleted = data.caseCompleted === true;
+            this.activeLocationId = found.locations.find(loc => loc.id === data.activeLocationId)?.id || found.locations[0].id;
+            this.activeStageTab = ['scene', 'map', 'pinboard', 'journal', 'report'].includes(data.activeStageTab)
+              ? data.activeStageTab : 'scene';
+            this.selectedHypothesisId = found.hypotheses?.some(h => h.id === data.selectedHypothesisId)
+              ? data.selectedHypothesisId : null;
+            this.reportReasoning = typeof data.reportReasoning === 'string' ? data.reportReasoning : '';
+            this.hintedPuzzleIds = Array.isArray(data.hintedPuzzleIds) ? data.hintedPuzzleIds : [];
+            this.hintsUsedCount = this.hintedPuzzleIds.length;
+            this.interrogatedCharIds = Array.isArray(data.interrogatedCharIds) ? data.interrogatedCharIds : [];
             this.discoveredClueIds = data.discoveredClueIds || [];
             this.solvedPuzzleIds = data.solvedPuzzleIds || [];
             this.visitedLocationIds = data.visitedLocationIds || [];
@@ -4606,6 +4633,13 @@ class DetectiveGameApp {
         solvedHistory: this.solvedHistory,
         achievements: this.achievements,
         activeCaseId: this.activeCase ? this.activeCase.id : null,
+        activeLocationId: this.activeLocationId,
+        activeStageTab: this.activeStageTab,
+        caseCompleted: this.caseCompleted,
+        selectedHypothesisId: this.selectedHypothesisId,
+        reportReasoning: this.reportReasoning,
+        hintedPuzzleIds: this.hintedPuzzleIds,
+        interrogatedCharIds: this.interrogatedCharIds,
         discoveredClueIds: this.discoveredClueIds,
         solvedPuzzleIds: this.solvedPuzzleIds,
         visitedLocationIds: this.visitedLocationIds,
@@ -4624,15 +4658,20 @@ class DetectiveGameApp {
     return dict[key] !== undefined ? dict[key] : key;
   }
 
+  phrase(ru, kz, en) { return ({ ru, kz, en })[this.currentLang] ?? ru; }
+
   setLang(lang) {
     if (!['ru', 'kz', 'en'].includes(lang)) return;
     this.currentLang = lang;
     this.saveStorage();
     this.renderAllViews();
+    if (document.getElementById('view-game').classList.contains('active')) this.initWorkspaceUI();
     audio.playClick();
   }
 
   switchView(viewId) {
+    if (viewId !== 'view-results') document.getElementById('debrief-container').replaceChildren();
+    if (viewId === 'view-menu') this.renderMenuCases();
     document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
     const target = document.getElementById(viewId);
     if (target) target.classList.add('active');
@@ -4644,11 +4683,21 @@ class DetectiveGameApp {
   }
 
   // --- START & WORKSPACE NAVIGATION ---
-  openCase(caseId) {
+  openCase(caseId, replay = false) {
     const found = this.getAllCases().find(c => c.id === caseId);
     if (!found) return;
 
+    if (this.activeCase && !this.caseCompleted) {
+      if (this.activeCase.id === caseId && !replay) return this.resumeCase();
+      if (!confirm(this.phrase(
+        'Начать другое расследование? Текущий незавершённый черновик будет заменён. Архив результатов сохранится.',
+        'Басқа істі бастау керек пе? Аяқталмаған жұмыс ауыстырылады. Нәтижелер мұрағаты сақталады.',
+        'Start a different investigation? This unfinished draft will be replaced. Result history is kept.'
+      ))) return;
+    }
+
     this.activeCase = found;
+    this.caseCompleted = false;
     this.activeLocationId = found.locations[0].id;
     this.activeStageTab = 'scene';
     this.discoveredClueIds = [];
@@ -4658,7 +4707,11 @@ class DetectiveGameApp {
     this.pinboardCards = [];
     this.pinboardLinks = [];
     this.hintsUsedCount = 0;
+    this.hintedPuzzleIds = [];
     this.selectedHypothesisId = null;
+    this.reportReasoning = '';
+    this.linkingSourceClueId = null;
+    this.userNotes = [];
 
     this.journalChronology = [
       { time: "08:00", text: `Дело принято к расследованию: ${this.getCaseTitle(found)}` },
@@ -4666,9 +4719,13 @@ class DetectiveGameApp {
     ];
 
     this.saveStorage();
+    this.resumeCase();
+  }
+
+  resumeCase() {
+    if (!this.activeCase || this.caseCompleted) return;
     this.initWorkspaceUI();
     this.switchView('view-game');
-    audio.playClick();
   }
 
   getCaseTitle(c) {
@@ -4695,7 +4752,7 @@ class DetectiveGameApp {
     if (dTitle) dTitle.innerText = this.getCaseTitle(c);
     if (dSubject) dSubject.innerText = `${c.subject} • ${c.grade}`;
 
-    this.switchStageTab('scene');
+    this.switchStageTab(this.activeStageTab);
   }
 
   switchStageTab(tabId) {
@@ -4713,6 +4770,7 @@ class DetectiveGameApp {
     if (tabId === 'pinboard') this.renderPinboard();
     if (tabId === 'journal') this.renderJournal();
     if (tabId === 'report') this.renderFinalReportForm();
+    this.saveStorage();
 
     audio.playClick();
   }
@@ -4799,7 +4857,9 @@ class DetectiveGameApp {
     const bodyEl = document.getElementById('clue-modal-body');
     if (!modal || !titleEl || !bodyEl) return;
 
-    titleEl.innerText = clue.title;
+    titleEl.innerText = this.phrase('Карточка факта', 'Дерек карточкасы', 'Fact card');
+    const clueTitle = document.createElement('h4');
+    clueTitle.textContent = clue.title;
     bodyEl.innerHTML = `
       <div style="margin-bottom:14px;">
         <span class="pin-type-badge">${this.t('clueType' + (clue.type ? clue.type.charAt(0).toUpperCase() + clue.type.slice(1) : 'Document')) || clue.type}</span>
@@ -4809,6 +4869,7 @@ class DetectiveGameApp {
       ${clue.credibility ? `<div style="font-size:13px; color:var(--text-gold); font-weight:700;">Степень достоверности: ${clue.credibility}</div>` : ''}
     `;
 
+    bodyEl.prepend(clueTitle);
     modal.classList.add('show');
   }
 
@@ -5021,98 +5082,103 @@ class DetectiveGameApp {
 
   // --- 5. PUZZLES & LOGIC RUNNERS ---
   openPuzzleModal(puzzleId) {
-    const c = this.activeCase;
-    const puz = c.puzzles.find(p => p.id === puzzleId);
-    if (!puz) return;
-
+    const puz = this.activeCase?.puzzles.find(p => p.id === puzzleId);
     const modal = document.getElementById('modal-puzzle-runner');
-    const titleEl = document.getElementById('puzzle-modal-title');
-    const promptEl = document.getElementById('puzzle-modal-prompt');
-    const slotEl = document.getElementById('puzzle-modal-interactive-slot');
-    const hintSlot = document.getElementById('puzzle-hint-slot');
+    if (!puz || !modal) return;
 
-    if (!modal || !promptEl || !slotEl) return;
+    this.currentOpenPuzzleId = puzzleId;
+    this.puzzleOpener = document.activeElement;
+    document.getElementById('puzzle-modal-title').textContent = this.t('journalTabPuzzles');
+    document.getElementById('puzzle-modal-prompt').textContent = puz.prompt;
+    const close = document.getElementById('btn-close-puzzle');
+    close.setAttribute('aria-label', this.phrase('Закрыть', 'Жабу', 'Close'));
+    const slot = document.getElementById('puzzle-modal-interactive-slot');
+    const hint = document.getElementById('btn-puzzle-hint');
+    hint.textContent = '💡 ' + this.t('btnRequestHint');
+    hint.hidden = !puz.hint1;
+    document.getElementById('puzzle-feedback').textContent = '';
+    this.renderPuzzleHint(puz);
+    slot.replaceChildren();
 
-    titleEl.innerText = puz.title;
-    promptEl.innerText = puz.prompt;
-    if (hintSlot) hintSlot.innerHTML = '';
-
-    if (puz.type === 'contradiction' && Array.isArray(puz.options)) {
-      slotEl.innerHTML = `
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          ${puz.options.map((opt, i) => `
-            <button class="dialog-q-btn" onclick="app.checkPuzzleContradiction('${puz.id}', ${i})">
-              ${i+1}. ${opt}
-            </button>
-          `).join('')}
-        </div>
-      `;
+    if (Array.isArray(puz.options) && Number.isInteger(puz.answerIdx)) {
+      slot.style.display = 'grid';
+      slot.style.gap = '10px';
+      puz.options.forEach((option, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dialog-q-btn';
+        btn.textContent = (idx + 1) + '. ' + option;
+        btn.addEventListener('click', () => this.checkPuzzle(puz, idx === puz.answerIdx));
+        slot.append(btn);
+      });
+    } else if (puz.answer !== undefined) {
+      slot.style.display = '';
+      const form = document.createElement('form');
+      form.className = 'puzzle-answer-form';
+      const input = document.createElement('input');
+      input.id = 'puzzle-text-input';
+      input.className = 'puzzle-input-field';
+      input.setAttribute('aria-label', this.phrase('Ответ', 'Жауап', 'Answer'));
+      input.required = true;
+      const button = document.createElement('button');
+      button.className = 'btn-primary';
+      button.type = 'submit';
+      button.textContent = this.t('btnCheckAnswer');
+      form.append(input, button);
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const normalize = value => String(value).trim().toLowerCase();
+        this.checkPuzzle(puz, normalize(input.value) === normalize(puz.answer));
+      });
+      slot.append(form);
     } else {
-      slotEl.innerHTML = `
-        <div style="display:flex; gap:12px; align-items:center;">
-          <input type="text" id="puzzle-text-input" class="puzzle-input-field" placeholder="Введите ваш ответ...">
-          <button class="btn-primary" onclick="app.checkPuzzleAnswer('${puz.id}')">Проверить</button>
-        </div>
-      `;
+      // These older puzzle formats are shown, but do not offer a text checker with no valid answer.
+      slot.textContent = this.phrase('Проверьте решение с учителем.', 'Шешімді мұғаліммен тексеріңіз.', 'Check your answer with the teacher.');
     }
 
     modal.classList.add('show');
+    close.focus();
     audio.playClick();
   }
 
-  checkPuzzleAnswer(puzId) {
-    const puz = this.activeCase.puzzles.find(p => p.id === puzId);
-    const input = document.getElementById('puzzle-text-input');
-    if (!puz || !input) return;
-
-    const userVal = input.value.trim().toLowerCase();
-    const correctVal = String(puz.answer).trim().toLowerCase();
-
-    if (userVal === correctVal) {
-      if (!this.solvedPuzzleIds.includes(puzId)) {
-        this.solvedPuzzleIds.push(puzId);
-        this.saveStorage();
-      }
-      audio.playPuzzleSuccess();
-      alert("Правильно! " + puz.explanation);
-      this.closeModal('modal-puzzle-runner');
-      this.renderJournal();
-    } else {
+  checkPuzzle(puz, isCorrect) {
+    if (this.currentOpenPuzzleId !== puz.id) return;
+    const feedback = document.getElementById('puzzle-feedback');
+    if (!isCorrect) {
+      feedback.textContent = this.t('puzzleFailed');
       audio.playPuzzleFail();
-      alert("Ответ не сходится! Перепроверьте расчет или запросите подсказку.");
+      return;
     }
+    if (!this.solvedPuzzleIds.includes(puz.id)) {
+      this.solvedPuzzleIds.push(puz.id);
+      this.saveStorage();
+    }
+    feedback.textContent = [this.t('puzzleSolved'), puz.explanation].filter(Boolean).join(' ');
+    audio.playPuzzleSuccess();
   }
 
-  checkPuzzleContradiction(puzId, chosenIdx) {
-    const puz = this.activeCase.puzzles.find(p => p.id === puzId);
-    if (!puz) return;
-
-    if (chosenIdx === puz.answerIdx) {
-      if (!this.solvedPuzzleIds.includes(puzId)) {
-        this.solvedPuzzleIds.push(puzId);
-        this.saveStorage();
-      }
-      audio.playPuzzleSuccess();
-      alert("Верно обнаружено противоречие! " + puz.explanation);
-      this.closeModal('modal-puzzle-runner');
-      this.renderJournal();
-    } else {
-      audio.playPuzzleFail();
-      alert("Этот вариант логически обоснован и не содержит противоречия. Попробуйте еще раз!");
-    }
-  }
-
-  requestPuzzleHint(puzId) {
-    const puz = this.activeCase.puzzles.find(p => p.id === puzId);
+  renderPuzzleHint(puz) {
     const slot = document.getElementById('puzzle-hint-slot');
-    if (!puz || !slot) return;
+    slot.replaceChildren();
+    if (puz.hint1 && this.hintedPuzzleIds.includes(puz.id)) {
+      const heading = document.createElement('strong');
+      heading.textContent = this.t('hintLevel1') + ' ';
+      slot.append(heading, puz.hint1);
+    }
+    document.getElementById('btn-puzzle-hint').disabled = this.hintedPuzzleIds.includes(puz.id);
+  }
 
-    this.hintsUsedCount++;
-    slot.innerHTML = `
-      <div style="background:rgba(251,191,36,0.15); border:1px solid rgba(251,191,36,0.4); border-radius:var(--radius-md); padding:14px; margin-top:14px; font-size:13px; color:#FDE68A;">
-        💡 <strong>Подсказка:</strong> ${puz.hint1 || puz.explanation}
-      </div>
-    `;
+  requestPuzzleHint() {
+    const puz = this.activeCase?.puzzles.find(p => p.id === this.currentOpenPuzzleId);
+    if (!puz?.hint1 || !document.getElementById('modal-puzzle-runner').classList.contains('show')) return;
+    if (!this.hintedPuzzleIds.includes(puz.id)) {
+      this.hintedPuzzleIds.push(puz.id);
+      this.hintsUsedCount = this.hintedPuzzleIds.length;
+      this.saveStorage();
+    }
+    this.renderPuzzleHint(puz);
+    document.getElementById('puzzle-hint-slot').setAttribute('tabindex', '-1');
+    document.getElementById('puzzle-hint-slot').focus();
     audio.playClick();
   }
 
@@ -5174,7 +5240,7 @@ class DetectiveGameApp {
           <div style="display:flex; flex-direction:column; gap:10px;">
             ${c.hypotheses.map(hyp => `
               <label style="background:rgba(0,0,0,0.3); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:12px 16px; display:flex; align-items:center; gap:12px; cursor:pointer;">
-                <input type="radio" name="final-hypothesis" value="${hyp.id}" ${this.selectedHypothesisId === hyp.id ? 'checked' : ''} onchange="app.selectedHypothesisId = this.value">
+                <input type="radio" name="final-hypothesis" value="${hyp.id}" ${this.selectedHypothesisId === hyp.id ? 'checked' : ''} onchange="app.selectHypothesis(this.value)">
                 <div>
                   <div style="font-weight:700; color:#FFF; font-size:14px;">${hyp.title}</div>
                   <div style="font-size:12px; color:var(--text-muted);">${hyp.desc}</div>
@@ -5186,50 +5252,71 @@ class DetectiveGameApp {
 
         <!-- 2. Deductive Reasoning -->
         <div class="form-group">
-          <label class="form-label">${this.t('lblStudentDeduction')}</label>
-          <textarea class="form-control" id="final-student-reasoning" rows="3" placeholder="Опишите, какие ключевые доказательства привели вас к этому выводу..."></textarea>
+          <label class="form-label" for="final-student-reasoning">${this.t('lblStudentDeduction')}</label>
+          <textarea class="form-control" id="final-student-reasoning" rows="3" maxlength="4000"></textarea>
         </div>
 
         <button class="btn-accent" style="width:100%; padding:14px; font-size:16px;" onclick="app.submitFinalReport()">
-          ${this.t('btnSubmitReport')}
+          ${this.phrase('Проверить версию', 'Нұсқаны тексеру', 'Check hypothesis')}
         </button>
+        <p class="report-feedback" id="report-feedback" role="status"></p>
       </div>
     `;
+    const reasoning = document.getElementById('final-student-reasoning');
+    reasoning.value = this.reportReasoning;
+    reasoning.addEventListener('input', () => {
+      this.reportReasoning = reasoning.value;
+      this.saveStorage();
+    });
+  }
+
+  selectHypothesis(id) {
+    this.selectedHypothesisId = id;
+    document.getElementById('report-feedback').textContent = '';
+    this.saveStorage();
   }
 
   submitFinalReport() {
     const c = this.activeCase;
-    if (!c) return;
-
-    if (!this.selectedHypothesisId) {
-      alert("Пожалуйста, выберите одну из проверенных версий произошедшего!");
+    if (!c || this.caseCompleted) return;
+    const feedback = document.getElementById('report-feedback');
+    const chosenHyp = c.hypotheses.find(h => h.id === this.selectedHypothesisId);
+    if (!chosenHyp) {
+      feedback.textContent = this.phrase('Сначала выберите версию.', 'Алдымен нұсқаны таңдаңыз.', 'Select a hypothesis first.');
+      return;
+    }
+    if (chosenHyp.isCorrect !== true) {
+      feedback.textContent = this.phrase(
+        'Эта версия не подтверждается. Сверьте её с фактами и попробуйте снова.',
+        'Бұл нұсқа расталмады. Оны айғақтармен салыстырып, қайталап көріңіз.',
+        'This hypothesis is not supported. Check the facts and try again.'
+      );
+      audio.playPuzzleFail();
       return;
     }
 
-    const chosenHyp = c.hypotheses.find(h => h.id === this.selectedHypothesisId);
-    const isSuccess = chosenHyp && chosenHyp.isCorrect === true;
-
     // Calculate score breakdown
-    const clueScore = Math.min(25, Math.round((this.discoveredClueIds.length / c.clues.length) * 25));
-    const puzzleScore = Math.min(20, Math.round((this.solvedPuzzleIds.length / c.puzzles.length) * 20));
+    const clueScore = c.clues.length ? Math.min(25, Math.round((this.discoveredClueIds.length / c.clues.length) * 25)) : 0;
+    const puzzleScore = c.puzzles.length ? Math.min(20, Math.round((this.solvedPuzzleIds.length / c.puzzles.length) * 20)) : 0;
     const pinScore = Math.min(20, this.pinboardLinks.length * 5);
-    const hypScore = isSuccess ? 20 : 5;
-    const finalScore = isSuccess ? 15 : 5;
+    const hypScore = 20;
+    const finalScore = 15;
     const penalty = Math.min(15, this.hintsUsedCount * 3);
 
     const totalScore = Math.max(10, clueScore + puzzleScore + pinScore + hypScore + finalScore - penalty);
 
-    // Save run result
+    // Save a completed investigation once; provisional answers do not write results.
+    this.caseCompleted = true;
     this.solvedHistory.push({
       caseId: c.id,
       score: totalScore,
-      isSuccess: isSuccess,
+      isSuccess: true,
       date: new Date().toLocaleDateString()
     });
 
     audio.playCaseSolved();
     this.saveStorage();
-    this.renderDebriefScreen(isSuccess, totalScore, clueScore, puzzleScore, pinScore, hypScore, finalScore);
+    this.renderDebriefScreen(true, totalScore, clueScore, puzzleScore, pinScore, hypScore, finalScore);
     this.switchView('view-results');
   }
 
@@ -5269,7 +5356,7 @@ class DetectiveGameApp {
         </div>
 
         <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:28px;">
-          <button class="btn-primary" onclick="app.openCase('${c.id}')">${this.t('btnReplayCase')}</button>
+          <button class="btn-primary" onclick="app.openCase('${c.id}', true)">${this.t('btnReplayCase')}</button>
           <button class="btn-secondary" onclick="app.exportResultsCsv()">${this.t('btnExportCsv')}</button>
           <button class="btn-secondary" onclick="app.switchView('view-menu')">${this.t('btnMenu')}</button>
         </div>
@@ -5427,7 +5514,9 @@ class DetectiveGameApp {
           <div class="case-card-desc">${this.getCaseDesc(c)}</div>
           <div class="case-card-meta">
             <span>📍 ${c.locations.length} локации • 🔍 ${c.clues.length} улик</span>
-            <span class="case-status-pill ${isSolved ? 'solved' : 'new'}">${isSolved ? 'Раскрыто' : 'Новое дело'}</span>
+            <span class="case-status-pill ${isSolved ? 'solved' : 'new'}">${isSolved ?
+              this.phrase('Раскрыто', 'Ашылды', 'Solved') :
+              this.phrase('Новое дело', 'Жаңа іс', 'New case')}</span>
           </div>
         </div>
       `;
@@ -5435,7 +5524,12 @@ class DetectiveGameApp {
 
     // Update stats
     const solvedCount = document.getElementById('stat-solved-count');
-    if (solvedCount) solvedCount.innerText = this.solvedHistory.filter(h => h.isSuccess).length;
+    if (solvedCount) solvedCount.innerText = new Set(this.solvedHistory.filter(h => h.isSuccess).map(h => h.caseId)).size;
+    const resume = document.getElementById('btn-resume-case');
+    if (resume) {
+      resume.hidden = !this.activeCase || this.caseCompleted;
+      resume.textContent = this.phrase('Продолжить расследование', 'Тергеуді жалғастыру', 'Resume investigation');
+    }
   }
 
   renderAllViews() {
@@ -5454,6 +5548,17 @@ class DetectiveGameApp {
   closeModal(modalId) {
     const modal = document.getElementById(modalId);
     if (modal) modal.classList.remove('show');
+    if (modalId === 'modal-puzzle-runner') {
+      this.currentOpenPuzzleId = null;
+      for (const id of ['puzzle-hint-slot', 'puzzle-feedback', 'puzzle-modal-interactive-slot']) {
+        document.getElementById(id).replaceChildren();
+      }
+      const opener = this.puzzleOpener;
+      const openerIndex = [...document.querySelectorAll('#journal-tabs-content button')].indexOf(opener);
+      this.puzzleOpener = null;
+      this.renderJournal();
+      document.querySelectorAll('#journal-tabs-content button')[openerIndex]?.focus();
+    }
     audio.playClick();
   }
 }
@@ -5469,11 +5574,33 @@ if (typeof module !== "undefined") {
   // Page Load Bootstrap
   window.addEventListener('DOMContentLoaded', () => {
     if (window.app) {
+      const language = new URLSearchParams(location.search).get('lang');
+      if (language === 'kk') window.app.currentLang = 'kz';
+      if (language === 'ru') window.app.currentLang = 'ru';
       window.app.renderAllViews();
+      const modal = document.getElementById('modal-puzzle-runner');
+      modal.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          window.app.closeModal('modal-puzzle-runner');
+        } else if (e.key === 'Tab') {
+          const focusable = [...modal.querySelectorAll('button:not(:disabled), input:not(:disabled)')]
+            .filter(el => el.getClientRects().length);
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last?.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first?.focus();
+          }
+        }
+      });
     }
   });
   </script>
-<script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=23" defer></script>
+<script src="/assets/js/i18n.js?v=60"></script>
+<script src="/assets/js/brand.js?v=26" defer></script>
 </body>
 </html>

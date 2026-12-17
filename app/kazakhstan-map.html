@@ -368,12 +368,13 @@
        ========================================================================== */
     .map-workspace-grid {
       display: grid;
-      grid-template-columns: 1fr 390px;
+      grid-template-columns: minmax(0, 1fr) 390px;
       gap: 18px;
       align-items: start;
     }
 
     .map-main-column {
+      min-width: 0;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -438,6 +439,15 @@
       box-shadow: var(--shadow-md);
     }
     .search-result-item {
+      width: 100%;
+      min-height: 44px;
+      gap: 6px;
+      color: var(--text-main);
+      background: transparent;
+      border: 0;
+      text-align: left;
+      align-items: center;
+      overflow-wrap: anywhere;
       padding: 8px 12px;
       font-size: 13px;
       cursor: pointer;
@@ -445,10 +455,37 @@
       justify-content: space-between;
       border-bottom: 1px solid var(--border-subtle);
     }
-    .search-result-item:hover {
+    .search-result-item:hover, .search-result-item:focus-visible {
       background: var(--bg-surface-light);
       color: #38BDF8;
     }
+
+    .region-chooser-wrap { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; max-width: 100%; }
+    .region-chooser-wrap label { flex: 1 1 100%; font-size: 13px; color: var(--text-main); }
+    #regionChooser { flex: 1 1 12rem; min-width: 0; max-width: 100%; min-height: 44px; }
+    #btnOpenRegionCard, #btnCloseRegionCard { min-height: 44px; }
+    .map-context-note { color: var(--text-muted); font-size: 12px; overflow-wrap: anywhere; }
+    .map-context-note a { color: #93C5FD; }
+    .tour-nav-bar > div { min-width: 0; flex-wrap: wrap; max-width: 100%; }
+    #tourCurrentName { overflow-wrap: anywhere; min-width: 0; }
+    .map-sidebar-card[hidden] { display: none !important; }
+    #mapRegionDialog {
+      width: min(100% - 24px, 580px);
+      max-height: calc(100dvh - 24px);
+      padding: 0;
+      color: var(--text-main);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    #mapRegionDialog::backdrop { background: rgba(0, 0, 0, .7); }
+    #mapRegionDialog .map-sidebar-card { min-height: auto; border: 0; border-radius: 0; }
+    .dossier-actions { display: flex; align-items: flex-start; gap: 6px; flex-shrink: 0; }
+    .dossier-top-row > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+    #btnCloseRegionCard { min-width: 44px; flex: 0 0 44px; }
+    #btnToggleFavorite { min-width: 44px; min-height: 44px; flex: 0 0 44px; }
 
     /* Quick jump buttons */
     .quick-jump-group {
@@ -514,6 +551,7 @@
       overflow: hidden;
       box-shadow: var(--shadow-md);
       cursor: grab;
+      touch-action: pan-y;
       user-select: none;
     }
     .map-viewport-box:active {
@@ -539,7 +577,7 @@
       cursor: pointer;
       transition: fill 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
     }
-    .region-path:hover {
+    .region-path:hover, .region-path:focus-visible {
       fill: var(--map-land-hover);
       stroke: #fff;
       stroke-width: 2.2;
@@ -1091,7 +1129,7 @@
        ========================================================================== */
     @media (max-width: 1100px) {
       .map-workspace-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .map-viewport-box {
         height: 520px;
@@ -1145,6 +1183,9 @@
         background: #fff !important;
         color: #000 !important;
       }
+      #mapRegionDialog[open] { position: static; width: auto; max-height: none; overflow: visible; }
+      #mapRegionDialog::backdrop { display: none; }
+      #btnCloseRegionCard,
       .app-header, .kz-alphabet-bar, .map-toolbar, .map-hud-controls,
       .header-controls, .btn, .trainer-mode-tabs, .toast-box, .modal-overlay,
       .history-fav-drawer, .tour-nav-bar {
@@ -1269,17 +1310,17 @@
           <!-- Map Toolbar -->
           <div class="map-toolbar">
             <!-- Search bar -->
-            <div class="map-search-wrap">
+            <div class="map-search-wrap" data-noi18n>
               <span class="search-icon-pos">🔍</span>
-              <input type="text" class="map-search-input" id="mapSearchInput" placeholder="Поиск области, города, реки..." oninput="App.handleSearchInput(event)">
+              <input type="text" class="map-search-input" id="mapSearchInput" aria-label="Поиск на карте" aria-controls="searchAutocompleteList" aria-expanded="false" autocomplete="off" placeholder="Поиск области, города, реки..." oninput="App.handleSearchInput(event)">
               <div class="search-autocomplete-dropdown" id="searchAutocompleteList"></div>
             </div>
 
             <!-- Quick Jumps -->
             <div class="quick-jump-group">
-              <span class="quick-jump-pill" onclick="App.selectCity('astana')">★ Астана</span>
-              <span class="quick-jump-pill" onclick="App.selectCity('almaty_city')">Алматы</span>
-              <span class="quick-jump-pill" onclick="App.selectCity('shymkent')">Шымкент</span>
+              <button type="button" class="quick-jump-pill" onclick="App.selectCity('astana', this)">★ Астана</button>
+              <button type="button" class="quick-jump-pill" onclick="App.selectCity('almaty_city', this)">Алматы</button>
+              <button type="button" class="quick-jump-pill" onclick="App.selectCity('shymkent', this)">Шымкент</button>
             </div>
 
             <!-- Layer Toggles -->
@@ -1308,12 +1349,22 @@
             </div>
           </div>
 
+          <div class="region-chooser-wrap" data-noi18n>
+            <label for="regionChooser" id="regionChooserLabel">Область или город</label>
+            <select id="regionChooser" class="form-control"></select>
+            <button id="btnOpenRegionCard" type="button" class="btn btn-outline" onclick="App.userSelectRegion(document.getElementById('regionChooser').value, this)">Открыть карточку</button>
+          </div>
+          <p class="map-context-note" data-noi18n>
+            <span id="mapSchematicNote">Учебная схема: контуры условные.</span>
+            <a id="mapSourceLink" href="https://stat.gov.kz/ru/industries/social-statistics/demography/publications/335821/" target="_blank" rel="noopener noreferrer">Административное деление на 1 июля 2026 (БНС)</a>
+          </p>
+
           <!-- Guided Tour & History Strip -->
           <div class="tour-nav-bar">
             <div style="display:flex; align-items:center; gap:8px;">
               <span style="font-weight:700; color:var(--text-gold);" id="tourLabel">Экскурсия:</span>
-              <button class="btn btn-outline btn-sm" onclick="App.tourStep(-1)">◄ <span id="tourPrev">Пред.</span></button>
-              <button class="btn btn-outline btn-sm" onclick="App.tourStep(1)"><span id="tourNext">След.</span> ►</button>
+              <button class="btn btn-outline btn-sm" onclick="App.tourStep(-1, this)">◄ <span id="tourPrev">Пред.</span></button>
+              <button class="btn btn-outline btn-sm" onclick="App.tourStep(1, this)"><span id="tourNext">След.</span> ►</button>
               <span id="tourCurrentName" style="color:#fff; font-weight:600;">Астана</span>
             </div>
             <div class="history-fav-drawer" id="quickFavsDrawer">
@@ -1452,63 +1503,63 @@
               <g id="layerCities">
                 <!-- 3 Republican Significance Cities -->
                 <!-- Astana (Capital) -->
-                <g class="city-pin-group" onclick="App.selectCity('astana')">
+                <g class="city-pin-group" data-city="astana">
                   <circle cx="538" cy="245" r="7" class="city-pin-circle city-republican" />
                   <polygon points="538,240 540,244 544,244 541,247 542,251 538,248 534,251 535,247 532,244 536,244" fill="#090816" />
                   <text x="548" y="249" class="city-label-text" style="fill:#FBBF24;">Астана ★</text>
                 </g>
 
                 <!-- Almaty -->
-                <g class="city-pin-group" onclick="App.selectCity('almaty_city')">
+                <g class="city-pin-group" data-city="almaty_city">
                   <circle cx="755" cy="515" r="6" class="city-pin-circle city-republican" />
                   <text x="765" y="519" class="city-label-text">Алматы</text>
                 </g>
 
                 <!-- Shymkent -->
-                <g class="city-pin-group" onclick="App.selectCity('shymkent')">
+                <g class="city-pin-group" data-city="shymkent">
                   <circle cx="560" cy="565" r="6" class="city-pin-circle city-republican" />
                   <text x="570" y="569" class="city-label-text">Шымкент</text>
                 </g>
 
                 <!-- Regional Centers -->
-                <circle cx="150" cy="205" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('oral')" /><text x="157" y="209" class="city-label-text">Орал</text>
-                <circle cx="132" cy="365" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('atyrau_c')" /><text x="140" y="369" class="city-label-text">Атырау</text>
-                <circle cx="120" cy="495" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('aktau')" /><text x="127" y="499" class="city-label-text">Ақтау</text>
-                <circle cx="285" cy="240" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('aktobe_c')" /><text x="292" y="244" class="city-label-text">Ақтөбе</text>
-                <circle cx="395" cy="180" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('kostanay_c')" /><text x="402" y="184" class="city-label-text">Қостанай</text>
-                <circle cx="510" cy="140" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('petropavl')" /><text x="517" y="144" class="city-label-text">Петропавл</text>
-                <circle cx="505" cy="195" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('kokshetau')" /><text x="512" y="199" class="city-label-text">Көкшетау</text>
-                <circle cx="670" cy="210" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('pavlodar_c')" /><text x="677" y="214" class="city-label-text">Павлодар</text>
-                <circle cx="610" cy="335" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('karaganda_c')" /><text x="617" y="339" class="city-label-text">Қарағанды</text>
-                <circle cx="450" cy="390" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('zhezkazgan')" /><text x="457" y="394" class="city-label-text">Жезқазған</text>
-                <circle cx="410" cy="475" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('kyzylorda_c')" /><text x="417" y="479" class="city-label-text">Қызылорда</text>
-                <circle cx="525" cy="535" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('turkestan_c')" /><text x="532" y="539" class="city-label-text">Түркістан</text>
-                <circle cx="635" cy="515" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('taraz')" /><text x="642" y="519" class="city-label-text">Тараз</text>
-                <circle cx="735" cy="480" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('qonayev')" /><text x="742" y="484" class="city-label-text">Қонаев</text>
-                <circle cx="810" cy="420" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('taldykorgan')" /><text x="817" y="424" class="city-label-text">Талдықорған</text>
-                <circle cx="785" cy="270" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('semey')" /><text x="792" y="274" class="city-label-text">Семей</text>
-                <circle cx="910" cy="235" r="4.5" class="city-pin-circle city-regular" onclick="App.selectCity('oskemen')" /><text x="917" y="239" class="city-label-text">Өскемен</text>
+                <circle cx="150" cy="205" r="4.5" class="city-pin-circle city-regular" data-city="oral" /><text x="157" y="209" class="city-label-text">Орал</text>
+                <circle cx="132" cy="365" r="4.5" class="city-pin-circle city-regular" data-city="atyrau_c" /><text x="140" y="369" class="city-label-text">Атырау</text>
+                <circle cx="120" cy="495" r="4.5" class="city-pin-circle city-regular" data-city="aktau" /><text x="127" y="499" class="city-label-text">Ақтау</text>
+                <circle cx="285" cy="240" r="4.5" class="city-pin-circle city-regular" data-city="aktobe_c" /><text x="292" y="244" class="city-label-text">Ақтөбе</text>
+                <circle cx="395" cy="180" r="4.5" class="city-pin-circle city-regular" data-city="kostanay_c" /><text x="402" y="184" class="city-label-text">Қостанай</text>
+                <circle cx="510" cy="140" r="4.5" class="city-pin-circle city-regular" data-city="petropavl" /><text x="517" y="144" class="city-label-text">Петропавл</text>
+                <circle cx="505" cy="195" r="4.5" class="city-pin-circle city-regular" data-city="kokshetau" /><text x="512" y="199" class="city-label-text">Көкшетау</text>
+                <circle cx="670" cy="210" r="4.5" class="city-pin-circle city-regular" data-city="pavlodar_c" /><text x="677" y="214" class="city-label-text">Павлодар</text>
+                <circle cx="610" cy="335" r="4.5" class="city-pin-circle city-regular" data-city="karaganda_c" /><text x="617" y="339" class="city-label-text">Қарағанды</text>
+                <circle cx="450" cy="390" r="4.5" class="city-pin-circle city-regular" data-city="zhezkazgan" /><text x="457" y="394" class="city-label-text">Жезқазған</text>
+                <circle cx="410" cy="475" r="4.5" class="city-pin-circle city-regular" data-city="kyzylorda_c" /><text x="417" y="479" class="city-label-text">Қызылорда</text>
+                <circle cx="525" cy="535" r="4.5" class="city-pin-circle city-regular" data-city="turkestan_c" /><text x="532" y="539" class="city-label-text">Түркістан</text>
+                <circle cx="635" cy="515" r="4.5" class="city-pin-circle city-regular" data-city="taraz" /><text x="642" y="519" class="city-label-text">Тараз</text>
+                <circle cx="735" cy="480" r="4.5" class="city-pin-circle city-regular" data-city="qonayev" /><text x="742" y="484" class="city-label-text">Қонаев</text>
+                <circle cx="810" cy="420" r="4.5" class="city-pin-circle city-regular" data-city="taldykorgan" /><text x="817" y="424" class="city-label-text">Талдықорған</text>
+                <circle cx="785" cy="270" r="4.5" class="city-pin-circle city-regular" data-city="semey" /><text x="792" y="274" class="city-label-text">Семей</text>
+                <circle cx="910" cy="235" r="4.5" class="city-pin-circle city-regular" data-city="oskemen" /><text x="917" y="239" class="city-label-text">Өскемен</text>
               </g>
 
               <!-- Layer 4: Region Labels -->
               <g id="layerLabels">
-                <text x="140" y="250" class="region-label-centroid">Батыс Қазақстан</text>
-                <text x="150" y="395" class="region-label-centroid">Атырау</text>
-                <text x="170" y="515" class="region-label-centroid">Маңғыстау</text>
-                <text x="280" y="320" class="region-label-centroid">Ақтөбе</text>
-                <text x="410" y="260" class="region-label-centroid">Қостанай</text>
-                <text x="530" y="165" class="region-label-centroid">Солтүстік Қазақстан</text>
-                <text x="525" y="285" class="region-label-centroid">Ақмола</text>
-                <text x="680" y="250" class="region-label-centroid">Павлодар</text>
-                <text x="640" y="375" class="region-label-centroid">Қарағанды</text>
-                <text x="440" y="425" class="region-label-centroid">Ұлытау</text>
-                <text x="370" y="490" class="region-label-centroid">Қызылорда</text>
-                <text x="545" y="565" class="region-label-centroid">Түркістан</text>
-                <text x="635" y="485" class="region-label-centroid">Жамбыл</text>
-                <text x="745" y="465" class="region-label-centroid">Алматы облысы</text>
-                <text x="825" y="395" class="region-label-centroid">Жетісу</text>
-                <text x="795" y="310" class="region-label-centroid">Абай</text>
-                <text x="925" y="270" class="region-label-centroid">Шығыс Қазақстан</text>
+                <text x="140" y="250" class="region-label-centroid" data-region-label="west_kz">Батыс Қазақстан</text>
+                <text x="150" y="395" class="region-label-centroid" data-region-label="atyrau">Атырау</text>
+                <text x="170" y="515" class="region-label-centroid" data-region-label="mangystau">Маңғыстау</text>
+                <text x="280" y="320" class="region-label-centroid" data-region-label="aktobe">Ақтөбе</text>
+                <text x="410" y="260" class="region-label-centroid" data-region-label="kostanay">Қостанай</text>
+                <text x="530" y="165" class="region-label-centroid" data-region-label="north_kz">Солтүстік Қазақстан</text>
+                <text x="525" y="285" class="region-label-centroid" data-region-label="akmola">Ақмола</text>
+                <text x="680" y="250" class="region-label-centroid" data-region-label="pavlodar">Павлодар</text>
+                <text x="640" y="375" class="region-label-centroid" data-region-label="karaganda">Қарағанды</text>
+                <text x="440" y="425" class="region-label-centroid" data-region-label="ulytau">Ұлытау</text>
+                <text x="370" y="490" class="region-label-centroid" data-region-label="kyzylorda">Қызылорда</text>
+                <text x="545" y="565" class="region-label-centroid" data-region-label="turkestan">Түркістан</text>
+                <text x="635" y="485" class="region-label-centroid" data-region-label="zhambyl">Жамбыл</text>
+                <text x="745" y="465" class="region-label-centroid" data-region-label="almaty_obl">Алматы облысы</text>
+                <text x="825" y="395" class="region-label-centroid" data-region-label="zhetysu">Жетісу</text>
+                <text x="795" y="310" class="region-label-centroid" data-region-label="abai">Абай</text>
+                <text x="925" y="270" class="region-label-centroid" data-region-label="east_kz">Шығыс Қазақстан</text>
               </g>
             </svg>
 
@@ -1542,16 +1593,20 @@
         </div>
 
         <!-- Right: Region Dossier / Info Panel -->
-        <div class="map-sidebar-card" id="mapSidebarCard">
+        <div id="mapSidebarSlot">
+        <div class="map-sidebar-card" id="mapSidebarCard" data-noi18n>
           <div class="dossier-top-row">
             <div>
               <span class="info-header-badge" id="infoRegionType">Область Казахстана</span>
               <h2 class="info-region-title" id="infoRegionTitle">Астана</h2>
               <div class="info-region-kz" id="infoRegionKz">Астана қаласы</div>
             </div>
-            <button class="btn-fav-star" id="btnToggleFavorite" onclick="App.toggleCurrentFavorite()" title="Добавить в избранное">
-              ★
-            </button>
+            <div class="dossier-actions">
+              <button type="button" class="btn-fav-star" id="btnToggleFavorite" onclick="App.toggleCurrentFavorite()" title="В избранное">
+                ★
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnCloseRegionCard" onclick="App.closeRegionCard()" aria-label="Закрыть карточку" title="Закрыть карточку" autofocus>×</button>
+            </div>
           </div>
 
           <div class="info-metrics-grid">
@@ -1602,8 +1657,11 @@
               ⚖️ <span id="lblCompareWith">Сравнить</span>
             </button>
           </div>
+          <p class="map-context-note" id="mapPopulationNote">Численность населения показана по архивным данным приложения за 2024 год.</p>
+        </div>
         </div>
       </div>
+      <dialog id="mapRegionDialog" aria-labelledby="infoRegionTitle"></dialog>
     </section>
 
     <!-- VIEW 2: TRAINER & QUIZ SCREEN -->
@@ -1882,7 +1940,7 @@
       }
     };
 
-    // --- Comprehensive Verified Geographic Database (Post-2022 Reform) ---
+    // --- Teaching map dataset: schematic boundaries and archived figures ---
     const KAZAKHSTAN_REGIONS = [
       {
         id: 'west_kz',
@@ -2306,10 +2364,37 @@
       trainerMistakePool: [],
       customQuestions: [],
 
+      regionCardOpener: null,
+      regionCardVisible: true,
+      dialogMedia: window.matchMedia('(max-width: 1100px)'),
+
       init() {
         this.loadState();
+        const requestedLanguage = new URLSearchParams(location.search).get('lang');
+        if (requestedLanguage === 'ru') this.currentLang = 'ru';
+        if (requestedLanguage === 'kk') this.currentLang = 'kz';
         this.initMapInteractions();
-        this.selectRegion('astana');
+        this.regionCardVisible = !this.dialogMedia.matches;
+        const card = document.getElementById('mapSidebarCard');
+        card.hidden = !this.regionCardVisible;
+        const dialog = document.getElementById('mapRegionDialog');
+        dialog.addEventListener('close', () => {
+          if (!dialog.open && card.parentElement === dialog) this.closeRegionCard();
+        });
+        dialog.addEventListener('click', e => {
+          if (e.target === dialog) this.closeRegionCard();
+        });
+        this.dialogMedia.addEventListener('change', () => {
+          if (!this.regionCardVisible) return;
+          const currentlyVisible = this.selectedRegionId;
+          this.closeRegionCard(false);
+          if (!this.dialogMedia.matches) {
+            this.selectRegion(currentlyVisible);
+            this.regionCardVisible = true;
+            card.hidden = false;
+          }
+        });
+        this.selectRegion(this.selectedRegionId);
         this.initComparisonSelectors();
         this.renderFavoritesPills();
         this.renderCustomQuestionsList();
@@ -2328,6 +2413,7 @@
             this.favorites = Array.isArray(data.favorites) ? data.favorites : this.favorites;
             this.recentlyViewed = Array.isArray(data.recentlyViewed) ? data.recentlyViewed : this.recentlyViewed;
             if (data.lang && ['ru', 'kz', 'en'].includes(data.lang)) this.currentLang = data.lang;
+            if (KAZAKHSTAN_REGIONS.some(region => region.id === data.selectedRegionId)) this.selectedRegionId = data.selectedRegionId;
             if (data.activeLayers) this.activeLayers = Object.assign(this.activeLayers, data.activeLayers);
           }
         } catch(e) {}
@@ -2342,6 +2428,7 @@
             favorites: this.favorites,
             recentlyViewed: this.recentlyViewed,
             lang: this.currentLang,
+            selectedRegionId: this.selectedRegionId,
             activeLayers: this.activeLayers
           };
           localStorage.setItem('ustazlab_kazakhstan_map_v1', JSON.stringify(payload));
@@ -2349,6 +2436,7 @@
       },
 
       showView(viewName) {
+        if (viewName !== 'map' && document.getElementById('mapRegionDialog').open) this.closeRegionCard(false);
         this.currentView = viewName;
         document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
         const target = document.getElementById('view-' + viewName);
@@ -2373,8 +2461,42 @@
         this.showToast(lang === 'kz' ? 'Қазақ тілі таңдалды' : (lang === 'en' ? 'English language selected' : 'Выбран русский язык'));
       },
 
+      phrase(ru, kz, en) { return ({ ru, kz, en })[this.currentLang] ?? ru; },
+
+      localizedName(entry) {
+        return this.phrase(entry.nameRu, entry.nameKz, entry.nameEn);
+      },
+
       applyLanguage() {
         const lang = this.currentLang;
+        document.documentElement.lang = lang === 'kz' ? 'kk' : lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+          btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+        });
+        const closeLabel = this.phrase('Закрыть карточку', 'Карточканы жабу', 'Close region card');
+        const close = document.getElementById('btnCloseRegionCard');
+        close.setAttribute('aria-label', closeLabel);
+        close.title = closeLabel;
+        document.getElementById('regionChooserLabel').textContent = this.phrase('Область или город', 'Облыс немесе қала', 'Region or city');
+        document.getElementById('btnOpenRegionCard').textContent = this.phrase('Открыть карточку', 'Карточканы ашу', 'Open region card');
+        document.getElementById('mapSchematicNote').textContent = this.phrase(
+          'Учебная схема: контуры условные.',
+          'Оқу сызбасы: шекаралар шартты.',
+          'Learning diagram: approximate boundaries.');
+        const source = document.getElementById('mapSourceLink');
+        source.href = lang === 'kz'
+          ? 'https://stat.gov.kz/industries/social-statistics/demography/publications/513339/'
+          : 'https://stat.gov.kz/ru/industries/social-statistics/demography/publications/335821/';
+        source.textContent = this.phrase('Административное деление на 1 июля 2026 (БНС)',
+          '2026 жылғы 1 шілдедегі әкімшілік бөлініс (ҰСБ)', 'Administrative divisions on 1 July 2026 (BNS, RU)');
+        document.getElementById('mapPopulationNote').textContent = this.phrase(
+          'Численность населения показана по архивным данным приложения за 2024 год.',
+          'Халық саны қолданбаның 2024 жылғы мұрағат дерегі бойынша берілген.',
+          'Population figures are archived 2024 values from this app.');
+        this.renderRegionChooser();
+        this.updateMapLabels();
+        this.renderFavoritesPills();
 
         // Header Nav
         document.getElementById('navMapText').textContent = lang === 'kz' ? 'Карта' : (lang === 'en' ? 'Map' : 'Карта');
@@ -2385,6 +2507,8 @@
         // Search placeholder
         const searchInput = document.getElementById('mapSearchInput');
         if (searchInput) {
+          searchInput.setAttribute('aria-label', this.phrase('Поиск на карте', 'Картадан іздеу', 'Search map'));
+          if (searchInput.getAttribute('aria-expanded') === 'true') this.handleSearchInput({ target: searchInput });
           searchInput.placeholder = lang === 'kz' 
             ? 'Облыс, қала, өзен, көл іздеу...' 
             : (lang === 'en' ? 'Search region, city, river, lake...' : 'Поиск области, города, реки, озера...');
@@ -2428,7 +2552,7 @@
         document.getElementById('lblBtnRepeat').textContent = lang === 'kz' ? 'Қателерді қайталау' : (lang === 'en' ? 'Repeat Mistakes' : 'Повторить ошибки');
 
         // Re-render currently selected region & tour
-        this.selectRegion(this.selectedRegionId || 'astana');
+        this.selectRegion(this.selectedRegionId || 'astana', false);
         if (this.currentView === 'compare') this.updateComparison();
         if (this.currentView === 'trainer') this.initTrainerMode(this.trainerMode);
       },
@@ -2461,49 +2585,133 @@
         const svg = document.getElementById('kzSvgMap');
         if (!box || !svg) return;
 
-        // Pointer drag pan
-        box.addEventListener('pointerdown', (e) => {
-          if (e.target.classList.contains('hud-btn')) return;
-          this.isPanning = true;
-          this.panStartX = e.clientX - this.mapPanX;
-          this.panStartY = e.clientY - this.mapPanY;
-          box.setPointerCapture(e.pointerId);
+        // Keep tap/click on the original region. Capture only after deliberate drag.
+        let pointer = null;
+        let ignoredClick = false;
+        box.addEventListener('pointerdown', e => {
+          if (!e.isPrimary || e.button !== 0 || e.target.closest('button')) return;
+          ignoredClick = false;
+          pointer = {
+            id: e.pointerId, x: e.clientX, y: e.clientY,
+            startX: this.mapPanX, startY: this.mapPanY, moved: false
+          };
         });
-
-        box.addEventListener('pointermove', (e) => {
-          if (!this.isPanning) return;
-          this.mapPanX = e.clientX - this.panStartX;
-          this.mapPanY = e.clientY - this.panStartY;
+        box.addEventListener('pointermove', e => {
+          if (!pointer || e.pointerId !== pointer.id) return;
+          const dx = e.clientX - pointer.x;
+          const dy = e.clientY - pointer.y;
+          if (!pointer.moved) {
+            if (Math.hypot(dx, dy) < 7) return;
+            pointer.moved = true;
+            box.setPointerCapture(e.pointerId);
+          }
+          this.mapPanX = pointer.startX + dx;
+          this.mapPanY = pointer.startY + dy;
           this.updateSvgTransform();
         });
-
-        const stopPan = (e) => {
-          if (this.isPanning) {
-            this.isPanning = false;
-            try { box.releasePointerCapture(e.pointerId); } catch(err) {}
-          }
+        const stopPan = e => {
+          if (!pointer || e.pointerId !== pointer.id) return;
+          ignoredClick = pointer.moved;
+          pointer = null;
         };
         box.addEventListener('pointerup', stopPan);
         box.addEventListener('pointercancel', stopPan);
+        box.addEventListener('lostpointercapture', stopPan);
+        box.addEventListener('pointerleave', e => {
+          if (pointer && !pointer.moved) stopPan(e);
+        });
 
-        // Wheel Zoom
-        box.addEventListener('wheel', (e) => {
+        box.addEventListener('wheel', e => {
           e.preventDefault();
-          const zoomFactor = e.deltaY < 0 ? 1.15 : 0.87;
-          this.zoomMap(zoomFactor);
+          this.zoomMap(e.deltaY < 0 ? 1.15 : 0.87);
         }, { passive: false });
 
-        // SVG Path Click Delegation
-        svg.addEventListener('click', (e) => {
-          const regionEl = e.target.closest('.region-path');
-          if (regionEl) {
-            const regId = regionEl.dataset.id;
-            if (regId) {
-              AudioEngine.playClick();
-              this.selectRegion(regId);
-            }
+        svg.addEventListener('click', e => {
+          if (ignoredClick) return;
+          const region = e.target.closest('.region-path');
+          const city = e.target.closest('[data-city]');
+          if (region) this.userSelectRegion(region.dataset.id, region);
+          else if (city) this.selectCity(city.dataset.city, document.getElementById('btnOpenRegionCard'));
+        });
+        svg.addEventListener('keydown', e => {
+          const region = e.target.closest('.region-path');
+          if (!region || !['Enter', ' '].includes(e.key)) return;
+          e.preventDefault();
+          this.userSelectRegion(region.dataset.id, region);
+        });
+
+        const input = document.getElementById('mapSearchInput');
+        const results = document.getElementById('searchAutocompleteList');
+        document.querySelector('.map-search-wrap').addEventListener('keydown', e => {
+          if (input.getAttribute('aria-expanded') !== 'true') return;
+          const options = [...results.querySelectorAll('button')];
+          const current = options.indexOf(document.activeElement);
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            this.hideSearchResults();
+            input.focus();
+          } else if (e.key === 'Enter' && current === -1 && options[0]) {
+            e.preventDefault();
+            options[0].click();
+          } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            const next = e.key === 'ArrowDown' ? current + 1 : current === -1 ? options.length - 1 : current - 1;
+            (options[next] || input).focus();
           }
         });
+        document.addEventListener('pointerdown', e => {
+          if (!e.target.closest('.map-search-wrap')) this.hideSearchResults();
+        });
+      },
+
+      renderRegionChooser() {
+        const select = document.getElementById('regionChooser');
+        select.replaceChildren(...KAZAKHSTAN_REGIONS.map(region => new Option(this.localizedName(region), region.id)));
+        select.value = this.selectedRegionId;
+      },
+
+      updateMapLabels() {
+        for (const region of KAZAKHSTAN_REGIONS) {
+          const shape = document.getElementById('reg_' + region.id);
+          const label = document.querySelector('[data-region-label="' + region.id + '"]');
+          if (shape) {
+            shape.setAttribute('tabindex', '0');
+            shape.setAttribute('role', 'button');
+            shape.setAttribute('aria-label', this.localizedName(region));
+          }
+          if (label) {
+            if (!label.dataset.labelKz) label.dataset.labelKz = label.textContent;
+            label.textContent = this.phrase(
+              region.nameRu.replace(/ область$/, ''), label.dataset.labelKz, region.nameEn.replace(/ Region$/, ''));
+          }
+        }
+      },
+
+      userSelectRegion(id, opener) {
+        if (!this.selectRegion(id)) return;
+        AudioEngine.playClick();
+        const card = document.getElementById('mapSidebarCard');
+        const dialog = document.getElementById('mapRegionDialog');
+        this.regionCardOpener = opener;
+        this.regionCardVisible = true;
+        card.hidden = false;
+        if (this.dialogMedia.matches && typeof dialog.showModal === 'function') {
+          if (card.parentElement !== dialog) dialog.append(card);
+          if (!dialog.open) dialog.showModal();
+        }
+        document.getElementById('btnCloseRegionCard').focus();
+      },
+
+      closeRegionCard(restoreFocus = true) {
+        const dialog = document.getElementById('mapRegionDialog');
+        const card = document.getElementById('mapSidebarCard');
+        const opener = this.regionCardOpener;
+        this.regionCardVisible = false;
+        this.regionCardOpener = null;
+        if (dialog.open) dialog.close();
+        document.getElementById('mapSidebarSlot').append(card);
+        card.hidden = true;
+        if (restoreFocus) (opener?.isConnected ? opener : document.getElementById('btnOpenRegionCard')).focus();
       },
 
       zoomMap(factor) {
@@ -2550,22 +2758,25 @@
         this.showToast(this.contourMode ? 'Режим контурной карты (подписи скрыты)' : 'Подписи восстановлены');
       },
 
-      selectRegion(regionId) {
-        this.selectedRegionId = regionId;
+      selectRegion(regionId, store = true) {
         const reg = KAZAKHSTAN_REGIONS.find(r => r.id === regionId);
-        if (!reg) return;
+        if (!reg) return false;
+        this.selectedRegionId = regionId;
 
         // Update recently viewed
         if (!this.recentlyViewed.includes(regionId)) {
           this.recentlyViewed.unshift(regionId);
           if (this.recentlyViewed.length > 5) this.recentlyViewed.pop();
-          this.saveState();
         }
+        if (store) this.saveState();
 
         // Highlight SVG path
-        document.querySelectorAll('.region-path').forEach(p => p.classList.remove('selected'));
-        const targetPath = document.getElementById('reg_' + regionId);
-        if (targetPath) targetPath.classList.add('selected');
+        document.querySelectorAll('.region-path').forEach(path => {
+          const isSelected = path.dataset.id === regionId;
+          path.classList.toggle('selected', isSelected);
+          path.setAttribute('aria-pressed', String(isSelected));
+        });
+        document.getElementById('regionChooser').value = regionId;
 
         // Update Dossier Sidepanel
         const isRepCity = (regionId === 'astana' || regionId === 'almaty_city' || regionId === 'shymkent');
@@ -2573,9 +2784,10 @@
           ? (this.currentLang === 'kz' ? 'Республикалық маңызы бар қала' : (this.currentLang === 'en' ? 'City of Republican Significance' : 'Город республиканского значения'))
           : (this.currentLang === 'kz' ? 'Қазақстан Республикасының облысы' : (this.currentLang === 'en' ? 'Region of Kazakhstan' : 'Область Республики Казахстан'));
 
-        const title = this.currentLang === 'kz' ? reg.nameKz : (this.currentLang === 'en' ? reg.nameEn : reg.nameRu);
+        const title = this.localizedName(reg);
         document.getElementById('infoRegionTitle').textContent = title;
         document.getElementById('infoRegionKz').textContent = reg.nameKz;
+        document.getElementById('infoRegionKz').hidden = this.currentLang === 'kz';
 
         document.getElementById('infoAdminCenter').textContent = this.currentLang === 'kz' ? reg.centerKz : (this.currentLang === 'en' ? reg.centerEn : reg.center);
         document.getElementById('infoArea').textContent = reg.areaKm2;
@@ -2591,10 +2803,10 @@
 
         // Update Tour current label
         document.getElementById('tourCurrentName').textContent = title;
+        return true;
       },
 
-      selectCity(cityCode) {
-        AudioEngine.playClick();
+      selectCity(cityCode, opener) {
         const cityMap = {
           astana: 'astana',
           almaty_city: 'almaty_city',
@@ -2617,8 +2829,8 @@
           semey: 'abai',
           oskemen: 'east_kz'
         };
-        const targetReg = cityMap[cityCode] || 'astana';
-        this.selectRegion(targetReg);
+        const targetReg = cityMap[cityCode];
+        if (targetReg) this.userSelectRegion(targetReg, opener);
       },
 
       // --- Favorites System ---
@@ -2646,73 +2858,83 @@
         this.favorites.forEach(id => {
           const reg = KAZAKHSTAN_REGIONS.find(r => r.id === id);
           if (!reg) return;
-          const pill = document.createElement('span');
+          const pill = document.createElement('button');
+          pill.type = 'button';
           pill.className = 'quick-jump-pill';
           pill.style.fontSize = '11px';
           pill.style.padding = '3px 7px';
-          pill.textContent = '★ ' + (this.currentLang === 'kz' ? reg.nameKz.split(' ')[0] : reg.nameRu.split(' ')[0]);
-          pill.onclick = () => this.selectRegion(id);
+          pill.textContent = '★ ' + this.localizedName(reg).split(' ')[0];
+          pill.onclick = () => this.userSelectRegion(id, pill);
           container.appendChild(pill);
         });
       },
 
       // --- Guided Tour Step ---
-      tourStep(dir) {
+      tourStep(dir, opener) {
         this.tourIndex = (this.tourIndex + dir + KAZAKHSTAN_REGIONS.length) % KAZAKHSTAN_REGIONS.length;
         const target = KAZAKHSTAN_REGIONS[this.tourIndex];
         if (target) {
-          AudioEngine.playClick();
-          this.selectRegion(target.id);
+          this.userSelectRegion(target.id, opener);
         }
       },
 
       // --- Search Bar with Autocomplete ---
-      handleSearchInput(e) {
-        const query = e.target.value.toLowerCase().trim();
+      hideSearchResults() {
+        const input = document.getElementById('mapSearchInput');
         const dropdown = document.getElementById('searchAutocompleteList');
+        input.setAttribute('aria-expanded', 'false');
+        dropdown.style.display = 'none';
+      },
+
+      handleSearchInput(e) {
+        const input = e.target;
+        const query = input.value.toLowerCase().trim();
+        const dropdown = document.getElementById('searchAutocompleteList');
+        dropdown.replaceChildren();
         if (!query) {
-          dropdown.style.display = 'none';
+          this.hideSearchResults();
           return;
         }
 
-        let matches = [];
-        KAZAKHSTAN_REGIONS.forEach(r => {
-          if (r.nameRu.toLowerCase().includes(query) || r.nameKz.toLowerCase().includes(query) || r.center.toLowerCase().includes(query)) {
-            matches.push({ type: 'Регион / Қала', name: r.nameRu, id: r.id });
+        const matchesTerm = (...names) => names.some(name => name?.toLowerCase().includes(query));
+        const groups = [
+          [KAZAKHSTAN_REGIONS, this.phrase('Область / город', 'Облыс / қала', 'Region / city'), true],
+          [PHYSICAL_FEATURES.waters, this.phrase('Водный объект', 'Су нысаны', 'Body of water'), false],
+          [PHYSICAL_FEATURES.mountains, this.phrase('Горы / рельеф', 'Таулар / жер бедері', 'Mountains / relief'), false]
+        ];
+        let count = 0;
+        for (const [items, type, isRegion] of groups) {
+          for (const item of items) {
+            if (count >= 8 || !matchesTerm(item.nameRu, item.nameKz, item.nameEn, item.center, item.centerKz, item.centerEn)) continue;
+            const btn = document.createElement('button');
+            btn.className = 'search-result-item';
+            btn.type = 'button';
+            const title = document.createElement('span');
+            title.textContent = this.localizedName(item);
+            const category = document.createElement('small');
+            category.textContent = type;
+            btn.append(title, category);
+            btn.onclick = () => {
+              this.hideSearchResults();
+              input.value = '';
+              if (isRegion) this.userSelectRegion(item.id, input);
+              else {
+                this.showToast(this.localizedName(item));
+                input.focus();
+              }
+            };
+            dropdown.append(btn);
+            count++;
           }
-        });
-        PHYSICAL_FEATURES.waters.forEach(w => {
-          if (w.nameRu.toLowerCase().includes(query) || w.nameKz.toLowerCase().includes(query)) {
-            matches.push({ type: 'Водный объект', name: w.nameRu, id: w.id });
-          }
-        });
-        PHYSICAL_FEATURES.mountains.forEach(m => {
-          if (m.nameRu.toLowerCase().includes(query) || m.nameKz.toLowerCase().includes(query)) {
-            matches.push({ type: 'Горы / Рельеф', name: m.nameRu, id: m.id });
-          }
-        });
-
-        if (matches.length === 0) {
-          dropdown.style.display = 'none';
-          return;
         }
-
-        dropdown.innerHTML = '';
-        matches.slice(0, 8).forEach(item => {
-          const div = document.createElement('div');
-          div.className = 'search-result-item';
-          div.innerHTML = '<span>' + item.name + '</span><span style="color:var(--text-muted); font-size:11px;">' + item.type + '</span>';
-          div.onclick = () => {
-            if (KAZAKHSTAN_REGIONS.some(r => r.id === item.id)) {
-              this.selectRegion(item.id);
-            } else {
-              this.showToast(item.name + ' выделен на карте');
-            }
-            dropdown.style.display = 'none';
-            document.getElementById('mapSearchInput').value = '';
-          };
-          dropdown.appendChild(div);
-        });
+        if (count === 0) {
+          const status = document.createElement('span');
+          status.className = 'search-result-item';
+          status.setAttribute('role', 'status');
+          status.textContent = this.phrase('Ничего не найдено', 'Ештеңе табылмады', 'No results');
+          dropdown.append(status);
+        }
+        input.setAttribute('aria-expanded', 'true');
         dropdown.style.display = 'block';
       },
 
@@ -3094,7 +3316,7 @@
       App.init();
     });
   </script>
-<script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=23" defer></script>
+<script src="/assets/js/i18n.js?v=60"></script>
+<script src="/assets/js/brand.js?v=26" defer></script>
 </body>
 </html>

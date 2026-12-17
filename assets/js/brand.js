@@ -1,9 +1,9 @@
 /* Tools use the same Animata buttons as the site: the shared library maps each button to its purpose. */
 (function () {
   if (document.querySelector('link[href*="an-buttons.css"]')) return;
-  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/css/an-buttons.css?v=8';
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/css/an-buttons.css?v=10';
   document.head.appendChild(l);
-  var s = document.createElement('script'); s.src = '/assets/js/an-buttons.js?v=3'; s.defer = true;
+  var s = document.createElement('script'); s.src = '/assets/js/an-buttons.js?v=4'; s.defer = true;
   document.head.appendChild(s);
 })();
 /* CSV for Excel in Kazakhstan and Russia: the tools write ordinary comma CSV; ulExcelCsv turns it into what Excel opens
@@ -171,14 +171,13 @@ window.ulExcelCsv = function (text) {
     if (b || !document.body) return;
     var kk = document.documentElement.lang === 'kk';
     b = document.createElement('div');
-    b.id = 'ulOffline'; b.setAttribute('role', 'status');
-    b.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99999;width:min(560px,calc(100vw - 24px));display:flex;gap:10px;align-items:center;padding:10px 10px 10px 14px;border-radius:14px;background:#fef3c7;border:1.5px solid #fcd34d;color:#000;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 10px 28px -10px rgba(0,0,0,.35)';
-    b.innerHTML = '<span style="flex:1"></span><button type="button" style="border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:#000;padding:4px 8px">×</button>';
-    b.firstChild.textContent = kk ? 'Интернет жоқ. Құрал жұмыс істейді, деректер осы браузерде сақталады.' : 'Нет интернета. Инструмент работает, данные сохраняются в этом браузере.';
-    setTimeout(function () { b.remove(); }, 8000); // a short notice: it must not cover the tool's own buttons
+    b.id = 'ulOffline'; b.className = 'ul-inline-offline';
+    b.innerHTML = '<span role="status"></span><button type="button" class="ul-inline-action an-skip">×</button>';
+    b.firstChild.textContent = kk ? 'Интернет жоқ. Осы құрылғыда сақталған беттер мен деректер қолжетімді.' : 'Нет интернета. Доступны страницы и данные, сохранённые на этом устройстве.';
     b.lastChild.setAttribute('aria-label', kk ? 'Жабу' : 'Закрыть');
     b.lastChild.onclick = function () { b.remove(); };
-    document.body.appendChild(b);
+    if (window.UL_I18N && window.UL_I18N.mountToolChrome) window.UL_I18N.mountToolChrome(b,false);
+    else document.body.prepend(b);
   }
   addEventListener('offline', strip);
   addEventListener('online', function () { saved = false; strip(); });

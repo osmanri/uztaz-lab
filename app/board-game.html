@@ -1101,6 +1101,13 @@ button, input, select, textarea {
   color: #FFF;
 }
 
+#btn-close-print-cards {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+
 .task-card-header {
   display: flex;
   align-items: center;
@@ -1498,7 +1505,7 @@ button, input, select, textarea {
 }
 
   </style>
-<style id="ul-mobile-fix">@media(max-width:600px){.app-header{flex-wrap:wrap;gap:10px}.header-actions{flex-wrap:wrap;max-width:100%}}</style>
+<style id="ul-mobile-fix">@media(max-width:600px){.app-header{height:auto;min-height:64px;flex-wrap:wrap;gap:10px}.header-actions{flex-wrap:wrap;max-width:100%}}</style>
 <style id="ul-lang-dark">.header-actions button.lang-switch-top{color:#fff}</style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
@@ -1616,7 +1623,7 @@ button, input, select, textarea {
             ">🔄</button>
             <button class="btn-icon" title="Скачать поле в PNG" onclick="app.exportBoardPng()">📷</button>
             <button class="btn-icon" title="Печать поля" onclick="app.printBoard()">🖨️</button>
-            <button class="btn-icon" title="Печать карточек заданий" onclick="app.printCards()">📑</button>
+            <button class="btn-icon" id="btn-print-cards" title="Печать карточек заданий" aria-haspopup="dialog" onclick="app.printCards()">📑</button>
           </div>
 
           <!-- Board Scroll Viewport -->
@@ -1921,10 +1928,10 @@ button, input, select, textarea {
   </div>
 
   <!-- 6. Print Cards Hidden Sheet -->
-  <div class="modal-overlay" id="modal-print-cards">
-    <div class="modal-dialog" style="max-width:800px;">
-      <button class="modal-close-btn" onclick="app.closeModal('modal-print-cards')">✕</button>
-      <h3 style="color:#FFF; margin-bottom:16px;">Печать карточек заданий</h3>
+  <div class="modal-overlay" id="modal-print-cards" inert aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="print-cards-title" style="max-width:800px;">
+      <button class="modal-close-btn" id="btn-close-print-cards" type="button" aria-label="Закрыть" onclick="app.closeModal('modal-print-cards')">✕</button>
+      <h3 id="print-cards-title" data-i18n="btnPrintCards" style="color:#FFF; margin-bottom:16px; padding-inline-end:52px;">Печать карточек заданий</h3>
       <div class="print-cards-grid" id="print-cards-grid-content">
         <!-- Rendered for printing -->
       </div>
@@ -7472,6 +7479,7 @@ class BoardGameApp {
 
     this.initBoardView();
     this.switchView('view-game');
+    window.scrollTo(0, 0);
     this.logEvent(`🎮 ${this.t('appTitle')}: Партия началась! Первым ходит ${this.players[0].name}.`);
     audio.playSuccess();
   }
@@ -8399,6 +8407,12 @@ class BoardGameApp {
     const modal = document.getElementById(modalId);
     if (modal) modal.classList.remove('open');
     this.activeModal = null;
+    if (modal && modalId === 'modal-print-cards') {
+      clearTimeout(this.printCardsTimer);
+      document.getElementById('btn-print-cards')?.focus();
+      modal.inert = true;
+      modal.setAttribute('aria-hidden', 'true');
+    }
   }
 
   onCellClicked(idx) {
@@ -8767,8 +8781,14 @@ class BoardGameApp {
       </div>
     `).join('');
 
+    this.activeModal = 'print-cards';
+    modal.inert = false;
+    modal.removeAttribute('aria-hidden');
     modal.classList.add('open');
-    setTimeout(() => { window.print(); }, 300);
+    const close = document.getElementById('btn-close-print-cards');
+    close.setAttribute('aria-label', this.t('btnClose'));
+    close.focus();
+    this.printCardsTimer = setTimeout(() => { window.print(); }, 300);
   }
 
   // --- VIEWS RENDERER ---
@@ -8847,7 +8867,13 @@ const app = new BoardGameApp();
 
 // Keyboard Shortcuts
 document.addEventListener('keydown', (e) => {
+  if (app.activeModal === 'print-cards' && e.key === 'Tab') {
+    e.preventDefault();
+    document.getElementById('btn-close-print-cards')?.focus();
+    return;
+  }
   if (e.code === 'Space' || e.code === 'Enter') {
+    if (e.target instanceof Element && e.target.closest('#btn-print-cards')) return;
     const rollBtn = document.getElementById('btn-roll-dice');
     if (rollBtn && !rollBtn.disabled && document.getElementById('view-game').classList.contains('active') && !app.activeModal) {
       e.preventDefault();
@@ -8875,7 +8901,7 @@ document.addEventListener('keydown', (e) => {
       app.renderAllViews();
     });
   </script>
-<script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=23" defer></script>
+<script src="/assets/js/i18n.js?v=60"></script>
+<script src="/assets/js/brand.js?v=26" defer></script>
 </body>
 </html>

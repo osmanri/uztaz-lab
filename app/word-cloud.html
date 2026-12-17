@@ -55,6 +55,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
   <style>
+    .d-none { display: none !important; }
+
     :root {
       --brand-gradient: linear-gradient(44.2deg, #9C00AE 0%, #6300CA 62%, #1300F6 100%);
       --brand-gradient-btn: linear-gradient(44.2deg, #9C00AE 0%, #5800D4 62%, #1300F6 100%);
@@ -233,7 +235,6 @@
 
     .cloud-word-item.highlighted {
       filter: drop-shadow(0 0 10px #9C00AE) drop-shadow(0 0 20px #1300F6);
-      font-weight: 800 !important;
     }
 
     /* Всплывающая подсказка слова */
@@ -272,6 +273,8 @@
       font-size: 0.85rem;
       font-weight: 600;
     }
+
+    #statTopWord { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 
     .stat-pill.primary {
       background: rgba(99, 0, 202, 0.08);
@@ -932,6 +935,16 @@
         );
       }
 
+      function wordLabel(item) {
+        return STATE.showFreq ? `${item.word} (${item.count})` : item.word;
+      }
+
+      function setWordTypeface(element, fontSize) {
+        element.setAttribute('font-family', STATE.font + ', sans-serif');
+        element.setAttribute('font-size', fontSize);
+        element.setAttribute('font-weight', fontSize >= 36 ? '800' : (fontSize >= 24 ? '700' : '600'));
+      }
+
       function layoutWordCloud(words, width = 900, height = 560) {
         if (!words || words.length === 0) return [];
 
@@ -964,75 +977,106 @@
           padding = 4;
         }
 
-        topWords.forEach((item, index) => {
-          // Вычисление размера шрифта
-          const norm = (item.count - minFreq) / freqRange;
-          const fontSize = Math.round(minFontSize + norm * (maxFontSize - minFontSize));
+        const ns = 'http://www.w3.org/2000/svg';
+        const measurement = document.createElementNS(ns, 'svg');
+        measurement.setAttribute('aria-hidden', 'true');
+        measurement.style.cssText = 'position:fixed;width:1px;height:1px;overflow:visible;visibility:hidden;pointer-events:none';
+        const probe = document.createElementNS(ns, 'text');
+        measurement.appendChild(probe);
+        document.body.appendChild(measurement);
 
-          // Определение ориентации
-          let rotate = 0;
-          if (STATE.layoutMode !== 'horizontal') {
-            // Первые 2-3 слова горизонтальные, остальные могут быть вертикальными
-            if (index > 2 && Math.random() < 0.22) {
-              rotate = 90;
+        function measure(fontSize) {
+          setWordTypeface(probe, fontSize);
+          try {
+            const { x, y, width, height } = probe.getBBox();
+            if (Number.isFinite(x) && Number.isFinite(y) && width > 0 && height > 0) {
+              return { x, y, width, height };
             }
-          }
+          } catch (err) { /* Some engines cannot measure a hidden SVG. */ }
+          return { x: -1, y: -fontSize, width: Array.from(probe.textContent).length * fontSize + 2, height: fontSize * 1.25 };
+        }
 
-          // Оценка габаритов слова
-          const charFactor = STATE.font === 'JetBrains Mono' ? 0.65 : 0.60;
-          const textW = Math.round(item.word.length * fontSize * charFactor);
-          const textH = Math.round(fontSize * 0.92);
+        try {
+          topWords.forEach((item, index) => {
+            // Вычисление размера шрифта
+            const norm = (item.count - minFreq) / freqRange;
+            let fontSize = Math.round(minFontSize + norm * (maxFontSize - minFontSize));
 
-          const boxW = (rotate === 90 ? textH : textW) + padding * 2;
-          const boxH = (rotate === 90 ? textW : textH) + padding * 2;
-
-          let placedItem = null;
-
-          // Шаг угла спирали
-          const stepTheta = 0.12;
-          const aspect = height / width;
-
-          for (let theta = 0; theta < maxTheta; theta += stepTheta) {
-            const r = spiralA * theta;
-            const x = Math.round(centerX + r * Math.cos(theta) - boxW / 2);
-            const y = Math.round(centerY + (r * aspect) * Math.sin(theta) - boxH / 2);
-
-            // Проверка выхода за границы холста
-            if (x < 8 || x + boxW > width - 8 || y < 8 || y + boxH > height - 8) {
-              continue;
+            // Определение ориентации
+            let rotate = 0;
+            if (STATE.layoutMode !== 'horizontal') {
+              // Первые 2-3 слова горизонтальные, остальные могут быть вертикальными
+              if (index > 2 && Math.random() < 0.22) {
+                rotate = 90;
+              }
             }
 
-            const candidateBox = { x, y, w: boxW, h: boxH };
+            probe.textContent = wordLabel(item);
+            let bounds = measure(fontSize);
+            const usableW = width - 16 - padding * 2;
+            const usableH = height - 16 - padding * 2;
+            const fitRatio = () => Math.min(
+              usableW / (rotate === 90 ? bounds.height : bounds.width),
+              usableH / (rotate === 90 ? bounds.width : bounds.height)
+            );
+            while (fitRatio() < 1 && fontSize > 1) {
+              fontSize = Math.max(1, Math.min(fontSize - 1, Math.floor(fontSize * fitRatio())));
+              bounds = measure(fontSize);
+            }
+            if (fitRatio() < 1) return;
+            const boxW = Math.ceil(rotate === 90 ? bounds.height : bounds.width) + padding * 2;
+            const boxH = Math.ceil(rotate === 90 ? bounds.width : bounds.height) + padding * 2;
 
-            let collision = false;
-            for (const p of placed) {
-              if (boxesIntersect(candidateBox, p.box)) {
-                collision = true;
+            let placedItem = null;
+
+            // Шаг угла спирали
+            const stepTheta = 0.12;
+            const aspect = height / width;
+
+            for (let theta = 0; theta < maxTheta; theta += stepTheta) {
+              const r = spiralA * theta;
+              const x = Math.round(centerX + r * Math.cos(theta) - boxW / 2);
+              const y = Math.round(centerY + (r * aspect) * Math.sin(theta) - boxH / 2);
+
+              // Проверка выхода за границы холста
+              if (x < 8 || x + boxW > width - 8 || y < 8 || y + boxH > height - 8) {
+                continue;
+              }
+
+              const candidateBox = { x, y, w: boxW, h: boxH };
+
+              let collision = false;
+              for (const p of placed) {
+                if (boxesIntersect(candidateBox, p.box)) {
+                  collision = true;
+                  break;
+                }
+              }
+
+              if (!collision) {
+                const color = paletteColors[index % paletteColors.length];
+                placedItem = {
+                  word: item.word,
+                  count: item.count,
+                  percent: item.percent,
+                  fontSize,
+                  rotate,
+                  color,
+                  box: candidateBox,
+                  x: x + padding + (rotate === 90 ? bounds.y + bounds.height : -bounds.x),
+                  y: y + padding - (rotate === 90 ? bounds.x : bounds.y)
+                };
                 break;
               }
             }
 
-            if (!collision) {
-              const color = paletteColors[index % paletteColors.length];
-              placedItem = {
-                word: item.word,
-                count: item.count,
-                percent: item.percent,
-                fontSize,
-                rotate,
-                color,
-                box: candidateBox,
-                x: x + padding,
-                y: y + padding + (rotate === 90 ? 0 : textH)
-              };
-              break;
+            if (placedItem) {
+              placed.push(placedItem);
             }
-          }
-
-          if (placedItem) {
-            placed.push(placedItem);
-          }
-        });
+          });
+        } finally {
+          measurement.remove();
+        }
 
         return placed;
       }
@@ -1048,6 +1092,8 @@
 
         // Цвет фона обёртки
         wrapper.className = `cloud-canvas-wrapper theme-${STATE.bgTheme}`;
+        svg.innerHTML = '';
+        tooltip.classList.add('d-none');
 
         if (!placedItems || placedItems.length === 0) {
           svg.classList.add('d-none');
@@ -1057,7 +1103,6 @@
 
         placeholder.classList.add('d-none');
         svg.classList.remove('d-none');
-        svg.innerHTML = '';
 
         // Фон SVG
         const bgRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
@@ -1072,16 +1117,13 @@
         placedItems.forEach(item => {
           const textEl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
           textEl.setAttribute('class', 'cloud-word-item');
-          textEl.setAttribute('font-family', STATE.font + ', sans-serif');
-          textEl.setAttribute('font-size', item.fontSize);
-          textEl.setAttribute('font-weight', item.fontSize >= 36 ? '800' : (item.fontSize >= 24 ? '700' : '600'));
+          setWordTypeface(textEl, item.fontSize);
           textEl.setAttribute('fill', item.color);
           textEl.dataset.word = item.word;
           textEl.dataset.count = item.count;
           textEl.dataset.percent = item.percent;
 
-          const displayText = STATE.showFreq ? `${item.word} (${item.count})` : item.word;
-          textEl.textContent = displayText;
+          textEl.textContent = wordLabel(item);
 
           if (item.rotate === 90) {
             textEl.setAttribute('transform', `translate(${item.x}, ${item.y}) rotate(90)`);
@@ -1505,13 +1547,18 @@
       // ИНИЦИАЛИЗАЦИЯ И СЛУШАТЕЛИ СОБЫТИЙ
       // ==========================================
       function init() {
-        if (!loadFromLocalStorage() || !STATE.rawText) {
+        if (!loadFromLocalStorage()) {
           STATE.rawText = DEMO_TEXT;
         }
 
         syncUIWithState();
         renderCustomStopWords();
         runCloudGeneration();
+        document.fonts?.addEventListener('loadingdone', () => {
+          STATE.placedCloudItems = layoutWordCloud(STATE.processedWords);
+          renderCloudSvg(STATE.placedCloudItems);
+          document.getElementById('statFilteredWords').textContent = `В облаке: ${STATE.placedCloudItems.length}`;
+        });
 
         // Живой подсчет символов при наборе
         document.getElementById('rawTextInput').addEventListener('input', function (e) {
@@ -1567,7 +1614,7 @@
         };
         document.getElementById('checkShowFreq').onchange = (e) => {
           STATE.showFreq = e.target.checked;
-          renderCloudSvg(STATE.placedCloudItems);
+          runCloudGeneration();
         };
         document.getElementById('checkFilterStopWords').onchange = (e) => {
           STATE.filterStopWords = e.target.checked;
@@ -1666,7 +1713,7 @@
       document.addEventListener('DOMContentLoaded', init);
     })();
   </script>
-<script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=23" defer></script>
+<script src="/assets/js/i18n.js?v=60"></script>
+<script src="/assets/js/brand.js?v=26" defer></script>
 </body>
 </html>

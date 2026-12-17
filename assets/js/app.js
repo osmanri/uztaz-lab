@@ -336,22 +336,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 7. Scroll to Top Floating Button
-    const scrollTopBtn = document.getElementById('scrollToTopBtn');
-    if (scrollTopBtn) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                scrollTopBtn.classList.add('visible');
-            } else {
-                scrollTopBtn.classList.remove('visible');
-            }
-        }, { passive: true });
-
-        scrollTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
+    // 7. In-flow back-to-top action, with a valid keyboard destination.
+    const up = document.getElementById('scrollToTopBtn');
+    if (up) {
+        const region = document.createElement('div');
+        region.className = 'ul-site-utilities';
+        const footer = document.querySelector('footer');
+        if (footer) footer.before(region); else document.body.append(region);
+        region.append(up);
+        const kk = document.documentElement.lang === 'kk';
+        up.type = 'button'; up.classList.add('ul-inline-action','an-skip');
+        up.setAttribute('data-noi18n',''); up.textContent = kk ? 'Жоғары ↑' : 'Наверх ↑';
+        up.setAttribute('aria-label', kk ? 'Беттің басына өту' : 'К началу страницы');
+        up.addEventListener('click', () => {
+            const headerTarget = document.querySelector('.site-header a[href],header a[href]');
+            if (headerTarget) headerTarget.focus({preventScroll:true});
+            window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
         });
     }
 });

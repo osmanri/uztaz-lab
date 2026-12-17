@@ -260,7 +260,7 @@
       margin: 1.5rem auto;
       padding: 0 1rem;
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: 340px minmax(0, 1fr);
       gap: 1.5rem;
       align-items: start;
     }
@@ -733,30 +733,54 @@
       border-bottom: 1px solid var(--border-color);
     }
 
+    .workspace-pane, .header-container, .sidebar-pane, .card { min-width: 0; }
+    .task-solution-drawer, .key-step { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .task-unit { font-size: .9rem; color: var(--text-muted); }
+    #btnGenerate, .btn-tool, .task-answer-input, .mode-btn { min-height: 44px; }
+    .parameter-editor { margin-top: 8px; display: grid; gap: 5px; white-space: normal; }
+    .parameter-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .parameter-controls input { max-width: 7rem; min-width: 4rem; min-height: 44px; }
+    .parameter-result, #generatorError { color: #9b1c23; font-size: .85rem; }
+    #generatorError:empty { display: none; }
+    .key-answer { font-weight: 700; }
+    .keys-table { table-layout: fixed; overflow-wrap: anywhere; }
+    .keys-table th:first-child { width: 2.5rem; }
+    @media screen and (max-width: 640px) {
+      .printable-sheet, .keys-table-card { padding: 1rem; }
+      .keys-table, .keys-table tbody, .keys-table tr, .keys-table td { display: block; width: 100%; }
+      .keys-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .keys-table tr { border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 8px; }
+      .keys-table td { border: none; padding: 6px 9px; }
+      .keys-table td:last-child { border-top: 1px solid var(--border-color); }
+    }
+
     /* СТИЛИ ПЕЧАТИ (CTRL+P) */
+    @page { size: A4; margin: 14mm; }
     @media print {
       body {
         background: #fff !important;
         color: #000 !important;
       }
 
-      .app-header, .sidebar-pane, .action-toolbar, .app-footer, .no-print {
+      .app-header, .sidebar-pane, .action-toolbar, .app-footer, .no-print, #tasksContainer,
+      #ulOffline, .lang-switch {
         display: none !important;
       }
 
       .app-main {
         display: block !important;
+        margin: 0 !important;
         padding: 0 !important;
         max-width: 100% !important;
       }
 
-      body.print-mode-sheet .printable-sheet {
+      .printable-sheet {
         border: none !important;
         box-shadow: none !important;
         padding: 0 !important;
         display: flex !important;
       }
-      body.print-mode-sheet .keys-table-card {
+      .keys-table-card {
         display: none !important;
       }
 
@@ -773,6 +797,8 @@
       .sheet-scratch-box {
         border: 1px dashed #999 !important;
       }
+
+      .sheet-task-row, .keys-table tr { break-inside: avoid; }
     }
 
     /* ФУТЕР ПРИЛОЖЕНИЯ */
@@ -873,7 +899,7 @@
 
         <!-- КЛАСС -->
         <div class="form-group">
-          <label class="form-label" data-i18n="grade_label">Класс обучения:</label>
+          <label class="form-label" for="selectGrade" data-i18n="grade_label">Класс обучения:</label>
           <select class="form-select" id="selectGrade">
             <option value="2" data-i18n="grade_1_2">1–2 класс (Начальная школа)</option>
             <option value="4" selected data-i18n="grade_3_4">3–4 класс (Базовые вычисления)</option>
@@ -884,7 +910,7 @@
 
         <!-- ТЕМА -->
         <div class="form-group">
-          <label class="form-label" data-i18n="topic_label">Математическая тема:</label>
+          <label class="form-label" for="selectTopic" data-i18n="topic_label">Математическая тема:</label>
           <select class="form-select" id="selectTopic">
             <option value="all" data-i18n="topic_all">Случайный микс тем</option>
             <option value="arithmetic" selected data-i18n="topic_arithmetic">1. Арифметика (+, -, ·, :)</option>
@@ -898,7 +924,7 @@
 
         <!-- СЛОЖНОСТЬ -->
         <div class="form-group">
-          <label class="form-label" data-i18n="diff_label">Сложность:</label>
+          <label class="form-label" for="selectDifficulty" data-i18n="diff_label">Сложность:</label>
           <select class="form-select" id="selectDifficulty">
             <option value="easy" data-i18n="diff_easy">Базовый уровень</option>
             <option value="medium" selected data-i18n="diff_medium">Стандартный уровень</option>
@@ -908,7 +934,7 @@
 
         <!-- ДИАПАЗОН ЧИСЕЛ -->
         <div class="form-group">
-          <label class="form-label" data-i18n="range_label">Диапазон чисел:</label>
+          <label class="form-label" for="selectRangePreset" data-i18n="range_label">Диапазон чисел:</label>
           <select class="form-select" id="selectRangePreset">
             <option value="auto" selected data-i18n="range_auto">Авто (по классу)</option>
             <option value="1-10" data-i18n="range_1_10">В пределах 10</option>
@@ -919,30 +945,31 @@
           </select>
           <div class="range-inputs-row" id="customRangeRow" style="display: none;">
             <div>
-              <span style="font-size: 0.75rem; color: var(--text-muted);">Мин:</span>
-              <input type="number" class="form-input" id="inputMinNum" value="1">
+              <label for="inputMinNum" data-i18n="min_label">Минимум:</label>
+              <input type="number" class="form-input" id="inputMinNum" value="1" min="-10000" max="10000" step="1">
             </div>
             <div>
-              <span style="font-size: 0.75rem; color: var(--text-muted);">Макс:</span>
-              <input type="number" class="form-input" id="inputMaxNum" value="100">
+              <label for="inputMaxNum" data-i18n="max_label">Максимум:</label>
+              <input type="number" class="form-input" id="inputMaxNum" value="100" min="-10000" max="10000" step="1">
             </div>
           </div>
         </div>
 
         <!-- КОЛИЧЕСТВО ЗАДАНИЙ -->
         <div class="form-group">
-          <label class="form-label" data-i18n="count_label">Количество заданий:</label>
+          <label class="form-label" for="selectCount" data-i18n="count_label">Количество заданий:</label>
           <select class="form-select" id="selectCount">
-            <option value="5">5 заданий</option>
-            <option value="10" selected>10 заданий</option>
-            <option value="15">15 заданий</option>
-            <option value="20">20 заданий</option>
+            <option value="2" data-i18n="count_two">2 задания</option>
+            <option value="5" data-i18n="count_five">5 заданий</option>
+            <option value="10" selected data-i18n="count_ten">10 заданий</option>
+            <option value="15" data-i18n="count_15">15 заданий</option>
+            <option value="20" data-i18n="count_20">20 заданий</option>
           </select>
         </div>
 
         <!-- КОЛИЧЕСТВО ВАРИАНТОВ -->
         <div class="form-group">
-          <label class="form-label" data-i18n="variants_label">Количество вариантов:</label>
+          <label class="form-label" for="selectVariants" data-i18n="variants_label">Количество вариантов:</label>
           <select class="form-select" id="selectVariants">
             <option value="1" selected>1 вариант</option>
             <option value="2">2 варианта (А и Б)</option>
@@ -956,12 +983,13 @@
           <i class="fa fa-wand-magic-sparkles"></i>
           <span data-i18n="btn_generate">Сгенерировать задания</span>
         </button>
+        <p id="generatorError" role="alert"></p>
       </div>
 
       <!-- ПОДСКАЗКА О РЕДАКТИРОВАНИИ -->
       <div class="card" style="font-size:0.85rem; color:var(--text-muted); background:var(--bg-subtle);">
         <i class="fa fa-info-circle" style="color:var(--brand-purple);"></i>
-        <span data-i18n="badge_editable">Кликните на текст любого задания для быстрого редактирования перед печатью!</span>
+        <span data-i18n="badge_editable">Число в текстовой задаче можно изменить в разделе «Ключи ответов». Ответ пересчитается вместе с условием.</span>
       </div>
     </aside>
 
@@ -1035,10 +1063,10 @@
         <table class="keys-table">
           <thead>
             <tr>
-              <th style="width: 50px;">№</th>
-              <th>Условие задания</th>
-              <th style="width: 140px;">Верный ответ</th>
-              <th>Пошаговое решение</th>
+              <th scope="col">№</th>
+              <th scope="col" data-i18n="key_question">Условие задания</th>
+              <th scope="col" data-i18n="key_answer">Верный ответ</th>
+              <th scope="col" data-i18n="key_step">Пошаговое решение</th>
             </tr>
           </thead>
           <tbody id="keysTableBody"></tbody>
@@ -1111,6 +1139,80 @@
           return whole + ' ' + rem + '/' + red.denom;
         }
         return red.numer + '/' + red.denom;
+      }
+
+      function localizedStory(story, lang) {
+        const pick = (ru, kz, en) => ({ ru, kz, en })[lang];
+        let question, step, answer, unit, unitCode, editLabel, min = 1, max = 20, value;
+        if (story.kind === 1) {
+          const { price, count } = story;
+          answer = price * count;
+          unit = pick('тенге', 'теңге', 'KZT');
+          unitCode = 'money';
+          question = pick(
+            'Одна тетрадь стоит ' + price + ' тенге. Сколько стоят ' + count + ' таких тетрадей? Ответ дайте в тенге.',
+            'Бір дәптер ' + price + ' теңге тұрады. Осындай ' + count + ' дәптер қанша тұрады? Жауапты теңгемен жазыңыз.',
+            'One notebook costs ' + price + ' KZT. How much do ' + count + ' such notebooks cost? Answer in KZT.');
+          step = price + ' · ' + count + ' = ' + answer + ' ' + unit;
+          editLabel = pick('Количество тетрадей', 'Дәптер саны', 'Number of notebooks');
+          value = count;
+        } else if (story.kind === 2) {
+          const { speed, hours } = story;
+          answer = speed * hours;
+          unit = pick('км', 'км', 'km');
+          unitCode = 'distance';
+          question = pick(
+            'Поезд движется с постоянной скоростью ' + speed + ' км/ч в течение ' + hours + ' ч. Какое расстояние он проедет? Ответ дайте в километрах.',
+            'Пойыз ' + hours + ' сағат бойы тұрақты ' + speed + ' км/сағ жылдамдықпен жүрді. Ол қанша жол жүрді? Жауапты километрмен жазыңыз.',
+            'A train travels at a constant ' + speed + ' km/h for ' + hours + ' h. How far does it go? Answer in kilometres.');
+          step = 'S = v · t = ' + speed + ' · ' + hours + ' = ' + answer + ' ' + unit;
+          editLabel = pick('Время в пути, ч', 'Жол жүру уақыты, сағ', 'Travel time, h');
+          value = hours;
+          max = 12;
+        } else {
+          const { boxes, total } = story;
+          answer = total / boxes;
+          unit = pick('шт.', 'дана', 'pencils');
+          unitCode = 'pieces';
+          question = pick(
+            'Всего ' + total + ' карандашей разложили поровну по коробкам. Коробок: ' + boxes + '. Сколько карандашей в каждой коробке?',
+            'Барлығы ' + total + ' қарындаш ' + boxes + ' қорапқа тең бөлінді. Әр қорапта қанша қарындаш бар?',
+            'A total of ' + total + ' pencils is shared equally among ' + boxes + ' boxes. How many pencils are in each box?');
+          step = total + ' : ' + boxes + ' = ' + answer + ' ' + unit;
+          editLabel = pick('Общее число карандашей', 'Қарындаштардың жалпы саны', 'Total number of pencils');
+          value = total;
+          min = boxes;
+          max = 240;
+        }
+        return { question, step, answer, unit, unitCode, editLabel, min, max, value,
+          topicName: pick('Текстовая задача', 'Мәтіндік есеп', 'Word problem') };
+      }
+
+      function changeStory(story, value) {
+        if (!Number.isInteger(value)) return null;
+        const { min, max } = localizedStory(story, 'ru');
+        if (value < min || value > max) return null;
+        if (story.kind === 1) return { ...story, count: value };
+        if (story.kind === 2) return { ...story, hours: value };
+        return value % story.boxes === 0 ? { ...story, total: value } : null;
+      }
+
+      function createStory(kind, difficulty) {
+        const easy = difficulty === 'easy';
+        const hard = difficulty === 'hard';
+        if (kind === 1) {
+          return { kind,
+            price: easy ? randInt(2, 6) * 50 : (hard ? randInt(10, 40) * 25 : randInt(25, 100) * 5),
+            count: easy ? randInt(2, 5) : (hard ? randInt(7, 15) : randInt(3, 8)) };
+        }
+        if (kind === 2) {
+          return { kind,
+            speed: easy ? randInt(3, 7) * 10 : (hard ? randInt(10, 24) * 5 : randInt(6, 16) * 5),
+            hours: easy ? randInt(1, 3) : (hard ? randInt(3, 8) : randInt(2, 5)) };
+        }
+        const boxes = easy ? randInt(2, 4) : (hard ? randInt(6, 12) : randInt(3, 7));
+        const perBox = easy ? randInt(2, 8) : (hard ? randInt(8, 18) : randInt(4, 12));
+        return { kind: 3, boxes, total: boxes * perBox };
       }
 
       // Генерация одного задания
@@ -1294,7 +1396,8 @@
               const ans = (n * p) / 100;
               task = {
                 topicName: 'Проценты',
-                question: (lang === 'kz' ? n + ' санының ' + p + '% тап' : (lang === 'en' ? 'Find ' + p + '% of ' + n : 'Найдите ' + p + '% от числа ' + n)),
+                question: 'Найдите ' + p + '% от числа ' + n,
+                localizedQuestions: { kz: n + ' санының ' + p + '%-ын табыңыз.', en: 'Find ' + p + '% of ' + n },
                 answer: ans,
                 step: n + ' · ' + p + ' / 100 = ' + ans
               };
@@ -1304,7 +1407,8 @@
               const total = (part * 100) / p;
               task = {
                 topicName: 'Проценты',
-                question: (lang === 'kz' ? 'Егер ' + p + '%-ы ' + part + ' болса, санды тап' : (lang === 'en' ? 'Find the number if ' + p + '% of it equals ' + part : 'Найдите число, если ' + p + '% его равны ' + part)),
+                question: 'Найдите число, если ' + p + '% его равны ' + part,
+                localizedQuestions: { kz: 'Санның ' + p + '%-ы ' + part + '-ға тең. Санды табыңыз.', en: 'Find the number if ' + p + '% of it equals ' + part },
                 answer: total,
                 step: part + ' : ' + p + ' · 100 = ' + total
               };
@@ -1319,7 +1423,11 @@
             const c = a * x + b;
             task = {
               topicName: 'Линейные уравнения',
-              question: (lang === 'kz' ? 'Теңдеуді шеш: ' : (lang === 'en' ? 'Solve for x: ' : 'Решите уравнение: ')) + a + 'x + ' + b + ' = ' + c,
+              question: 'Решите уравнение: ' + a + 'x + ' + b + ' = ' + c,
+              localizedQuestions: {
+                kz: 'Теңдеуді шешіңіз: ' + a + 'x + ' + b + ' = ' + c,
+                en: 'Solve for x: ' + a + 'x + ' + b + ' = ' + c
+              },
               answer: x,
               step: '1) ' + a + 'x = ' + c + ' - ' + b + '\n2) ' + a + 'x = ' + (c - b) + '\n3) x = ' + (c - b) + ' / ' + a + ' = ' + x
             };
@@ -1327,50 +1435,9 @@
           }
 
           case 'word_problems': {
-            const kind = randInt(1, 3);
-            if (kind === 1) {
-              const price = randInt(25, 100) * 5;
-              const count = randInt(3, 8);
-              const total = price * count;
-              task = {
-                topicName: 'Текстовая задача',
-                question: (lang === 'kz'
-                  ? 'Дәптер ' + price + ' теңге тұрады. Осындай ' + count + ' дәптер қанша тұрады?'
-                  : (lang === 'en'
-                    ? 'A notebook costs ' + price + ' KZT. How much do ' + count + ' notebooks cost?'
-                    : 'Тетрадь стоит ' + price + ' тенге. Сколько стоят ' + count + ' таких же тетрадей?')),
-                answer: total,
-                step: price + ' · ' + count + ' = ' + total
-              };
-            } else if (kind === 2) {
-              const v = randInt(6, 16) * 5;
-              const t = randInt(2, 5);
-              const s = v * t;
-              task = {
-                topicName: 'Текстовая задача на движение',
-                question: (lang === 'kz'
-                  ? 'Пойыз ' + v + ' км/сағ жылдамдықпен жүреді. Ол ' + t + ' сағатта қанша жол жүреді?'
-                  : (lang === 'en'
-                    ? 'A train travels at ' + v + ' km/h. How far does it travel in ' + t + ' hours?'
-                    : 'Поезд едет со скоростью ' + v + ' км/ч. Какое расстояние он проедет за ' + t + ' ч?')),
-                answer: s,
-                step: 'S = v · t = ' + v + ' · ' + t + ' = ' + s
-              };
-            } else {
-              const boxes = randInt(3, 7);
-              const cleanTotal = boxes * randInt(4, 12);
-              const perBox = cleanTotal / boxes;
-              task = {
-                topicName: 'Текстовая задача на деление',
-                question: (lang === 'kz'
-                  ? boxes + ' қорапқа барлығы ' + cleanTotal + ' қарындаш тең бөлініп салынған. Бір қорапта қанша қарындаш бар?'
-                  : (lang === 'en'
-                    ? cleanTotal + ' pencils are distributed evenly into ' + boxes + ' boxes. How many pencils are in one box?'
-                    : 'В ' + boxes + ' одинаковых коробках упаковано ' + cleanTotal + ' карандашей поровну. Сколько карандашей в одной коробке?')),
-                answer: perBox,
-                step: cleanTotal + ' : ' + boxes + ' = ' + perBox
-              };
-            }
+            const kind = [1, 2, 3].includes(opts.wordKind) ? opts.wordKind : randInt(1, 3);
+            const story = createStory(kind, diff);
+            task = { ...localizedStory(story, lang), story };
             break;
           }
         }
@@ -1384,7 +1451,9 @@
         nonZero,
         reduceFraction,
         formatFraction,
-        generateTask
+        generateTask,
+        localizedStory,
+        changeStory
       };
     })();
 
@@ -1401,6 +1470,20 @@
       let generatedVariants = []; // [ [task1, task2, ...] ]
       let testTimerInterval = null;
       let testSecondsLeft = 15 * 60;
+      let allSolutionsVisible = false;
+
+      const moreLabels = {
+        ru: { badge_editable: 'В разделе «Ключи ответов» можно изменить один параметр текстовой задачи. Условие и ответ обновятся вместе.',
+          count_two: '2 задания', count_five: '5 заданий', count_ten: '10 заданий', count_15: '15 заданий', count_20: '20 заданий',
+          min_label: 'Минимум:', max_label: 'Максимум:', key_question: 'Условие задания', key_answer: 'Верный ответ', key_step: 'Пошаговое решение' },
+        kz: { badge_editable: '«Жауаптар кілті» бөлімінде мәтіндік есептің бір параметрін өзгертуге болады. Шарты мен жауабы бірге жаңарады.',
+          count_two: '2 тапсырма', count_five: '5 тапсырма', count_ten: '10 тапсырма', count_15: '15 тапсырма', count_20: '20 тапсырма',
+          min_label: 'Ең аз:', max_label: 'Ең көп:', key_question: 'Есеп шарты', key_answer: 'Дұрыс жауап', key_step: 'Шешу жолы' },
+        en: { badge_editable: 'Change one word-problem parameter in Answer Keys. The prompt and answer update together.',
+          count_two: '2 tasks', count_five: '5 tasks', count_ten: '10 tasks', count_15: '15 tasks', count_20: '20 tasks',
+          min_label: 'Minimum:', max_label: 'Maximum:', key_question: 'Problem', key_answer: 'Correct answer', key_step: 'Solution' }
+      };
+      for (const [lang, labels] of Object.entries(moreLabels)) Object.assign(I18N[lang], labels);
 
       // Получение параметров из сайдбара
       function getSidebarOptions() {
@@ -1419,8 +1502,8 @@
         else if (rangePreset === '1-100') { minNum = 1; maxNum = 100; }
         else if (rangePreset === '1-1000') { minNum = 1; maxNum = 1000; }
         else if (rangePreset === 'custom') {
-          minNum = parseInt(document.getElementById('inputMinNum').value, 10) || 1;
-          maxNum = parseInt(document.getElementById('inputMaxNum').value, 10) || 100;
+          minNum = document.getElementById('inputMinNum').valueAsNumber;
+          maxNum = document.getElementById('inputMaxNum').valueAsNumber;
         } else {
           // Auto
           if (gradeVal <= 2) { minNum = 1; maxNum = 20; }
@@ -1443,16 +1526,27 @@
       // Генерация всех вариантов
       function generateAllVariants() {
         const opts = getSidebarOptions();
-        generatedVariants = [];
+        const error = document.getElementById('generatorError');
+        if (!Number.isInteger(opts.minNum) || !Number.isInteger(opts.maxNum) ||
+            opts.minNum > opts.maxNum || opts.minNum < -10000 || opts.maxNum > 10000) {
+          error.textContent = phrase('Укажите целые границы диапазона: минимум не больше максимума.',
+            'Бүтін шектерді енгізіңіз: ең аз шек ең көп шектен аспауы керек.',
+            'Enter integer limits, with the minimum no greater than the maximum.');
+          return;
+        }
+        error.textContent = '';
+        const storyStart = MathGenerator.randInt(0, 2);
+        const nextVariants = [];
 
         for (let v = 0; v < opts.variantsCount; v++) {
           const varTasks = [];
           for (let i = 0; i < opts.count; i++) {
-            const t = MathGenerator.generateTask(opts);
+            const t = MathGenerator.generateTask({ ...opts, wordKind: (storyStart + i + v) % 3 + 1 });
             varTasks.push(t);
           }
-          generatedVariants.push(varTasks);
+          nextVariants.push(varTasks);
         }
+        generatedVariants = nextVariants;
 
         if (activeVariantIdx >= generatedVariants.length) {
           activeVariantIdx = 0;
@@ -1486,112 +1580,217 @@
         });
       }
 
-      // Отрисовка текущего вида
-      function renderCurrentView() {
-        if (!generatedVariants || generatedVariants.length === 0) return;
+      function phrase(ru, kz, en) { return ({ ru, kz, en })[currentLang]; }
 
-        const currentTasks = generatedVariants[activeVariantIdx] || generatedVariants[0];
-        const tasksContainer = document.getElementById('tasksContainer');
-        const printableSheet = document.getElementById('printableSheet');
-        const sheetTasksGrid = document.getElementById('sheetTasksGrid');
-        const keysTableCard = document.getElementById('keysTableCard');
-        const keysTableBody = document.getElementById('keysTableBody');
-        const resultsSummaryCard = document.getElementById('resultsSummaryCard');
-        const sheetMainTitle = document.getElementById('sheetMainTitle');
-        const keysVariantTitle = document.getElementById('keysVariantTitle');
-
-        resultsSummaryCard.style.display = 'none';
-
-        const varTitle = I18N[currentLang].variant_prefix + ' ' + (activeVariantIdx + 1);
-        document.getElementById('activeSetTitle').textContent =
-          varTitle + ' (' + currentTasks.length + ' ' + I18N[currentLang].task_prefix + ')';
-        sheetMainTitle.textContent = 'Математическая работа — ' + varTitle;
-        keysVariantTitle.textContent = varTitle;
-
-        // 1. Интерактивный тренажёр
-        tasksContainer.innerHTML = '';
-        currentTasks.forEach((t, idx) => {
-          const card = document.createElement('div');
-          card.className = 'task-card-item';
-          card.id = 'taskCard_' + idx;
-          card.innerHTML = `
-            <div class="task-item-top">
-              <span class="task-num-badge">
-                <i class="fa fa-hashtag"></i> ${idx + 1}
-              </span>
-              <span class="task-topic-tag">${t.topicName}</span>
-            </div>
-            <div class="task-question-text" contenteditable="true" title="Кликните для редактирования" data-idx="${idx}">${t.question}</div>
-            <div class="task-interactive-row">
-              <input type="text" class="task-answer-input" id="userAns_${idx}" placeholder="${I18N[currentLang].placeholder_answer}">
-              <span class="task-answer-status" id="status_${idx}"></span>
-              <button class="btn-tool" style="margin-left:auto;" id="hintBtn_${idx}" onclick="window.toggleSingleSolution(${idx})">
-                <i class="fa fa-lightbulb"></i> ${I18N[currentLang].btn_step_hint}
-              </button>
-            </div>
-            <div class="task-solution-drawer" id="drawer_${idx}">
-              <strong>Решение:</strong><br>${t.step.replace(/\n/g, '<br>')}
-            </div>
-          `;
-
-          // Синхронизация редактирования
-          const qText = card.querySelector('.task-question-text');
-          qText.addEventListener('input', () => {
-            t.question = qText.innerText.trim();
-            // Обновить в бланке печати и таблице ключей
-            const sheetRow = document.getElementById('sheetTaskTitle_' + idx);
-            if (sheetRow) sheetRow.textContent = (idx + 1) + '. ' + t.question;
-            const keyRow = document.getElementById('keyQuestion_' + idx);
-            if (keyRow) keyRow.textContent = t.question;
-          });
-
-          tasksContainer.appendChild(card);
-        });
-
-        // 2. Лист для печати
-        sheetTasksGrid.innerHTML = '';
-        currentTasks.forEach((t, idx) => {
-          const row = document.createElement('div');
-          row.className = 'sheet-task-row';
-          row.innerHTML = `
-            <div class="sheet-task-title" contenteditable="true" id="sheetTaskTitle_${idx}">${idx + 1}. ${t.question}</div>
-            <div class="sheet-scratch-box"></div>
-          `;
-
-          const titleEl = row.querySelector('.sheet-task-title');
-          titleEl.addEventListener('input', () => {
-            const raw = titleEl.innerText.replace(/^\d+\.\s*/, '').trim();
-            t.question = raw;
-            const screenQ = document.querySelector(`.task-question-text[data-idx="${idx}"]`);
-            if (screenQ) screenQ.innerText = raw;
-            const keyRow = document.getElementById('keyQuestion_' + idx);
-            if (keyRow) keyRow.textContent = raw;
-          });
-
-          sheetTasksGrid.appendChild(row);
-        });
-
-        // 3. Таблица ключей ответов
-        keysTableBody.innerHTML = '';
-        currentTasks.forEach((t, idx) => {
-          const tr = document.createElement('tr');
-          tr.innerHTML = `
-            <td><strong>${idx + 1}</strong></td>
-            <td id="keyQuestion_${idx}">${t.question}</td>
-            <td><strong style="color:var(--brand-purple);">${t.answer}</strong></td>
-            <td>${t.step.replace(/\n/g, '<br>')}</td>
-          `;
-          keysTableBody.appendChild(tr);
-        });
+      function displayTask(task) {
+        if (task.story) return MathGenerator.localizedStory(task.story, currentLang);
+        const topics = {
+          'Арифметика': ['Арифметика', 'Arithmetic'],
+          'Арифметика (целые числа)': ['Арифметика (бүтін сандар)', 'Arithmetic (integers)'],
+          'Порядок действий': ['Амалдар реті', 'Order of operations'],
+          'Порядок действий со скобками': ['Жақшалы өрнектегі амалдар реті', 'Order of operations with brackets'],
+          'Обыкновенные дроби': ['Жай бөлшектер', 'Fractions'],
+          'Проценты': ['Пайыздар', 'Percentages'],
+          'Линейные уравнения': ['Сызықтық теңдеулер', 'Linear equations']
+        };
+        const steps = {
+          'Умножение': ['Көбейту', 'Multiply'], 'Сложение': ['Қосу', 'Add'],
+          'В скобках': ['Жақша ішінде', 'In brackets'], 'Вычитание': ['Азайту', 'Subtract'],
+          'Общий знаменатель': ['Ортақ бөлім', 'Common denominator']
+        };
+        let step = task.step;
+        if (currentLang !== 'ru') {
+          for (const [word, [kz, en]] of Object.entries(steps)) step = step.replaceAll(word, phrase(word, kz, en));
+        }
+        return {
+          ...task, step,
+          topicName: topics[task.topicName] ? phrase(task.topicName, ...topics[task.topicName]) : task.topicName,
+          question: task.localizedQuestions?.[currentLang] || task.question
+        };
       }
 
-      // Переключение отдельного решения
-      window.toggleSingleSolution = function(idx) {
-        const d = document.getElementById('drawer_' + idx);
-        if (d) {
-          d.style.display = d.style.display === 'block' ? 'none' : 'block';
+      function answerText(item) {
+        return String(item.answer) + (item.unit ? ' ' + item.unit : '');
+      }
+
+      function renderCurrentView() {
+        if (!generatedVariants.length) return;
+        const tasks = generatedVariants[activeVariantIdx];
+        const questions = tasks.map(displayTask);
+        const workspace = document.getElementById('tasksContainer');
+        const print = document.getElementById('sheetTasksGrid');
+        const keyBody = document.getElementById('keysTableBody');
+        const summary = document.getElementById('resultsSummaryCard');
+
+        summary.style.display = 'none';
+        const title = I18N[currentLang].variant_prefix + ' ' + (activeVariantIdx + 1);
+        document.getElementById('activeSetTitle').textContent = title + ' (' + tasks.length + ')';
+        document.getElementById('sheetMainTitle').textContent =
+          phrase('Математическая работа', 'Математика жұмысы', 'Mathematics worksheet') + ' — ' + title;
+        document.getElementById('keysVariantTitle').textContent = title;
+
+        const isPractice = currentTab === 'practice';
+        const isTest = currentTab === 'test';
+        workspace.replaceChildren();
+        print.replaceChildren();
+        keyBody.replaceChildren();
+        for (let idx = 0; idx < tasks.length; idx++) {
+          const task = tasks[idx];
+          const item = questions[idx];
+
+          if (isPractice || isTest) {
+            const card = document.createElement('div');
+            card.className = 'task-card-item';
+            card.id = 'taskCard_' + idx;
+            card.innerHTML = `
+              <div class="task-item-top">
+                <span class="task-num-badge">${idx + 1}</span>
+                <span class="task-topic-tag"></span>
+              </div>
+              <div class="task-question-text" data-idx="${idx}" id="taskQuestion_${idx}"></div>
+              <div class="task-interactive-row">
+                <input type="text" maxlength="48" class="task-answer-input" id="userAns_${idx}" aria-labelledby="taskQuestion_${idx}">
+                <span class="task-unit"></span>
+                <span class="task-answer-status" id="status_${idx}" role="status"></span>
+              </div>
+            `;
+            card.querySelector('.task-topic-tag').textContent = item.topicName;
+            card.querySelector('.task-question-text').textContent = item.question;
+            card.querySelector('.task-unit').textContent = item.unit || '';
+            const answer = card.querySelector('input');
+            answer.placeholder = I18N[currentLang].placeholder_answer;
+            answer.value = task.learnerAnswer || '';
+            answer.addEventListener('input', () => {
+              task.learnerAnswer = answer.value;
+              const status = document.getElementById('status_' + idx);
+              status.className = 'task-answer-status';
+              status.textContent = '';
+              summary.style.display = 'none';
+            });
+            answer.addEventListener('keydown', event => {
+              if (event.key === 'Enter') {
+                event.preventDefault();
+                document.getElementById('btnCheckAnswers').click();
+              }
+            });
+            if (isPractice) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'btn-tool';
+              btn.id = 'hintBtn_' + idx;
+              btn.textContent = I18N[currentLang].btn_step_hint;
+              btn.setAttribute('aria-expanded', 'false');
+              btn.setAttribute('aria-controls', 'drawer_' + idx);
+              btn.onclick = () => {
+                const showed = btn.getAttribute('aria-expanded') === 'true';
+                setSolution(idx, !showed);
+              };
+              card.querySelector('.task-interactive-row').append(btn);
+              const drawer = document.createElement('div');
+              drawer.className = 'task-solution-drawer';
+              drawer.id = 'drawer_' + idx;
+              card.append(drawer);
+            }
+            workspace.append(card);
+          }
+
+          // The default print sheet contains prompts only, even when printing directly from practice.
+          const row = document.createElement('div');
+          row.className = 'sheet-task-row';
+          row.innerHTML = '<div class="sheet-task-title"></div><div class="sheet-scratch-box"></div>';
+          row.querySelector('.sheet-task-title').id = 'sheetTaskTitle_' + idx;
+          row.querySelector('.sheet-task-title').textContent = (idx + 1) + '. ' + item.question;
+          print.append(row);
+
+          if (currentTab === 'keys') {
+            const tr = document.createElement('tr');
+            tr.innerHTML = '<td></td><td></td><td class="key-answer"></td><td class="key-step"></td>';
+            tr.children[0].textContent = String(idx + 1);
+            tr.children[1].id = 'keyQuestion_' + idx;
+            tr.children[1].textContent = item.question;
+            tr.children[2].textContent = answerText(item);
+            tr.children[3].textContent = item.step;
+            keyBody.append(tr);
+            if (task.story) renderParameterEditor(idx, task, item, tr.children[3]);
+          }
         }
-      };
+        allSolutionsVisible = false;
+        document.getElementById('btnToggleSolutions').setAttribute('aria-expanded', 'false');
+      }
+
+      function renderParameterEditor(idx, task, item, cell) {
+        const editor = document.createElement('form');
+        editor.className = 'parameter-editor no-print';
+        editor.noValidate = true;
+        editor.innerHTML = `
+          <label for="parameter_${idx}"></label>
+          <div class="parameter-controls">
+            <input type="number" id="parameter_${idx}" step="1" required class="form-input">
+            <button type="submit" class="btn-tool parameter-submit"></button>
+          </div>
+          <span class="parameter-result" id="parameterResult_${idx}" role="status"></span>
+        `;
+        const input = editor.querySelector('input');
+        input.min = item.min;
+        input.max = item.max;
+        input.value = item.value;
+        input.setAttribute('aria-describedby', 'parameterResult_' + idx);
+        editor.querySelector('label').textContent = item.editLabel;
+        editor.querySelector('button').textContent = phrase('Пересчитать', 'Қайта есептеу', 'Recalculate');
+        editor.addEventListener('submit', e => {
+          e.preventDefault();
+          const updated = MathGenerator.changeStory(task.story, input.valueAsNumber);
+          const status = document.getElementById('parameterResult_' + idx);
+          if (!updated) {
+            input.setAttribute('aria-invalid', 'true');
+            status.textContent = task.story.kind === 3
+              ? phrase('Нужно целое от ' + item.min + ' до ' + item.max + ', кратное числу коробок.',
+                  'Қорап санына бөлінетін ' + item.min + '–' + item.max + ' аралығындағы бүтін санды енгізіңіз.',
+                  'Enter an integer from ' + item.min + ' to ' + item.max + ' divisible by the number of boxes.')
+              : phrase('Целое число от ' + item.min + ' до ' + item.max + '.',
+                  item.min + '–' + item.max + ' аралығындағы бүтін сан.',
+                  'Enter an integer from ' + item.min + ' to ' + item.max + '.');
+            return;
+          }
+          if (input.valueAsNumber !== item.value) {
+            task.story = updated;
+            task.learnerAnswer = '';
+          }
+          renderCurrentView();
+          document.getElementById('parameter_' + idx).focus({ preventScroll: true });
+          document.getElementById('parameterResult_' + idx).textContent =
+            phrase('Ответ пересчитан.', 'Жауап қайта есептелді.', 'Answer recalculated.');
+        });
+        cell.append(editor);
+      }
+
+      function setSolution(idx, open) {
+        if (currentTab !== 'practice') return;
+        const drawer = document.getElementById('drawer_' + idx);
+        const button = document.getElementById('hintBtn_' + idx);
+        if (!drawer || !button) return;
+        drawer.style.display = open ? 'block' : 'none';
+        button.setAttribute('aria-expanded', String(open));
+        drawer.textContent = open ? displayTask(generatedVariants[activeVariantIdx][idx]).step : '';
+      }
+
+      function numericAnswer(raw, unitCode) {
+        const unitPatterns = {
+          money: /\s*(?:тенге|теңге|kzt|₸)$/i,
+          distance: /\s*(?:км|km)$/i,
+          pieces: /\s*(?:шт\.?|дана|pencils?)$/i
+        };
+        const unit = unitPatterns[unitCode];
+        const value = (unit ? raw.replace(unit, '') : raw).trim()
+          .replaceAll('−', '-').replace(',', '.');
+        const mixed = /^([+-]?)(\d{1,8})\s+(\d{1,8})\s*\/\s*(\d{1,8})$/.exec(value);
+        const fraction = /^([+-]?\d{1,8})\s*\/\s*(\d{1,8})$/.exec(value);
+        if (mixed && Number(mixed[4]) && Number(mixed[3]) < Number(mixed[4])) {
+          return (mixed[1] === '-' ? -1 : 1) * (Number(mixed[2]) + Number(mixed[3]) / Number(mixed[4]));
+        }
+        if (fraction && Number(fraction[2])) return Number(fraction[1]) / Number(fraction[2]);
+        return /^[+-]?(?:\d{1,9}(?:\.\d{1,12})?|\.\d{1,12})$/.test(value) ? Number(value) : NaN;
+      }
 
       // Проверка ответов ученика
       document.getElementById('btnCheckAnswers').addEventListener('click', () => {
@@ -1605,19 +1804,17 @@
           const status = document.getElementById('status_' + idx);
           if (!inp || !status) return;
 
-          const userVal = inp.value.trim().replace(/,/g, '.');
-          const cleanExpected = ('' + t.answer).trim().replace(/,/g, '.');
-
-          const isMatch = (userVal === cleanExpected) ||
-            (!isNaN(parseFloat(userVal)) && !isNaN(parseFloat(cleanExpected)) && Math.abs(parseFloat(userVal) - parseFloat(cleanExpected)) < 0.0001);
-
+          const item = displayTask(t);
+          const submitted = numericAnswer(inp.value, item.unitCode);
+          const expected = numericAnswer(String(item.answer));
+          const isMatch = Number.isFinite(submitted) && Number.isFinite(expected) && Math.abs(submitted - expected) < 1e-9;
           if (isMatch) {
             correctCount++;
             status.className = 'task-answer-status correct';
             status.innerHTML = '<i class="fa fa-circle-check"></i> ' + I18N[currentLang].correct_badge;
           } else {
             status.className = 'task-answer-status wrong';
-            status.innerHTML = '<i class="fa fa-circle-xmark"></i> ' + I18N[currentLang].wrong_badge + ' (' + t.answer + ')';
+            status.textContent = inp.value.trim() ? I18N[currentLang].wrong_badge : phrase('Нет ответа', 'Жауап жоқ', 'No answer');
           }
         });
 
@@ -1645,43 +1842,37 @@
         }
       });
 
-      // Показать все решения
-      let allSolutionsVisible = false;
-      document.getElementById('btnToggleSolutions').addEventListener('click', () => {
+      // Показать все решения только в тренажёре.
+      document.getElementById('btnToggleSolutions').addEventListener('click', e => {
+        if (currentTab !== 'practice') return;
         allSolutionsVisible = !allSolutionsVisible;
-        document.querySelectorAll('.task-solution-drawer').forEach(d => {
-          d.style.display = allSolutionsVisible ? 'block' : 'none';
-        });
+        e.currentTarget.setAttribute('aria-expanded', String(allSolutionsVisible));
+        generatedVariants[activeVariantIdx].forEach((_, idx) => setSolution(idx, allSolutionsVisible));
       });
 
-      // Переключение вкладок режимов
+      // Переключение вкладок режимов без переноса решений в вид ученика.
       function switchTab(tab) {
+        const previous = currentTab;
         currentTab = tab;
+        if (tab !== 'keys') document.body.classList.remove('print-mode-keys');
         document.querySelectorAll('.mode-btn').forEach(b => {
-          b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+          const active = b.dataset.tab === tab;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
         });
 
-        const tasksContainer = document.getElementById('tasksContainer');
-        const printableSheet = document.getElementById('printableSheet');
-        const keysTableCard = document.getElementById('keysTableCard');
-        const testTimerBadge = document.getElementById('testTimerBadge');
-        const btnToggleSolutions = document.getElementById('btnToggleSolutions');
+        const interactive = tab === 'practice' || tab === 'test';
+        document.getElementById('tasksContainer').style.display = interactive ? 'flex' : 'none';
+        document.getElementById('printableSheet').style.display = tab === 'print' ? 'flex' : 'none';
+        document.getElementById('keysTableCard').style.display = tab === 'keys' ? 'flex' : 'none';
+        document.getElementById('testTimerBadge').style.display = tab === 'test' ? 'inline-flex' : 'none';
+        document.getElementById('btnCheckAnswers').style.display = interactive ? 'inline-flex' : 'none';
+        document.getElementById('btnToggleSolutions').style.display = tab === 'practice' ? 'inline-flex' : 'none';
+        document.getElementById('btnPrintKeys').style.display = tab === 'keys' ? 'inline-flex' : 'none';
+        renderCurrentView();
 
-        tasksContainer.style.display = (tab === 'practice' || tab === 'test') ? 'flex' : 'none';
-        printableSheet.style.display = tab === 'print' ? 'flex' : 'none';
-        keysTableCard.style.display = tab === 'keys' ? 'flex' : 'none';
-
-        if (tab === 'test') {
-          testTimerBadge.style.display = 'inline-flex';
-          btnToggleSolutions.style.display = 'none';
-          document.querySelectorAll('[id^="hintBtn_"]').forEach(b => b.style.display = 'none');
-          startTestTimer();
-        } else {
-          testTimerBadge.style.display = 'none';
-          btnToggleSolutions.style.display = 'inline-flex';
-          document.querySelectorAll('[id^="hintBtn_"]').forEach(b => b.style.display = 'inline-flex');
-          stopTestTimer();
-        }
+        if (tab === 'test' && previous !== tab) startTestTimer();
+        if (tab !== 'test') stopTestTimer();
       }
 
       function startTestTimer() {
@@ -1692,7 +1883,7 @@
           testSecondsLeft--;
           if (testSecondsLeft <= 0) {
             stopTestTimer();
-            alert('Время контрольной работы истекло!');
+            alert(phrase('Время контрольной работы истекло!', 'Бақылау жұмысының уақыты аяқталды!', 'The test time has ended.'));
             document.getElementById('btnCheckAnswers').click();
           } else {
             updateTimerDisplay();
@@ -1720,25 +1911,15 @@
         });
       });
 
-      // Печать листа заданий
-      document.getElementById('btnPrintWorksheet').addEventListener('click', () => {
-        switchTab('print');
-        document.body.classList.remove('print-mode-keys');
-        document.body.classList.add('print-mode-sheet');
-        setTimeout(() => {
-          window.print();
-        }, 150);
-      });
+      function printVariant(tab) {
+        switchTab(tab);
+        document.body.classList.toggle('print-mode-keys', tab === 'keys');
+        requestAnimationFrame(() => window.print());
+      }
 
-      // Печать ключей ответов
-      document.getElementById('btnPrintKeys').addEventListener('click', () => {
-        switchTab('keys');
-        document.body.classList.remove('print-mode-sheet');
-        document.body.classList.add('print-mode-keys');
-        setTimeout(() => {
-          window.print();
-        }, 150);
-      });
+      document.getElementById('btnPrintWorksheet').addEventListener('click', () => printVariant('print'));
+      document.getElementById('btnPrintKeys').addEventListener('click', () => printVariant('keys'));
+      window.addEventListener('afterprint', () => document.body.classList.remove('print-mode-keys'));
 
       // Пресеты диапазонов
       document.getElementById('selectRangePreset').addEventListener('change', (e) => {
@@ -1753,9 +1934,12 @@
 
       // Локализация
       function applyLanguage(lang) {
+        if (!Object.hasOwn(I18N, lang)) return;
         currentLang = lang;
+        document.documentElement.lang = lang === 'kz' ? 'kk' : lang;
         document.querySelectorAll('.lang-btn').forEach(b => {
-          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+          b.classList.toggle('active', b.dataset.lang === lang);
+          b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
         });
 
         document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -1784,12 +1968,19 @@
         }
       });
 
-      // Старт при загрузке
+      // Start with the catalog's requested language, including its offline version.
+      const requested = new URLSearchParams(location.search).get('lang');
+      if (requested === 'kk') applyLanguage('kz');
+      else if (requested === 'ru' || requested === 'en') applyLanguage(requested);
+      else window.addEventListener('DOMContentLoaded', () => {
+        if (window.UL_I18N?.lang === 'kk') applyLanguage('kz');
+      });
       generateAllVariants();
+      switchTab('practice');
 
     })();
   </script>
-<script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=23" defer></script>
+<script src="/assets/js/i18n.js?v=60"></script>
+<script src="/assets/js/brand.js?v=26" defer></script>
 </body>
 </html>

@@ -331,6 +331,12 @@
       border-color: #fecaca;
     }
 
+    #qrReadableText { max-width: 100%; overflow-wrap: anywhere; white-space: pre-wrap; }
+    #qrFallbackControl { margin-top: 12px; }
+    .download-buttons-grid button:disabled, .preview-sticky-wrap button:disabled {
+      opacity: .55; cursor: not-allowed;
+    }
+
     /* Кнопки действий */
     .btn-brand-generate {
       background: var(--brand-gradient-btn);
@@ -462,6 +468,7 @@
         color: #000000 !important;
       }
 
+      body > :not(.print-only-sheet),
       .app-header,
       .qr-card,
       .btn,
@@ -846,9 +853,14 @@
               <canvas id="qrCanvas" width="512" height="512"></canvas>
             </div>
 
-            <div class="qr-status-indicator" id="qrStatusBadge">
+            <div class="qr-status-indicator" id="qrStatusBadge" role="status" aria-live="polite" data-noi18n>
               <i class="fas fa-check-circle"></i> Готов к сканированию
             </div>
+            <label id="qrFallbackControl" data-noi18n>
+              <input type="checkbox" id="qrIncludeText" onchange="updateReadableText()">
+              <span id="qrFallbackLabel">Показывать исходный текст под кодом и при печати</span>
+            </label>
+            <p id="qrReadableText" data-noi18n hidden></p>
           </div>
 
           <!-- Главная кнопка генерации -->
@@ -908,7 +920,7 @@
     <h2>Отсканируйте QR-код для урока</h2>
     <p id="printTitleMeta">Интерактивные материалы Ұстаз Лаб (uztaz-lab.vercel.app)</p>
     <img id="printQrImage" alt="QR-код для урока">
-    <div class="print-url-info" id="printRawData"></div>
+    <div class="print-url-info" id="printRawData" data-noi18n hidden></div>
   </div>
 
   <!-- ПОДВАЛ ПРИЛОЖЕНИЯ ҰСТАЗ ЛАБ -->
@@ -969,21 +981,14 @@
       proto.make = function() {
         if (this.typeNumber < 1) {
           var typeNumber = 1;
-          for (; typeNumber < 40; typeNumber++) {
+          for (; typeNumber <= 40; typeNumber++) {
             var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectionLevel);
-            var buffer = new QRBitBuffer();
-            var totalDataCount = 0;
-            for (var i = 0; i < rsBlocks.length; i++) {
-              totalDataCount += rsBlocks[i].dataCount;
-            }
-            for (var i = 0; i < this.dataList.length; i++) {
-              var data = this.dataList[i];
-              buffer.put(data.mode, 4);
-              buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber));
-              data.write(buffer);
-            }
-            if (buffer.getLengthInBits() <= totalDataCount * 8) break;
+            var capacityBits = rsBlocks.reduce((sum, block) => sum + block.dataCount * 8, 0);
+            var neededBits = this.dataList.reduce((sum, part) =>
+              sum + 4 + QRUtil.getLengthInBits(part.mode, typeNumber) + part.getLength() * 8, 0);
+            if (neededBits <= capacityBits) break;
           }
+          if (typeNumber > 40) throw new RangeError('QR byte capacity');
           this.typeNumber = typeNumber;
         }
         this.makeImpl(false, this.getBestMaskPattern());
@@ -1443,6 +1448,7 @@
         this.dataCount = dataCount;
       }
 
+      // Standard block sizes, grouped by QR version (L, M, Q, H).
       QRRSBlock.RS_BLOCK_TABLE = [
         [1, 26, 19], [1, 26, 16], [1, 26, 13], [1, 26, 9],
         [1, 44, 34], [1, 44, 28], [1, 44, 22], [1, 44, 16],
@@ -1453,7 +1459,37 @@
         [2, 98, 78], [4, 49, 31], [2, 32, 14, 4, 33, 15], [4, 39, 13, 1, 40, 14],
         [2, 121, 97], [2, 60, 38, 2, 61, 39], [4, 40, 18, 2, 41, 19], [4, 40, 14, 2, 41, 15],
         [2, 146, 116], [3, 58, 36, 2, 59, 37], [4, 36, 16, 4, 37, 17], [4, 36, 12, 4, 37, 13],
-        [2, 86, 68, 2, 87, 69], [4, 69, 43, 1, 70, 44], [6, 43, 19, 2, 44, 20], [6, 43, 15, 2, 44, 16]
+        [2, 86, 68, 2, 87, 69], [4, 69, 43, 1, 70, 44], [6, 43, 19, 2, 44, 20], [6, 43, 15, 2, 44, 16],
+        [4, 101, 81], [1, 80, 50, 4, 81, 51], [4, 50, 22, 4, 51, 23], [3, 36, 12, 8, 37, 13],
+        [2, 116, 92, 2, 117, 93], [6, 58, 36, 2, 59, 37], [4, 46, 20, 6, 47, 21], [7, 42, 14, 4, 43, 15],
+        [4, 133, 107], [8, 59, 37, 1, 60, 38], [8, 44, 20, 4, 45, 21], [12, 33, 11, 4, 34, 12],
+        [3, 145, 115, 1, 146, 116], [4, 64, 40, 5, 65, 41], [11, 36, 16, 5, 37, 17], [11, 36, 12, 5, 37, 13],
+        [5, 109, 87, 1, 110, 88], [5, 65, 41, 5, 66, 42], [5, 54, 24, 7, 55, 25], [11, 36, 12, 7, 37, 13],
+        [5, 122, 98, 1, 123, 99], [7, 73, 45, 3, 74, 46], [15, 43, 19, 2, 44, 20], [3, 45, 15, 13, 46, 16],
+        [1, 135, 107, 5, 136, 108], [10, 74, 46, 1, 75, 47], [1, 50, 22, 15, 51, 23], [2, 42, 14, 17, 43, 15],
+        [5, 150, 120, 1, 151, 121], [9, 69, 43, 4, 70, 44], [17, 50, 22, 1, 51, 23], [2, 42, 14, 19, 43, 15],
+        [3, 141, 113, 4, 142, 114], [3, 70, 44, 11, 71, 45], [17, 47, 21, 4, 48, 22], [9, 39, 13, 16, 40, 14],
+        [3, 135, 107, 5, 136, 108], [3, 67, 41, 13, 68, 42], [15, 54, 24, 5, 55, 25], [15, 43, 15, 10, 44, 16],
+        [4, 144, 116, 4, 145, 117], [17, 68, 42], [17, 50, 22, 6, 51, 23], [19, 46, 16, 6, 47, 17],
+        [2, 139, 111, 7, 140, 112], [17, 74, 46], [7, 54, 24, 16, 55, 25], [34, 37, 13],
+        [4, 151, 121, 5, 152, 122], [4, 75, 47, 14, 76, 48], [11, 54, 24, 14, 55, 25], [16, 45, 15, 14, 46, 16],
+        [6, 147, 117, 4, 148, 118], [6, 73, 45, 14, 74, 46], [11, 54, 24, 16, 55, 25], [30, 46, 16, 2, 47, 17],
+        [8, 132, 106, 4, 133, 107], [8, 75, 47, 13, 76, 48], [7, 54, 24, 22, 55, 25], [22, 45, 15, 13, 46, 16],
+        [10, 142, 114, 2, 143, 115], [19, 74, 46, 4, 75, 47], [28, 50, 22, 6, 51, 23], [33, 46, 16, 4, 47, 17],
+        [8, 152, 122, 4, 153, 123], [22, 73, 45, 3, 74, 46], [8, 53, 23, 26, 54, 24], [12, 45, 15, 28, 46, 16],
+        [3, 147, 117, 10, 148, 118], [3, 73, 45, 23, 74, 46], [4, 54, 24, 31, 55, 25], [11, 45, 15, 31, 46, 16],
+        [7, 146, 116, 7, 147, 117], [21, 73, 45, 7, 74, 46], [1, 53, 23, 37, 54, 24], [19, 45, 15, 26, 46, 16],
+        [5, 145, 115, 10, 146, 116], [19, 75, 47, 10, 76, 48], [15, 54, 24, 25, 55, 25], [23, 45, 15, 25, 46, 16],
+        [13, 145, 115, 3, 146, 116], [2, 74, 46, 29, 75, 47], [42, 54, 24, 1, 55, 25], [23, 45, 15, 28, 46, 16],
+        [17, 145, 115], [10, 74, 46, 23, 75, 47], [10, 54, 24, 35, 55, 25], [19, 45, 15, 35, 46, 16],
+        [17, 145, 115, 1, 146, 116], [14, 74, 46, 21, 75, 47], [29, 54, 24, 19, 55, 25], [11, 45, 15, 46, 46, 16],
+        [13, 145, 115, 6, 146, 116], [14, 74, 46, 23, 75, 47], [44, 54, 24, 7, 55, 25], [59, 46, 16, 1, 47, 17],
+        [12, 151, 121, 7, 152, 122], [12, 75, 47, 26, 76, 48], [39, 54, 24, 14, 55, 25], [22, 45, 15, 41, 46, 16],
+        [6, 151, 121, 14, 152, 122], [6, 75, 47, 34, 76, 48], [46, 54, 24, 10, 55, 25], [2, 45, 15, 64, 46, 16],
+        [17, 152, 122, 4, 153, 123], [29, 74, 46, 14, 75, 47], [49, 54, 24, 10, 55, 25], [24, 45, 15, 46, 46, 16],
+        [4, 152, 122, 18, 153, 123], [13, 74, 46, 32, 75, 47], [48, 54, 24, 14, 55, 25], [42, 45, 15, 32, 46, 16],
+        [20, 147, 117, 4, 148, 118], [40, 75, 47, 7, 76, 48], [43, 54, 24, 22, 55, 25], [10, 45, 15, 67, 46, 16],
+        [19, 148, 118, 6, 149, 119], [18, 75, 47, 31, 76, 48], [34, 54, 24, 34, 55, 25], [20, 45, 15, 61, 46, 16]
       ];
 
       QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
@@ -1508,30 +1544,10 @@
 
       function QR8bitByte(data) {
         this.mode = QRMode.MODE_8BIT_BYTE;
-        this.data = data;
-        this.parsedData = [];
-        // Полная поддержка UTF-8 (русский, казахский, спецсимволы)
-        for (var i = 0, l = this.data.length; i < l; i++) {
-          var byteArray = [];
-          var code = this.data.charCodeAt(i);
-          if (code > 0x10000) {
-            byteArray[0] = 0xF0 | ((code & 0x1C0000) >>> 18);
-            byteArray[1] = 0x80 | ((code & 0x3F000) >>> 12);
-            byteArray[2] = 0x80 | ((code & 0xFC0) >>> 6);
-            byteArray[3] = 0x80 | (code & 0x3F);
-          } else if (code > 0x800) {
-            byteArray[0] = 0xE0 | ((code & 0xF000) >>> 12);
-            byteArray[1] = 0x80 | ((code & 0xFC0) >>> 6);
-            byteArray[2] = 0x80 | (code & 0x3F);
-          } else if (code > 0x7F) {
-            byteArray[0] = 0xC0 | ((code & 0x7C0) >>> 6);
-            byteArray[1] = 0x80 | (code & 0x3F);
-          } else {
-            byteArray[0] = code;
-          }
-          this.parsedData.push(byteArray);
-        }
-        this.parsedData = Array.prototype.concat.apply([], this.parsedData);
+        // Reject gross overflow without copying or iterating a very long paste.
+        if (data.length > 2953) throw new RangeError('QR byte capacity');
+        this.parsedData = new TextEncoder().encode(data);
+        if (this.parsedData.length > 2953) throw new RangeError('QR byte capacity');
       }
 
       QR8bitByte.prototype = {
@@ -1569,6 +1585,7 @@
     };
 
     function switchQrType(type) {
+      if (currentType !== type) document.getElementById('qrIncludeText').checked = false;
       currentType = type;
 
       // Обновляем визуальные вкладки
@@ -1716,6 +1733,25 @@
       return str.replace(/([\\;,])/g, '\\$1').replace(/\n/g, '\\n');
     }
 
+    function qrLabel(ru, kk) { return window.UL_I18N?.lang === 'kk' ? kk : ru; }
+
+    function updateReadableText() {
+      const eligible = currentType === 'url' || currentType === 'text';
+      const control = document.getElementById('qrFallbackControl');
+      const option = document.getElementById('qrIncludeText');
+      control.hidden = !eligible;
+      option.disabled = !eligible || !currentQrInstance;
+      document.getElementById('qrFallbackLabel').textContent = qrLabel(
+        'Показывать исходный текст под кодом и при печати',
+        'Бастапқы мәтінді код астында және баспа нұсқасында көрсету');
+      const show = eligible && option.checked && !!currentQrInstance;
+      for (const id of ['qrReadableText', 'printRawData']) {
+        const el = document.getElementById(id);
+        el.textContent = show ? currentRawString : '';
+        el.hidden = !show;
+      }
+    }
+
     // --- ОТРИСОВКА QR-КОДА НА CANVAS ---
     function renderQrCode() {
       const rawData = buildRawData();
@@ -1741,10 +1777,10 @@
         ctx.font = "600 16px Inter, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("Введите данные для генерации", targetSize / 2, targetSize / 2);
+        ctx.fillText(qrLabel("Введите данные для генерации", "Код жасау үшін деректерді енгізіңіз"), targetSize / 2, targetSize / 2);
 
         statusBadge.className = 'qr-status-indicator error';
-        statusBadge.innerHTML = '<i class="fas fa-exclamation-circle"></i> Заполните форму слева';
+        statusBadge.textContent = qrLabel('Заполните поле для QR-кода', 'QR-код жасау үшін өрісті толтырыңыз');
         currentQrInstance = null;
         updatePrintSheet(null);
         return;
@@ -1782,7 +1818,7 @@
         }
 
         statusBadge.className = 'qr-status-indicator';
-        statusBadge.innerHTML = `<i class="fas fa-check-circle"></i> Готов к сканированию (v${qr.typeNumber})`;
+        statusBadge.textContent = qrLabel('Готов к сканированию', 'Сканерлеуге дайын') + ` (v${qr.typeNumber})`;
 
         updatePrintSheet(canvas.toDataURL('image/png'));
         updateContrastRatio();
@@ -1794,13 +1830,13 @@
         ctx.font = "600 15px Inter, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("Ошибка: слишком много данных", targetSize / 2, targetSize / 2 - 12);
+        ctx.fillText(qrLabel("Слишком много данных", "Деректер көлемі тым үлкен"), targetSize / 2, targetSize / 2 - 12);
         ctx.fillStyle = "#64748b";
         ctx.font = "13px Inter, sans-serif";
-        ctx.fillText("Уменьшите длину или снизьте коррекцию ошибок", targetSize / 2, targetSize / 2 + 14);
+        ctx.fillText(qrLabel("Сократите текст или снизьте коррекцию ошибок", "Мәтінді қысқартыңыз немесе түзету деңгейін төмендетіңіз"), targetSize / 2, targetSize / 2 + 14);
 
         statusBadge.className = 'qr-status-indicator error';
-        statusBadge.innerHTML = `<i class="fas fa-times-circle"></i> Данные переполнены`;
+        statusBadge.textContent = qrLabel('Слишком много данных. Сократите текст или снизьте уровень коррекции.', 'Деректер көлемі тым үлкен. Мәтінді қысқартыңыз немесе түзету деңгейін төмендетіңіз.');
         currentQrInstance = null;
         updatePrintSheet(null);
       }
@@ -1984,15 +2020,17 @@
     // --- ОБНОВЛЕНИЕ ПЕЧАТНОГО БЛАНКА ---
     function updatePrintSheet(dataUrl) {
       const img = document.getElementById('printQrImage');
-      const rawTextEl = document.getElementById('printRawData');
+      for (const btn of document.querySelectorAll('.download-buttons-grid button, button[onclick="window.print()"]')) {
+        btn.disabled = !dataUrl;
+      }
       if (dataUrl) {
         img.src = dataUrl;
         img.style.display = 'block';
-        rawTextEl.innerText = currentRawString;
       } else {
+        img.removeAttribute('src');
         img.style.display = 'none';
-        rawTextEl.innerText = '';
       }
+      updateReadableText();
     }
 
     // --- ВСПЛЫВАЮЩИЙ TOAST ---
@@ -2014,7 +2052,7 @@
       renderQrCode();
     });
   </script>
-<script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=23" defer></script>
+<script src="/assets/js/i18n.js?v=60"></script>
+<script src="/assets/js/brand.js?v=26" defer></script>
 </body>
 </html>

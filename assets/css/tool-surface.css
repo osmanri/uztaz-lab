@@ -1,0 +1,295 @@
+/* Ustaz Lab V3 independently tested candidate; use only with explicit /app/ slug opt-in.
+   It does not alter classes, scripts, button states, picture/card contents, or print styles. */
+@media screen {
+  html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode) { --ul-v3-page: #f6f9ff; --ul-v3-card: #ffffff;
+    --ul-v3-line: #dbe5f2; --ul-v3-title: #172d50; --ul-v3-muted: #4b6280;
+    --ul-v3-accent: #1d4ed8; --ul-v3-ink-chip: #e6edfa;
+    --ul-v3-shadow: 0 3px 14px rgba(31,61,104,0.07);
+    background: var(--ul-v3-page); }
+  html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-family="dark-stage"] { --ul-v3-page: #101d32; --ul-v3-card: #1a2c46;
+    --ul-v3-line: #344b6a; --ul-v3-title: #f6f9ff; --ul-v3-muted: #cbd8ec;
+    --ul-v3-shadow: 0 3px 14px rgba(5,12,26,0.19); }
+  html:not(:fullscreen) body[data-ul-v3-tool="card-constructor"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="coordinate-trainer"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="countdown"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="crossword-generator"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="electric-circuits"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="idea-board"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="lens-simulator"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="math-examples"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="motion-simulator"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="probability-simulator"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="pythagorean-theorem"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="qr-generator"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="randomizer"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="word-cloud"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="code-debugger"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="python-trainer"]:not(.zen-reading-mode) .app-header { background: #ffffff; color: #172d50; border-bottom-color: #dbe5f2; box-shadow: none; }
+  html:not(:fullscreen) body[data-ul-v3-tool="aac-board"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="adapted-task-builder"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="adaptive-reader"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="differentiated-tasks"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="math-shop"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="math-task-generator"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="mental-math"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="number-composition"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="reading-comprehension"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="syllable-builder"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="time-trainer"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="visual-schedule"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="cell-structure"]:not(.zen-reading-mode) > header,
+  html:not(:fullscreen) body[data-ul-v3-tool="molecule-constructor"]:not(.zen-reading-mode) > header,
+  html:not(:fullscreen) body[data-ul-v3-tool="periodic-table"]:not(.zen-reading-mode) > header,
+  html:not(:fullscreen) body[data-ul-v3-tool="photosynthesis-simulator"]:not(.zen-reading-mode) > header,
+  html:not(:fullscreen) body[data-ul-v3-tool="sentence-builder"]:not(.zen-reading-mode) > header,
+  html:not(:fullscreen) body[data-ul-v3-tool="word-match"]:not(.zen-reading-mode) > header,
+  html:not(:fullscreen) body[data-ul-v3-tool="board-game"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="detective-game"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="escape-room"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="grammar-trainer"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="history-timeline"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="kazakhstan-map"]:not(.zen-reading-mode) .app-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"]:not(.zen-reading-mode) .app-header { background: #172d50; color: #f6f9ff; border-bottom-color: #324d71; box-shadow: none; }
+  html:not(:fullscreen) body[data-ul-v3-tool="card-constructor"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="coordinate-trainer"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="countdown"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="crossword-generator"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="electric-circuits"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="idea-board"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="lens-simulator"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="math-examples"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="motion-simulator"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="probability-simulator"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="pythagorean-theorem"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="qr-generator"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="randomizer"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="word-cloud"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="code-debugger"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="python-trainer"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="fraction-simulator"]:not(.zen-reading-mode) #title,
+  html:not(:fullscreen) body[data-ul-v3-tool="function-plotter"]:not(.zen-reading-mode) #title,
+  html:not(:fullscreen) body[data-ul-v3-tool="math-loto"]:not(.zen-reading-mode) #title,
+  html:not(:fullscreen) body[data-ul-v3-tool="spinner"]:not(.zen-reading-mode) #title,
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) .welcome-header h1 { color: #172d50; -webkit-text-fill-color: currentColor; background: none; text-shadow: none; }
+  html:not(:fullscreen) body[data-ul-v3-tool="aac-board"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="adapted-task-builder"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="adaptive-reader"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="differentiated-tasks"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="math-shop"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="math-task-generator"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="mental-math"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="number-composition"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="reading-comprehension"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="syllable-builder"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="time-trainer"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="visual-schedule"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="cell-structure"]:not(.zen-reading-mode) > header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="molecule-constructor"]:not(.zen-reading-mode) > header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="periodic-table"]:not(.zen-reading-mode) > header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="photosynthesis-simulator"]:not(.zen-reading-mode) > header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="sentence-builder"]:not(.zen-reading-mode) > header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="word-match"]:not(.zen-reading-mode) > header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="board-game"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="detective-game"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="escape-room"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="grammar-trainer"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="history-timeline"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="kazakhstan-map"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient) { color: #f6f9ff; -webkit-text-fill-color: currentColor; background: none; text-shadow: none; }
+  html:not(:fullscreen) body[data-ul-v3-tool="card-constructor"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="coordinate-trainer"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="countdown"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="crossword-generator"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="electric-circuits"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="idea-board"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="lens-simulator"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="math-examples"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="motion-simulator"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="probability-simulator"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="pythagorean-theorem"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="qr-generator"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="randomizer"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="word-cloud"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="code-debugger"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="python-trainer"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) .welcome-header .subtitle { color: #4b6280; -webkit-text-fill-color: currentColor; }
+  html:not(:fullscreen) body[data-ul-v3-tool="aac-board"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="adapted-task-builder"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="adaptive-reader"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="differentiated-tasks"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="math-shop"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="math-task-generator"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="mental-math"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="number-composition"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="reading-comprehension"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="syllable-builder"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="time-trainer"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="visual-schedule"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="cell-structure"]:not(.zen-reading-mode) > header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="molecule-constructor"]:not(.zen-reading-mode) > header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="periodic-table"]:not(.zen-reading-mode) > header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="photosynthesis-simulator"]:not(.zen-reading-mode) > header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="sentence-builder"]:not(.zen-reading-mode) > header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="word-match"]:not(.zen-reading-mode) > header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="board-game"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="detective-game"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="escape-room"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="grammar-trainer"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="history-timeline"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="kazakhstan-map"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle) { color: #cddcf1; -webkit-text-fill-color: currentColor; }
+  html:not(:fullscreen) body[data-ul-v3-tool="card-constructor"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="coordinate-trainer"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="countdown"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="crossword-generator"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="electric-circuits"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="idea-board"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="lens-simulator"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="math-examples"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="motion-simulator"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="probability-simulator"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="pythagorean-theorem"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="qr-generator"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="randomizer"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="word-cloud"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="code-debugger"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="python-trainer"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge) { color: #172d50; -webkit-text-fill-color: currentColor; background: #e6efff; border-color: #d2dff4; box-shadow: none; }
+  html:not(:fullscreen) body[data-ul-v3-tool="aac-board"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="adapted-task-builder"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="adaptive-reader"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="differentiated-tasks"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="math-shop"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="math-task-generator"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="mental-math"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="number-composition"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="reading-comprehension"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="syllable-builder"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="time-trainer"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="visual-schedule"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="cell-structure"]:not(.zen-reading-mode) > header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="molecule-constructor"]:not(.zen-reading-mode) > header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="periodic-table"]:not(.zen-reading-mode) > header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="photosynthesis-simulator"]:not(.zen-reading-mode) > header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="sentence-builder"]:not(.zen-reading-mode) > header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="word-match"]:not(.zen-reading-mode) > header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="board-game"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="detective-game"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="escape-room"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="grammar-trainer"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="history-timeline"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="kazakhstan-map"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge) { color: #f6f9ff; -webkit-text-fill-color: currentColor; background: #2b466a; border-color: #566f93; box-shadow: none; }
+  html:not(:fullscreen) body[data-ul-v3-tool="card-constructor"]:not(.zen-reading-mode) .tool-box:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="card-constructor"]:not(.zen-reading-mode) .print-setup-panel:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="coordinate-trainer"]:not(.zen-reading-mode) .lu-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="countdown"]:not(.zen-reading-mode) .timer-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="countdown"]:not(.zen-reading-mode) .settings-panel:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="crossword-generator"]:not(.zen-reading-mode) .lu-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="electric-circuits"]:not(.zen-reading-mode) .lu-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="idea-board"]:not(.zen-reading-mode) .board-toolbar:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="lens-simulator"]:not(.zen-reading-mode) .lu-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="math-examples"]:not(.zen-reading-mode) .lu-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="motion-simulator"]:not(.zen-reading-mode) .lu-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="probability-simulator"]:not(.zen-reading-mode) .lu-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="pythagorean-theorem"]:not(.zen-reading-mode) .lu-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="qr-generator"]:not(.zen-reading-mode) .qr-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="qr-generator"]:not(.zen-reading-mode) .qr-preview-box:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="randomizer"]:not(.zen-reading-mode) .tool-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="randomizer"]:not(.zen-reading-mode) .results-toolbar:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="word-cloud"]:not(.zen-reading-mode) .lu-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="aac-board"]:not(.zen-reading-mode) .controls-panel-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="adapted-task-builder"]:not(.zen-reading-mode) .form-panel-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="adapted-task-builder"]:not(.zen-reading-mode) .preview-panel-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="adaptive-reader"]:not(.zen-reading-mode) .controls-panel-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="adaptive-reader"]:not(.zen-reading-mode) .reader-content-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="differentiated-tasks"]:not(.zen-reading-mode) .controls-panel-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"]:not(.zen-reading-mode) .practice-controls-box:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"]:not(.zen-reading-mode) .steps-history-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="math-shop"]:not(.zen-reading-mode) .app-main > .card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="math-shop"]:not(.zen-reading-mode) .cart-checkout-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="math-task-generator"]:not(.zen-reading-mode) .sidebar-pane > .card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="math-task-generator"]:not(.zen-reading-mode) .action-toolbar:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="mental-math"]:not(.zen-reading-mode) .stage-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="mental-math"]:not(.zen-reading-mode) .summary-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="number-composition"]:not(.zen-reading-mode) .app-main .touch-keypad-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="number-composition"]:not(.zen-reading-mode) .chips-explorer-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="reading-comprehension"]:not(.zen-reading-mode) .filter-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="reading-comprehension"]:not(.zen-reading-mode) .text-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="reading-comprehension"]:not(.zen-reading-mode) .questions-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="syllable-builder"]:not(.zen-reading-mode) .app-main .stage-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="time-trainer"]:not(.zen-reading-mode) .app-main .clock-stage-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="visual-schedule"]:not(.zen-reading-mode) .top-toolbar-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="visual-schedule"]:not(.zen-reading-mode) .schedule-board-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="visual-schedule"]:not(.zen-reading-mode) .library-sidebar-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="cell-structure"]:not(.zen-reading-mode) .details-panel:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="molecule-constructor"]:not(.zen-reading-mode) .panel-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="molecule-constructor"]:not(.zen-reading-mode) .toolbar-bar:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="periodic-table"]:not(.zen-reading-mode) .controls-panel:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="photosynthesis-simulator"]:not(.zen-reading-mode) .card:has(.sim-scene-container):not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="sentence-builder"]:not(.zen-reading-mode) .workbench-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="word-match"]:not(.zen-reading-mode) .game-board-container:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="code-debugger"]:not(.zen-reading-mode) .task-header-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="code-debugger"]:not(.zen-reading-mode) .sidebar-pane:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="python-trainer"]:not(.zen-reading-mode) .panel-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="board-game"]:not(.zen-reading-mode) .constructor-toolbar:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="grammar-trainer"]:not(.zen-reading-mode) .theory-view-header:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="grammar-trainer"]:not(.zen-reading-mode) .workout-header-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="history-timeline"]:not(.zen-reading-mode) .timeline-view-header:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="history-timeline"]:not(.zen-reading-mode) .timeline-controls-bar:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="kazakhstan-map"]:not(.zen-reading-mode) .tour-nav-bar:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="kazakhstan-map"]:not(.zen-reading-mode) .map-toolbar:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) .achievements-container:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error) { background: var(--ul-v3-card); border-color: var(--ul-v3-line); border-radius: 14px; box-shadow: var(--ul-v3-shadow); }
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) #main-menu.active { background: #f6f9ff !important; }
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) .welcome-header .feature-item { background: #ffffff; color: #172d50; border-color: #dbe5f2; }
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) #achievements-screen.active { background: #f6f9ff !important; }
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) .achievements-header { background: #172d50; color: #f6f9ff; }
+}
+@media screen and (max-width: 540px) {
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) #main-menu.active .welcome-container { padding-inline: 16px; }
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) #main-menu.active .welcome-header { margin-bottom: 26px; }
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) #main-menu.active .welcome-header h1 { font-size: clamp(1.85rem, 8vw, 2.25rem); line-height: 1.13; margin-bottom: 12px; overflow-wrap: anywhere; }
+}
+/* Economy workspace: accessible action row, not clipped behind the fixed screen. */
+@media screen and (max-width: 768px){
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"] #game-screen.active{margin:0;max-width:100%;border-radius:0}
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"] #game-screen .top-panel{padding:12px;min-width:0}
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"] #game-screen .action-buttons{display:flex;flex-wrap:wrap;width:100%;max-width:100%;gap:8px}
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"] #game-screen .action-buttons>button{min-width:0!important;flex:1 1 auto}
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"] #game-screen .action-buttons>button[onclick="nextMonth()"]{flex:1 1 100%}
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"] #game-screen .game-content{grid-template-columns:minmax(0,1fr);width:100%;padding:0 12px 24px}
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"] #game-screen .game-content>*{min-width:0}
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"] #game-screen .sidebar-tabs{flex-wrap:wrap}
+}
+
+/* Local controls must adapt to the actual light code-workbench header. */
+@media screen{
+  html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .app-header :is(.engine-status-badge,.engine-status,.lang-switcher){
+    background:#eef3fa;color:#172d50;border:1px solid #64748b;box-shadow:none;backdrop-filter:none;
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .app-header #engineStatusText{color:#172d50}
+  html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .app-header .lang-btn{color:#334155;background:transparent}
+  html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .app-header .lang-btn:is(.active,:hover){color:#1e40af;background:#dbeafe}
+  html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .app-header :is(.icon-btn,.icon-action-btn){color:#172d50;background:#fff;border:1px solid #64748b}
+  html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .app-header :is(.lang-btn,.icon-btn,.icon-action-btn):focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+  html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .app-header .status-dot{box-shadow:none}
+}
+@media screen and (max-width: 600px){
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] .app-header{height:auto;min-height:64px;padding:8px 14px;gap:8px;flex-wrap:wrap}
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] .app-header .quiz-header-actions{max-width:100%;min-width:0;flex-wrap:wrap}
+}
+
+/* Quiz arena: avoid letter-by-letter wrapping in the narrow classroom round. */
+@media screen and (max-width:600px){
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #q-lifelines-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #q-lifelines-bar .lifeline-btn{min-width:0!important;width:100%;padding:8px!important;justify-content:center;overflow-wrap:normal;white-space:normal}
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #q-lifelines-bar .lifeline-btn span:first-child{flex:0 0 auto}
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #q-lifelines-bar .lifeline-btn span:last-child{min-width:0;overflow-wrap:normal;word-break:normal}
+}
+@media screen and (max-width:360px){
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #q-options-container>div:has(>button.btn-primary,>button.btn-secondary){flex-wrap:wrap}
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #q-options-container>div>button:is(.btn-primary,.btn-secondary){flex:1 1 100%!important;min-width:0!important;overflow-wrap:normal}
+}

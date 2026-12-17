@@ -48,49 +48,43 @@
   </script>
 
   <link rel="icon" type="image/svg+xml" href="images/fav-function-plotter.svg">
-  <script src="https://cdn.jsdelivr.net/npm/function-plot@1.25.5/dist/function-plot.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
-    body {
-      font-family: system-ui, sans-serif;
-      margin: 0;
-      padding: 20px;
-      background-color: #f8f9fa;
-      text-align: center;
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; color: #0f172a; background: #f8f9fa; text-align: center; }
+    main { max-width: 1050px; margin: auto; }
+    h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); }
+    .lang-switcher, .plot-tools, .input-wrapper, .preset-row {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 auto 12px;
     }
+    .input-wrapper, .preset-row { max-width: 650px; }
+    button, input, select {
+      font: inherit; min-height: 44px; border: 1px solid #94a3b8; border-radius: 8px;
+      background: #fff; color: #0f172a; padding: 7px 11px;
+    }
+    button { cursor: pointer; }
+    input#equation { flex: 1 1 170px; min-width: 0; }
+    #presetSelect { max-width: 100%; }
+    button:focus-visible, input:focus-visible, select:focus-visible, #plot:focus-visible { outline: 3px solid #7c3aed; outline-offset: 2px; }
+    #drawPlot, button[aria-pressed="true"] { color: #fff; background: #6300ca; border-color: #6300ca; }
+    #equation[aria-invalid="true"] { border-color: #a31b26; }
     #plot {
-      background-color: #ffffff;
-      width: 100%;
-      height: 500px;
+      width: 100%; height: clamp(310px, 62vh, 530px); overflow: hidden; background: #fff;
+      border: 1px solid #cbd5e1; border-radius: 9px; cursor: grab; touch-action: pan-y; user-select: none;
     }
-    .function-plot .tick text {
-      fill: black;
-      background: white;
-      paint-order: stroke;
-      stroke: white;
-      stroke-width: 3px;
-    }
-    .lang-switcher {
-      margin-top: 10px;
-      margin-bottom: 20px;
-    }
-    .input-wrapper {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 20px;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-      /* flex-wrap: wrap; */ /*  позволяет кнопке или полю ввода прыгать на новую строку при узких экранах */
-    }
-    .error {
-      color: #dc3545;
-      margin-top: 10px;
-      font-weight: 500;
-    }
+    #plot:active { cursor: grabbing; }
+    #plot svg { display: block; }
+    .plot-grid line { stroke: #e2e8f0; stroke-width: 1; }
+    .plot-grid line.plot-axis { stroke: #64748b; stroke-width: 1.5; }
+    .plot-grid text { fill: #334155; font-size: 11px; }
+    .plot-curve { fill: none; stroke: #6300ca; stroke-width: 2.5; stroke-linejoin: round; }
+    .plot-caption { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: center; align-items: baseline; }
+    #plottedEquation { font-weight: 700; overflow-wrap: anywhere; min-width: 0; }
+    #plotDomain { color: #334155; }
+    #plotPoint { min-height: 1.4em; display: block; font-variant-numeric: tabular-nums; }
+    #plotNoVisible, #inputHint { font-size: .9rem; color: #475569; margin: 6px 0; overflow-wrap: anywhere; }
+    .error { color: #a31b26; font-weight: 600; margin-bottom: 10px; }
+    .error:empty, #plotNoVisible:empty { margin: 0; }
+    @media(max-width: 390px) { body { padding: 10px; } .plot-tools { gap: 5px; } }
     /* Подвал приложения Ұстаз Лаб */
     .app-footer {
       background: #ffffff;
@@ -128,23 +122,24 @@
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
 </head>
 <body>
-  <h1 id="title" data-key="title">Графопостроитель функций</h1>
+  <main data-site-languages data-noi18n>
+    <h1 id="title" data-key="title">Графопостроитель функций</h1>
 
-  <div class="lang-switcher">
-    <button class="btn btn-sm btn-outline-secondary" onclick="setLanguage('kk')">Қаз</button>
-    <button class="btn btn-sm btn-outline-secondary" onclick="setLanguage('ru')">Рус</button>
-    <button class="btn btn-sm btn-outline-secondary" onclick="setLanguage('en')">Eng</button>
-  </div>
+    <div class="lang-switcher">
+      <button type="button" data-lang="kk" onclick="setLanguage('kk')">Қаз</button>
+      <button type="button" data-lang="ru" onclick="setLanguage('ru')">Рус</button>
+      <button type="button" data-lang="en" onclick="setLanguage('en')">Eng</button>
+    </div>
 
-  <div class="input-wrapper">
-    <label for="equation" class="form-label mb-0">f(x)=</label>
-    <input type="text" id="equation" class="form-control" placeholder="например: x^2, sqrt(x), 1/x" />
-    <button class="btn btn-primary" onclick="drawGraph()" data-key="draw">
-      <i class="fas fa-chart-line me-1"></i> <span data-key="draw">Построить</span>
-    </button>
-  </div>
+    <form id="plotForm" class="input-wrapper">
+      <label for="equation">f(x)=</label>
+      <input type="text" id="equation" maxlength="256" autocomplete="off" spellcheck="false" aria-describedby="inputHint error" placeholder="Например: 2*x+3, 1/x">
+      <button id="drawPlot" type="submit" data-key="draw">Построить</button>
+    </form>
+    <div id="error" class="error" role="alert"></div>
+    <p id="inputHint" data-key="hint">Введите выражение от x, например 2*x+3, 1/x или sin(x).</p>
 
-  <div class="mb-3">
+    <div class="preset-row">
     <select id="presetSelect" class="form-select w-auto mx-auto" onchange="applyPreset()" aria-label="Готовые функции">
       <option value="" disabled selected data-key="choose">Выберите пример</option>
       <option value="x^2" data-key="preset1">Парабола: x²</option>
@@ -158,30 +153,45 @@
       <option value="2*x+3" data-key="preset9">Линейная: 2x+3</option>
       <option value="5*x^2+2*x-7" data-key="preset10">Квадратная: 5x²+2x−7</option>
     </select>
-  </div>
+    </div>
 
-  <div id="plot"></div>
-  <div class="error" id="error"></div>
+    <div class="plot-tools">
+      <button id="zoomIn" type="button" data-key="zoomIn">+ Увеличить</button>
+      <button id="zoomOut" type="button" data-key="zoomOut">− Уменьшить</button>
+      <button id="resetPlot" type="button" data-key="reset">Сбросить масштаб</button>
+    </div>
+    <div id="plot" tabindex="0" role="region" aria-describedby="plottedEquation plotDomain plotNoVisible"></div>
+    <p class="plot-caption">
+      <output id="plottedEquation"></output>
+      <span id="plotDomain"></span>
+    </p>
+    <p id="plotNoVisible" role="status"></p>
+    <output id="plotPoint" aria-hidden="true"></output>
+  </main>
 
   <!-- Footer -->
-  <footer class="app-footer no-print">
+  <footer class="app-footer no-print" data-noi18n>
     <div style="max-width: 1200px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-      <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Графопостроитель функций»</span>
+      <span class="footer-copy" data-key="credit">© Ұстаз Лаб — Образовательное веб-приложение «Графопостроитель функций»</span>
       <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
-        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
-        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+        <a href="/for-teachers/app" class="footer-link" data-key="menu">Каталог приложений</a>
+        <a href="/" class="footer-link" data-key="home">Главная</a>
       </div>
     </div>
   </footer>
 
   <script>
-    let currentLang = localStorage.getItem("lang") || "ru";
+    let currentLang = 'ru';
 
     const translations = {
       ru: {
         title: "Графопостроитель функций",
-        back: "Назад",
-        menu: "В основное меню",
+        credit: "© Ұстаз Лаб — Графопостроитель функций",
+        menu: "Каталог приложений",
+        hint: "Введите выражение от x: 2*x+3, 1/x или sin(x).",
+        zoomIn: "+ Увеличить",
+        zoomOut: "− Уменьшить",
+        reset: "Сбросить масштаб",
         home: "Главная страница",
         draw: "Построить",
         error: "Ошибка: проверьте правильность ввода функции.",
@@ -200,8 +210,12 @@
       },
       kk: {
         title: "Функция графигін салу",
-        back: "Артқа",
-        menu: "Басты мәзір",
+        credit: "© Ұстаз Лаб — Функция графигін салу",
+        menu: "Қолданбалар каталогы",
+        hint: "x айнымалысы бар өрнекті енгізіңіз: 2*x+3, 1/x немесе sin(x).",
+        zoomIn: "+ Үлкейту",
+        zoomOut: "− Кішірейту",
+        reset: "Масштабты қалпына келтіру",
         home: "Басты бет",
         draw: "Салу",
         error: "Қате: функцияны дұрыс енгізіңіз.",
@@ -220,8 +234,12 @@
       },
       en: {
         title: "Function Plotter",
-        back: "Back",
-        menu: "Main Menu",
+        credit: "© Ұстаз Лаб — Function Plotter",
+        menu: "App catalog",
+        hint: "Enter an expression in x: 2*x+3, 1/x or sin(x).",
+        zoomIn: "+ Zoom in",
+        zoomOut: "− Zoom out",
+        reset: "Reset view",
         home: "Home Page",
         draw: "Plot",
         error: "Error: Check your function syntax.",
@@ -240,78 +258,488 @@
       }
     };
 
-    function setLanguage(lang) {
-      currentLang = lang;
-      localStorage.setItem("lang", lang);
-      const dict = translations[lang];
-      document.querySelectorAll("[data-key]").forEach(el => {
-        const key = el.getAttribute("data-key");
-        if (el.tagName === "OPTION") {
-          el.textContent = dict[key] || "";
-        } else {
-          el.textContent = dict[key] || "";
-        }
+    // Parse a bounded mathematical expression, never JavaScript.
+    function compileExpression(source) {
+      const cleaned = source.trim().toLowerCase()
+        .replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/')
+        .replace(/²/g, '^2').replace(/³/g, '^3').replace(/π/g, 'pi').replace(/√\s*\(/g, 'sqrt(');
+      if (!cleaned || cleaned.length > 256) throw new Error('length');
+      const pattern = /\s+|(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|[a-z][a-z0-9]*|[+*/%^(),-]/gy;
+      const tokens = [];
+      for (let at = 0; at < cleaned.length;) {
+        pattern.lastIndex = at;
+        const m = pattern.exec(cleaned);
+        if (!m) throw new Error('token');
+        at = pattern.lastIndex;
+        if (m[0].trim()) tokens.push(m[0]);
+        if (tokens.length > 160) throw new Error('tokens');
+      }
+
+      const unaryFns = Object.freeze({
+        sin: Math.sin, cos: Math.cos, tan: Math.tan, sqrt: Math.sqrt, abs: Math.abs,
+        asin: Math.asin, acos: Math.acos, atan: Math.atan,
+        sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh,
+        log: Math.log, ln: Math.log, log10: Math.log10, log2: Math.log2,
+        exp: Math.exp, sign: Math.sign, floor: Math.floor, ceil: Math.ceil, round: Math.round
       });
-      drawGraph();
+      const binaryFns = Object.freeze({ min: Math.min, max: Math.max, pow: Math.pow });
+      let offset = 0;
+      let cutCount = 0;
+      const peek = () => tokens[offset];
+      const take = () => tokens[offset++];
+      const expect = token => { if (take() !== token) throw new Error('syntax'); };
+      const finite = Number.isFinite;
+
+      function primary() {
+        const token = take();
+        if (token === '(') {
+          const inner = sum();
+          expect(')');
+          return inner;
+        }
+        if (token === 'x') return x => x;
+        if (token === 'pi') return () => Math.PI;
+        if (token === 'e') return () => Math.E;
+        if (token && /^[.\d]/.test(token) && finite(Number(token))) return () => Number(token);
+        if (Object.hasOwn(unaryFns, token) || Object.hasOwn(binaryFns, token)) {
+          expect('(');
+          const arg = sum();
+          let other = null;
+          if (Object.hasOwn(binaryFns, token)) {
+            expect(',');
+            other = sum();
+          }
+          expect(')');
+          const pole = token === 'tan' ? cutCount++ : -1;
+          return (x, cuts) => {
+            const a = arg(x, cuts);
+            if (!finite(a)) return NaN;
+            if (pole >= 0) {
+              const cos = Math.cos(a);
+              cuts[pole] = Math.sign(cos);
+              if (Math.abs(cos) < 1e-12) return NaN;
+            }
+            if (!other) return unaryFns[token](a);
+            const b = other(x, cuts);
+            return finite(b) ? binaryFns[token](a, b) : NaN;
+          };
+        }
+        throw new Error('expression');
+      }
+
+      function signed() {
+        const op = peek();
+        if (op === '+' || op === '-') {
+          take();
+          const child = signed();
+          return op === '-' ? (x, cuts) => -child(x, cuts) : child;
+        }
+        const a = primary();
+        if (peek() !== '^') return a;
+        take();
+        const b = signed();
+        const cut = cutCount++;
+        return (x, cuts) => {
+          const base = a(x, cuts);
+          const power = b(x, cuts);
+          if (!(finite(base) && finite(power))) return NaN;
+          if (power < 0) cuts[cut] = Math.sign(base);
+          return base === 0 && power < 0 ? NaN : Math.pow(base, power);
+        };
+      }
+
+      function product() {
+        let left = signed();
+        for (;;) {
+          const next = peek();
+          const explicit = ['*', '/', '%'].includes(next);
+          if (!explicit && next !== '(' && !/^[a-z]/.test(next || '')) return left;
+          const op = explicit ? take() : '*';
+          const a = left;
+          const b = signed();
+          const cut = op === '/' || op === '%' ? cutCount++ : -1;
+          left = (x, cuts) => {
+            const lhs = a(x, cuts);
+            const rhs = b(x, cuts);
+            if (!(finite(lhs) && finite(rhs))) return NaN;
+            if (cut >= 0) {
+              cuts[cut] = Math.sign(rhs);
+              if (rhs === 0) return NaN;
+              return op === '/' ? lhs / rhs : lhs % rhs;
+            }
+            return lhs * rhs;
+          };
+        }
+      }
+
+      function sum() {
+        let left = product();
+        while (peek() === '+' || peek() === '-') {
+          const op = take();
+          const a = left;
+          const b = product();
+          left = (x, cuts) => {
+            const lhs = a(x, cuts);
+            const rhs = b(x, cuts);
+            if (!(finite(lhs) && finite(rhs))) return NaN;
+            return op === '+' ? lhs + rhs : lhs - rhs;
+          };
+        }
+        return left;
+      }
+
+      const result = sum();
+      if (offset !== tokens.length) throw new Error('trailing input');
+      return result;
+    }
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const byId = id => document.getElementById(id);
+    const plot = byId('plot');
+    const equationInput = byId('equation');
+    const storeKey = 'ustazlab_function_plotter_v1';
+    const defaults = { xMin: -10, xMax: 10, yMin: -10, yMax: 10 };
+    let view = { ...defaults };
+    let selectedExpression = '';
+    let evaluator = null;
+    let errorKey = '';
+    let frame = 0;
+    let dimensions = null;
+
+    function localize(ru, kk, en) { return ({ ru, kk, en })[currentLang] || ru; }
+
+    function savePlotter() {
+      try {
+        localStorage.setItem(storeKey, JSON.stringify({ lang: currentLang, expression: selectedExpression, view }));
+      } catch {}
+    }
+
+    function loadPlotter() {
+      try {
+        const old = JSON.parse(localStorage.getItem(storeKey) || 'null');
+        const oldLang = old?.lang || localStorage.getItem('lang');
+        if (Object.hasOwn(translations, oldLang)) currentLang = oldLang;
+        if (old?.view && Object.keys(defaults).every(key => Number.isFinite(old.view[key]) && Math.abs(old.view[key]) < 10000)) {
+          const { xMin, xMax, yMin, yMax } = old.view;
+          if (xMax - xMin >= .2 && xMax - xMin <= 200 && yMax - yMin >= .2 && yMax - yMin <= 200) {
+            view = { xMin, xMax, yMin, yMax };
+          }
+        }
+        if (typeof old?.expression === 'string' && old.expression.length <= 256) {
+          evaluator = compileExpression(old.expression);
+          selectedExpression = old.expression;
+          equationInput.value = old.expression;
+        }
+      } catch {}
+      const requested = new URLSearchParams(location.search).get('lang');
+      if (Object.hasOwn(translations, requested)) currentLang = requested;
+    }
+
+    function setLanguage(lang, persist = true) {
+      if (!Object.hasOwn(translations, lang)) return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const dict = translations[lang];
+      document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.dataset.key;
+        if (Object.hasOwn(dict, key)) el.textContent = dict[key];
+      });
+      document.querySelectorAll('.lang-switcher button').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+      });
+      equationInput.placeholder = localize('Например: 2*x+3, 1/x', 'Мысалы: 2*x+3, 1/x', 'For example: 2*x+3, 1/x');
+      byId('presetSelect').setAttribute('aria-label', dict.choose);
+      plot.setAttribute('aria-label', localize('Область графика. Стрелки: сдвиг, плюс и минус: масштаб.',
+        'График аймағы. Бағыттауыштар: жылжыту, плюс пен минус: масштаб.',
+        'Plot area. Arrow keys: pan, plus and minus: zoom.'));
+      updateLabels();
+      byId('plotPoint').textContent = '';
+      requestRender();
+      if (persist) savePlotter();
+    }
+
+    function updateLabels() {
+      byId('error').textContent = errorKey ? translations[currentLang][errorKey] : '';
+      if (errorKey) equationInput.setAttribute('aria-invalid', 'true');
+      else equationInput.removeAttribute('aria-invalid');
+      byId('plottedEquation').textContent = selectedExpression ? 'f(x) = ' + selectedExpression : '';
+      const canonical = selectedExpression.toLowerCase().replaceAll(/\s/g, '');
+      let domain = '';
+      if (/^(1\/x|x\^-1|x\^\(-1\))$/.test(canonical)) {
+        domain = localize('Область определения: x ≠ 0', 'Анықталу облысы: x ≠ 0', 'Domain: x ≠ 0');
+      } else if (/^(sqrt\(x\)|√\(x\))$/.test(canonical)) {
+        domain = localize('Область определения: x ≥ 0', 'Анықталу облысы: x ≥ 0', 'Domain: x ≥ 0');
+      } else if (canonical === 'tan(x)') {
+        domain = localize('Область определения: x ≠ π/2 + kπ, k ∈ ℤ',
+          'Анықталу облысы: x ≠ π/2 + kπ, k ∈ ℤ', 'Domain: x ≠ π/2 + kπ, k ∈ ℤ');
+      } else if (['x^2', 'x²', 'x^3', 'x³', '2*x+3', '2x+3', '5*x^2+2*x-7', 'abs(x)', 'sin(x)', 'cos(x)'].includes(canonical)) {
+        domain = localize('Область определения: все действительные x',
+          'Анықталу облысы: барлық нақты x', 'Domain: all real x');
+      }
+      byId('plotDomain').textContent = domain;
     }
 
     function drawGraph() {
-      const equationInput = document.getElementById("equation");
-      const errorDiv = document.getElementById("error");
-      const equation = equationInput.value.trim();
-
-      if (!equation) {
-        errorDiv.textContent = translations[currentLang].empty || "Введите функцию!";
-        return;
-      }
-
+      const expression = equationInput.value.trim();
       try {
-        functionPlot({
-          target: "#plot",
-          width: document.getElementById("plot").clientWidth,
-          height: 500,
-          grid: true,
-          zoom: true,
-          yAxis: {
-            label: 'y',
-            domain: [-10, 10]
-          },
-          xAxis: {
-            label: 'x',
-            domain: [-10, 10]
-          },
-          tip: {
-            xLine: true,
-            yLine: true,
-            renderer: (x, y) => `(${x.toFixed(2)}, ${y.toFixed(2)})`
-          },
-          data: [{
-            fn: equation,
-            sampler: 'builtIn',
-            graphType: 'polyline'
-          }]
-        });
-        errorDiv.textContent = "";
-      } catch (err) {
-        errorDiv.textContent = translations[currentLang].error || "Ошибка: проверьте правильность ввода функции.";
+        if (!expression) {
+          errorKey = 'empty';
+        } else {
+          const candidate = compileExpression(expression);
+          evaluator = candidate;
+          selectedExpression = expression;
+          errorKey = '';
+          savePlotter();
+          requestRender();
+        }
+      } catch {
+        errorKey = 'error';
       }
+      updateLabels();
     }
 
     function applyPreset() {
-      const select = document.getElementById("presetSelect");
-      const equationInput = document.getElementById("equation");
-      const value = select.value;
-      if (value) {
-        equationInput.value = value;
-        drawGraph();
-      }
+      const value = byId('presetSelect').value;
+      if (!value) return;
+      equationInput.value = value;
+      drawGraph();
     }
 
-    window.onload = () => {
-      setLanguage(currentLang);
-    };
+    function node(tag, attrs = {}, label = '') {
+      const el = document.createElementNS(NS, tag);
+      for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, String(value));
+      if (label) el.textContent = label;
+      return el;
+    }
+
+    function ticks(lo, hi, approximately) {
+      const unrounded = (hi - lo) / approximately;
+      const unit = 10 ** Math.floor(Math.log10(unrounded));
+      const ratio = unrounded / unit;
+      const step = unit * ([1, 2, 5, 10].find(n => n >= ratio) || 10);
+      const values = [];
+      for (let n = Math.ceil(lo / step); n * step <= hi + step * 1e-6 && values.length < 30; n++) values.push(n * step);
+      return values;
+    }
+
+    function numberLabel(x) {
+      return String(Number(x.toPrecision(4)));
+    }
+
+    function sampleGraph(fn, left, top, width, height) {
+      const { xMin, xMax, yMin, yMax } = view;
+      const xSpan = xMax - xMin, ySpan = yMax - yMin;
+      const toX = x => left + width * (x - xMin) / xSpan;
+      const toY = y => top + height * (yMax - y) / ySpan;
+      const steps = Math.max(400, Math.min(1600, Math.ceil(width * 1.5)));
+      const xs = Array.from({ length: steps + 1 }, (_, i) => xMin + xSpan * i / steps);
+      if (xMin < 0 && xMax > 0) {
+        xs.push(0);
+        xs.sort((a, b) => a - b);
+      }
+      const paths = [];
+      let current = '';
+      let previous = null;
+      let endX = NaN;
+      let endY = NaN;
+      const end = () => {
+        if (current) paths.push(current);
+        current = '';
+        endX = endY = NaN;
+      };
+      const sample = x => {
+        const cuts = [];
+        return { x, y: fn(x, cuts), cuts };
+      };
+      const cutBetween = (a, b) => a.cuts.some((sign, i) => b.cuts[i] !== undefined && sign !== b.cuts[i]);
+      const precision = v => Number(v.toFixed(3));
+      for (const x of xs) {
+        const point = sample(x);
+        const a = previous;
+        previous = point;
+        if (!a || x === a.x) continue;
+        if (!Number.isFinite(a.y) || !Number.isFinite(point.y) || cutBetween(a, point)) { end(); continue; }
+
+        // Reject a huge nonlinear step as a discontinuity, not a vertical bridge.
+        if (Math.abs(point.y - a.y) > ySpan * 2) {
+          const mid = sample((x + a.x) / 2);
+          const lineMid = a.y / 2 + point.y / 2;
+          if (!Number.isFinite(mid.y) || cutBetween(a, mid) || cutBetween(mid, point) ||
+              Math.abs(mid.y - lineMid) > ySpan * .75) { end(); continue; }
+        }
+
+        // Clip a segment to the plotting rectangle before emitting SVG geometry.
+        const limit = ySpan * 1e8;
+        const y0 = Math.min(yMax + limit, Math.max(yMin - limit, a.y));
+        const y1 = Math.min(yMax + limit, Math.max(yMin - limit, point.y));
+        const slope = y1 - y0;
+        let start = 0, stop = 1;
+        if (slope === 0) {
+          if (y0 < yMin || y0 > yMax) { end(); continue; }
+        } else {
+          const t1 = (yMin - y0) / slope, t2 = (yMax - y0) / slope;
+          start = Math.max(0, Math.min(t1, t2));
+          stop = Math.min(1, Math.max(t1, t2));
+          if (start > stop) { end(); continue; }
+        }
+        const x1 = precision(toX(a.x + (x - a.x) * start));
+        const py0 = precision(toY(y0 + slope * start));
+        const x2 = precision(toX(a.x + (x - a.x) * stop));
+        const py1 = precision(toY(y0 + slope * stop));
+        if (x1 === x2 && py0 === py1) continue;
+        if (!current || endX !== x1 || endY !== py0) {
+          end();
+          current = 'M' + x1 + ' ' + py0;
+        }
+        current += 'L' + x2 + ' ' + py1;
+        endX = x2; endY = py1;
+      }
+      end();
+      return paths;
+    }
+
+    function renderPlot() {
+      frame = 0;
+      const width = plot.clientWidth, height = plot.clientHeight;
+      if (width < 120 || height < 120) return;
+      const left = 42, top = 14, innerWidth = width - 58, innerHeight = height - 49;
+      dimensions = { left, top, innerWidth, innerHeight };
+      Object.assign(plot.dataset, view, dimensions);
+      const { xMin, xMax, yMin, yMax } = view;
+      const toX = x => left + innerWidth * (x - xMin) / (xMax - xMin);
+      const toY = y => top + innerHeight * (yMax - y) / (yMax - yMin);
+      const root = node('svg', { viewBox: '0 0 ' + width + ' ' + height, width, height, 'aria-hidden': 'true' });
+      const grid = node('g', { class: 'plot-grid' });
+      for (const x of ticks(xMin, xMax, Math.max(3, Math.floor(innerWidth / 65)))) {
+        const px = toX(x);
+        grid.append(node('line', { x1: px, x2: px, y1: top, y2: top + innerHeight, class: x === 0 ? 'plot-axis' : '' }));
+        grid.append(node('text', { x: px, y: top + innerHeight + 17, 'text-anchor': 'middle' }, numberLabel(x)));
+      }
+      for (const y of ticks(yMin, yMax, Math.max(3, Math.floor(innerHeight / 45)))) {
+        const py = toY(y);
+        grid.append(node('line', { x1: left, x2: left + innerWidth, y1: py, y2: py, class: y === 0 ? 'plot-axis' : '' }));
+        grid.append(node('text', { x: left - 5, y: py + 3, 'text-anchor': 'end' }, numberLabel(y)));
+      }
+      grid.append(node('text', { x: left + innerWidth + 6, y: top + innerHeight + 17 }, 'x'));
+      grid.append(node('text', { x: left - 6, y: 10, 'text-anchor': 'end' }, 'y'));
+      root.append(grid);
+      const paths = evaluator ? sampleGraph(evaluator, left, top, innerWidth, innerHeight) : [];
+      for (const d of paths) root.append(node('path', { class: 'plot-curve', d }));
+      plot.replaceChildren(root);
+      byId('plotNoVisible').textContent = evaluator && !paths.length
+        ? localize('На выбранном интервале график не виден.', 'Таңдалған аралықта график көрінбейді.', 'No curve is visible in the current view.')
+        : '';
+    }
+
+    function requestRender() {
+      if (!frame) frame = requestAnimationFrame(renderPlot);
+    }
+
+    function zoom(factor, tx = .5, ty = .5) {
+      const xRange = view.xMax - view.xMin, yRange = view.yMax - view.yMin;
+      const multiplier = Math.max(Math.max(.2 / xRange, .2 / yRange), Math.min(factor, Math.min(200 / xRange, 200 / yRange)));
+      const xShift = (xRange - xRange * multiplier) * tx;
+      const yShift = (yRange - yRange * multiplier) * ty;
+      view = { xMin: view.xMin + xShift, xMax: view.xMax + xShift + xRange * (multiplier - 1),
+        yMin: view.yMin + yShift, yMax: view.yMax + yShift + yRange * (multiplier - 1) };
+      byId('plotPoint').textContent = '';
+      requestRender();
+      savePlotter();
+    }
+
+    function shiftWindow(start, dx, dy) {
+      const bound = 5000;
+      dx = Math.max(-bound - start.xMin, Math.min(dx, bound - start.xMax));
+      dy = Math.max(-bound - start.yMin, Math.min(dy, bound - start.yMax));
+      view = { xMin: start.xMin + dx, xMax: start.xMax + dx, yMin: start.yMin + dy, yMax: start.yMax + dy };
+      byId('plotPoint').textContent = '';
+      requestRender();
+    }
+
+    function resetZoom() {
+      view = { ...defaults };
+      byId('plotPoint').textContent = '';
+      requestRender();
+      savePlotter();
+    }
+
+    function installInteractions() {
+      byId('plotForm').addEventListener('submit', e => { e.preventDefault(); drawGraph(); });
+      byId('zoomIn').addEventListener('click', () => zoom(.8));
+      byId('zoomOut').addEventListener('click', () => zoom(1.25));
+      byId('resetPlot').addEventListener('click', resetZoom);
+      plot.addEventListener('wheel', e => {
+        if (!dimensions || e.deltaY === 0) return;
+        e.preventDefault();
+        const rect = plot.getBoundingClientRect();
+        const { left, top, innerWidth, innerHeight } = dimensions;
+        const clamp = n => Math.max(0, Math.min(1, n));
+        zoom(e.deltaY < 0 ? .8 : 1.25, clamp((e.clientX - rect.left - left) / innerWidth),
+          1 - clamp((e.clientY - rect.top - top) / innerHeight));
+      }, { passive: false });
+
+      let drag = null;
+      plot.addEventListener('pointerdown', e => {
+        if (!e.isPrimary || e.button !== 0 || !dimensions) return;
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY, view: { ...view }, moved: false };
+      });
+      plot.addEventListener('pointermove', e => {
+        if (!dimensions) return;
+        const { left, top, innerWidth, innerHeight } = dimensions;
+        if (drag?.id === e.pointerId) {
+          const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+          if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+          if (!drag.moved) {
+            plot.setPointerCapture(e.pointerId);
+            drag.moved = true;
+          }
+          shiftWindow(drag.view, -dx * (drag.view.xMax - drag.view.xMin) / innerWidth,
+            dy * (drag.view.yMax - drag.view.yMin) / innerHeight);
+          return;
+        }
+        const rect = plot.getBoundingClientRect();
+        const tx = (e.clientX - rect.left - left) / innerWidth;
+        const ty = (e.clientY - rect.top - top) / innerHeight;
+        const x = view.xMin + tx * (view.xMax - view.xMin);
+        const y = evaluator && tx >= 0 && tx <= 1 && ty >= 0 && ty <= 1 ? evaluator(x, []) : NaN;
+        byId('plotPoint').textContent = Number.isFinite(y) ? '(' + numberLabel(x) + '; ' + numberLabel(y) + ')' : '';
+      });
+      const stopDrag = e => {
+        if (drag?.id !== e.pointerId) return;
+        if (drag.moved) savePlotter();
+        drag = null;
+      };
+      plot.addEventListener('pointerup', stopDrag);
+      plot.addEventListener('pointercancel', stopDrag);
+      plot.addEventListener('lostpointercapture', stopDrag);
+      plot.addEventListener('pointerleave', e => {
+        if (drag && !drag.moved) stopDrag(e);
+        byId('plotPoint').textContent = '';
+      });
+
+      plot.addEventListener('keydown', e => {
+        const x = (view.xMax - view.xMin) / 10, y = (view.yMax - view.yMin) / 10;
+        const shifts = { ArrowLeft: [-x, 0], ArrowRight: [x, 0], ArrowUp: [0, y], ArrowDown: [0, -y] };
+        if (e.key === '+' || e.key === '=') zoom(.8);
+        else if (e.key === '-') zoom(1.25);
+        else if (e.key === 'Home') resetZoom();
+        else if (Object.hasOwn(shifts, e.key)) {
+          shiftWindow(view, ...shifts[e.key]);
+          savePlotter();
+        } else return;
+        e.preventDefault();
+      });
+      if (typeof ResizeObserver === 'function') new ResizeObserver(requestRender).observe(plot);
+      else window.addEventListener('resize', requestRender);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPlotter();
+      installInteractions();
+      setLanguage(currentLang, false);
+    });
   </script>
-<script src="/assets/js/i18n.js?v=56"></script>
-<script src="/assets/js/brand.js?v=23" defer></script>
+<script src="/assets/js/i18n.js?v=60"></script>
+<script src="/assets/js/brand.js?v=26" defer></script>
 </body>
 </html>

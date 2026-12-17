@@ -53,6 +53,54 @@
 
   var IS_APP = location.pathname.indexOf('/app/') === 0;
   var api = window.UL_I18N = { lang: lang, walk: walk, norm: norm };
+  // Shared tool chrome belongs in the layout, never on top of the worksheet.
+  var css = document.createElement('link');
+  css.rel = 'stylesheet'; css.href = '/assets/css/material-chrome.css?v=2';
+  document.head.appendChild(css);
+  if (IS_APP && new URLSearchParams(location.search).get('embed') !== '1') {
+    var surface = document.createElement('link'); surface.rel='stylesheet'; surface.href='/assets/css/tool-surface.css?v=2';
+    document.head.appendChild(surface);
+    var surfaceScript = document.createElement('script'); surfaceScript.src='/assets/js/tool-surface.js?v=1'; surfaceScript.defer=true;
+    document.head.appendChild(surfaceScript);
+  }
+
+  var toolChrome = [], chromeObserver;
+  function toolHost(node, headerAction) {
+    var economicScreens = ['main-menu','game-screen','achievements-screen'].map(function (id) { return document.getElementById(id); });
+    var scope = economicScreens.every(Boolean) && economicScreens.find(function (el) { return el.classList.contains('active'); });
+    if (scope) {
+      var area = scope.querySelector('.welcome-container,.top-panel,.achievements-container') || scope;
+      var slot = area.querySelector(':scope > .ul-inline-chrome');
+      if (!slot) { slot = document.createElement('div'); slot.className = 'ul-inline-chrome'; area.prepend(slot); }
+      return slot;
+    }
+    var h = document.querySelector('header.app-header,body > header,.header-container');
+    var wing = headerAction && h && h.querySelector('.header-actions,.header-controls,.header-right,.quiz-header-actions');
+    if (wing && !wing.closest('[hidden]')) { wing.classList.add('ul-chrome-wing'); return wing; }
+    var holder = document.getElementById('ulInlineChrome');
+    if (!holder) {
+      holder = document.createElement('div'); holder.id = 'ulInlineChrome'; holder.className = 'ul-inline-chrome';
+      if (h) h.insertAdjacentElement('afterend', holder); else document.body.prepend(holder);
+    }
+    return holder;
+  }
+  api.mountToolChrome = function (node, headerAction) {
+    var target = toolHost(node, headerAction);
+    if (node.parentElement !== target) target.appendChild(node);
+    if (!toolChrome.some(function (entry) { return entry.node === node; })) toolChrome.push({node:node, headerAction:headerAction});
+    var screens = ['main-menu','game-screen','achievements-screen'].map(function (id) { return document.getElementById(id); });
+    if (!chromeObserver && screens.every(Boolean)) {
+      chromeObserver = new MutationObserver(function () {
+        toolChrome = toolChrome.filter(function (entry) { return entry.node.isConnected; });
+        toolChrome.forEach(function (entry) {
+          var target = toolHost(entry.node, entry.headerAction);
+          if (entry.node.parentElement !== target) target.appendChild(entry.node);
+        });
+      });
+      screens.forEach(function (screen) { chromeObserver.observe(screen,{attributes:true,attributeFilter:['class']}); });
+    }
+  };
+
 
   // Перевод по словарю window.UL_KK = {u:{ru:kk}, re:[[regexpSource, replacement]]}
   function lookup(key) {
@@ -187,12 +235,13 @@
       return b;
     };
     var ha = document.querySelector('.header-actions');
-    if (ha) ha.insertBefore(mk('lang-switch-top'), ha.firstChild);
-    else if (IS_APP && !document.querySelector('[data-site-languages]')) {
-      var ab = mk('lang-switch-app');
-      ab.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:99999;height:32px;min-width:46px;padding:0 10px;font:700 12px/1 system-ui,sans-serif;letter-spacing:.04em;border:1.5px solid #2563eb;border-radius:8px;background:#ffffff;color:#000;cursor:pointer;opacity:.9;box-shadow:0 2px 8px rgba(0,0,0,.25)';
-      document.body.appendChild(ab);
-    }
+    if (IS_APP) {
+      if (!document.querySelector('[data-site-languages]')) {
+        var ab = mk('lang-switch-app ul-inline-action');
+        ab.setAttribute('aria-label', title);
+        api.mountToolChrome(ab,true);
+      }
+    } else if (ha) ha.insertBefore(mk('lang-switch-top'), ha.firstChild);
     var df = document.querySelector('.drawer-footer');
     if (df) df.insertBefore(mk('lang-switch-mob'), df.firstChild);
   }
