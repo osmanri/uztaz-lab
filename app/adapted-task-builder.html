@@ -3,7 +3,7 @@
 <head>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Конструктор адаптированных заданий — Методический инструмент | Ұстаз Лаб</title>
   <meta name="description" content="Интерактивный конструктор адаптированных учебных заданий для учителей начальной и основной школы. Пошаговые алгоритмы, визуальные опоры, снижение когнитивной нагрузки, сравнение «было/стало» и печать рабочих листов.">
   <link rel="canonical" href="https://uztaz-lab.vercel.app/app/adapted-task-builder.html">
@@ -17,10 +17,7 @@
   <meta property="og:url" content="https://uztaz-lab.vercel.app/app/adapted-task-builder.html">
 
   <link rel="icon" type="image/svg+xml" href="images/fav-adapted-task-builder.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
 
   <style>
     /* ==========================================================================
@@ -609,8 +606,55 @@
       color: var(--brand-purple);
     }
 
+    .form-panel-card, .preview-panel-card, .step-body-wrap, .compare-col, .form-group { min-width: 0; }
+    .panel-header, .preview-tabs-row, .review-actions { flex-wrap: wrap; }
+    .preview-tabs-row > div { min-width: 0; flex-wrap: wrap; }
+    .compare-view-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .adapted-review, .adapted-problem {
+      display: flex; flex-direction: column; gap: .4rem; padding: .75rem; min-width: 0;
+      background: #f6f9ff; border: 1px solid #dbe5f2; border-radius: 12px; color: #172d50;
+    }
+    .adapted-review[hidden], .adapted-problem[hidden], [data-options-only][hidden] { display: none !important; }
+    .review-label { display: flex; align-items: flex-start; gap: .55rem; font-weight: 650; cursor: pointer; }
+    .review-label input { width: 1.2rem; height: 1.2rem; margin: .12rem 0 0; flex: none; accent-color: #1d4ed8; }
+    .review-label:has(input:disabled) { cursor: default; }
+    .review-actions { display: flex; gap: .45rem; }
+    #adaptedPrivacyNote, #draftFormStatus, #teacherReviewStatus { font-size: .84rem; line-height: 1.45; }
+    #draftFormStatus:not(:empty) { color: #991b1b; }
+    #teacherReviewStatus { color: #334a67; }
+    #draftFormStatus:empty, #draftSaveStatus:empty { display: none; }
+    .step-title-input, .print-step, .adapted-plain { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .step-title-input, #wsCueContent, #wsAdaptedText { font-family: inherit; font-size: .95rem; min-height: 44px; resize: vertical; max-width: 100%; }
+    #wsCueContent { border-radius: 6px; border: 1px solid #a9cae6; padding: .4rem; background: #fff; width: 100%; }
+    .step-delete-btn { min-width: 44px; min-height: 44px; }
+    #compareAdaptedSummary ol { padding-inline-start: 1.25rem; }
+    #compareAdaptedSummary :is(p,li) { margin: .3rem 0; }
+    .builder-layout-grid [aria-invalid="true"] { border-color: #b3261e; }
+    .adapted-opt { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; }
+    .adapted-print-only { display: none; }
+    .builder-layout-grid :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+    @media (max-width: 760px) {
+      .app-header, .preview-panel-card { position: static; }
+      .header-container { flex-wrap: wrap; min-width: 0; }
+      .brand-section { flex: 1 1 100%; min-width: 0; }
+      .brand-title-wrap { min-width: 0; overflow-wrap: anywhere; }
+      .brand-title-wrap h1 { display: block; }
+      .compare-view-grid { grid-template-columns: minmax(0, 1fr); }
+      .preview-panel-card, .form-panel-card, .worksheet-preview-box { padding: .85rem; }
+      .step-item-card { padding: .55rem; gap: .4rem; }
+    }
+
     /* РЕЖИМ ПЕЧАТИ (РАБОЧИЙ ЛИСТ УЧЕНИКА) */
+    @page { size: A4; margin: 14mm; }
     @media print {
+      .adapted-print-only { display: block !important; }
+      #compareGrid, #wsTeacherNotesBox, .teacher-edit, .adapted-review, .empty-cue { display: none !important; }
+      #adaptedMain[data-print-ready="true"] #worksheetBox { display: flex !important; }
+      #adaptedMain:not([data-print-ready="true"]) #worksheetBox,
+      #adaptedMain[data-print-ready="true"] #adaptedPrintBlocked { display: none !important; }
+      .adapted-problem { background: none; }
+      .worksheet-preview-box { gap: 11px; }
+      .step-badge { background: white !important; color: #172d50 !important; border: 1px solid #64748b; }
       body {
         background: #FFFFFF !important;
         color: #000000 !important;
@@ -672,14 +716,14 @@
         <div class="brand-logo-badge">
           <i class="fas fa-layer-group"></i>
         </div>
-        <div class="brand-title-wrap">
+        <div class="brand-title-wrap" data-noi18n>
           <h1 data-i18n="app_title">Конструктор адаптированных заданий</h1>
           <p data-i18n="app_subtitle">Методический конструктор пошаговых заданий с визуальными опорами</p>
         </div>
       </a>
 
       <div class="header-controls">
-        <div class="lang-switcher">
+        <div class="lang-switcher" data-site-languages>
           <button class="lang-btn active" data-lang="ru">RU</button>
           <button class="lang-btn" data-lang="kz">KZ</button>
         </div>
@@ -694,7 +738,7 @@
   </header>
 
   <!-- ОСНОВНОЙ КОНТЕНТ -->
-  <main class="app-main">
+  <main class="app-main" id="adaptedMain" data-noi18n>
 
     <div class="builder-layout-grid">
 
@@ -713,7 +757,7 @@
         <div class="form-row-2">
           <div class="form-group">
             <label for="inputSubject" data-i18n="label_subject">Предмет:</label>
-            <input type="text" id="inputSubject" class="form-input" value="Математика">
+            <input type="text" id="inputSubject" class="form-input" maxlength="100" value="Математика">
           </div>
           <div class="form-group">
             <label for="selectGrade" data-i18n="label_grade">Класс:</label>
@@ -729,12 +773,12 @@
 
         <div class="form-group">
           <label for="inputObjective" data-i18n="label_objective">Учебная цель (без изменений):</label>
-          <input type="text" id="inputObjective" class="form-input" placeholder="Например: Решать составные текстовые задачи на нахождение остатка">
+          <input type="text" id="inputObjective" class="form-input" maxlength="320" aria-describedby="draftFormStatus" placeholder="Например: Решать составные текстовые задачи на нахождение остатка">
         </div>
 
         <div class="form-group">
           <label for="inputOriginalTask" data-i18n="label_original_task">Исходный текст задания (из учебника):</label>
-          <textarea id="inputOriginalTask" class="form-textarea" rows="4" placeholder="Вставьте сложное или многосоставное задание..."></textarea>
+          <textarea id="inputOriginalTask" class="form-textarea" rows="4" maxlength="2500" aria-describedby="adaptedPrivacyNote draftFormStatus" placeholder="Вставьте сложное или многосоставное задание..."></textarea>
         </div>
 
         <div class="form-group">
@@ -768,10 +812,20 @@
 
         <div class="form-group">
           <label for="inputTeacherNotes" data-i18n="label_teacher_notes">Инструкция учителю / ассистенту:</label>
-          <input type="text" id="inputTeacherNotes" class="form-input" placeholder="Например: Разрешено использовать калькулятор или счётные палочки">
+          <input type="text" id="inputTeacherNotes" class="form-input" maxlength="400" aria-describedby="adaptedPrivacyNote" placeholder="Например: Разрешено использовать калькулятор или счётные палочки">
         </div>
 
-        <button class="btn-action-main" id="btnGenerateAdapted">
+        <div class="form-group" id="draftOptionsGroup" data-options-only hidden>
+          <label for="inputOptionA" data-i18n="option_a">Вариант A</label>
+          <input id="inputOptionA" class="form-input" maxlength="220" aria-describedby="draftFormStatus">
+          <label for="inputOptionB" data-i18n="option_b">Вариант B</label>
+          <input id="inputOptionB" class="form-input" maxlength="220" aria-describedby="draftFormStatus">
+          <label for="inputOptionC" data-i18n="option_c">Вариант C</label>
+          <input id="inputOptionC" class="form-input" maxlength="220" aria-describedby="draftFormStatus">
+        </div>
+        <p id="adaptedPrivacyNote" data-i18n="privacy">Используйте только учебный текст. Не вводите имена, диагнозы или другие сведения об учениках.</p>
+        <p id="draftFormStatus" role="status"></p>
+        <button type="button" class="btn-action-main" id="btnGenerateAdapted">
           <i class="fas fa-magic"></i> <span data-i18n="btn_generate">Сформировать адаптацию</span>
         </button>
       </section>
@@ -794,15 +848,27 @@
           </div>
         </div>
 
+        <section class="adapted-review no-print" aria-labelledby="teacherReviewTitle">
+          <strong id="teacherReviewTitle" data-i18n="review_title">Проверка учителем</strong>
+          <p id="teacherReviewStatus" role="status"></p>
+          <label class="review-label">
+            <input type="checkbox" id="teacherReviewConfirm" aria-describedby="teacherReviewStatus">
+            <span data-i18n="review_label">Я сверил(а) исходное и адаптированное задания: учебная цель, смысл, числа и требования сохранены.</span>
+          </label>
+          <div class="review-actions">
+            <button type="button" class="btn-secondary" id="btnUndoAdaptation" data-i18n="undo_changes">Отменить правки</button>
+          </div>
+          <p id="draftSaveStatus" role="status"></p>
+        </section>
+        <p class="adapted-print-only" id="adaptedPrintBlocked" data-i18n="print_blocked">Лист не готов к печати. Сначала проверьте адаптацию в конструкторе.</p>
+
         <!-- ОСНОВНОЙ ВИД: РАБОЧИЙ ЛИСТ -->
         <div class="worksheet-preview-box" id="worksheetBox">
           <!-- Шапка листа для печати -->
           <div class="worksheet-title-banner">
             <div>
               <div class="worksheet-heading-text" id="wsHeadingText">Математика • 2 класс</div>
-              <div style="font-size: 0.85rem; color: var(--text-muted);" id="wsStudentFields">
-                Ученик: ____________________ Дата: __________
-              </div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);" id="wsStudentFields" data-i18n="date_line">Дата: __________</div>
             </div>
             <span style="font-size: 0.8rem; font-weight: 700; background: var(--bg-highlight); color: var(--brand-purple); padding: 0.25rem 0.65rem; border-radius: 99px;" id="wsStrategyBadge">
               Пошаговый алгоритм
@@ -811,17 +877,22 @@
 
           <!-- Учебная цель -->
           <div class="objective-highlight-box" id="wsObjectiveBox">
-            <strong>🎯 Учебная цель:</strong> <span id="wsObjectiveText">Решать составные текстовые задачи на нахождение остатка</span>
+            <strong data-i18n="objective_short">Учебная цель:</strong> <span id="wsObjectiveText">Решать составные текстовые задачи на нахождение остатка</span>
           </div>
+
+          <section class="adapted-problem" aria-labelledby="wsProblemLabel">
+            <label id="wsProblemLabel" for="wsAdaptedText" data-i18n="problem_title">Условие для ученика</label>
+            <textarea id="wsAdaptedText" class="form-textarea teacher-edit" rows="5" maxlength="3000" aria-describedby="teacherReviewStatus"></textarea>
+            <p class="adapted-print-only adapted-plain" id="wsPrintAdaptedText"></p>
+          </section>
 
           <!-- Опорная схема / подсказка -->
           <div class="cue-card-box" id="wsCueBox">
             <div class="cue-card-header">
-              <i class="fas fa-lightbulb"></i> <span id="wsCueTitle">Опорная подсказка</span>
+              <i class="fas fa-lightbulb" aria-hidden="true"></i> <label for="wsCueContent" id="wsCueTitle" data-i18n="cue_title">Опорная подсказка</label>
             </div>
-            <div class="cue-card-content" id="wsCueContent" contenteditable="true" spellcheck="false">
-              Подчеркни числовые данные задачи карандашом. Помни: чтобы найти остаток, нужно вычесть потраченное.
-            </div>
+            <textarea class="cue-card-content teacher-edit" id="wsCueContent" rows="2" maxlength="500"></textarea>
+            <p class="adapted-print-only adapted-plain" id="wsPrintCue"></p>
           </div>
 
           <!-- Список пошаговых действий -->
@@ -836,13 +907,14 @@
 
           <!-- Поле итогового ответа -->
           <div style="background: var(--bg-subtle); border: 1.5px solid var(--border-color); border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; gap: 0.4rem;">
-            <strong style="font-size: 0.95rem;">Ответ ученика:</strong>
+            <strong style="font-size: 0.95rem;" data-i18n="answer_title">Ответ ученика:</strong>
+            <div id="wsResponseOptions" hidden></div>
             <div style="min-height: 48px; border-bottom: 2px dashed #94A3B8; margin-top: 0.5rem;" id="wsAnswerArea"></div>
           </div>
 
           <!-- Примечание учителя -->
-          <div style="font-size: 0.8rem; color: var(--text-muted); font-style: italic;" id="wsTeacherNotesBox">
-            💡 <strong>Примечание:</strong> <span id="wsTeacherNotesText">Разрешено использовать счётные палочки.</span>
+          <div class="no-print" style="font-size: 0.8rem; color: var(--text-muted); font-style: italic;" id="wsTeacherNotesBox">
+            <strong data-i18n="internal_notes">Заметка учителя (не печатается):</strong> <span id="wsTeacherNotesText"></span>
           </div>
         </div>
 
@@ -850,14 +922,14 @@
         <div class="compare-view-grid" id="compareGrid">
           <div class="compare-col">
             <div class="compare-col-header" style="color: var(--color-error);">
-              <i class="fas fa-times-circle"></i> <span>Исходное задание (Сложное)</span>
+              <i class="fas fa-times-circle"></i> <span data-i18n="source_heading">Исходное задание</span>
             </div>
-            <div id="compareOriginalText" style="font-size: 0.92rem; line-height: 1.5; color: var(--text-main);"></div>
+            <div id="compareOriginalText" class="adapted-plain" style="font-size: 0.92rem; line-height: 1.5; color: var(--text-main);"></div>
           </div>
 
           <div class="compare-col">
             <div class="compare-col-header" style="color: var(--color-success);">
-              <i class="fas fa-check-circle"></i> <span>Адаптированное задание (Пошаговое)</span>
+              <i class="fas fa-check-circle"></i> <span data-i18n="adapted_heading">Условие и опоры для ученика</span>
             </div>
             <div id="compareAdaptedSummary" style="font-size: 0.92rem; line-height: 1.5; color: var(--text-main);"></div>
           </div>
@@ -870,7 +942,7 @@
   </main>
 
   <!-- ФУТЕР (ЕДИНЫЙ СТАНДАРТ ҰСТАЗ ЛАБ) -->
-  <footer class="app-footer no-print">
+  <footer class="app-footer no-print" data-noi18n>
     <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
       <span class="footer-copy" data-i18n="footer_copy">© Ұстаз Лаб — Образовательное веб-приложение «Конструктор адаптированных заданий»</span>
       <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
@@ -890,6 +962,7 @@
           grade: 2,
           objective: 'Решать составные текстовые задачи на нахождение остатка',
           original: 'В школьную библиотеку привезли 50 новых книг. В первый день ученикам выдали 18 книг, а во второй день — на 6 книг меньше. Сколько книг осталось в библиотеке?',
+          adapted: 'В школьную библиотеку привезли 50 новых книг.\nВ первый день ученикам выдали 18 книг.\nВо второй день выдали на 6 книг меньше, чем в первый.\nСколько книг осталось в библиотеке?',
           strategy: 'step_by_step',
           stepCount: 3,
           cue: 'Опорные слова: Привезли = 50; Выдали 1 день = 18; Выдали 2 день = (18 − 6). Осталось = 50 − (всего выдали).',
@@ -922,6 +995,7 @@
           grade: 2,
           objective: 'Қалдықты табуға берілген құрама мәтіндік есептерді шығару',
           original: 'Мектеп кітапханасына 50 жаңа кітап әкелінді. Бірінші күні оқушыларға 18 кітап, ал екінші күні одан 6 кітап кем берілді. Кітапханада қанша кітап қалды?',
+          adapted: 'Мектеп кітапханасына 50 жаңа кітап әкелінді.\nБірінші күні оқушыларға 18 кітап берілді.\nЕкінші күні бірінші күннен 6 кітап кем берілді.\nКітапханада неше кітап қалды?',
           strategy: 'step_by_step',
           stepCount: 3,
           cue: 'Тірек сөздер: Әкелінді = 50; 1-күні = 18; 2-күні = (18 − 6). Қалды = 50 − (барлығы берілгені).',
@@ -954,72 +1028,54 @@
     const AdaptedTaskEngine = (() => {
       'use strict';
 
-      // Генерация структурированного адаптированного задания
+      const STRATEGIES = {
+        step_by_step: [
+          ['Прочитай условие и отметь важные сведения.', 'Выдели, что нужно сделать.', 'Выполни действие по условию.', 'Запиши результат.', 'Сверь результат со всеми требованиями.'],
+          ['Шартты оқып, маңызды мәліметтерді белгіле.', 'Не істеу керек екенін анықта.', 'Шарттағы әрекетті орында.', 'Нәтижені жаз.', 'Нәтижені барлық талаппен салыстыр.']
+        ],
+        visual_cue: [
+          ['Прочитай условие и посмотри на подсказку.', 'Используй подсказку при выполнении задания.', 'Сверь результат с условием.', 'Отметь, где помогла подсказка.', 'Проверь все требования.'],
+          ['Шартты оқып, тірекке қара.', 'Тапсырманы орындағанда тіректі қолдан.', 'Нәтижені шартпен салыстыр.', 'Тіректің қай жерде көмектескенін белгіле.', 'Барлық талапты тексер.']
+        ],
+        multiple_choice: [
+          ['Прочитай условие и определи, что нужно сделать.', 'Рассмотри варианты, если они даны.', 'Сверь свой выбор с требованиями задания.', 'Запиши результат.', 'Проверь ответ по условию.'],
+          ['Шартты оқып, не істеу керек екенін анықта.', 'Нұсқалар берілсе, оларды қарастыр.', 'Таңдауыңды тапсырма талаптарымен салыстыр.', 'Нәтижені жаз.', 'Жауапты шарт бойынша тексер.']
+        ],
+        fill_gaps: [
+          ['Прочитай условие и отметь важные сведения.', 'Используй подсказку и заполни пропуски, если они даны.', 'Сверь ответ с исходным условием.', 'Запиши результат.', 'Проверь все требования.'],
+          ['Шартты оқып, маңызды мәліметтерді белгіле.', 'Тіректі қолдан және бос орындар берілсе, оларды толтыр.', 'Жауапты бастапқы шартпен салыстыр.', 'Нәтижені жаз.', 'Барлық талапты тексер.']
+        ]
+      };
+      function lines(text) {
+        return text.replace(/([.!?]) +(?=[A-ZА-ЯЁӘҒҚҢӨҰҮҺІ])/gu, '$1\n');
+      }
       function buildAdaptedStructure(params, lang) {
-        const isKz = (lang === 'kz');
-        const count = parseInt(params.stepCount, 10) || 3;
-        const steps = [];
-
-        if (params.strategy === 'step_by_step') {
-          if (count === 3) {
-            steps.push({
-              id: 's1',
-              title: isKz ? '1-қадам. Берілген мәтінді оқып, басты мәліметтерді тап' : 'Шаг 1. Внимательно прочитай задание и подчеркни числовые данные'
-            });
-            steps.push({
-              id: 's2',
-              title: isKz ? '2-қадам. Бірінші аралық амалды орындап, жаз' : 'Шаг 2. Выполни первое промежуточное действие'
-            });
-            steps.push({
-              id: 's3',
-              title: isKz ? '3-қадам. Негізгі сұраққа жауап беріп, жауапты тексер' : 'Шаг 3. Ответь на главный вопрос задания и запиши ответ'
-            });
-          } else if (count === 4) {
-            steps.push({ id: 's1', title: isKz ? '1-қадам. Берілгенін анықта' : 'Шаг 1. Запиши кратко, что известно' });
-            steps.push({ id: 's2', title: isKz ? '2-қадам. Сұрақты тап' : 'Шаг 2. Выдели главный вопрос задания' });
-            steps.push({ id: 's3', title: isKz ? '3-қадам. Амалды орында' : 'Шаг 3. Выполни вычисление или поиск' });
-            steps.push({ id: 's4', title: isKz ? '4-қадам. Толық жауап жаз' : 'Шаг 4. Запиши и перепроверь результат' });
-          } else {
-            for (let i = 1; i <= count; i++) {
-              steps.push({ id: 's' + i, title: (isKz ? i + '-қадам. Әрекетті орында' : 'Шаг ' + i + '. Выполни последовательное действие') });
-            }
-          }
-        } else if (params.strategy === 'visual_cue') {
-          steps.push({ id: 's1', title: isKz ? '1-қадам. Төмендегі тірек үлгіні қарап шық' : 'Шаг 1. Изучи образец и подсказку ниже' });
-          steps.push({ id: 's2', title: isKz ? '2-қадам. Үлгі бойынша өз тапсырмаңды орында' : 'Шаг 2. По аналогии с образцом реши своё задание' });
-          steps.push({ id: 's3', title: isKz ? '3-қадам. Жауапты сызбамен салыстыр' : 'Шаг 3. Сверь полученный результат с правилом' });
-        } else if (params.strategy === 'multiple_choice') {
-          steps.push({ id: 's1', title: isKz ? '1-қадам. Берілген нұсқаларды оқы' : 'Шаг 1. Прочитай предложенные варианты решения' });
-          steps.push({ id: 's2', title: isKz ? '2-қадам. Дұрыс емес нұсқаларды сызып таста' : 'Шаг 2. Исключи заведомо неверные ответы' });
-          steps.push({ id: 's3', title: isKz ? '3-қадам. Дұрыс жауапты дөңгелектеп белгіле' : 'Шаг 3. Выбери верный ответ и обоснуй свой выбор' });
-        } else {
-          // fill_gaps
-          steps.push({ id: 's1', title: isKz ? '1-қадам. Сөйлемдегі бос орындарды тап' : 'Шаг 1. Прочитай опорный текст с пропусками' });
-          steps.push({ id: 's2', title: isKz ? '2-қадам. Керекті сөздерді қойып жаз' : 'Шаг 2. Вставь пропущенные слова или числа' });
-          steps.push({ id: 's3', title: isKz ? '3-қадам. Толық сөйлемді дауыстап оқы' : 'Шаг 3. Прочитай полученное предложение целиком' });
-        }
-
+        const index = lang === 'kz' ? 1 : 0;
+        const count = [3, 4, 5].includes(Number(params.stepCount)) ? Number(params.stepCount) : 3;
+        const bank = (STRATEGIES[params.strategy] || STRATEGIES.step_by_step)[index];
+        const ordered = count === 3 && params.strategy === 'step_by_step' ?
+          [bank[0], bank[2], index ? 'Жауапты жазып, шартпен салыстыр.' : 'Запиши ответ и сверь его с условием.'] : bank.slice(0, count);
+        const steps = ordered.map((title,i)=>({id:String(i+1),title}));
         return {
-          subject: params.subject,
-          grade: params.grade,
-          objective: params.objective,
-          original: params.original,
-          strategy: params.strategy,
-          cue: params.cue || (isKz ? 'Тірек сөздер мен үлгіні қолдан.' : 'Используй памятку и ключевые слова.'),
-          notes: params.notes || '',
-          steps: steps
+          subject: params.subject, grade: params.grade, objective: params.objective, original: params.original,
+          strategy: params.strategy, responseFormat: params.responseFormat, options: params.responseFormat === 'options' ? [...params.options] : [],
+          adapted: params.adapted || lines(params.original),
+          cue: params.cue || (index ? 'Берілген мәліметтер мен тапсырма талабын белгіле.' : 'Отметь данные и требования задания в условии.'),
+          notes: params.notes || '', steps, lang
         };
       }
-
       function validateInput(p) {
-        if (!p || typeof p !== 'object') return { isValid: false, error: 'Параметры должны быть объектом' };
-        if (!p.objective || p.objective.trim().length === 0) {
-          return { isValid: false, error: 'Укажите учебную цель задания' };
+        if (!p || typeof p !== 'object') return {isValid:false,key:'invalid'};
+        if (!p.objective?.trim()) return {isValid:false,field:'inputObjective',key:'error_objective'};
+        if (!p.original?.trim()) return {isValid:false,field:'inputOriginalTask',key:'error_original'};
+        if (p.responseFormat === 'options') {
+          const index = p.options.findIndex(option => !option.trim());
+          if (index !== -1) return {isValid:false,field:'inputOption'+'ABC'[index],key:'error_options'};
+          if (new Set(p.options.map(option=>option.trim().toLocaleLowerCase())).size !== 3) {
+            return {isValid:false,field:'inputOptionA',key:'error_distinct'};
+          }
         }
-        if (!p.original || p.original.trim().length === 0) {
-          return { isValid: false, error: 'Укажите исходный текст задания' };
-        }
-        return { isValid: true };
+        return {isValid:true};
       }
 
       return {
@@ -1055,7 +1111,54 @@
         label_steps: 'Шаги выполнения:',
         footer_copy: '© Ұстаз Лаб — Образовательное веб-приложение «Конструктор адаптированных заданий»',
         footer_catalog: 'Каталог приложений',
-        footer_home: 'Главная'
+        footer_home: 'Главная',
+        option_a: "Вариант A",
+        option_b: "Вариант B",
+        option_c: "Вариант C",
+        privacy: "Используйте только учебный текст. Не вводите имена, диагнозы или другие сведения об учениках. Данные не отправляются, сохранение только в этом браузере.",
+        review_title: "Проверка учителем",
+        review_label: "Я сверил(а) исходное и адаптированное задания: учебная цель, смысл, числа и требования сохранены.",
+        undo_changes: "Отменить правки",
+        print_blocked: "Лист не готов к печати. Сначала проверьте адаптацию в конструкторе.",
+        date_line: "Дата: __________",
+        objective_short: "Учебная цель:",
+        problem_title: "Условие для ученика",
+        cue_title: "Опорная подсказка",
+        answer_title: "Ответ ученика:",
+        internal_notes: "Заметка учителя (не печатается):",
+        source_heading: "Исходное задание",
+        adapted_heading: "Условие и опоры для ученика",
+        review_wait: "Сравните тексты. Подсказки добавлены по шаблону; проверьте их перед использованием.",
+        review_dirty: "Параметры изменились. Сформируйте новый черновик или отмените правки.",
+        review_incomplete: "Заполните условие для ученика и все шаги.",
+        review_ready: "Адаптация проверена. Можно сохранить или распечатать лист.",
+        error_objective: "Укажите учебную цель.",
+        error_original: "Введите текст исходного задания.",
+        error_options: "Введите три варианта ответа.",
+        error_distinct: "Варианты A, B и C должны различаться.",
+        invalid: "Проверьте поля задания.",
+        replace_confirm: "Заменить текущий черновик? Несохранённые правки будут заменены.",
+        replace_ok: "Заменить черновик",
+        saved: "Задание сохранено в этом браузере.",
+        save_error: "Не удалось сохранить задание в этом браузере.",
+        show_condition: "Условие для ученика:",
+        steps_compare: "Шаги:",
+        cue_compare: "Опора:",
+        response_compare: "Варианты ответа:",
+        new_step: "Запишите следующее действие.",
+        edit_step: "Текст шага",
+        remove_step: "Удалить шаг",
+        complete_step: "Отметка о выполнении шага",
+        no_subject: "Задание",
+        print_label: "Печать листа",
+        fullscreen_label: "Полный экран",
+        math_label: "📐 Математика",
+        grammar_label: "📖 Грамматика",
+        science_label: "🌿 Окружающий мир",
+        placeholder_objective: "Например: решать задачи на нахождение остатка",
+        placeholder_source: "Вставьте текст учебного задания…",
+        placeholder_notes: "Например: можно использовать схему",
+        pupil_check: "Отметьте выполненные шаги"
       },
       kz: {
         app_title: 'Бейімделген тапсырмалар конструкторы',
@@ -1078,216 +1181,400 @@
         label_steps: 'Орындау қадамдары:',
         footer_copy: '© Ұстаз Лаб — «Бейімделген тапсырмалар конструкторы» білім беру веб-қолданбасы',
         footer_catalog: 'Қолданбалар каталогы',
-        footer_home: 'Басты бет'
+        footer_home: 'Басты бет',
+        option_a: "A нұсқасы",
+        option_b: "B нұсқасы",
+        option_c: "C нұсқасы",
+        privacy: "Тек оқу мәтінін пайдаланыңыз. Оқушының аты-жөнін, диагнозын немесе басқа жеке деректерін енгізбеңіз. Деректер жіберілмейді, тек осы браузерде сақталады.",
+        review_title: "Мұғалімнің тексеруі",
+        review_label: "Бастапқы және бейімделген тапсырмаларды салыстырдым: оқу мақсаты, мағынасы, сандары мен талаптары сақталған.",
+        undo_changes: "Өзгерістерді болдырмау",
+        print_blocked: "Парақ басып шығаруға дайын емес. Алдымен бейімделген тапсырманы конструкторда тексеріңіз.",
+        date_line: "Күні: __________",
+        objective_short: "Оқу мақсаты:",
+        problem_title: "Оқушыға арналған тапсырма шарты",
+        cue_title: "Тірек нұсқау",
+        answer_title: "Оқушы жауабы:",
+        internal_notes: "Мұғалімге ескертпе (басылмайды):",
+        source_heading: "Бастапқы тапсырма",
+        adapted_heading: "Оқушының тапсырмасы мен тіректері",
+        review_wait: "Мәтіндерді салыстырыңыз. Тіректер үлгі бойынша қосылды; қолданар алдында тексеріңіз.",
+        review_dirty: "Параметрлер өзгерді. Жаңа нұсқа құрыңыз немесе өзгерістерді болдырмаңыз.",
+        review_incomplete: "Оқушының тапсырма шартын және барлық қадамды толтырыңыз.",
+        review_ready: "Бейімделген тапсырма тексерілді. Парақты сақтауға немесе басып шығаруға болады.",
+        error_objective: "Оқу мақсатын жазыңыз.",
+        error_original: "Бастапқы тапсырманың мәтінін енгізіңіз.",
+        error_options: "Жауаптың үш нұсқасын енгізіңіз.",
+        error_distinct: "A, B және C нұсқалары әртүрлі болуы керек.",
+        invalid: "Тапсырма өрістерін тексеріңіз.",
+        replace_confirm: "Ағымдағы нұсқа ауыстырылсын ба? Сақталмаған өзгерістер ауыстырылады.",
+        replace_ok: "Нұсқаны ауыстыру",
+        saved: "Тапсырма осы браузерде сақталды.",
+        save_error: "Тапсырманы осы браузерде сақтау мүмкін болмады.",
+        show_condition: "Оқушыға арналған тапсырма шарты:",
+        steps_compare: "Қадамдар:",
+        cue_compare: "Тірек:",
+        response_compare: "Жауап нұсқалары:",
+        new_step: "Келесі әрекетті жазыңыз.",
+        edit_step: "Қадам мәтіні",
+        remove_step: "Қадамды жою",
+        complete_step: "Орындалған қадам белгісі",
+        no_subject: "Тапсырма",
+        print_label: "Парақты басып шығару",
+        fullscreen_label: "Толық экран",
+        math_label: "📐 Математика",
+        grammar_label: "📖 Грамматика",
+        science_label: "🌿 Жаратылыстану",
+        placeholder_objective: "Мысалы: қалдықты табуға есептер шығару",
+        placeholder_source: "Оқу тапсырмасының мәтінін енгізіңіз…",
+        placeholder_notes: "Мысалы: сызбаны пайдалануға болады",
+        pupil_check: "Орындалған қадамдарды белгілеңіз"
       }
     };
     window.I18N = I18N;
 
-    // 4. UI КОНТРОЛЛЕР
+    // 4. Локальный UI-контроллер. Пользовательский текст всегда добавляется как текст.
     (() => {
       'use strict';
-
-      let currentLang = 'ru';
-      let currentTask = null;
-      let activeTab = 'worksheet'; // 'worksheet' | 'compare'
-
-      // Загрузка пресета
-      function loadPreset(key) {
-        const p = SAMPLE_TASKS[currentLang][key];
-        if (!p) return;
-
-        document.getElementById('inputSubject').value = p.subject;
-        document.getElementById('selectGrade').value = p.grade;
-        document.getElementById('inputObjective').value = p.objective;
-        document.getElementById('inputOriginalTask').value = p.original;
-        document.getElementById('selectStrategy').value = p.strategy;
-        document.getElementById('selectStepCount').value = p.stepCount;
-        document.getElementById('inputTeacherNotes').value = p.notes || '';
-
-        generateFromInputs();
+      const $ = id => document.getElementById(id);
+      const clone = value => JSON.parse(JSON.stringify(value));
+      const FORM_FIELDS = {
+        subject:'inputSubject', grade:'selectGrade', objective:'inputObjective', original:'inputOriginalTask',
+        strategy:'selectStrategy', stepCount:'selectStepCount', responseFormat:'selectResponseFormat', notes:'inputTeacherNotes'
+      };
+      const OPTION_IDS = ['inputOptionA','inputOptionB','inputOptionC'];
+      const STRATEGY_LABELS = {
+        ru:['Пошаговый алгоритм','Опорная схема','Выбор вариантов','Каркас с пропусками'],
+        kz:['Қадамдық алгоритм','Көрнекі тірек үлгі','Нұсқаларды таңдау','Бос орындарды толтыру']
+      };
+      const FORMAT_LABELS = {
+        ru:['Поле для ответа','Отметки о выполнении шагов','Выбор вариантов (A, B, C)'],
+        kz:['Жауап жазатын орын','Қадамдардың орындалу белгілері','Жауап нұсқалары (A, B, C)']
+      };
+      let currentLang = 'ru', currentTask = null, baseDraft = null, baseInputs = null, preset = null;
+      let confirmed = false, edited = false, formError = null, notice = null, replacing = false;
+      try {
+        const siteLang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ul_lang');
+        if (siteLang === 'kk') currentLang = 'kz';
+      } catch (_) {}
+      const tr = key => I18N[currentLang][key] || '';
+      function raw() {
+        const out = {};
+        Object.keys(FORM_FIELDS).forEach(key=>out[key]=$(FORM_FIELDS[key]).value.trim());
+        out.options = OPTION_IDS.map(id=>$(id).value.trim());
+        return out;
+      }
+      function setInputs(params) {
+        Object.keys(FORM_FIELDS).forEach(key=>$(FORM_FIELDS[key]).value = params[key] ?? '');
+        OPTION_IDS.forEach((id,i)=>$(id).value = params.options?.[i] ?? '');
+        syncOptions();
+      }
+      function syncOptions() {
+        const show = $('selectResponseFormat').value === 'options';
+        $('draftOptionsGroup').hidden = !show;
+        OPTION_IDS.forEach(id=>$(id).disabled = !show);
+      }
+      const hasPendingInput = () => !!baseInputs && JSON.stringify(raw()) !== JSON.stringify(baseInputs);
+      const hasCompleteTask = () => !!currentTask?.adapted.trim() &&
+        currentTask.steps.length > 0 && currentTask.steps.every(st=>st.title.trim());
+      const canReview = () => hasCompleteTask() && !hasPendingInput();
+      function updateReview() {
+        if (!canReview()) confirmed = false;
+        const ready = confirmed && canReview();
+        const check = $('teacherReviewConfirm');
+        check.disabled = !canReview();
+        check.checked = ready;
+        $('adaptedMain').dataset.printReady = String(ready);
+        $('btnSaveTask').disabled = !ready;
+        $('btnPrintWorksheet').disabled = !ready;
+        $('btnUndoAdaptation').disabled = !hasPendingInput() && !edited;
+        $('teacherReviewStatus').textContent = tr(hasPendingInput() ? 'review_dirty' :
+          !hasCompleteTask() ? 'review_incomplete' : ready ? 'review_ready' : 'review_wait');
+        $('draftSaveStatus').textContent = notice ? tr(notice) : '';
+      }
+      function change() {
+        confirmed = false;
+        notice = null;
+        updateReview();
+      }
+      function setError(error) {
+        if (formError?.field) $(formError.field)?.removeAttribute('aria-invalid');
+        formError = error;
+        $('draftFormStatus').textContent = error ? tr(error.key) : '';
+        if (error?.field) $(error.field)?.setAttribute('aria-invalid','true');
+      }
+      function invalidateDraft() {
+        edited = true;
+        change();
+        renderCompare();
       }
 
-      // Генерация на основе данных формы
-      function generateFromInputs() {
-        const subject = document.getElementById('inputSubject').value.trim();
-        const grade = document.getElementById('selectGrade').value;
-        const objective = document.getElementById('inputObjective').value.trim();
-        const original = document.getElementById('inputOriginalTask').value.trim();
-        const strategy = document.getElementById('selectStrategy').value;
-        const stepCount = document.getElementById('selectStepCount').value;
-        const notes = document.getElementById('inputTeacherNotes').value.trim();
-
-        if (!objective || !original) {
-          alert(currentLang === 'kz' ? 'Оқу мақсаты мен бастапқы тапсырманы толтырыңыз!' : 'Заполните учебную цель и текст задания!');
+      function finishGeneration(params, fromPreset = null) {
+        const template = fromPreset || preset;
+        const useTemplate = template && template.original === params.original && template.objective === params.objective;
+        const task = AdaptedTaskEngine.buildAdaptedStructure({
+          ...params,
+          subject: params.subject || tr('no_subject'),
+          cue: useTemplate ? template.cue : '',
+          adapted: useTemplate ? template.adapted : ''
+        }, currentLang);
+        currentTask = task;
+        baseDraft = clone(task);
+        baseInputs = clone(params);
+        preset = useTemplate ? template : null;
+        confirmed = false; edited = false; notice = null;
+        setError(null);
+        renderTask();
+        updateReview();
+      }
+      async function confirmReplace() {
+        if (replacing) return false;
+        replacing = true;
+        try {
+          return typeof window.ulConfirm === 'function' && await window.ulConfirm(tr('replace_confirm'), {ok:tr('replace_ok')});
+        } finally { replacing = false; }
+      }
+      async function loadPreset(key, initial = false) {
+        const template = SAMPLE_TASKS[currentLang][key];
+        if (!template) return;
+        if (!initial && (edited || hasPendingInput() || confirmed) && !(await confirmReplace())) return;
+        const inputs = {...template, grade:String(template.grade), stepCount:String(template.stepCount),
+          responseFormat:'write_box', options:['','','']};
+        setInputs(inputs);
+        finishGeneration(raw(),template);
+      }
+      async function generateFromInputs() {
+        const params = raw();
+        const validation = AdaptedTaskEngine.validateInput(params);
+        setError(validation.isValid ? null : validation);
+        if (!validation.isValid) {
+          change();
+          if (validation.field) $(validation.field)?.focus();
           return;
         }
-
-        currentTask = AdaptedTaskEngine.buildAdaptedStructure({
-          subject,
-          grade,
-          objective,
-          original,
-          strategy,
-          stepCount,
-          notes
-        }, currentLang);
-
-        renderAdaptedTask();
+        if (edited && !(await confirmReplace())) return;
+        finishGeneration(params);
       }
 
-      // Отрисовка адаптированного задания
-      function renderAdaptedTask() {
+      function renderCompare() {
         if (!currentTask) return;
-
-        // Шапка листа
-        document.getElementById('wsHeadingText').textContent = currentTask.subject + ' • ' + currentTask.grade + ' ' + (currentLang === 'kz' ? 'сынып' : 'класс');
-        document.getElementById('wsObjectiveText').textContent = currentTask.objective;
-
-        const stratNames = {
-          step_by_step: currentLang === 'kz' ? 'Қадамдық алгоритм' : 'Пошаговый алгоритм',
-          visual_cue: currentLang === 'kz' ? 'Көрнекі тірек үлгі' : 'Опорная схема',
-          multiple_choice: currentLang === 'kz' ? 'Нұсқаларды таңдау' : 'Выбор вариантов',
-          fill_gaps: currentLang === 'kz' ? 'Бос орындарды толтыру' : 'Каркас с пропусками'
-        };
-        document.getElementById('wsStrategyBadge').textContent = stratNames[currentTask.strategy] || currentTask.strategy;
-
-        // Подсказка
-        document.getElementById('wsCueContent').textContent = currentTask.cue || '';
-
-        // Список шагов
-        const container = document.getElementById('stepsListContainer');
-        container.innerHTML = '';
-
-        currentTask.steps.forEach((st, idx) => {
-          const item = document.createElement('div');
-          item.className = 'step-item-card';
-
-          const badge = document.createElement('div');
-          badge.className = 'step-badge';
-          badge.textContent = idx + 1;
-          item.appendChild(badge);
-
-          const bodyWrap = document.createElement('div');
-          bodyWrap.className = 'step-body-wrap';
-
-          const input = document.createElement('input');
-          input.type = 'text';
-          input.className = 'step-title-input';
-          input.value = st.title;
-          input.addEventListener('input', (e) => {
-            st.title = e.target.value;
-          });
-          bodyWrap.appendChild(input);
-          item.appendChild(bodyWrap);
-
-          const delBtn = document.createElement('button');
-          delBtn.className = 'step-delete-btn no-print';
-          delBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
-          delBtn.title = 'Удалить шаг';
-          delBtn.addEventListener('click', () => {
-            currentTask.steps.splice(idx, 1);
-            renderAdaptedTask();
-          });
-          item.appendChild(delBtn);
-
-          container.appendChild(item);
+        $('compareOriginalText').textContent = currentTask.original;
+        const summary = $('compareAdaptedSummary');
+        summary.replaceChildren();
+        function heading(key) {
+          const node = document.createElement('strong');
+          node.textContent = tr(key);
+          summary.appendChild(node);
+        }
+        function paragraph(text) {
+          const node = document.createElement('p');
+          node.className = 'adapted-plain';
+          node.textContent = text;
+          summary.appendChild(node);
+        }
+        heading('show_condition'); paragraph(currentTask.adapted);
+        heading('steps_compare');
+        const list = document.createElement('ol');
+        currentTask.steps.forEach(st=>{
+          const li = document.createElement('li');
+          li.className='adapted-plain';
+          li.textContent = st.title;
+          list.appendChild(li);
         });
-
-        // Примечание
-        document.getElementById('wsTeacherNotesText').textContent = currentTask.notes || (currentLang === 'kz' ? 'Арнайы ескертпелер жоқ.' : 'Особых примечаний нет.');
-
-        // Сравнение Было/Стало
-        document.getElementById('compareOriginalText').textContent = currentTask.original;
-        document.getElementById('compareAdaptedSummary').innerHTML = '<strong>' + (currentLang === 'kz' ? 'Қадамдар:' : 'Шаги:') + '</strong><br>' + currentTask.steps.map((s, i) => (i + 1) + '. ' + s.title).join('<br>') + '<br><br><strong>' + (currentLang === 'kz' ? 'Тірек:' : 'Опора:') + '</strong> ' + currentTask.cue;
+        summary.appendChild(list);
+        if (currentTask.cue.trim()) {
+          heading('cue_compare'); paragraph(currentTask.cue);
+        }
+        if (currentTask.responseFormat==='options') {
+          heading('response_compare');
+          currentTask.options.forEach((option,i)=>paragraph('ABC'[i]+'. '+option));
+        }
       }
 
-      // Переключение вкладок
+      function renderSteps(focusIndex) {
+        const container = $('stepsListContainer');
+        container.replaceChildren();
+        currentTask.steps.forEach((step,i)=>{
+          const row = document.createElement('div');
+          row.className='step-item-card';
+          const badge=document.createElement('span');
+          badge.className='step-badge';
+          badge.textContent=i+1;
+          badge.setAttribute('aria-hidden','true');
+          row.appendChild(badge);
+          if (currentTask.responseFormat==='checkboxes') {
+            const box=document.createElement('span');
+            box.textContent='□';
+            box.setAttribute('aria-label',tr('complete_step')+' '+(i+1));
+            row.appendChild(box);
+          }
+          const wrap=document.createElement('div');
+          wrap.className='step-body-wrap';
+          const input=document.createElement('textarea');
+          input.className='step-title-input teacher-edit';
+          input.rows=2;
+          input.maxLength=420;
+          input.value=step.title;
+          input.setAttribute('aria-label',tr('edit_step')+' '+(i+1));
+          const printed=document.createElement('div');
+          printed.className='print-step adapted-print-only';
+          printed.textContent=step.title;
+          input.addEventListener('input',()=>{
+            step.title=input.value;
+            printed.textContent=step.title;
+            invalidateDraft();
+          });
+          wrap.append(input,printed);
+          const remove=document.createElement('button');
+          remove.type='button';
+          remove.className='step-delete-btn no-print';
+          remove.textContent='×';
+          remove.setAttribute('aria-label',tr('remove_step')+' '+(i+1));
+          remove.title=tr('remove_step')+' '+(i+1);
+          remove.addEventListener('click',()=>{
+            currentTask.steps.splice(i,1);
+            renderSteps(Math.min(i,currentTask.steps.length-1));
+            invalidateDraft();
+          });
+          row.append(wrap,remove);
+          container.appendChild(row);
+        });
+        if (focusIndex !== undefined) {
+          (container.querySelectorAll('textarea')[focusIndex] || $('btnAddStepBtn')).focus();
+        }
+        $('btnAddStepBtn').disabled = currentTask.steps.length>=16;
+      }
+
+      function renderTask() {
+        if (!currentTask) return;
+        $('wsHeadingText').textContent=currentTask.subject+' • '+currentTask.grade+' '+(currentLang==='kz'?'сынып':'класс');
+        $('wsObjectiveText').textContent=currentTask.objective;
+        $('wsStrategyBadge').textContent=$('selectStrategy').querySelector('option[value="'+currentTask.strategy+'"]')?.textContent || currentTask.strategy;
+        $('wsAdaptedText').value=currentTask.adapted;
+        $('wsPrintAdaptedText').textContent=currentTask.adapted;
+        $('wsCueContent').value=currentTask.cue;
+        $('wsPrintCue').textContent=currentTask.cue;
+        $('wsTeacherNotesText').textContent=currentTask.notes;
+        $('wsTeacherNotesBox').hidden=!currentTask.notes;
+        $('wsAnswerArea').hidden=currentTask.responseFormat==='options';
+        const choices=$('wsResponseOptions');
+        choices.hidden=currentTask.responseFormat!=='options';
+        choices.replaceChildren();
+        if (currentTask.responseFormat==='options') {
+          currentTask.options.forEach((option,i)=>{
+            const row=document.createElement('p');
+            row.className='adapted-opt adapted-plain';
+            row.textContent='□ '+ 'ABC'[i]+'. '+option;
+            choices.appendChild(row);
+          });
+        }
+        $('wsCueBox').classList.toggle('empty-cue',!currentTask.cue.trim());
+        renderSteps();
+        renderCompare();
+      }
+
       function switchTab(tab) {
-        activeTab = tab;
-        document.getElementById('tabViewWorksheet').classList.toggle('active', tab === 'worksheet');
-        document.getElementById('tabViewCompare').classList.toggle('active', tab === 'compare');
-
-        document.getElementById('worksheetBox').style.display = tab === 'worksheet' ? 'flex' : 'none';
-        document.getElementById('compareGrid').style.display = tab === 'compare' ? 'grid' : 'none';
+        const worksheet=tab==='worksheet';
+        const w=$('tabViewWorksheet'), c=$('tabViewCompare');
+        w.classList.toggle('active',worksheet); c.classList.toggle('active',!worksheet);
+        w.setAttribute('aria-pressed',String(worksheet)); c.setAttribute('aria-pressed',String(!worksheet));
+        $('worksheetBox').style.display=worksheet?'flex':'none';
+        $('compareGrid').style.display=worksheet?'none':'grid';
+        if (!worksheet) renderCompare();
       }
 
-      // Переключение языков
       function applyLanguage(lang) {
-        currentLang = lang;
-        document.querySelectorAll('.lang-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        currentLang=lang;
+        const locale=lang==='kz'?'kk':'ru';
+        $('adaptedMain').lang=locale;
+        document.querySelector('.brand-title-wrap').lang=locale;
+        document.querySelectorAll('.lang-btn').forEach(btn=>{
+          const selected=btn.dataset.lang===lang;
+          btn.classList.toggle('active',selected);
+          btn.setAttribute('aria-pressed',String(selected));
         });
-
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-          const key = el.getAttribute('data-i18n');
-          if (I18N[lang] && I18N[lang][key]) {
-            el.textContent = I18N[lang][key];
-          }
+        document.querySelectorAll('[data-i18n]').forEach(el=>{
+          if (I18N[lang]?.[el.dataset.i18n]) el.textContent=I18N[lang][el.dataset.i18n];
         });
-
-        loadPreset('math');
+        const localizedButtons={btnPresetMath:'math_label',btnPresetGrammar:'grammar_label',btnPresetScience:'science_label'};
+        Object.entries(localizedButtons).forEach(([id,key])=>$(id).textContent=tr(key));
+        $('inputObjective').placeholder=tr('placeholder_objective');
+        $('inputOriginalTask').placeholder=tr('placeholder_source');
+        $('inputTeacherNotes').placeholder=tr('placeholder_notes');
+        [['btnPrintWorksheet','print_label'],['btnFullscreen','fullscreen_label']].forEach(([id,key])=>{
+          $(id).title=tr(key); $(id).setAttribute('aria-label',tr(key));
+        });
+        [...$('selectGrade').options].forEach(opt=>opt.textContent=opt.value+(lang==='kz'?' сынып':' класс'));
+        [...$('selectStepCount').options].forEach(opt=>opt.textContent=opt.value+(lang==='kz'?' қадам':' шага'));
+        [...$('selectStrategy').options].forEach((opt,i)=>opt.textContent=STRATEGY_LABELS[lang][i]);
+        [...$('selectResponseFormat').options].forEach((opt,i)=>opt.textContent=FORMAT_LABELS[lang][i]);
+        $('draftFormStatus').textContent=formError?tr(formError.key):'';
+        renderTask(); updateReview();
       }
-
-      // Инициализация событий
       function initEvents() {
-        // Язык
-        document.querySelectorAll('.lang-btn').forEach(btn => {
-          btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+        document.querySelectorAll('.lang-btn').forEach(btn=>btn.addEventListener('click',()=>applyLanguage(btn.dataset.lang)));
+        [['Math','math'],['Grammar','grammar'],['Science','science']].forEach(([name,key])=>
+          $('btnPreset'+name).addEventListener('click',()=>loadPreset(key)));
+        [...Object.values(FORM_FIELDS),...OPTION_IDS].forEach(id=>$(id).addEventListener('input',()=>{
+          if (id==='selectResponseFormat') syncOptions();
+          setError(null); change();
+        }));
+        $('btnGenerateAdapted').addEventListener('click',generateFromInputs);
+        $('tabViewWorksheet').addEventListener('click',()=>switchTab('worksheet'));
+        $('tabViewCompare').addEventListener('click',()=>switchTab('compare'));
+        $('teacherReviewConfirm').addEventListener('change',event=>{
+          confirmed=event.target.checked && canReview();
+          notice=null;
+          updateReview();
         });
-
-        // Пресеты
-        document.getElementById('btnPresetMath').addEventListener('click', () => loadPreset('math'));
-        document.getElementById('btnPresetGrammar').addEventListener('click', () => loadPreset('grammar'));
-        document.getElementById('btnPresetScience').addEventListener('click', () => loadPreset('science'));
-
-        // Кнопка генерации
-        document.getElementById('btnGenerateAdapted').addEventListener('click', generateFromInputs);
-
-        // Вкладки
-        document.getElementById('tabViewWorksheet').addEventListener('click', () => switchTab('worksheet'));
-        document.getElementById('tabViewCompare').addEventListener('click', () => switchTab('compare'));
-
-        // Добавление шага
-        document.getElementById('btnAddStepBtn').addEventListener('click', () => {
-          if (!currentTask) return;
-          currentTask.steps.push({
-            id: 's_' + Date.now(),
-            title: currentLang === 'kz' ? (currentTask.steps.length + 1) + '-қадам. Жаңа әрекетті орында' : 'Шаг ' + (currentTask.steps.length + 1) + '. Выполни новое действие'
-          });
-          renderAdaptedTask();
+        $('btnUndoAdaptation').addEventListener('click',()=>{
+          if (!baseDraft || !baseInputs) return;
+          setInputs(baseInputs); setError(null);
+          currentTask=clone(baseDraft);
+          edited=false; change(); renderTask();
+          $('teacherReviewConfirm').focus();
         });
-
-        // Сохранение
-        document.getElementById('btnSaveTask').addEventListener('click', () => {
-          if (!currentTask) return;
-          try {
-            const list = JSON.parse(localStorage.getItem('ustazlab_adapted_tasks') || '[]');
-            list.push(currentTask);
-            localStorage.setItem('ustazlab_adapted_tasks', JSON.stringify(list));
-            alert(currentLang === 'kz' ? 'Тапсырма сәтті сақталды!' : 'Задание успешно сохранено!');
-          } catch(e) {}
+        $('wsAdaptedText').addEventListener('input',event=>{
+          currentTask.adapted=event.target.value;
+          $('wsPrintAdaptedText').textContent=currentTask.adapted;
+          invalidateDraft();
         });
-
-        // Печать
-        document.getElementById('btnPrintWorksheet').addEventListener('click', () => {
+        $('wsCueContent').addEventListener('input',event=>{
+          currentTask.cue=event.target.value;
+          $('wsPrintCue').textContent=currentTask.cue;
+          $('wsCueBox').classList.toggle('empty-cue',!currentTask.cue.trim());
+          invalidateDraft();
+        });
+        $('btnAddStepBtn').addEventListener('click',()=>{
+          if (!currentTask || currentTask.steps.length>=16) return;
+          currentTask.steps.push({id:'s_'+Date.now(),title:tr('new_step')});
           switchTab('worksheet');
-          window.print();
+          renderSteps(currentTask.steps.length-1);
+          invalidateDraft();
         });
-
-        // Полный экран
-        document.getElementById('btnFullscreen').addEventListener('click', () => {
-          if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen().catch(() => {});
-          } else {
-            document.exitFullscreen().catch(() => {});
-          }
+        $('btnSaveTask').addEventListener('click',()=>{
+          if (!confirmed || !canReview()) return;
+          try {
+            const parsed=JSON.parse(localStorage.getItem('ustazlab_adapted_tasks') || '[]');
+            if (!Array.isArray(parsed)) throw new Error('saved tasks unavailable');
+            parsed.push(clone(currentTask));
+            localStorage.setItem('ustazlab_adapted_tasks',JSON.stringify(parsed));
+            notice='saved';
+          } catch (_) { notice='save_error'; }
+          updateReview();
+        });
+        $('btnPrintWorksheet').addEventListener('click',()=>{
+          if (confirmed && canReview()) window.print();
+        });
+        $('btnFullscreen').addEventListener('click',()=>{
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+          else document.exitFullscreen().catch(()=>{});
         });
       }
-
-      // Старт
       initEvents();
-      loadPreset('math');
-
+      applyLanguage(currentLang);
+      switchTab('worksheet');
+      loadPreset('math',true);
     })();
   </script>
 <script src="/assets/js/i18n.js?v=60"></script>
