@@ -246,3 +246,37 @@ html body.ul-today .td-actions .td-act[data-an-glowing-card]:focus-visible { box
 @media (prefers-reduced-motion:reduce) {
   html body.ul-today .td-actions .td-act[data-an-glowing-card] { transition:none!important }
 }
+
+/* Shining Button interaction (native CSS adaptation): https://animata.design/docs/button/shining-button */
+body.ul-today .td-search button[type=submit]{
+  background:linear-gradient(110deg,transparent 36%,#ffffff10 50%,transparent 65%) 100% 0/220% 100% no-repeat,
+    linear-gradient(135deg,#2856ba,#193f97)!important;
+  transform:none!important;
+}
+body.ul-today .td-search button[type=submit]:focus-visible{background-position:42% 0,0 0!important}
+body.ul-today .td-files a,body.ul-today .td-more a{box-shadow:inset 0 0 0 1px #adbfdb;transform:none!important}
+body.ul-today .td-files a:hover,body.ul-today .td-more a:hover{box-shadow:inset 0 0 0 1.5px currentColor}
+body.ul-today .td-all a.btn-secondary{background:#eff5ff!important;color:#23477d!important;border-color:#9cb5db!important;transform:none!important}
+body.ul-today .td-all a.btn-secondary:is(:hover,:focus-visible){background:#e2edff!important;border-color:#2754a0!important}
+@media(hover:hover) and (pointer:fine){body.ul-today .td-search button[type=submit]:hover{background-position:42% 0,0 0!important}}
+@media(prefers-reduced-motion:no-preference){body.ul-today .td-search button[type=submit]{transition:background-position 165ms ease!important}}
+@media(prefers-reduced-motion:reduce){body.ul-today .td-search button[type=submit]{transition:none!important}}
+body.ul-today .td-lists:has(> #tdRecentBox[hidden]){grid-template-columns:minmax(0,1fr)}
+body.ul-today .td-lists:has(> #tdRecentBox[hidden]) #tdPinned{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.ul-today .td-lists .td-tool{
+  --td-tile-ink:#234c8b;--td-tile-wash:#edf4ff;--td-tile-edge:#bed3ef;
+  min-width:0;min-height:68px;border-color:var(--td-tile-edge);border-radius:17px;
+  background:linear-gradient(145deg,#fff 12%,var(--td-tile-wash));color:#172d50;
+  box-shadow:0 5px 13px -12px var(--td-tile-ink);overflow-wrap:anywhere;
+}
+body.ul-today .td-lists .td-tool:nth-child(3n+2){--td-tile-ink:#12604f;--td-tile-wash:#e8f6f0;--td-tile-edge:#b8dcce}
+body.ul-today .td-lists .td-tool:nth-child(3n+3){--td-tile-ink:#5d4092;--td-tile-wash:#f2edff;--td-tile-edge:#d5c6ee}
+body.ul-today .td-lists .td-tool i{width:38px;height:38px;border-radius:12px;background:var(--td-tile-wash);color:var(--td-tile-ink);box-shadow:inset 0 0 0 1px var(--td-tile-edge)}
+body.ul-today .td-lists .td-tool:is(:focus-visible,:hover){border-color:var(--td-tile-ink);box-shadow:0 8px 17px -12px var(--td-tile-ink);transform:none}
+body.ul-today .td-lists .td-tool:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+body.ul-today #tdPinnedHint{margin-top:8px;color:#475569}
+@media(max-width:600px){
+  body.ul-today .td-lists:has(> #tdRecentBox[hidden]) #tdPinned{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.ul-today .td-lists:has(> #tdRecentBox[hidden]) #tdPinned .td-tool{align-items:flex-start;flex-direction:column;gap:6px}
+}
+@media(prefers-reduced-motion:no-preference){body.ul-today .td-lists .td-tool{transition:border-color 150ms ease,box-shadow 150ms ease}}
