@@ -803,6 +803,21 @@
     }
 
     /* Print Stylesheet */
+    #organelleChooser { margin-top: .75rem; }
+    #organelleChooser label { display:block; margin-bottom:.3rem; font-weight:700; color:#172338; }
+    #organelleList { width:100%; max-width:100%; min-height:44px; padding:.45rem .65rem; border:1px solid #64748b; background:white; color:#172338; border-radius:8px; font:inherit; }
+    #organelleList:focus-visible, #mainCellSvg [role="button"]:focus-visible { outline:3px solid #1d4ed8; outline-offset:2px; }
+    #organelleDetailsPanel [hidden] { display:none!important; }
+    @media(max-width:768px) {
+      body > header, body > nav.tabs-nav { position:static; }
+    }
+    @media(max-width:600px) {
+      #cellViewerBox { min-height:0; }
+      #cellViewerBox .viewer-toolbar { position:static; flex-wrap:wrap; padding:.35rem; gap:.3rem; }
+      #cellSvgWrap { height:auto; aspect-ratio:4 / 3; }
+      #mainCellSvg { height:auto; aspect-ratio:4 / 3; }
+      #tab-explore .grid-2 { grid-template-columns:minmax(0,1fr); }
+    }
     @media print {
       header, .tabs-nav, .viewer-toolbar, .process-controls-bar, .no-print, footer {
         display: none !important;
@@ -860,7 +875,7 @@
 
   <!-- Header -->
   <header>
-    <div class="header-container">
+    <div class="header-container" data-noi18n>
       <div class="logo-area">
         <span class="badge">Ұстаз Лаб</span>
         <div class="header-title">
@@ -875,7 +890,7 @@
         <button class="btn btn-outline btn-sm no-print" id="btnPrintA4" title="Печать учебного листа A4">
           🖨️ <span data-i18n="printA4">Печать листа A4</span>
         </button>
-        <div class="lang-switcher">
+        <div class="lang-switcher" data-site-languages>
           <button class="lang-btn active" data-lang="ru">RU</button>
           <button class="lang-btn" data-lang="kz">KZ</button>
           <button class="lang-btn" data-lang="en">EN</button>
@@ -885,7 +900,7 @@
   </header>
 
   <!-- Cell Type Selector Quick Bar -->
-  <div class="cell-type-bar">
+  <div class="cell-type-bar" data-noi18n>
     <span style="font-weight: 600;" data-i18n="selectModelLabel">Исследуемая модель клетки:</span>
     <button class="cell-type-btn active" id="btnSelectPlant" data-cell="plant">
       🌿 <span data-i18n="plantCell">Растительная клетка</span>
@@ -896,7 +911,7 @@
   </div>
 
   <!-- Navigation Tabs -->
-  <nav class="tabs-nav no-print">
+  <nav class="tabs-nav no-print" data-noi18n>
     <div class="tabs-container">
       <button class="tab-btn active" data-tab="explore">
         🔬 <span data-i18n="tabExplore">Исследование клетки</span>
@@ -929,7 +944,7 @@
   <main>
 
     <!-- TAB 1: EXPLORE CELL -->
-    <div id="tab-explore" class="tab-pane active">
+    <div data-noi18n id="tab-explore" class="tab-pane active">
       <div class="grid-2">
         <!-- Interactive SVG Viewer -->
         <div>
@@ -947,8 +962,12 @@
 
             <div class="cell-svg-wrap" id="cellSvgWrap">
               <!-- Dynamic Plant / Animal SVG rendered here -->
-              <svg id="mainCellSvg" class="cell-svg" viewBox="0 0 800 600"></svg>
+              <svg id="mainCellSvg" class="cell-svg" viewBox="0 0 800 600" role="group" aria-labelledby="viewerCellTitle"></svg>
             </div>
+          </div>
+          <div id="organelleChooser">
+            <label for="organelleList" data-i18n="diagramList">Структура на схеме</label>
+            <select id="organelleList" aria-controls="mainCellSvg organelleDetailsPanel"></select>
           </div>
           <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem; text-align: center;" data-i18n="exploreHint">
             💡 Нажимайте на органоиды на схеме, чтобы изучить их функции, строение и биологические факты.
@@ -960,36 +979,35 @@
           <div class="details-panel" id="organelleDetailsPanel">
             <div class="details-header">
               <div class="details-title">
-                <h3 id="detName">Ядро</h3>
-                <div class="sub-names" id="detSubNames">Ядро (KZ) • Nucleus (EN)</div>
+                <h3 id="detName" aria-live="polite">Выберите структуру клетки</h3>
+                <div class="sub-names" id="detSubNames"></div>
               </div>
-              <div class="organelle-tags" id="detTags">
-                <span class="tag tag-both">Обе клетки</span>
-              </div>
+              <div class="organelle-tags" id="detTags"></div>
             </div>
 
-            <div class="details-body">
+            <div class="details-body" hidden>
               <div class="details-section">
                 <h4 data-i18n="functionHeader">Основная функция:</h4>
-                <p id="detFunction">Хранение, защита и воспроизведение генетической информации (ДНК), управление всеми процессами жизнедеятельности и деления клетки.</p>
+                <p id="detFunction"></p>
               </div>
 
               <div class="details-section">
                 <h4 data-i18n="structureHeader">Особенности строения:</h4>
-                <p id="detStructure">Окружено двойной мембраной с ядерными порами, внутри находится кариоплазма, хроматин и одно или несколько ядрышек.</p>
+                <p id="detStructure"></p>
               </div>
 
               <div class="details-section">
                 <h4 data-i18n="locationHeader">Расположение:</h4>
-                <p id="detLocation">Обычно расположено в центральной или пристеночной части цитоплазмы.</p>
+                <p id="detLocation"></p>
               </div>
 
               <div class="fact-box" id="detFactBox">
-                <strong>🧬 Интересный факт:</strong> <span id="detFact">Если полностью удалить ядро из эукариотической клетки, она сможет жить лишь ограниченное время, так как прекратится синтез новых матричных РНК.</span>
+                <strong data-i18n="detailsFact">Интересный факт:</strong> <span id="detFact"></span>
               </div>
 
               <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem;">
-                <button class="btn btn-sm btn-outline" id="btnCopyOrganelleInfo">📋 <span data-i18n="copyInfo">Копировать описание</span></button>
+                <button class="btn btn-sm btn-outline" id="btnCopyOrganelleInfo" disabled>📋 <span data-i18n="copyInfo">Копировать описание</span></button>
+                <span id="copyFeedback" role="status"></span>
               </div>
             </div>
           </div>
@@ -998,7 +1016,7 @@
     </div>
 
     <!-- TAB 2: ORGANELLES LIBRARY -->
-    <div id="tab-library" class="tab-pane">
+    <div data-noi18n id="tab-library" class="tab-pane">
       <div class="card">
         <div class="card-title">
           <span>📖 <span data-i18n="libTitle">Энциклопедия органоидов клетки</span></span>
@@ -1284,6 +1302,14 @@
     // --- LOCALIZATION DICTIONARY ---
     const I18N = {
       ru: {
+        diagramList: "Структура на схеме",
+        chooseStructure: "Выберите структуру клетки",
+        detailsFact: "Интересный факт:",
+        copied: "Описание скопировано.",
+        copyManual: "Выделите текст и скопируйте его вручную.",
+        zoomIn: "Увеличить",
+        zoomOut: "Уменьшить",
+        zoomReset: "Сбросить масштаб",
         appTitle: "Строение клетки",
         appSubtitle: "Интерактивная биологическая лаборатория по цитологии для 5–11 классов",
         selectModelLabel: "Исследуемая модель клетки:",
@@ -1335,6 +1361,14 @@
         footerNotice: "Интерактивная двухмерная учебная модель. Предназначено для изучения фундаментальных основ клеточной биологии 5–11 классов."
       },
       kz: {
+        diagramList: "Сызбадағы құрылым",
+        chooseStructure: "Жасуша құрылымын таңдаңыз",
+        detailsFact: "Қызықты дерек:",
+        copied: "Сипаттама көшірілді.",
+        copyManual: "Мәтінді белгілеп, қолмен көшіріңіз.",
+        zoomIn: "Үлкейту",
+        zoomOut: "Кішірейту",
+        zoomReset: "Бастапқы масштаб",
         appTitle: "Жасушаның құрылысы",
         appSubtitle: "5–11 сыныптарға арналған цитология бойынша интерактивті биологиялық зертхана",
         selectModelLabel: "Зерттелетін жасуша үлгісі:",
@@ -1386,6 +1420,14 @@
         footerNotice: "Интерактивті оқу үлгісі. 5–11 сыныптардың жасушалық биология негіздерін оқытуға арналған."
       },
       en: {
+        diagramList: "Structure on the diagram",
+        chooseStructure: "Choose a cell structure",
+        detailsFact: "Interesting fact:",
+        copied: "Description copied.",
+        copyManual: "Select the text and copy it manually.",
+        zoomIn: "Zoom in",
+        zoomOut: "Zoom out",
+        zoomReset: "Reset zoom",
         appTitle: "Cell Structure",
         appSubtitle: "Interactive Cytology Laboratory for Grades 5–11",
         selectModelLabel: "Active Cell Model:",
@@ -1943,7 +1985,7 @@
       lang: 'ru',
       activeTab: 'explore',
       currentCell: 'plant', // 'plant' or 'animal'
-      selectedOrganelleId: 'nucleus',
+      selectedOrganelleId: null,
       zoom: 1.0,
       panX: 0,
       panY: 0,
@@ -1996,7 +2038,10 @@
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed.lang && ['ru', 'kz', 'en'].includes(parsed.lang)) STATE.lang = parsed.lang;
-          if (parsed.currentCell) STATE.currentCell = parsed.currentCell;
+          if (['plant','animal'].includes(parsed.currentCell)) STATE.currentCell = parsed.currentCell;
+          if (ORGANELLES_DB.some(item => item.id === parsed.selectedOrganelleId && item[STATE.currentCell])) {
+            STATE.selectedOrganelleId = parsed.selectedOrganelleId;
+          }
           if (Array.isArray(parsed.builderPlaced)) STATE.builderPlaced = parsed.builderPlaced;
         }
       } catch (e) {
@@ -2008,6 +2053,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           lang: STATE.lang,
           currentCell: STATE.currentCell,
+          selectedOrganelleId: STATE.selectedOrganelleId,
           builderPlaced: STATE.builderPlaced
         }));
       } catch (e) {
@@ -2019,17 +2065,31 @@
     function setupLocalization() {
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          setLanguage(btn.getAttribute('data-lang'));
+          const lang = btn.getAttribute('data-lang');
+          // Match the app's selector after reopening a link or returning to the catalog.
+          try {
+            const url = new URL(location.href);
+            if (url.searchParams.has('lang')) { url.searchParams.set('lang', lang === 'kz' ? 'kk' : lang); history.replaceState(history.state, '', url); }
+            if (lang === 'ru' || lang === 'kz') localStorage.setItem('ul_lang', lang === 'kz' ? 'kk' : 'ru');
+            else localStorage.removeItem('ul_lang');
+          } catch {}
+          setLanguage(lang);
         });
       });
-      setLanguage(STATE.lang);
+      const requested = new URLSearchParams(location.search).get('lang');
+      let siteLang;
+      try { siteLang = localStorage.getItem('ul_lang'); } catch {}
+      const chosen = [requested, siteLang, STATE.lang].find(value => ['kk','kz','ru','en'].includes(value));
+      setLanguage(chosen === 'kk' ? 'kz' : chosen);
     }
 
     function setLanguage(lang) {
       if (!I18N[lang]) return;
       STATE.lang = lang;
+      document.documentElement.lang = lang === 'kz' ? 'kk' : lang;
       document.querySelectorAll('.lang-btn').forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
       });
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -2042,7 +2102,10 @@
         if (I18N[lang][key]) el.setAttribute('placeholder', I18N[lang][key]);
       });
 
-      // Update dynamic elements
+      // Do not change the active model or invent a selection when translating.
+      syncCellButtons();
+      renderOrganelleList();
+      labelDiagramParts();
       updateOrganelleDetails(STATE.selectedOrganelleId);
       renderLibrary();
       renderComparisonSvgs();
@@ -2057,26 +2120,29 @@
       const btnPlant = document.getElementById('btnSelectPlant');
       const btnAnimal = document.getElementById('btnSelectAnimal');
 
+      document.getElementById('organelleList').addEventListener('change', e => selectOrganelle(e.target.value || null));
       btnPlant.addEventListener('click', () => switchCellModel('plant'));
       btnAnimal.addEventListener('click', () => switchCellModel('animal'));
     }
 
+    function syncCellButtons() {
+      const type = STATE.currentCell;
+      for (const button of document.querySelectorAll('.cell-type-btn[data-cell]')) {
+        const active = button.dataset.cell === type;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      }
+      document.getElementById('viewerCellTitle').textContent = I18N[STATE.lang][type === 'plant' ? 'plantCell' : 'animalCell'];
+    }
+
     function switchCellModel(type) {
+      if (!['plant','animal'].includes(type) || type === STATE.currentCell) return;
       STATE.currentCell = type;
-      document.getElementById('btnSelectPlant').classList.toggle('active', type === 'plant');
-      document.getElementById('btnSelectAnimal').classList.toggle('active', type === 'animal');
-      document.getElementById('viewerCellTitle').innerText = type === 'plant' ? I18N[STATE.lang].plantCell : I18N[STATE.lang].animalCell;
-
-      // Reset zoom/pan
-      STATE.zoom = 1.0;
-      STATE.panX = 0;
-      STATE.panY = 0;
-
-      // Select default visible organelle
-      STATE.selectedOrganelleId = 'nucleus';
-
+      STATE.selectedOrganelleId = null;
+      STATE.zoom = 1; STATE.panX = 0; STATE.panY = 0;
+      syncCellButtons();
       renderCellSvg();
-      updateOrganelleDetails('nucleus');
+      updateOrganelleDetails(null);
       saveStorage();
     }
 
@@ -2267,6 +2333,7 @@
             <!-- Nuclear Envelope & Nucleus body -->
             <ellipse id="nucleus" class="organelle-interactive" cx="190" cy="280" rx="60" ry="55" 
               fill="url(#nucleusGrad)" stroke="#4338ca" stroke-width="4"/>
+            <ellipse id="nuclear_envelope" class="organelle-interactive" cx="190" cy="280" rx="60" ry="55" fill="none" stroke="#4338ca" stroke-width="5" pointer-events="stroke"/>
             <!-- Nucleolus -->
             <circle id="nucleolus" class="organelle-interactive" cx="180" cy="275" r="16" 
               fill="#312e81"/>
@@ -2315,6 +2382,7 @@
           <g id="nucleus_group">
             <ellipse id="nucleus" class="organelle-interactive" cx="380" cy="300" rx="85" ry="80" 
               fill="url(#animalNuclGrad)" stroke="#4338ca" stroke-width="4.5"/>
+            <ellipse id="nuclear_envelope" class="organelle-interactive" cx="380" cy="300" rx="85" ry="80" fill="none" stroke="#4338ca" stroke-width="5" pointer-events="stroke"/>
             <!-- Chromatin squiggles -->
             <path d="M 340,280 Q 360,260 380,285 T 410,270" fill="none" stroke="#4f46e5" stroke-width="2"/>
             <path d="M 330,320 Q 360,335 390,315 T 420,330" fill="none" stroke="#4f46e5" stroke-width="2"/>
@@ -2401,43 +2469,84 @@
 
       svg.innerHTML = inner;
 
-      // Attach click events to organelles
-      svg.querySelectorAll('.organelle-interactive').forEach(el => {
-        el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          let organelleId = el.id;
-          if (organelleId.startsWith('chloroplast')) organelleId = 'chloroplast';
-          if (organelleId.startsWith('mitochondria')) organelleId = 'mitochondria';
-          if (organelleId.startsWith('lysosome')) organelleId = 'lysosome';
-
-          selectOrganelle(organelleId);
+      // Each drawing has the same stable key as the organelle selector. Repeated
+      // instances still highlight together but contribute only one keyboard stop.
+      const seen = new Set();
+      for (const part of svg.querySelectorAll('.organelle-interactive')) {
+        const id = part.id.replace(/_\d+$/, '');
+        part.dataset.organelle = id;
+        part.setAttribute('role','button');
+        part.setAttribute('tabindex',seen.has(id) ? '-1' : '0');
+        seen.add(id);
+        part.addEventListener('click', e => { e.stopPropagation(); selectOrganelle(id); });
+        part.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectOrganelle(id); }
         });
-      });
-
+      }
+      labelDiagramParts();
+      renderOrganelleList();
       highlightSelectedOrganelle();
+      applyTransform();
+    }
+
+    function labelDiagramParts() {
+      const strings = I18N[STATE.lang];
+      for (const part of document.querySelectorAll('#mainCellSvg [data-organelle]')) {
+        const item = ORGANELLES_DB.find(o => o.id === part.dataset.organelle);
+        if (!item) continue;
+        let title = part.querySelector('title');
+        if (!title) {
+          title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+          part.prepend(title);
+        }
+        title.textContent = item.names[STATE.lang];
+        part.setAttribute('aria-label', item.names[STATE.lang]);
+      }
+      for (const [id,key] of [['btnZoomIn','zoomIn'],['btnZoomOut','zoomOut'],['btnZoomReset','zoomReset']]) {
+        const button = document.getElementById(id);
+        button.title = strings[key]; button.setAttribute('aria-label', strings[key]);
+      }
+    }
+
+    function renderOrganelleList() {
+      const list = document.getElementById('organelleList');
+      const represented = new Set(Array.from(document.querySelectorAll('#mainCellSvg [data-organelle]'), el => el.dataset.organelle));
+      list.replaceChildren(new Option(I18N[STATE.lang].chooseStructure, ''));
+      for (const item of ORGANELLES_DB) {
+        if (item[STATE.currentCell] && represented.has(item.id)) list.add(new Option(item.names[STATE.lang], item.id));
+      }
+      list.value = STATE.selectedOrganelleId || '';
     }
 
     function selectOrganelle(id) {
-      STATE.selectedOrganelleId = id;
+      const valid = id && Array.from(document.getElementById('organelleList').options).some(o => o.value === id);
+      STATE.selectedOrganelleId = valid ? id : null;
       highlightSelectedOrganelle();
-      updateOrganelleDetails(id);
+      updateOrganelleDetails(STATE.selectedOrganelleId);
+      saveStorage();
     }
 
     function highlightSelectedOrganelle() {
-      const svg = document.getElementById('mainCellSvg');
-      svg.querySelectorAll('.organelle-interactive').forEach(el => {
-        let match = el.id === STATE.selectedOrganelleId;
-        if (STATE.selectedOrganelleId === 'chloroplast' && el.id.startsWith('chloroplast')) match = true;
-        if (STATE.selectedOrganelleId === 'mitochondria' && el.id.startsWith('mitochondria')) match = true;
-        if (STATE.selectedOrganelleId === 'lysosome' && el.id.startsWith('lysosome')) match = true;
-
-        el.classList.toggle('selected', match);
-      });
+      document.getElementById('organelleList').value = STATE.selectedOrganelleId || '';
+      for (const part of document.querySelectorAll('#mainCellSvg [data-organelle]')) {
+        const match = part.dataset.organelle === STATE.selectedOrganelleId;
+        part.classList.toggle('selected', match);
+        part.setAttribute('aria-pressed', String(match));
+      }
     }
 
     function updateOrganelleDetails(id) {
-      const organelle = ORGANELLES_DB.find(o => o.id === id) || ORGANELLES_DB[0];
-
+      const organelle = ORGANELLES_DB.find(o => o.id === id && o[STATE.currentCell]);
+      const panel = document.getElementById('organelleDetailsPanel');
+      panel.dataset.organelle = organelle ? id : '';
+      panel.querySelector('.details-body').hidden = !organelle;
+      document.getElementById('btnCopyOrganelleInfo').disabled = !organelle;
+      document.getElementById('copyFeedback').textContent = '';
+      if (!organelle) {
+        document.getElementById('detName').textContent = I18N[STATE.lang].chooseStructure;
+        for (const id of ['detSubNames','detTags','detFunction','detStructure','detLocation','detFact']) document.getElementById(id).replaceChildren();
+        return;
+      }
       document.getElementById('detName').innerText = organelle.names[STATE.lang];
       document.getElementById('detSubNames').innerText = `${organelle.names.ru} (RU) • ${organelle.names.kz} (KZ) • ${organelle.names.en} (EN)`;
 
@@ -2445,11 +2554,11 @@
       const tagsContainer = document.getElementById('detTags');
       tagsContainer.innerHTML = '';
       if (organelle.plant && organelle.animal) {
-        tagsContainer.innerHTML += `<span class="tag tag-both">${STATE.lang === 'ru' ? 'Обе клетки' : (STATE.lang === 'kz' ? 'Екі жасушада' : 'Both Cells')}</span>`;
+        tagsContainer.innerHTML += `<span class="tag tag-both">${STATE.lang === 'ru' ? 'На обеих схемах' : (STATE.lang === 'kz' ? 'Екі сызбада да бар' : 'Both diagrams')}</span>`;
       } else if (organelle.plant) {
-        tagsContainer.innerHTML += `<span class="tag tag-plant">${STATE.lang === 'ru' ? 'Только растения' : (STATE.lang === 'kz' ? 'Тек өсімдік' : 'Plant Only')}</span>`;
+        tagsContainer.innerHTML += `<span class="tag tag-plant">${STATE.lang === 'ru' ? 'На схеме растительной клетки' : (STATE.lang === 'kz' ? 'Өсімдік жасушасының сызбасында' : 'Plant diagram')}</span>`;
       } else if (organelle.animal) {
-        tagsContainer.innerHTML += `<span class="tag tag-animal">${STATE.lang === 'ru' ? 'Только животные' : (STATE.lang === 'kz' ? 'Тек жануар' : 'Animal Only')}</span>`;
+        tagsContainer.innerHTML += `<span class="tag tag-animal">${STATE.lang === 'ru' ? 'На схеме животной клетки' : (STATE.lang === 'kz' ? 'Жануар жасушасының сызбасында' : 'Animal diagram')}</span>`;
       }
 
       document.getElementById('detFunction').innerText = organelle.fn[STATE.lang];
@@ -2532,6 +2641,7 @@
           if (item.plant && !item.animal) switchCellModel('plant');
           else if (item.animal && !item.plant) switchCellModel('animal');
           selectOrganelle(item.id);
+          document.getElementById('organelleList').focus();
         });
 
         grid.appendChild(card);
@@ -3781,17 +3891,16 @@
       const btnCopy = document.getElementById('btnCopyOrganelleInfo');
       if (btnCopy) {
         btnCopy.addEventListener('click', () => {
-          const organelle = ORGANELLES_DB.find(o => o.id === STATE.selectedOrganelleId) || ORGANELLES_DB[0];
-          const textToCopy = `${organelle.names[STATE.lang]} (${organelle.names.ru} / ${organelle.names.kz} / ${organelle.names.en})\n` +
-            `Функция: ${organelle.fn[STATE.lang]}\n` +
-            `Строение: ${organelle.struct[STATE.lang]}\n` +
-            `Локализация: ${organelle.loc[STATE.lang]}\n` +
-            `Факт: ${organelle.fact[STATE.lang]}`;
-          navigator.clipboard.writeText(textToCopy).then(() => {
-            const orig = btnCopy.innerHTML;
-            btnCopy.innerText = '✅ Скопировано!';
-            setTimeout(() => { btnCopy.innerHTML = orig; }, 1800);
-          }).catch(() => {});
+          const organelle = ORGANELLES_DB.find(o => o.id === STATE.selectedOrganelleId && o[STATE.currentCell]);
+          if (!organelle) return;
+          const lang = STATE.lang;
+          const strings = I18N[lang];
+          const text = [organelle.names[lang], ...[['functionHeader','fn'],['structureHeader','struct'],['locationHeader','loc'],['detailsFact','fact']].map(([label,field]) => strings[label] + ' ' + organelle[field][lang])].join('\n');
+          const report = key => {
+            if (STATE.selectedOrganelleId === organelle.id && STATE.lang === lang) document.getElementById('copyFeedback').textContent = strings[key];
+          };
+          if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => report('copied')).catch(() => report('copyManual'));
+          else report('copyManual');
         });
       }
     }
