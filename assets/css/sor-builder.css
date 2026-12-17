@@ -11,6 +11,16 @@
 .sb-saved{flex-basis:100%;margin:0;min-height:1.4em;font-size:14px;color:#636363}
 .sb-saved.ok::before{content:"✓ ";color:#262626;font-weight:700}
 .sb-saved.err{color:#b3261e;font-weight:600}
+/* The working draft comes first; an empty selector shouldn't displace the three starting actions. */
+.sb-intro h1{margin-bottom:0}
+.sb-bar .sb-works[hidden]{display:none}
+.sb-bar .sb-works{flex-basis:100%}
+.sb-bar-acts{width:100%}
+#sbStartLabel{width:100%;margin:0 0 2px;font-size:1.125rem;line-height:1.35}
+.sb-bar-acts .ai-btn:focus-visible,.sb-report-link a:focus-visible{outline:3px solid #205da8;outline-offset:2px}
+.sb-saved:empty{display:none}
+.sb-report-link{margin:0 0 14px}
+.sb-report-link a{display:inline-flex;align-items:center;min-height:44px;color:#184e91;text-decoration:underline;text-underline-offset:.2em}
 .sb-meta{display:grid;grid-template-columns:110px 1.3fr .7fr 1.6fr 120px;gap:10px;margin:0 0 12px}
 .sb-meta .ai-l{margin:0}
 .sb-ai{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;margin:0 0 16px;padding:12px 14px;border:1px dashed #c5c5c5;border-radius:14px;background:#fafafa}

@@ -30,6 +30,7 @@ function normalize(w) {
 }
 
 let work, view = 'A', saveTimer, cleared = false;
+let previewId = null; // Merely viewing an example is not a new draft. The first edit can save it under its own id.
 window.addEventListener('ul:clear-data', () => {
   cleared = true;
   clearTimeout(saveTimer);
@@ -43,10 +44,10 @@ function bindTemplates() {
   const accept = $('sbAccept'), send = $('sbSend'), reviewed = $('sbReviewed');
   const error = $('sbExchangeError'), info = $('sbExchangeInfo');
   const label = (id, ru, kk) => { $(id).textContent = T(ru,kk); };
-  label('sbImport','Открыть шаблон','Үлгіні ашу');
+  label('sbImport','Открыть шаблон из файла','Файлдан үлгіні ашу');
   label('sbTemplate','Шаблон для коллеги','Әріптеске арналған үлгі');
-  label('sbTransferHint','Для печати скачайте Word. Чтобы коллега мог редактировать задания, передайте файл шаблона. Его можно открыть здесь через «Открыть шаблон».',
-    'Басып шығару үшін Word файлын жүктеңіз. Әріптесіңіз тапсырмаларды өңдей алуы үшін үлгі файлын жіберіңіз. Оны осында «Үлгіні ашу» арқылы ашуға болады.');
+  label('sbTransferHint','Для печати скачайте Word. Чтобы коллега мог редактировать задания, передайте файл шаблона. Его можно открыть здесь через «Открыть шаблон из файла».',
+    'Басып шығару үшін Word файлын жүктеңіз. Әріптесіңіз тапсырмаларды өңдей алуы үшін үлгі файлын жіберіңіз. Оны осында «Файлдан үлгіні ашу» арқылы ашуға болады.');
   label('sbCancel','Закрыть','Жабу');
   label('sbReviewText','Я проверил текст и убрал личные данные и ответы.','Мәтінді тексердім, жеке деректер мен жауаптарды алып тастадым.');
   label('sbSend','Поделиться файлом','Файлмен бөлісу');
@@ -197,13 +198,15 @@ function init() {
   bind();
   setupTabs();
   bindTemplates();
+  $('sbExample').querySelector('.ui-lbl').textContent = T('Открыть пример', 'Мысалды ашу');
   preview();
-  if (new URLSearchParams(location.search).get('example') && empty(work)) loadExample();
+  if (new URLSearchParams(location.search).get('example') && !all.length && empty(work)) loadExample();
 }
 
 // ---------- saving ----------
 function save(now) {
   if (cleared) return false;
+  if (work.id === previewId) previewId = null; // An intentional edit, copy or variant, not a navigation.
   if (!now) staleCheck();
   clearTimeout(saveTimer);
   const run = () => {
@@ -241,6 +244,7 @@ function empty(w) {
     w.minutes === 20 && w.tasks.length === 1 && blankTask(w.tasks[0]);
 }
 function persistBeforeLeaving() {
+  if (work.id === previewId) return true;
   if (save(true)) return true;
   $('sbSaved').scrollIntoView({ block: 'center' });
   say($('sbSaved').textContent);
@@ -250,6 +254,10 @@ function title(w) { return [T(w.kind), w.subject, w.grade, w.section, w.copyNumb
 function drawWorks() {
   const sel = $('sbWorks'), list = readAll();
   const here = list.some((w) => w.id === work.id);
+  sel.closest('label').hidden = !list.length;
+  const start = !here && empty(work);
+  $('sbStartLabel').textContent = start ? T('С чего начать?', 'Неден бастайсыз?') : T('Действия с работой', 'Жұмыспен әрекеттер');
+  $('sbNew').querySelector('.ui-lbl').textContent = start ? T('Начать с нуля', 'Басынан бастау') : T('Новая работа', 'Жаңа жұмыс');
   sel.innerHTML = (here ? '' : `<option value="" selected>${esc(empty(work) ? T('Новая работа: начните заполнять') : title(work))}</option>`) +
     list.map((w) => `<option value="${esc(w.id)}"${w.id === work.id ? ' selected' : ''}>${esc(title(w))}</option>`).join('');
   $('sbDup').hidden = empty(work);
@@ -418,6 +426,7 @@ function bind() {
     if (!w) return;
     if (!persistBeforeLeaving()) return;
     work = normalize(w); fillMeta(); draw(); preview(); drawWorks();
+    $('sbSaved').textContent = '';
     try { localStorage.setItem(CUR, work.id); } catch {}
     say(T('Открыта работа') + ': ' + title(work));
   });
@@ -474,11 +483,25 @@ function redrawSuggest(i) {
   }
 }
 function loadExample() {
-  const go = () => { if (!persistBeforeLeaving()) return; work = example(KK ? 'kk' : 'ru'); fillMeta(); draw(); preview(); if (!persistBeforeLeaving()) return; say(T('Открыт пример: математика, 5 класс, дроби. Нажмите «Создать вариант Б».')); };
-  if (work.tasks.some((t) => !blankTask(t))) {
-    window.ULSheet.open(T('Открыть пример?'), T('Текущая работа сохранится в списке «Мои работы».'), [
+  const go = () => {
+    // Flush unsaved edits, but don't rewrite an unchanged draft or change the current-work pointer.
+    if ((saveTimer || $('sbSaved').classList.contains('err')) && !persistBeforeLeaving()) return;
+    work = example(KK ? 'kk' : 'ru');
+    previewId = work.id;
+    fillMeta(); draw(); preview(); drawWorks();
+    $('sbSaved').className = 'sb-saved';
+    $('sbSaved').textContent = T('Это пример. Если его изменить, он сохранится как отдельная работа.',
+      'Бұл мысал. Оған өзгеріс енгізсеңіз, ол бөлек жұмыс ретінде сақталады.');
+    $('sbSubj').focus();
+  };
+  if (work.id !== previewId && (!empty(work) || readAll().some(w => w.id === work.id))) {
+    window.ULSheet.open(T('Открыть пример?', 'Мысалды ашасыз ба?'), T('Ваша работа останется в списке «Мои работы». Открыть пример отдельно?', 'Жұмысыңыз «Менің жұмыстарым» тізімінде қалады. Мысалды бөлек ашасыз ба?'), [
       { icon: 'back', label: T('Отмена'), run: (s, d) => d.close() },
-      { icon: 'student', label: T('Открыть пример'), run: (s, d) => { d.close(); go(); } },
+      { icon: 'student', label: T('Открыть пример', 'Мысалды ашу'), run: (s, d) => {
+        // ULSheet restores its opener on 'close'. Move to the example after that restoration.
+        d.addEventListener('close', go, { once: true });
+        d.close();
+      } },
     ]);
   } else go();
 }

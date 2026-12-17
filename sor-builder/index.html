@@ -56,18 +56,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/animata.css?v=40">
 <link rel="stylesheet" href="/assets/css/school.css?v=49">
-<link rel="stylesheet" href="/assets/css/sor-builder.css?v=11">
+<link rel="stylesheet" href="/assets/css/sor-builder.css?v=12">
 <link rel="stylesheet" href="/assets/css/shell.css?v=28">
 <link rel="stylesheet" href="/assets/css/an-buttons.css?v=10">
-<style>
-.sor-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
-.sor-pick{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #d5d5d5;color:#000;text-decoration:none;font-size:16px}
-.sor-pick .ui-ico{width:26px;height:26px;color:#000}
-.sor-pick.on{border:2px solid #2563eb;background:#f3f3f3}
-.sor-pick small{color:#636363;font-size:13.5px}
-.sor-pick:focus-visible{outline:3px solid #2161bc;outline-offset:2px}
-@media(max-width:560px){.sor-choice{grid-template-columns:1fr}}
-</style>
+
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
 </head>
@@ -108,17 +100,14 @@
 <!-- Основной контент страницы -->
 <main class="site-content" id="mainContent">
 <section class="section board"><div class="container">
-<div class="section-header"><span class="badge-pill badge-accent section-tag">СОР и СОЧ</span><h1>Конструктор СОР и СОЧ</h1><p>Заполните таблицу заданий: цель обучения, критерий, задание, ответ, дескрипторы и баллы. Вариант Б, проверка и два листа — для ученика без ответов и для учителя с ответами — готовятся здесь же.</p></div>
-<div class="sor-choice" role="group" aria-label="Что нужно сделать">
- <a class="sor-pick on" href="#sbSubj" aria-current="true"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2.5h9l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 20V4Q4 2.5 5 2.5zM14 3v5h5M12 11v6m-3-3h6"/></svg><span class="ui-txt"><b>Составить работу</b><small>Задания в двух вариантах, баллы, дескрипторы и ключ</small></span></a>
- <a class="sor-pick" href="/sor-analysis"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v2h8V3M8 12l3 3 5-6"/></svg><span class="ui-txt"><b>Проверить готовую</b><small>Вставьте баллы и узнайте, что повторить</small></span></a>
-</div>
+<div class="section-header sb-intro"><span class="badge-pill badge-accent section-tag">СОР и СОЧ</span><h1>Конструктор СОР и СОЧ</h1></div>
 <div class="qz-main sb-main">
 <div class="sb-bar">
- <label class="ai-l sb-works">Мои работы<select id="sbWorks" data-noi18n></select></label>
- <div class="sb-bar-acts">
+ <label class="ai-l sb-works" hidden>Мои работы<select id="sbWorks" data-noi18n></select></label>
+ <div class="sb-bar-acts" role="group" aria-labelledby="sbStartLabel">
+  <h2 id="sbStartLabel" data-noi18n>С чего начать?</h2>
   <button type="button" class="ai-btn" id="sbNew" data-action="new-work"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span class="ui-lbl">Новая работа</span></button>
-  <button type="button" class="ai-btn" id="sbExample"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/></svg><span class="ui-lbl">Открыть пример</span></button>
+  <button type="button" class="ai-btn" id="sbExample"><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/></svg><span class="ui-lbl" data-noi18n>Открыть пример</span></button>
   <button type="button" class="ai-btn" id="sbImport" data-noi18n></button>
   <input type="file" id="sbTemplateFile" accept=".json,application/json" hidden>
   <button type="button" class="ai-btn" id="sbDup" hidden><svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg><span class="ui-lbl">Создать копию работы</span></button>
@@ -126,6 +115,7 @@
  </div>
  <p class="sb-saved" id="sbSaved" role="status" aria-live="polite"></p>
 </div>
+<p class="sb-report-link"><a href="/sor-analysis">Проверить готовую</a></p>
 <div class="sb-meta">
  <label class="ai-l">Вид<select id="sbKind"><option value="СОР">СОР</option><option value="СОЧ">СОЧ</option></select></label>
  <label class="ai-l">Предмет<input id="sbSubj" maxlength="80" placeholder="математика" autocomplete="off"></label>
@@ -317,6 +307,6 @@
 <script src="/assets/js/docx.js?v=6"></script>
 <script src="/assets/js/shell.js?v=27" defer></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
-<script type="module" src="/assets/js/sor-builder.js?v=12"></script>
+<script type="module" src="/assets/js/sor-builder.js?v=13"></script>
 </body>
 </html>
