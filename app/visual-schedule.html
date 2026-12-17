@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://uztaz-lab.vercel.app/app/visual-schedule.html">
 
   <link rel="icon" type="image/svg+xml" href="images/fav-visual-schedule.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&display=swap" rel="stylesheet">
@@ -796,6 +796,24 @@
       color: var(--brand-purple);
     }
 
+    #nowThenPanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+    #nowThenPanel div{min-width:0;padding:10px 12px;border:1px solid #c5d5ef;border-radius:12px;background:#eff5ff;color:#17335b}
+    #nowThenPanel div+div{background:#f7f9fd}
+    #nowThenPanel dt{font-weight:750}#nowThenPanel dd{margin:3px 0 0;overflow-wrap:anywhere}
+    #scheduleActionStatus{margin:0;color:#17335b}#scheduleActionStatus:empty{display:none}
+    #scheduleBoard :focus-visible,.library-sidebar-card :focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+    #scheduleBoard :is(.card-check-btn,.card-mini-btn){min-width:44px;min-height:44px}
+    #scheduleBoard .card-mini-btn{width:auto;padding-inline:8px}
+    .card-actions-toolbar{flex-wrap:wrap}.card-mini-btn:disabled{opacity:.45;cursor:default}
+    .visual-card-item:hover,.visual-card-item.is-current{transform:none}
+    .current-step-label{font-size:.78rem;font-weight:700;color:#264d82;padding-inline-end:.5rem}
+    .schedule-selector-group,.board-title-text,.library-grid>*{min-width:0;overflow-wrap:anywhere}
+    .schedule-selector-group{flex-wrap:wrap;max-width:100%}.schedule-select{min-width:0;max-width:100%}
+    .library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lib-card-btn{font:inherit;min-height:44px}
+    .lib-card-btn:hover{transform:none}.card-title-text{overflow-wrap:anywhere}
+    @media(max-width:1024px){.library-sidebar-card{position:static;max-height:none;overflow:visible}}
+    @media(max-width:500px){.visual-card-item{gap:.45rem;padding:.65rem}.card-info-wrap{min-width:0}.card-icon-box{width:43px;height:43px}.card-handle{display:none}.top-toolbar-card,.schedule-board-card,.library-sidebar-card{padding:12px}}
+    @media(prefers-reduced-motion:reduce){#scheduleBoard *,#scheduleBoard *::before,#scheduleBoard *::after,.library-sidebar-card .lib-card-btn{animation:none!important;transition:none!important}}
     /* РЕЖИМ ПЕЧАТИ (ПЕЧАТЬ КАРТОЧЕК НА ЛИПУЧКИ ИЛИ БЛАНКА) */
     @media print {
       body {
@@ -862,7 +880,7 @@
       </a>
 
       <div class="header-controls">
-        <div class="lang-switcher">
+        <div class="lang-switcher" data-site-languages>
           <button class="lang-btn active" data-lang="ru">RU</button>
           <button class="lang-btn" data-lang="kz">KZ</button>
         </div>
@@ -883,7 +901,7 @@
     <section class="top-toolbar-card no-print">
       <div class="schedule-selector-group">
         <label for="selectSchedule" style="font-size: 0.88rem; font-weight: 700; color: var(--text-muted);" data-i18n="label_active_schedule">Расписание:</label>
-        <select id="selectSchedule" class="schedule-select"></select>
+        <select id="selectSchedule" class="schedule-select" data-noi18n></select>
         <button class="btn-secondary" id="btnNewSchedule">
           <i class="fas fa-plus"></i> <span data-i18n="btn_new_schedule">Создать новое</span>
         </button>
@@ -892,6 +910,9 @@
       <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
         <button class="btn-secondary" id="btnOpenCustomModal">
           <i class="fas fa-magic"></i> <span data-i18n="btn_custom_card">Своя карточка</span>
+        </button>
+        <button type="button" class="btn-secondary" id="btnNewDay" disabled>
+          <i class="fas fa-calendar-plus" aria-hidden="true"></i> <span data-i18n="btn_new_day">Начать новый день</span>
         </button>
         <button class="btn-secondary" id="btnResetDone">
           <i class="fas fa-undo"></i> <span data-i18n="btn_reset_done">Сбросить галочки</span>
@@ -910,7 +931,7 @@
         <div class="board-header">
           <div class="board-title-text">
             <i class="fas fa-clipboard-list" style="color: var(--brand-purple);"></i>
-            <span id="boardScheduleTitle">Учебный день</span>
+            <span id="boardScheduleTitle" data-noi18n>Учебный день</span>
           </div>
           <div style="display: flex; align-items: center; gap: 0.5rem;">
             <span class="board-stats-badge" id="boardStatsBadge">
@@ -919,8 +940,13 @@
           </div>
         </div>
 
+        <dl id="nowThenPanel" class="no-print" role="status" aria-atomic="true" data-noi18n>
+          <div><dt data-i18n="label_now">Сейчас</dt><dd id="scheduleNow">—</dd></div>
+          <div><dt data-i18n="label_next">Потом</dt><dd id="scheduleThen">—</dd></div>
+        </dl>
+        <p id="scheduleActionStatus" class="no-print" role="status" data-noi18n></p>
         <!-- КОНТЕЙНЕР КАРТОЧЕК -->
-        <div class="schedule-items-container" id="scheduleItemsContainer">
+        <div class="schedule-items-container" id="scheduleItemsContainer" role="list" data-noi18n>
           <!-- Карточки генерируются скриптом -->
         </div>
       </section>
@@ -940,7 +966,7 @@
         </div>
 
         <!-- СЕТКА КАРТОЧЕК БИБЛИОТЕКИ -->
-        <div class="library-grid" id="libraryCardsGrid">
+        <div class="library-grid" id="libraryCardsGrid" data-noi18n>
           <!-- Карточки библиотеки генерируются скриптом -->
         </div>
       </aside>
@@ -1087,7 +1113,7 @@
 
       function createSchedule(id, titleRu, titleKz, items = []) {
         return {
-          id: id || ('sched_' + Date.now()),
+          id: id || ('sched_' + Date.now() + '_' + Math.random().toString(36).slice(2,8)),
           titleRu: titleRu || 'Новое расписание',
           titleKz: titleKz || 'Жаңа кесте',
           items: items.slice()
@@ -1125,6 +1151,11 @@
         const item = schedule.items.find(i => i.id === itemId);
         if (item) {
           item.isDone = !item.isDone;
+          if (item.isDone && item.isCurrent) {
+            const later = schedule.items.slice(schedule.items.indexOf(item)+1).find(i=>!i.isDone);
+            const first = later || schedule.items.find(i=>!i.isDone);
+            setCurrentItem(schedule,first?.id);
+          }
           return item.isDone;
         }
         return false;
@@ -1133,7 +1164,7 @@
       function setCurrentItem(schedule, itemId) {
         if (!schedule || !schedule.items) return schedule;
         schedule.items.forEach(i => {
-          i.isCurrent = (i.id === itemId);
+          i.isCurrent = (!i.isDone && i.id === itemId);
         });
         return schedule;
       }
@@ -1176,7 +1207,7 @@
         label_active_schedule: 'Расписание:',
         btn_new_schedule: 'Создать новое',
         btn_custom_card: 'Своя карточка',
-        btn_reset_done: 'Сбросить галочки',
+        btn_reset_done: 'Сбросить галочки', btn_new_day:'Начать новый день', label_now:'Сейчас', label_next:'Потом',
         btn_export: 'Сохранить',
         title_library: 'Библиотека карточек',
         cat_all: 'Все',
@@ -1206,7 +1237,7 @@
         label_active_schedule: 'Кесте:',
         btn_new_schedule: 'Жаңасын жасау',
         btn_custom_card: 'Өз карточкам',
-        btn_reset_done: 'Белгілерді тазарту',
+        btn_reset_done: 'Белгілерді тазарту', btn_new_day:'Жаңа күнді бастау', label_now:'Қазір', label_next:'Кейін',
         btn_export: 'Сақтау',
         title_library: 'Карточкалар жинағы',
         cat_all: 'Барлығы',
@@ -1275,25 +1306,47 @@
         }
       };
 
-      // Загрузка расписаний из localStorage или дефолтов
+      const tr=(ru,kz)=>currentLang==='kz'?kz:ru;
+      const nameOf=item=>tr(item.titleRu || item.titleKz,item.titleKz || item.titleRu);
+      const activeKey='ustazlab_visual_schedules_active';
+      const schedulesKey='ustazlab_visual_schedules';
+      const actionMessage=text=>{document.getElementById('scheduleActionStatus').textContent=text;};
+      function rememberActive(){try{localStorage.setItem(activeKey,currentSchedule.id);}catch(e){}}
       function loadSchedules() {
+        let active;
         try {
-          const saved = localStorage.getItem('ustazlab_visual_schedules');
-          if (saved) {
-            schedules = JSON.parse(saved);
-          }
+          const saved=JSON.parse(localStorage.getItem(schedulesKey));
+          if(Array.isArray(saved))schedules=saved.filter(x=>VisualScheduleEngine.validateSchedule(x).isValid && x.items.every(i=>i&&typeof i.id==='string'));
+          active=localStorage.getItem(activeKey);
         } catch(e) {}
-
-        if (!schedules || schedules.length === 0) {
-          schedules = JSON.parse(JSON.stringify(DEFAULT_SCHEDULES));
-        }
-        currentSchedule = schedules[0];
+        if(!schedules.length)schedules=JSON.parse(JSON.stringify(DEFAULT_SCHEDULES));
+        currentSchedule=schedules.find(x=>x.id===active)||schedules[0];
       }
-
-      function saveSchedules() {
-        try {
-          localStorage.setItem('ustazlab_visual_schedules', JSON.stringify(schedules));
-        } catch(e) {}
+      function saveSchedules(){
+        try{localStorage.setItem(schedulesKey,JSON.stringify(schedules));}
+        catch(e){actionMessage(tr('Не удалось сохранить изменения в браузере.','Өзгерістерді браузерде сақтау мүмкін болмады.'));return false;}
+        rememberActive();return true;
+      }
+      const confirmAction=(msg,ok)=>typeof window.ulConfirm==='function'?window.ulConfirm(msg,{ok}):Promise.resolve(window.confirm(msg));
+      function nowThen(schedule){
+        const now=schedule.items.find(i=>!i.isDone&&i.isCurrent)||schedule.items.find(i=>!i.isDone)||null;
+        VisualScheduleEngine.setCurrentItem(schedule,now?.id);
+        const next=now?schedule.items.slice(schedule.items.indexOf(now)+1).find(i=>!i.isDone)||null:null;
+        return {now,next};
+      }
+      function focusCard(container,id,action){
+        const card=Array.from(container.children).find(e=>e.dataset.itemId===id);
+        if(card)(card.querySelector('button[data-action="'+action+'"]:not(:disabled)')||card.querySelector('button[data-action="done"]'))?.focus({preventScroll:true});
+      }
+      function dayCopy(source){
+        const dayOf=source.dayOf||source.id;
+        const origin=schedules.find(x=>x.id===dayOf)||source;
+        const number=schedules.filter(x=>x.dayOf===dayOf).length+2;
+        const copy=VisualScheduleEngine.createSchedule(null,
+          (origin.titleRu||origin.titleKz)+' · День '+number,
+          (origin.titleKz||origin.titleRu)+' · '+number+'-күн',
+          source.items.map((item,i)=>({...item,isDone:false,isCurrent:i===0})));
+        copy.dayOf=dayOf;return copy;
       }
 
       // Обновление селектора расписаний
@@ -1311,212 +1364,96 @@
         }
       }
 
-      // Отрисовка карточек текущего расписания
-      function renderBoard() {
-        const container = document.getElementById('scheduleItemsContainer');
-        const titleEl = document.getElementById('boardScheduleTitle');
-        const statsEl = document.getElementById('boardStatsText');
-
-        if (!currentSchedule) {
-          container.innerHTML = '';
-          return;
+      function node(tag, cls, text){
+        const v=document.createElement(tag);if(cls)v.className=cls;if(text!==undefined)v.textContent=text;return v;
+      }
+      function glyph(cls){ const icon=node('i','fas '+(cls==='fa-bowl-rice'?'fa-utensils':cls));icon.setAttribute('aria-hidden','true');return icon; }
+      function boardButton(kind,cls,label,icon,caption){
+        const b=node('button',cls);b.type='button';b.dataset.action=kind;b.title=label;b.setAttribute('aria-label',label);
+        b.appendChild(glyph(icon));if(caption)b.appendChild(document.createTextNode(' '+caption));return b;
+      }
+      function renderBoard(focusId,focusAction) {
+        const container=document.getElementById('scheduleItemsContainer');
+        const s=currentSchedule;
+        container.replaceChildren();if(!s)return;
+        const {now,next}=nowThen(s);
+        const total=s.items.length,done=s.items.filter(i=>i.isDone).length;
+        document.getElementById('boardScheduleTitle').textContent=nameOf(s);
+        document.getElementById('boardStatsText').textContent=done+' / '+total+' '+I18N[currentLang].done_count;
+        document.getElementById('scheduleNow').textContent=now?nameOf(now):total?tr('Все шаги выполнены','Барлық қадам орындалды'):tr('Добавьте шаг','Қадам қосыңыз');
+        document.getElementById('scheduleThen').textContent=next?nameOf(next):'—';
+        document.getElementById('btnNewDay').disabled=!total;
+        document.getElementById('btnResetDone').disabled=!done;
+        if(!total){
+          const empty=node('div','empty-schedule-placeholder');empty.append(glyph('fa-calendar-plus'),node('h4','',I18N[currentLang].empty_title),node('p','',tr('Выберите карточку в библиотеке.','Жинақтан карточканы таңдаңыз.')));container.appendChild(empty);return;
         }
-
-        titleEl.textContent = currentLang === 'kz' ? (currentSchedule.titleKz || currentSchedule.titleRu) : (currentSchedule.titleRu || currentSchedule.titleKz);
-
-        const total = currentSchedule.items.length;
-        const doneCount = currentSchedule.items.filter(i => i.isDone).length;
-        statsEl.textContent = doneCount + ' из ' + total + ' ' + (I18N[currentLang].done_count || 'выполнено');
-
-        container.innerHTML = '';
-
-        if (total === 0) {
-          container.innerHTML = '<div class="empty-schedule-placeholder"><i class="fas fa-calendar-plus"></i><h4 style="font-size:1.15rem;font-weight:700;">' + I18N[currentLang].empty_title + '</h4><p style="font-size:0.9rem;">' + I18N[currentLang].empty_desc + '</p></div>';
-          return;
-        }
-
-        currentSchedule.items.forEach((item, idx) => {
-          const card = document.createElement('div');
-          card.className = 'visual-card-item' + (item.isDone ? ' is-done' : '') + (item.isCurrent ? ' is-current' : '');
-          card.draggable = true;
-          card.dataset.index = idx;
-
-          // Drag-and-drop слушатели
-          card.addEventListener('dragstart', (e) => {
-            draggedItemIndex = idx;
-            card.classList.add('is-dragging');
-            e.dataTransfer.effectAllowed = 'move';
-          });
-          card.addEventListener('dragend', () => {
-            card.classList.remove('is-dragging');
-            draggedItemIndex = null;
-          });
-          card.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            e.dataTransfer.dropEffect = 'move';
-          });
-          card.addEventListener('drop', (e) => {
-            e.preventDefault();
-            if (draggedItemIndex !== null && draggedItemIndex !== idx) {
-              VisualScheduleEngine.reorderItem(currentSchedule, draggedItemIndex, idx);
-              saveSchedules();
-              renderBoard();
-            }
-          });
-
-          // Ручка перетаскивания
-          const handle = document.createElement('div');
-          handle.className = 'card-handle no-print';
-          handle.innerHTML = '<i class="fas fa-grip-vertical"></i>';
-          card.appendChild(handle);
-
-          // Кнопка-галочка выполнения
-          const checkBtn = document.createElement('button');
-          checkBtn.className = 'card-check-btn';
-          checkBtn.innerHTML = '<i class="fas fa-check"></i>';
-          checkBtn.title = 'Отметить выполнение';
-          checkBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const isNowDone = VisualScheduleEngine.toggleItemDone(currentSchedule, item.id);
-            if (isNowDone) SoundFX.playChime();
-            saveSchedules();
-            renderBoard();
-          });
-          card.appendChild(checkBtn);
-
-          // Иконка карточки
-          const iconBox = document.createElement('div');
-          iconBox.className = 'card-icon-box';
-          iconBox.style.backgroundColor = item.color || '#6300CA';
-          iconBox.innerHTML = '<i class="fas ' + (item.icon || 'fa-star') + '"></i>';
-          card.appendChild(iconBox);
-
-          // Текстовая информация
-          const infoWrap = document.createElement('div');
-          infoWrap.className = 'card-info-wrap';
-
-          const titleRow = document.createElement('div');
-          titleRow.className = 'card-title-text';
-          if (item.isCurrent) {
-            titleRow.innerHTML = '<span class="current-pulse-dot"></span>' + (currentLang === 'kz' ? (item.titleKz || item.titleRu) : (item.titleRu || item.titleKz));
-          } else {
-            titleRow.textContent = currentLang === 'kz' ? (item.titleKz || item.titleRu) : (item.titleRu || item.titleKz);
+        s.items.forEach((item,idx)=>{
+          const title=nameOf(item);
+          const active=item===now;
+          const card=node('div','visual-card-item'+(item.isDone?' is-done':'')+(active?' is-current':''));
+          card.draggable=true;card.dataset.index=idx;card.dataset.itemId=item.id;card.setAttribute('role','listitem');
+          if(active)card.setAttribute('aria-current','step');
+          const handle=node('div','card-handle no-print');handle.appendChild(glyph('fa-grip-vertical'));
+          function move(to,action){
+            const steps=s.items.length;if(to<0||to>=steps||to===idx)return;
+            VisualScheduleEngine.reorderItem(s,idx,to);
+            if(saveSchedules())actionMessage(tr('Позиция: ','Орны: ')+(to+1)+' / '+steps);
+            renderBoard(item.id,action);
           }
-          infoWrap.appendChild(titleRow);
-
-          const metaRow = document.createElement('div');
-          metaRow.className = 'card-meta-row';
-          if (item.time) {
-            metaRow.innerHTML += '<span><i class="far fa-clock"></i> ' + item.time + '</span>';
-          }
-          if (item.duration) {
-            metaRow.innerHTML += '<span><i class="fas fa-stopwatch"></i> ' + item.duration + ' мин</span>';
-          }
-          infoWrap.appendChild(metaRow);
-          card.appendChild(infoWrap);
-
-          // Панель управления (Вверх, Вниз, Сделать текущим, Удалить)
-          const actions = document.createElement('div');
-          actions.className = 'card-actions-toolbar no-print';
-
-          // Кнопка "Сделать текущим"
-          const curBtn = document.createElement('button');
-          curBtn.className = 'card-mini-btn';
-          curBtn.title = I18N[currentLang].btn_set_current || 'Сделать текущим';
-          curBtn.innerHTML = '<i class="fas fa-play"></i>';
-          curBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            VisualScheduleEngine.setCurrentItem(currentSchedule, item.id);
-            saveSchedules();
-            renderBoard();
+          card.addEventListener('dragstart',e=>{draggedItemIndex=idx;card.classList.add('is-dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',item.id);});
+          card.addEventListener('dragend',()=>{card.classList.remove('is-dragging');draggedItemIndex=null;});
+          card.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move';});
+          card.addEventListener('drop',e=>{
+            e.preventDefault();const from=draggedItemIndex;draggedItemIndex=null;
+            if(from!==null&&from!==idx){VisualScheduleEngine.reorderItem(s,from,idx);saveSchedules();renderBoard();}
           });
-          actions.appendChild(curBtn);
-
-          // Кнопка Вверх
-          if (idx > 0) {
-            const upBtn = document.createElement('button');
-            upBtn.className = 'card-mini-btn';
-            upBtn.title = 'Поднять выше';
-            upBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
-            upBtn.addEventListener('click', (e) => {
-              e.stopPropagation();
-              VisualScheduleEngine.reorderItem(currentSchedule, idx, idx - 1);
-              saveSchedules();
-              renderBoard();
-            });
-            actions.appendChild(upBtn);
-          }
-
-          // Кнопка Вниз
-          if (idx < total - 1) {
-            const downBtn = document.createElement('button');
-            downBtn.className = 'card-mini-btn';
-            downBtn.title = 'Опустить ниже';
-            downBtn.innerHTML = '<i class="fas fa-arrow-down"></i>';
-            downBtn.addEventListener('click', (e) => {
-              e.stopPropagation();
-              VisualScheduleEngine.reorderItem(currentSchedule, idx, idx + 1);
-              saveSchedules();
-              renderBoard();
-            });
-            actions.appendChild(downBtn);
-          }
-
-          // Кнопка Удалить
-          const delBtn = document.createElement('button');
-          delBtn.className = 'card-mini-btn btn-remove';
-          delBtn.title = 'Удалить';
-          delBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
-          delBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            VisualScheduleEngine.removeItem(currentSchedule, item.id);
-            saveSchedules();
-            renderBoard();
+          const check=boardButton('done','card-check-btn',tr('Отметка выполнения: ','Орындалу белгісі: ')+title,'fa-check');
+          check.setAttribute('aria-pressed',String(!!item.isDone));
+          check.addEventListener('click',()=>{
+            if(VisualScheduleEngine.toggleItemDone(s,item.id))SoundFX.playChime();
+            nowThen(s);saveSchedules();renderBoard(item.id,'done');
           });
-          actions.appendChild(delBtn);
-
-          card.appendChild(actions);
-          container.appendChild(card);
+          const icon=node('div','card-icon-box');icon.style.backgroundColor=item.color||'#6300CA';
+          icon.appendChild(glyph(/^fa-[a-z0-9-]+$/i.test(item.icon||'')?item.icon:'fa-star'));
+          const info=node('div','card-info-wrap'),titleRow=node('div','card-title-text');
+          if(active)titleRow.appendChild(node('span','current-step-label',I18N[currentLang].label_now));
+          titleRow.appendChild(document.createTextNode(title));info.appendChild(titleRow);
+          const meta=node('div','card-meta-row');
+          if(item.time)meta.appendChild(node('span','',String(item.time)));
+          if(item.duration)meta.appendChild(node('span','',item.duration+' мин'));
+          info.appendChild(meta);
+          const actions=node('div','card-actions-toolbar no-print');
+          const current=boardButton('current','card-mini-btn',I18N[currentLang].btn_set_current+': '+title,'fa-play');
+          current.disabled=!!item.isDone;
+          current.addEventListener('click',()=>{VisualScheduleEngine.setCurrentItem(s,item.id);saveSchedules();renderBoard(item.id,'current');});
+          const up=boardButton('up','card-mini-btn',tr('Поднять выше: ','Жоғары жылжыту: ')+title,'fa-arrow-up');
+          const down=boardButton('down','card-mini-btn',tr('Опустить ниже: ','Төмен жылжыту: ')+title,'fa-arrow-down');
+          up.disabled=idx===0;down.disabled=idx===total-1;
+          up.addEventListener('click',()=>move(idx-1,'up'));down.addEventListener('click',()=>move(idx+1,'down'));
+          const del=boardButton('delete','card-mini-btn btn-remove',tr('Удалить: ','Жою: ')+title,'fa-trash-alt');
+          del.addEventListener('click',async()=>{
+            if(!await confirmAction(tr('Удалить шаг «'+title+'»?','«'+title+'» қадамын жою керек пе?'),tr('Удалить','Жою')) || currentSchedule!==s)return;
+            const neighbor=s.items[idx+1]||s.items[idx-1];
+            VisualScheduleEngine.removeItem(s,item.id);nowThen(s);saveSchedules();renderBoard(neighbor?.id,'done');
+            if(!neighbor)document.getElementById('selectSchedule').focus();
+          });
+          actions.append(current,up,down,del);card.append(handle,check,icon,info,actions);container.appendChild(card);
         });
+        if(focusId&&focusAction)focusCard(container,focusId,focusAction);
       }
 
-      // Отрисовка правой библиотеки карточек
-      function renderLibrary() {
-        const grid = document.getElementById('libraryCardsGrid');
-        grid.innerHTML = '';
-
-        const filtered = CARD_LIBRARY.filter(c => selectedCategory === 'all' || c.cat === selectedCategory);
-
-        filtered.forEach(c => {
-          const btn = document.createElement('div');
-          btn.className = 'lib-card-btn';
-          btn.addEventListener('click', () => {
-            if (!currentSchedule) return;
-            const item = {
-              titleRu: c.titleRu,
-              titleKz: c.titleKz,
-              icon: c.icon,
-              color: c.color,
-              duration: c.duration,
-              time: ''
-            };
-            VisualScheduleEngine.addItem(currentSchedule, item);
-            saveSchedules();
-            renderBoard();
+      function renderLibrary(){
+        const grid=document.getElementById('libraryCardsGrid');grid.replaceChildren();
+        CARD_LIBRARY.filter(c=>selectedCategory==='all'||c.cat===selectedCategory).forEach(c=>{
+          const button=node('button','lib-card-btn');button.type='button';button.dataset.libId=c.id;
+          const icon=node('span','lib-card-icon');icon.style.backgroundColor=c.color;icon.appendChild(glyph(c.icon));
+          button.append(icon,node('span','lib-card-title',nameOf(c)));
+          button.addEventListener('click',()=>{
+            if(!currentSchedule)return;
+            VisualScheduleEngine.addItem(currentSchedule,{titleRu:c.titleRu,titleKz:c.titleKz,icon:c.icon,color:c.color,duration:c.duration,time:''});
+            if(saveSchedules())actionMessage(tr('Добавлено: ','Қосылды: ')+nameOf(c));renderBoard();
           });
-
-          const icon = document.createElement('div');
-          icon.className = 'lib-card-icon';
-          icon.style.backgroundColor = c.color;
-          icon.innerHTML = '<i class="fas ' + c.icon + '"></i>';
-          btn.appendChild(icon);
-
-          const title = document.createElement('div');
-          title.className = 'lib-card-title';
-          title.textContent = currentLang === 'kz' ? c.titleKz : c.titleRu;
-          btn.appendChild(title);
-
-          grid.appendChild(btn);
+          grid.appendChild(button);
         });
       }
 
@@ -1543,13 +1480,17 @@
       function initEvents() {
         // Переключатель языка
         document.querySelectorAll('.lang-btn').forEach(btn => {
-          btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+          btn.addEventListener('click', () => {
+            const lang=btn.getAttribute('data-lang');
+            if(typeof window.UL_I18N?.set==='function')window.UL_I18N.set(lang==='kz'?'kk':lang);
+            else applyLanguage(lang);
+          });
         });
 
         // Смена расписания
         document.getElementById('selectSchedule').addEventListener('change', (e) => {
           currentSchedule = schedules.find(s => s.id === e.target.value) || schedules[0];
-          renderBoard();
+          rememberActive();actionMessage('');renderBoard();
         });
 
         // Создание нового расписания
@@ -1565,12 +1506,20 @@
           }
         });
 
-        // Сбросить выполненные галочки
-        document.getElementById('btnResetDone').addEventListener('click', () => {
-          if (!currentSchedule) return;
-          currentSchedule.items.forEach(i => i.isDone = false);
-          saveSchedules();
-          renderBoard();
+        document.getElementById('btnNewDay').addEventListener('click', async()=>{
+          const source=currentSchedule;
+          if(!source?.items.length||!await confirmAction(tr('Создать копию на новый день? В ней отметки будут чистыми, прежний день сохранится.','Жаңа күнге көшірме жасау керек пе? Белгілер тазаланады, ал бұрынғы күн сақталады.'),tr('Начать новый день','Жаңа күнді бастау'))||currentSchedule!==source)return;
+          const copy=dayCopy(source);schedules.push(copy);currentSchedule=copy;
+          if(saveSchedules())actionMessage(tr('Новый день создан. Прежний день сохранён.','Жаңа күн жасалды. Бұрынғы күн сақталды.'));
+          else{schedules.pop();currentSchedule=source;}
+          updateScheduleSelect();renderBoard();
+        });
+        document.getElementById('btnResetDone').addEventListener('click',async()=>{
+          const s=currentSchedule;
+          if(!s||!await confirmAction(tr('Сбросить отметки этого дня? Карточки останутся.','Осы күннің белгілерін тазарту керек пе? Карточкалар сақталады.'),tr('Сбросить отметки','Белгілерді тазарту'))||currentSchedule!==s)return;
+          s.items.forEach((i,index)=>{i.isDone=false;i.isCurrent=index===0;});
+          saveSchedules();renderBoard();
+          if(document.activeElement===document.body)document.getElementById('btnNewDay').focus();
         });
 
         // Экспорт / Сохранение JSON
@@ -1662,11 +1611,10 @@
       }
 
       // Старт
-      loadSchedules();
-      initEvents();
-      updateScheduleSelect();
-      renderBoard();
-      renderLibrary();
+      document.addEventListener('DOMContentLoaded',()=>{
+        loadSchedules();initEvents();
+        applyLanguage(window.UL_I18N?.lang==='kk'?'kz':'ru');
+      },{once:true});
 
     })();
   </script>
