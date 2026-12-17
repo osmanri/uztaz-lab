@@ -22,8 +22,8 @@ def check(page,lang,offline):
     catres=catalog.goto(origin+'/for-teachers/app/?lang='+lang)
     if offline:assert catres.from_service_worker
     catalog.locator('#catalogSearchInput').fill('читай и понимай')
-    with catalog.expect_popup() as opened:catalog.locator('a[href="/app/reading-comprehension.html"]').first.click()
-    app=opened.value;app.set_default_timeout(3500);p=app.locator;errors=[];app.on('pageerror', lambda exc:errors.append(str(exc)))
+    catalog.locator('a[href="/app/reading-comprehension.html"]').first.click()
+    app=catalog;app.set_default_timeout(3500);p=app.locator;errors=[];app.on('pageerror', lambda exc:errors.append(str(exc)))
     def action(el):
         if touch:
             el.scroll_into_view_if_needed()
@@ -107,7 +107,7 @@ def check(page,lang,offline):
         expect(q(1).locator('input').first).to_be_checked()
         assert not errors,errors
         return 'catalog; exact paragraph, last control, saved answers/reload, hints before/after, completion and story-specific reset'
-    finally:app.close();catalog.close()
+    finally:catalog.close()
 
 def startup_guard():
     """Hold the actual same-origin i18n.js response, then release it; no mocked translator."""

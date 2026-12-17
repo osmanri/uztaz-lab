@@ -142,7 +142,7 @@ window.ulExcelCsv = function (text) {
       home = homes[0]; // Spinner uses a separate navigation row below its form.
     }
     var styles = document.createElement('link');
-    styles.rel = 'stylesheet'; styles.href = '/assets/css/tool-brand.css?v=1';
+    styles.rel = 'stylesheet'; styles.href = '/assets/css/tool-brand.css?v=2';
     document.head.appendChild(styles);
     var kk = document.documentElement.lang === 'kk' || (window.UL_I18N && window.UL_I18N.lang === 'kk');
     var strip = document.createElement('div'), inner = document.createElement('div');
@@ -158,7 +158,19 @@ window.ulExcelCsv = function (text) {
     tagline.className = 'ul-tool-brand-tagline'; tagline.setAttribute('aria-hidden', 'true');
     tagline.textContent = kk ? 'Мұғалімдерге арналған платформа' : 'Платформа для учителей';
     home.append(logo, tagline);
-    inner.appendChild(home); strip.appendChild(inner);
+    inner.appendChild(home);
+    var back=document.createElement('a');
+    back.className='ul-catalog-return'; back.setAttribute('data-noi18n','');
+    back.href='/for-teachers/app/?lang='+(kk?'kk':'ru');
+    back.textContent=kk?'← Каталогқа':'← В каталог';
+    inner.appendChild(back); strip.appendChild(inner);
+    // If a teacher activates the new link during loading, wait for its short-lived history handshake.
+    var wiring=import('/assets/js/catalog-return.js?v=1').catch(()=>{});
+    back.addEventListener('click',function(e){
+      if(window.ULCatalogReturn?.follow || e.button!==0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
+      e.preventDefault();
+      wiring.then(()=>window.ULCatalogReturn?.follow ? window.ULCatalogReturn.follow() : location.replace(back.href));
+    });
     document.body.prepend(strip);
     if (footer) footer.classList.add('ul-tool-footer');
 

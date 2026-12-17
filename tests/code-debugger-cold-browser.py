@@ -29,8 +29,8 @@ with sync_playwright() as pw:
         # Use the actual link from the catalog.
         p.locator('#catalogSearchInput').fill('Code Debugger')
         item=p.locator('a[href="/app/code-debugger.html"]').first
-        with c.expect_page() as pop: item.click()
-        p=pop.value;p.wait_for_load_state()
+        item.click()
+        p.wait_for_load_state()
        else:
         home=p.goto(origin+'/');assert home.from_service_worker
         resp=p.goto(origin+URL+'?lang='+lang);assert resp.from_service_worker and not p.evaluate('navigator.onLine')

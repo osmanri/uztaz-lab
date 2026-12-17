@@ -15,8 +15,8 @@ def quiz(initial,lang,offline):
     def record(r):
         if r.request.resource_type=='document' and urlsplit(r.url).path=='/app/quiz-battle.html':docs.append(r.from_service_worker)
     cat.context.on('response',record)
-    with cat.expect_popup() as x:cat.locator('[data-id="quiz-battle"] a[href="/app/quiz-battle.html"]').press('Enter')
-    p=x.value;p.on('pageerror',lambda exc:errors.append(str(exc)));p.wait_for_load_state()
+    cat.locator('[data-id="quiz-battle"] a[href="/app/quiz-battle.html"]').press('Enter')
+    p=cat;p.on('pageerror',lambda exc:errors.append(str(exc)));p.wait_for_load_state()
     q=p.locator;mobile=p.evaluate('navigator.maxTouchPoints>0')
     def hit(selector):
         loc=q(selector).first

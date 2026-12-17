@@ -38,6 +38,7 @@
     b.innerHTML = BM + '<span class="ui-lbl"></span>';
     b.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
+      favs=read('ul_fav');
       var it = info(c), id = it.id;
       favs = isFav(id) ? favs.filter(function (f) { return f.id !== id; }) : favs.concat([it]);
       write('ul_fav', favs);
@@ -61,6 +62,14 @@
     onlyFav = !onlyFav; sync();document.dispatchEvent(new Event('catalog-favorites'));
   });
   document.addEventListener('catalog-reset',()=>{onlyFav=false;sync();});
+  function refresh(){
+    const fresh=read('ul_fav');
+    if(JSON.stringify(fresh)===JSON.stringify(favs))return;
+    favs=fresh;sync();document.dispatchEvent(new Event('catalog-favorites'));
+  }
+  document.addEventListener('catalog-fav-restore',e=>{onlyFav=e.detail===true;sync();});
+  document.addEventListener('catalog-fav-refresh',refresh);
+  window.addEventListener('storage',e=>{if(e.key==='ul_fav'||e.key===null)refresh();});
   var reset = document.getElementById('catalogResetBtn');
   if (reset && reset.parentNode) reset.parentNode.insertBefore(filterBtn, reset);
   sync();

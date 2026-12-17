@@ -48,13 +48,13 @@ def verify(p,lang,offline):
     back=p.go_back(wait_until='domcontentloaded')
     if back is not None and offline:assert back.from_service_worker
     expect(inp).to_have_value(' 3 минут ');inp.fill('сөзжұмбақ');card=q('.catalog-card:not(.is-hidden)[data-id=crossword-generator] .catalog-card-actions a')
-    with p.context.expect_page() as out:hit(card)
-    tool=out.value
+    hit(card)
+    tool=p
     try:
         tool.wait_for_url(re.compile(r'/app/crossword-generator\.html'));tool.wait_for_load_state('domcontentloaded')
         assert tool.locator('button:visible').count()>0
         if offline:assert not tool.evaluate('navigator.onLine')
-    finally:tool.close()
+    finally:tool.go_back(wait_until='domcontentloaded')
     if not offline:h['wait_for_cache'](p,['/','/for-teachers/app/','/lesson/','/app/crossword-generator.html'])
     return str(len(cases))+' actual top-3 queries; distinct actions/apps; filter-only reset retains exact input; real board/crossword'
 if __name__=='__main__':raise SystemExit(h['run_checks']([('U02','/',verify)]))

@@ -19,8 +19,8 @@ def check(page,lang,offline):
     cat.locator('#catalogSearchInput').fill('Sentence Builder')
     launch=cat.locator('.catalog-card[data-id=sentence-builder] a[href="/app/sentence-builder.html"]')
     expect(launch).to_be_visible()
-    with cat.expect_popup() as op:launch.press('Enter')
-    app=op.value;app.set_default_timeout(4000);p=app.locator
+    launch.press('Enter')
+    app=cat;app.set_default_timeout(4000);p=app.locator
     errors=[];app.on('pageerror',lambda e:errors.append(str(e)));app.on('dialog',lambda d:d.accept())
     def run(btn):
         if touch:
@@ -94,5 +94,5 @@ def check(page,lang,offline):
         assert app.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
         assert not errors,errors
         return 'catalog → native builder; duplicate identities, reversible move/remove/reset, word-only and punctuation-only errors, correct finish'
-    finally:app.close();cat.close()
+    finally:cat.close()
 if __name__=='__main__':sys.exit(checks([('T06','/app/sentence-builder.html',check)]))

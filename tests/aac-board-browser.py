@@ -21,8 +21,8 @@ def verify(initial,lang,offline):
     def record(r):
         if r.request.resource_type=='document' and urlsplit(r.url).path=='/app/aac-board.html':navs.append(r.from_service_worker)
     cat.context.on('response',record)
-    with cat.expect_popup() as x:cat.locator('[data-id="aac-board"] a[href="/app/aac-board.html"]').press('Enter')
-    page=x.value;page.wait_for_load_state()
+    cat.locator('[data-id="aac-board"] a[href="/app/aac-board.html"]').press('Enter')
+    page=cat;page.wait_for_load_state()
     errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     p=page.locator
     def activate(selector):
@@ -108,6 +108,6 @@ def verify(initial,lang,offline):
         assert not errors,errors
         return 'catalog, stable 24 icons, order/repeats/removal, text/locale/board, clear/cancel, voice unavailable + simulated Stop/error'
     finally:
-        cat.context.remove_listener('response',record);page.close();cat.close()
+        cat.context.remove_listener('response',record);cat.close()
 
 if __name__=='__main__':raise SystemExit(common.run_checks([('T40','/app/aac-board.html',verify)]))

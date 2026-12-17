@@ -19,8 +19,8 @@ def grammar(initial,lang,offline):
     def record(r):
         if r.request.resource_type=='document' and urlsplit(r.url).path=='/app/grammar-trainer.html':nav.append(r.from_service_worker)
     cat.context.on('response',record)
-    with cat.expect_popup() as x:cat.locator('[data-id="grammar-trainer"] a[href="/app/grammar-trainer.html"]').press('Enter')
-    page=x.value;page.on('pageerror',lambda e:errors.append(str(e)));page.wait_for_load_state()
+    cat.locator('[data-id="grammar-trainer"] a[href="/app/grammar-trainer.html"]').press('Enter')
+    page=cat;page.on('pageerror',lambda e:errors.append(str(e)));page.wait_for_load_state()
     p=page.locator
     def hit(loc):
         if isinstance(loc,str):loc=p(loc)
@@ -94,6 +94,6 @@ def grammar(initial,lang,offline):
         assert not errors,errors
         return 'catalog, keyboard/tap, right/wrong, same-rule new example, empty/legacy not scored, normalization, real per-round/level stats'
     finally:
-        cat.context.remove_listener('response',record);page.close();cat.close()
+        cat.context.remove_listener('response',record);cat.close()
 
 if __name__=='__main__': raise SystemExit(common.run_checks([('T44','/app/grammar-trainer.html',grammar)]))

@@ -110,13 +110,10 @@ def explore(page,lang,offline):
             cat.goto(origin+'/for-teachers/app/?lang='+lang)
             cat.locator('#catalogSearchInput').fill('цитология')
             link=cat.locator('a[href="/app/cell-structure.html"]').first
-            with cat.expect_popup() as popup:link.click()
-            app=popup.value
-            try:
-                expect(app.locator('#organelleList')).to_have_value('centrosome')
-                expect(app.locator('#btnSelectAnimal')).to_have_attribute('aria-pressed','true')
-                expect(app.locator('html')).to_have_attribute('lang',lang)
-            finally:app.close()
+            link.click()
+            expect(cat.locator('#organelleList')).to_have_value('centrosome')
+            expect(cat.locator('#btnSelectAnimal')).to_have_attribute('aria-pressed','true')
+            expect(cat.locator('html')).to_have_attribute('lang',lang)
         finally:cat.close()
     return 'all model parts match list, SVG/list/keyboard/touch, type clears stale common/exclusive selection, library inspect and saved model'
 if __name__=='__main__':

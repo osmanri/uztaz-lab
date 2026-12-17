@@ -17,9 +17,8 @@ def periodic(initial,lang,offline):
     def record(response):
         if response.request.resource_type=='document' and urlsplit(response.url).path=='/app/periodic-table.html':navs.append(response.from_service_worker)
     initial.context.on('response',record)
-    with cat.expect_popup() as popup:
-        link.press('Enter')
-    page=popup.value
+    link.press('Enter')
+    page=cat
     errors=[]
     page.on('pageerror',lambda exc:errors.append(str(exc)))
     try:
@@ -92,6 +91,6 @@ def periodic(initial,lang,offline):
         return 'catalog→app, H/O/Fe, exact symbols and names, 118 list options, focus/Esc, arrows, filters, locale'
     finally:
         initial.context.remove_listener('response',record)
-        page.close();cat.close()
+        cat.close()
 
 if __name__=='__main__':raise SystemExit(common.run_checks([('T36','/app/periodic-table.html',periodic)]))

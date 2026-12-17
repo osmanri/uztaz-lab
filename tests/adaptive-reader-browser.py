@@ -79,12 +79,9 @@ def check(page,lang,offline):
         cat=page.context.new_page()
         try:
             cat.goto(origin+'/for-teachers/app/?lang='+lang);cat.locator('#catalogSearchInput').fill('адаптивный читатель')
-            with cat.expect_popup() as pop:cat.locator('a[href="/app/adaptive-reader.html"]').first.click()
-            tab=pop.value
-            try:
-                expect(tab.locator('#readerBodyText')).to_be_editable();expect(tab.locator('#fontSizeVal')).to_have_text('24px')
-                assert tab.locator('#readerBodyText').inner_text()!=TEXT
-            finally:tab.close()
+            cat.locator('a[href="/app/adaptive-reader.html"]').first.click()
+            expect(cat.locator('#readerBodyText')).to_be_editable();expect(cat.locator('#fontSizeVal')).to_have_text('24px')
+            assert cat.locator('#readerBodyText').inner_text()!=TEXT
         finally:cat.close()
     return 'real multiline KK paste, wraps, line anchor, selection retained, width/spacing/font/focus, reset, Zen Escape, same-tab draft'
 if __name__=='__main__':sys.exit(checks([('T42','/app/adaptive-reader.html',check)]))
