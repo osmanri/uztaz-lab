@@ -218,3 +218,18 @@ html:lang(kk) body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContin
 .td-recent :is(summary,button,a){cursor:pointer;color:#1747a5;line-height:1.45;padding:11px 4px;min-height:44px;overflow-wrap:anywhere}
 .td-recent button{background:none;border:0;font:inherit;color:#505968}
 .td-recent a{display:block;border-top:1px solid #e1e6ef}
+
+/* Owner's choice: bring back the original illustrated, coloured action cards.
+   Slightly deepen each highlight for legible white labels; keep the calm
+   page, keyboard focus and non-moving layout from the later accessibility pass. */
+html body.ul-today .td-actions .td-prep{--shine:#2865cf;--base:#1c52cd}
+html body.ul-today .td-actions .td-run{--shine:#087f6c;--base:#067062}
+html body.ul-today .td-actions .td-check{--shine:#8648d8;--base:#6836c7}
+html body.ul-today .td-actions .td-act{
+  --td-arrow:#ffffff36;background:linear-gradient(135deg,var(--shine),var(--base) 56%);
+  border:0;color:#fff;box-shadow:0 12px 25px -15px var(--base);
+}
+html body.ul-today .td-actions .td-act::before{content:""}
+html body.ul-today .td-actions .td-act b{color:#fff}
+html body.ul-today .td-actions .td-act>span{color:#f7fbff}
+html body.ul-today .td-actions .td-act:hover{color:#fff;transform:none}
