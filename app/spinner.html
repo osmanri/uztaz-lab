@@ -86,6 +86,12 @@
     #namesInput{box-sizing:border-box;width:min(100%,650px);margin:auto}
     .control-buttons button,.lang-switcher button,#closeWinner{min-height:44px;min-width:44px;border-radius:9px}
     #spinBtnWrap,#closeWinner{background:#136344;color:white;padding:9px 18px;border:0}
+    #roundControls {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;margin:8px auto 0;max-width:650px}
+    #roundControls label {display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:8px;cursor:pointer}
+    #noRepeat {width:18px;height:18px;accent-color:#136344;flex:none}
+    #roundStatus {flex-basis:100%;margin:0;color:#214b43;overflow-wrap:anywhere}
+    #cancelSpinBtn:focus-visible,#newRoundBtn:focus-visible,#noRepeat:focus-visible {outline:2px solid #163d78;outline-offset:2px}
+    #cancelSpinBtn[hidden],#newRoundBtn[hidden],#roundStatus[hidden] {display:none!important}
     #winnerModalLabel {
       font-weight: bold;
     }
@@ -122,6 +128,12 @@
       <button class="btn btn-success" id="spinBtnWrap" onclick="spinWheel()"><i class="fas fa-sync-alt"></i> <span id="spinBtn">Вращать</span></button>
       <button class="btn btn-warning" onclick="resetWheel()"><i class="fas fa-undo"></i> <span id="resetBtn">Сброс</span></button>
       <button class="btn btn-dark" onclick="toggleFullscreen()"><i class="fas fa-expand"></i> <span id="fsBtn">На весь экран</span></button>
+      <div id="roundControls" data-noi18n>
+      <button type="button" class="btn btn-outline-secondary" id="cancelSpinBtn" onclick="cancelSpin()" data-noi18n hidden>Отменить вращение</button>
+        <label><input type="checkbox" id="noRepeat"><span id="noRepeatLabel">Без повторов</span></label>
+        <button type="button" class="btn btn-outline-success" id="newRoundBtn" hidden disabled>Новый круг</button>
+        <p id="roundStatus" role="status" hidden></p>
+      </div>
     </div>
   </main>
 
@@ -149,6 +161,17 @@
     let names = [];
     let currentAngle = 0;
     let isSpinning = false;
+    let spinFrame = 0;
+    let spinTimer = 0;
+    let preSpin = null;
+    const roundWinners = new Set();
+    const noRepeat = document.getElementById('noRepeat');
+    const cancelSpinBtn = document.getElementById('cancelSpinBtn');
+    const newRoundBtn = document.getElementById('newRoundBtn');
+    const roundStatus = document.getElementById('roundStatus');
+    const namesInput = document.getElementById('namesInput');
+    const spinButton = document.getElementById('spinBtnWrap');
+    const winnerModal = document.getElementById('winnerModal');
     const canvas = document.getElementById('wheelCanvas');
     const ctx = canvas.getContext('2d');
     const spinSound = document.getElementById('spinSound');
@@ -181,6 +204,11 @@
       }
     };
 
+    const roundText = {
+      ru: {mode:'Без повторов', cancel:'Отменить вращение', reset:'Новый круг', need:'Введите минимум два разных имени.', count:(left,total)=>`Осталось: ${left} из ${total}`, done:'Круг завершён. Начните новый круг.', duplicates:'Одинаковые имена считаются одним участником.'},
+      kz: {mode:'Қайталамай таңдау', cancel:'Айналдырудан бас тарту', reset:'Жаңа айналым', need:'Кемінде екі түрлі есім енгізіңіз.', count:(left,total)=>`Қалды: ${left} / ${total}`, done:'Айналым аяқталды. Жаңа айналымды бастаңыз.', duplicates:'Бірдей есімдер бір қатысушы болып саналады.'},
+      en: {mode:'No repeats', cancel:'Cancel spin', reset:'New round', need:'Enter at least two different names.', count:(left,total)=>`${left} of ${total} left`, done:'Round complete. Start a new round.', duplicates:'Identical names count as one participant.'}
+    };
     let currentLang = 'ru';
 
     function setLanguage(lang) {
@@ -195,6 +223,10 @@
       document.getElementById('resetBtn').innerText = translations[lang].reset;
       document.getElementById('fsBtn').innerText = translations[lang].fullscreen;
       document.getElementById('winnerModalLabel').innerText = "🎯 " + translations[lang].winner;
+      document.getElementById('noRepeatLabel').textContent = roundText[lang].mode;
+      cancelSpinBtn.textContent = roundText[lang].cancel;
+      newRoundBtn.textContent = roundText[lang].reset;
+      syncRoundControls();
     }
 
     function parseInput() {
@@ -205,6 +237,35 @@
         .filter(Boolean);
     }
 
+    function uniqueRoster(roster = parseInput()) {
+      return [...new Set(roster)];
+    }
+    function remainingRoster(roster = uniqueRoster()) {
+      return roster.filter(name => !roundWinners.has(name));
+    }
+    function syncRoundControls() {
+      const roster = parseInput();
+      const unique = uniqueRoster(roster);
+      const remaining = remainingRoster(unique).length;
+      const isRound = noRepeat.checked;
+      spinButton.disabled = isSpinning || (isRound && unique.length >= 2 && remaining === 0);
+      noRepeat.disabled = isSpinning;
+      namesInput.readOnly = isSpinning;
+      document.getElementById('resetBtn').parentElement.disabled = isSpinning;
+      cancelSpinBtn.hidden = !isSpinning;
+      newRoundBtn.hidden = roundStatus.hidden = !isRound;
+      newRoundBtn.disabled = isSpinning || roundWinners.size === 0;
+      const text = roundText[currentLang];
+      const summary = unique.length < 2 ? text.need : remaining ? text.count(remaining, unique.length) : text.done;
+      const message = isRound ? summary + (unique.length < roster.length ? ' ' + text.duplicates : '') : '';
+      if (roundStatus.textContent !== message) roundStatus.textContent = message;
+    }
+    function refreshWheel() {
+      names = noRepeat.checked ? remainingRoster() : parseInput();
+      currentAngle = 0;
+      drawWheel(names.length ? names : ['']);
+      syncRoundControls();
+    }
     function drawWheel(data) {
       const size = canvas.width;
       ctx.clearRect(0, 0, size, size);
@@ -239,71 +300,73 @@
       ctx.fill();
     }
 
+    function stopSpin() {
+      cancelAnimationFrame(spinFrame);
+      clearTimeout(spinTimer); spinTimer = 0;
+      spinFrame = 0; preSpin = null; isSpinning = false;
+      spinSound.pause(); spinSound.currentTime = 0;
+      syncRoundControls();
+    }
+    function cancelSpin() {
+      if (!isSpinning) return;
+      currentAngle = preSpin.angle; names = preSpin.names;
+      stopSpin();
+      drawWheel(names.length ? names : ['']);
+      spinButton.focus();
+    }
     function spinWheel() {
-      if (isSpinning) return;
-      names = parseInput();
-      if (names.length < 2) {
-        alert({ru:'Введите минимум два значения.',kz:'Кемінде екі мән енгізіңіз.',en:'Enter at least two entries.'}[currentLang]);
-        document.getElementById('namesInput').focus();
-        return;
+      if (isSpinning || winnerModal.open) return;
+      const singleRound = noRepeat.checked;
+      const roster = singleRound ? uniqueRoster() : parseInput();
+      if (roster.length < 2) {
+        alert(singleRound ? roundText[currentLang].need : {ru:'Введите минимум два значения.',kz:'Кемінде екі мән енгізіңіз.',en:'Enter at least two entries.'}[currentLang]);
+        namesInput.focus(); return;
       }
-      document.getElementById('resetBtn').parentElement.disabled = true;
-      isSpinning = true;
-      document.getElementById('namesInput').readOnly = true;
-      document.getElementById('spinBtnWrap').disabled = true;
-
-      spinSound.currentTime = 0;
-      spinSound.play().catch(() => {});
-
-      let targetAngle = Math.random() * 2 * Math.PI;
-      let spins = 10;
-      let totalRotation = spins * 2 * Math.PI + targetAngle;
+      const eligible = singleRound ? remainingRoster(roster) : roster;
+      if (!eligible.length) return;
+      preSpin = {angle:currentAngle, names};
+      names = eligible; isSpinning = true; syncRoundControls();
+      const turn = 2 * Math.PI;
+      const totalRotation = 10 * turn + Math.random() * turn;
       const startAngle = currentAngle;
-      const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 3000;
-      let start = null;
-
-      function animate(timestamp) {
-        if (!start) start = timestamp;
-        let progress = (timestamp - start) / duration;
-        if (progress > 1) progress = 1;
-        let easeOut = 1 - Math.pow(1 - progress, 3);
-        currentAngle = startAngle + easeOut * totalRotation;
+      function finish() {
+        if (!isSpinning) return;
+        currentAngle = startAngle + totalRotation;
         drawWheel(names);
-        if (progress < 1) {
-          requestAnimationFrame(animate);
-        } else {
-          document.getElementById('resetBtn').parentElement.disabled = false;
-          isSpinning = false;
-          document.getElementById('namesInput').readOnly = false;
-          document.getElementById('spinBtnWrap').disabled = false;
-          spinSound.pause();
-          spinSound.currentTime = 0;
-
-          // Adjust winner to be at 12 o'clock
-          const correctedAngle = (2 * Math.PI - ((currentAngle + Math.PI / 2) % (2 * Math.PI))) % (2 * Math.PI);
-          const winnerIndex = Math.floor((correctedAngle / (2 * Math.PI)) * names.length) % names.length;
-          showWinner(names[winnerIndex]);
-        }
+        const correctedAngle = (turn - ((currentAngle + Math.PI / 2) % turn)) % turn;
+        const winnerIndex = Math.floor(correctedAngle / turn * names.length) % names.length;
+        const winner = names[winnerIndex];
+        if (singleRound) roundWinners.add(winner);
+        stopSpin(); showWinner(winner);
       }
-
-      requestAnimationFrame(animate);
+      // A static reduced-motion guard lets an accidental second tap land before the modal.
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        spinTimer = setTimeout(finish, 350); return;
+      }
+      spinSound.currentTime = 0; spinSound.play().catch(() => {});
+      let start = null;
+      function animate(timestamp) {
+        if (!isSpinning) return;
+        if (start === null) start = timestamp;
+        const progress = Math.min((timestamp - start) / 3000, 1);
+        if (progress === 1) { finish(); return; }
+        currentAngle = startAngle + (1 - Math.pow(1 - progress, 3)) * totalRotation;
+        drawWheel(names);
+        spinFrame = requestAnimationFrame(animate);
+      }
+      spinFrame = requestAnimationFrame(animate);
     }
-
     function showWinner(name) {
-      winnerSound.currentTime = 0;
-      winnerSound.play().catch(() => {});
-      document.getElementById("winnerName").textContent = name;
-      document.getElementById('winnerModal').showModal();
+      winnerSound.currentTime = 0; winnerSound.play().catch(() => {});
+      document.getElementById('winnerName').textContent = name;
+      winnerModal.showModal();
     }
-
     function resetWheel() {
       if (isSpinning) return;
       if (parseInput().length && !confirm({ru:'Очистить список?',kz:'Тізімді тазалау керек пе?',en:'Clear the list?'}[currentLang])) return;
-      document.getElementById('namesInput').value = "";
-      names = [];
-      currentAngle = 0;
-      document.getElementById("winnerName").textContent = "";
-      drawWheel([""]);
+      namesInput.value = ''; roundWinners.clear();
+      document.getElementById('winnerName').textContent = '';
+      refreshWheel();
     }
 
     function toggleFullscreen() {
@@ -315,13 +378,21 @@
     }
 
     canvas.addEventListener("click", spinWheel);
-    document.getElementById('namesInput').addEventListener("input", () => {
-      names = parseInput();
-      currentAngle = 0;
-      drawWheel(names.length ? names : [""]);
+    namesInput.addEventListener('input', refreshWheel);
+    noRepeat.addEventListener('change', refreshWheel);
+    newRoundBtn.addEventListener('click', () => {
+      roundWinners.clear();
+      document.getElementById('winnerName').textContent = '';
+      refreshWheel();
+      spinButton.focus();
     });
-
-    drawWheel([""]);
+    winnerModal.addEventListener('close', () => (spinButton.disabled ? newRoundBtn : spinButton).focus());
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !isSpinning || event.defaultPrevented) return;
+      event.preventDefault();
+      cancelSpin();
+    });
+    refreshWheel();
     document.addEventListener('DOMContentLoaded',()=>{
       setLanguage(window.UL_I18N?.lang === 'kk' ? 'kz' : 'ru');
       if (!document.fullscreenEnabled) document.getElementById('fsBtn').parentElement.hidden = true;
