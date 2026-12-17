@@ -1287,6 +1287,39 @@
         transform: translateY(0);
       }
     }
+    .app-header .btn-catalog-back { white-space:nowrap; flex-shrink:0; }
+    .app-header .mode-switch-bar { background:#eaf0f8; border-color:#94a3b8; border-radius:14px; }
+    .app-header .mode-btn { color:#293a50; }
+    .app-header .mode-btn.active { color:#172554; background:#fff; }
+    .app-header .mode-btn:focus-visible { outline:2px solid #1d4ed8; outline-offset:-2px; }
+    button.code-line-row { width:100%; min-height:32px; padding:3px 0; border:0; border-left:3px solid transparent; background:transparent; color:inherit; text-align:left; font:inherit; }
+    @media (pointer:coarse) { button.code-line-row { min-height:44px; } }
+    button.code-line-row:focus-visible, #codeEditorTextarea:focus-visible { outline:2px solid #2563eb; outline-offset:-2px; }
+    .code-line-num { flex-shrink:0; }
+    .line-numbers-col, .code-textarea { font-size:.95rem; line-height:1.6; }
+    .code-textarea { min-width:0; }
+    .line-numbers-col span { display:block; }
+    .line-numbers-col .error-line { background:#ffe4d8; color:#821e09; border-left:3px solid #c2410c; font-weight:700; }
+    #diagnosticBox { flex-wrap:wrap; }
+    #diagnosticText { flex:1 1 14em; color:#78350f; }
+    #diagnosticBox { background:#fff4e5; }
+    #paneConsole .console-stderr, .test-badge.fail { color:#991b1b; }
+    .test-badge.fail { background:#fee2e2; }
+    .test-badge.pass { color:#166534; background:#dcfce7; }
+    .find-feedback-box.success .feedback-header-row { color:#14532d; }
+    .find-feedback-box.partial .feedback-header-row { color:#78350f; }
+    .find-feedback-box.wrong .feedback-header-row { color:#991b1b; }
+    .explanation-card { background:#f8fafc; color:#172338; }
+    #diagnosticGo[hidden], #retryPython[hidden] { display:none!important; }
+    #retryPython { padding:6px 10px; border-radius:8px; border:0; background:white; color:#17223b; font:inherit; cursor:pointer; }
+    #engineStatusBadge { flex-wrap:wrap; }
+    #gradeResult:not(:empty) { padding:8px; color:#12243a; font-weight:700; }
+    @media(max-width:768px) {
+      .editor-toolbar>div,.term-tabs-bar,.term-tabs-group,.mode-switch-bar { flex-wrap:wrap; }
+      .classifier-grid { grid-template-columns:minmax(0,1fr); }
+      .btn-primary-action { white-space:normal; }
+      .code-line-text { min-width:0; }
+    }
   </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
@@ -1340,13 +1373,13 @@
         </div>
 
         <!-- СТАТУС ДВИЖКА PYTHON -->
-        <div class="engine-status" id="engineStatusBadge" title="Статус среды выполнения Pyodide (WebAssembly)">
+        <div class="engine-status" id="engineStatusBadge" data-state="loading" data-noi18n title="Статус среды выполнения Pyodide (WebAssembly)">
           <span class="status-dot" id="statusDot"></span>
-          <span id="engineStatusText" data-i18n="engine_loading">Загрузка Python...</span>
+          <span id="engineStatusText" role="status">Загрузка Python...</span>
         </div>
 
         <!-- ЯЗЫКИ -->
-        <div class="lang-switcher">
+        <div class="lang-switcher" data-site-languages>
           <button class="lang-btn active" data-lang="ru">RU</button>
           <button class="lang-btn" data-lang="kz">KZ</button>
           <button class="lang-btn" data-lang="en">EN</button>
@@ -1354,10 +1387,10 @@
 
         <!-- СБРОС И ПОЛНЫЙ ЭКРАН -->
         <button class="icon-action-btn" id="resetProgressBtn" title="Сбросить прогресс">
-          <i class="fa fa-rotate-right"></i>
+          <span aria-hidden="true">↻</span>
         </button>
         <button class="icon-action-btn" id="fullscreenBtn" title="Полноэкранный режим">
-          <i class="fa fa-expand"></i>
+          <span aria-hidden="true">⛶</span>
         </button>
       </div>
     </div>
@@ -1434,7 +1467,7 @@
             <span><i class="fa fa-code"></i> Python Code (Click a line)</span>
             <span id="inspectorStatusTip">Кликните на строку с ошибкой</span>
           </div>
-          <div class="inspector-lines-wrap" id="codeLinesWrap"></div>
+          <div class="inspector-lines-wrap" id="codeLinesWrap" data-noi18n></div>
         </div>
 
         <!-- ВЫБОР КАТЕГОРИИ ОШИБКИ -->
@@ -1489,7 +1522,7 @@
         </div>
 
         <!-- ФИДБЕК И РАЗБОР -->
-        <div class="find-feedback-box" id="findFeedbackBox">
+        <div class="find-feedback-box" id="findFeedbackBox" role="status">
           <div class="feedback-header-row" id="feedbackHeaderRow"></div>
           <div class="explanation-card" id="explanationCard"></div>
           <div style="margin-top:0.4rem; display:flex; justify-content:flex-end;">
@@ -1516,17 +1549,17 @@
                 <i class="fa fa-rotate-left"></i>
                 <span data-i18n="btn_reset_code">Сбросить код</span>
               </button>
-              <button class="editor-btn stop" id="btnStopExecution">
+              <button class="editor-btn stop" id="btnStopExecution" disabled>
                 <i class="fa fa-stop"></i>
                 <span data-i18n="btn_stop">Остановить</span>
               </button>
             </div>
             <div style="display:flex; gap:0.5rem;">
-              <button class="editor-btn" id="btnRunEditor">
+              <button class="editor-btn" id="btnRunEditor" disabled>
                 <i class="fa fa-play" style="color:#000;"></i>
                 <span data-i18n="btn_run">Запустить (F9)</span>
               </button>
-              <button class="btn-primary-action" id="btnTestEditor" style="padding:0.45rem 1rem; font-size:0.85rem;">
+              <button class="btn-primary-action" id="btnTestEditor" disabled style="padding:0.45rem 1rem; font-size:0.85rem;">
                 <i class="fa fa-check-double"></i>
                 <span data-i18n="btn_check_tests">Проверить решение</span>
               </button>
@@ -1534,16 +1567,17 @@
           </div>
 
           <div class="editor-container-inner">
-            <div class="line-numbers-col" id="editorLineNumbers">1</div>
-            <textarea class="code-textarea" id="codeEditorTextarea" spellcheck="false" autocomplete="off"
+            <div class="line-numbers-col" id="editorLineNumbers" aria-hidden="true">1</div>
+            <textarea class="code-textarea" id="codeEditorTextarea" aria-label="Python" spellcheck="false" autocomplete="off"
               autocapitalize="off"></textarea>
           </div>
         </div>
 
         <!-- ДИАГНОСТИЧЕСКАЯ ПОДСКАЗКА -->
-        <div class="diagnostic-callout" id="diagnosticBox">
+        <div class="diagnostic-callout" id="diagnosticBox" data-noi18n>
           <i class="fa fa-circle-exclamation" style="font-size:1.1rem; color:var(--brand-accent);"></i>
-          <div id="diagnosticText"></div>
+          <div id="diagnosticText" role="status"></div>
+          <button id="diagnosticGo" class="editor-btn" type="button" hidden></button>
         </div>
 
         <!-- ТЕРМИНАЛ / ТЕСТЫ / ВВОД -->
@@ -1570,13 +1604,14 @@
           </div>
 
           <!-- КОНСОЛЬ -->
-          <div class="term-pane" id="paneConsole">
+          <div class="term-pane" id="paneConsole" data-noi18n>
             <div class="console-system" data-i18n="console_welcome"># Редактор кода готов. Внесите исправления и нажмите
               «Проверить решение».</div>
           </div>
 
           <!-- ТЕСТ-КЕЙСЫ -->
           <div class="term-pane" id="paneTests" style="display:none;">
+            <p id="gradeResult" role="status"></p>
             <table class="tests-table">
               <thead>
                 <tr>
@@ -1586,7 +1621,7 @@
                   <th data-i18n="th_status">Статус</th>
                 </tr>
               </thead>
-              <tbody id="testsTableBody"></tbody>
+              <tbody id="testsTableBody" data-noi18n></tbody>
             </table>
           </div>
 
@@ -1688,16 +1723,21 @@ sys.stdout = _stdout
 sys.stderr = _stderr
 sys.stdin = _stdin
 
-_error_msg = None
+_error_name = ""
+_error_line = 0
 
 try:
-    exec(__code__, {})
-except Exception as _e:
-    import traceback
-    _error_msg = traceback.format_exc()
-except BaseException as _be:
-    import traceback
-    _error_msg = traceback.format_exc()
+    exec(compile(__code__, "<student>", "exec"), {})
+except BaseException as _exc:
+    _error_name = type(_exc).__name__
+    if isinstance(_exc, SyntaxError) and _exc.filename == "<student>":
+        _error_line = _exc.lineno or 0
+    else:
+        _frame = _exc.__traceback__
+        while _frame is not None:
+            if _frame.tb_frame.f_code.co_filename == "<student>":
+                _error_line = _frame.tb_lineno
+            _frame = _frame.tb_next
 finally:
     sys.stdout = _orig_stdout
     sys.stderr = _orig_stderr
@@ -1711,14 +1751,16 @@ _err_text = _stderr.getvalue()
 
           const outText = pyodide.globals.get('_out_text') || '';
           const errText = pyodide.globals.get('_err_text') || '';
-          const errMsg = pyodide.globals.get('_error_msg');
+          const errName = String(pyodide.globals.get('_error_name') || '');
+          const errLine = Number(pyodide.globals.get('_error_line')) || 0;
           const duration = ((performance.now() - startTime) / 1000).toFixed(3);
 
           postMessage({
             type: 'run_result',
             id: id,
             output: outText + (errText ? (outText ? '\n' : '') + errText : ''),
-            error: errMsg,
+            error: errName,
+            line: errLine,
             duration: duration
           });
         } catch (ex) {
@@ -1727,7 +1769,8 @@ _err_text = _stderr.getvalue()
             type: 'run_result',
             id: id,
             output: '',
-            error: String(ex),
+            error: 'RuntimeError',
+            line: 0,
             duration: duration
           });
         }
@@ -1737,8 +1780,59 @@ _err_text = _stderr.getvalue()
 
   <!-- ДАННЫЕ ЗАДАЧ И ИНТЕРФЕЙСНЫЙ СКРИПТ -->
   <script>
-    const APP_DATA = { "topics": [{ "id": "syntax", "icon": "fa-exclamation-triangle", "name": { "ru": "1. Синтаксис (SyntaxError)", "kz": "1. Синтаксис (SyntaxError)", "en": "1. Syntax (SyntaxError)" } }, { "id": "variables", "icon": "fa-cube", "name": { "ru": "2. Переменные и типы (TypeError, NameError)", "kz": "2. Айнымалылар мен типтер", "en": "2. Variables & Types" } }, { "id": "conditions", "icon": "fa-code-branch", "name": { "ru": "3. Ошибки в условиях (if/else)", "kz": "3. Шарттардағы қателер (if/else)", "en": "3. Condition Bugs (if/else)" } }, { "id": "loops", "icon": "fa-redo-alt", "name": { "ru": "4. Ошибки в циклах (Loops, while)", "kz": "4. Циклдардағы қателер (while)", "en": "4. Loop Bugs (while)" } }, { "id": "lists", "icon": "fa-list-ol", "name": { "ru": "5. Списки и строки (IndexError)", "kz": "5. Тізімдер мен жолдар (IndexError)", "en": "5. Lists & Strings (IndexError)" } }, { "id": "functions", "icon": "fa-puzzle-piece", "name": { "ru": "6. Функции и область видимости", "kz": "6. Функциялар және көріну аймағы", "en": "6. Functions & Scope" } }], "tasks": [{ "id": "bug-syntax-colon", "topicId": "syntax", "difficulty": "easy", "title": { "ru": "Пропущенное двоеточие в if", "kz": "if шартында қалған қоснүкте", "en": "Missing Colon in if" }, "desc": { "ru": "Ученик написал программу для проверки возраста, но Python выдаёт ошибку SyntaxError. Найдите и исправьте ошибку.", "kz": "Оқушы жасты тексеру бағдарламасын жазды, бірақ Python SyntaxError қатесін береді. Қатені тауып, түзетіңіз.", "en": "A student wrote a program to check age, but Python raises a SyntaxError. Find and fix the bug." }, "buggyCode": "age = int(input())\nif age >= 18\n    print(\"Access granted\")\nelse:\n    print(\"Access denied\")", "errorLine": 2, "errorType": "syntax", "fixedCode": "age = int(input())\nif age >= 18:\n    print(\"Access granted\")\nelse:\n    print(\"Access denied\")", "tests": [{ "input": "20", "expected": "Access granted" }, { "input": "15", "expected": "Access denied" }], "predict": { "options": ["Access granted", "SyntaxError: invalid syntax (строка 2: пропущено двоеточие)", "Access denied", "TypeError: int has no attribute"], "correctIndex": 1, "explanation": { "ru": "В Python строки с if, else, elif, for, while, def обязаны заканчиваться двоеточием :", "kz": "Python-да if, else, elif, for, while, def жолдары міндетті түрде : қоснүктемен аяқталуы керек.", "en": "In Python, header lines like if, else, elif, for, while, def must end with a colon :" } }, "hints": { "ru": ["Обратите внимание на строку 2.", "После логического условия age >= 18 обязательно ставится двоеточие :"], "kz": ["2-жолға назар аударыңыз.", "age >= 18 шартынан кейін міндетті түрде қоснүкте : қойылады."], "en": ["Look at line 2.", "A colon : must follow the logical condition age >= 18"] } }, { "id": "bug-syntax-quotes", "topicId": "syntax", "difficulty": "easy", "title": { "ru": "Несогласованные кавычки", "kz": "Сәйкес келмейтін тырнақшалар", "en": "Mismatched Quotes" }, "desc": { "ru": "Строка открывается одинарной кавычкой, а закрывается двойной. Python сообщает о SyntaxError: EOL while scanning string literal.", "kz": "Жол жалқы тырнақшамен ашылып, қос тырнақшамен жабылған. Python SyntaxError қатесін көрсетеді.", "en": "String opens with a single quote and closes with a double quote. Python raises SyntaxError." }, "buggyCode": "message = 'Ұстаз Лаб\"\nprint(message)", "errorLine": 1, "errorType": "syntax", "fixedCode": "message = \"Ұстаз Лаб\"\nprint(message)", "tests": [{ "input": "", "expected": "Ұстаз Лаб" }], "predict": { "options": ["Ұстаз Лаб", "SyntaxError: unterminated string literal / EOL scanning string", "NameError: name message is not defined", "TypeError: quote mismatch"], "correctIndex": 1, "explanation": { "ru": "Кавычки должны совпадать: либо обе одинарные ('...'), либо обе двойные (\"...\").", "kz": "Тырнақшалар бірдей болуы қажет: не екеуі де жалқы ('...'), не екеуі де қос (\"...\").", "en": "Quotes must match: either both single ('...') or both double (\"...\")." } }, "hints": { "ru": ["Проверьте первую строку: одинарная кавычка в начале и двойная в конце.", "Используйте одинаковые кавычки: \"Ұстаз Лаб\""], "kz": ["1-жолды тексеріңіз: басында жалқы, соңында қос тырнақша.", "Біркелкі тырнақшаларды қолданыңыз: \"Ұстаз Лаб\""], "en": ["Check line 1: single quote at start, double quote at end.", "Use matching quotes: \"Ұстаз Лаб\""] } }, { "id": "bug-syntax-parenthesis", "topicId": "syntax", "difficulty": "easy", "title": { "ru": "Незакрытая круглая скобка", "kz": "Жабылмаған жақша", "en": "Unclosed Parenthesis" }, "desc": { "ru": "В сложном выражении вычисления суммы пропущена закрывающая скобка, из-за чего интерпретатор не может разобрать следующую строку.", "kz": "Күрделі есептеу өрнегінде жабылатын дөңгелек жақша ұмытылған.", "en": "An expression is missing a closing parenthesis, confusing the parser." }, "buggyCode": "x = int(input())\ny = int(input())\nres = (x * 2 + (y * 3)\nprint(res)", "errorLine": 3, "errorType": "syntax", "fixedCode": "x = int(input())\ny = int(input())\nres = (x * 2 + (y * 3))\nprint(res)", "tests": [{ "input": "4\n5", "expected": "23" }, { "input": "2\n3", "expected": "13" }], "predict": { "options": ["23", "SyntaxError: unexpected EOF while parsing or invalid syntax", "NameError: y is not defined", "ValueError: invalid literal"], "correctIndex": 1, "explanation": { "ru": "Каждая открывающая скобка ( обязана иметь парную закрывающую скобку ). В строке 3 открыты две скобки, а закрыта только одна.", "kz": "Әрбір ашылған жақшаның ( сәйкес жабылатын ) жақшасы болуы керек.", "en": "Each opening parenthesis must have a matching closing parenthesis." } }, "hints": { "ru": ["Посчитайте количество скобок в строке 3: две открывающие и только одна закрывающая.", "Добавьте вторую закрывающую скобку: (x * 2 + (y * 3))"], "kz": ["3-жолдағы жақшаларды санаңыз: екі ашылған, біреуі ғана жабылған.", "Екінші жабылатын жақшаны қосыңыз: (x * 2 + (y * 3))"], "en": ["Count parentheses in line 3: two opened, only one closed.", "Add the second closing parenthesis: (x * 2 + (y * 3))"] } }, { "id": "bug-type-str-concat", "topicId": "variables", "difficulty": "easy", "title": { "ru": "Склеивание строк вместо сложения чисел", "kz": "Сандарды қосудың орнына жолдарды біріктіру", "en": "String Concatenation Instead of Sum" }, "desc": { "ru": "Программа должна находить сумму двух чисел, но вместо 5 + 7 = 12 она выводит 57! В чём ошибка?", "kz": "Бағдарлама екі санның қосындысын табуы керек, бірақ 5 + 7 = 12 орнына 57 шығарады! Қате неде?", "en": "The program should add two numbers, but outputs 57 instead of 12! What is the bug?" }, "buggyCode": "a = input()\nb = input()\nprint(a + b)", "errorLine": 1, "errorType": "type", "fixedCode": "a = int(input())\nb = int(input())\nprint(a + b)", "tests": [{ "input": "5\n7", "expected": "12" }, { "input": "10\n25", "expected": "35" }], "predict": { "options": ["12", "57 (конкатенация двух строк)", "TypeError: cannot add inputs", "0"], "correctIndex": 1, "explanation": { "ru": "Функция input() всегда возвращает строку (str). Оператор + для строк выполняет склеивание (\"5\" + \"7\" -> \"57\"). Нужно обернуть input() в int().", "kz": "input() әрқашан мәтін (str) қайтарады. Жолдарды қосу + оларды біріктіріп жібереді. Санға айналдыру үшін int() қолданыңыз.", "en": "input() returns a string. + on strings concatenates them (\"5\" + \"7\" -> \"57\"). Convert with int()." } }, "hints": { "ru": ["input() возвращает текст. Оберните оба вызова в int().", "Замените на a = int(input()) и b = int(input())."], "kz": ["input() мәтін қайтарады. Екеуін де int() функциясына салыңыз.", "a = int(input()) және b = int(input()) жазыңыз."], "en": ["input() returns a string. Wrap both calls in int().", "Write a = int(input()) and b = int(input())."] } }, { "id": "bug-type-int-str-add", "topicId": "variables", "difficulty": "easy", "title": { "ru": "TypeError: сложение строки и числа", "kz": "TypeError: мәтін мен санды қосу", "en": "TypeError: Adding String and Int" }, "desc": { "ru": "Программа пытается прибавить к возрасту число 5, но падает с ошибкой: TypeError: can only concatenate str (not \"int\") to str.", "kz": "Бағдарлама жасқа 5 санын қосқысы келеді, бірақ TypeError қатесімен құлайды.", "en": "Program tries to add 5 to age, but crashes with TypeError: can only concatenate str to str." }, "buggyCode": "age = input()\nfuture = age + 5\nprint(future)", "errorLine": 2, "errorType": "type", "fixedCode": "age = int(input())\nfuture = age + 5\nprint(future)", "tests": [{ "input": "14", "expected": "19" }, { "input": "25", "expected": "30" }], "predict": { "options": ["19", "145", "TypeError: can only concatenate str (not \"int\") to str", "NameError: future is not defined"], "correctIndex": 2, "explanation": { "ru": "В строке 1 переменная age получила тип str. В Python нельзя сложить строку и число (str + int).", "kz": "1-жолда age айнымалысы str типін алды. Python-да мәтін мен санды (str + int) қосу мүмкін емес.", "en": "In line 1, age is a str. In Python you cannot add str and int." } }, "hints": { "ru": ["Преобразуйте age в число: age = int(input())"], "kz": ["age айнымалысын бүтін санға түрлендіріңіз: age = int(input())"], "en": ["Convert age to an int: age = int(input())"] } }, { "id": "bug-name-typo", "topicId": "variables", "difficulty": "easy", "title": { "ru": "Опечатка в имени переменной (NameError)", "kz": "Айнымалы атындағы қате (NameError)", "en": "Variable Name Typo (NameError)" }, "desc": { "ru": "Переменная объявлена как total_sum, но при выводе опечатались и написали totla_sum. Python выдаёт NameError.", "kz": "Айнымалы total_sum деп аталған, бірақ шығару кезінде қателесіп totla_sum деп жазылған.", "en": "Variable declared as total_sum, but printed as totla_sum. Python raises NameError." }, "buggyCode": "total_sum = 150\nprint(totla_sum)", "errorLine": 2, "errorType": "name", "fixedCode": "total_sum = 150\nprint(total_sum)", "tests": [{ "input": "", "expected": "150" }], "predict": { "options": ["150", "NameError: name 'totla_sum' is not defined", "None", "0"], "correctIndex": 1, "explanation": { "ru": "Python чувствителен к регистру и точному написанию букв. Переменная totla_sum не существует.", "kz": "Python әріптердің жазылуына қатал қарайды. totla_sum деген айнымалы жоқ.", "en": "Python is case-sensitive and spelling-strict. totla_sum is undefined." } }, "hints": { "ru": ["Сравните total_sum в строке 1 и totla_sum в строке 2.", "Исправьте имя на total_sum."], "kz": ["1-жолдағы total_sum мен 2-жолдағы totla_sum салыстырыңыз.", "Атын total_sum етіп түзетіңіз."], "en": ["Compare total_sum in line 1 and totla_sum in line 2.", "Fix the typo to total_sum."] } }, { "id": "bug-cond-assignment", "topicId": "conditions", "difficulty": "easy", "title": { "ru": "Присваивание = вместо сравнения ==", "kz": "Салыстыру == орнына меншіктеу =", "en": "Assignment = Instead of Equality ==" }, "desc": { "ru": "В условии if x = 10 стоит один знак равенства. В Python это синтаксическая ошибка: присваивание в условии запрещено.", "kz": "if x = 10 шартында бір теңдік тұр. Python-да шарт ішінде мән меншіктеуге болмайды.", "en": "Single = used in if statement. In Python, assignment in an if condition is a SyntaxError." }, "buggyCode": "x = int(input())\nif x = 10:\n    print(\"TEN\")\nelse:\n    print(\"OTHER\")", "errorLine": 2, "errorType": "syntax", "fixedCode": "x = int(input())\nif x == 10:\n    print(\"TEN\")\nelse:\n    print(\"OTHER\")", "tests": [{ "input": "10", "expected": "TEN" }, { "input": "7", "expected": "OTHER" }], "predict": { "options": ["TEN", "SyntaxError: invalid syntax (cannot assign to expression here)", "OTHER", "NameError: x is undefined"], "correctIndex": 1, "explanation": { "ru": "Для проверки равенства используется оператор == (два знака равно). Один знак = служит для присваивания значения переменной.", "kz": "Теңдікті тексеру үшін == (екі теңдік) операторы қолданылады. Бір теңдік = мән беру үшін қызмет етеді.", "en": "Use == to test equality. Single = is for variable assignment." } }, "hints": { "ru": ["Замените x = 10 на x == 10."], "kz": ["x = 10 орнына x == 10 жазыңыз."], "en": ["Replace x = 10 with x == 10."] } }, { "id": "bug-cond-indentation", "topicId": "conditions", "difficulty": "easy", "title": { "ru": "Ошибка отступа в блоке if", "kz": "if блогындағы шегініс қатесі", "en": "IndentationError in if Block" }, "desc": { "ru": "Строка print(\"Positive\") написана без отступа под условием if. Python падает с ошибкой IndentationError: expected an indented block.", "kz": "print(\"Positive\") жолы if астында шегініссіз жазылған. Python IndentationError қатесін береді.", "en": "print(\"Positive\") lacks an indentation under if. Python raises IndentationError." }, "buggyCode": "n = int(input())\nif n > 0:\nprint(\"Positive\")\nelse:\n    print(\"Not positive\")", "errorLine": 3, "errorType": "indentation", "fixedCode": "n = int(input())\nif n > 0:\n    print(\"Positive\")\nelse:\n    print(\"Not positive\")", "tests": [{ "input": "5", "expected": "Positive" }, { "input": "-3", "expected": "Not positive" }], "predict": { "options": ["Positive", "IndentationError: expected an indented block after 'if'", "Not positive", "SyntaxError: else without if"], "correctIndex": 1, "explanation": { "ru": "Тело условия if обязано выделяться отступом (4 пробела).", "kz": "if шартының ішіндегі код міндетті түрде шегініспен (4 бос орын) жазылуы тиіс.", "en": "The body of an if statement must be indented (4 spaces)." } }, "hints": { "ru": ["Добавьте 4 пробела перед print(\"Positive\") в строке 3."], "kz": ["3-жолдағы print(\"Positive\") алдына 4 бос орын шегініс қосыңыз."], "en": ["Add 4 spaces indentation before print(\"Positive\") on line 3."] } }, { "id": "bug-cond-logic-range", "topicId": "conditions", "difficulty": "medium", "title": { "ru": "Логическая ошибка: or вместо and", "kz": "Логикалық қате: and орнына or", "en": "Logic Bug: or Instead of and" }, "desc": { "ru": "Программа должна проверять, лежит ли оценка в диапазоне от 1 до 5 включительно. Однако из-за оператора or она выводит VALID для числа 100!", "kz": "Бағдарлама бағаның 1 мен 5 аралығында екенін тексеруі керек. Бірақ or операторының кесірінен 100 санына да VALID деп шығарады!", "en": "Program should check if grade is between 1 and 5. Due to or, it prints VALID for 100!" }, "buggyCode": "grade = int(input())\nif grade >= 1 or grade <= 5:\n    print(\"VALID\")\nelse:\n    print(\"INVALID\")", "errorLine": 2, "errorType": "logic", "fixedCode": "grade = int(input())\nif grade >= 1 and grade <= 5:\n    print(\"VALID\")\nelse:\n    print(\"INVALID\")", "tests": [{ "input": "4", "expected": "VALID" }, { "input": "10", "expected": "INVALID" }, { "input": "-2", "expected": "INVALID" }], "predict": { "options": ["INVALID для числа 10", "VALID для числа 10 (потому что 10 >= 1 истинно)", "SyntaxError", "TypeError"], "correctIndex": 1, "explanation": { "ru": "При операторе or достаточно истинности хотя бы одного условия. Для числа 10 условие 10 >= 1 истинно! Нужно использовать and или цепочку: 1 <= grade <= 5.", "kz": "or операторы кезінде бір шарттың орындалуы жеткілікті. 10 >= 1 ақиқат болғандықтан қате жұмыс істейді. and операторын қолдану қажет.", "en": "With or, 10 >= 1 is True so condition passes for 10. Use and or 1 <= grade <= 5." } }, "hints": { "ru": ["Замените or на and в условии: grade >= 1 and grade <= 5."], "kz": ["Шартағы or операторын and операторына ауыстырыңыз."], "en": ["Replace or with and: grade >= 1 and grade <= 5."] } }, { "id": "bug-loop-infinite", "topicId": "loops", "difficulty": "medium", "title": { "ru": "Бесконечный цикл: забытый инкремент i", "kz": "Шексіз цикл: i қадамын ұмыту", "en": "Infinite Loop: Missing Increment" }, "desc": { "ru": "Цикл while должен выводить числа от 0 до 4. Но счётчик i внутри цикла не увеличивается, из-за чего программа зависает в бесконечном цикле!", "kz": "while циклы 0-ден 4-ке дейін санауы керек, бірақ цикл ішінде i ұлғайтылмайды, сондықтан шексіз айналады!", "en": "while loop should print 0 to 4, but i is never incremented, causing an infinite loop!" }, "buggyCode": "i = 0\nwhile i < 5:\n    print(i)", "errorLine": 3, "errorType": "logic", "fixedCode": "i = 0\nwhile i < 5:\n    print(i)\n    i += 1", "tests": [{ "input": "", "expected": "0\n1\n2\n3\n4" }], "predict": { "options": ["0 1 2 3 4", "Бесконечный вывод нулей 0 0 0 ... (зависание программы)", "IndexError", "0"], "correctIndex": 1, "explanation": { "ru": "Поскольку i остаётся равным 0, условие i < 5 всегда истинно. Необходимо увеличивать i на 1 на каждом шаге: i += 1.", "kz": "i әрқашан 0 болып қалғандықтан, i < 5 шарты үнемі орындалады. i += 1 қадамын қосу керек.", "en": "Since i stays 0, i < 5 is always True. You must increment i: i += 1." } }, "hints": { "ru": ["В конце тела цикла while добавьте шаг увеличения: i += 1."], "kz": ["while циклінің ішіне i += 1 қадамын қосыңыз."], "en": ["Add i += 1 inside the while loop body."] } }, { "id": "bug-loop-reset-accumulator", "topicId": "loops", "difficulty": "medium", "title": { "ru": "Обнуление суммы внутри цикла", "kz": "Цикл ішінде қосындыны нөлдеу", "en": "Resetting Sum Inside the Loop" }, "desc": { "ru": "Программа должна подсчитывать сумму чисел от 1 до 4 (1 + 2 + 3 + 4 = 10). Но переменная total обнуляется на каждой итерации, выводя 4!", "kz": "Бағдарлама 1-ден 4-ке дейінгі сандардың қосындысын табуы керек (10), бірақ total әр қадамда қайта нөлденіп, тек 4 шығарады!", "en": "Program should sum numbers 1 to 4 (10), but total is reset to 0 inside loop, printing 4!" }, "buggyCode": "for i in range(1, 5):\n    total = 0\n    total += i\nprint(total)", "errorLine": 2, "errorType": "logic", "fixedCode": "total = 0\nfor i in range(1, 5):\n    total += i\nprint(total)", "tests": [{ "input": "", "expected": "10" }], "predict": { "options": ["10", "4 (значение последней итерации)", "0", "SyntaxError"], "correctIndex": 1, "explanation": { "ru": "Строка total = 0 находится внутри цикла, поэтому на каждом шаге накопленная сумма стирается. Инициализацию total = 0 нужно вынести ПЕРЕД циклом.", "kz": "total = 0 цикл ішінде тұр, сондықтан әр қадамда жиналған сома өшеді. total = 0 жолын циклдің СЫРТЫНА шығару қажет.", "en": "total = 0 is inside the loop, wiping previous progress. Move total = 0 before the loop." } }, "hints": { "ru": ["Вынесите total = 0 перед циклом for."], "kz": ["total = 0 жолын for циклінің алдына шығарыңыз."], "en": ["Move total = 0 before the for loop."] } }, { "id": "bug-loop-off-by-one", "topicId": "loops", "difficulty": "easy", "title": { "ru": "Ошибка на единицу: range(1, N)", "kz": "Бір санға қателесу: range(1, N)", "en": "Off-by-One in range(1, N)" }, "desc": { "ru": "Программа должна вывести числа от 1 до 5 включительно. Однако range(1, 5) останавливается на числе 4!", "kz": "Бағдарлама 1-ден 5-ке дейінгі сандарды шығаруы керек. Бірақ range(1, 5) 4 санына жетіп тоқтайды!", "en": "Program should output 1 to 5 inclusive. But range(1, 5) stops at 4!" }, "buggyCode": "for i in range(1, 5):\n    print(i)", "errorLine": 1, "errorType": "logic", "fixedCode": "for i in range(1, 6):\n    print(i)", "tests": [{ "input": "", "expected": "1\n2\n3\n4\n5" }], "predict": { "options": ["1 2 3 4 5", "1 2 3 4 (правая граница range не включается)", "0 1 2 3 4", "5"], "correctIndex": 1, "explanation": { "ru": "В функции range(start, stop) правая граница stop НЕ включается. Чтобы дойти до 5, нужно указать range(1, 6).", "kz": "range(start, stop) функциясында оң жақ stop шегі қосылмайды. 5-ке жету үшін range(1, 6) жазу керек.", "en": "In range(start, stop), the stop boundary is exclusive. To include 5, use range(1, 6)." } }, "hints": { "ru": ["Замените range(1, 5) на range(1, 6)."], "kz": ["range(1, 5) орнына range(1, 6) жазыңыз."], "en": ["Replace range(1, 5) with range(1, 6)."] } }, { "id": "bug-list-index-error", "topicId": "lists", "difficulty": "easy", "title": { "ru": "IndexError: индекс вне границ списка", "kz": "IndexError: тізім шегінен шығу", "en": "IndexError: List Index Out of Range" }, "desc": { "ru": "В списке из 3 элементов ученик пытается получить последний элемент по индексу 3. Программа падает с IndexError!", "kz": "3 элементтен тұратын тізімде оқушы 3-индекс арқылы соңғы элементті алмақшы болады, бірақ IndexError шығады.", "en": "In a 3-element list, student accesses index 3 to get the last element, causing IndexError!" }, "buggyCode": "items = [\"apple\", \"banana\", \"cherry\"]\nprint(items[3])", "errorLine": 2, "errorType": "index", "fixedCode": "items = [\"apple\", \"banana\", \"cherry\"]\nprint(items[2])", "tests": [{ "input": "", "expected": "cherry" }], "predict": { "options": ["cherry", "IndexError: list index out of range", "None", "banana"], "correctIndex": 1, "explanation": { "ru": "Индексация в Python начинается с 0! В списке из 3 элементов индексы: 0 (\"apple\"), 1 (\"banana\"), 2 (\"cherry\"). Индекса 3 не существует.", "kz": "Python-да индекстеу 0-ден басталады! 3 элементтің индекстері: 0, 1, 2. 3-индекс жоқ.", "en": "Python indexing starts at 0! For 3 elements, indices are 0, 1, 2. Index 3 does not exist." } }, "hints": { "ru": ["Последний элемент имеет индекс 2 или -1: items[2] или items[-1]."], "kz": ["Соңғы элементтің индексі 2 немесе -1: items[2] немесе items[-1]."], "en": ["Last element has index 2 or -1: items[2] or items[-1]."] } }, { "id": "bug-list-append-assign", "topicId": "lists", "difficulty": "medium", "title": { "ru": "Присваивание результата .append() (None)", "kz": ".append() нәтижесін меншіктеу (None)", "en": "Assigning Result of .append() (None)" }, "desc": { "ru": "Метод .append() изменяет список на месте и возвращает None! Конструкция nums = nums.append(4) превращает список в None.", "kz": ".append() әдісі тізімді орнында өзгертеді және None қайтарады! nums = nums.append(4) тізімді жойып жібереді.", "en": ".append() modifies list in-place and returns None! nums = nums.append(4) replaces list with None." }, "buggyCode": "nums = [1, 2, 3]\nnums = nums.append(4)\nprint(nums)", "errorLine": 2, "errorType": "logic", "fixedCode": "nums = [1, 2, 3]\nnums.append(4)\nprint(nums)", "tests": [{ "input": "", "expected": "[1, 2, 3, 4]" }], "predict": { "options": ["[1, 2, 3, 4]", "None (потому что .append() ничего не возвращает)", "TypeError", "[4]"], "correctIndex": 1, "explanation": { "ru": "Методы списков .append(), .sort(), .reverse() изменяют объект на месте и возвращают None. Не нужно присваивать результат обратно переменной: просто nums.append(4).", "kz": ".append() әдісі None қайтарады. Оны қайта айнымалыға теңестірудің қажеті жоқ: жай ғана nums.append(4) деп жазыңыз.", "en": ".append() modifies in-place and returns None. Just write nums.append(4)." } }, "hints": { "ru": ["Уберите nums = во второй строке: напишите просто nums.append(4)."], "kz": ["2-жолдағы nums = алып тастаңыз: тек nums.append(4) қалдырыңыз."], "en": ["Remove nums = on line 2: just write nums.append(4)."] } }, { "id": "bug-str-immutable", "topicId": "lists", "difficulty": "medium", "title": { "ru": "TypeError: попытка изменить символ строки", "kz": "TypeError: жол таңбасын өзгертуге әрекет", "en": "TypeError: String Immutability" }, "desc": { "ru": "Строки в Python неизменяемы (immutable). Попытка s[0] = \"H\" приводит к ошибке TypeError: 'str' object does not support item assignment.", "kz": "Python-да мәтіндік жолдар өзгермейді (immutable). s[0] = \"H\" әрекеті TypeError қатесін тудырады.", "en": "Strings are immutable in Python. s[0] = \"H\" triggers TypeError: 'str' object does not support item assignment." }, "buggyCode": "s = \"hello\"\ns[0] = \"H\"\nprint(s)", "errorLine": 2, "errorType": "type", "fixedCode": "s = \"hello\"\ns = \"H\" + s[1:]\nprint(s)", "tests": [{ "input": "", "expected": "Hello" }], "predict": { "options": ["Hello", "TypeError: 'str' object does not support item assignment", "hello", "IndexError"], "correctIndex": 1, "explanation": { "ru": "Строки нельзя менять по индексам. Чтобы изменить символ, создают новую строку с помощью срезов: s = \"H\" + s[1:] или s.capitalize().", "kz": "Жолды индексі арқылы өзгертуге болмайды. Жаңа жол жасау керек: s = \"H\" + s[1:] немесе s.capitalize().", "en": "Strings are immutable. Create a new string with slicing: s = \"H\" + s[1:]." } }, "hints": { "ru": ["Замените строку 2 на: s = \"H\" + s[1:]"], "kz": ["2-жолды былай түзетіңіз: s = \"H\" + s[1:]"], "en": ["Replace line 2 with: s = \"H\" + s[1:]"] } }, { "id": "bug-func-missing-return", "topicId": "functions", "difficulty": "medium", "title": { "ru": "Забытый return: функция возвращает None", "kz": "Ұмытылған return: функция None қайтарады", "en": "Missing return: Function Returns None" }, "desc": { "ru": "Функция add() вычисляет сумму, но забывает вернуть её через return. В результате переменная res получает значение None.", "kz": "add() функциясы қосындыны есептейді, бірақ return арқылы қайтаруды ұмытады. Нәтижесінде res мәні None болады.", "en": "add() computes sum but forgets to return it. Result variable res becomes None." }, "buggyCode": "def add(a, b):\n    total = a + b\n\nres = add(5, 7)\nprint(res)", "errorLine": 2, "errorType": "logic", "fixedCode": "def add(a, b):\n    total = a + b\n    return total\n\nres = add(5, 7)\nprint(res)", "tests": [{ "input": "", "expected": "12" }], "predict": { "options": ["12", "None (функция без return возвращает None)", "0", "SyntaxError"], "correctIndex": 1, "explanation": { "ru": "Если в функции нет оператора return, она автоматически возвращает специальное значение None.", "kz": "Егер функцияда return операторы болмаса, ол автоматты түрде None мәнін қайтарады.", "en": "A Python function without return returns None by default." } }, "hints": { "ru": ["Добавьте return total внутри функции add."], "kz": ["add функциясының ішіне return total қосыңыз."], "en": ["Add return total inside function add."] } }, { "id": "bug-func-scope", "topicId": "functions", "difficulty": "hard", "title": { "ru": "Область видимости: локальная переменная вне функции", "kz": "Көріну аймағы: локальді айнымалыны сыртында қолдану", "en": "Variable Scope: Local Variable Outside" }, "desc": { "ru": "Переменная message создана внутри функции greet() и является локальной. Попытка вывести её снаружи функции вызывает NameError.", "kz": "message айнымалысы greet() функциясының ішінде жасалған. Оны сыртында шығаруға тырысу NameError тудырады.", "en": "Variable message is created inside greet() and is local. Accessing it outside triggers NameError." }, "buggyCode": "def greet(name):\n    message = f\"Hello, {name}!\"\n\ngreet(\"Alice\")\nprint(message)", "errorLine": 5, "errorType": "name", "fixedCode": "def greet(name):\n    message = f\"Hello, {name}!\"\n    return message\n\nmsg = greet(\"Alice\")\nprint(msg)", "tests": [{ "input": "", "expected": "Hello, Alice!" }], "predict": { "options": ["Hello, Alice!", "NameError: name 'message' is not defined (локальная переменная)", "None", "Alice"], "correctIndex": 1, "explanation": { "ru": "Переменные, объявленные внутри функции, недоступны вне её тела. Их нужно возвращать через return.", "kz": "Функция ішіндегі айнымалылар оның сыртында көрінбейді. Оларды return арқылы қайтару керек.", "en": "Variables declared inside a function are local. Return them via return." } }, "hints": { "ru": ["Верните message из функции: return message, и сохраните результат вызова: msg = greet(\"Alice\")."], "kz": ["message мәнін қайтарыңыз: return message, және оны сыртында айнымалыға меншіктеңіз: msg = greet(\"Alice\")."], "en": ["Return message from greet(): return message, and capture it: msg = greet(\"Alice\")."] } }, { "id": "bug-func-args-count", "topicId": "functions", "difficulty": "easy", "title": { "ru": "TypeError: неверное число аргументов", "kz": "TypeError: аргументтер саны сәйкес емес", "en": "TypeError: Argument Count Mismatch" }, "desc": { "ru": "Функция multiply(a, b) требует ровно два аргумента, но при вызове передали только один: multiply(6). Python выдаёт TypeError.", "kz": "multiply(a, b) функциясы екі аргумент талап етеді, бірақ шақырғанда тек біреуі ғана берілген: multiply(6).", "en": "multiply(a, b) requires 2 arguments, but called with only 1: multiply(6). Python raises TypeError." }, "buggyCode": "def multiply(a, b):\n    return a * b\n\nprint(multiply(6))", "errorLine": 4, "errorType": "type", "fixedCode": "def multiply(a, b):\n    return a * b\n\nprint(multiply(6, 7))", "tests": [{ "input": "", "expected": "42" }], "predict": { "options": ["36", "TypeError: multiply() missing 1 required positional argument: 'b'", "None", "6"], "correctIndex": 1, "explanation": { "ru": "Если у параметра нет значения по умолчанию, его передача при вызове строго обязательна.", "kz": "Егер параметрдің әдепкі мәні болмаса, оған шақыру кезінде міндетті түрде мән беру керек.", "en": "If a parameter has no default value, passing it is strictly required." } }, "hints": { "ru": ["Передайте второй аргумент при вызове функции, например: multiply(6, 7)."], "kz": ["Функцияны шақырғанда екінші аргументті де беріңіз, мысалы: multiply(6, 7)."], "en": ["Pass the second argument when calling the function, e.g.: multiply(6, 7)."] } }] };
+    const APP_DATA = { "topics": [{ "id": "syntax", "icon": "fa-exclamation-triangle", "name": { "ru": "1. Синтаксис (SyntaxError)", "kz": "1. Синтаксис (SyntaxError)", "en": "1. Syntax (SyntaxError)" } }, { "id": "variables", "icon": "fa-cube", "name": { "ru": "2. Переменные и типы (TypeError, NameError)", "kz": "2. Айнымалылар мен типтер", "en": "2. Variables & Types" } }, { "id": "conditions", "icon": "fa-code-branch", "name": { "ru": "3. Ошибки в условиях (if/else)", "kz": "3. Шарттардағы қателер (if/else)", "en": "3. Condition Bugs (if/else)" } }, { "id": "loops", "icon": "fa-redo-alt", "name": { "ru": "4. Ошибки в циклах (Loops, while)", "kz": "4. Циклдардағы қателер (while)", "en": "4. Loop Bugs (while)" } }, { "id": "lists", "icon": "fa-list-ol", "name": { "ru": "5. Списки и строки (IndexError)", "kz": "5. Тізімдер мен жолдар (IndexError)", "en": "5. Lists & Strings (IndexError)" } }, { "id": "functions", "icon": "fa-puzzle-piece", "name": { "ru": "6. Функции и область видимости", "kz": "6. Функциялар және көріну аймағы", "en": "6. Functions & Scope" } }], "tasks": [{ "id": "bug-syntax-colon", "topicId": "syntax", "difficulty": "easy", "title": { "ru": "Пропущенное двоеточие в if", "kz": "if шартында қалған қоснүкте", "en": "Missing Colon in if" }, "desc": { "ru": "Ученик написал программу для проверки возраста, но Python выдаёт ошибку SyntaxError. Найдите и исправьте ошибку.", "kz": "Оқушы жасты тексеру бағдарламасын жазды, бірақ Python SyntaxError қатесін береді. Қатені тауып, түзетіңіз.", "en": "A student wrote a program to check age, but Python raises a SyntaxError. Find and fix the bug." }, "buggyCode": "age = int(input())\nif age >= 18\n    print(\"Access granted\")\nelse:\n    print(\"Access denied\")", "errorLine": 2, "errorType": "syntax", "tests": [{ "input": "20", "expected": "Access granted" }, { "input": "15", "expected": "Access denied" }], "predict": { "options": ["Access granted", "SyntaxError: invalid syntax (строка 2: пропущено двоеточие)", "Access denied", "TypeError: int has no attribute"], "correctIndex": 1, "explanation": { "ru": "В Python строки с if, else, elif, for, while, def обязаны заканчиваться двоеточием :", "kz": "Python-да if, else, elif, for, while, def жолдары міндетті түрде : қоснүктемен аяқталуы керек.", "en": "In Python, header lines like if, else, elif, for, while, def must end with a colon :" } }, "hints": { "ru": ["Обратите внимание на строку 2.", "После логического условия age >= 18 обязательно ставится двоеточие :"], "kz": ["2-жолға назар аударыңыз.", "age >= 18 шартынан кейін міндетті түрде қоснүкте : қойылады."], "en": ["Look at line 2.", "A colon : must follow the logical condition age >= 18"] } }, { "id": "bug-syntax-quotes", "topicId": "syntax", "difficulty": "easy", "title": { "ru": "Несогласованные кавычки", "kz": "Сәйкес келмейтін тырнақшалар", "en": "Mismatched Quotes" }, "desc": { "ru": "Строка открывается одинарной кавычкой, а закрывается двойной. Python сообщает о SyntaxError: EOL while scanning string literal.", "kz": "Жол жалқы тырнақшамен ашылып, қос тырнақшамен жабылған. Python SyntaxError қатесін көрсетеді.", "en": "String opens with a single quote and closes with a double quote. Python raises SyntaxError." }, "buggyCode": "message = 'Ұстаз Лаб\"\nprint(message)", "errorLine": 1, "errorType": "syntax", "tests": [{ "input": "", "expected": "Ұстаз Лаб" }], "predict": { "options": ["Ұстаз Лаб", "SyntaxError: unterminated string literal / EOL scanning string", "NameError: name message is not defined", "TypeError: quote mismatch"], "correctIndex": 1, "explanation": { "ru": "Кавычки должны совпадать: либо обе одинарные ('...'), либо обе двойные (\"...\").", "kz": "Тырнақшалар бірдей болуы қажет: не екеуі де жалқы ('...'), не екеуі де қос (\"...\").", "en": "Quotes must match: either both single ('...') or both double (\"...\")." } }, "hints": { "ru": ["Проверьте первую строку: одинарная кавычка в начале и двойная в конце.", "Используйте одинаковые кавычки: \"Ұстаз Лаб\""], "kz": ["1-жолды тексеріңіз: басында жалқы, соңында қос тырнақша.", "Біркелкі тырнақшаларды қолданыңыз: \"Ұстаз Лаб\""], "en": ["Check line 1: single quote at start, double quote at end.", "Use matching quotes: \"Ұстаз Лаб\""] } }, { "id": "bug-syntax-parenthesis", "topicId": "syntax", "difficulty": "easy", "title": { "ru": "Незакрытая круглая скобка", "kz": "Жабылмаған жақша", "en": "Unclosed Parenthesis" }, "desc": { "ru": "В сложном выражении вычисления суммы пропущена закрывающая скобка, из-за чего интерпретатор не может разобрать следующую строку.", "kz": "Күрделі есептеу өрнегінде жабылатын дөңгелек жақша ұмытылған.", "en": "An expression is missing a closing parenthesis, confusing the parser." }, "buggyCode": "x = int(input())\ny = int(input())\nres = (x * 2 + (y * 3)\nprint(res)", "errorLine": 3, "errorType": "syntax", "tests": [{ "input": "4\n5", "expected": "23" }, { "input": "2\n3", "expected": "13" }], "predict": { "options": ["23", "SyntaxError: unexpected EOF while parsing or invalid syntax", "NameError: y is not defined", "ValueError: invalid literal"], "correctIndex": 1, "explanation": { "ru": "Каждая открывающая скобка ( обязана иметь парную закрывающую скобку ). В строке 3 открыты две скобки, а закрыта только одна.", "kz": "Әрбір ашылған жақшаның ( сәйкес жабылатын ) жақшасы болуы керек.", "en": "Each opening parenthesis must have a matching closing parenthesis." } }, "hints": { "ru": ["Посчитайте количество скобок в строке 3: две открывающие и только одна закрывающая.", "Добавьте вторую закрывающую скобку: (x * 2 + (y * 3))"], "kz": ["3-жолдағы жақшаларды санаңыз: екі ашылған, біреуі ғана жабылған.", "Екінші жабылатын жақшаны қосыңыз: (x * 2 + (y * 3))"], "en": ["Count parentheses in line 3: two opened, only one closed.", "Add the second closing parenthesis: (x * 2 + (y * 3))"] } }, { "id": "bug-type-str-concat", "topicId": "variables", "difficulty": "easy", "title": { "ru": "Склеивание строк вместо сложения чисел", "kz": "Сандарды қосудың орнына жолдарды біріктіру", "en": "String Concatenation Instead of Sum" }, "desc": { "ru": "Программа должна находить сумму двух чисел, но вместо 5 + 7 = 12 она выводит 57! В чём ошибка?", "kz": "Бағдарлама екі санның қосындысын табуы керек, бірақ 5 + 7 = 12 орнына 57 шығарады! Қате неде?", "en": "The program should add two numbers, but outputs 57 instead of 12! What is the bug?" }, "buggyCode": "a = input()\nb = input()\nprint(a + b)", "errorLine": 1, "errorType": "type", "tests": [{ "input": "5\n7", "expected": "12" }, { "input": "10\n25", "expected": "35" }], "predict": { "options": ["12", "57 (конкатенация двух строк)", "TypeError: cannot add inputs", "0"], "correctIndex": 1, "explanation": { "ru": "Функция input() всегда возвращает строку (str). Оператор + для строк выполняет склеивание (\"5\" + \"7\" -> \"57\"). Нужно обернуть input() в int().", "kz": "input() әрқашан мәтін (str) қайтарады. Жолдарды қосу + оларды біріктіріп жібереді. Санға айналдыру үшін int() қолданыңыз.", "en": "input() returns a string. + on strings concatenates them (\"5\" + \"7\" -> \"57\"). Convert with int()." } }, "hints": { "ru": ["input() возвращает текст. Оберните оба вызова в int().", "Замените на a = int(input()) и b = int(input())."], "kz": ["input() мәтін қайтарады. Екеуін де int() функциясына салыңыз.", "a = int(input()) және b = int(input()) жазыңыз."], "en": ["input() returns a string. Wrap both calls in int().", "Write a = int(input()) and b = int(input())."] } }, { "id": "bug-type-int-str-add", "topicId": "variables", "difficulty": "easy", "title": { "ru": "TypeError: сложение строки и числа", "kz": "TypeError: мәтін мен санды қосу", "en": "TypeError: Adding String and Int" }, "desc": { "ru": "Программа пытается прибавить к возрасту число 5, но падает с ошибкой: TypeError: can only concatenate str (not \"int\") to str.", "kz": "Бағдарлама жасқа 5 санын қосқысы келеді, бірақ TypeError қатесімен құлайды.", "en": "Program tries to add 5 to age, but crashes with TypeError: can only concatenate str to str." }, "buggyCode": "age = input()\nfuture = age + 5\nprint(future)", "errorLine": 2, "errorType": "type", "tests": [{ "input": "14", "expected": "19" }, { "input": "25", "expected": "30" }], "predict": { "options": ["19", "145", "TypeError: can only concatenate str (not \"int\") to str", "NameError: future is not defined"], "correctIndex": 2, "explanation": { "ru": "В строке 1 переменная age получила тип str. В Python нельзя сложить строку и число (str + int).", "kz": "1-жолда age айнымалысы str типін алды. Python-да мәтін мен санды (str + int) қосу мүмкін емес.", "en": "In line 1, age is a str. In Python you cannot add str and int." } }, "hints": { "ru": ["Преобразуйте age в число: age = int(input())"], "kz": ["age айнымалысын бүтін санға түрлендіріңіз: age = int(input())"], "en": ["Convert age to an int: age = int(input())"] } }, { "id": "bug-name-typo", "topicId": "variables", "difficulty": "easy", "title": { "ru": "Опечатка в имени переменной (NameError)", "kz": "Айнымалы атындағы қате (NameError)", "en": "Variable Name Typo (NameError)" }, "desc": { "ru": "Переменная объявлена как total_sum, но при выводе опечатались и написали totla_sum. Python выдаёт NameError.", "kz": "Айнымалы total_sum деп аталған, бірақ шығару кезінде қателесіп totla_sum деп жазылған.", "en": "Variable declared as total_sum, but printed as totla_sum. Python raises NameError." }, "buggyCode": "total_sum = 150\nprint(totla_sum)", "errorLine": 2, "errorType": "name", "tests": [{ "input": "", "expected": "150" }], "predict": { "options": ["150", "NameError: name 'totla_sum' is not defined", "None", "0"], "correctIndex": 1, "explanation": { "ru": "Python чувствителен к регистру и точному написанию букв. Переменная totla_sum не существует.", "kz": "Python әріптердің жазылуына қатал қарайды. totla_sum деген айнымалы жоқ.", "en": "Python is case-sensitive and spelling-strict. totla_sum is undefined." } }, "hints": { "ru": ["Сравните total_sum в строке 1 и totla_sum в строке 2.", "Исправьте имя на total_sum."], "kz": ["1-жолдағы total_sum мен 2-жолдағы totla_sum салыстырыңыз.", "Атын total_sum етіп түзетіңіз."], "en": ["Compare total_sum in line 1 and totla_sum in line 2.", "Fix the typo to total_sum."] } }, { "id": "bug-cond-assignment", "topicId": "conditions", "difficulty": "easy", "title": { "ru": "Присваивание = вместо сравнения ==", "kz": "Салыстыру == орнына меншіктеу =", "en": "Assignment = Instead of Equality ==" }, "desc": { "ru": "В условии if x = 10 стоит один знак равенства. В Python это синтаксическая ошибка: присваивание в условии запрещено.", "kz": "if x = 10 шартында бір теңдік тұр. Python-да шарт ішінде мән меншіктеуге болмайды.", "en": "Single = used in if statement. In Python, assignment in an if condition is a SyntaxError." }, "buggyCode": "x = int(input())\nif x = 10:\n    print(\"TEN\")\nelse:\n    print(\"OTHER\")", "errorLine": 2, "errorType": "syntax", "tests": [{ "input": "10", "expected": "TEN" }, { "input": "7", "expected": "OTHER" }], "predict": { "options": ["TEN", "SyntaxError: invalid syntax (cannot assign to expression here)", "OTHER", "NameError: x is undefined"], "correctIndex": 1, "explanation": { "ru": "Для проверки равенства используется оператор == (два знака равно). Один знак = служит для присваивания значения переменной.", "kz": "Теңдікті тексеру үшін == (екі теңдік) операторы қолданылады. Бір теңдік = мән беру үшін қызмет етеді.", "en": "Use == to test equality. Single = is for variable assignment." } }, "hints": { "ru": ["Замените x = 10 на x == 10."], "kz": ["x = 10 орнына x == 10 жазыңыз."], "en": ["Replace x = 10 with x == 10."] } }, { "id": "bug-cond-indentation", "topicId": "conditions", "difficulty": "easy", "title": { "ru": "Ошибка отступа в блоке if", "kz": "if блогындағы шегініс қатесі", "en": "IndentationError in if Block" }, "desc": { "ru": "Строка print(\"Positive\") написана без отступа под условием if. Python падает с ошибкой IndentationError: expected an indented block.", "kz": "print(\"Positive\") жолы if астында шегініссіз жазылған. Python IndentationError қатесін береді.", "en": "print(\"Positive\") lacks an indentation under if. Python raises IndentationError." }, "buggyCode": "n = int(input())\nif n > 0:\nprint(\"Positive\")\nelse:\n    print(\"Not positive\")", "errorLine": 3, "errorType": "indentation", "tests": [{ "input": "5", "expected": "Positive" }, { "input": "-3", "expected": "Not positive" }], "predict": { "options": ["Positive", "IndentationError: expected an indented block after 'if'", "Not positive", "SyntaxError: else without if"], "correctIndex": 1, "explanation": { "ru": "Тело условия if обязано выделяться отступом (4 пробела).", "kz": "if шартының ішіндегі код міндетті түрде шегініспен (4 бос орын) жазылуы тиіс.", "en": "The body of an if statement must be indented (4 spaces)." } }, "hints": { "ru": ["Добавьте 4 пробела перед print(\"Positive\") в строке 3."], "kz": ["3-жолдағы print(\"Positive\") алдына 4 бос орын шегініс қосыңыз."], "en": ["Add 4 spaces indentation before print(\"Positive\") on line 3."] } }, { "id": "bug-cond-logic-range", "topicId": "conditions", "difficulty": "medium", "title": { "ru": "Логическая ошибка: or вместо and", "kz": "Логикалық қате: and орнына or", "en": "Logic Bug: or Instead of and" }, "desc": { "ru": "Программа должна проверять, лежит ли оценка в диапазоне от 1 до 5 включительно. Однако из-за оператора or она выводит VALID для числа 100!", "kz": "Бағдарлама бағаның 1 мен 5 аралығында екенін тексеруі керек. Бірақ or операторының кесірінен 100 санына да VALID деп шығарады!", "en": "Program should check if grade is between 1 and 5. Due to or, it prints VALID for 100!" }, "buggyCode": "grade = int(input())\nif grade >= 1 or grade <= 5:\n    print(\"VALID\")\nelse:\n    print(\"INVALID\")", "errorLine": 2, "errorType": "logic", "tests": [{ "input": "4", "expected": "VALID" }, { "input": "10", "expected": "INVALID" }, { "input": "-2", "expected": "INVALID" }], "predict": { "options": ["INVALID для числа 10", "VALID для числа 10 (потому что 10 >= 1 истинно)", "SyntaxError", "TypeError"], "correctIndex": 1, "explanation": { "ru": "При операторе or достаточно истинности хотя бы одного условия. Для числа 10 условие 10 >= 1 истинно! Нужно использовать and или цепочку: 1 <= grade <= 5.", "kz": "or операторы кезінде бір шарттың орындалуы жеткілікті. 10 >= 1 ақиқат болғандықтан қате жұмыс істейді. and операторын қолдану қажет.", "en": "With or, 10 >= 1 is True so condition passes for 10. Use and or 1 <= grade <= 5." } }, "hints": { "ru": ["Замените or на and в условии: grade >= 1 and grade <= 5."], "kz": ["Шартағы or операторын and операторына ауыстырыңыз."], "en": ["Replace or with and: grade >= 1 and grade <= 5."] } }, { "id": "bug-loop-infinite", "topicId": "loops", "difficulty": "medium", "title": { "ru": "Бесконечный цикл: забытый инкремент i", "kz": "Шексіз цикл: i қадамын ұмыту", "en": "Infinite Loop: Missing Increment" }, "desc": { "ru": "Цикл while должен выводить числа от 0 до 4. Но счётчик i внутри цикла не увеличивается, из-за чего программа зависает в бесконечном цикле!", "kz": "while циклы 0-ден 4-ке дейін санауы керек, бірақ цикл ішінде i ұлғайтылмайды, сондықтан шексіз айналады!", "en": "while loop should print 0 to 4, but i is never incremented, causing an infinite loop!" }, "buggyCode": "i = 0\nwhile i < 5:\n    print(i)", "errorLine": 3, "errorType": "logic", "tests": [{ "input": "", "expected": "0\n1\n2\n3\n4" }], "predict": { "options": ["0 1 2 3 4", "Бесконечный вывод нулей 0 0 0 ... (зависание программы)", "IndexError", "0"], "correctIndex": 1, "explanation": { "ru": "Поскольку i остаётся равным 0, условие i < 5 всегда истинно. Необходимо увеличивать i на 1 на каждом шаге: i += 1.", "kz": "i әрқашан 0 болып қалғандықтан, i < 5 шарты үнемі орындалады. i += 1 қадамын қосу керек.", "en": "Since i stays 0, i < 5 is always True. You must increment i: i += 1." } }, "hints": { "ru": ["В конце тела цикла while добавьте шаг увеличения: i += 1."], "kz": ["while циклінің ішіне i += 1 қадамын қосыңыз."], "en": ["Add i += 1 inside the while loop body."] } }, { "id": "bug-loop-reset-accumulator", "topicId": "loops", "difficulty": "medium", "title": { "ru": "Обнуление суммы внутри цикла", "kz": "Цикл ішінде қосындыны нөлдеу", "en": "Resetting Sum Inside the Loop" }, "desc": { "ru": "Программа должна подсчитывать сумму чисел от 1 до 4 (1 + 2 + 3 + 4 = 10). Но переменная total обнуляется на каждой итерации, выводя 4!", "kz": "Бағдарлама 1-ден 4-ке дейінгі сандардың қосындысын табуы керек (10), бірақ total әр қадамда қайта нөлденіп, тек 4 шығарады!", "en": "Program should sum numbers 1 to 4 (10), but total is reset to 0 inside loop, printing 4!" }, "buggyCode": "for i in range(1, 5):\n    total = 0\n    total += i\nprint(total)", "errorLine": 2, "errorType": "logic", "tests": [{ "input": "", "expected": "10" }], "predict": { "options": ["10", "4 (значение последней итерации)", "0", "SyntaxError"], "correctIndex": 1, "explanation": { "ru": "Строка total = 0 находится внутри цикла, поэтому на каждом шаге накопленная сумма стирается. Инициализацию total = 0 нужно вынести ПЕРЕД циклом.", "kz": "total = 0 цикл ішінде тұр, сондықтан әр қадамда жиналған сома өшеді. total = 0 жолын циклдің СЫРТЫНА шығару қажет.", "en": "total = 0 is inside the loop, wiping previous progress. Move total = 0 before the loop." } }, "hints": { "ru": ["Вынесите total = 0 перед циклом for."], "kz": ["total = 0 жолын for циклінің алдына шығарыңыз."], "en": ["Move total = 0 before the for loop."] } }, { "id": "bug-loop-off-by-one", "topicId": "loops", "difficulty": "easy", "title": { "ru": "Ошибка на единицу: range(1, N)", "kz": "Бір санға қателесу: range(1, N)", "en": "Off-by-One in range(1, N)" }, "desc": { "ru": "Программа должна вывести числа от 1 до 5 включительно. Однако range(1, 5) останавливается на числе 4!", "kz": "Бағдарлама 1-ден 5-ке дейінгі сандарды шығаруы керек. Бірақ range(1, 5) 4 санына жетіп тоқтайды!", "en": "Program should output 1 to 5 inclusive. But range(1, 5) stops at 4!" }, "buggyCode": "for i in range(1, 5):\n    print(i)", "errorLine": 1, "errorType": "logic", "tests": [{ "input": "", "expected": "1\n2\n3\n4\n5" }], "predict": { "options": ["1 2 3 4 5", "1 2 3 4 (правая граница range не включается)", "0 1 2 3 4", "5"], "correctIndex": 1, "explanation": { "ru": "В функции range(start, stop) правая граница stop НЕ включается. Чтобы дойти до 5, нужно указать range(1, 6).", "kz": "range(start, stop) функциясында оң жақ stop шегі қосылмайды. 5-ке жету үшін range(1, 6) жазу керек.", "en": "In range(start, stop), the stop boundary is exclusive. To include 5, use range(1, 6)." } }, "hints": { "ru": ["Замените range(1, 5) на range(1, 6)."], "kz": ["range(1, 5) орнына range(1, 6) жазыңыз."], "en": ["Replace range(1, 5) with range(1, 6)."] } }, { "id": "bug-list-index-error", "topicId": "lists", "difficulty": "easy", "title": { "ru": "IndexError: индекс вне границ списка", "kz": "IndexError: тізім шегінен шығу", "en": "IndexError: List Index Out of Range" }, "desc": { "ru": "В списке из 3 элементов ученик пытается получить последний элемент по индексу 3. Программа падает с IndexError!", "kz": "3 элементтен тұратын тізімде оқушы 3-индекс арқылы соңғы элементті алмақшы болады, бірақ IndexError шығады.", "en": "In a 3-element list, student accesses index 3 to get the last element, causing IndexError!" }, "buggyCode": "items = [\"apple\", \"banana\", \"cherry\"]\nprint(items[3])", "errorLine": 2, "errorType": "index", "tests": [{ "input": "", "expected": "cherry" }], "predict": { "options": ["cherry", "IndexError: list index out of range", "None", "banana"], "correctIndex": 1, "explanation": { "ru": "Индексация в Python начинается с 0! В списке из 3 элементов индексы: 0 (\"apple\"), 1 (\"banana\"), 2 (\"cherry\"). Индекса 3 не существует.", "kz": "Python-да индекстеу 0-ден басталады! 3 элементтің индекстері: 0, 1, 2. 3-индекс жоқ.", "en": "Python indexing starts at 0! For 3 elements, indices are 0, 1, 2. Index 3 does not exist." } }, "hints": { "ru": ["Последний элемент имеет индекс 2 или -1: items[2] или items[-1]."], "kz": ["Соңғы элементтің индексі 2 немесе -1: items[2] немесе items[-1]."], "en": ["Last element has index 2 or -1: items[2] or items[-1]."] } }, { "id": "bug-list-append-assign", "topicId": "lists", "difficulty": "medium", "title": { "ru": "Присваивание результата .append() (None)", "kz": ".append() нәтижесін меншіктеу (None)", "en": "Assigning Result of .append() (None)" }, "desc": { "ru": "Метод .append() изменяет список на месте и возвращает None! Конструкция nums = nums.append(4) превращает список в None.", "kz": ".append() әдісі тізімді орнында өзгертеді және None қайтарады! nums = nums.append(4) тізімді жойып жібереді.", "en": ".append() modifies list in-place and returns None! nums = nums.append(4) replaces list with None." }, "buggyCode": "nums = [1, 2, 3]\nnums = nums.append(4)\nprint(nums)", "errorLine": 2, "errorType": "logic", "tests": [{ "input": "", "expected": "[1, 2, 3, 4]" }], "predict": { "options": ["[1, 2, 3, 4]", "None (потому что .append() ничего не возвращает)", "TypeError", "[4]"], "correctIndex": 1, "explanation": { "ru": "Методы списков .append(), .sort(), .reverse() изменяют объект на месте и возвращают None. Не нужно присваивать результат обратно переменной: просто nums.append(4).", "kz": ".append() әдісі None қайтарады. Оны қайта айнымалыға теңестірудің қажеті жоқ: жай ғана nums.append(4) деп жазыңыз.", "en": ".append() modifies in-place and returns None. Just write nums.append(4)." } }, "hints": { "ru": ["Уберите nums = во второй строке: напишите просто nums.append(4)."], "kz": ["2-жолдағы nums = алып тастаңыз: тек nums.append(4) қалдырыңыз."], "en": ["Remove nums = on line 2: just write nums.append(4)."] } }, { "id": "bug-str-immutable", "topicId": "lists", "difficulty": "medium", "title": { "ru": "TypeError: попытка изменить символ строки", "kz": "TypeError: жол таңбасын өзгертуге әрекет", "en": "TypeError: String Immutability" }, "desc": { "ru": "Строки в Python неизменяемы (immutable). Попытка s[0] = \"H\" приводит к ошибке TypeError: 'str' object does not support item assignment.", "kz": "Python-да мәтіндік жолдар өзгермейді (immutable). s[0] = \"H\" әрекеті TypeError қатесін тудырады.", "en": "Strings are immutable in Python. s[0] = \"H\" triggers TypeError: 'str' object does not support item assignment." }, "buggyCode": "s = \"hello\"\ns[0] = \"H\"\nprint(s)", "errorLine": 2, "errorType": "type", "tests": [{ "input": "", "expected": "Hello" }], "predict": { "options": ["Hello", "TypeError: 'str' object does not support item assignment", "hello", "IndexError"], "correctIndex": 1, "explanation": { "ru": "Строки нельзя менять по индексам. Чтобы изменить символ, создают новую строку с помощью срезов: s = \"H\" + s[1:] или s.capitalize().", "kz": "Жолды индексі арқылы өзгертуге болмайды. Жаңа жол жасау керек: s = \"H\" + s[1:] немесе s.capitalize().", "en": "Strings are immutable. Create a new string with slicing: s = \"H\" + s[1:]." } }, "hints": { "ru": ["Замените строку 2 на: s = \"H\" + s[1:]"], "kz": ["2-жолды былай түзетіңіз: s = \"H\" + s[1:]"], "en": ["Replace line 2 with: s = \"H\" + s[1:]"] } }, { "id": "bug-func-missing-return", "topicId": "functions", "difficulty": "medium", "title": { "ru": "Забытый return: функция возвращает None", "kz": "Ұмытылған return: функция None қайтарады", "en": "Missing return: Function Returns None" }, "desc": { "ru": "Функция add() вычисляет сумму, но забывает вернуть её через return. В результате переменная res получает значение None.", "kz": "add() функциясы қосындыны есептейді, бірақ return арқылы қайтаруды ұмытады. Нәтижесінде res мәні None болады.", "en": "add() computes sum but forgets to return it. Result variable res becomes None." }, "buggyCode": "def add(a, b):\n    total = a + b\n\nres = add(5, 7)\nprint(res)", "errorLine": 2, "errorType": "logic", "tests": [{ "input": "", "expected": "12" }], "predict": { "options": ["12", "None (функция без return возвращает None)", "0", "SyntaxError"], "correctIndex": 1, "explanation": { "ru": "Если в функции нет оператора return, она автоматически возвращает специальное значение None.", "kz": "Егер функцияда return операторы болмаса, ол автоматты түрде None мәнін қайтарады.", "en": "A Python function without return returns None by default." } }, "hints": { "ru": ["Добавьте return total внутри функции add."], "kz": ["add функциясының ішіне return total қосыңыз."], "en": ["Add return total inside function add."] } }, { "id": "bug-func-scope", "topicId": "functions", "difficulty": "hard", "title": { "ru": "Область видимости: локальная переменная вне функции", "kz": "Көріну аймағы: локальді айнымалыны сыртында қолдану", "en": "Variable Scope: Local Variable Outside" }, "desc": { "ru": "Переменная message создана внутри функции greet() и является локальной. Попытка вывести её снаружи функции вызывает NameError.", "kz": "message айнымалысы greet() функциясының ішінде жасалған. Оны сыртында шығаруға тырысу NameError тудырады.", "en": "Variable message is created inside greet() and is local. Accessing it outside triggers NameError." }, "buggyCode": "def greet(name):\n    message = f\"Hello, {name}!\"\n\ngreet(\"Alice\")\nprint(message)", "errorLine": 5, "errorType": "name", "tests": [{ "input": "", "expected": "Hello, Alice!" }], "predict": { "options": ["Hello, Alice!", "NameError: name 'message' is not defined (локальная переменная)", "None", "Alice"], "correctIndex": 1, "explanation": { "ru": "Переменные, объявленные внутри функции, недоступны вне её тела. Их нужно возвращать через return.", "kz": "Функция ішіндегі айнымалылар оның сыртында көрінбейді. Оларды return арқылы қайтару керек.", "en": "Variables declared inside a function are local. Return them via return." } }, "hints": { "ru": ["Верните message из функции: return message, и сохраните результат вызова: msg = greet(\"Alice\")."], "kz": ["message мәнін қайтарыңыз: return message, және оны сыртында айнымалыға меншіктеңіз: msg = greet(\"Alice\")."], "en": ["Return message from greet(): return message, and capture it: msg = greet(\"Alice\")."] } }, { "id": "bug-func-args-count", "topicId": "functions", "difficulty": "easy", "title": { "ru": "TypeError: неверное число аргументов", "kz": "TypeError: аргументтер саны сәйкес емес", "en": "TypeError: Argument Count Mismatch" }, "desc": { "ru": "Функция multiply(a, b) требует ровно два аргумента, но при вызове передали только один: multiply(6). Python выдаёт TypeError.", "kz": "multiply(a, b) функциясы екі аргумент талап етеді, бірақ шақырғанда тек біреуі ғана берілген: multiply(6).", "en": "multiply(a, b) requires 2 arguments, but called with only 1: multiply(6). Python raises TypeError." }, "buggyCode": "def multiply(a, b):\n    return a * b\n\nprint(multiply(6))", "errorLine": 4, "errorType": "type", "tests": [{ "input": "", "expected": "42" }], "predict": { "options": ["36", "TypeError: multiply() missing 1 required positional argument: 'b'", "None", "6"], "correctIndex": 1, "explanation": { "ru": "Если у параметра нет значения по умолчанию, его передача при вызове строго обязательна.", "kz": "Егер параметрдің әдепкі мәні болмаса, оған шақыру кезінде міндетті түрде мән беру керек.", "en": "If a parameter has no default value, passing it is strictly required." } }, "hints": { "ru": ["Передайте второй аргумент при вызове функции, например: multiply(6, 7)."], "kz": ["Функцияны шақырғанда екінші аргументті де беріңіз, мысалы: multiply(6, 7)."], "en": ["Pass the second argument when calling the function, e.g.: multiply(6, 7)."] } }] };
     const I18N = { "ru": { "back_catalog": "Каталог", "app_subtitle": "Интерактивный тренажёр отладки программ для 7–11 классов", "engine_loading": "Загрузка Python...", "engine_ready": "Python 3.11: Готов", "engine_busy": "Выполнение кода...", "engine_error": "Ошибка Python Runtime", "xp_label": "XP", "streak_label": "Серия", "mode_find": "1. Найди ошибку", "mode_fix": "2. Исправь код", "mode_predict": "3. Предскажи результат", "topic_select_label": "Тема уроков", "task_counter": "Задание {current} из {total}", "prev_task": "Назад", "next_task": "Вперёд", "status_solved": "Решено", "status_unsolved": "Не решено", "difficulty_easy": "Легко", "difficulty_medium": "Средне", "difficulty_hard": "Сложно", "hints_toggle": "Методическая подсказка", "find_title": "Режим 1: Поиск и классификация ошибки", "find_instructions": "1. Кликните по строке кода, в которой находится ошибка. 2. Выберите тип ошибки из списка ниже. 3. Нажмите кнопку «Проверить».", "selected_line_label": "Выбранная строка:", "no_line_selected": "не выбрана (нажмите на код)", "select_type_label": "Категория ошибки:", "btn_check_find": "Проверить найденную ошибку", "btn_goto_fix": "Исправить этот код →", "line_prefix": "Строка", "type_syntax": "Синтаксис (SyntaxError)", "type_syntax_desc": "Двоеточия, незакрытые скобки, кавычки", "type_name": "Имя переменной (NameError)", "type_name_desc": "Опечатка в названии, переменная не создана", "type_type": "Тип данных (TypeError)", "type_type_desc": "Несовместимые типы, например int + str", "type_indentation": "Отступы (IndentationError)", "type_indentation_desc": "Неверный сдвиг блока кода (Tab / пробелы)", "type_logic": "Логика (Logic Error)", "type_logic_desc": "Неверный знак сравнения, шаг цикла, условие", "type_index": "Индекс списка (IndexError)", "type_index_desc": "Выход за границы списка, сдвиг диапазона", "find_success_both": "Великолепно! Строка {line} и категория «{type}» определены абсолютно точно! (+25 XP)", "find_success_line": "Номер строки {line} найден правильно! Но категория ошибки другая, подумайте ещё. (+10 XP)", "find_success_type": "Категория «{type}» верна! Но ошибка допущена в другой строке кода. (+15 XP)", "find_wrong": "В строке {line} этой ошибки нет. Внимательно посмотрите на структуру кода или возьмите подсказку.", "explanation_title": "Разбор ошибки методистом:", "fix_title": "Режим 2: Редактирование и запуск тестов", "fix_instructions": "Исправьте код в редакторе ниже, запустите его для проверки или нажмите «Проверить решение», чтобы автоматически прогнать все тесты.", "btn_run": "Запустить (F9)", "btn_check_tests": "Проверить решение", "btn_reset_code": "Сбросить код", "btn_stop": "Остановить", "tab_console": "Консоль вывода", "tab_tests": "Тест-кейсы", "tab_stdin": "Входные данные (stdin)", "btn_clear_term": "Очистить", "th_input": "Входные (input)", "th_expected": "Ожидаемый вывод", "th_actual": "Ваш вывод", "th_status": "Статус", "test_passed": "Пройден", "test_failed": "Ошибка", "all_tests_passed": "Поздравляем! Все тесты пройдены успешно! Ошибка полностью устранена! (+25 XP)", "tests_failed_alert": "Некоторые тесты не прошли. Сравните ожидаемый и фактический результат в таблице.", "console_welcome": "# Редактор кода готов. Внесите исправления и нажмите «Проверить решение».", "stopped_msg": "Выполнение принудительно остановлено пользователем.", "timeout_error": "Превышен лимит времени (5 сек)! Возможно, в коде бесконечный цикл.", "predict_title": "Режим 3: Предсказание результата выполнения", "predict_question": "Что выведет данный фрагмент кода при запуске или какая ошибка возникнет?", "predict_correct": "Абсолютно верно! Отличное чтение кода! (+10 XP)", "predict_incorrect": "Неверно. Компьютер выполнит этот код иначе. Изучите объяснение ниже.", "confirm_reset": "Вы действительно хотите сбросить весь прогресс и набранные баллы?", "footer_text": "Ұстаз Лаб Educational Services — Интерактивные веб-приложения для педагогов и школьников.", "footer_copy": "© Ұстаз Лаб — Образовательное веб-приложение «Code Debugger»", "footer_catalog": "Каталог приложений", "footer_home": "Главная" }, "kz": { "back_catalog": "Каталог", "app_subtitle": "7–11 сыныптарға арналған код қателерін табу және түзету тренажёры", "engine_loading": "Python жүктелуде...", "engine_ready": "Python 3.11: Дайын", "engine_busy": "Код орындалуда...", "engine_error": "Python қатесі", "xp_label": "XP", "streak_label": "Серия", "mode_find": "1. Қатені тап", "mode_fix": "2. Кодты түзе", "mode_predict": "3. Нәтижені болжа", "topic_select_label": "Сабақ тақырыбы", "task_counter": "{total} тапсырмадан {current}", "prev_task": "Артқа", "next_task": "Алға", "status_solved": "Шешілді", "status_unsolved": "Орындалмаған", "difficulty_easy": "Оңай", "difficulty_medium": "Орташа", "difficulty_hard": "Күрделі", "hints_toggle": "Әдістемелік кеңес", "find_title": "1-режим: Қатені іздеу және жіктеу", "find_instructions": "1. Қате бар код жолын басыңыз. 2. Төмендегі тізімнен қате түрін таңдаңыз. 3. «Тексеру» батырмасын басыңыз.", "selected_line_label": "Таңдалған жол:", "no_line_selected": "таңдалмаған (кодты басыңыз)", "select_type_label": "Қате категориясы:", "btn_check_find": "Табылған қатені тексеру", "btn_goto_fix": "Бұл кодты түзету →", "line_prefix": "Жол", "type_syntax": "Синтаксис (SyntaxError)", "type_syntax_desc": "Қоснүкте, жабылмаған жақшалар, тырнақшалар", "type_name": "Айнымалы аты (NameError)", "type_name_desc": "Атаудағы қате, айнымалы құрылмаған", "type_type": "Деректер типі (TypeError)", "type_type_desc": "Үйлеспейтін типтер, мысалы int + str", "type_indentation": "Шегіністер (IndentationError)", "type_indentation_desc": "Код блогының дұрыс емес шегінісі (Tab / бос орындар)", "type_logic": "Логика (Logic Error)", "type_logic_desc": "Салыстыру белгісі, цикл қадамы, шарт қатесі", "type_index": "Тізім индексі (IndexError)", "type_index_desc": "Тізім шегінен шығу, индекс ауытқуы", "find_success_both": "Керемет! {line}-жол және «{type}» қатесі дәл анықталды! (+25 XP)", "find_success_line": "{line}-жол дұрыс табылды! Бірақ қате түрі басқаша, қайта ойланыңыз. (+10 XP)", "find_success_type": "«{type}» қате категориясы дұрыс! Бірақ қате басқа жолда. (+15 XP)", "find_wrong": "{line}-жолда бұл қате жоқ. Код құрылымын мұқият қарап шығыңыз.", "explanation_title": "Әдіскердің түсіндірмесі:", "fix_title": "2-режим: Өңдеу және тесттерді іске қосу", "fix_instructions": "Төмендегі редакторда қатені түзетіп, «Шешімді тексеру» батырмасымен барлық тесттерден өткізіңіз.", "btn_run": "Іске қосу (F9)", "btn_check_tests": "Шешімді тексеру", "btn_reset_code": "Кодты қалпына келтіру", "btn_stop": "Тоқтату", "tab_console": "Шығару консолі", "tab_tests": "Тест нәтижелері", "tab_stdin": "Кіріс мәндері (stdin)", "btn_clear_term": "Тазалау", "th_input": "Кіріс (input)", "th_expected": "Күтілетін нәтиже", "th_actual": "Сіздің нәтижеңіз", "th_status": "Күйі", "test_passed": "Өтті", "test_failed": "Қате", "all_tests_passed": "Құттықтаймыз! Барлық тесттер сәтті өтті! Қате толығымен түзелді! (+25 XP)", "tests_failed_alert": "Кейбір тесттер өтпеді. Кестедегі күтілетін және нақты нәтижені салыстырыңыз.", "console_welcome": "# Код редакторы дайын. Түзетулер енгізіп, «Шешімді тексеру» батырмасын басыңыз.", "stopped_msg": "Орындалу қолданушы тарапынан тоқтатылды.", "timeout_error": "Уақыт шегі асып кетті (5 сек)! Циклде шексіз қайталану болуы мүмкін.", "predict_title": "3-режим: Орындалу нәтижесін болжау", "predict_question": "Бұл кодты іске қосқанда экранға не шығады немесе қандай қате туындайды?", "predict_correct": "Өте дұрыс! Кодты тамаша түсінесіз! (+10 XP)", "predict_incorrect": "Дұрыс емес. Компьютер бұл кодты басқаша орындайды. Төмендегі түсініктемені оқыңыз.", "confirm_reset": "Барлық үлгерім мен жиналған ұпайларды нөлдегіңіз келе ме?", "footer_text": "Ұстаз Лаб Educational Services — Мұғалімдер мен оқушыларға арналған интерактивті веб-құралдар.", "footer_copy": "© Ұстаз Лаб — «Code Debugger» білім беру веб-қолданбасы", "footer_catalog": "Қолданбалар каталогы", "footer_home": "Басты бет" }, "en": { "back_catalog": "Catalog", "app_subtitle": "Interactive Code Debugging & Bug-Hunting Trainer for Grades 7–11", "engine_loading": "Loading Python...", "engine_ready": "Python 3.11: Ready", "engine_busy": "Executing code...", "engine_error": "Python Runtime Error", "xp_label": "XP", "streak_label": "Streak", "mode_find": "1. Find the Bug", "mode_fix": "2. Fix the Code", "mode_predict": "3. Predict Output", "topic_select_label": "Curriculum Topic", "task_counter": "Task {current} of {total}", "prev_task": "Prev", "next_task": "Next", "status_solved": "Solved", "status_unsolved": "Unsolved", "difficulty_easy": "Easy", "difficulty_medium": "Medium", "difficulty_hard": "Hard", "hints_toggle": "Pedagogical Hint", "find_title": "Mode 1: Locate & Classify the Bug", "find_instructions": "1. Click on the line of code containing the bug. 2. Select the bug type below. 3. Click «Check Bug».", "selected_line_label": "Selected Line:", "no_line_selected": "none (click a code line)", "select_type_label": "Error Category:", "btn_check_find": "Check Identified Bug", "btn_goto_fix": "Fix This Code →", "line_prefix": "Line", "type_syntax": "Syntax (SyntaxError)", "type_syntax_desc": "Colons, unclosed brackets, missing quotes", "type_name": "Variable Name (NameError)", "type_name_desc": "Typo in name, undefined variable, wrong case", "type_type": "Data Type (TypeError)", "type_type_desc": "Incompatible types, e.g. int + str", "type_indentation": "Indentation (IndentationError)", "type_indentation_desc": "Incorrect block indentation (Tab / spaces)", "type_logic": "Logic (Logic Error)", "type_logic_desc": "Wrong comparison operator, loop step, condition", "type_index": "List Index (IndexError)", "type_index_desc": "List index out of range, off-by-one", "find_success_both": "Brilliant! Line {line} and category «{type}» were identified with 100% accuracy! (+25 XP)", "find_success_line": "Line number {line} is correct! But the error category is different. (+10 XP)", "find_success_type": "Error category «{type}» is correct! But the bug is on a different line. (+15 XP)", "find_wrong": "Line {line} has no such error. Inspect the code structure or open the hint.", "explanation_title": "Teacher's Diagnostic Breakdown:", "fix_title": "Mode 2: Edit & Run Tests", "fix_instructions": "Fix the bug in the code editor below, test your solution or click «Submit & Test» to run all test cases.", "btn_run": "Run Code (F9)", "btn_check_tests": "Submit & Test", "btn_reset_code": "Reset Code", "btn_stop": "Stop", "tab_console": "Output Console", "tab_tests": "Test Cases", "tab_stdin": "Custom Input (stdin)", "btn_clear_term": "Clear", "th_input": "Input (stdin)", "th_expected": "Expected Output", "th_actual": "Your Output", "th_status": "Status", "test_passed": "Passed", "test_failed": "Failed", "all_tests_passed": "Congratulations! All test cases passed! The bug has been fixed! (+25 XP)", "tests_failed_alert": "Some test cases failed. Compare expected and actual output in the table.", "console_welcome": "# Code editor ready. Apply your fix and click «Submit & Test».", "stopped_msg": "Execution was manually stopped by user.", "timeout_error": "Execution timed out (5s)! Infinite loop detected.", "predict_title": "Mode 3: Predict Execution Output", "predict_question": "What will this code print when executed, or what error will occur?", "predict_correct": "Correct! Excellent code reading intuition! (+10 XP)", "predict_incorrect": "Not quite. Python will execute this differently. Read the explanation below.", "confirm_reset": "Are you sure you want to reset all progress and points?", "footer_text": "Ұстаз Лаб Educational Services — Interactive Web Tools for Teachers and Students.", "footer_copy": "© Ұстаз Лаб — Educational Web Application 'Code Debugger'", "footer_catalog": "Apps Catalog", "footer_home": "Home" } };
+    Object.assign(I18N.ru, {
+  "engine_ready": "Python готов",
+  "engine_error": "Python недоступен",
+  "btn_retry": "Повторить загрузку",
+  "load_hint": "Python не загрузился. Проверьте подключение и повторите загрузку. Код остаётся в редакторе.",
+  "lineLabel": "Строка {n}",
+  "go": "Перейти к строке {n}",
+  "run_status": "Запуск Python…",
+  "empty": "(пусто)",
+  "syntax": "Проверьте знаки в заголовке, открывающие и закрывающие скобки и кавычки.",
+  "indent": "Проверьте отступ этой строки и соседнего блока.",
+  "name": "Проверьте, было ли имя объявлено и совпадает ли его написание.",
+  "type": "Проверьте, подходят ли типы значений для этой операции.",
+  "index": "Проверьте индекс и длину последовательности.",
+  "value": "Проверьте формат входных данных и ожидаемый тип.",
+  "generic": "Проверьте операцию и данные в отмеченном месте."
+});
+    Object.assign(I18N.kz, {
+  "engine_ready": "Python дайын",
+  "engine_error": "Python қолжетімсіз",
+  "btn_retry": "Қайта жүктеу",
+  "load_hint": "Python жүктелмеді. Интернет байланысын тексеріп, қайта жүктеңіз. Код редакторда қалады.",
+  "lineLabel": "{n}-жол",
+  "go": "{n}-жолға өту",
+  "run_status": "Python іске қосылуда…",
+  "empty": "(бос)",
+  "syntax": "Блок тақырыбындағы тыныс белгілерін, жақшалар мен тырнақшалардың жұбын тексеріңіз.",
+  "indent": "Осы жол мен көршілес блоктың шегіністерін тексеріңіз.",
+  "name": "Атаудың алдын ала анықталғанын және дұрыс жазылғанын тексеріңіз.",
+  "type": "Мәндердің түрлері бұл амалға сәйкес келе ме, тексеріңіз.",
+  "index": "Индекс пен тізбектің ұзындығын тексеріңіз.",
+  "value": "Енгізілген деректердің пішімін және күтілетін түрін тексеріңіз.",
+  "generic": "Белгіленген жердегі амал мен деректерді тексеріңіз."
+});
+    Object.assign(I18N.en, {
+  "engine_ready": "Python ready",
+  "engine_error": "Python unavailable",
+  "btn_retry": "Retry Python",
+  "load_hint": "Python could not load. Check your connection and retry. Your code remains in the editor.",
+  "lineLabel": "Line {n}",
+  "go": "Go to line {n}",
+  "run_status": "Starting Python…",
+  "empty": "(empty)",
+  "syntax": "Check punctuation in the header and pairs of brackets and quotes.",
+  "indent": "Check the indentation of this line and its surrounding block.",
+  "name": "Check whether the name is defined and spelled consistently.",
+  "type": "Check whether the value types support this operation.",
+  "index": "Check the index against the sequence length.",
+  "value": "Check the input format and expected type.",
+  "generic": "Check the operation and its input at the indicated location."
+});
   </script>
 
   <!-- ОСНОВНАЯ ЛОГИКА ТРЕНАЖЁРА -->
@@ -1760,10 +1854,14 @@ _err_text = _stderr.getvalue()
       let mode3Solved = new Set();
 
       let worker = null;
-      let isWorkerReady = false;
+      let engineState = 'loading';
       let runRequestId = 0;
-      let runCallbacks = {};
-      let executionTimeout = null;
+      let pendingRun = null;
+      let startupTimer = null;
+      let lastDiagnostic = null;
+      const drafts = new Map();
+      const partialAwards = new Set();
+      const engineStatusBadge = document.getElementById('engineStatusBadge');
 
       const STORAGE_KEY = 'ustazlab_code_debugger_v1';
 
@@ -1834,6 +1932,7 @@ _err_text = _stderr.getvalue()
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.partial)) parsed.partial.forEach(key => partialAwards.add(key));
             xpScore = parsed.xp || 0;
             streak = parsed.streak || 0;
             if (Array.isArray(parsed.solved)) solvedTasks = new Set(parsed.solved);
@@ -1851,7 +1950,8 @@ _err_text = _stderr.getvalue()
             streak: streak,
             solved: Array.from(solvedTasks),
             m1: Array.from(mode1Solved),
-            m3: Array.from(mode3Solved)
+            m3: Array.from(mode3Solved),
+            partial: Array.from(partialAwards)
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
         } catch (e) { }
@@ -1869,121 +1969,108 @@ _err_text = _stderr.getvalue()
         saveStorage();
       }
 
+      function partialAward(task, part, points) {
+        const key = task.id + ':' + part;
+        if (mode1Solved.has(task.id) || partialAwards.has(key)) return;
+        partialAwards.add(key); addXP(points);
+      }
+
       function resetStreak() {
         streak = 0;
         saveStorage();
       }
 
       // 2. Инициализация Web Worker
-      // Only restart the runtime. Reinitializing the task would replace the editor text.
+      // Readiness belongs to this worker only. Replacing it settles the pending call.
       const retryPython = document.createElement('button');
       retryPython.type = 'button';
       retryPython.id = 'retryPython';
       retryPython.hidden = true;
-      retryPython.style.cssText = 'border:0;border-radius:12px;padding:8px 10px;color:#132c49;background:#fff;font:inherit;cursor:pointer';
       engineStatusText.after(retryPython);
-      function pythonUnavailable() {
-        const kk = currentLang === 'kz' || (currentLang !== 'en' && document.documentElement.lang === 'kk');
-        retryPython.textContent = kk ? 'Python қайта жүктеу' : currentLang === 'en' ? 'Retry Python' : 'Загрузить Python снова';
-        engineStatusText.hidden = true;
-        retryPython.hidden = false;
-        appendConsoleLine(kk ? 'Python жүктелмеді. Интернетті тексеріп, қайталаңыз. Код редакторда қалды.'
-          : currentLang === 'en' ? 'Python could not load. Check your connection and retry. Your code is still in the editor.'
-          : 'Python не загрузился. Проверьте интернет и повторите загрузку. Код остался в редакторе.', 'console-stderr');
+
+      function updateEngineUI() {
+        const strings = I18N[currentLang];
+        const stateKey = {loading:'engine_loading', ready:'engine_ready', running:'engine_busy', unavailable:'engine_error'};
+        engineStatusBadge.dataset.state = engineState;
+        engineStatusText.textContent = strings[stateKey[engineState]];
+        statusDot.className = 'status-dot ' + ({ready:'ready', running:'busy', unavailable:'error'}[engineState] || '');
+        btnRunEditor.disabled = btnTestEditor.disabled = engineState !== 'ready';
+        btnStopExecution.disabled = engineState !== 'running';
+        btnStopExecution.classList.toggle('active', engineState === 'running');
+        retryPython.textContent = strings.btn_retry;
+        retryPython.hidden = engineState !== 'unavailable';
       }
-      retryPython.onclick = spawnWorker;
-      window.addEventListener('online', () => { if (!retryPython.hidden) spawnWorker(); });
+
+      function settlePending(result) {
+        if (!pendingRun) return;
+        const {timer, resolve} = pendingRun;
+        pendingRun = null;
+        clearTimeout(timer);
+        resolve(result);
+      }
+
+      function releaseWorker() {
+        clearTimeout(startupTimer);
+        if (worker) { worker.onmessage = worker.onerror = null; worker.terminate(); worker = null; }
+        settlePending({cancelled:true});
+      }
+
+      function pythonUnavailable() {
+        releaseWorker();
+        engineState = 'unavailable';
+        updateEngineUI();
+        switchTab('console');
+        appendConsoleLine(I18N[currentLang].load_hint, 'console-stderr');
+      }
 
       function spawnWorker() {
-        retryPython.hidden = true;
-        engineStatusText.hidden = false;
-        btnRunEditor.disabled = btnTestEditor.disabled = true;
-        if (worker) {
-          try { worker.terminate(); } catch (e) { }
-        }
-
-        const scriptBlob = new Blob([document.getElementById('pyodideWorkerScript').textContent], { type: 'application/javascript' });
-        const workerURL = URL.createObjectURL(scriptBlob);
-        worker = new Worker(workerURL);
-        URL.revokeObjectURL(workerURL);
-
-        isWorkerReady = false;
-        statusDot.className = 'status-dot';
-        engineStatusText.textContent = I18N[currentLang].engine_loading;
-
-        worker.onmessage = (e) => {
-          const msg = e.data;
-          if (msg.type === 'ready') {
-            isWorkerReady = true;
-            statusDot.className = 'status-dot ready';
-            engineStatusText.textContent = I18N[currentLang].engine_ready;
-            btnRunEditor.disabled = false;
-            btnTestEditor.disabled = false;
-          } else if (msg.type === 'init_error') {
-            isWorkerReady = false;
-            statusDot.className = 'status-dot error';
-            engineStatusText.textContent = I18N[currentLang].engine_error || 'Ошибка Python Runtime';
-            pythonUnavailable();
-          } else if (msg.type === 'run_result') {
-            if (executionTimeout) {
-              clearTimeout(executionTimeout);
-              executionTimeout = null;
+        releaseWorker();
+        engineState = 'loading';
+        updateEngineUI();
+        let url;
+        try {
+          url = URL.createObjectURL(new Blob([document.getElementById('pyodideWorkerScript').textContent], {type:'application/javascript'}));
+          const active = worker = new Worker(url);
+          startupTimer = setTimeout(() => { if (worker === active) pythonUnavailable(); }, 60000);
+          active.onmessage = ({data:msg}) => {
+            if (worker !== active) return;
+            if (msg.type === 'ready' && engineState === 'loading') {
+              clearTimeout(startupTimer);
+              engineState = 'ready';
+              updateEngineUI();
+            } else if (msg.type === 'init_error') {
+              pythonUnavailable();
+            } else if (msg.type === 'run_result' && pendingRun && msg.id === pendingRun.id) {
+              engineState = 'ready';
+              updateEngineUI();
+              settlePending(msg);
             }
-            setExecutingState(false);
-            if (runCallbacks[msg.id]) {
-              runCallbacks[msg.id](msg);
-              delete runCallbacks[msg.id];
-            }
-          }
-        };
-
-        worker.onerror = (err) => {
-          setExecutingState(false);
-          isWorkerReady = false;
-          statusDot.className = 'status-dot error';
-          engineStatusText.textContent = I18N[currentLang].engine_error || 'Ошибка Python Runtime';
+          };
+          active.onerror = () => { if (active === worker) pythonUnavailable(); };
+        } catch {
           pythonUnavailable();
-        };
-      }
-
-      function setExecutingState(isExecuting) {
-        if (isExecuting) {
-          statusDot.className = 'status-dot busy';
-          engineStatusText.textContent = I18N[currentLang].engine_busy;
-          btnStopExecution.classList.add('active');
-          btnRunEditor.disabled = true;
-          btnTestEditor.disabled = true;
-        } else {
-          statusDot.className = 'status-dot ready';
-          engineStatusText.textContent = I18N[currentLang].engine_ready;
-          btnStopExecution.classList.remove('active');
-          btnRunEditor.disabled = false;
-          btnTestEditor.disabled = false;
+        } finally {
+          if (url) URL.revokeObjectURL(url);
         }
       }
+      retryPython.addEventListener('click', () => { if (engineState === 'unavailable') spawnWorker(); });
+      window.addEventListener('online', () => { if (engineState === 'unavailable') spawnWorker(); });
 
-      function executePythonCode(code, inputData, timeoutMs = 5000) {
-        return new Promise((resolve) => {
-          const reqId = ++runRequestId;
-          setExecutingState(true);
-
-          executionTimeout = setTimeout(() => {
+      function executePythonCode(code, inputData) {
+        if (engineState !== 'ready' || !worker) return Promise.resolve({cancelled:true});
+        return new Promise(resolve => {
+          const id = ++runRequestId;
+          engineState = 'running';
+          updateEngineUI();
+          const timer = setTimeout(() => {
+            if (pendingRun?.id !== id) return;
+            switchTab('console');
             appendConsoleLine(I18N[currentLang].timeout_error, 'console-stderr');
             spawnWorker();
-            setExecutingState(false);
-            resolve({ output: '', error: I18N[currentLang].timeout_error, duration: 5.0 });
-          }, timeoutMs);
-
-          runCallbacks[reqId] = (result) => {
-            resolve(result);
-          };
-
-          worker.postMessage({
-            type: 'run',
-            id: reqId,
-            code: code,
-            inputData: inputData
-          });
+          }, 5000);
+          pendingRun = {id, timer, resolve};
+          try { worker.postMessage({type:'run', id, code, inputData}); }
+          catch { pythonUnavailable(); }
         });
       }
 
@@ -1995,9 +2082,20 @@ _err_text = _stderr.getvalue()
         paneConsole.scrollTop = paneConsole.scrollHeight;
       }
 
+      // Prefer the current tab, then resume the last exercise when the browser reopens.
+      function rememberView(key, value) {
+        try { sessionStorage.setItem(key, value); } catch {}
+        try { localStorage.setItem(key, value); } catch {}
+      }
+      function restoreView(key) {
+        try { const value = sessionStorage.getItem(key); if (value !== null) return value; } catch {}
+        try { return localStorage.getItem(key); } catch { return null; }
+      }
       // 3. Переключение режимов
       function setMode(mode) {
+        if (engineState === 'running' && mode !== currentMode) btnStopExecution.click();
         currentMode = mode;
+        rememberView('code_debugger_mode', mode);
         [modeBtnFind, modeBtnFix, modeBtnPredict].forEach(b => b.classList.remove('active'));
         [viewModeFind, viewModeFix, viewModePredict].forEach(v => v.classList.remove('active'));
 
@@ -2023,6 +2121,10 @@ _err_text = _stderr.getvalue()
       function renderCurrentTask() {
         const task = APP_DATA.tasks[currentTaskIndex];
         if (!task) return;
+        if (engineState === 'running') btnStopExecution.click();
+        rememberView('code_debugger_task', task.id);
+        clearDiagnostic();
+        gradeResult.textContent = '';
 
         // Обновляем селектор темы
         topicSelect.value = task.topicId;
@@ -2065,12 +2167,14 @@ _err_text = _stderr.getvalue()
         codeLinesWrap.innerHTML = '';
         lines.forEach((lineText, idx) => {
           const lineNum = idx + 1;
-          const row = document.createElement('div');
+          const row = document.createElement('button');
+          row.type = 'button'; row.setAttribute('aria-pressed','false');
           row.className = 'code-line-row';
           row.setAttribute('data-line', lineNum);
           row.innerHTML = '<span class="code-line-num">' + lineNum + '</span><span class="code-line-text">' + escapeHtml(lineText || ' ') + '</span>';
           row.addEventListener('click', () => {
-            document.querySelectorAll('.code-line-row').forEach(r => r.classList.remove('selected'));
+            codeLinesWrap.querySelectorAll('.code-line-row').forEach(r => { r.classList.remove('selected'); r.setAttribute('aria-pressed','false'); });
+            row.setAttribute('aria-pressed','true');
             row.classList.add('selected');
             selectedLine = lineNum;
             selectedLineDisplay.textContent = I18N[currentLang].line_prefix + ' ' + lineNum;
@@ -2085,8 +2189,10 @@ _err_text = _stderr.getvalue()
         }
 
         // РЕЖИМ 2: ИСПРАВЬ КОД
-        const savedCode = localStorage.getItem('code_debugger_edit_' + task.id);
-        codeEditorTextarea.value = savedCode !== null ? savedCode : task.buggyCode;
+        const key = 'code_debugger_edit_' + task.id;
+        let savedCode = drafts.get(key);
+        if (savedCode === undefined) { try { savedCode = localStorage.getItem(key); } catch {} }
+        codeEditorTextarea.value = savedCode ?? task.buggyCode;
         updateEditorLineNumbers();
         diagnosticBox.style.display = 'none';
         renderTestsTable(task);
@@ -2147,14 +2253,14 @@ _err_text = _stderr.getvalue()
               .replace('{line}', task.errorLine)
               .replace('{selectedType}', wrongTitle);
           explanationCard.innerHTML = '<strong>' + I18N[currentLang].explanation_title + '</strong><br>' + escapeHtml(explanationText);
-          addXP(10);
+          partialAward(task, 'line', 10);
         } else if (!isLineCorrect && isTypeCorrect) {
           findFeedbackBox.classList.add('partial');
           feedbackHeaderRow.innerHTML = '<i class="fa fa-circle-half-stroke" style="color:#F59E0B; font-size:1.3rem;"></i> ' +
             I18N[currentLang].find_success_type
               .replace('{type}', categoryTitle);
           explanationCard.innerHTML = '<strong>' + I18N[currentLang].explanation_title + '</strong><br>' + escapeHtml(explanationText);
-          addXP(15);
+          partialAward(task, 'type', 15);
         } else {
           findFeedbackBox.classList.add('wrong');
           feedbackHeaderRow.innerHTML = '<i class="fa fa-circle-xmark" style="color:#F43F5E; font-size:1.3rem;"></i> ' +
@@ -2180,17 +2286,38 @@ _err_text = _stderr.getvalue()
       }
 
       // 5. Режим 2: редактор и тесты
+      const diagnosticGo = document.getElementById('diagnosticGo');
+      const gradeResult = document.getElementById('gradeResult');
+      function clearDiagnostic() {
+        lastDiagnostic = null; diagnosticText.textContent = '';
+        diagnosticBox.style.display = 'none'; diagnosticGo.hidden = true;
+        delete diagnosticBox.dataset.line;
+      }
       function updateEditorLineNumbers() {
         const count = codeEditorTextarea.value.split('\n').length;
-        let str = '';
-        for (let i = 1; i <= count; i++) str += i + '\n';
-        editorLineNumbers.textContent = str;
+        editorLineNumbers.replaceChildren();
+        for (let i = 1; i <= count; i++) {
+          const node = document.createElement('span'); node.textContent = i;
+          if (lastDiagnostic && lastDiagnostic.line === i) node.className = 'error-line';
+          editorLineNumbers.appendChild(node);
+        }
+        editorLineNumbers.scrollTop = codeEditorTextarea.scrollTop;
       }
-
-      codeEditorTextarea.addEventListener('input', () => {
-        updateEditorLineNumbers();
-        const task = APP_DATA.tasks[currentTaskIndex];
-        localStorage.setItem('code_debugger_edit_' + task.id, codeEditorTextarea.value);
+      function saveEdit() {
+        clearDiagnostic(); updateEditorLineNumbers();
+        const key = 'code_debugger_edit_' + APP_DATA.tasks[currentTaskIndex].id;
+        drafts.set(key, codeEditorTextarea.value);
+        try { localStorage.setItem(key, codeEditorTextarea.value); } catch {}
+      }
+      codeEditorTextarea.addEventListener('input', saveEdit);
+      diagnosticGo.addEventListener('click', () => {
+        if (!lastDiagnostic?.line) return;
+        const lines = codeEditorTextarea.value.split('\n'), index = lastDiagnostic.line - 1;
+        const start = lines.slice(0,index).reduce((sum,line) => sum + line.length + 1, 0);
+        codeEditorTextarea.focus();
+        codeEditorTextarea.setSelectionRange(start, start + lines[index].length);
+        const height = parseFloat(getComputedStyle(codeEditorTextarea).lineHeight);
+        codeEditorTextarea.scrollTop = Math.max(0, (index - 2) * height);
       });
 
       codeEditorTextarea.addEventListener('scroll', () => {
@@ -2199,13 +2326,14 @@ _err_text = _stderr.getvalue()
 
       // Поддержка Tab и умного Enter
       codeEditorTextarea.addEventListener('keydown', (e) => {
-        if (e.key === 'Tab') {
+        if (e.key === 'Escape') { btnResetEditor.focus(); }
+        else if (e.key === 'Tab' && !e.shiftKey) {
           e.preventDefault();
           const start = codeEditorTextarea.selectionStart;
           const end = codeEditorTextarea.selectionEnd;
           codeEditorTextarea.value = codeEditorTextarea.value.substring(0, start) + '    ' + codeEditorTextarea.value.substring(end);
           codeEditorTextarea.selectionStart = codeEditorTextarea.selectionEnd = start + 4;
-          updateEditorLineNumbers();
+          saveEdit();
         } else if (e.key === 'Enter') {
           const start = codeEditorTextarea.selectionStart;
           const lineStart = codeEditorTextarea.value.lastIndexOf('\n', start - 1) + 1;
@@ -2222,7 +2350,7 @@ _err_text = _stderr.getvalue()
             const end = codeEditorTextarea.selectionEnd;
             codeEditorTextarea.value = codeEditorTextarea.value.substring(0, start) + '\n' + indent + codeEditorTextarea.value.substring(end);
             codeEditorTextarea.selectionStart = codeEditorTextarea.selectionEnd = start + 1 + indent.length;
-            updateEditorLineNumbers();
+            saveEdit();
           }
         } else if (e.key === 'F9') {
           e.preventDefault();
@@ -2233,13 +2361,14 @@ _err_text = _stderr.getvalue()
       btnResetEditor.addEventListener('click', () => {
         const task = APP_DATA.tasks[currentTaskIndex];
         codeEditorTextarea.value = task.buggyCode;
-        updateEditorLineNumbers();
-        localStorage.removeItem('code_debugger_edit_' + task.id);
+        clearDiagnostic(); updateEditorLineNumbers();
+        const key = 'code_debugger_edit_' + task.id; drafts.delete(key);
+        try { localStorage.removeItem(key); } catch {}
       });
 
       btnStopExecution.addEventListener('click', () => {
-        spawnWorker();
-        setExecutingState(false);
+        if (engineState !== 'running') return;
+        spawnWorker(); switchTab('console');
         appendConsoleLine(I18N[currentLang].stopped_msg, 'console-system');
       });
 
@@ -2250,22 +2379,25 @@ _err_text = _stderr.getvalue()
       // Запуск кода в консоли
       btnRunEditor.addEventListener('click', async () => {
         switchTab('console');
-        appendConsoleLine('>>> Запуск Python...', 'console-system');
+        if (engineState !== 'ready') return;
+        clearDiagnostic(); updateEditorLineNumbers(); paneConsole.replaceChildren();
+        appendConsoleLine(I18N[currentLang].run_status, 'console-system');
         const code = codeEditorTextarea.value;
         const inputData = customStdinInput.value;
         const res = await executePythonCode(code, inputData);
 
+        if (res.cancelled || code !== codeEditorTextarea.value) return;
         if (res.output) appendConsoleLine(res.output, 'console-stdout');
         if (res.error) {
-          appendConsoleLine(res.error, 'console-stderr');
-          showDiagnostic(res.error);
-        } else {
-          diagnosticBox.style.display = 'none';
+          showDiagnostic(res);
+          appendConsoleLine(diagnosticText.textContent, 'console-stderr');
         }
       });
 
       // Запуск автоматических тестов
       btnTestEditor.addEventListener('click', async () => {
+        if (engineState !== 'ready') return;
+        gradeResult.textContent = ''; clearDiagnostic(); updateEditorLineNumbers();
         switchTab('tests');
         const task = APP_DATA.tasks[currentTaskIndex];
         const code = codeEditorTextarea.value;
@@ -2276,6 +2408,7 @@ _err_text = _stderr.getvalue()
         for (let i = 0; i < task.tests.length; i++) {
           const t = task.tests[i];
           const res = await executePythonCode(code, t.input);
+          if (res.cancelled || code !== codeEditorTextarea.value) return;
           const cleanOutput = (res.output || '').replace(/\r\n/g, '\n').trim();
           const cleanExpected = (t.expected || '').replace(/\r\n/g, '\n').trim();
           const passed = !res.error && cleanOutput === cleanExpected;
@@ -2284,9 +2417,9 @@ _err_text = _stderr.getvalue()
 
           const tr = document.createElement('tr');
           tr.innerHTML = `
-            <td>${t.input ? escapeHtml(t.input) : '<span style="color:#64748B;">(пусто)</span>'}</td>
-            <td><strong style="color:#38BDF8;">${escapeHtml(t.expected)}</strong></td>
-            <td><span style="color:${passed ? '#34D399' : '#FB7185'};">${escapeHtml(cleanOutput || (res.error ? 'Error' : ''))}</span></td>
+            <td>${t.input ? escapeHtml(t.input) : I18N[currentLang].empty}</td>
+            <td><strong style="color:#1d4ed8;">${escapeHtml(t.expected)}</strong></td>
+            <td><span style="color:${passed ? '#166534' : '#991b1b'};">${escapeHtml(cleanOutput || res.error || '')}</span></td>
             <td>
               <span class="test-badge ${passed ? 'pass' : 'fail'}">
                 <i class="fa ${passed ? 'fa-check' : 'fa-xmark'}"></i>
@@ -2296,7 +2429,7 @@ _err_text = _stderr.getvalue()
           `;
           testsTableBody.appendChild(tr);
 
-          if (res.error) showDiagnostic(res.error);
+          if (res.error) showDiagnostic(res);
         }
 
         if (allPassed) {
@@ -2307,9 +2440,10 @@ _err_text = _stderr.getvalue()
             addXP(25);
             renderTaskList();
           }
-          alert(I18N[currentLang].all_tests_passed);
+          gradeResult.textContent = I18N[currentLang].all_tests_passed;
         } else {
-          appendConsoleLine(I18N[currentLang].tests_failed_alert, 'console-stderr');
+          gradeResult.textContent = I18N[currentLang].tests_failed_alert;
+          appendConsoleLine(gradeResult.textContent, 'console-stderr');
         }
       });
 
@@ -2318,8 +2452,8 @@ _err_text = _stderr.getvalue()
         task.tests.forEach(t => {
           const tr = document.createElement('tr');
           tr.innerHTML = `
-            <td>${t.input ? escapeHtml(t.input) : '<span style="color:#64748B;">(пусто)</span>'}</td>
-            <td><strong style="color:#38BDF8;">${escapeHtml(t.expected)}</strong></td>
+            <td>${t.input ? escapeHtml(t.input) : I18N[currentLang].empty}</td>
+            <td><strong style="color:#1d4ed8;">${escapeHtml(t.expected)}</strong></td>
             <td><span style="color:#64748B;">—</span></td>
             <td><span style="color:#64748B;">—</span></td>
           `;
@@ -2327,23 +2461,20 @@ _err_text = _stderr.getvalue()
         });
       }
 
-      function showDiagnostic(errStr) {
-        let text = "";
-        if (errStr.includes("SyntaxError")) {
-          text = "<strong>Синтаксическая ошибка (SyntaxError):</strong> Проверьте наличие двоеточия ':' после if/else/for/def, закрыты ли кавычки и скобки.";
-        } else if (errStr.includes("IndentationError")) {
-          text = "<strong>Ошибка отступов (IndentationError):</strong> Все строки внутри блока должны иметь одинаковый отступ (4 пробела).";
-        } else if (errStr.includes("NameError")) {
-          text = "<strong>Неизвестное имя (NameError):</strong> Имя переменной или функции не найдено. Проверьте опечатки и регистр букв.";
-        } else if (errStr.includes("TypeError")) {
-          text = "<strong>Ошибка типов (TypeError):</strong> Попытка операции с несовместимыми типами данных (например, str и int). Используйте int() или str().";
-        } else if (errStr.includes("IndexError")) {
-          text = "<strong>Индекс за границами (IndexError):</strong> Запрошен элемент списка, которого нет. Помните: индексы начинаются с 0.";
-        } else {
-          text = "<strong>Ошибка выполнения:</strong> Внимательно изучите текст ошибки в консоли.";
-        }
-        diagnosticText.innerHTML = text;
-        diagnosticBox.style.display = 'flex';
+      function showDiagnostic(result) {
+        const strings = I18N[currentLang];
+        const name = String(result.error);
+        const key = ({SyntaxError:'syntax', IndentationError:'indent', TabError:'indent',
+          NameError:'name', UnboundLocalError:'name', TypeError:'type', IndexError:'index',
+          ValueError:'value', EOFError:'value'})[name] || 'generic';
+        const count = codeEditorTextarea.value.split('\n').length;
+        const n = Number.isInteger(result.line) && result.line >= 1 && result.line <= count ? result.line : 0;
+        lastDiagnostic = {error:name, line:n};
+        diagnosticBox.dataset.line = String(n);
+        diagnosticText.textContent = name + (n ? ' · ' + strings.lineLabel.replace('{n}', n) : '') + '. ' + strings[key];
+        diagnosticGo.textContent = strings.go.replace('{n}', n);
+        diagnosticGo.hidden = !n; diagnosticBox.style.display = 'flex';
+        updateEditorLineNumbers();
       }
 
       function switchTab(tab) {
@@ -2486,7 +2617,10 @@ _err_text = _stderr.getvalue()
 
       // 8. Локализация (RU, KZ, EN)
       function applyLanguage(lang) {
+        const previousDiagnostic = lastDiagnostic;
         currentLang = lang;
+        document.documentElement.lang = lang === 'kz' ? 'kk' : lang;
+        updateEngineUI();
         document.querySelectorAll('.lang-btn').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-lang') === lang);
         });
@@ -2500,6 +2634,10 @@ _err_text = _stderr.getvalue()
 
         initTopics();
         renderCurrentTask();
+        if (previousDiagnostic) {
+          showDiagnostic(previousDiagnostic);
+          paneConsole.querySelector('.console-stderr:last-child')?.replaceChildren(diagnosticText.textContent);
+        }
       }
 
       document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -2517,7 +2655,8 @@ _err_text = _stderr.getvalue()
           solvedTasks.clear();
           mode1Solved.clear();
           mode3Solved.clear();
-          localStorage.removeItem(STORAGE_KEY);
+          partialAwards.clear();
+          try { localStorage.removeItem(STORAGE_KEY); } catch {}
           updateScoreUI();
           renderCurrentTask();
         });
@@ -2542,10 +2681,18 @@ _err_text = _stderr.getvalue()
       }
 
       // Инициализация
-      loadStorage();
-      initTopics();
-      renderCurrentTask();
-      spawnWorker();
+      document.addEventListener('DOMContentLoaded', () => {
+        loadStorage();
+        try {
+          const id = restoreView('code_debugger_task');
+          const index = APP_DATA.tasks.findIndex(t => t.id === id);
+          if (index >= 0) currentTaskIndex = index;
+          const mode = restoreView('code_debugger_mode');
+          if (['find','fix','predict'].includes(mode)) currentMode = mode;
+        } catch {}
+        applyLanguage(window.UL_I18N?.lang === 'kk' ? 'kz' : 'ru');
+        setMode(currentMode); spawnWorker();
+      }, {once:true});
 
     })();
   </script>
