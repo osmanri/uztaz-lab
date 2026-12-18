@@ -27,18 +27,6 @@
 
   // Never expose the class, subject or notes on a shared home screen.
   function continuation(){
-    const plans=read('ul_planner',[]);
-    const records=Array.isArray(plans)?plans.filter(p=>p&&p.id&&p.parts&&['bundle','week','bridge'].includes(p.task)):[];
-    let account=null;
-    try {
-      if (!sessionStorage.getItem('teacher-session')) account=read('teacher-session',null)?.user?.id;
-    } catch {}
-    const key='ul_recent_lessons_'+account;
-    const recent=account?read(key,[]):[];
-    const byId=new Map(records.map(r=>[r.id,r]));
-    const owned=(Array.isArray(recent)?recent:[]).filter(item=>item&&!item.hidden&&byId.get(item.id)?.personalShortcut);
-    const last=owned.length?byId.get(owned[0].id):records.find(r=>!r.personalShortcut);
-    const draft=!records.length&&read('ul_context',{})?.topic;
     const link=$('tdContinue');
     const panel=$('tdRecent');
     panel.hidden=true;
@@ -47,6 +35,21 @@
     $('tdHide').onclick=null;
     $('tdContinueTopic').textContent='';
     $('tdContinueMeta').textContent='';
+    link.removeAttribute('href');
+    link.hidden=true;
+    $('tdSample').hidden=false;
+    // A temporary profile can coexist with old device records. Hide the entry
+    // point before reading those records; never reassign, erase or migrate them.
+    try {if(sessionStorage.getItem('teacher-session'))return;} catch {return;}
+    const plans=read('ul_planner',[]);
+    const records=Array.isArray(plans)?plans.filter(p=>p&&p.id&&p.parts&&['bundle','week','bridge'].includes(p.task)):[];
+    const account=read('teacher-session',null)?.user?.id;
+    const key='ul_recent_lessons_'+account;
+    const recent=account?read(key,[]):[];
+    const byId=new Map(records.map(r=>[r.id,r]));
+    const owned=(Array.isArray(recent)?recent:[]).filter(item=>item&&!item.hidden&&byId.get(item.id)?.personalShortcut);
+    const last=owned.length?byId.get(owned[0].id):records.find(r=>!r.personalShortcut);
+    const draft=!records.length&&read('ul_context',{})?.topic;
     link.href='/lesson#bundle';
     link.hidden=!last&&!draft;
     $('tdSample').hidden=!link.hidden;
