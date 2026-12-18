@@ -1,6 +1,6 @@
-import {organizer,el,hasCopy} from './lesson-files.js?v=6';
-import {guide,receiveShare} from './lesson-guide.js?v=7';
-import {command,offerBoard,closeBoard} from './lesson-board.js?v=9';
+import {organizer,el,hasCopy,inspectCopy,sha256} from './lesson-files.js?v=7';
+import {guide,receiveShare} from './lesson-guide.js?v=8';
+import {command,offerBoard,closeBoard} from './lesson-board.js?v=10';
 import {mountNearby} from './nearby.js?v=4';
 let localReader=null;
 import {pack,unpack} from './offline-folder.js?v=1';
@@ -269,10 +269,16 @@ function enter(session) {
 }
 
 async function getFile(ctx,f) {
-  if(ctx.local.has(f.path) && (!ctx.bucket || hasCopy(f,ctx.local))) return ctx.local.get(f.path).blob;
+  if(ctx.local.has(f.path) && (!ctx.bucket || hasCopy(f,ctx.local))){
+    const row=ctx.local.get(f.path);
+    if(!f.sha256 && !row.sha256)return row.blob;
+    if(await inspectCopy(f,row)==='verified')return row.blob;
+    if(!navigator.onLine || !ctx.bucket)throw Error('integrity');
+  }
   if(!navigator.onLine || !ctx.bucket) throw Error('offline');
   const {data,error}=await ctx.bucket.download(f.path);
   if(error || !valid(ctx) || (f.size && data.size!==f.size)) throw Error('download');
+  if(f.sha256 && await inspectCopy(f,{id:f.id,blob:data})!=='verified')throw Error('integrity');
   return data;
 }
 async function sync(ctx, uploads=[]) {
@@ -325,7 +331,7 @@ async function sync(ctx, uploads=[]) {
       if(!valid(ctx)) return;
       if(ctx.local.has(f.path)){
         const cached=ctx.local.get(f.path);
-        if(hasCopy(f,ctx.local)){
+        if(hasCopy(f,ctx.local) && ((!cached.sha256 && !f.sha256) || await inspectCopy(f,cached)==='verified')){
           if(!cached.id)await stored('readwrite',s=>s.put({...cached,id:f.id}));
           continue;
         }
@@ -336,6 +342,9 @@ async function sync(ctx, uploads=[]) {
         const blob=await getFile(ctx,f);
         if(!valid(ctx)) return;
         const row={...f,blob};
+        // New copy only. Old records remain untouched; do not invent a historical integrity reference.
+        try{row.sha256=await sha256(await blob.arrayBuffer());}catch{/* Readability/size only if unavailable. */}
+        if(!valid(ctx))return;
         await stored('readwrite',s=>s.put(row));
         ctx.local.set(f.path,row);
         draw(ctx);
@@ -374,7 +383,8 @@ function draw(ctx) {
   $('Nearby').dispatchEvent(new Event('files-ready'));
   list.replaceChildren();
   for(const f of ctx.org.render()) {
-    const local=hasCopy(f,ctx.local);
+    const checked=ctx.copyChecks?.get(f.path);
+    const local=checked?.available ?? hasCopy(f,ctx.local);
     const row=document.createElement('div');
     row.className='tf-item';
     const type=extension(f.name);
@@ -383,8 +393,14 @@ function draw(ctx) {
     icon.textContent=type.toUpperCase();
     const open=button(f.name,()=>show(ctx,f),'tf-open');
     const meta=document.createElement('small');
-    meta.textContent=(local?T('✓ Без интернета','✓ Офлайн'):T('Только в облаке','Тек бұлтта'))+' · '+Math.ceil(f.size/1024)+' КБ · '+new Date(f.date).toLocaleDateString('ru');
-    if(local) meta.className='tf-ready';
+    const label=!checked ? (local?T('Есть локальная копия','Жергілікті көшірме бар'):T('Нет локальной копии','Жергілікті көшірме жоқ'))
+      : checked.detail==='verified' ? T('✓ Копия проверена','✓ Көшірме тексерілді')
+      : checked.detail==='legacy' ? T('Копия читается · без SHA-256','Көшірме оқылады · SHA-256 жоқ')
+      : checked.detail==='corrupt' ? T('Копия повреждена','Көшірме бүлінген')
+      : checked.detail==='missing' ? T('Нет локальной копии','Жергілікті көшірме жоқ')
+      : T('Копия не подтверждена','Көшірме расталмады');
+    meta.textContent=label+' · '+Math.ceil(f.size/1024)+' КБ · '+new Date(f.date).toLocaleDateString('ru');
+    if(checked?.detail==='verified') meta.className='tf-ready';
     open.append(meta);
     const del=button(T('Удалить','Өшіру'),async()=>{
       if(working || !confirm(T('Удалить из облака и с устройств при обновлении? ','Бұлттан және жаңарту кезінде құрылғылардан өшірілсін бе? ')+f.name)) return;
@@ -461,7 +477,9 @@ async function show(ctx,f) {
         } catch { /* download remains available */ }
       }
     }
-  } catch { if(live()) $('Body').textContent=T('Нет копии на устройстве. Подключитесь к интернету и обновите список.','Құрылғыда көшірме жоқ. Интернетке қосылып, тізімді жаңартыңыз.'); }
+  } catch(e) { if(live()) $('Body').textContent=e?.message==='integrity'
+    ?T('Целостность локальной копии не подтверждена. Подключитесь к сети и обновите файл.','Жергілікті көшірменің тұтастығы расталмады. Желіге қосылып, файлды жаңартыңыз.')
+    :T('Нет копии на устройстве. Подключитесь к интернету и обновите список.','Құрылғыда көшірме жоқ. Интернетке қосылып, тізімді жаңартыңыз.'); }
 }
 function deviceMode(){
   document.getElementById('matFiles').classList.toggle('mat-offline',!navigator.onLine);
@@ -553,7 +571,7 @@ async function checkViewer(){
     const neutral=await (await caches.open('ul-pages')).match('/student-screen.html');
     if(!neutral?.ok||!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
     const assets=await caches.open('ul-files');
-    const urls=[import.meta.url,'./student-screen.js?v=2','./lesson-guide.js?v=7','./lesson-board.js?v=9','./lesson-files.js?v=6','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=4','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
+    const urls=[import.meta.url,'./student-screen.js?v=2','./lesson-guide.js?v=8','./lesson-board.js?v=10','./lesson-files.js?v=7','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=4','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
       './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=29','../css/teacher-files.css?v=8'];
     const found=await Promise.all(urls.map(u=>assets.match(new URL(u,import.meta.url),{ignoreVary:true})));
     if(found.some(r=>!r?.ok)) throw Error();

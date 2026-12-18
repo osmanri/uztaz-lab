@@ -1,5 +1,5 @@
 import {projectStudent,studentCommand} from './student-screen.js?v=2';
-import {T,el,action} from './lesson-files.js?v=6';
+import {T,el,action} from './lesson-files.js?v=7';
 import {unzipSync,strFromU8} from './files-vendor.js?v=1';
 
 // Read only slide text and embedded pictures. Ignore external links, scripts and OLE.

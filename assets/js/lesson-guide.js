@@ -1,4 +1,4 @@
-import {T,el,action} from './lesson-files.js?v=6';
+import {T,el,action} from './lesson-files.js?v=7';
 
 export function guide(host){
   const routes=[
