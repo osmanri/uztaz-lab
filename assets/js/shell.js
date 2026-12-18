@@ -104,6 +104,17 @@
   window.addEventListener('pageshow', function(e){
     if (e.persisted && document.getElementById('teacherFiles')) location.reload();
   });
+  // Only a pointer gesture that begins and ends on the actual backdrop dismisses a dialog.
+  function dismissOutside(d) {
+    let began=false;
+    const outside=e=>{const r=d.getBoundingClientRect();return e.target===d &&
+      (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom);};
+    d.addEventListener('pointerdown',e=>{began=outside(e);});
+    d.addEventListener('click',e=>{if(began && outside(e))d.close();began=false;});
+  }
+  const dialogStyle=document.createElement('link');dialogStyle.rel='stylesheet';
+  dialogStyle.href='/assets/css/dialogs.css?v=1';document.head.append(dialogStyle);
+  var profileOpener;
   var dlg;
   function build() {
     dlg = document.createElement('dialog');
@@ -115,7 +126,7 @@
       '<section><a class="pbtn primary" id="pfFiles" href="/my#teacherFiles"></a><button type="button" class="pbtn" id="pfFilesExit"></button></section>' +
       '<section><h3>' + T('Подписка Pro', 'Pro жазылымы') + '</h3>' +
       '<p>' + T('Без кода: все инструменты и 6 материалов ИИ в сутки. С кодом Pro: до 60 материалов в час.', 'Кодсыз: барлық құралдар және тәулігіне 6 ЖИ материалы. Pro кодымен: сағатына 60 материалға дейін.') + '</p>' +
-      '<div class="row"><input type="text" id="pfCode" maxlength="60" autocomplete="off" placeholder="' + T('Код доступа', 'Қол жеткізу коды') + '" aria-label="' + T('Код Pro', 'Pro коды') + '"><button type="button" class="pbtn primary" id="pfCheck">' + T('Проверить', 'Тексеру') + '</button></div>' +
+      '<div class="row"><input type="text" id="pfCode" maxlength="60" autocomplete="off" aria-describedby="pfStatus" placeholder="' + T('Код доступа', 'Қол жеткізу коды') + '" aria-label="' + T('Код Pro', 'Pro коды') + '"><button type="button" class="pbtn primary" id="pfCheck">' + T('Проверить', 'Тексеру') + '</button></div>' +
       '<div class="status" id="pfStatus" role="status"></div></section>' +
       '<section><h3>' + T('Мои данные', 'Менің деректерім') + '</h3>' +
       '<p>' + T('Уроки, материалы и избранное хранятся в этом браузере. Чтобы перенести их на другой компьютер, сохраните копию и загрузите её там.', 'Сабақтар, материалдар және таңдаулылар осы браузерде сақталады. Басқа компьютерге көшіру үшін көшірмені сақтап, сол жерде жүктеңіз.') + '</p>' +
@@ -131,7 +142,8 @@
     document.body.appendChild(dlg);
     var $ = function (id) { return dlg.querySelector('#' + id); };
     dlg.querySelector('.profile-close').onclick = function () { dlg.close(); };
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dismissOutside(dlg);
+    dlg.addEventListener('close',()=>{if(!dlg.open && profileOpener?.isConnected)profileOpener.focus({preventScroll:true});});
 
     function status(id, cls, msg) { var el = $(id); el.className = 'status ' + cls; el.textContent = msg; }
     function syncCode() {
@@ -204,13 +216,13 @@
   var sheet, opener;
   window.ULSheet = {
     open: function (title, lead, rows) {
-      opener = document.activeElement;
+      if(!sheet?.open)opener = document.activeElement;
       if (!sheet) {
         sheet = document.createElement('dialog');
         sheet.className = 'profile ui-sheet';
         sheet.setAttribute('aria-labelledby', 'uiSheetTitle');
-        sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
-        sheet.addEventListener('close', function () { if (opener && opener.focus) opener.focus(); });
+        dismissOutside(sheet);
+        sheet.addEventListener('close', function () { if (!sheet.open && opener?.isConnected) opener.focus({preventScroll:true}); });
         document.body.appendChild(sheet);
       }
       sheet.innerHTML = '<div class="profile-in"><div class="profile-head"><h2 id="uiSheetTitle"></h2><button type="button" class="profile-close" aria-label="' + T('Закрыть', 'Жабу') + '">' + svg('close') + '</button></div>' +
@@ -232,6 +244,9 @@
         sheet.querySelector('.ui-rows').appendChild(b);
       });
       if (sheet.showModal) { if (!sheet.open) sheet.showModal(); } else sheet.setAttribute('open', '');
+      // The explicit safe row (e.g. Cancel) is first for confirmations; otherwise focus Close.
+      const firstSafe=rows[0]?.icon==='back' && !rows[0].danger ? sheet.querySelector('.ui-rows button') : null;
+      (firstSafe || sheet.querySelector('.profile-close')).focus({preventScroll:true});
       return { close: function () { sheet.close(); }, feedback: feedback };
     }
   };
@@ -657,10 +672,11 @@
     out.textContent = T('Выйти и убрать офлайн-файлы','Шығу және офлайн файлдарды өшіру');
     out.onclick = window.ULFilesExit;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    dlg.querySelector('.profile-close').focus({preventScroll:true});
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-profile]');
-    if (b) { e.preventDefault(); openProfile(); }
+    if (b) { e.preventDefault(); profileOpener=b; openProfile(); }
   });
   if (location.hash === '#profile') openProfile();
 })();
