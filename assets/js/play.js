@@ -85,7 +85,7 @@
     var n = quiz.q.length, name = guestAlias;
     var pct = Math.round(score / n * 100);
     var verdict = pct >= 80 ? 'Отлично!' : pct >= 50 ? 'Хорошо, но есть что повторить.' : 'Стоит повторить тему.';
-    var text = (name ? name + ': ' : '') + score + ' из ' + n + ' (' + pct + '%) — «' + title + '»';
+    var text = (name ? name + ': ' : '') + score + L(' из ',' / ') + n + ' (' + pct + '%) — «' + title + '»';
     card.innerHTML = '<h2>' + score + ' из ' + n + '</h2><p class="pl-verdict">' + verdict + '</p>' +
       '<p data-noi18n>'+L('Повтор начнёт счёт с нуля. Результат можно скопировать; учителю он автоматически не отправляется.','Қайталағанда ұпай нөлден басталады. Нәтижені көшіріп алуға болады; ол мұғалімге автоматты түрде жіберілмейді.')+'</p><div class="qz-actions">' +
       '<a class="ai-btn ai-link" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' + encodeURIComponent(text) + '">В WhatsApp</a>' +
