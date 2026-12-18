@@ -170,10 +170,10 @@
   }
   /* Keep the labelled bookmark above the photo. The generic .an class turns
      an absolutely-positioned button relative and clips its hit target. */
-  #apps-catalog #catalogGrid .catalog-card .fav-btn{grid-column:2;grid-row:1;position:static!important;justify-self:end;min-height:44px;max-width:100%;padding:4px 6px!important;gap:4px!important;border-radius:8px!important;
+  #apps-catalog #catalogGrid .catalog-card .fav-btn{grid-column:2;grid-row:1;position:static!important;justify-self:end;min-height:44px;max-width:100%;padding:4px 6px!important;gap:0!important;border-radius:8px!important;
     font-size:12px!important;line-height:1.14!important;color:#13244a!important;background:transparent!important;border:0!important;box-shadow:none!important}
-  #apps-catalog #catalogGrid .catalog-card .fav-btn .ui-lbl{background:#fff;border-radius:4px;padding:3px 5px}
-  #apps-catalog #catalogGrid .catalog-card .fav-btn .ui-ico{background:#fff;width:21px;height:21px;border-radius:4px;padding:3px}
+  #apps-catalog #catalogGrid .catalog-card .fav-btn .ui-lbl{display:inline-flex;align-items:center;box-sizing:border-box;min-height:22px;background:#fff;border-radius:0 6px 6px 0;padding:3px 5px 3px 1px}
+  #apps-catalog #catalogGrid .catalog-card .fav-btn .ui-ico{background:#fff;width:22px;height:22px;border-radius:6px 0 0 6px;padding:3px}
   #apps-catalog #catalogGrid .catalog-card .fav-btn[aria-pressed=true] :is(.ui-lbl,.ui-ico){background:#17264b;color:#fff!important}
   #apps-catalog #catalogGrid .catalog-card .fav-btn:focus-visible{outline:2px solid #17264b!important;outline-offset:-2px!important;background:#fff!important}
   #apps-catalog #catalogGrid .catalog-card:focus-within{border-color:var(--poster-action)!important}
@@ -185,5 +185,10 @@
     #apps-catalog .catalog-toolbar{padding:10px}
     #apps-catalog .find-links{align-items:stretch}
     #apps-catalog .find-links a{min-width:0;overflow-wrap:anywhere}
+  }
+  @media (max-width:360px){
+    /* Keep long Kazakh category words together beside the full bookmark label. */
+    #apps-catalog #catalogGrid .catalog-card .catalog-card-badge{padding:3px 6px}
+    #apps-catalog #catalogGrid .catalog-card .catalog-card-badge i{display:none}
   }
 }
