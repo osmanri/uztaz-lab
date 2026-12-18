@@ -2294,7 +2294,7 @@
       },
 
       exportCustomTimelineJSON() {
-        const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(this.customEvents, null, 2));
+        const dataStr = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(this.customEvents, null, 2));
         const a = document.createElement('a');
         a.setAttribute('href', dataStr);
         a.setAttribute('download', 'custom_history_timeline.json');

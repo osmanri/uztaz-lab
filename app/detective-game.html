@@ -5463,7 +5463,7 @@ class DetectiveGameApp {
 
   exportCaseJson() {
     if (!this.editorCase) return;
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.editorCase, null, 2));
+    const dataStr = "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.editorCase, null, 2));
     const a = document.createElement('a');
     a.href = dataStr;
     a.download = `${this.editorCase.id}.json`;

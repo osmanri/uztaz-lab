@@ -1,3 +1,4 @@
+import { sorExportReady } from './sor-export-ready.js?v=1';
 import { grid, tr } from './score-grid.js?v=12';
 import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
 /* SOR/SOCh results analysis: all numbers are computed here, the AI only writes the text around them. */
@@ -233,7 +234,9 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
   $('anWord').addEventListener('click', function () {
     if (!stats) return;
     const lang=$('anLang').value,t=performance.now();
-    const format=window.ULDocx.toPdf?'pdf':'docx',last=recentDownloads.get(format);
+    const format=window.ULDocx?.toPdf?'pdf':'docx';
+    if (!sorExportReady(format)) return;
+    const last=recentDownloads.get(format);
     if(last?.stats===stats && last.lang===lang && t-last.time<1000)return;
     var title = heading();
     const report = $('anText').cloneNode(true);

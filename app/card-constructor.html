@@ -686,6 +686,8 @@
         gap: 8px !important;
       }
     }
+
+    .d10-label [lang="kk"],html:lang(kk) .d10-label [lang="ru"]{display:none}html:lang(kk) .d10-label [lang="kk"]{display:inline}
   </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
@@ -731,7 +733,7 @@
         <i class="fas fa-th"></i> Все карточки
       </button>
       <button class="mode-pill-btn" id="btnTabPrint" onclick="switchAppMode('print')">
-        <i class="fas fa-print"></i> Печать А4
+        <i class="fas fa-print" aria-hidden="true"></i> <span class="d10-label" data-noi18n><span lang="ru">Макет A4</span><span lang="kk">A4 үлгісі</span></span>
       </button>
     </div>
 
@@ -1005,8 +1007,8 @@
           <div class="tool-box-title m-0">
             <i class="fas fa-print"></i> Настройка печати карточек на листе А4
           </div>
-          <button class="btn btn-brand-gradient" onclick="window.print()">
-            <i class="fas fa-print"></i> Распечатать / Сохранить в PDF
+          <button class="btn btn-brand-gradient" data-command="browser-print" onclick="window.print()">
+            <i class="fas fa-print" aria-hidden="true"></i> <span class="d10-label" data-noi18n><span lang="ru">Печать в браузере</span><span lang="kk">Браузерде басып шығару</span></span>
           </button>
         </div>
 
@@ -1658,7 +1660,7 @@
 
     // --- ИМПОРТ И ЭКСПОРТ В JSON ---
     function exportDeckJson() {
-      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(deckData, null, 2));
+      const dataStr = "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(deckData, null, 2));
       const downloadAnchor = document.createElement('a');
       downloadAnchor.setAttribute("href", dataStr);
       downloadAnchor.setAttribute("download", `cards_${(deckData.title || 'deck').replace(/[\s/\\:]/g, '_')}.json`);

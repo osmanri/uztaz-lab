@@ -8662,7 +8662,7 @@ class BoardGameApp {
 
   // --- EXPORT & IMPORT ---
   exportGameJson() {
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.editorGame, null, 2));
+    const dataStr = "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.editorGame, null, 2));
     const dlAnchor = document.createElement('a');
     dlAnchor.setAttribute("href", dataStr);
     dlAnchor.setAttribute("download", (this.editorGame.id || "board-game") + ".json");

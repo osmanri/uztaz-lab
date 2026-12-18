@@ -294,7 +294,7 @@
     function done() { var t = b.textContent; b.textContent = 'Скопировано'; setTimeout(function () { b.textContent = t; }, 1600); }
     ULLib.copyText(kv && kv.has ? kv.text() : lastText).then(done);
   });
-  // Word opens an HTML file saved as .doc, so no library is needed
+  // Export the currently selected audience as a DOCX; no disguised HTML fallback.
   document.getElementById('aiWord').addEventListener('click', function () {
     var name = (lastData && lastData.topic) || 'material';
     ULLib.wordDownload(kv ? kv.name(name) : name, kv ? kv.html() : out.innerHTML);

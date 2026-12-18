@@ -2,6 +2,7 @@
 // descriptors with points), variant B made by the computer or by AI, a check of the whole work, dependent fields
 // updated only after the teacher confirms, and the student and teacher versions as Word, PDF and print.
 // Works are kept in this browser (ul_sor_works); nothing is sent anywhere except the AI requests the teacher starts.
+import { sorExportReady } from './sor-export-ready.js?v=1';
 import {
   assessmentTemplate, readTemplate, workFromTemplate, templateLimit,
   newWork, newTask, copyAssessment, example, check, variantB, findExample, format, points, total, LEVELS,
@@ -684,9 +685,11 @@ function preview() {
 }
 function exportDoc(kind) {
   // the "Скачать PDF" row next to Word asks this button for the same content
-  if (kind === 'word' && window.ULDocx.toPdf) { kind = 'pdf'; window.ULDocx.toPdf = false; }
+  if (kind === 'word' && window.ULDocx?.toPdf) { kind = 'pdf'; window.ULDocx.toPdf = false; }
+  if (kind !== 'print' && !sorExportReady(kind)) return;
   const problems = runCheck(false);
   const go = () => {
+    if (kind !== 'print' && !sorExportReady(kind)) return; // confirmation can arrive later
     const h = html(), name = fileTitle();
     if (kind === 'print') return printHtml(h);
     const file = kind === 'pdf' ? window.ULPdf.download(name, h, '') : window.ULDocx.download(name, h, '');

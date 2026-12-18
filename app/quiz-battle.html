@@ -7040,7 +7040,7 @@ class QuizBattleApp {
   }
 
   exportQuizJson() {
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.editorQuiz, null, 2));
+    const dataStr = "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.editorQuiz, null, 2));
     const dlAnchor = document.createElement('a');
     dlAnchor.setAttribute("href", dataStr);
     dlAnchor.setAttribute("download", (this.editorQuiz.id || "quiz") + ".json");

@@ -3256,7 +3256,7 @@
       },
 
       exportCustomQuizJSON() {
-        const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(this.customQuestions, null, 2));
+        const dataStr = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(this.customQuestions, null, 2));
         const a = document.createElement('a');
         a.href = dataStr;
         a.download = 'kazakhstan_custom_quiz_tasks.json';

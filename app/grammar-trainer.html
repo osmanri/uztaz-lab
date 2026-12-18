@@ -3592,7 +3592,7 @@
       },
 
       exportCustomSetsJSON() {
-        const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(this.customQuestions, null, 2));
+        const dataStr = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(this.customQuestions, null, 2));
         const downloadAnchor = document.createElement('a');
         downloadAnchor.setAttribute('href', dataStr);
         downloadAnchor.setAttribute('download', 'grammar_custom_sets.json');

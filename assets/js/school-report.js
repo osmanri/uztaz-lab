@@ -1,3 +1,4 @@
+import { sorExportReady } from './sor-export-ready.js?v=1';
 import { gradeStats } from './score-model.js?v=6';
 import { grid, tr } from './score-grid.js?v=12';
 /* Whole-school SOR/SOCh report: the table is parsed and counted in the browser, names never leave it.
@@ -86,7 +87,7 @@ import { grid, tr } from './score-grid.js?v=12';
     var s = eligible.slice().sort(function (a, b) { return b.kach - a.kach || b.sou - a.sou; });
     function line(g) { return esc(g.cls) + ' ' + esc(g.subj) + ' (' + T('качество') + ' ' + dc(g.kach) + '%, ' + T('СОУ') + ' ' + dc(g.sou) + '%)'; }
     var k = Math.min(3, Math.floor(s.length / 2)), best = s.slice(0, k), worst = s.slice(-k).reverse();
-    return '<div class="sc-cols"><div><h4>' + T('Сильные результаты') + '</h4><ul>' + best.map(function (g) { return '<li>' + line(g) + '</li>'; }).join('') + '</ul></div><div><h4>' + T('Требуют внимания') + '</h4><ul>' + worst.map(function (g) { return '<li>' + line(g) + '</li>'; }).join('') + '</ul></div></div><p class="qz-hint">' + T('В рейтинг берутся группы от 5 учеников. Жёлтым в таблице отмечены группы с качеством знаний ниже среднего по школе более чем на 10 пунктов, зелёным выше.') + '</p>';
+    return '<div class="sc-cols"><div><h4>' + T('Сильные результаты') + '</h4><ul>' + best.map(function (g) { return '<li>' + line(g) + '</li>'; }).join('') + '</ul></div><div><h4>' + T('Требуют внимания') + '</h4><ul>' + worst.map(function (g) { return '<li>' + line(g) + '</li>'; }).join('') + '</ul></div></div><p class="qz-hint">' + tr('В рейтинг включены группы от 5 учеников. Порог для сравнения качества знаний с общим показателем школы — более 10 процентных пунктов вверх или вниз.', 'Рейтингке кемінде 5 оқушысы бар топтар қатысады. Білім сапасын мектептің жалпы көрсеткішімен салыстыру шегі — жоғары не төмен қарай 10 пайыздық тармақтан артық.') + '</p>';
   }
 
   function summary(r) {
@@ -143,7 +144,7 @@ import { grid, tr } from './score-grid.js?v=12';
     return { title: title, html: $('scOut').innerHTML + $('scText').innerHTML };
   }
   $('scWord').addEventListener('click', function () {
-    if (!rep) return;
+    if (!rep || !sorExportReady(window.ULDocx?.toPdf?'pdf':'docx')) return;
     var d = docHtml();
     var file = window.ULDocx.download('svodnyj-otchet-' + new Date().toISOString().slice(0, 10), d.html, d.title);
     if (window.ULToast) window.ULToast(tr('Начато скачивание: ', 'Жүктеу басталды: ') + file);
