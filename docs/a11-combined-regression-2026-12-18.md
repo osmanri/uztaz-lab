@@ -109,3 +109,57 @@
 * T37: RU 320 px online, 1/16 отказ, исходный лог не сообщает подробность пустого AssertionError; нельзя установить причину или считать случай ложным без диагностики.
 
 Не скрывать эти измерения последующей удачной выборкой. Повторить проблемные сценарии и финальную проверку принятой версии после подтверждённых исправлений.
+
+## Финальная объединённая рабочая версия
+
+Проверена точная версия `36620336165c69d2a8d2f20b62db04a3516b0245`, дерево `c601cafbf7dc7a092d8cbb84afab032a77a72fc5`, GitHub `d396c1e458b0dbb599f64fb60dd2218d1c765e83`, SW `17152d122c3a`. Исправления T07 и теста T37 вместе с T03. Манифест совпал, 72/72 Node.
+
+- T07: [полный отчёт](a11-escape-room-tablet.md). 48/48 сквозных комбинаций на 12 ширинах, независимые 28/28 конфигураций геометрии всех 24 встроенных комнат; исходные 4 отказа и отвергнутый первый вариант сохранены.
+- T37: [разбор](t37-target-geometry.md). Измерение 43,99993896484375 вместо 44 во время чистого CSS-переноса; исправлен тест с конечным ожиданием, порог 44 не снижен. 8/8 на 320 px с реальным браузерным касанием у обоих краёв, включая отключённый origin; код конструктора молекул не изменён.
+
+**Финал: 40/40 скриптов, 47/47 инструментов, 805 отметок PASS в отчёте (797 прямых строк PASS и 8 состояний T08, извлечённых из JSON; не число уникальных сценариев), отказов 0.** Повторён весь расширенный профиль на неизменяемом архиве текущего коммита, включая новую проверку фокуса T03. Запрошены ширины 320/390/768/1280 там, где скрипт поддерживает параметр; некоторые оставляют свои исходные размеры. Все Git blobs и manifest проверены перед и после; только синтетические данные и локальный Chromium.
+
+| Карта | Скрипт | Отметок PASS |
+|:--|:--|--:|
+| T01 | `tests/countdown-visibility-browser.py` | 16 |
+| T02 | `tests/randomizer-narrow-browser.py` | 16 |
+| T03 | `tests/spinner-physical-browser.py` | 48 |
+| T03 | `tests/spinner-round-browser.py` | 16 |
+| T03 | `tests/spinner-close-focus-browser.py` | 32 |
+| T04 | `tests/quiz-battle-browser.py` | 16 |
+| T05 | `tests/word-match-browser.py` | 16 |
+| T06 | `tests/sentence-builder-browser.py` | 16 |
+| T07 | `tests/escape-room-browser.py` | 16 |
+| T08 | `tests/crossword-print-browser.py` | 8 |
+| T09, T10 | `tests/board-and-cards-browser.py` | 16 |
+| T11, T12 | `tests/ideas-and-qr-browser.py` | 32 |
+| T13, T14 | `tests/cloud-and-detective-browser.py` | 32 |
+| T15, T16 | `tests/timeline-and-map-browser.py` | 32 |
+| T17, T18 | `tests/fractions-and-coordinates-browser.py` | 32 |
+| T19, T20 | `tests/equations-and-graphs-browser.py` | 32 |
+| T21, T22 | `tests/examples-and-loto-browser.py` | 32 |
+| T23, T24 | `tests/shop-and-tasks-browser.py` | 32 |
+| T25, T26 | `tests/mental-and-composition-browser.py` | 32 |
+| T27, T28 | `tests/probability-and-pythagoras-browser.py` | 32 |
+| T29 | `tests/time-browser.py` | 16 |
+| T30 | `tests/python-runtime-browser.py` | 16 |
+| T31 | `tests/code-debugger-browser.py` | 4 |
+| T31 | `tests/code-debugger-cold-browser.py` | 8 |
+| T32 | `tests/economic-model-browser.py` | 16 |
+| T33 | `tests/electric-circuits-browser.py` | 16 |
+| T34 | `tests/lens-simulator-browser.py` | 16 |
+| T35 | `tests/motion-simulator-browser.py` | 16 |
+| T36 | `tests/periodic-table-browser.py` | 16 |
+| T37 | `tests/molecule-constructor-browser.py` | 16 |
+| T38 | `tests/cell-structure-browser.py` | 16 |
+| T39 | `tests/photosynthesis-browser.py` | 16 |
+| T40 | `tests/aac-board-browser.py` | 16 |
+| T41 | `tests/adapted-task-builder-browser.py` | 16 |
+| T42 | `tests/adaptive-reader-browser.py` | 16 |
+| T43 | `tests/differentiated-tasks-browser.py` | 16 |
+| T44 | `tests/grammar-trainer-browser.py` | 16 |
+| T45 | `tests/reading-comprehension-browser.py` | 17 |
+| T46 | `tests/syllable-builder-browser.py` | 16 |
+| T47 | `tests/visual-schedule-browser.py` | 16 |
+
+Результат подтверждает локальный технический стенд A11 и не подменяет проверку физического принтера, MS Office, камеры, экранного диктора, школьного ПК, всех произвольных пользовательских материалов или реальной предметной экспертизы. Офлайн-эмуляция и отключение origin различаются. Решение A13 остаётся «выпуск запрещён» до обязательных P/Q/B/C и отдельного согласия владельца; репозиторий не опубликован в main этой серией.
