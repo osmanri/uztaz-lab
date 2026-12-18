@@ -20,6 +20,7 @@ const clean = (v, max) => (typeof v === "string" || Number.isFinite(v) ? String(
 
 // What the assistant can produce. Each task adds a short instruction to the shared system prompt.
 const TASKS = {
+  fragment: "Переработай только одну переданную строку задания по просьбе учителя, сохрани учебный смысл. Ответ: только одна строка для замены. Не добавляй ключи, другие задания или метаданные.",
   sorvariant: `По заданиям варианта А составь параллельный вариант Б для суммативного оценивания: тот же тип задания, та же цель обучения, та же сложность и то же число шагов, другие числа или другой материал. Если в задании пример с вычислением, ответ Б вычисли точно. Выведи только строки, по одной на задание, строго в формате:
 @@номер | текст задания варианта Б | ответ варианта Б
 Номер совпадает с номером задания варианта А. Без пояснений, без нумерации вне формата, без символа | внутри текста.`,
@@ -123,13 +124,18 @@ export async function POST(request) {
   const task = clean(body.task, 20);
   if (!Object.hasOwn(TASKS, task)) return json({ status: "error", message: "Выберите, что нужно подготовить." }, 400);
 
-  const needsSource = ['adapt','translate','docgame','sorvariant'].includes(task);
+  if(task==='fragment'&&(!['ru','kk'].includes(body.lang)||Object.keys(body).some(k=>!['task','lang','source','notes'].includes(k))||
+      typeof body.source!=='string'||body.source.trim().length<2||body.source.length>1800||/[\r\n]/.test(body.source)||
+      typeof body.notes!=='string'||!body.notes.trim()||body.notes.length>380)){
+    return json({status:'error',message:'Нужны одна выбранная строка и просьба учителя.'},400);
+  }
+  const needsSource = ['fragment','adapt','translate','docgame','sorvariant'].includes(task);
   const isDoc = ['parents','character','protocol','report','schoolreport'].includes(task);
   const subject = isDoc ? '' : clean(body.subject, 80);
   const grade = clean(body.grade, 20);
   const topic = task === "adapt" || task === "translate" ? "" : clean(body.topic, 200);
   const source = needsSource ? clean(body.source, 6000) : "";
-  if (needsSource && source.length < 10) return json({ status: "error", message: "Вставьте исходный текст задания или материала." }, 400);
+  if (needsSource && task!=='fragment' && source.length < 10) return json({ status: "error", message: "Вставьте исходный текст задания или материала." }, 400);
   if (isDoc && !topic) return json({ status: "error", message: "Напишите, о чём документ." }, 400);
   if (!needsSource && task !== "zamena" && !isDoc && (!subject || !topic)) return json({ status: "error", message: "Укажите предмет и тему." }, 400);
   if (task === "zamena" && !subject) return json({ status: "error", message: "Укажите предмет." }, 400);

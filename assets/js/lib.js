@@ -120,6 +120,13 @@
     store(list);
     return rec.id;
   }
+  // Add a verified version without evicting old material or silently truncating it on a full device.
+  function saveRevision(id, before, next) {
+    var list = all(), old = list.find(function (r) { return r.id === id; });
+    if (!old || old.text !== before || typeof next !== 'string' || next.length > 30000 || list.length >= MAX) return null;
+    var copy = Object.assign({},old,{id:uid(),ts:Date.now(),text:next});
+    try { localStorage.setItem(KEY,JSON.stringify([copy].concat(list))); return copy.id; } catch (_) { return null; }
+  }
   function get(id) { return all().filter(function (x) { return x.id === id; })[0] || null; }
   function remove(id) { store(all().filter(function (x) { return x.id !== id; })); }
   function setNote(id, note) {
@@ -320,7 +327,7 @@
   window.ULLib = {
     gameSheet: gameSheet, keyView: keyView, markKey: markKey, printHtml: printHtml, blockText: blockText,
     shareFlow: shareFlow,
-    render: render, esc: esc, all: all, save: save, get: get, remove: remove, setNote: setNote, store: store,
+    render: render, esc: esc, all: all, save: save, saveRevision: saveRevision, get: get, remove: remove, setNote: setNote, store: store,
     title: title, label: label, labels: LABELS, shareUrl: shareUrl, unpack: unpack, wordDownload: wordDownload, copyText: copyText
   };
 })();

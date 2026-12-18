@@ -23,6 +23,7 @@ import {
   day,
 } from './common.js';
 import { groups, localDate, matching, norm, parseBlocks, questions } from './model.js';
+import { attachFragment } from '../assets/js/fragment-editor.js?v=1';
 import { checkScript, reviewDraft } from '../assets/js/material-review.js?v=1';
 import { sample } from './sample.js';
 import { immediate } from './cards.js?v=3';
@@ -121,8 +122,10 @@ export function planner(transfer, updateClasses) {
     });
   }
   for(const id of ['grade','subject'])$(id)?.addEventListener('input',discardProjectionDrafts);
-  window.addEventListener('teacher-exit',discardProjectionDrafts);
+  const clearFragments=()=>document.querySelectorAll('.f08-fragment').forEach(h=>h.remove());
+  window.addEventListener('teacher-exit',()=>{discardProjectionDrafts();clearFragments();});
   window.addEventListener('storage',e=>{
+    if(!e.key||e.key==='teacher-session'||e.key==='teacher-signout')clearFragments();
     if(!e.key||e.key==='teacher-session'||e.key==='teacher-signout'||e.key==='ul_context'||e.key.startsWith('ul_classes_'))discardProjectionDrafts();
   });
   $('memory').innerHTML = `<article>
@@ -392,6 +395,19 @@ export function planner(transfer, updateClasses) {
     for (const k of groups[r.task]) {
       const part = find('edit-' + k).closest('.part'),
         content = part.querySelector('.content');
+      if(r.task==='bundle'&&k==='sheet'){
+        const host=document.createElement('section'),owner=personalAccount();part.append(host);
+        attachFragment(host,{getText:()=>r.parts.sheet,lang:()=>document.documentElement.lang==='kk'?'kk':'ru',
+          context:()=>[personalAccount(),r.id,value('grade'),value('subject'),value('topic')].join('|'),
+          scopeOK:()=>!content.querySelector('textarea')&&owner===personalAccount()&&['grade','subject','topic'].every(k=>norm(value(k))===norm(r[k]||'')),
+          apply:next=>{
+            const live=load().find(item=>item.id===r.id);
+            if(!live||live.parts?.sheet!==r.parts.sheet)return false;
+            const result={...live,parts:{...live.parts,sheet:next}};
+            if(!update(result,owner))return false;
+            r.parts.sheet=next;content.innerHTML=render(printablePart(r,k));return true;
+          }});
+      }
       // Edit -> "Сохранить изменения" (check in a circle) -> "Сохранено" only after the write succeeded.
       // Only the label node and the icon change, never the whole button.
       find('edit-' + k).onclick = (e) => {

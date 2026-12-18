@@ -139,13 +139,33 @@
   function forgetReview(){reviewEpoch++;reviewArea.hidden=true;reviewArea.replaceChildren();}
   window.addEventListener('teacher-exit',forgetReview);
   window.addEventListener('storage',e=>{if(!e.key||e.key==='teacher-session'||e.key==='teacher-signout')forgetReview();});
+  let fragmentStop=null;
+  function fragmentsForCurrent(){
+    fragmentStop?.();const host=document.getElementById('aiFragment'),id=lastId;
+    if(!lastText||!id||!['test','sor','tasks'].includes(lastData?.task))return;
+    Promise.all([import('./fragment-editor.js?v=1'),import('./material-review.js?v=1')]).then(([{attachFragment},{schoolIssues}])=>{
+      if(lastId!==id)return;
+      fragmentStop=attachFragment(host,{getText:()=>lastText,lang:()=>window.UL_I18N?.lang==='kk'?'kk':'ru',
+        materialLang:()=>lastData.lang,quota:left=>{bump(left);showLimit();},
+        context:()=>JSON.stringify([lastId,...['task','grade','subject','topic','lang'].map(k=>form.elements.namedItem(k)?.value||'')]),
+        scopeOK:()=>!active&&['task','grade','subject','topic','lang'].every(k=>(form.elements.namedItem(k)?.value||'')===(lastData[k]||'')),
+        apply:next=>{
+          const old=schoolIssues(lastData,lastText);if(schoolIssues(lastData,next).some(i=>!old.includes(i)))return false;
+          const picked=ULLib.saveRevision(lastId,lastText,next);if(!picked)return false;
+          lastText=next;lastId=picked;show(render(lastText),false);kv=ULLib.keyView(out);
+          return true;
+        }});
+    }).catch(()=>{host.hidden=true;});
+  }
+  window.addEventListener('teacher-exit',()=>fragmentStop?.());
+  window.addEventListener('storage',e=>{if(!e.key||e.key==='teacher-session'||e.key==='teacher-signout')fragmentStop?.();});
   function acceptText(data,res,text,edited){
     if(data.revise && reviseText.value.trim()===data.revise)reviseText.value='';
     lastText=plainMath(text)+(res.pro?'':'\n\nСделано в «Ұстаз Лаб» — uztaz-lab.vercel.app');
     lastData=data;show(render(lastText),false);kv=ULLib.keyView(out);setOrderLink(data);
     lastId=ULLib.save({id:data.revise&&!edited?lastId:null,task:data.task,subject:data.subject,grade:data.grade,
       topic:data.topic||(data.source||'').slice(0,60),text:lastText});
-    document.getElementById('aiSaved').hidden=false;
+    document.getElementById('aiSaved').hidden=false;fragmentsForCurrent();
   }
   function run(data) {
     if(locked())return;
