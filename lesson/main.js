@@ -4,7 +4,7 @@ import { planner } from './planner.js?v=14';
 import { norm } from './model.js';
 import { games } from './games.js';
 import { board } from './board.js?v=9';
-import { scanner } from './scan.js?v=4';
+import { scanner } from './scan.js?v=5';
 
 document.documentElement.lang = lang;
 document.title = t('Мой урок', 'Менің сабағым') + ' | Ұстаз Лаб';

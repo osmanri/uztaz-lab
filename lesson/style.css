@@ -802,3 +802,7 @@ html[data-projector] body>#p07Surface.p07-lesson{width:100%;max-width:none;gap:c
  #p07Surface.p07-lesson .d11-stage,#p07Surface.p07-lesson .d11-part,#p07Surface.p07-lesson .d11-toggle,#p07Surface.p07-lesson .p07-clock{display:none!important}
  #p07Surface.p07-lesson .d11-print-task{display:block!important;white-space:pre-wrap;color:#111;overflow-wrap:anywhere;font:14pt/1.45 system-ui}
 }
+
+#marks label.scan-ambiguous{width:min(100%,345px);display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 8px}
+#marks .scan-ambiguous canvas,#marks .scan-ambiguous small{grid-column:1/-1}
+#marks .scan-ambiguous canvas{width:100%;height:auto;cursor:default;border:1px solid #8793a2}
