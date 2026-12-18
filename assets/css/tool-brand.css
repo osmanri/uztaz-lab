@@ -57,3 +57,52 @@ body [data-ul-replaced-brand][hidden] { display: none !important; }
 html:fullscreen .ul-tool-brand-strip,
 body.zen-reading-mode .ul-tool-brand-strip { display: none !important; }
 @media print { .ul-tool-brand-strip { display: none !important; } }
+
+/* The same paper/ink identity for the chrome only; leave projectors, scores,
+   diagrams, game states, embedded tasks and print on their own surfaces. */
+@media screen {
+  html:not(:fullscreen) body:not(.zen-reading-mode) .ul-tool-brand-strip {
+    background:#fffdf8;border-block-end:1px solid #d7dbd6;
+    box-shadow:inset 0 3px 0 #b9d7ca;
+  }
+  html:not(:fullscreen) body .ul-tool-brand-strip .ul-catalog-return {
+    min-height:40px;box-sizing:border-box;color:#26486c;text-decoration:none;
+    border:1px solid #c1cfdb;background:#f1f5f6;border-radius:12px;padding-inline:13px;
+  }
+  html:not(:fullscreen) body .ul-tool-brand-strip .ul-catalog-return:is(:hover,:focus-visible) {border-color:#57748b;background:#e5edf0}
+  html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode) {--studio-rail:#a3caca}
+  html:not(:fullscreen) body[data-ul-v3-family="classroom"] {--studio-rail:#98b2dd}
+  html:not(:fullscreen) body[data-ul-v3-family="dark-stage"] {--studio-rail:#b7a8dd}
+  html:not(:fullscreen) body[data-ul-v3-family="code-light"] {--studio-rail:#d9b988}
+  html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode) :is(header.app-header,header.tool-header) {
+    background-color:#243a50!important;background-image:linear-gradient(105deg,#23374d,#204b56)!important;
+    border-block-end:2px solid var(--studio-rail,#a3caca)!important;box-shadow:none!important;
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode) #privacyMode {
+    box-sizing:border-box!important;color:#455363!important;background:#f3f5ef!important;
+    border-inline-start:3px solid #aebf94;max-inline-size:88rem;margin-block:7px!important;
+    padding:5px clamp(10px,2vw,18px)!important;font-size:12px!important;line-height:1.45!important;
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"] .app-header .btn-catalog-back {
+    flex:none;min-width:max-content;white-space:nowrap;overflow-wrap:normal;word-break:normal;border-radius:10px;
+    color:#e8f3ff!important;background:#ffffff12!important;border:1px solid #6c8798!important;
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"] .app-header .header-left {max-width:100%;min-width:0}
+  html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"] .app-header .app-branding {min-width:0}
+  body[data-ul-v3-tool="equation-trainer"] .app-header .icon-action-btn {display:grid;place-items:center;border:1px solid #758a9d;color:#fff;border-radius:10px}
+  body[data-ul-v3-tool="equation-trainer"] :is(#btnSoundToggle,#btnFullscreen)>i {display:none}
+  body[data-ul-v3-tool="equation-trainer"] .studio-control-icon {display:block;width:19px;height:19px;pointer-events:none}
+  #btnSoundToggle .studio-mute,#btnSoundToggle:has(.fa-volume-xmark) .studio-wave {display:none}
+  #btnSoundToggle:has(.fa-volume-xmark) .studio-mute {display:block}
+  @media(prefers-reduced-motion:no-preference){.ul-tool-brand-strip .ul-catalog-return{transition:background-color .15s ease,border-color .15s ease}}
+}
+@media screen {
+  html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"] .app-header .btn-catalog-back {
+    background:transparent!important;border-color:transparent!important;padding-inline:5px;min-height:44px
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"] .app-header .btn-catalog-back::before {
+    content:"";width:8px;height:8px;border-inline-start:2px solid currentColor;border-block-end:2px solid currentColor;rotate:45deg;flex:none
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"] .app-header .btn-catalog-back>i {display:none}
+  html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"] .app-header .btn-catalog-back:is(:hover,:focus-visible) {background:#ffffff15!important}
+}

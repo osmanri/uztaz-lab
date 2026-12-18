@@ -107,3 +107,37 @@
 #apps-catalog #catalogSearchInput{border-color:#64748b!important;padding-inline-end:65px!important}
 #apps-catalog #catalogSearchInput:focus-visible{outline:3px solid #1d4ed8!important;outline-offset:2px}
 #apps-catalog .catalog-search-clear{width:44px;height:44px;right:8px}
+
+/* Materials shelf. The screenshot stays genuine and readable; the mount carries
+   the colour, so teachers can distinguish neighbouring tools without new labels. */
+@media screen {
+  #apps-catalog #catalogGrid .catalog-card {--shelf:#d8e6ff;--shelf-edge:#a9c0e9;--shelf-ink:#305889}
+  #apps-catalog #catalogGrid .catalog-card.card-green {--shelf:#cce5d8;--shelf-edge:#a5caba;--shelf-ink:#2e6550}
+  #apps-catalog #catalogGrid .catalog-card.card-cyan {--shelf:#d2ebed;--shelf-edge:#a0c8cd;--shelf-ink:#315d6a}
+  #apps-catalog #catalogGrid .catalog-card.card-purple {--shelf:#e5dbf6;--shelf-edge:#c4b4df;--shelf-ink:#5d427e}
+  #apps-catalog #catalogGrid .catalog-card.card-orange {--shelf:#ffdfc8;--shelf-edge:#e9bea0;--shelf-ink:#80482e}
+  #apps-catalog #catalogGrid .catalog-card.card-warning {--shelf:#f8e6b7;--shelf-edge:#d7bf84;--shelf-ink:#6a5326}
+  #apps-catalog #catalogGrid .catalog-card {
+    border:1px solid #cbd4db!important;border-radius:18px!important;background:#fffefa!important;
+    box-shadow:0 3px 0 #e0e3e3!important;
+  }
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-image-wrap {
+    position:relative;isolation:isolate;box-sizing:border-box;padding:14px 17px 0;
+    background:radial-gradient(circle at 83% 22%,#ffffffa8 0 2px,transparent 3px),linear-gradient(130deg,var(--shelf),color-mix(in srgb,var(--shelf) 68%,white))!important;
+    border:1px solid var(--shelf-edge);box-shadow:none;border-radius:13px;overflow:hidden;
+  }
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-image-wrap img {border:1px solid var(--shelf-edge);border-bottom:0;border-radius:9px 9px 0 0;box-sizing:border-box;object-position:center 20%;box-shadow:0 4px 9px #243c5719;transform:none}
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-badge {background:#fffdf6;color:var(--shelf-ink);border:1px solid var(--shelf-edge);border-radius:7px;box-shadow:none}
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-title {letter-spacing:-.03em;color:#21354d}
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-actions>a.btn-primary {background:var(--shelf-ink)!important;border-color:var(--shelf-ink)!important;border-radius:11px}
+  #apps-catalog #catalogGrid .catalog-card:focus-within {border-color:var(--shelf-ink)!important}
+  @media (hover:hover) and (pointer:fine) {
+    #apps-catalog #catalogGrid .catalog-card:hover {transform:none!important;border-color:var(--shelf-edge)!important;box-shadow:0 3px 0 var(--shelf-edge)!important}
+  }
+}
+@media screen {
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-actions>a.btn-primary {
+    background:linear-gradient(110deg,transparent 36%,#ffffff15 50%,transparent 65%) 100% 0/220% 100% no-repeat,
+      linear-gradient(130deg,color-mix(in srgb,var(--shelf-ink) 92%,white),var(--shelf-ink))!important;
+  }
+}

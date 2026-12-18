@@ -53,3 +53,43 @@ body.ul-today .td-more a:hover,body.ul-today .td-tool:hover,body.ul-today .near-
   body.has-tabbar .ul-site-utilities{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   body.has-tabbar .ul-site-utilities #scrollToTopBtn{scroll-margin-block-end:calc(76px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Teacher studio: carry the visual language into the editors, leaving fields,
+   access checks, print/export sheets and the student's view unchanged. */
+@media screen {
+  #mainContent:is(:has(.lesson-top),:has(.sb-intro),:has(#anSheet),:has(.mat-heading))>.section.board {
+    --desk-hero-wash:#e3ebe5; --desk-hero-ink:#345d58;
+    padding-block:clamp(22px,3.1vw,46px);background:#faf9f5!important;
+  }
+  #mainContent:has(.sb-intro)>.section.board,#mainContent:has(#anSheet)>.section.board {--desk-hero-wash:#f7e6da;--desk-hero-ink:#754a38}
+  #mainContent:has(.mat-heading)>.section.board {--desk-hero-wash:#e5e9f7;--desk-hero-ink:#445878}
+  #mainContent:is(:has(.lesson-top),:has(.sb-intro),:has(#anSheet),:has(.mat-heading))>.section.board::before,
+  #mainContent:is(:has(.lesson-top),:has(.sb-intro),:has(#anSheet),:has(.mat-heading))>.section.board::after {display:none!important}
+  #mainContent .lesson-top .section-header,#mainContent .sb-intro,#mainContent:has(#anSheet)>.board>.container>.section-header:has(>h1),#mainContent .materials>.container>.mat-heading {
+    box-sizing:border-box;width:100%;max-width:none;margin:0 0 clamp(12px,1.8vw,24px)!important;
+    padding:clamp(17px,2.2vw,30px);background:linear-gradient(110deg,#fffdf7,var(--desk-hero-wash,#e3ebe5));
+    border:1px solid #ccd5d4;border-radius:19px;text-align:start;color:#22364d;
+  }
+  #mainContent .lesson-top .section-header h1,#mainContent .sb-intro h1,#mainContent:has(#anSheet)>.board .section-header h1,#mainContent .mat-heading h1 {
+    color:#20334b!important;margin:9px 0 8px;letter-spacing:-.045em;line-height:1.1;
+  }
+  #mainContent .lesson-top .section-header .section-tag,#mainContent .sb-intro .section-tag,#mainContent:has(#anSheet)>.board .section-header:has(h1) .section-tag {
+    background:#fffdf6;border-color:#bdc9c4;color:var(--desk-hero-ink,#345d58);border-radius:7px;
+  }
+  #mainContent .lesson-top .section-header p,#mainContent .sb-intro p,#mainContent:has(#anSheet)>.board .section-header:has(h1) p {margin-inline:0;max-width:73ch}
+  #mainContent:is(:has(.lesson-top),:has(.sb-intro),:has(#anSheet),:has(.mat-heading)) #privacyMode {
+    text-align:start!important;color:#455461!important;border-inline-start:3px solid #d7b86f;
+    font-size:13px!important;line-height:1.45!important;padding-inline-start:11px!important;margin:10px 0!important;
+  }
+  #mainContent .lesson-top .lesson-links,#mainContent .lesson-top .lesson-tabs {justify-content:flex-start;text-align:start}
+  #mainContent .lesson-top .lesson-tabs a {border-radius:12px}
+  #mainContent .materials>.container>.mat-heading {display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+  #mainContent .materials>.container>.mat-heading #privacyMode {order:2;flex:0 0 100%;min-width:0;box-sizing:border-box}
+  @media(min-width:980px){
+    #mainContent .lesson-top .section-header,#mainContent .sb-intro,#mainContent:has(#anSheet)>.board>.container>.section-header:has(>h1) {
+      padding-inline-end:clamp(200px,23vw,305px);
+      background-image:url("/images/studio-desk.svg"),linear-gradient(110deg,#fffdf7,var(--desk-hero-wash,#e3ebe5));
+      background-position:right 20px center,center;background-repeat:no-repeat;background-size:clamp(190px,22vw,286px) auto,100% 100%;
+    }
+  }
+}
