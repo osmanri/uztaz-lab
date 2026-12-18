@@ -54,6 +54,8 @@ def main():
                             if OUT:Path(OUT).write_text(json.dumps(out,ensure_ascii=False))
                     finally:ctx.close()
     finally:server.shutdown();server.server_close();thread.join()
+    for slug,d in out.items():
+        if d.get('ru',{}).get('title')==d.get('kk',{}).get('title'):errors.append((slug,'tab title not localized'))
     print('Q05:',len(out),'tools;',sum(len(d.get('rows',[])) for v in out.values() for d in v.values()),'initial names/headings; failures:',errors)
     assert len(out)==47 and not errors
 def this_icon(slug,attrs):
