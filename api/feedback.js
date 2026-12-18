@@ -50,8 +50,10 @@ export async function POST(request) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ chat_id: chatId, text: lines.join("\n").slice(0, 3900), disable_web_page_preview: true }),
+    signal: AbortSignal.timeout(8000),
   }).catch(() => null);
-  if (!tg || !tg.ok) return json({ status: "error", message: "Не удалось отправить." }, 502);
+  const accepted = tg?.ok && (await tg.json().catch(() => null))?.ok === true;
+  if (!accepted) return json({ status: "error", message: "Не удалось отправить." }, 502);
   return json({ status: "success" });
 }
 
