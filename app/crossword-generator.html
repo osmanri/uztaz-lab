@@ -178,6 +178,10 @@
 
     .d06-editor-layout>div{min-width:0}
     #editorBoardWrapper,#studentBoardWrapper,#teacherBoardWrapper{max-width:100%;overflow:auto}
+    :is(#btnRebuildCrossword,#btnExportJson).d10-command{min-width:44px!important;min-height:44px!important;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;line-height:1.2;white-space:normal}
+    .d10-command svg{flex:none}
+    .d10-command [lang="kk"],html:lang(kk) .d10-command [lang="ru"]{display:none}
+    html:lang(kk) .d10-command [lang="kk"]{display:inline}
     .d06-show{min-height:44px;white-space:normal}
     #cwPublicClues{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
     @media(min-width:992px){#viewEditor>.d06-editor-layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;margin-inline:0}
@@ -759,9 +763,9 @@
         </div>
 
         <div class="d-flex align-items-center gap-2">
-          <button id="btnExportJson" class="btn btn-sm btn-ustazlab-outline" title="Скачать кроссворд в JSON">
-            <i class="fa-solid fa-file-export"></i>
-            <span class="d-none d-sm-inline">Экспорт JSON</span>
+          <button type="button" id="btnExportJson" class="btn btn-sm btn-ustazlab-outline d10-command" data-command="export-crossword-json" data-noi18n>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg>
+            <span lang="ru">Скачать JSON</span><span lang="kk">JSON жүктеу</span>
           </button>
           <label class="btn btn-sm btn-ustazlab-outline mb-0" title="Загрузить ранее сохранённый JSON">
             <i class="fa-solid fa-file-import"></i>
@@ -799,9 +803,9 @@
         <i class="fa-solid fa-wand-magic-sparkles"></i>
         <span>Построить кроссворд</span>
       </button>
-      <button id="btnRebuildCrossword" class="btn btn-sm btn-ustazlab-outline" title="Попробовать альтернативную сетку">
-        <i class="fa-solid fa-shuffle"></i>
-        <span class="d-none d-md-inline">Перестроить</span>
+      <button type="button" id="btnRebuildCrossword" class="btn btn-sm btn-ustazlab-outline d10-command" data-command="rebuild-grid" data-noi18n>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h3c4 0 8 12 12 12h3m-4-4 4 4-4 4M3 18h3c1.6 0 3.3-2 4.8-4.5M14 9.4c1.4-2 2.8-3.4 4-3.4h3m-4-4 4 4-4 4"/></svg>
+        <span lang="ru">Другая сетка</span><span lang="kk">Басқа тор</span>
       </button>
     </div>
   </nav>
