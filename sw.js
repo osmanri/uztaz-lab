@@ -57,7 +57,17 @@ async function compatible(u,response,stored=false) {
   return new Response(response.body,{status:response.status,headers:hdr});
 }
 async function fetchCurrent(u,request) {
-  const response=await fetch(request||u,{cache:'no-store',credentials:'same-origin'});
+  const options={cache:'no-store',credentials:'same-origin'};
+  let response=await fetch(request||u,options);
+  // Navigations expose a 30x as opaqueredirect. Retry only a manifest directory's
+  // slash twin, not the server's Location. Never follow a second redirect.
+  if(response.type==='opaqueredirect'&&request?.mode==='navigate'&&u!=='/'&&u.endsWith('/')){
+    const twin=new URL(request.url),bare=u.slice(0,-1);
+    if(twin.pathname===bare||twin.pathname===u){
+      twin.pathname=twin.pathname===bare?u:bare;
+      response=await fetch(twin,{...options,redirect:'error'});
+    }
+  }
   // Unknown/previous releases and truncated responses never overwrite the live set.
   const checked=await compatible(u,response);if(!checked){const e=Error('release not ready');e.releaseMismatch=response.ok;throw e;}
   return checked;
