@@ -1,4 +1,4 @@
-import json,sys,tempfile,os,re
+import json,sys,tempfile,os,re,runpy
 from pathlib import Path
 from shutil import which
 from subprocess import check_output
@@ -100,7 +100,7 @@ with sync_playwright() as p:
        data=json.loads(Path(download.value.path()).read_text())
        assert data['title']=='T08' and [(x['word'],x['clue']) for x in data['words']]==list(zip(letters[:3],clues[lang][:3])), data
       if not offline:
-       page.wait_for_function("async () => !!(navigator.serviceWorker.controller && (await (await caches.open('ul-pages')).match('/app/crossword-generator.html')))",timeout=10000)
+       runpy.run_path(str(repo/'tests/timeline-and-map-browser.py'))['wait_for_cache'](page,[route])
      except Exception as e: failed.append((key,offline,str(e).splitlines()[0]));print(key,offline,str(e).splitlines()[0],flush=True)
      finally:ctx.close()
    print(key,json.dumps(run,ensure_ascii=False),flush=True)
