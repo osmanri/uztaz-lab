@@ -98,13 +98,54 @@
     document.getElementById('aiReviseGo').disabled = on;
   }
 
+  var issue=document.getElementById('aiIssue'), correct=document.getElementById('aiCorrect'),
+    local=document.getElementById('aiLocal'), reviseGo=document.getElementById('aiReviseGo');
+  var active=false, deniedCode=null, cooldown=0, offlineBlock=false, dailyBlock=false, needsEdit=false;
+  function T(ru,kk){return window.UL_I18N?.lang==='kk'?kk:ru;}
+  function locked(){return active || needsEdit || (dailyBlock && used()>=FREE_PER_DAY && !codeInput.value.trim()) || Date.now()<cooldown || (offlineBlock&&!navigator.onLine) ||
+    (deniedCode!==null && codeInput.value.trim()===deniedCode);}
+  function syncButtons(){btn.disabled=reviseGo.disabled=locked();}
+  form.addEventListener('input',()=>{needsEdit=false;syncButtons();});
+  window.addEventListener('online',syncButtons);
+  document.addEventListener('visibilitychange',syncButtons);
+  function recover(kind,attemptCode){
+    const busy=kind==='busy',denied=kind==='denied',fields=kind==='fields';
+    const text=busy?T('Сервис занят. Следующий запрос можно отправить через минуту.','Сервис бос емес. Келесі сұрауды бір минуттан кейін жіберуге болады.'):
+      denied?T('Код доступа не принят. Исправьте его или очистите поле.','Кіру коды қабылданбады. Кодты түзетіңіз немесе өрісті босатыңыз.'):
+      fields?T('Проверьте тему и исходный текст задания.','Тақырып пен тапсырманың бастапқы мәтінін тексеріңіз.'):
+      kind==='offline'?T('Нет сети. Введённый текст остаётся в этой вкладке.','Интернет жоқ. Енгізілген мәтін осы қойындыда қалады.'):
+      kind==='daily'?T('Суточный лимит исчерпан. Черновик остаётся здесь.','Тәуліктік шекке жеттіңіз. Нобай осы қойындыда қалады.'):
+      kind==='hourly'?T('Часовой лимит исчерпан. Черновик остаётся здесь.','Сағаттық шекке жеттіңіз. Нобай осы қойындыда қалады.'):
+      T('Сервис не ответил. Черновик остаётся здесь.','Сервистен жауап келмеді. Нобай осы қойындыда қалады.');
+    if(busy||kind==='unavailable'||kind==='hourly'){
+      const wait=kind==='hourly'?3600000:60000;cooldown=Date.now()+wait;setTimeout(syncButtons,wait+50);
+    }
+    if(denied)deniedCode=attemptCode;
+    if(fields)needsEdit=true;
+    if(kind==='daily'){dailyBlock=true;setTimeout(syncButtons,86400050-Date.now()%86400000);}
+    if(kind==='offline')offlineBlock=true;
+    if(lastText){show(render(lastText),false);kv=ULLib.keyView(out);}else{out.hidden=true;empty.hidden=true;}
+    issue.hidden=false;document.getElementById('aiDiagnosis').textContent=text;
+    correct.hidden=!(denied||fields);local.hidden=!correct.hidden;
+    if(!correct.hidden){
+      correct.textContent=denied?T('Проверить код','Кодты тексеру'):T('Исправить запрос','Сұрауды түзету');
+      correct.onclick=()=>{(denied?codeInput:form.querySelector('#aiSourceL:not([hidden]) textarea')||document.getElementById('aiTopic')).focus();};
+    }else local.textContent=T('Открыть инструменты без ИИ в новой вкладке','ЖИ-сіз құралдарды жаңа қойындыда ашу');
+    local.href='/for-teachers/app/?lang='+T('ru','kk');
+    syncButtons();
+  }
   function run(data) {
+    if(locked())return;
+    issue.hidden=true;
+    if(!navigator.onLine){recover('offline');return;}
     var code = (data.code || '').trim();
+    deniedCode=null;offlineBlock=false;
     if (!code && used() >= FREE_PER_DAY) {
-      show('<p>Бесплатные ' + FREE_PER_DAY + ' материалов за сутки закончились. Лимит обновится через сутки после первого запроса. С кодом Pro доступно до ' + PRO_PER_HOUR + ' материалов в час.</p>', true);
+      recover('daily');
       return;
     }
     try { localStorage.setItem('ai_code', code); } catch (err) {}
+    active=true;
     // AI Button: animated only while waiting, with "Отменить" next to it
     var job = window.ULAi ? ULAi.start(btn, 'Готовлю материал…') : null;
     if (!job) setBusy(true);
@@ -114,29 +155,30 @@
     revise.hidden = true;
 
     fetch('/api/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: job ? job.signal : undefined })
-      .then(function (r) { return r.json().catch(function () { return { status: 'error', message: 'Сервер вернул неожиданный ответ.' }; }); })
-      .then(function (res) {
-        if (res.status === 'success') {
-          lastText = res.text + (res.pro ? '' : '\n\nСделано в «Ұстаз Лаб» — uztaz-lab.vercel.app');
-          lastData = data;
-          if (res.pro) proState = 'ok'; else bump(res.left);
-          lastText = plainMath(lastText);
-          show(render(lastText), false);
-          kv = ULLib.keyView(out);
-          setOrderLink(data);
-          lastId = ULLib.save({ id: data.revise ? lastId : null, task: data.task, subject: data.subject, grade: data.grade, topic: data.topic || (data.source || '').slice(0, 60), text: lastText });
-          var sv = document.getElementById('aiSaved');
-          if (sv) sv.hidden = false;
-        } else {
-          if (res.status === 'limit' && !res.pro) bump(0);
-          show('<p>' + esc(res.message || 'Не удалось подготовить материал.') + '</p>', true);
+      .then(async function (r) {
+        const res=await r.json().catch(()=>({}));
+        if(!r.ok || res?.status!=='success' || typeof res.text!=='string' || !res.text.trim()){
+          if(res?.status==='limit'&&!res.pro)bump(0);
+          return recover(res?.status==='limit'?(res.pro?'hourly':'daily'):r.status===429?'busy':
+            r.status===403||r.status===401?'denied':r.status===400||r.status===422?'fields':'unavailable',code);
         }
+        if(data.revise && reviseText.value.trim()===data.revise)reviseText.value='';
+        lastText = res.text + (res.pro ? '' : '\n\nСделано в «Ұстаз Лаб» — uztaz-lab.vercel.app');
+        lastData = data;
+        if (res.pro) proState = 'ok'; else bump(res.left);
+        lastText = plainMath(lastText);
+        show(render(lastText), false);
+        kv = ULLib.keyView(out);
+        setOrderLink(data);
+        lastId = ULLib.save({ id: data.revise ? lastId : null, task: data.task, subject: data.subject, grade: data.grade, topic: data.topic || (data.source || '').slice(0, 60), text: lastText });
+        var sv = document.getElementById('aiSaved');
+        if (sv) sv.hidden = false;
       })
       .catch(function () {
         if (job && job.cancelled) show('<p>Запрос отменён. Поля формы не изменились, можно отправить снова.</p>', false);
-        else show('<p>Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.</p>', true);
+        else recover(navigator.onLine?'unavailable':'offline');
       })
-      .then(function () { if (job) job.stop(); else setBusy(false); document.getElementById('aiReviseGo').disabled = false; showLimit(); });
+      .then(function () { if (job) job.stop(); else setBusy(false); active=false;syncButtons();showLimit(); });
   }
 
   // Fields depend on the mode: source text for adapt/translate, optional topic for a substitute lesson
@@ -183,6 +225,7 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if(locked())return;
     var data = {};
     // Only visible fields for the chosen action. Never serialize a whole form or an attachment.
     ['task','subject','grade','topic','source','goals','lang','notes','code'].forEach(function (key) {
@@ -191,6 +234,7 @@
     });
     lastText = '';
     lastId = null;
+    document.getElementById('aiSaved').hidden=true;
     run(data);
   });
 
@@ -203,7 +247,6 @@
     data.previous = lastText.replace(/\n\nСделано в «Ұстаз Лаб» — uztaz-lab.vercel.app$/, '');
     data.revise = ask;
     data.code = codeInput.value;
-    reviseText.value = '';
     run(data);
   });
   reviseText.addEventListener('keydown', function (e) {

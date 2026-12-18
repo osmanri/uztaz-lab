@@ -126,7 +126,7 @@
     </optgroup>
    </select></label>
   <p class="qz-hint ai-sor-note" id="aiSorNote" hidden>Нужна таблица с целями, критериями, дескрипторами, вариантом Б и отдельным листом ответов? <a href="/sor-builder">Откройте конструктор СОР и СОЧ</a>.</p>
-  <label class="ai-l" id="aiSourceL" hidden>Исходный текст <span class="ai-o" id="aiSourceHint">вставьте задание целиком</span><textarea name="source" id="aiSource" rows="7" maxlength="6000" placeholder="Вставьте сюда текст задания или материала"></textarea></label>
+  <label class="ai-l" id="aiSourceL" hidden>Исходный текст <span class="ai-o" id="aiSourceHint">вставьте задание целиком</span><textarea name="source" id="aiSource" rows="7" minlength="10" maxlength="6000" placeholder="Вставьте сюда текст задания или материала"></textarea></label>
   <div class="ai-row">
    <label class="ai-l" id="aiSubjL">Предмет<input name="subject" maxlength="80" placeholder="Например: математика" required></label>
    <label class="ai-l ai-s">Класс<input name="grade" maxlength="20" placeholder="7"></label>
@@ -146,6 +146,11 @@
  <div class="ai-result" id="aiResult" aria-live="polite">
   <div class="ai-empty" id="aiEmpty"><b>Здесь появится материал</b><span>Это черновик. Проверьте формулировки целей по учебной программе и добавьте свои примеры.</span></div>
   <div class="ai-out" id="aiOut" data-noi18n hidden></div>
+  <div class="ai-out ai-err" id="aiIssue" data-noi18n hidden>
+   <p id="aiDiagnosis"></p>
+   <button type="button" class="ai-btn" id="aiCorrect" hidden></button>
+   <a class="ai-btn" id="aiLocal" href="/for-teachers/app" target="_blank" rel="noopener" hidden></a>
+  </div>
   <div class="ai-revise" id="aiRevise" hidden><input id="aiReviseText" maxlength="600" placeholder="Что изменить? Например: предложи другой метод для начала урока"><button type="button" class="ai-btn" id="aiReviseGo">Доработать</button></div>
   <div class="ai-tools" id="aiTools" hidden><button type="button" class="ai-btn" id="aiCopy">Скопировать</button><button type="button" class="ai-btn" id="aiWord">Скачать в Word</button><button type="button" class="ai-btn" id="aiShare">Поделиться с коллегой</button><button type="button" class="ai-btn" id="aiPrint">Печать</button><a class="ai-btn ai-link" id="aiOrder" href="/order">Заказать готовый материал</a></div>
   <p class="ai-saved" id="aiSaved" hidden>Сохранено в <a href="/my">«Мои материалы»</a> на этом устройстве.</p>
@@ -282,7 +287,7 @@
 <script src="/assets/js/pdf.js?v=7" defer></script>
 <script src="/assets/js/docx.js?v=7"></script>
 <script src="/assets/js/lib.js?v=11"></script>
-<script src="/assets/js/ai.js?v=40" defer></script>
+<script src="/assets/js/ai.js?v=41" defer></script>
 <script src="/assets/js/shell.js?v=29" defer></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
 </body>
