@@ -62,6 +62,7 @@
 <link rel="stylesheet" href="/assets/css/teacher-files.css?v=9">
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<style>#tfList:not(:has([data-copy-state="missing"],[data-copy-state="different"],[data-copy-state="unreadable"],[data-copy-state="unverified"],[data-copy-state="corrupt"])) + #missingCopyHelp{display:none}</style>
 </head>
 <body>
 
@@ -114,6 +115,7 @@
 <p id="matOfflineNote"><span class="lesson-ru">Для входа в аккаунт нужен интернет. Сейчас можно открыть сохранённую папку или принять документы с телефона.</span><span class="lesson-kk">Аккаунтқа кіру үшін интернет қажет. Қазір сақталған қалтаны ашуға немесе телефоннан құжаттарды алуға болады.</span></p>
 <div id="tfPanel"></div><p id="tfStatus" role="status"></p>
 <div id="tfList"></div>
+<p id="missingCopyHelp"><a href="/help/?from=work#file-recovery" target="_blank" rel="noopener" data-noi18n><span class="lesson-ru" lang="ru">Почему файл не открывается без сети? (новая вкладка)</span><span class="lesson-kk" lang="kk">Файл интернетсіз неге ашылмайды? (жаңа қойынды)</span></a></p>
 <nav class="mat-links">
  <a href="#send"><i class="fa fa-mobile-alt"></i><span class="lesson-ru">Отправить с телефона</span><span class="lesson-kk">Телефоннан жіберу</span></a>
  <a href="#receive"><i class="fa fa-desktop"></i><span class="lesson-ru">Принять на ПК</span><span class="lesson-kk">Компьютерде қабылдау</span></a>
@@ -123,6 +125,7 @@
 </div>
 <div id="matTransfer" hidden>
 <h2><span class="lesson-ru">Передача и доступ без сети</span><span class="lesson-kk">Файлдарды желісіз тасымалдау және ашу</span></h2>
+<p><a href="/help/?from=work#file-recovery" target="_blank" rel="noopener" data-noi18n><span class="lesson-ru" lang="ru">Не открывается сохранённая копия? (новая вкладка)</span><span class="lesson-kk" lang="kk">Сақталған көшірме ашылмай ма? (жаңа қойынды)</span></a></p>
 <div id="tfNearby"></div>
 </div>
 <div id="matState"></div>
