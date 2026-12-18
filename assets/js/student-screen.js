@@ -27,7 +27,7 @@ export function projectStudent(published,returnToTeacher,boardClock){
       !grid.every(row=>Array.isArray(row)&&row.length===grid[0].length&&row.every(n=>Number.isInteger(n)&&n>=-1&&n<=10000)))grid=null;
   published=null;
   const initial=session(),classes=group(),original=location.href,neutral='/student-screen.html?lang='+(document.documentElement.lang==='kk'?'kk':'ru');
-  let stopped=false,invalid=false,entered=false,interval,expires,oldTitle=document.title;
+  let stopped=false,invalid=false,entered=false,interval,expires,releaseView,oldTitle=document.title;
   const style=make('style');style.textContent=`
     html[data-projector] body>:not(#p07Surface){display:none!important}
     html[data-projector] body{display:block!important;margin:0!important;background:#14243c!important}
@@ -89,7 +89,7 @@ export function projectStudent(published,returnToTeacher,boardClock){
   }
   function end(reset=false){
     invalid=invalid||reset;
-    if(stopped)return;stopped=true;clearInterval(interval);releaseClock?.();text='';picture='';grid=null;
+    if(stopped)return;stopped=true;clearInterval(interval);releaseClock?.();releaseView?.();text='';picture='';grid=null;
     area.replaceChildren(make('h1',L('Показ завершён','Көрсетілім аяқталды')));area.id='p07Neutral';
     tools.replaceChildren();
     const resume=button(L('К рабочему месту учителя','Мұғалімнің жұмыс орнына'),()=>{
@@ -143,6 +143,13 @@ export function projectStudent(published,returnToTeacher,boardClock){
   button(duration||boardClock?L('Таймер: старт / пауза','Таймер: бастау / кідірту'):L('Таймер · 1 мин / Стоп','Таймер · 1 мин / Тоқтату'),()=>{if(!clock.isConnected)area.append(clock);timer();},'p07Timer');
   tools.append(count);button(L('Выбрать №','№ таңдау'),pick,'p07Number');tools.append(picked);
   button(L('Завершить показ','Көрсетілімді аяқтау'),()=>end(),'p07End');
+  // A missing optional presentation module must not prevent the file organizer
+  // from loading. The basic, isolated pupil screen stays usable on failure.
+  if(boardClock&&!picture&&!grid)import('../../lesson/projector.js?v=1').then(({lessonProjection})=>{
+    if(stopped)return;
+    check();if(!stopped)releaseView=lessonProjection({host,area,panel:tools,clock,text,
+      lang:document.documentElement.lang,guard:()=>{check();return !stopped;}});
+  }).catch(()=>{});
   // Degraded rendering remains isolated when a browser does not grant fullscreen.
   host.requestFullscreen?.().catch(()=>{});host.focus();
 }

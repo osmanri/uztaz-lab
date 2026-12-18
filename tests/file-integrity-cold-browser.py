@@ -75,6 +75,12 @@ def run(w,lang,width):
             # Opening the legacy file can record 'last opened'; the index/reference itself must not be changed.
             import json
             assert json.loads(p.evaluate("localStorage.getItem('lessons:fixture-a08')"))['index']==json.loads(before)['index']
+            # On this disposable disconnected profile, lose only the projection module:
+            # the file organizer must still load and must not advertise full readiness.
+            assert p.evaluate("caches.open('ul-files').then(c=>c.delete('/lesson/projector.js?v=1'))")
+            p.reload(wait_until='domcontentloaded')
+            expect(q('#tfReady')).to_contain_text('оставьте страницу' if ru else 'бетті интернетпен')
+            expect(q('#tfList .tf-open')).to_have_count(3)
             print('PASS A08',lang,width,'closed-origin /my: site ready; missing + same-length damaged + legacy distinct; independent format hints; corrupt blocked; exact legacy download; file records unchanged',flush=True)
         finally:c.close()
 def main():

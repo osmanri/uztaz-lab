@@ -1,4 +1,4 @@
-import {projectStudent} from '../assets/js/student-screen.js?v=2';
+import {projectStudent} from '../assets/js/student-screen.js?v=3';
 export const $ = (id) => document.getElementById(id);
 export const value = (id) => $(id).value.trim();
 export const { esc, render, wordDownload, copyText } = window.ULLib;

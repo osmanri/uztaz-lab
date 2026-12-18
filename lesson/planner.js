@@ -1,4 +1,4 @@
-import { projectStudent } from '../assets/js/student-screen.js?v=2';
+import { projectStudent } from '../assets/js/student-screen.js?v=3';
 import { saveContext } from './classes.js?v=1';
 import {
   $,

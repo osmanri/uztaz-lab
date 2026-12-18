@@ -1,4 +1,4 @@
-import {projectStudent,studentCommand} from './student-screen.js?v=2';
+import {projectStudent,studentCommand} from './student-screen.js?v=3';
 import {T,el,action} from './lesson-files.js?v=7';
 import {unzipSync,strFromU8} from './files-vendor.js?v=1';
 

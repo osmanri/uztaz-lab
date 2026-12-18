@@ -1,4 +1,4 @@
-import { projectStudent } from '../assets/js/student-screen.js?v=2';
+import { projectStudent } from '../assets/js/student-screen.js?v=3';
 import { $, value, t, btn, esc, notify, read, write } from './common.js';
 import { shuffle } from './model.js';
 export function board() {
