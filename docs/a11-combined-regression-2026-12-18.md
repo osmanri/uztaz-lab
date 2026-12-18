@@ -1,0 +1,51 @@
+# A11 · объединённая регрессия, 18 декабря 2026
+
+## Первый полный прогон репрезентативной матрицы
+
+Точный исходный коммит `e45d4b06764f5b7ead87d321f89fb32fd3abe6a1`, рабочий офлайн-кеш `179af43e06bf`, соответствующий GitHub-коммит `dfb777ec89af872c952575df1fe9eb46debbc2f0`. Тесты запущены на неизменяемом архиве этого коммита: перед и после проверены все Git blob и соответствие кеша. 39 отдельных существующих сценариев покрывают 47 инструментов. Запрошенные размеры 390 и 1280 px там, где скрипт поддерживает выбор ширины; остальные сохраняют собственные размеры. Локальный Chromium, синтетические данные, два параллельных исполнителя. Офлайн-эмуляция и остановленный origin — разные режимы, учитываются только там, где конкретный тест их проверял.
+
+**Результат: 38/39 скриптов прошли, 46/47 инструментов без отказа всех назначенных им скриптов.** 420 строк PASS, включая вспомогательные проверки внутри некоторых тестов; это не 420 независимых комбинаций и не предметная экспертиза. Единственный сбой — `spinner-round-browser.py`, RU/1280, доступный локальный сервер: после закрытия окна результата флажок «Без повторов» остался unchecked, сначала был disabled, затем снова стал доступен. Остальные 7/8 проверок этого скрипта и отдельные физические действия **в эмулированном браузере** T03 прошли. Причина ещё не доказана независимо, нельзя списывать на нестабильность теста.
+
+| Карточка | Скрипт | Результат | Строк PASS |
+|:--|:--|:--|--:|
+| T01 | `tests/countdown-visibility-browser.py` | прошёл | 8 |
+| T02 | `tests/randomizer-narrow-browser.py` | прошёл | 8 |
+| T03 | `tests/spinner-physical-browser.py` | прошёл | 24 |
+| T03 | `tests/spinner-round-browser.py` | отказ | 7 |
+| T04 | `tests/quiz-battle-browser.py` | прошёл | 8 |
+| T05 | `tests/word-match-browser.py` | прошёл | 8 |
+| T06 | `tests/sentence-builder-browser.py` | прошёл | 8 |
+| T07 | `tests/escape-room-browser.py` | прошёл | 8 |
+| T08 | `tests/crossword-print-browser.py` | прошёл | 8 |
+| T09, T10 | `tests/board-and-cards-browser.py` | прошёл | 16 |
+| T11, T12 | `tests/ideas-and-qr-browser.py` | прошёл | 32 |
+| T13, T14 | `tests/cloud-and-detective-browser.py` | прошёл | 16 |
+| T15, T16 | `tests/timeline-and-map-browser.py` | прошёл | 16 |
+| T17, T18 | `tests/fractions-and-coordinates-browser.py` | прошёл | 16 |
+| T19, T20 | `tests/equations-and-graphs-browser.py` | прошёл | 16 |
+| T21, T22 | `tests/examples-and-loto-browser.py` | прошёл | 16 |
+| T23, T24 | `tests/shop-and-tasks-browser.py` | прошёл | 16 |
+| T25, T26 | `tests/mental-and-composition-browser.py` | прошёл | 16 |
+| T27, T28 | `tests/probability-and-pythagoras-browser.py` | прошёл | 16 |
+| T29 | `tests/time-browser.py` | прошёл | 8 |
+| T30 | `tests/python-runtime-browser.py` | прошёл | 8 |
+| T31 | `tests/code-debugger-browser.py` | прошёл | 4 |
+| T31 | `tests/code-debugger-cold-browser.py` | прошёл | 8 |
+| T32 | `tests/economic-model-browser.py` | прошёл | 8 |
+| T33 | `tests/electric-circuits-browser.py` | прошёл | 8 |
+| T34 | `tests/lens-simulator-browser.py` | прошёл | 8 |
+| T35 | `tests/motion-simulator-browser.py` | прошёл | 8 |
+| T36 | `tests/periodic-table-browser.py` | прошёл | 8 |
+| T37 | `tests/molecule-constructor-browser.py` | прошёл | 8 |
+| T38 | `tests/cell-structure-browser.py` | прошёл | 8 |
+| T39 | `tests/photosynthesis-browser.py` | прошёл | 8 |
+| T40 | `tests/aac-board-browser.py` | прошёл | 8 |
+| T41 | `tests/adapted-task-builder-browser.py` | прошёл | 8 |
+| T42 | `tests/adaptive-reader-browser.py` | прошёл | 8 |
+| T43 | `tests/differentiated-tasks-browser.py` | прошёл | 8 |
+| T44 | `tests/grammar-trainer-browser.py` | прошёл | 8 |
+| T45 | `tests/reading-comprehension-browser.py` | прошёл | 9 |
+| T46 | `tests/syllable-builder-browser.py` | прошёл | 8 |
+| T47 | `tests/visual-schedule-browser.py` | прошёл | 8 |
+
+Это снимок до исправления T03; его нельзя заменять результатом более узкой удачной выборки. Дальше: воспроизвести отказ, исправить без ослабления проверки, провести повторный прогон точной версии. Ни этот отчёт, ни последующие браузерные результаты не подтверждают реальный MS Office, физический диктор/устройства, P02–P06, пилот школы или разрешение A13.
