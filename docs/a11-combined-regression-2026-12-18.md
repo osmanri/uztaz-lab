@@ -57,3 +57,55 @@
 В принятом кандидате перед `showModal` выбирается штатная цель нативного возврата (Spin или NewRound) с `preventScroll`, а поздний callback удалён. Новый тест `tests/spinner-close-focus-browser.py`: на точно этой версии 24/24 сценария (два пути × RU/KK × 320/390/1280 × online/подготовленный browser-offline). Независимо 16/16 сценариев направления фокуса, в том числе с физически остановленным локальным origin; обычный раунд 8/8 и отдельный rapid/cancel/normal/reduced 8/8. Трасса фиксирует действительные события клавиатуры и не допускает третьего непреднамеренного результата. До открытия окна прокрутка сохранена; после последнего результата фокус на «Новый круг». Это Chromium, не реальное устройство и не внешний диктор. Build manifest `80cafaa3715a`, 72/72 Node.
 
 Следующая проверка: полный профиль A11 с 320/390/768/1280 там, где сценарий принимает размер, для точного коммита после исправления. Не выдавать за завершение остальных карточек Master.
+
+## Расширенная матрица после T03
+
+На точном коммите `2ab4f8eb51db6e80297e48a0f51a49d641fda9ab` (GitHub `defd0320677854c3b0eb9864f8183af163c4fe93`, SW `80cafaa3715a`) завершены все 40 скриптов, включая новый тест фокуса T03. Архив проверен перед/после, ширины 320/390/768/1280 там, где тест принимает параметр; остальные исходные размеры. Все три теста T03 прошли (48/16/32 строк PASS; первые 48 включают оба режима движения и общие строки, не 48 независимых профилей). [Подробности T03](a11-spinner-focus.md). **38/40 скриптов, 45/47 карточек без отказов, 800 строк PASS; два сценария требуют разбора.**
+
+| Карта | Скрипт | Результат | Строк PASS |
+|:--|:--|:--|--:|
+| T01 | `tests/countdown-visibility-browser.py` | прошёл | 16 |
+| T02 | `tests/randomizer-narrow-browser.py` | прошёл | 16 |
+| T03 | `tests/spinner-physical-browser.py` | прошёл | 48 |
+| T03 | `tests/spinner-round-browser.py` | прошёл | 16 |
+| T03 | `tests/spinner-close-focus-browser.py` | прошёл | 32 |
+| T04 | `tests/quiz-battle-browser.py` | прошёл | 16 |
+| T05 | `tests/word-match-browser.py` | прошёл | 16 |
+| T06 | `tests/sentence-builder-browser.py` | прошёл | 16 |
+| T07 | `tests/escape-room-browser.py` | отказ | 12 |
+| T08 | `tests/crossword-print-browser.py` | прошёл | 8 |
+| T09, T10 | `tests/board-and-cards-browser.py` | прошёл | 16 |
+| T11, T12 | `tests/ideas-and-qr-browser.py` | прошёл | 32 |
+| T13, T14 | `tests/cloud-and-detective-browser.py` | прошёл | 32 |
+| T15, T16 | `tests/timeline-and-map-browser.py` | прошёл | 32 |
+| T17, T18 | `tests/fractions-and-coordinates-browser.py` | прошёл | 32 |
+| T19, T20 | `tests/equations-and-graphs-browser.py` | прошёл | 32 |
+| T21, T22 | `tests/examples-and-loto-browser.py` | прошёл | 32 |
+| T23, T24 | `tests/shop-and-tasks-browser.py` | прошёл | 32 |
+| T25, T26 | `tests/mental-and-composition-browser.py` | прошёл | 32 |
+| T27, T28 | `tests/probability-and-pythagoras-browser.py` | прошёл | 32 |
+| T29 | `tests/time-browser.py` | прошёл | 16 |
+| T30 | `tests/python-runtime-browser.py` | прошёл | 16 |
+| T31 | `tests/code-debugger-browser.py` | прошёл | 4 |
+| T31 | `tests/code-debugger-cold-browser.py` | прошёл | 8 |
+| T32 | `tests/economic-model-browser.py` | прошёл | 16 |
+| T33 | `tests/electric-circuits-browser.py` | прошёл | 16 |
+| T34 | `tests/lens-simulator-browser.py` | прошёл | 16 |
+| T35 | `tests/motion-simulator-browser.py` | прошёл | 16 |
+| T36 | `tests/periodic-table-browser.py` | прошёл | 16 |
+| T37 | `tests/molecule-constructor-browser.py` | отказ | 15 |
+| T38 | `tests/cell-structure-browser.py` | прошёл | 16 |
+| T39 | `tests/photosynthesis-browser.py` | прошёл | 16 |
+| T40 | `tests/aac-board-browser.py` | прошёл | 16 |
+| T41 | `tests/adapted-task-builder-browser.py` | прошёл | 16 |
+| T42 | `tests/adaptive-reader-browser.py` | прошёл | 16 |
+| T43 | `tests/differentiated-tasks-browser.py` | прошёл | 16 |
+| T44 | `tests/grammar-trainer-browser.py` | прошёл | 16 |
+| T45 | `tests/reading-comprehension-browser.py` | прошёл | 17 |
+| T46 | `tests/syllable-builder-browser.py` | прошёл | 16 |
+| T47 | `tests/visual-schedule-browser.py` | прошёл | 16 |
+
+* T07: RU/KK × 768 px × online/offline, 4/16 отказа. Центр двери попадал в перекрывающий предмет; воспроизводимая геометрическая проблема, не таймаут.
+* T37: RU 320 px online, 1/16 отказ, исходный лог не сообщает подробность пустого AssertionError; нельзя установить причину или считать случай ложным без диагностики.
+
+Не скрывать эти измерения последующей удачной выборкой. Повторить проблемные сценарии и финальную проверку принятой версии после подтверждённых исправлений.
