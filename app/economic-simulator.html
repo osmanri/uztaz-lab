@@ -2437,9 +2437,9 @@
         function saveGame() {
             try {
                 localStorage.setItem('economicSimulatorSave', JSON.stringify(gameState));
-                showNotification('💾 Игра сохранена!');
+                showNotification(econKK()?'💾 Ойын сақталды!':'💾 Игра сохранена!');
             } catch (error) {
-                alert('Ошибка сохранения игры!');
+                alert(econKK()?'Ойынды сақтау мүмкін болмады. Ойын әлі ашық.':'Не удалось сохранить игру. Игра остаётся открытой.');
             }
         }
 
@@ -2456,12 +2456,12 @@
                     gameState={...next,baseMonthlyExpense:validBaseExpense(next.baseMonthlyExpense)?next.baseMonthlyExpense:BASE_EXPENSE};
                     resetScenarioView();
                     showGame();
-                    showNotification('📂 Игра загружена!');
+                    showNotification(econKK()?'📂 Ойын жүктелді!':'📂 Игра загружена!');
                 } else {
-                    alert('Сохраненной игры не найдено!');
+                    alert(econKK()?'Сақталған ойын табылмады.':'Сохранённая игра не найдена.');
                 }
             } catch (error) {
-                alert('Ошибка загрузки игры!');
+                alert(econKK()?'Ойынды жүктеу мүмкін болмады. Сақталған нұсқа өзгерген жоқ.':'Не удалось загрузить игру. Сохранённая версия не изменена.');
             }
         }
 

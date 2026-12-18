@@ -1520,3 +1520,14 @@
   `tests/export-format-inventory.py`, `tests/export-word-print-browser.py`,
   `tests/json-export-types-browser.py`. Все скрытые варианты, реальный
   Office/принтер/AT и D12/Q06 не объявляем проверенными.
+
+### Q05 · Сообщения сохранения T32 (c)
+- Реальный KK «Ойынды жүктеу» без записи прежде показывал русский
+  alert. Локализованы пять подтверждённых native сообщений: нет
+  сохранения, сохранено, повреждение, восстановлено, отказ записи.
+  Алгоритм и учебные числовые данные/авторские строки не менялись.
+- Точная совместная SW ea2c7545a131: root/author/independent 4/4
+  RU/KK warm/physically closed, пять состояний; независимые ещё 4/4
+  с неверным month и неизвестным авторским полем, числа/буквы/байты
+  исходной записи прежние. Автор T32 8/8, Node72/72, manifest check.
+  `docs/q05-economy-save.md`, `tests/economy-save-messages-browser.py`.
