@@ -1,7 +1,7 @@
 import {organizer,el,hasCopy,inspectCopy,sha256,rowState,copyLabel,fileFacts,formatLine,copyDetails,nextAction} from './lesson-files.js?v=8';
-import {guide,receiveShare} from './lesson-guide.js?v=9';
+import {guide,receiveShare} from './lesson-guide.js?v=10';
 import {command,offerBoard,closeBoard} from './lesson-board.js?v=12';
-import {mountNearby} from './nearby.js?v=4';
+import {mountNearby} from './nearby.js?v=5';
 let localReader=null;
 import {pack,unpack} from './offline-folder.js?v=1';
 import {enabled,startGoogle,finishGoogle} from './files-google.js?v=1';
@@ -164,12 +164,13 @@ function loginForm(register=false) {
   message('');
   root.innerHTML=`
     <p>${T('Загрузите файлы с телефона и откройте их на компьютере. Для первого входа нужен интернет.','Телефоннан файлдарды жүктеп, компьютерден ашыңыз. Алғашқы кіруге интернет қажет.')}</p>
+    <p><a href="#guide">${T('Общий ПК: как открыть папку без сохранения и что останется в «Загрузках»','Ортақ компьютер: қалтаны сақтамай ашу және «Жүктеулерде» не қалатынын білу')}</a></p>
     <form id="tfForm">
       <label>${T('Логин','Логин')}<input id="tfLogin" autocomplete="username" required maxlength="32" autocapitalize="none" placeholder="aigul_7a"></label>
       <label>${T('Пароль','Құпиясөз')}<input id="tfPass" required type="password" autocomplete="${register?'new':'current'}-password"></label>
       ${register?`<label>${T('Повторите пароль','Құпиясөзді қайталаңыз')}<input id="tfRepeat" required type="password" autocomplete="new-password"></label>`:''}
       <button class="tf-main" type="submit">${register?T('Создать аккаунт','Тіркелу'):T('Войти','Кіру')}</button>
-      <label class="tf-check"><input type="checkbox" id="tfTrust">${T('Это моё устройство. Запомнить вход и сохранять файлы без интернета','Бұл менің құрылғым. Кіруді есте сақтау және файлдарды офлайн сақтау')}</label>
+      <label class="tf-check"><input type="checkbox" id="tfTrust">${T('Только на личном ПК: сохранить вход и загрузить доступные файлы из облака в этот браузер до выхода','Тек жеке компьютерде: кіру деректерін сақтап, бұлттағы қолжетімді файлдарды аккаунттан шыққанға дейін осы браузерге жүктеу')}</label>
     </form>
     <p>${register?T('Логин — 4–32 символа, латиница, цифры, _ или -. Пароль от 10 символов. Запишите его в надёжном месте, восстановления по почте пока нет.','Логин 4–32 таңба, латын әріптері, сандар, _ немесе -. Құпиясөз кемінде 10 таңба. Оны сақтаңыз, пошта арқылы қалпына келтіру әзірге жоқ.'):T('На школьном ПК оставьте галочку пустой и выйдите после урока. Код Pro вводится отдельно.','Мектеп компьютерінде белгі қоймаңыз, сабақтан кейін шығыңыз. Pro коды бөлек енгізіледі.')}</p>`;
   if(register) {
@@ -249,7 +250,7 @@ function enter(session) {
   $('User').after(button(T('Выйти','Шығу'),()=>window.ULFilesExit()));
   $('Actions').append(button(T('↑ Загрузить файлы','↑ Файл жүктеу'),()=>$('Pick').click(),'tf-main'),button(T('↻ Обновить','↻ Жаңарту'),()=>sync(ctx)));
   if(!ctx.trusted) $('Actions').append(button(T('Сохранить на личном ПК','Жеке компьютерге сақтау'),()=>{
-    if(!valid(ctx) || working || !confirm(T('Это личное устройство? Вход и файлы сохранятся в этом браузере до выхода.','Бұл жеке құрылғы ма? Шыққанға дейін кіру деректері мен файлдар осы браузерде қалады.'))) return;
+    if(!valid(ctx) || working || !confirm(T('Начать загрузку доступных файлов из облака на этот личный ПК? Вход и офлайн-копии сохранятся в этом браузере до выхода. Скачанные оригиналы выход не удалит.','Бұлттағы қолжетімді файлдарды осы жеке компьютерге жүктеуді бастайсыз ба? Кіру деректері мен офлайн көшірмелер шыққанға дейін осы браузерде қалады. Жүктелген түпнұсқалар өшірілмейді.'))) return;
     try {
       const active=savedSession();
       localStorage.setItem(sessionKey,JSON.stringify(active));
@@ -566,7 +567,7 @@ async function checkViewer(){
     const neutral=await (await caches.open('ul-pages')).match('/student-screen.html');
     if(!neutral?.ok||!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
     const assets=await caches.open('ul-files');
-    const urls=[import.meta.url,'./student-screen.js?v=3','../../lesson/projector.js?v=1','./lesson-guide.js?v=9','./lesson-board.js?v=12','./lesson-files.js?v=8','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=4','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
+    const urls=[import.meta.url,'./student-screen.js?v=3','../../lesson/projector.js?v=1','./lesson-guide.js?v=10','./lesson-board.js?v=12','./lesson-files.js?v=8','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=5','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
       './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=29','../css/teacher-files.css?v=9'];
     const found=await Promise.all(urls.map(u=>assets.match(new URL(u,import.meta.url),{ignoreVary:true})));
     if(found.some(r=>!r?.ok)) throw Error();
