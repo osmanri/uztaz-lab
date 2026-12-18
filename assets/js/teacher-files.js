@@ -1,6 +1,6 @@
-import {organizer,el,hasCopy,inspectCopy,sha256} from './lesson-files.js?v=7';
-import {guide,receiveShare} from './lesson-guide.js?v=8';
-import {command,offerBoard,closeBoard} from './lesson-board.js?v=11';
+import {organizer,el,hasCopy,inspectCopy,sha256,rowState,copyLabel,fileFacts,formatLine,copyDetails,nextAction} from './lesson-files.js?v=8';
+import {guide,receiveShare} from './lesson-guide.js?v=9';
+import {command,offerBoard,closeBoard} from './lesson-board.js?v=12';
 import {mountNearby} from './nearby.js?v=4';
 let localReader=null;
 import {pack,unpack} from './offline-folder.js?v=1';
@@ -383,25 +383,20 @@ function draw(ctx) {
   $('Nearby').dispatchEvent(new Event('files-ready'));
   list.replaceChildren();
   for(const f of ctx.org.render()) {
-    const checked=ctx.copyChecks?.get(f.path);
-    const local=checked?.available ?? hasCopy(f,ctx.local);
-    const row=document.createElement('div');
-    row.className='tf-item';
-    const type=extension(f.name);
-    const icon=document.createElement('span');
-    icon.className='tf-type '+(Object.hasOwn(types,type)?type:'');
-    icon.textContent=type.toUpperCase();
-    const open=button(f.name,()=>show(ctx,f),'tf-open');
-    const meta=document.createElement('small');
-    const label=!checked ? (local?T('Есть локальная копия','Жергілікті көшірме бар'):T('Нет локальной копии','Жергілікті көшірме жоқ'))
-      : checked.detail==='verified' ? T('✓ Копия проверена','✓ Көшірме тексерілді')
-      : checked.detail==='legacy' ? T('Копия читается · без SHA-256','Көшірме оқылады · SHA-256 жоқ')
-      : checked.detail==='corrupt' ? T('Копия повреждена','Көшірме бүлінген')
-      : checked.detail==='missing' ? T('Нет локальной копии','Жергілікті көшірме жоқ')
-      : T('Копия не подтверждена','Көшірме расталмады');
-    meta.textContent=label+' · '+Math.ceil(f.size/1024)+' КБ · '+new Date(f.date).toLocaleDateString('ru');
-    if(checked?.detail==='verified') meta.className='tf-ready';
-    open.append(meta);
+    const detail=rowState(ctx,f),row=el('div',null,'tf-item'),type=extension(f.name);
+    row.dataset.copyState=detail;
+    const icon=el('span',type.toUpperCase(),'tf-type '+(Object.hasOwn(types,type)?type:''));
+    icon.setAttribute('aria-hidden','true');
+    const open=button('',()=>show(ctx,f),'tf-open');
+    open.append(el('b',f.name,'tf-filename'),el('small',fileFacts(f,ctx.fileOrdinals),'lf-file-facts'),
+      el('small',copyLabel(detail),'lf-short-copy'+(detail==='verified'?' tf-ready':'')));
+    const body=el('div',null,'lf-file-summary');
+    body.append(open,formatLine(f));
+    const actions=el('div',null,'lf-file-actions');
+    if(['unchecked','legacy','verified'].includes(detail)){
+      open.append(el('small',T('Открыть файл','Файлды ашу'),'lf-open-cue'));
+    }else actions.append(nextAction(ctx,f,detail,show,()=>sync(ctx)));
+    actions.append(copyDetails(detail,f));
     const del=button(T('Удалить','Өшіру'),async()=>{
       if(working || !confirm(T('Удалить из облака и с устройств при обновлении? ','Бұлттан және жаңарту кезінде құрылғылардан өшірілсін бе? ')+f.name)) return;
       del.disabled=true;
@@ -414,7 +409,7 @@ function draw(ctx) {
       finally { del.disabled=false; }
     },'tf-delete');
     del.disabled=working || !navigator.onLine;
-    row.append(icon,open,del,ctx.org.controls(f));
+    row.append(icon,body,del,actions,ctx.org.controls(f));
     list.append(row);
   }
 }
@@ -571,8 +566,8 @@ async function checkViewer(){
     const neutral=await (await caches.open('ul-pages')).match('/student-screen.html');
     if(!neutral?.ok||!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
     const assets=await caches.open('ul-files');
-    const urls=[import.meta.url,'./student-screen.js?v=3','../../lesson/projector.js?v=1','./lesson-guide.js?v=8','./lesson-board.js?v=11','./lesson-files.js?v=7','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=4','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
-      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=29','../css/teacher-files.css?v=8'];
+    const urls=[import.meta.url,'./student-screen.js?v=3','../../lesson/projector.js?v=1','./lesson-guide.js?v=9','./lesson-board.js?v=12','./lesson-files.js?v=8','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=4','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
+      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=29','../css/teacher-files.css?v=9'];
     const found=await Promise.all(urls.map(u=>assets.match(new URL(u,import.meta.url),{ignoreVary:true})));
     if(found.some(r=>!r?.ok)) throw Error();
     ready.className='tf-ready';

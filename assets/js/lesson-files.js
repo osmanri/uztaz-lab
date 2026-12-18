@@ -78,6 +78,7 @@ export async function inspectCopies(rows,local){
 }
 function copyHint(detail){
   switch(detail){
+    case 'unchecked':return T('Размер и версия совпадают. Содержимое ещё не проверялось.','Көлемі мен нұсқасы сәйкес. Мазмұны әлі тексерілмеді.');
     case 'verified':return T('Копия: размер и SHA-256 совпадают.','Көшірме: көлемі мен SHA-256 сәйкес.');
     case 'legacy':return T('Копия читается, размер совпадает. SHA-256 не сохранена: содержимое не сверено.','Көшірме оқылады, көлемі сәйкес. SHA-256 сақталмаған: мазмұны салыстырылмады.');
     case 'corrupt':return T('Копия повреждена: SHA-256 не совпадает.','Көшірме бүлінген: SHA-256 сәйкес емес.');
@@ -99,6 +100,59 @@ function displayHint(name){
       return T('Формат поддерживается на доске','Бұл пішімді тақтада көрсетуге болады');
     default:return T('Скачайте оригинал и откройте в приложении','Түпнұсқаны жүктеп алып, қолданбада ашыңыз');
   }
+}
+// Display-only: never recalculate or persist a fingerprint while drawing a row.
+export function rowState(ctx,file){
+  return ctx.copyChecks?.get(file.path)?.detail ??
+    (!ctx.local.has(file.path)?'missing':hasCopy(file,ctx.local)?'unchecked':'different');
+}
+const isUsable=s=>['unchecked','legacy','verified'].includes(s);
+const priority=s=>s==='missing'?0:isUsable(s)?2:1;
+function byReadiness(a,b,aState,bState,today,tomorrow){
+  const delta=priority(aState)-priority(bState);
+  if(delta||aState!=='missing'||bState!=='missing')return delta;
+  const when=f=>f.planned===today?0:f.planned===tomorrow?1:2;
+  return when(a)-when(b);
+}
+export function copyLabel(s){
+  const text={missing:['Нет локальной копии','Жергілікті көшірме жоқ'],unchecked:['Есть копия · ещё не проверена','Көшірме бар · әлі тексерілмеген'],
+    verified:['Копия проверена','Көшірме тексерілді'],legacy:['Копия читается · без проверки содержимого','Көшірме оқылады · мазмұны тексерілмеген'],
+    corrupt:['Копия повреждена','Көшірме бүлінген'],different:['Копия отличается','Көшірме сәйкес емес'],
+    unreadable:['Копия не читается','Көшірме оқылмайды'],unverified:['Копия не подтверждена','Көшірме расталмады']};
+  return T(...text[s]);
+}
+function nameOrdinals(files){
+  const groups=new Map(),ordinals=new Map();
+  for(const f of files){
+    const key=f.name.normalize('NFC').toLowerCase();
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(f.path);
+  }
+  for(const paths of groups.values())if(paths.length>1){
+    paths.sort().forEach((path,i)=>ordinals.set(path,(i+1)+'/'+paths.length));
+  }
+  return ordinals;
+}
+export function fileFacts(file,ordinals){
+  const type=file.name.includes('.')?file.name.split('.').pop().toUpperCase():'';
+  const bytes=file.size,fmt=new Intl.NumberFormat(document.documentElement.lang==='kk'?'kk-KZ':'ru-KZ',{maximumFractionDigits:1});
+  const size=!Number.isFinite(bytes)?T('Размер неизвестен','Көлемі белгісіз'):bytes<1024?fmt.format(bytes)+' Б':
+    bytes<1048576?fmt.format(bytes/1024)+' КБ':fmt.format(bytes/1048576)+' МБ';
+  const ordinal=ordinals.get(file.path);
+  return [type||T('Файл','Файл'),size,...(ordinal?[T('Одноимённый файл ','Аттас файл ')+ordinal]:[])].join(' · ');
+}
+export function formatLine(file){return el('span',T('Показ по формату: ','Пішім бойынша көрсету: ')+displayHint(file.name),'lf-format-hint');}
+export function copyDetails(detail,file){
+  const box=el('details',null,'lf-copy-details');
+  box.append(el('summary',T('Как проверена копия','Көшірме қалай тексерілді')),el('span',copyHint(detail),'lf-copy-state'));
+  if(Number.isSafeInteger(file.size))box.append(el('span',T('Точный размер: ','Нақты көлемі: ')+file.size+T(' байт',' байт')));
+  return box;
+}
+export function nextAction(ctx,file,detail,show,refresh){
+  if(isUsable(detail))return action(T('Открыть файл','Файлды ашу'),()=>show(ctx,file),'lf-next');
+  if(!navigator.onLine){const link=el('a',T('Принять с телефона','Телефоннан қабылдау'),'tf-main lf-next');link.href='#receive';return link;}
+  return ctx.trusted?action(T('Обновить файлы','Файлдарды жаңарту'),refresh,'lf-next'):
+    action(T('Открыть из облака','Бұлттан ашу'),()=>show(ctx,file),'lf-next');
 }
 export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh}){
   const root=document.getElementById('tfPanel'),search=document.getElementById('tfSearch');
@@ -203,9 +257,12 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
     renderedDate=day();
     if(status.querySelector(".lf-checklist"))status.replaceChildren();
     version++;apply();filters.replaceChildren();ops.replaceChildren();
+    ctx.fileOrdinals=nameOrdinals(ctx.files);
     rows=selectFiles(ctx.files,group,search.value);
     const available=ctx.files.filter(availableHere);
     if(group==='offline')rows=selectFiles(available,'',search.value);
+    const today=renderedDate,tomorrow=day(1);
+    if(group!=='recent')rows.sort((a,b)=>byReadiness(a,b,rowState(ctx,a),rowState(ctx,b),today,tomorrow));
     const groups=[['',T('Все','Барлығы')],['today',T('Сегодня','Бүгін')],['tomorrow',T('На завтра','Ертеңге')],['recent',T('Недавние','Соңғылар')]];
     if(ctx.trusted && (group==='offline' || available.length<ctx.files.length)){
       groups.splice(1,0,['offline',T('Без интернета','Офлайн')+' · '+available.length]);
@@ -289,26 +346,11 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
         const saved=results.filter(item=>item.available);
         status.append(el('strong',T('Доступные локальные копии','Қолжетімді жергілікті көшірмелер')+' · '+saved.length+' / '+results.length));
         const list=el('ul',null,'lf-checklist');
-        for(const {file,available,detail} of [...missing,...saved]){
-          const row=el('li');
-          row.dataset.copyState=detail;
-          row.append(el('b',file.name),el('span',copyHint(detail),'lf-copy-state'),
-            el('span',T('Показ по формату: ','Пішім бойынша көрсету: ')+displayHint(file.name),'lf-format-hint'));
-          let control;
-          if(available){
-            control=action(T('Открыть','Ашу'),()=>show(ctx,file));
-          }else{
-            if(!navigator.onLine){
-              control=el('a',T('Принять с телефона','Телефоннан қабылдау'),'tf-main');
-              control.href='#receive';
-            }else if(ctx.trusted){
-              control=action(T('Обновить файлы','Файлдарды жаңарту'),refresh);
-            }else{
-              control=action(T('Открыть из облака','Бұлттан ашу'),()=>show(ctx,file));
-            }
-          }
-          control.setAttribute('aria-label',control.textContent+' · '+file.name);
-          row.append(control);
+        for(const {file,detail} of [...results].sort((a,b)=>byReadiness(a.file,b.file,a.detail,b.detail,today,tomorrow))){
+          const row=el('li');row.dataset.copyState=detail;
+          const summary=el('div',null,'lf-file-summary');
+          summary.append(el('b',file.name),el('span',fileFacts(file,ctx.fileOrdinals),'lf-file-facts'),el('span',copyLabel(detail),'lf-short-copy'),formatLine(file));
+          row.append(summary,nextAction(ctx,file,detail,show,refresh),copyDetails(detail,file));
           list.append(row);
         }
         status.append(list);
