@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+  <script>
+    // Strip the one-use capability before loading any page scripts or resources.
+    (()=>{if(new URLSearchParams(location.search).get('view')!=='reviewed')return;
+      const ticket=/^#read-([a-f0-9]{32})$/.exec(location.hash);
+      if(!ticket)return;history.replaceState(history.state,'',location.pathname+location.search);
+      if(!window.opener&&typeof BroadcastChannel==='function')window.ulPendingTaskChannel=new BroadcastChannel('ul-read-once:'+ticket[1]);
+    })();
+  </script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -559,6 +567,7 @@
     body.zen-reading-mode .read-actions { display:none; }
     @media(max-width:768px) { .app-header { position:static; } .header-container, .toolbar-group { flex-wrap:wrap; } .toolbar-group,.ui-select,.read-actions { min-width:0; max-width:100%; }
       .reader-content-card { padding:.8rem; } }
+    #taskReadControls[hidden],.sample-texts-row[hidden]{display:none!important}
     @media print { #readerBodyText { max-height:none; overflow:visible; } }
     @media print {
       body {
@@ -743,6 +752,11 @@
       <button type="button" class="toggle-pill-btn" id="btnResume" data-i18n="resume">Вернуться к месту чтения</button>
     </div>
     <span id="readerStatus" role="status" class="sr-note" data-noi18n></span>
+    <nav id="taskReadControls" class="read-actions no-print" hidden data-noi18n>
+      <button type="button" id="taskCondition" class="toggle-pill-btn"></button><button type="button" id="taskAll" class="toggle-pill-btn"></button>
+      <button type="button" id="taskPrev" class="toggle-pill-btn"></button><button type="button" id="taskNext" class="toggle-pill-btn"></button>
+      <span id="taskPosition" role="status"></span><button type="button" id="taskReturn" class="toggle-pill-btn"></button>
+    </nav>
     <section class="reader-workspace" id="readerWorkspace" data-noi18n>
 
       <!-- НАКЛАДНАЯ ЛИНЕЙКА ЧТЕНИЯ -->
@@ -949,7 +963,44 @@
       'use strict';
 
       const $ = id => document.getElementById(id);
-      const editor = $('readerBodyText');
+      const editor = $('readerBodyText'), reviewed=new URLSearchParams(location.search).get('view')==='reviewed';
+      let task=null,step=-1,returnPort=null;
+      function taskView(move){
+        if(!reviewed)return;
+        const kk=currentLang==='kz',tr=(a,b)=>kk?b:a,nav=$('taskReadControls');nav.hidden=false;
+        const labels={taskCondition:tr('Только условие','Тек шарт'),taskAll:tr('Условие и все шаги','Шарт және барлық қадамдар'),taskPrev:tr('Предыдущий шаг','Алдыңғы қадам'),taskNext:tr('Следующий шаг','Келесі қадам'),taskReturn:tr('Вернуться в конструктор','Құрастырушыға оралу')};
+        for(const [id,label] of Object.entries(labels))$(id).textContent=label;
+        if(typeof move==='number')step=move;
+        const n=task?.steps.length||0;
+        text=!task?'':step===-2?[task.condition,...task.steps].join('\n\n'):step<0?task.condition:task.steps[step];
+        sample=null;bookmark={start:0,end:0};needsFormatting=true;renderTextContent();editor.scrollTop=0;
+        $('taskPosition').textContent=!task?tr('Откройте читатель из проверенного задания.','Оқу құралын тексерілген тапсырмадан ашыңыз.'):
+          step<0?(step===-1?labels.taskCondition:labels.taskAll):tr('Шаг ','Қадам ')+(step+1)+' / '+n;
+        $('taskCondition').setAttribute('aria-pressed',String(step===-1));$('taskAll').setAttribute('aria-pressed',String(step===-2));
+        $('taskPrev').disabled=step<=0;$('taskNext').disabled=!n||step===n-1;
+        $('taskCondition').disabled=!task;$('taskAll').disabled=!task;$('taskReturn').disabled=!returnPort;
+        $('readHint').textContent=tr('Показан только выбранный учебный текст. Оформление можно менять.','Тек таңдалған оқу мәтіні көрсетіледі. Көрінісін өзгертуге болады.');
+      }
+      function startReviewed(){
+        const controls=$('taskReadControls');controls.hidden=false;
+        document.querySelector('.sample-texts-row').hidden=true;
+        editor.contentEditable='false';editor.setAttribute('role','document');editor.removeAttribute('aria-multiline');
+        $('taskCondition').onclick=()=>taskView(-1);$('taskAll').onclick=()=>taskView(-2);
+        $('taskNext').onclick=()=>taskView(Math.max(0,step+1));$('taskPrev').onclick=()=>taskView(step-1);
+        $('taskReturn').onclick=()=>{returnPort?.postMessage('return');window.close();};taskView(-1);
+        const channel=window.ulPendingTaskChannel;delete window.ulPendingTaskChannel;
+        if(!channel)return;returnPort=channel;
+        channel.onmessage=e=>{
+          const data=e.data;
+          if(data==='close'){task=null;returnPort=null;taskView(-1);channel.close();window.close();return;}
+          if(task||!data||typeof data!=='object'||Object.keys(data).sort().join(',')!=='condition,steps'||
+            typeof data.condition!=='string'||!data.condition.trim()||data.condition.length>3000||!Array.isArray(data.steps)||data.steps.length>16||
+            !data.steps.every(x=>typeof x==='string'&&x.length<=420))return;
+          task={condition:data.condition,steps:[...data.steps]};taskView(-1);channel.postMessage('shown');
+        };
+        channel.postMessage('ready');
+        window.addEventListener('pagehide',()=>{try{channel.postMessage('gone');}catch{}channel.close();},{once:true});
+      }
       const defaults=AdaptiveReaderEngine.DEFAULT_SETTINGS;
       let currentLang='ru', sample='nature', text='', renderedBionic=null;
       let settings={...defaults}, bookmark={start:0,end:0}, needsFormatting=false, draftPlace=null;
@@ -966,8 +1017,9 @@
           for(const key of ['rulerActive','focusParaActive','bionicActive'])if(typeof raw[key]==='boolean')settings[key]=raw[key];
         } catch {}
       }
-      function saveSettings() { try { localStorage.setItem(storageKey,JSON.stringify(settings)); } catch {} }
+      function saveSettings() { if(reviewed)return;try { localStorage.setItem(storageKey,JSON.stringify(settings)); } catch {} }
       function saveDraft(capturePlace=false) {
+        if(reviewed)return;
         if(capturePlace)draftPlace=visiblePlace();
         try { sessionStorage.setItem(draftKey,JSON.stringify({text,sample,bookmark,place:draftPlace})); } catch {}
       }
@@ -1139,7 +1191,7 @@
         // Язык
         document.querySelectorAll('.lang-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            const lang=btn.dataset.lang;applyLanguage(lang);
+            const lang=btn.dataset.lang;applyLanguage(lang);if(reviewed){taskView(step);return;}
             try { const code=lang==='kz'?'kk':'ru';localStorage.setItem('ul_lang',code);const url=new URL(location.href);
               if(url.searchParams.has('lang')){url.searchParams.set('lang',code);history.replaceState(history.state,'',url);}
             } catch {}
@@ -1270,9 +1322,9 @@
 
       // Старт
       document.addEventListener('DOMContentLoaded',()=>{
-        loadSavedSettings();
+        if(!reviewed)loadSavedSettings();
         try {
-          const d=JSON.parse(sessionStorage.getItem(draftKey)||'null');
+          const d=reviewed?null:JSON.parse(sessionStorage.getItem(draftKey)||'null');
           if(d && typeof d.text==='string' && [null,'nature','fairy'].includes(d.sample)) {
             text=d.text;sample=d.sample;
             if(Number.isInteger(d.place?.index)&&Number.isFinite(d.place?.dy))draftPlace=d.place;
@@ -1282,7 +1334,7 @@
         initEvents();
         const wanted=new URLSearchParams(location.search).get('lang') || window.UL_I18N?.lang;
         applyLanguage(['kk','kz'].includes(wanted)?'kz':'ru');
-        applyStyles();restorePlace(draftPlace);
+        applyStyles();restorePlace(draftPlace);if(reviewed)startReviewed();
         editor.addEventListener('input',()=>{text=editor.textContent;sample=null;needsFormatting=true;saveBookmark();saveDraft();});
         editor.addEventListener('pointerover',e=>{const p=e.target.closest('.reader-paragraph');if(p)markParagraph(p);});
         editor.addEventListener('keyup',()=>{saveBookmark();paragraphAtCaret();});

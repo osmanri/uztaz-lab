@@ -706,6 +706,7 @@
   </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<style>#readerOffer{min-inline-size:0;margin:1rem 0;padding:.75rem}#readerPickSteps label{overflow-wrap:anywhere;margin:.35rem 0}#readerOffer:disabled{opacity:.75}</style>
 </head>
 <body>
 
@@ -858,6 +859,12 @@
           <div class="review-actions">
             <button type="button" class="btn-secondary" id="btnUndoAdaptation" data-i18n="undo_changes">Отменить правки</button>
           </div>
+          <fieldset id="readerOffer" disabled class="no-print">
+            <legend id="readerLegend"></legend><p id="readerInfo"></p>
+            <div id="readerPickSteps"></div>
+            <button type="button" id="openTaskReader" class="btn-secondary"></button>
+            <span id="readerLaunchStatus" role="status"></span>
+          </fieldset>
           <p id="draftSaveStatus" role="status"></p>
         </section>
         <p class="adapted-print-only" id="adaptedPrintBlocked" data-i18n="print_blocked">Лист не готов к печати. Сначала проверьте адаптацию в конструкторе.</p>
@@ -1252,6 +1259,7 @@
         kz:['Жауап жазатын орын','Қадамдардың орындалу белгілері','Жауап нұсқалары (A, B, C)']
       };
       let currentLang = 'ru', currentTask = null, baseDraft = null, baseInputs = null, preset = null;
+      let taskRevision=0;
       let confirmed = false, edited = false, formError = null, notice = null, replacing = false;
       try {
         const siteLang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ul_lang');
@@ -1286,6 +1294,17 @@
         check.checked = ready;
         $('adaptedMain').dataset.printReady = String(ready);
         $('btnSaveTask').disabled = !ready;
+        $('readerOffer').disabled=!ready;
+        const kk=currentLang==='kz', choices=$('readerPickSteps');
+        $('readerLegend').textContent=kk?'Оқушыға оқуға беру':'Чтение для ученика';
+        $('readerInfo').textContent=kk?'Тек тексерілген шарт пен өзіңіз таңдаған қадамдар жаңа қойындыда ашылады.':'В новой вкладке откроются только проверенное условие и выбранные вами шаги.';
+        $('openTaskReader').textContent=kk?'Таңдалған мәтінді оқу үшін ашу':'Открыть выбранное для чтения';
+        if(!ready){choices.replaceChildren();$('readerLaunchStatus').textContent='';}
+        else if(!choices.childElementCount)for(const [i,step] of currentTask.steps.entries()){
+          const label=document.createElement('label'),box=document.createElement('input');
+          box.type='checkbox';box.value=String(i);label.append(box,' '+(kk?'Қадам ':'Шаг ')+(i+1)+': '+step.title);
+          label.style.display='block';choices.append(label);
+        }
         $('btnPrintWorksheet').disabled = !ready;
         $('btnUndoAdaptation').disabled = !hasPendingInput() && !edited;
         $('teacherReviewStatus').textContent = tr(hasPendingInput() ? 'review_dirty' :
@@ -1293,7 +1312,7 @@
         $('draftSaveStatus').textContent = notice ? tr(notice) : '';
       }
       function change() {
-        confirmed = false;
+        taskRevision++;confirmed = false;
         notice = null;
         updateReview();
       }
@@ -1552,6 +1571,34 @@
           renderSteps(currentTask.steps.length-1);
           invalidateDraft();
         });
+        // True noopener avoids cloning the builder's tab storage. The fragment
+        // is a random launch capability, never a person/file ID or pupil text.
+        let activeReader=null;
+        $('openTaskReader').addEventListener('click',()=>{
+          if(!confirmed||!canReview())return;
+          const launch=$('openTaskReader'),status=$('readerLaunchStatus'),kk=currentLang==='kz';
+          if(typeof BroadcastChannel!=='function'||!globalThis.crypto?.getRandomValues){status.textContent=kk?'Бұл браузер жеке оқу қойындысын қолдамайды.':'Этот браузер не поддерживает изолированную вкладку чтения.';return;}
+          activeReader?.();
+          const chosen=[...$('readerPickSteps').querySelectorAll('input:checked')].map(e=>currentTask.steps[Number(e.value)].title);
+          const version=taskRevision;let packet={condition:currentTask.adapted,steps:chosen};
+          const nonce=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');
+          const channel=new BroadcastChannel('ul-read-once:'+nonce),url=new URL('/app/adaptive-reader.html',location.origin);
+          url.searchParams.set('view','reviewed');url.searchParams.set('lang',kk?'kk':'ru');url.hash='read-'+nonce;
+          let timer,ended=false;
+          function stop(){if(ended)return;ended=true;clearTimeout(timer);packet=null;channel.postMessage('close');channel.close();if(activeReader===stop)activeReader=null;}
+          function returnHere(){stop();window.focus();launch.focus({preventScroll:true});}
+          activeReader=stop;channel.onmessage=e=>{
+            if(e.data==='ready'&&packet){
+              if(!confirmed||!canReview()||taskRevision!==version){stop();return;}
+              channel.postMessage(packet);packet=null;
+            }else if(e.data==='shown'){clearTimeout(timer);status.textContent=kk?'Оқу қойындысы ашылды.':'Вкладка чтения открыта.';}
+            else if(e.data==='return')returnHere();else if(e.data==='gone')stop();
+          };
+          timer=setTimeout(()=>{stop();status.textContent=kk?'Оқу қойындысы ашылмады. Сайтқа жаңа қойынды ашуға рұқсат беріп, дайындықты тексеріңіз.':'Вкладка чтения не открылась. Разрешите всплывающие окна для сайта и проверьте готовность читателя.';},15000);
+          status.textContent='';window.open(url.href,'_blank','noopener,noreferrer');
+        });
+        window.addEventListener('teacher-exit',()=>activeReader?.());
+        window.addEventListener('pagehide',()=>activeReader?.());
         $('btnSaveTask').addEventListener('click',()=>{
           if (!confirmed || !canReview()) return;
           try {
