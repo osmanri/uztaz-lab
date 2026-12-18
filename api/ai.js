@@ -185,6 +185,7 @@ export async function POST(request) {
     return json({ status: "success", text, pro: isPro, left: quota.left, max: isPro ? PRO_PER_HOUR : FREE_PER_DAY, model: ctx.model });
   } catch (error) {
     console.log("ai failed", JSON.stringify(ctx.trace));
+    if (error instanceof PartialAnswer) return json({status:'incomplete',truncated:true,text:error.partial,pro:isPro,left:quota.left,message:'Ответ оборвался. Проверьте и дополните черновик.'},422);
     if (error instanceof AiError) return json({ status: "error", message: error.message }, error.http);
     return json({ status: "error", message: "Не удалось получить ответ. Попробуйте ещё раз." }, 502);
   }
@@ -195,6 +196,10 @@ class AiError extends Error {
     super(message);
     this.http = http;
   }
+}
+
+class PartialAnswer extends AiError {
+  constructor(text){super('Incomplete result',422);this.partial=text;}
 }
 
 async function askClaude(apiKey, prompt, isPro) {
@@ -211,6 +216,7 @@ async function askClaude(apiKey, prompt, isPro) {
       throw new AiError("Не получилось подготовить этот материал. Переформулируйте тему.", 422);
     }
     const text = response.content.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
+    if (response.stop_reason === 'max_tokens') throw new PartialAnswer(text);
     if (!text) throw new AiError("Пустой ответ. Попробуйте ещё раз.");
     return text;
   } catch (error) {
@@ -255,6 +261,7 @@ async function askGemini(apiKey, prompt, isPro, ctx) {
       .map((p) => p.text)
       .join("\n")
       .trim();
+    if (cand?.finishReason === 'MAX_TOKENS') throw new PartialAnswer(text);
     if (text) { ctx.model = model; return text; }
     if (!cand) throw new AiError("Не получилось подготовить этот материал. Переформулируйте тему.", 422);
   }
@@ -317,6 +324,7 @@ async function askOpenRouter(apiKey, prompt, isPro, ctx) {
     try { data = JSON.parse(raw); } catch { ctx.trace.push("non-json"); busy = true; continue; }
     if (!data || typeof data !== "object") { ctx.trace.push("invalid-shape"); busy = true; continue; }
     const text = String(data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || "").trim();
+    if (data.choices?.[0]?.finish_reason === 'length') throw new PartialAnswer(text);
     if (text) { ctx.model = model; return text; }
     // Provider bodies, error messages and arbitrary field names can contain submitted text.
     ctx.trace.push("no-visible-text");

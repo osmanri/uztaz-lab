@@ -104,7 +104,7 @@ export function display(pages, caption, allowStudent=false) {
   dialog.showModal();
 }
 
-export async function generate(id, params, accept) {
+export async function generate(id, params, accept, incomplete) {
   const b = $(id);
   if (b.disabled) return;
   const status = b.parentElement.nextElementSibling;
@@ -131,7 +131,10 @@ export async function generate(id, params, accept) {
         ),
       );
     }
-    if (resp.status !== 'success' || !resp.text) throw Error(resp.message || t('Нет ответа', 'Жауап жоқ'));
+    if(incomplete&&(resp.status==='incomplete'||(resp.status==='success'&&!String(resp.text||'').trim()))){
+      status.textContent='';incomplete(typeof resp.text==='string'?resp.text:'',resp.status==='incomplete');return;
+    }
+    if (resp.status !== 'success' || typeof resp.text!=='string' || !resp.text.trim()) throw Error(resp.message || t('Нет ответа', 'Жауап жоқ'));
     status.textContent = '';
     accept(resp.text);
   } catch (err) {

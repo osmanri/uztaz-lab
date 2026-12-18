@@ -134,6 +134,19 @@
     local.href='/for-teachers/app/?lang='+T('ru','kk');
     syncButtons();
   }
+  const reviewArea=document.getElementById('aiReview');
+  var reviewEpoch=0;
+  function forgetReview(){reviewEpoch++;reviewArea.hidden=true;reviewArea.replaceChildren();}
+  window.addEventListener('teacher-exit',forgetReview);
+  window.addEventListener('storage',e=>{if(!e.key||e.key==='teacher-session'||e.key==='teacher-signout')forgetReview();});
+  function acceptText(data,res,text,edited){
+    if(data.revise && reviseText.value.trim()===data.revise)reviseText.value='';
+    lastText=plainMath(text)+(res.pro?'':'\n\nСделано в «Ұстаз Лаб» — uztaz-lab.vercel.app');
+    lastData=data;show(render(lastText),false);kv=ULLib.keyView(out);setOrderLink(data);
+    lastId=ULLib.save({id:data.revise&&!edited?lastId:null,task:data.task,subject:data.subject,grade:data.grade,
+      topic:data.topic||(data.source||'').slice(0,60),text:lastText});
+    document.getElementById('aiSaved').hidden=false;
+  }
   function run(data) {
     if(locked())return;
     issue.hidden=true;
@@ -144,6 +157,8 @@
       recover('daily');
       return;
     }
+    if(reviewArea.querySelector('textarea[data-edited]')&&!confirm(T('Заменить непроверенный черновик новым запросом?','Тексерілмеген нобайдың орнына жаңа сұрау жіберу керек пе?')))return;
+    forgetReview();const epoch=reviewEpoch;
     try { localStorage.setItem('ai_code', code); } catch (err) {}
     active=true;
     // AI Button: animated only while waiting, with "Отменить" next to it
@@ -156,25 +171,28 @@
 
     fetch('/api/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: job ? job.signal : undefined })
       .then(async function (r) {
-        const res=await r.json().catch(()=>({}));
-        if(!r.ok || res?.status!=='success' || typeof res.text!=='string' || !res.text.trim()){
+        const res=(await r.json().catch(()=>null))||{};
+        if(epoch!==reviewEpoch)return;
+        const incomplete=res.status==='incomplete'||(r.ok&&!res.status);
+        if(!incomplete&&(!r.ok||res?.status!=='success')){
           if(res?.status==='limit'&&!res.pro)bump(0);
           return recover(res?.status==='limit'?(res.pro?'hourly':'daily'):r.status===429?'busy':
             r.status===403||r.status===401?'denied':r.status===400||r.status===422?'fields':'unavailable',code);
         }
-        if(data.revise && reviseText.value.trim()===data.revise)reviseText.value='';
-        lastText = res.text + (res.pro ? '' : '\n\nСделано в «Ұстаз Лаб» — uztaz-lab.vercel.app');
-        lastData = data;
-        if (res.pro) proState = 'ok'; else bump(res.left);
-        lastText = plainMath(lastText);
-        show(render(lastText), false);
-        kv = ULLib.keyView(out);
-        setOrderLink(data);
-        lastId = ULLib.save({ id: data.revise ? lastId : null, task: data.task, subject: data.subject, grade: data.grade, topic: data.topic || (data.source || '').slice(0, 60), text: lastText });
-        var sv = document.getElementById('aiSaved');
-        if (sv) sv.hidden = false;
+        const candidate=typeof res.text==='string'?res.text:'',review=await import('./material-review.js?v=1');
+        if(epoch!==reviewEpoch)return;
+        if(res.pro)proState='ok';else if(typeof res.left==='number')bump(res.left);
+        const check=text=>review.schoolIssues(data,text),issues=check(candidate);
+        if(incomplete)issues.unshift('incomplete');
+        if(issues.length){
+          if(lastText){show(render(lastText),false);kv=ULLib.keyView(out);}else{out.hidden=true;empty.hidden=true;}
+          return review.reviewDraft(reviewArea,{text:candidate,issues,check,kk:window.UL_I18N?.lang==='kk',
+            accept:text=>acceptText(data,res,text,true)});
+        }
+        acceptText(data,res,candidate,false);
       })
       .catch(function () {
+        if(epoch!==reviewEpoch)return;
         if (job && job.cancelled) show('<p>Запрос отменён. Поля формы не изменились, можно отправить снова.</p>', false);
         else recover(navigator.onLine?'unavailable':'offline');
       })
@@ -232,9 +250,7 @@
       const el=form.elements.namedItem(key);
       if(el && !el.disabled && !el.closest('[hidden]') && typeof el.value==='string' && el.value.trim())data[key]=el.value;
     });
-    lastText = '';
-    lastId = null;
-    document.getElementById('aiSaved').hidden=true;
+    // Keep the previous accepted result until the new candidate passes review.
     run(data);
   });
 

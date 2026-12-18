@@ -22,7 +22,8 @@ import {
   formatDate,
   day,
 } from './common.js';
-import { groups, localDate, matching, norm, parseBlocks } from './model.js';
+import { groups, localDate, matching, norm, parseBlocks, questions } from './model.js';
+import { checkScript, reviewDraft } from '../assets/js/material-review.js?v=1';
 import { sample } from './sample.js';
 import { immediate } from './cards.js?v=3';
 
@@ -111,7 +112,10 @@ function validate(c) {
   return true;
 }
 export function planner(transfer, updateClasses) {
+  let reviewEpoch=0;
   function discardProjectionDrafts(){
+    reviewEpoch++;
+    document.querySelectorAll('.f07-lesson-review').forEach(node=>node.remove());
     document.querySelectorAll('.p07-publish').forEach(box=>{
       box.querySelector('.p07-task').value='';box.querySelector('.p07-project').disabled=true;
     });
@@ -502,13 +506,29 @@ export function planner(transfer, updateClasses) {
       show(r);
     }
     if (quick) return finish(immediate(r));
-    generate(task + 'AI', params, (text) => {
-      const parts = parseBlocks(task, text);
-      if (parts) return finish(parts);
-      const out = $('result-' + task);
-      out.innerHTML = `<p>${t('Ответ неполный. Сохраните черновик и проверьте его.', 'Жауап толық емес. Жобаны сақтап, тексеріңіз.')}</p>${btn('raw-' + task, 'Word')}${render(text)}`;
-      $('raw-' + task).onclick = () => wordDownload(title(r), render(text));
-    });
+    const out=$('result-'+task),epoch=reviewEpoch;
+    const clearReview=()=>out.parentElement.querySelector('.f07-lesson-review')?.remove();
+    if(out.parentElement.querySelector('.f07-lesson-review textarea[data-edited]')&&!confirm(t('Заменить непроверенный черновик новым запросом?','Тексерілмеген нобайдың орнына жаңа сұрау жіберу керек пе?')))return;
+    clearReview();
+    function check(text){
+      if(!text.trim())return ['empty'];
+      const parts=parseBlocks(task,text);
+      if(!parts)return ['blocks'];
+      const issues=[];
+      if(task==='bundle'){const quiz=questions(parts.quiz);if(quiz?.length!==4||quiz.some(q=>q.o.length!==4))issues.push('quiz');}
+      if(Object.values(parts).some(part=>checkScript(part,document.documentElement.lang)))issues.push('language');
+      return issues;
+    }
+    function review(text,partial=false){
+      if(epoch!==reviewEpoch||personalAccount()!==creator)return;
+      const issues=check(text);if(partial)issues.unshift('incomplete');
+      if(!issues.length)return finish(parseBlocks(task,text));
+      clearReview();
+      const box=document.createElement('section');box.className='f07-lesson-review';out.before(box);
+      reviewDraft(box,{text,issues,check,kk:document.documentElement.lang==='kk',
+        accept:value=>{box.remove();if(personalAccount()===creator)finish(parseBlocks(task,value));}});
+    }
+    generate(task+'AI',params,review,review);
   }
   for (const task of ['bundle', 'week'])
     $('sample-' + task).onclick = () => {
