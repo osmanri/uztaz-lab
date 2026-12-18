@@ -17,6 +17,15 @@ OPEN = re.compile(r'\bopen\b')
 FLIPPED = re.compile(r'\bis-flipped\b')
 
 
+class BrowserTestServer(ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        # A browser can cancel a loopback resource request during navigation or context close.
+        # This is not a page or scenario failure; preserve all other actual server exceptions.
+        if isinstance(sys.exc_info()[1], (BrokenPipeError, ConnectionResetError)):
+            return
+        super().handle_error(request, client_address)
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
@@ -168,7 +177,7 @@ def cards(page, origin, lang, width, offline):
 
 
 def main():
-    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(ROOT)))
+    server = BrowserTestServer(('127.0.0.1', 0), partial(Quiet, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
     origin = f'http://127.0.0.1:{server.server_port}'
     args = ['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost']

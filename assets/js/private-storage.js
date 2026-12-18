@@ -141,8 +141,9 @@ return module.exports;})();
   ready.then(()=>{
     function note(){
       if((!core && !location.pathname.startsWith('/app/')) || !live() || !document.body)return;
-      const anchor=document.querySelector('main h1, h1, main h2, header h2, main, [role=main]');
-      if(!anchor || document.getElementById('privacyMode'))return;
+      const main=document.querySelector('main,[role="main"]');
+      const title=main?.querySelector('h1')||document.querySelector('h1')||main?.querySelector('h2')||document.querySelector('header h2');
+      if((!title && !main) || document.getElementById('privacyMode'))return;
       const el=document.createElement('p');el.id='privacyMode';el.dataset.noi18n='';
       el.style.cssText='font:inherit;font-size:.85rem;color:inherit;line-height:1.5;margin:.5rem 0';
       const kk=document.documentElement.lang==='kk'||read(local,'ul_lang')==='kk';
@@ -150,7 +151,13 @@ return module.exports;})();
         phase==='temporary'?(kk?'Уақытша режим: жаңа жұмыс тек осы қойындыда. Жабу не шығу алдында көшірмесін жүктеңіз.':'Временный режим: новая работа только в этой вкладке. Скачайте копию перед выходом или закрытием.'):
         (kk?'Сақтау қолжетімсіз. Жұмысты жаппай тұрып жүктеңіз.':'Хранилище недоступно. Скачайте работу до закрытия.'))+
         (kk?' Иесі расталмаған бұрынғы жазбалар өзгертілмейді және көрсетілмейді.':' Старые записи без подтверждённого владельца сохранены и скрыты.');
-      anchor.after(el);
+      // A logo's horizontal flex row is not a place for a paragraph, especially at 320px.
+      const header=title?.closest('header');
+      if(header && !main?.contains(header)){
+        el.style.cssText+=';box-sizing:border-box;min-inline-size:0;inline-size:100%;max-inline-size:88rem;overflow-wrap:anywhere;padding-inline:1rem;margin:.5rem auto';
+        header.after(el);
+      }else if(title)title.after(el);
+      else main.prepend(el);
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',note,{once:true});else note();
   });
