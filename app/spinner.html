@@ -363,6 +363,8 @@
       winnerSound.currentTime = 0; winnerSound.play().catch(() => {});
       document.getElementById('winnerName').textContent = name;
       pointerCloseAfter = reduced ? performance.now() + 500 : 0;
+      // The native dialog restores this target synchronously, before the teacher can tab elsewhere.
+      (spinButton.disabled ? newRoundBtn : spinButton).focus({preventScroll:true});
       winnerModal.showModal();
     }
     function resetWheel() {
@@ -393,7 +395,6 @@
     document.getElementById('closeWinner').addEventListener('click', event => {
       if (event.detail > 0 && performance.now() < pointerCloseAfter) event.preventDefault();
     }, true);
-    winnerModal.addEventListener('close', () => (spinButton.disabled ? newRoundBtn : spinButton).focus());
     document.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || !isSpinning || event.defaultPrevented) return;
       event.preventDefault();
