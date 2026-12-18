@@ -1,6 +1,20 @@
 // Explicit built-in messages only. Never intercept native dialogs or translate workbook fields or parser details.
 (() => {
   const strings = {
+    caseNotSaved: ["Сценарий не сохранён. Он остаётся в редакторе: повторите сохранение или экспортируйте JSON.", "Сценарий сақталмады. Ол редакторда ашық: қайта сақтаңыз немесе JSON файлына экспорттаңыз.", "Scenario not saved. It is still in the editor: retry saving or export JSON."],
+    cloudShape: ["Неверный формат проекта облака слов. Проверьте текст и параметры или выберите JSON, сохранённый этим инструментом.", "Сөздер бұлты жобасының пішімі дұрыс емес. Мәтін мен параметрлерді тексеріңіз немесе осы құралда сақталған JSON файлын таңдаңыз.", "Invalid word-cloud project format. Check the text and settings, or choose JSON saved by this tool."],
+    cloudImported: ["Проект облака слов загружен.", "Сөздер бұлтының жобасы жүктелді.", "Word-cloud project loaded."],
+    objectNeeded: ["Ожидается объект JSON с данными проекта.", "Жоба деректері бар JSON нысаны қажет.", "Expected a JSON object containing the project data."],
+    wordsNeeded: ["В файле нет непустого списка слов (words).", "Файлда бос емес сөздер тізімі (words) жоқ.", "Expected a non-empty word list (words)."],
+    cluesNeeded: ["Не найдены слова с вопросами.", "Сұрақтары бар сөздер табылмады.", "No words with clues were found."],
+    wordsImported: ["Загружено слов: {0}.", "Жүктелген сөздер саны: {0}.", "Words loaded: {0}."],
+    wordMinimum: ["Чтобы построить кроссворд, добавьте не менее двух слов.", "Сөзжұмбақ құрастыру үшін кемінде екі сөз қосыңыз.", "Add at least two words to build the crossword."],
+    setsNeeded: ["В файле нет корректного списка наборов (customSets).", "Файлда жарамды жинақтар тізімі (customSets) жоқ.", "Expected a valid set list (customSets)."],
+    setsImported: ["Импортировано наборов: {0}.", "Импортталған жинақтар саны: {0}.", "Sets imported: {0}."],
+    problemsNeeded: ["Файл должен содержать непустой список заданий (problems).", "Файлда бос емес тапсырмалар тізімі (problems) болуы керек.", "Expected a non-empty problem list (problems)."],
+    problemsInvalid: ["Не удалось прочитать задания. Проверьте текст и ответ в каждом задании.", "Тапсырмаларды оқу мүмкін болмады. Әр тапсырманың мәтіні мен жауабын тексеріңіз.", "Could not read the problems. Check the text and answer for each one."],
+    problemsImported: ["Набор заданий загружен.", "Тапсырмалар жинағы жүктелді.", "Problem set loaded."],
+    moleculeShape: ["В файле нет списков атомов и связей (atoms, bonds).", "Файлда атомдар мен байланыстар тізімдері (atoms, bonds) жоқ.", "Expected atom and bond lists (atoms, bonds)."],
     jsonRead: ['Не удалось прочитать файл JSON. Проверьте формат файла.', 'JSON файлын оқу мүмкін болмады. Файл пішімін тексеріңіз.', 'Could not read the JSON file. Check the file format.'],
     detail: ['Технические сведения: ', 'Техникалық мәлімет: ', 'Technical details: '],
     number: ['Введите ответ числом.', 'Жауапты санмен енгізіңіз.', 'Enter a numeric answer.'],

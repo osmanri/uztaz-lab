@@ -1697,12 +1697,12 @@
         reader.onload = function (ev) {
           try {
             const data = JSON.parse(ev.target.result);
-            if (!data || typeof data !== 'object') throw new Error('Некорректный JSON');
-            if (!Array.isArray(data.problems) || data.problems.length === 0) throw new Error('В файле нет массива заданий');
+            if (!data || typeof data !== 'object' || Array.isArray(data)) return alert(window.ULToolMessage('objectNeeded'));
+            if (!Array.isArray(data.problems) || data.problems.length === 0) return alert(window.ULToolMessage('problemsNeeded'));
 
             if (data.problems.length > 200 || data.problems.some(p => !p || typeof p.textDisplay !== 'string' || !p.textDisplay.includes('____') ||
                 p.textDisplay.length > 500 || !['string','number'].includes(typeof p.answer) || String(p.answer).length > 100 ||
-                (p.solution != null && typeof p.solution !== 'string'))) throw new Error('Некорректные задания');
+                (p.solution != null && typeof p.solution !== 'string'))) return alert(window.ULToolMessage('problemsInvalid'));
             STATE.problems = data.problems.map((p, i) => ({
               id: 'import_' + i,
               a: p.a,
@@ -1719,7 +1719,7 @@
 
             renderAllViews();
             saveToLocalStorage();
-            alert('Набор заданий успешно загружен!');
+            alert(window.ULToolMessage('problemsImported'));
           } catch (err) {
             alert(window.ULToolMessage('jsonRead') + '\n' + window.ULToolMessage('detail') + err.message);
           } finally {
@@ -1958,7 +1958,7 @@
       document.addEventListener('DOMContentLoaded', init);
     })();
   </script>
-<script src="/assets/js/tool-dialog-copy.js?v=1"></script>
+<script src="/assets/js/tool-dialog-copy.js?v=2"></script>
 <script src="/assets/js/i18n.js?v=60"></script>
 <script src="/assets/js/brand.js?v=28" defer></script>
 </body>
