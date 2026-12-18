@@ -3207,7 +3207,11 @@ if (window.UL_I18N?.lang === 'kk' && window.UL_KK && window.UL_CATALOG_READING_K
         guideModal.addEventListener('close',()=>{
             if(guideModal.open)return; // A new open must not be hidden by an older close event.
             guideModal.style.display='none';guideModal.classList.remove('is-active');
-            if(guideOpener?.isConnected && !document.activeElement?.closest('dialog[open]'))guideOpener.focus({preventScroll:true});
+            // Native close restores the opener synchronously. By the time this
+            // event runs the teacher may already have selected another control.
+            const active=document.activeElement;
+            if(guideOpener?.isConnected && (!active || active===document.body || active===document.documentElement || guideModal.contains(active)))
+                guideOpener.focus({preventScroll:true});
         });
         let onOverlay=false;
         guideModal.addEventListener('pointerdown',e=>{onOverlay=e.target.classList.contains('app-guide-overlay')});
