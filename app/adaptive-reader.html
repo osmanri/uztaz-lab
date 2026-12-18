@@ -1338,7 +1338,7 @@
         editor.addEventListener('input',()=>{text=editor.textContent;sample=null;needsFormatting=true;saveBookmark();saveDraft();});
         editor.addEventListener('pointerover',e=>{const p=e.target.closest('.reader-paragraph');if(p)markParagraph(p);});
         editor.addEventListener('keyup',()=>{saveBookmark();paragraphAtCaret();});
-        document.addEventListener('selectionchange',saveBookmark);
+        document.addEventListener('selectionchange',()=>{if(editor.contains(document.activeElement))saveBookmark();});
         editor.addEventListener('focusout',()=>{
           saveBookmark();saveDraft(true);
           if(needsFormatting && (settings.bionicActive || settings.focusParaActive)){
