@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1857,11 +1857,11 @@
       const prefix = 'ul-reading-route-v1:';
       function read(key) {
         if (Object.hasOwn(memory,key)) return memory[key];
-        try { return JSON.parse(sessionStorage.getItem(prefix+key)) || {}; } catch {return {};}
+        try { return JSON.parse(window.ULPrivate.session.getItem(prefix+key)) || {}; } catch {return {};}
       }
       function write(key, val) {
         memory[key]=val;
-        try { sessionStorage.setItem(prefix+key,JSON.stringify(val)); } catch {}
+        try { window.ULPrivate.session.setItem(prefix+key,JSON.stringify(val)); } catch {}
       }
       const pageDraft = () => 'filter-'+currentLang;
       const storyDraft = () => 'story-'+currentStory.id;
@@ -1923,7 +1923,7 @@
       function getAllStories() {
         let custom = [];
         try {
-          const saved = localStorage.getItem('ustazlab_custom_stories');
+          const saved = window.ULPrivate.local.getItem('ustazlab_custom_stories');
           if (saved) custom = JSON.parse(saved);
         } catch(e) {}
         return [...STORIES_DATABASE, ...custom];
@@ -2463,10 +2463,10 @@
           };
 
           try {
-            const saved = localStorage.getItem('ustazlab_custom_stories');
+            const saved = window.ULPrivate.local.getItem('ustazlab_custom_stories');
             const customList = saved ? JSON.parse(saved) : [];
             customList.push(newStory);
-            localStorage.setItem('ustazlab_custom_stories', JSON.stringify(customList));
+            window.ULPrivate.local.setItem('ustazlab_custom_stories', JSON.stringify(customList));
           } catch(e) {}
 
           modal.style.display = 'none';

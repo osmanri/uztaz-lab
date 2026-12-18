@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2268,7 +2268,7 @@
     const STORAGE_KEY = 'ustazlab_photosynthesis_simulator_v1';
     function initStorage() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = window.ULPrivate.local.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
           if(parsed.params) for(const k of Object.keys(ENV)) if(validParam(k,parsed.params[k]))STATE.params[k]=parsed.params[k];
@@ -2284,7 +2284,7 @@
     }
     function saveStorage() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        window.ULPrivate.local.setItem(STORAGE_KEY, JSON.stringify({
           params: STATE.params,
           anchor: STATE.anchor,
           lang: STATE.lang,

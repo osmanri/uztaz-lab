@@ -49,7 +49,7 @@ export function board() {
   // Tab-local numeric timer only: no identity, lesson content or shared storage.
   const timerKey='ul_board_timer_v1';
   function rememberClock(){
-    try{sessionStorage.setItem(timerKey,JSON.stringify({minutes,left,end:timer!==null?deadline:0}));}catch{}
+    try{window.ULPrivate.session.setItem(timerKey,JSON.stringify({minutes,left,end:timer!==null?deadline:0}));}catch{}
   }
   function stop(){
     clearInterval(timer);timer=null;rememberClock();draw();
@@ -78,7 +78,7 @@ export function board() {
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
   window.addEventListener('teacher-exit',()=>{
     clearInterval(timer);timer=null;minutes=5;left=300000;
-    try{sessionStorage.removeItem(timerKey);}catch{}draw();
+    try{window.ULPrivate.session.removeItem(timerKey);}catch{}draw();
   });
   const forgetInstruction=()=>{$('instruction').value='';previewTask();};
   for(const id of ['grade','subject'])$(id)?.addEventListener('input',forgetInstruction);
@@ -140,7 +140,7 @@ export function board() {
   // A language switch also reloads this tab. Restore one snapshot, never toggle
   // an interval that another restorer has already started.
   try{
-    const state=saved?{minutes:saved.minutes,left:saved.left,end:saved.deadline??0}:JSON.parse(sessionStorage.getItem(timerKey));
+    const state=saved?{minutes:saved.minutes,left:saved.left,end:saved.deadline??0}:JSON.parse(window.ULPrivate.session.getItem(timerKey));
     if(state&&[1,3,5,10,15].includes(state.minutes)&&Number.isFinite(state.left)&&state.left>=0&&
         state.left<=state.minutes*60000&&Number.isFinite(state.end)&&state.end>=0){
       minutes=state.minutes;left=state.end?Math.min(minutes*60000,Math.max(0,state.end-Date.now())):state.left;

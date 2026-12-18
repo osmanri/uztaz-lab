@@ -3,18 +3,15 @@
   'use strict';
   const key='catalog.return.pending.v1', catalog='/for-teachers/app/', toolPath=/^\/app\/[a-z0-9-]+\.html$/;
   function owner() {
-    try {
-      const raw=localStorage.getItem('teacher-session') || sessionStorage.getItem('teacher-session');
-      if (!raw) return 'guest';
-      const uid=JSON.parse(raw)?.user?.id;
-      return typeof uid==='string' && uid ? 'account:'+uid : null;
-    } catch { return null; }
-  }
-  function take() {
-    try { const raw=sessionStorage.getItem(key); sessionStorage.removeItem(key); return raw ? JSON.parse(raw) : null; }
+    // Bound to the active private-storage epoch, not a self-declared browser account ID.
+    try { return window.ULPrivate.scopeId?.() || window.ULPrivate.scope || null; }
     catch { return null; }
   }
-  function put(value) { try { sessionStorage.setItem(key,JSON.stringify(value)); } catch {} }
+  function take() {
+    try { const raw=window.ULPrivate.session.getItem(key); window.ULPrivate.session.removeItem(key); return raw ? JSON.parse(raw) : null; }
+    catch { return null; }
+  }
+  function put(value) { try { window.ULPrivate.session.setItem(key,JSON.stringify(value)); } catch {} }
   function save(state) { try { history.replaceState({...history.state,...state},''); } catch {} }
   function refPath() {
     try {const u=new URL(document.referrer);return u.origin===location.origin ? u.pathname.replace(/\/$/,'') : '';} catch{return '';}

@@ -1,9 +1,10 @@
+window.ULPrivate.ready.then(() => {
 /* "Сегодня": date, the lesson in progress, pinned and recent tools. Reads only this browser's storage. */
 (function () {
   'use strict';
   var KK = document.documentElement.lang === 'kk';
   function T(ru, kk) { return KK ? kk : ru; }
-  function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function read(k, d) { try { var v = JSON.parse(window.ULPrivate.local.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function $(id) { return document.getElementById(id); }
   if ($('tdBoardHint')) $('tdBoardHint').textContent = T('Экран для класса: старт на 3 минуты, выбор ученика, группы', 'Сынып экраны: 3 минутты бастау, оқушыны таңдау, топтарға бөлу');
   // 2026-12-14 → 14 декабря 2026 / 14 желтоқсан 2026
@@ -40,11 +41,11 @@
     $('tdSample').hidden=false;
     // A temporary profile can coexist with old device records. Hide the entry
     // point before reading those records; never reassign, erase or migrate them.
-    try {if(sessionStorage.getItem('teacher-session'))return;} catch {return;}
+    try {if(window.ULPrivate.mode!=='verified')return;} catch {return;}
     const plans=read('ul_planner',[]);
     const records=Array.isArray(plans)?plans.filter(p=>p&&p.id&&p.parts&&['bundle','week','bridge'].includes(p.task)):[];
-    const account=read('teacher-session',null)?.user?.id;
-    const key='ul_recent_lessons_'+account;
+    const account=window.ULPrivate.mode==='verified' && window.ULPrivate.verifiedId;
+    const key='ul_recent_lessons';
     const recent=account?read(key,[]):[];
     const byId=new Map(records.map(r=>[r.id,r]));
     const owned=(Array.isArray(recent)?recent:[]).filter(item=>item&&!item.hidden&&byId.get(item.id)?.personalShortcut);
@@ -85,7 +86,7 @@
       const item=list.find(entry=>entry?.id===last.id&&entry.updated===owned[0].updated);
       if(item){
         item.hidden=true;
-        try{localStorage.setItem(key,JSON.stringify(list));}
+        try{window.ULPrivate.local.setItem(key,JSON.stringify(list));}
         catch{hide.textContent=T('Не удалось скрыть','Жасыру мүмкін болмады');return;}
       }
       continuation();
@@ -103,6 +104,7 @@
     }
   });
   window.addEventListener('pageshow',continuation);
+  window.addEventListener('ul:private-change',e=>{if(['ul_planner','ul_context','ul_recent_lessons'].includes(e.detail))continuation();});
   window.addEventListener('storage',e=>{if(!e.key||['ul_planner','ul_context','teacher-session','teacher-signout'].includes(e.key)||e.key.startsWith('ul_recent_lessons_'))continuation();});
 
   // Tools: pinned (stars from the catalog, first 3) and recently opened
@@ -135,3 +137,5 @@
   if (recent.length) recent.forEach(function (t) { $('tdRecent').appendChild(card(t)); });
   else $('tdRecentBox').hidden = true;
 })();
+
+});

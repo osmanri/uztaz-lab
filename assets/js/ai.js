@@ -1,3 +1,4 @@
+window.ULPrivate.ready.then(() => {
 /* AI assistant page: sends the form to /api/ai, renders a small safe subset of markdown (headings, lists, tables). */
 (function () {
   // Must match api/ai.js. The server counts per internet connection for 24 hours and reports what is left.
@@ -17,18 +18,18 @@
   var lastData = null;
   var lastId = null;
 
-  try { codeInput.value = localStorage.getItem('ai_code') || ''; } catch (e) {}
+  try { codeInput.value = window.ULPrivate.local.getItem('ai_code') || ''; } catch (e) {}
 
   function today() { return new Date().toISOString().slice(0, 10); }
   function used() {
     try {
-      var d = JSON.parse(localStorage.getItem('ai_used') || '{}');
+      var d = JSON.parse(window.ULPrivate.local.getItem('ai_used') || '{}');
       return d.day === today() ? d.n : 0;
     } catch (e) { return 0; }
   }
   function bump(left) {
     var n = typeof left === 'number' ? FREE_PER_DAY - left : used() + 1;
-    try { localStorage.setItem('ai_used', JSON.stringify({ day: today(), n: n })); } catch (e) {}
+    try { window.ULPrivate.local.setItem('ai_used', JSON.stringify({ day: today(), n: n })); } catch (e) {}
   }
   function showLimit() {
     if (codeInput.value.trim()) {
@@ -179,7 +180,7 @@
     }
     if(reviewArea.querySelector('textarea[data-edited]')&&!confirm(T('Заменить непроверенный черновик новым запросом?','Тексерілмеген нобайдың орнына жаңа сұрау жіберу керек пе?')))return;
     forgetReview();const epoch=reviewEpoch;
-    try { localStorage.setItem('ai_code', code); } catch (err) {}
+    try { window.ULPrivate.local.setItem('ai_code', code); } catch (err) {}
     active=true;
     // AI Button: animated only while waiting, with "Отменить" next to it
     var job = window.ULAi ? ULAi.start(btn, 'Готовлю материал…') : null;
@@ -308,3 +309,5 @@
     ULLib.printHtml(kv ? kv.name(name) : name, kv ? kv.html() : out.innerHTML);
   });
 })();
+
+});

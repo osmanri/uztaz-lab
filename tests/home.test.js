@@ -9,7 +9,8 @@ function home(storage,lang='ru',session={}){
   vm.runInNewContext(readFileSync('assets/js/home.js','utf8'),{
     document:{documentElement:{lang}, getElementById:id=>nodes[id]??=node(),querySelector:node,createElement:node},
     localStorage:{getItem:key=>storage[key]??null},sessionStorage:{getItem:key=>session[key]??null},
-    window:{addEventListener:(name,fn)=>events[name]=fn}
+    window:{ULPrivate:{ready:{then:fn=>fn()},mode:session['teacher-session']?'temporary':'verified',verifiedId:'fixture',
+      local:{getItem:key=>storage[key]??null},session:{getItem:key=>session[key]??null}},addEventListener:(name,fn)=>events[name]=fn}
   });
   return {nodes,events};
 }

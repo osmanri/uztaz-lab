@@ -1,3 +1,4 @@
+await globalThis.window?.ULPrivate?.ready;
 import {organizer,el,hasCopy,inspectCopy,sha256,rowState,copyLabel,fileFacts,formatLine,copyDetails,nextAction} from './lesson-files.js?v=8';
 import {guide,receiveShare} from './lesson-guide.js?v=10';
 import {command,offerBoard,closeBoard} from './lesson-board.js?v=12';
@@ -209,7 +210,7 @@ function loginForm(register=false) {
       if(!form.isConnected) return;
       if(error?.code==='invalid_credentials') return message(T('Проверьте логин и пароль.','Логин мен құпиясөзді тексеріңіз.'));
       if(error) throw error;
-      (trust?localStorage:sessionStorage).setItem(sessionKey,JSON.stringify(data.session));
+      (trust?window.ULPrivate.local:window.ULPrivate.session).setItem(sessionKey,JSON.stringify(data.session));
       if(trust) navigator.storage?.persist?.().catch(()=>{});
       enter(data.session);
     } catch { message(T('Не удалось подключиться. Проверьте интернет и повторите вход.','Қосылу мүмкін болмады. Интернетті тексеріп, қайта кіріңіз.')); }
@@ -217,9 +218,10 @@ function loginForm(register=false) {
   };
 }
 function valid(ctx) {
-  return (ctx && (ctx===folderView || ctx===localReader)) || current===ctx && savedSession()?.user?.id===ctx.uid;
+  return (ctx && (ctx===folderView || ctx===localReader)) || current===ctx && window.ULPrivate.verifiedId===ctx.uid && savedSession()?.user?.id===ctx.uid;
 }
 function enter(session) {
+  if(!session?.user?.id || session.user.id!==window.ULPrivate.verifiedId)return;
   const uid=session.user.id;
   const ctx=current={uid, files:[], local:new Map(), trusted:personal()};
   // A cached session identifies the local folder even when token renewal is offline.
@@ -229,12 +231,12 @@ function enter(session) {
     if(s.expires_at>Date.now()/1000+60) return s.access_token;
     const {data,error}=await newAuth().refreshSession(s);
     if(error || !valid(ctx)) throw Error('auth');
-    (ctx.trusted?localStorage:sessionStorage).setItem(sessionKey,JSON.stringify(data.session));
+    (ctx.trusted?window.ULPrivate.local:window.ULPrivate.session).setItem(sessionKey,JSON.stringify(data.session));
     return data.session.access_token;
   }
   const client=createClient(endpoint,anon,{accessToken:()=>navigator.locks?
     navigator.locks.request('teacher-auth',access):access()});
-  if(!ctx.trusted && !sessionStorage.getItem('teacher-last-active'))sessionStorage.setItem('teacher-last-active',String(Date.now()));
+  if(!ctx.trusted && !window.ULPrivate.session.getItem('teacher-last-active'))window.ULPrivate.session.setItem('teacher-last-active',String(Date.now()));
   ctx.client=client;
   ctx.bucket=client.storage.from('teacher-files');
   document.getElementById('matFiles').classList.add('mat-account');
@@ -253,8 +255,8 @@ function enter(session) {
     if(!valid(ctx) || working || !confirm(T('Начать загрузку доступных файлов из облака на этот личный ПК? Вход и офлайн-копии сохранятся в этом браузере до выхода. Скачанные оригиналы выход не удалит.','Бұлттағы қолжетімді файлдарды осы жеке компьютерге жүктеуді бастайсыз ба? Кіру деректері мен офлайн көшірмелер шыққанға дейін осы браузерде қалады. Жүктелген түпнұсқалар өшірілмейді.'))) return;
     try {
       const active=savedSession();
-      localStorage.setItem(sessionKey,JSON.stringify(active));
-      sessionStorage.removeItem(sessionKey);
+      window.ULPrivate.local.setItem(sessionKey,JSON.stringify(active));
+      window.ULPrivate.session.removeItem(sessionKey);
       navigator.storage?.persist?.().catch(()=>{});
       enter(active);
     } catch { message(T('Браузер не разрешает сохранение.','Браузер сақтауға рұқсат бермейді.')); }
@@ -502,7 +504,7 @@ window.addEventListener('offline',()=>{
 });
 window.addEventListener('storage',e=>{
   if(e.key===sessionKey && e.newValue && savedSession()?.user?.id!==current?.uid) {
-    sessionStorage.removeItem(sessionKey);
+    window.ULPrivate.session.removeItem(sessionKey);
     location.reload();
   }
 });
@@ -526,7 +528,7 @@ control.append(el('summary',T('Пульт для доски','Тақта пул�
 $('Nearby').after(control);
 mountNearby({host:target,remote:key=>{
   if(dialog.classList.contains('lf-show')||document.documentElement.hasAttribute('data-projector')){
-    if(current&&!current.trusted)sessionStorage.setItem('teacher-last-active',String(Date.now()));
+    if(current&&!current.trusted)window.ULPrivate.session.setItem('teacher-last-active',String(Date.now()));
     command(key);
   }
 },lock:()=>{}});
@@ -546,7 +548,7 @@ else {
   finishGoogle().then(result=>{
     if(!result){loginForm();followFileLink();return;}
     const {session,trust}=result;
-    (trust?localStorage:sessionStorage).setItem(sessionKey,JSON.stringify(session));
+    (trust?window.ULPrivate.local:window.ULPrivate.session).setItem(sessionKey,JSON.stringify(session));
     enter(session);
     $('Panel').scrollIntoView({block:'center'});
   }).catch(()=>{

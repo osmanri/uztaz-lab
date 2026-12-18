@@ -30,7 +30,7 @@ def imports(c,o,s,l,cold):
    with p.expect_file_chooser() as f:chooser.click()
    f.value.set_files({'name':f'synthetic-{i}.json','mimeType':'application/json','buffer':value if isinstance(value,bytes) else json.dumps(value,ensure_ascii=False).encode()});p.wait_for_timeout(180)
    return m.copy()
-  def snap():return p.evaluate("""()=>({local:[...Array(localStorage.length)].map((_,i)=>localStorage.key(i)).sort().map(k=>[k,localStorage.getItem(k)]),fields:[...document.querySelectorAll('input:not([type=file]),textarea,select')].map(e=>[e.id,e.value,e.checked])})""")
+  def snap():return p.evaluate("""()=>({local:[...Array(window.ULPrivate.local.length)].map((_,i)=>window.ULPrivate.local.key(i)).sort().map(k=>[k,window.ULPrivate.local.getItem(k)]),fields:[...document.querySelectorAll('input:not([type=file]),textarea,select')].map(e=>[e.id,e.value,e.checked])})""")
   project=exported(p,save)
   if s=='word-cloud':project['rawText']=M
   if s=='crossword-generator':project.update(title=M,words=[{'word':'КЛАСС','clue':'Қазақ тілі'},{'word':'КОД','clue':'Тест ½'}])
@@ -65,16 +65,16 @@ def case_save(c,o,l,cold):
  try:
   q('[onclick="app.openEditor()"]').first.click()
   field=q('input[onchange*="app.editorCase.title"]');save=q('[onclick="app.saveEditorCase()"]')
-  field.fill('Original Q05');field.press('Tab');save.press('Enter');base=p.evaluate('k=>localStorage.getItem(k)',key)
+  field.fill('Original Q05');field.press('Tab');save.press('Enter');base=p.evaluate('k=>window.ULPrivate.local.getItem(k)',key)
   assert json.loads(base)['customCases'][-1]['title']['ru']=='Original Q05'
   field.fill(M);field.press('Tab')
-  p.evaluate("""k=>{window.qOldSet=Storage.prototype.setItem;Storage.prototype.setItem=function(n,v){if(n===k)throw new DOMException('Fixture','QuotaExceededError');return window.qOldSet.call(this,n,v);};}""",key)
+  p.evaluate("""k=>{window.qOldSet=Storage.prototype.setItem;Storage.prototype.setItem=function(n,v){if(n.endsWith(':local:'+k))throw new DOMException('Fixture','QuotaExceededError');return window.qOldSet.call(this,n,v);};}""",key)
   m.clear();save.press('Enter');assert len(m)==1 and ('Сценарий сақталмады' if kk else 'Сценарий не сохранён') in m[0] and 'JSON' in m[0],m
-  assert p.evaluate('k=>localStorage.getItem(k)',key)==base and p.evaluate('window.app.customCases.at(-1).title.ru')=='Original Q05';expect(field).to_have_value(M)
+  assert p.evaluate('k=>window.ULPrivate.local.getItem(k)',key)==base and p.evaluate('window.app.customCases.at(-1).title.ru')=='Original Q05';expect(field).to_have_value(M)
   copy=exported(p,q('[onclick="app.exportCaseJson()"]'));assert copy['title']['ru']==M
   p.evaluate('()=>{Storage.prototype.setItem=window.qOldSet;}');m.clear();save.press('Enter')
   assert len(m)==1 and ('жергілікті мұрағатта сақталды' if kk else 'локальном архиве') in m[0]
-  saved=json.loads(p.evaluate('k=>localStorage.getItem(k)',key));assert len(saved['customCases'])==len(json.loads(base)['customCases']) and saved['customCases'][-1]['title']['ru']==M
+  saved=json.loads(p.evaluate('k=>window.ULPrivate.local.getItem(k)',key));assert len(saved['customCases'])==len(json.loads(base)['customCases']) and saved['customCases'][-1]['title']['ru']==M
   p.reload();assert p.evaluate('window.app.customCases.at(-1).title.ru')==M and not errs
   print('PASS Q05e',l,'closed' if cold else 'warm','detective denied + old bytes + exported draft + actual retry/reload',flush=True)
  finally:p.close()

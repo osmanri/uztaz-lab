@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3602,7 +3602,7 @@
 
       loadState() {
         try {
-          const raw = localStorage.getItem('ustazlab_escape_room_v1');
+          const raw = window.ULPrivate.local.getItem('ustazlab_escape_room_v1');
           if (raw) {
             const data = JSON.parse(raw);
             if (data.lang && ['ru', 'kz', 'en'].includes(data.lang)) this.currentLang = data.lang;
@@ -3660,7 +3660,7 @@
           }));
         }
         try {
-          localStorage.setItem('ustazlab_escape_room_v1', JSON.stringify({
+          window.ULPrivate.local.setItem('ustazlab_escape_room_v1', JSON.stringify({
             lang: this.currentLang, difficulty: this.difficulty, customScenarios: this.customScenarios,
             savedGame: this.savedGame
           }));

@@ -5,14 +5,17 @@ export const { esc, render, wordDownload, copyText } = window.ULLib;
 export const attr = (v) => esc(v).replaceAll('"', '&quot;');
 export function read(key, fallback, store = 'localStorage') {
   try {
-    return JSON.parse(window[store].getItem('ul_' + key)) ?? fallback;
+    return JSON.parse((store === 'sessionStorage' ? window.ULPrivate.session : window.ULPrivate.local).getItem('ul_' + key)) ?? fallback;
   } catch {
     return fallback;
   }
 }
 export function write(key, data, store = 'localStorage') {
   try {
-    window[store].setItem('ul_' + key, JSON.stringify(data));
+    const target=store==='sessionStorage'?window.ULPrivate.session:window.ULPrivate.local;
+    const old=target.getItem('ul_'+key);
+    if(old!==null)JSON.parse(old); // Never overwrite a malformed previous record as if it were empty.
+    target.setItem('ul_'+key,JSON.stringify(data));
     return true;
   } catch {
     notify(
@@ -28,12 +31,12 @@ export const lang = (() => {
   const preferred = new URLSearchParams(location.search).get('lang');
   if (['ru', 'kk'].includes(preferred)) {
     try {
-      localStorage.setItem('ul_lang', preferred);
+      window.ULPrivate.local.setItem('ul_lang', preferred);
     } catch {}
     return preferred;
   }
   try {
-    return localStorage.getItem('ul_lang') === 'kk' ? 'kk' : 'ru';
+    return window.ULPrivate.local.getItem('ul_lang') === 'kk' ? 'kk' : 'ru';
   } catch {
     return 'ru';
   }

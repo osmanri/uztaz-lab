@@ -1,3 +1,4 @@
+await globalThis.window?.ULPrivate?.ready;
 // СОР/СОЧ constructor page: an editable table of tasks (goal, level, criterion, task and answer for variants A and B,
 // descriptors with points), variant B made by the computer or by AI, a check of the whole work, dependent fields
 // updated only after the teacher confirms, and the student and teacher versions as Word, PDF and print.
@@ -14,15 +15,19 @@ const KK = document.documentElement.lang === 'kk';
 const T = (ru, kk) => KK && kk ? kk : (KK && window.UL_I18N && UL_I18N.t ? UL_I18N.t(ru) : ru);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const icon = (id) => (window.ULIcon ? window.ULIcon(id) : '');
-const KEY = 'ul_sor_works', CUR = 'ul_sor_current';
-
-function storedWorks() {
-  const list = JSON.parse(localStorage.getItem(KEY) || '[]');
-  if (!Array.isArray(list)) throw new Error('Invalid work list');
-  return list;
+const KEY='ul_sor_workspace';
+function packet(){
+  const raw=window.ULPrivate.local.getItem(KEY);
+  if(raw===null)return {current:null,works:[]};
+  const p=JSON.parse(raw);
+  if(!p || !Array.isArray(p.works) || ![null,'string'].includes(p.current===null?null:typeof p.current))throw Error('Invalid assessment workspace');
+  return p;
 }
-function readAll() { try { return storedWorks(); } catch { return []; } }
-function writeAll(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch { return false; } }
+function storedWorks(){return packet().works;}
+function readAll(){try{return storedWorks();}catch{return [];}}
+function writeAll(works,current=works[0]?.id??null){
+  try{window.ULPrivate.local.setItem(KEY,JSON.stringify({current,works}));return true;}catch{return false;}
+}
 function normalize(w) {
   const base = newWork();
   w = { ...base, ...w };
@@ -191,7 +196,7 @@ function bindTemplates() {
 function init() {
   const all = readAll();
   let cur;
-  try { cur = localStorage.getItem(CUR); } catch {}
+  try { cur = packet().current; } catch {}
   work = normalize(all.find((w) => w.id === cur) || all[0] || newWork());
   fillMeta();
   drawWorks();
@@ -223,9 +228,9 @@ function save(now) {
     const list = stored.filter((w) => w.id !== work.id);
     if (empty(work) && list.length === stored.length) { $('sbSaved').textContent = ''; drawWorks(); return true; }   // an untouched new work is not stored
     const ok = writeAll([work, ...list]);
-    if (ok) { try { localStorage.setItem(CUR, work.id); } catch {} }
+
     const s = $('sbSaved');
-    s.textContent = ok ? T('Сохранено на этом устройстве') : T('Не сохранилось: в браузере нет места. Скачайте Word, чтобы не потерять работу.');
+    s.textContent = ok ? (window.ULPrivate.mode==='verified'?T('Сохранено для вашего аккаунта','Аккаунтыңызға сақталды'):T('Сохранено в этой вкладке','Осы қойындыда сақталды')) : T('Не сохранилось: в браузере нет места. Скачайте Word, чтобы не потерять работу.');
     s.className = 'sb-saved ' + (ok ? 'ok' : 'err');
     drawWorks();
     return ok;
@@ -428,7 +433,7 @@ function bind() {
     if (!persistBeforeLeaving()) return;
     work = normalize(w); fillMeta(); draw(); preview(); drawWorks();
     $('sbSaved').textContent = '';
-    try { localStorage.setItem(CUR, work.id); } catch {}
+    try { writeAll(storedWorks(),work.id); } catch {}
     say(T('Открыта работа') + ': ' + title(work));
   });
   $('sbDelWork').addEventListener('click', () => {
@@ -578,7 +583,7 @@ async function ai(btn, busy, body) {
   const job = window.ULAi.start(btn, busy);
   const timer = setTimeout(() => job.abort(), 58000);
   try {
-    let code = ''; try { code = localStorage.getItem('ai_code') || ''; } catch {}
+    let code = ''; try { code = window.ULPrivate.local.getItem('ai_code') || ''; } catch {}
     const r = await fetch('/api/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: job.signal, body: JSON.stringify({ ...body, lang: KK ? 'kk' : 'ru', code }) });
     let res; try { res = await r.json(); } catch { throw new Error(T('Сервер ИИ не ответил. Попробуйте позже.')); }
     if (res.status !== 'success' || !res.text) throw new Error(res.message || T('ИИ не ответил.'));
@@ -731,7 +736,7 @@ function toCheck() {
   }
   if (maxima.length > 10) { say(T('В проверке по заданиям до 10 заданий. Объедините задания или проверяйте по общему баллу.')); return; }
   try {
-    sessionStorage.setItem('ul_sorWork', JSON.stringify({ maxima, goals: work.tasks.map((t) => t.goal.slice(0, 80)), subject: work.subject, grade: work.grade, kind: work.kind, period: work.section }));
+    window.ULPrivate.session.setItem('ul_sorWork', JSON.stringify({ maxima, goals: work.tasks.map((t) => t.goal.slice(0, 80)), subject: work.subject, grade: work.grade, kind: work.kind, period: work.section }));
     location.assign('/sor-analysis#work');
   } catch { say(T('Разрешите хранение данных в браузере.')); }
 }

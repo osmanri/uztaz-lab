@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1642,7 +1642,7 @@
             b: STATE.b,
             displayMode: STATE.displayMode
           };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          window.ULPrivate.local.setItem(STORAGE_KEY, JSON.stringify(data));
         } catch (e) {
           console.warn('LocalStorage save failed:', e);
         }
@@ -1650,7 +1650,7 @@
 
       function loadFromLocalStorage() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = window.ULPrivate.local.getItem(STORAGE_KEY);
           if (raw) {
             const data = JSON.parse(raw);
             if (data && typeof data === 'object') {

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1866,14 +1866,14 @@
           h: this.lab.h,
           drawing: Object.fromEntries(['Rays','Labels','Grid'].map(key=>[key,document.getElementById('chkShow'+key).checked]))
         };
-        localStorage.setItem('ustazlab_lens_simulator_v1', JSON.stringify(payload));
+        window.ULPrivate.local.setItem('ustazlab_lens_simulator_v1', JSON.stringify(payload));
       } catch (e) {}
     },
 
     loadSettings() {
       let stored={},siteLang;
       try {
-        stored=JSON.parse(localStorage.getItem('ustazlab_lens_simulator_v1')||'{}')||{};
+        stored=JSON.parse(window.ULPrivate.local.getItem('ustazlab_lens_simulator_v1')||'{}')||{};
         siteLang=localStorage.getItem('ul_lang');
       } catch {}
       const qs=new URLSearchParams(location.search).get('lang');

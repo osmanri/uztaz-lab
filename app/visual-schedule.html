@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -1312,19 +1312,19 @@
       const activeKey='ustazlab_visual_schedules_active';
       const schedulesKey='ustazlab_visual_schedules';
       const actionMessage=text=>{document.getElementById('scheduleActionStatus').textContent=text;};
-      function rememberActive(){try{localStorage.setItem(activeKey,currentSchedule.id);}catch(e){}}
+      function rememberActive(){try{window.ULPrivate.local.setItem(activeKey,currentSchedule.id);}catch(e){}}
       function loadSchedules() {
         let active;
         try {
-          const saved=JSON.parse(localStorage.getItem(schedulesKey));
+          const saved=JSON.parse(window.ULPrivate.local.getItem(schedulesKey));
           if(Array.isArray(saved))schedules=saved.filter(x=>VisualScheduleEngine.validateSchedule(x).isValid && x.items.every(i=>i&&typeof i.id==='string'));
-          active=localStorage.getItem(activeKey);
+          active=window.ULPrivate.local.getItem(activeKey);
         } catch(e) {}
         if(!schedules.length)schedules=JSON.parse(JSON.stringify(DEFAULT_SCHEDULES));
         currentSchedule=schedules.find(x=>x.id===active)||schedules[0];
       }
       function saveSchedules(){
-        try{localStorage.setItem(schedulesKey,JSON.stringify(schedules));}
+        try{window.ULPrivate.local.setItem(schedulesKey,JSON.stringify(schedules));}
         catch(e){actionMessage(tr('Не удалось сохранить изменения в браузере.','Өзгерістерді браузерде сақтау мүмкін болмады.'));return false;}
         rememberActive();return true;
       }

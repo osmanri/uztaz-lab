@@ -1,3 +1,4 @@
+await globalThis.window?.ULPrivate?.ready;
 import { sorExportReady } from './sor-export-ready.js?v=1';
 import { gradeStats } from './score-model.js?v=6';
 import { grid, tr } from './score-grid.js?v=12';
@@ -10,7 +11,7 @@ import { grid, tr } from './score-grid.js?v=12';
   function dc(v) { return String(v).replace('.', ','); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function err(t) { $('scErr').textContent = t || ''; $('scErr').hidden = !t; }
-  try { $('scCode').value = localStorage.getItem('ai_code') || ''; } catch (e) {}
+  try { $('scCode').value = window.ULPrivate.local.getItem('ai_code') || ''; } catch (e) {}
   var rep = null;
 
 
@@ -127,7 +128,7 @@ import { grid, tr } from './score-grid.js?v=12';
     err('');
     var job = ULAi.start(b, T('Пишем справку…'));
     var code = $('scCode').value.trim();
-    try { localStorage.setItem('ai_code', code); } catch (e) {}
+    try { window.ULPrivate.local.setItem('ai_code', code); } catch (e) {}
     fetch('/api/ai', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       signal: job.signal,

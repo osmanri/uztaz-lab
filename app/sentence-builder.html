@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2324,7 +2324,7 @@
     const STORAGE_KEY = 'ustazlab_sentence_builder_v1';
     function loadStorage() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = window.ULPrivate.local.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed.lang) STATE.lang = parsed.lang;
@@ -2339,7 +2339,7 @@
     }
     function saveStorage() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        window.ULPrivate.local.setItem(STORAGE_KEY, JSON.stringify({
           lang: STATE.lang,
           customSets: STATE.customSets,
           errorRegistry: STATE.errorRegistry,

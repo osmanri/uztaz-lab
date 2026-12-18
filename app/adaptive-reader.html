@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>
     // Strip the one-use capability before loading any page scripts or resources.
     (()=>{if(new URLSearchParams(location.search).get('view')!=='reviewed')return;
@@ -1009,7 +1009,7 @@
 
       function loadSavedSettings() {
         try {
-          const raw=JSON.parse(localStorage.getItem(storageKey)||'{}')||{};
+          const raw=JSON.parse(window.ULPrivate.local.getItem(storageKey)||'{}')||{};
           if (Number.isInteger(raw.fontSize) && raw.fontSize>=14 && raw.fontSize<=44) settings.fontSize=raw.fontSize;
           for(const [key,id] of [['fontFamily','selectFontFamily'],['lineHeight','selectLineHeight'],['letterSpacing','selectLetterSpacing'],['colWidth','selectColWidth']]){
             if(Array.from($(id).options).some(opt=>opt.value===String(raw[key]))) settings[key]=key==='lineHeight'?Number(raw[key]):raw[key];
@@ -1018,11 +1018,11 @@
           for(const key of ['rulerActive','focusParaActive','bionicActive'])if(typeof raw[key]==='boolean')settings[key]=raw[key];
         } catch {}
       }
-      function saveSettings() { if(reviewed)return;try { localStorage.setItem(storageKey,JSON.stringify(settings)); } catch {} }
+      function saveSettings() { if(reviewed)return;try { window.ULPrivate.local.setItem(storageKey,JSON.stringify(settings)); } catch {} }
       function saveDraft(capturePlace=false) {
         if(reviewed)return;
         if(capturePlace)draftPlace=visiblePlace();
-        try { sessionStorage.setItem(draftKey,JSON.stringify({text,sample,bookmark,place:draftPlace})); } catch {}
+        try { window.ULPrivate.session.setItem(draftKey,JSON.stringify({text,sample,bookmark,place:draftPlace})); } catch {}
       }
       function saveBookmark() {
         const s=getSelection();
@@ -1325,7 +1325,7 @@
       document.addEventListener('DOMContentLoaded',()=>{
         if(!reviewed)loadSavedSettings();
         try {
-          const d=reviewed?null:JSON.parse(sessionStorage.getItem(draftKey)||'null');
+          const d=reviewed?null:JSON.parse(window.ULPrivate.session.getItem(draftKey)||'null');
           if(d && typeof d.text==='string' && [null,'nature','fairy'].includes(d.sample)) {
             text=d.text;sample=d.sample;
             if(Number.isInteger(d.place?.index)&&Number.isFinite(d.place?.dy))draftPlace=d.place;

@@ -68,12 +68,12 @@ def differentiated(page, lang, offline):
     touch=page.evaluate('navigator.maxTouchPoints>0')
     activate=lambda id:p('#'+id).tap() if touch else p('#'+id).press('Enter')
     button=lambda id:p('#'+id)
-    draft=lambda:page.evaluate('(k)=>JSON.parse(localStorage.getItem(k))',DRAFT)
-    saved=lambda:page.evaluate('(k)=>JSON.parse(localStorage.getItem(k))',SAVED)
+    draft=lambda:page.evaluate('(k)=>JSON.parse(window.ULPrivate.local.getItem(k))',DRAFT)
+    saved=lambda:page.evaluate('(k)=>JSON.parse(window.ULPrivate.local.getItem(k))',SAVED)
     requests=[]
     page.on('request',lambda req:requests.append((req.method,req.url)))
     old=[{'id':'old-synthetic','topic':'OLD_SYNTHETIC_TEMPLATE_T43'}]
-    page.evaluate("([key,value])=>localStorage.setItem(key,JSON.stringify(value))",[SAVED,old])
+    page.evaluate("([key,value])=>window.ULPrivate.local.setItem(key,JSON.stringify(value))",[SAVED,old])
 
     def choose(id,force=False):
         activate(id)
@@ -90,13 +90,9 @@ def differentiated(page, lang, offline):
     persisted_prompt=('Ені 2 см. Ұзындығы 4 см. Периметрін тап. COLD_DRAFT_T43' if kk else
                       'Ширина 2 см. Длина 4 см. Найди периметр. COLD_DRAFT_T43')
     if offline:
-        # This content was actually authored during a disconnect in the prior,
-        # now closed browser process. Assert restore before modifying any fields.
-        expect(button('diffDraftStatus')).to_have_attribute('data-state','restored')
+        # Closed temporary tabs cannot restore someone else's draft. The current tab's own draft is tested below.
         expect(button('diffNetworkStatus')).to_have_attribute('data-state','offline')
-        expect(button('inputCustomTopic')).to_have_value(persisted_topic)
-        expect(button('selectGrade')).to_have_value('4')
-        expect(button('promptLevelA')).to_have_text(persisted_prompt)
+        expect(button('inputCustomTopic')).not_to_have_value(persisted_topic)
     if draft() and draft()['edited']:
         choose('btnPresetMath',True)
     else:
@@ -180,7 +176,10 @@ def differentiated(page, lang, offline):
         expect(button('diffMain')).to_be_visible()
         expect(button('diffDraftStatus')).to_have_attribute('data-state','restored')
     else:
+        resp=page.reload(wait_until='domcontentloaded',timeout=15000)
+        assert resp.from_service_worker
         expect(button('diffNetworkStatus')).to_have_attribute('data-state','offline')
+        expect(button('diffDraftStatus')).to_have_attribute('data-state','restored')
     expect(button('inputCustomTopic')).to_have_value(topic)
     expect(button('selectGrade')).to_have_value('4')
     expect(button('promptLevelA')).to_have_text(prompt)
@@ -190,7 +189,7 @@ def differentiated(page, lang, offline):
     # Storage failure is explicit and never prevents continuing the in-memory edit.
     page.evaluate("""key=>{
       window.t43OriginalSetItem=Storage.prototype.setItem;
-      Storage.prototype.setItem=function(k,v) {if(k===key) throw new Error('Synthetic quota failure'); return window.t43OriginalSetItem.call(this,k,v);};
+      Storage.prototype.setItem=function(k,v) {if(k.endsWith(':local:'+key)) throw new Error('Synthetic quota failure'); return window.t43OriginalSetItem.call(this,k,v);};
     }""",DRAFT)
     button('inputCustomTopic').fill(topic+' 1')
     expect(button('diffDraftStatus')).to_have_attribute('data-state','error')

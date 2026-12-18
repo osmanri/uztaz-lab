@@ -52,7 +52,7 @@ def explore(page,lang,offline):
 
     # The offline case restarts with the animal model and its selected organelle.
     if offline:
-        model('animal');selected('centrosome')
+        empty() # A closed temporary scope must not restore its prior selected organelle.
     plant.click()
     model('plant');empty()
     expect(p('#detName')).to_have_text('Жасуша құрылымын таңдаңыз' if kk else 'Выберите структуру клетки')

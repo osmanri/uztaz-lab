@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1584,7 +1584,7 @@
         document.querySelector('meta[property="og:locale"]').content = pageCopy.locale;
         customDictionary=bankByLanguage[lang];
         try{
-          const saved=sessionStorage.getItem('ul_syllables_teacher_'+lang);
+          const saved=window.ULPrivate.session.getItem('ul_syllables_teacher_'+lang);
           if(saved!==null){customDictionary=SyllableProcessor.parseCustomWords(saved);bankByLanguage[lang]=customDictionary;}
         }catch{}
         const d=ui();
@@ -1647,7 +1647,7 @@
           const error=button('customError');error.textContent=ui().listError;error.hidden=false;textarea.focus();return;
         }
         customDictionary=parsed;bankByLanguage[currentLang]=parsed;
-        try{sessionStorage.setItem('ul_syllables_teacher_'+currentLang,text);}catch{}
+        try{window.ULPrivate.session.setItem('ul_syllables_teacher_'+currentLang,text);}catch{}
         button('selectTopic').value='custom';button('selectSyllableCount').value='all';
         closeList();pickRandomWord();
       });

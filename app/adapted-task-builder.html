@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1603,10 +1603,10 @@
         $('btnSaveTask').addEventListener('click',()=>{
           if (!confirmed || !canReview()) return;
           try {
-            const parsed=JSON.parse(localStorage.getItem('ustazlab_adapted_tasks') || '[]');
+            const parsed=JSON.parse(window.ULPrivate.local.getItem('ustazlab_adapted_tasks') || '[]');
             if (!Array.isArray(parsed)) throw new Error('saved tasks unavailable');
             parsed.push(clone(currentTask));
-            localStorage.setItem('ustazlab_adapted_tasks',JSON.stringify(parsed));
+            window.ULPrivate.local.setItem('ustazlab_adapted_tasks',JSON.stringify(parsed));
             notice='saved';
           } catch (_) { notice='save_error'; }
           updateReview();

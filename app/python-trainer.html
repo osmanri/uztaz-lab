@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -1600,7 +1600,7 @@ _err_text = _stderr.getvalue()
       const STORAGE_KEY = 'ustazlab_python_trainer_progress_v1';
       function loadProgress() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = window.ULPrivate.local.getItem(STORAGE_KEY);
           if (raw) {
             const arr = JSON.parse(raw);
             if (Array.isArray(arr)) solvedTasks = new Set(arr);
@@ -1610,7 +1610,7 @@ _err_text = _stderr.getvalue()
 
       function saveProgress() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(solvedTasks)));
+          window.ULPrivate.local.setItem(STORAGE_KEY, JSON.stringify(Array.from(solvedTasks)));
         } catch (e) {}
       }
 
@@ -1730,7 +1730,7 @@ _err_text = _stderr.getvalue()
       function saveDraft() {
         const key = 'python_code_' + APP_DATA.tasks[currentTaskIndex].id;
         drafts.set(key, codeEditor.value);
-        try { localStorage.setItem(key, codeEditor.value); } catch {}
+        try { window.ULPrivate.local.setItem(key, codeEditor.value); } catch {}
       }
       function editorChanged() { saveDraft(); updateLineNumbers(); }
       codeEditor.addEventListener('input', editorChanged);
@@ -1843,9 +1843,9 @@ _err_text = _stderr.getvalue()
         // Загрузка сохранённого кода или стартового шаблона
         const key = 'python_code_' + task.id;
         let savedCode = drafts.get(key);
-        if (savedCode === undefined) { try { savedCode = localStorage.getItem(key); } catch {} }
+        if (savedCode === undefined) { try { savedCode = window.ULPrivate.local.getItem(key); } catch {} }
         codeEditor.value = savedCode ?? (task.starterCode[currentLang] || task.starterCode.ru);
-        try { sessionStorage.setItem('python_current_task', task.id); } catch {}
+        try { window.ULPrivate.session.setItem('python_current_task', task.id); } catch {}
         editorFeedback.textContent = '';
         updateLineNumbers();
 
@@ -2041,7 +2041,7 @@ _err_text = _stderr.getvalue()
         updateLineNumbers();
         const key = 'python_code_' + task.id;
         drafts.delete(key);
-        try { localStorage.removeItem(key); } catch {}
+        try { window.ULPrivate.local.removeItem(key); } catch {}
       });
 
       function switchTab(tabName) {
@@ -2105,7 +2105,7 @@ _err_text = _stderr.getvalue()
         ulConfirm(I18N[currentLang].confirm_reset).then(function (ok) {
  if (!ok) return;
           solvedTasks.clear();
-          try { localStorage.removeItem(STORAGE_KEY); } catch {}
+          try { window.ULPrivate.local.removeItem(STORAGE_KEY); } catch {}
           updateProgressUI();
           renderCurrentTask();
         });
@@ -2150,7 +2150,7 @@ _err_text = _stderr.getvalue()
       document.addEventListener('DOMContentLoaded', () => {
         loadProgress();
         try {
-          const taskId = sessionStorage.getItem('python_current_task');
+          const taskId = window.ULPrivate.session.getItem('python_current_task');
           const index = APP_DATA.tasks.findIndex(task => task.id === taskId);
           if (index >= 0) currentTaskIndex = index;
         } catch {}

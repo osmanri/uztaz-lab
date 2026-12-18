@@ -76,7 +76,7 @@ def roundtrip(page,lang,offline):
     p=page.locator; notices=[]; origin=page.url.split('/app/')[0];route='/app/sentence-builder.html'
     def observe(t):t.on('dialog',lambda d:(notices.append(d.message),d.accept()))
     def titles(t):return t.locator('.set-card .set-title')
-    page.evaluate("localStorage.removeItem('ustazlab_sentence_builder_v1')")
+    page.evaluate("window.ULPrivate.local.removeItem('ustazlab_sentence_builder_v1')")
     initial=page.reload()
     if offline:assert initial.from_service_worker
     observe(page)
@@ -104,7 +104,7 @@ def roundtrip(page,lang,offline):
     record=next(row for row in content['customSets'] if row['title']=='Книга')
     assert [(row['target'],row['ru']) for row in record['exercises']]==[('Книга.','Книга'),(LETTERS+'.',LETTERS)]
     # Clear only this isolated test's tool state before importing the actual file in a new tab.
-    page.evaluate("localStorage.removeItem('ustazlab_sentence_builder_v1')")
+    page.evaluate("window.ULPrivate.local.removeItem('ustazlab_sentence_builder_v1')")
     fresh=page.context.new_page();observe(fresh)
     try:
         r=fresh.goto(origin+route+'?lang=kk')

@@ -9,7 +9,7 @@ import sys
 from playwright.sync_api import expect
 
 run_checks=run_path(str(Path(__file__).with_name('timeline-and-map-browser.py')))['run_checks']
-EXAMPLES="localStorage.getItem('ustazlab_math_examples_v1')"
+EXAMPLES="window.ULPrivate.local.getItem('ustazlab_math_examples_v1')"
 
 
 def examples(page,lang,offline):
@@ -21,13 +21,8 @@ def examples(page,lang,offline):
     problems=p('#teacherProblemsList .math-problem-card')
     score=p('#studentScoreText')
     answers=p('#studentProblemsList .student-answer-input')
-    if offline:
-        expect(problems).to_have_count(5)
-        student.press('Enter')
-        expect(score).to_contain_text('5')
-        teacher.press('Enter')
-    else:
-        p('#countSelect').select_option('5')
+    if offline:expect(p('#countSelect')).not_to_have_value('5')
+    p('#countSelect').select_option('5')
     for id, value in [('minAInput','61'),('maxAInput','64'),('minBInput','39'),('maxBInput','43')]:
         p('#'+id).fill(value)
         p('#'+id).press('Tab')

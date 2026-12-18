@@ -1,3 +1,4 @@
+window.ULPrivate.ready.then(() => {
 /* Quiz constructor: everything lives in the link (#d=...), no server storage. */
 (function () {
   var list = document.getElementById('qzList');
@@ -19,7 +20,7 @@
   list.addEventListener('input', invalidate);
   document.getElementById('qzTitle').addEventListener('input', invalidate);
   codeEl.addEventListener('input', invalidate);
-  try { codeEl.value = localStorage.getItem('ai_code') || ''; } catch (e) {}
+  try { codeEl.value = window.ULPrivate.local.getItem('ai_code') || ''; } catch (e) {}
 
   function limit() { return proOk ? PRO_MAX : FREE_MAX; }
   function count() { return list.querySelectorAll('.qz-q').length; }
@@ -194,12 +195,12 @@
     if(!qs.length || qs.length!==count())return showErr(document.documentElement.lang==='kk'?'Сұрақтар мен жауаптарды толтырыңыз.':'Заполните вопросы и ответы.');
     const lines=qs.map(({q,o,c})=>[q,o[c],...o.filter((_,i)=>i!==c)].join(' | '));
     try{
-      sessionStorage.setItem('ul_quizToGame',JSON.stringify(lines.join('\n')));
+      window.ULPrivate.session.setItem('ul_quizToGame',JSON.stringify(lines.join('\n')));
       location.assign('/lesson#game');
     }catch{showErr(document.documentElement.lang==='kk'?'Браузерде дерек сақтауға рұқсат беріңіз.':'Разрешите хранение данных в браузере.')}
   };
   let imported=null;
-  try { imported=JSON.parse(sessionStorage.getItem('ul_gameToQuiz')); sessionStorage.removeItem('ul_gameToQuiz'); } catch {}
+  try { imported=JSON.parse(window.ULPrivate.session.getItem('ul_gameToQuiz')); window.ULPrivate.session.removeItem('ul_gameToQuiz'); } catch {}
   const saved = window.UL_I18N?.draft?.('quiz', () => Array.from(list.querySelectorAll('.qz-q'), d => ({
     q:d.querySelector('.qz-qt').value,
     o:Array.from(d.querySelectorAll('.qz-ot'), el => el.value),
@@ -213,3 +214,5 @@
     addMany(imported.qs);
   });
 })();
+
+});

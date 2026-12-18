@@ -163,14 +163,14 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
   let group='',rows=[],version=0;
   ctx.copyChecks=new Map(); // transient results only; reset when the list is synchronized
   const availableHere=f=>ctx.copyChecks.get(f.path)?.available ?? hasCopy(f,ctx.local);
-  const cache=ctx.trusted?localStorage:sessionStorage,key='lessons:'+ctx.uid;
+  const cache=ctx.trusted?window.ULPrivate.local:window.ULPrivate.session,key='lessons:'+ctx.uid;
   let labels={};
   try{
     labels=JSON.parse(cache.getItem(key))||{};
-    if(ctx.trusted && sessionStorage.getItem(key)){
-      Object.assign(labels,JSON.parse(sessionStorage.getItem(key)));
+    if(ctx.trusted && window.ULPrivate.session.getItem(key)){
+      Object.assign(labels,JSON.parse(window.ULPrivate.session.getItem(key)));
       cache.setItem(key,JSON.stringify(labels));
-      sessionStorage.removeItem(key);
+      window.ULPrivate.session.removeItem(key);
     }
   }catch{}
   const store=()=>{try{cache.setItem(key,JSON.stringify(labels));}catch{status.textContent=T('Метки не сохранены на устройстве','Белгілер құрылғыға сақталмады');}};

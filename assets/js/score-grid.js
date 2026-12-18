@@ -1,3 +1,4 @@
+await globalThis.window?.ULPrivate?.ready;
 import { clipboard, evaluate, settingsError, summarize } from './score-model.js?v=6';
 
 const $ = id => document.getElementById(id);
@@ -415,7 +416,7 @@ export function grid(prefix, onChange) {
   let imported, fromBuilder = false;
   if (!school && location.hash==='#scan') {
     try {
-      const scan=JSON.parse(sessionStorage.getItem('ul_toAnalysis'));
+      const scan=JSON.parse(window.ULPrivate.session.getItem('ul_toAnalysis'));
       const n=scan?.rows?.[0]?.length;
       if (n>=1 && n<=10 && Array.isArray(scan.rows) && scan.rows.length<=limit &&
           scan.rows.every(row=>Array.isArray(row) && row.length===n && row.every(x=>x===0||x===1))) {
@@ -428,14 +429,14 @@ export function grid(prefix, onChange) {
         el('Subj').value=scan.subject||'';
         el('Grade').value=scan.grade||'';
         el('Period').value=(scan.topic||'').slice(0,80);
-        sessionStorage.removeItem('ul_toAnalysis');
+        window.ULPrivate.session.removeItem('ul_toAnalysis');
       }
     } catch {}
   }
   // /sor-analysis#work: the work made in the СОР/СОЧ constructor brings its tasks, points and goals
   if (!school && location.hash==='#work') {
     try {
-      const w=JSON.parse(sessionStorage.getItem('ul_sorWork'));
+      const w=JSON.parse(window.ULPrivate.session.getItem('ul_sorWork'));
       if (w && Array.isArray(w.maxima) && w.maxima.length>=1 && w.maxima.length<=taskMax.length &&
           w.maxima.every(n=>Number.isInteger(n) && n>0 && n<=200) && w.maxima.reduce((sum, n) => sum + n, 0) <= 200) {
         fromBuilder = true;
@@ -447,7 +448,7 @@ export function grid(prefix, onChange) {
         el('Grade').value=String(w.grade||'').slice(0,20);
         el('Period').value=String(w.period||'').slice(0,80);
         if (w.kind==='СОР' || w.kind==='СОЧ') el('Kind').value=w.kind;
-        sessionStorage.removeItem('ul_sorWork');
+        window.ULPrivate.session.removeItem('ul_sorWork');
         const intro = document.createElement('p');
         intro.className = 'sg-import';
         intro.setAttribute('role','status');

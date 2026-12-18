@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -2405,7 +2405,7 @@
 
       loadState() {
         try {
-          const raw = localStorage.getItem('ustazlab_kazakhstan_map_v1');
+          const raw = window.ULPrivate.local.getItem('ustazlab_kazakhstan_map_v1');
           if (raw) {
             const data = JSON.parse(raw);
             this.trainerScore = data.trainerScore || 0;
@@ -2432,7 +2432,7 @@
             selectedRegionId: this.selectedRegionId,
             activeLayers: this.activeLayers
           };
-          localStorage.setItem('ustazlab_kazakhstan_map_v1', JSON.stringify(payload));
+          window.ULPrivate.local.setItem('ustazlab_kazakhstan_map_v1', JSON.stringify(payload));
         } catch(e) {}
       },
 

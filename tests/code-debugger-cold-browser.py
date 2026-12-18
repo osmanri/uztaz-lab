@@ -41,7 +41,7 @@ with sync_playwright() as pw:
        if not off:
         l('#modeBtnFix').click();ed.fill('# lesson draft\nif True\n    print(7)');cache(p,[URL]);print('PASS prepare',lang,w,'catalog actual link; optional runtime unavailable & scratch saved; shell in SW',flush=True)
        else:
-        expect(l('#viewModeFix')).to_be_visible();expect(ed).to_have_value('# lesson draft\nif True\n    print(7)')
+        expect(ed).not_to_have_value('# lesson draft\nif True\n    print(7)');l('#modeBtnFix').click();ed.fill('# lesson draft\nif True\n    print(7)');p.reload();expect(l('#viewModeFix')).to_be_visible();expect(ed).to_have_value('# lesson draft\nif True\n    print(7)')
         l('#retryPython').click();expect(st).to_have_attribute('data-state','unavailable')
         allowed=True;c.set_offline(False)
         expect(st).to_have_attribute('data-state','ready',timeout=45000);assert hits==N,hits;l('#btnRunEditor').click();expect(l('#diagnosticBox')).to_have_attribute('data-line','2');expect(l('#diagnosticText')).to_contain_text('2-жол' if lang=='kk' else 'Строка 2')

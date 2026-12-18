@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -2761,7 +2761,7 @@
 
       loadState() {
         try {
-          const raw = localStorage.getItem('ustazlab_grammar_trainer_v1');
+          const raw = window.ULPrivate.local.getItem('ustazlab_grammar_trainer_v1');
           if (raw) {
             const data = JSON.parse(raw);
             const safe=n=>Number.isSafeInteger(n)&&n>=0?n:0;
@@ -2798,7 +2798,7 @@
             customQuestions: this.customQuestions,
             lang: this.currentLang
           };
-          localStorage.setItem('ustazlab_grammar_trainer_v1', JSON.stringify(payload));
+          window.ULPrivate.local.setItem('ustazlab_grammar_trainer_v1', JSON.stringify(payload));
         } catch (e) {
           console.warn('Storage write fallback', e);
         }

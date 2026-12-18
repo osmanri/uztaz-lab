@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -410,13 +410,13 @@
 
     function savePlotter() {
       try {
-        localStorage.setItem(storeKey, JSON.stringify({ lang: currentLang, expression: selectedExpression, view }));
+        window.ULPrivate.local.setItem(storeKey, JSON.stringify({ lang: currentLang, expression: selectedExpression, view }));
       } catch {}
     }
 
     function loadPlotter() {
       try {
-        const old = JSON.parse(localStorage.getItem(storeKey) || 'null');
+        const old = JSON.parse(window.ULPrivate.local.getItem(storeKey) || 'null');
         const oldLang = old?.lang || localStorage.getItem('lang');
         if (Object.hasOwn(translations, oldLang)) currentLang = oldLang;
         if (old?.view && Object.keys(defaults).every(key => Number.isFinite(old.view[key]) && Math.abs(old.view[key]) < 10000)) {

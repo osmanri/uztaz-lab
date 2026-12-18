@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2430,7 +2430,7 @@
         // === СОХРАНЕНИЕ/ЗАГРУЗКА ===
         function saveGame() {
             try {
-                localStorage.setItem('economicSimulatorSave', JSON.stringify(gameState));
+                window.ULPrivate.local.setItem('economicSimulatorSave', JSON.stringify(gameState));
                 showNotification(econKK()?'💾 Ойын сақталды!':'💾 Игра сохранена!');
             } catch (error) {
                 alert(econKK()?'Ойынды сақтау мүмкін болмады. Ойын әлі ашық.':'Не удалось сохранить игру. Игра остаётся открытой.');
@@ -2439,7 +2439,7 @@
 
         function loadGame() {
             try {
-                const savedGame = localStorage.getItem('economicSimulatorSave');
+                const savedGame = window.ULPrivate.local.getItem('economicSimulatorSave');
                 if (savedGame) {
                     const next=JSON.parse(savedGame);
                     if(!next||typeof next!=='object'||Array.isArray(next)||

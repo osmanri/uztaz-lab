@@ -24,9 +24,9 @@ def adapted_task(page, lang, offline):
     print_btn=p('#btnPrintWorksheet')
     database='ustazlab_adapted_tasks'
     old=[{'subject':'Legacy synthetic task','original':'LEGACY_TEMPLATE_ONLY'}]
-    # Explicitly seed only a synthetic, old-format classroom template.
-    page.evaluate('(args)=>localStorage.setItem(args[0],JSON.stringify(args[1]))',[database,old])
-    initial=lambda:page.evaluate('(key)=>JSON.parse(localStorage.getItem(key))',database)
+    # Seed an old-format synthetic template already in the currently authorized temporary scope; raw unknown-owner originals are tested separately.
+    page.evaluate('(args)=>window.ULPrivate.local.setItem(args[0],JSON.stringify(args[1]))',[database,old])
+    initial=lambda:page.evaluate('(key)=>JSON.parse(window.ULPrivate.local.getItem(key))',database)
     assert initial()==old
     expect(p('#ulBrand img')).to_have_attribute('src','/images/logo.svg?v=7')
     expect(p('#adaptedMain')).to_have_attribute('lang',lang)

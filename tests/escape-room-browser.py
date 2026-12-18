@@ -72,7 +72,7 @@ def escape_round(page,lang,offline):
     hint=p('#btnModalHint')
     door=p('#roomExitDoor')
     safe=element('quantum_safe')
-    snapshot=lambda:page.evaluate('(k)=>JSON.parse(localStorage.getItem(k))?.savedGame',STORE)
+    snapshot=lambda:page.evaluate('(k)=>JSON.parse(window.ULPrivate.local.getItem(k))?.savedGame',STORE)
     def inventory_ids():
         return p('#inventorySlotsRow button').evaluate_all('buttons=>buttons.map(b=>b.dataset.itemId)')
     def code(word):
@@ -196,9 +196,9 @@ def escape_round(page,lang,offline):
     # A synthetic legacy save with the former spoiler in persisted scenarioData is migrated.
     button('#btnGameExit')
     page.evaluate("""key=>{
-       const old=JSON.parse(localStorage.getItem(key));
+       const old=JSON.parse(window.ULPrivate.local.getItem(key));
        old.savedGame.scenarioData.rooms[0].items.find(i=>i.id==='quantum_safe').puzzle.promptRu='Старый текст ответа: 1991';
-       localStorage.setItem(key,JSON.stringify(old));
+       window.ULPrivate.local.setItem(key,JSON.stringify(old));
     }""",STORE)
     # Use a fresh projection query again; this checks the legacy state and bypasses same-URL disk cache.
     restored=page.goto(base+'?projector=1&lang='+lang+'&t07_reload=1'+fresh,wait_until='domcontentloaded',timeout=15000)

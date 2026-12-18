@@ -11,9 +11,10 @@ def grammar(initial,lang,offline):
     # Old locally stored review items could have unusable choice keys. Do not blame learners.
     seed=dict(totalSolved=3,totalErrors=1,score=20,streak=0,bestStreak=2,lang='ru',
               mistakesPool=[dict(type='choice',prompt='Legacy incomplete example',correct='three',options=['one','two'])])
-    initial.evaluate('([k,v])=>localStorage.setItem(k,JSON.stringify(v))',[key,seed])
+    initial.evaluate('([k,v])=>window.ULPrivate.local.setItem(k,JSON.stringify(v))',[key,seed])
     u=urlsplit(initial.url);origin=f'{u.scheme}://{u.netloc}'
-    cat=initial.context.new_page();cat.goto(origin+'/for-teachers/app/?lang='+lang)
+    # A new tab is an independent temporary privacy scope; preserve the real same-tab catalog path.
+    cat=initial;cat.goto(origin+'/for-teachers/app/?lang='+lang)
     cat.locator('#catalogSearchInput').fill('Grammar Trainer')
     nav=[];errors=[]
     def record(r):
@@ -28,7 +29,7 @@ def grammar(initial,lang,offline):
         else:loc.press('Enter')
     def option(text):return p('.option-btn[data-answer="'+text+'"]')
     def totals():
-        return page.evaluate("k=>{const d=JSON.parse(localStorage.getItem(k));return [d.totalSolved,d.totalErrors,d.score,d.bestStreak]}",key)
+        return page.evaluate("k=>{const d=JSON.parse(window.ULPrivate.local.getItem(k));return [d.totalSolved,d.totalErrors,d.score,d.bestStreak]}",key)
     def topic(id):
         hit('#mainNav [data-view=topics]');hit('.topic-card[data-topic="'+id+'"]')
         hit('#view-topic-detail button[onclick="App.startPracticeForCurrentTopic()"]')
@@ -90,10 +91,10 @@ def grammar(initial,lang,offline):
         hit('.lang-btn[data-lang="'+('kz' if other=='kk' else 'ru')+'"]')
         expect(p('#feedbackExplanationText')).to_contain_text('Ереже:' if other=='kk' else 'Правило:')
         hit('.lang-btn[data-lang="'+('kz' if lang=='kk' else 'ru')+'"]')
-        assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).mistakesPool.length",key)==1
+        assert page.evaluate("k=>JSON.parse(window.ULPrivate.local.getItem(k)).mistakesPool.length",key)==1
         assert not errors,errors
         return 'catalog, keyboard/tap, right/wrong, same-rule new example, empty/legacy not scored, normalization, real per-round/level stats'
     finally:
-        cat.context.remove_listener('response',record);cat.close()
+        cat.context.remove_listener('response',record)
 
 if __name__=='__main__': raise SystemExit(common.run_checks([('T44','/app/grammar-trainer.html',grammar)]))

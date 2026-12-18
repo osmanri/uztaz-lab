@@ -1,3 +1,4 @@
+await globalThis.window?.ULPrivate?.ready;
 import { setupClasses, initialContext, saveContext } from './classes.js?v=2';
 import { $, value, lang, t, read, formatDate } from './common.js';
 import { planner } from './planner.js?v=16';
@@ -43,7 +44,7 @@ $('context').innerHTML =
 </div><div id="myClasses"></div><datalist id="classes"></datalist><datalist id="subjects"></datalist><datalist id="topics"></datalist>`;
 $('today').textContent = formatDate(new Date());
 try {
-  $('pro').value = localStorage.getItem('ai_code') || '';
+  $('pro').value = window.ULPrivate.local.getItem('ai_code') || '';
 } catch {}
 const transfer = read('remedy', null, 'sessionStorage');
 const initial = transfer || initialContext();
@@ -52,7 +53,7 @@ const updateClasses = setupClasses();
 const refresh = planner(transfer, updateClasses);
 if (transfer) {
   saveContext();
-  sessionStorage.removeItem('ul_remedy');
+  window.ULPrivate.session.removeItem('ul_remedy');
 }
 $('context').oninput = (e) => {
   if ($('myClasses').contains(e.target) || e.target.id === 'pro') return;

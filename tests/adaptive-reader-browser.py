@@ -36,7 +36,7 @@ def check(page,lang,offline):
         assert ed.text_content()==TEXT,(repr(ed.text_content()[:300]),len(ed.text_content()),len(TEXT))
         assert ed.evaluate('e=>e.scrollWidth <= e.clientWidth+1')
     def choose(sel,val):p(sel).select_option(val);preserved()
-    if offline:expect(p('#fontSizeVal')).to_have_text('24px')
+    if offline:expect(p('#fontSizeVal')).to_have_text('22px')
     reset.press('Enter');expect(p('#fontSizeVal')).to_have_text('22px')
     paste(TEXT)
     ed.evaluate("""e=>{e.scrollTop=Math.min(530,e.scrollHeight-e.clientHeight-100)}""")
@@ -72,7 +72,7 @@ def check(page,lang,offline):
     else:quick.press('Enter')
     preserved();expect(p('#fontSizeVal')).to_have_text('22px');expect(p('#selectLineHeight')).to_have_value('1.8')
     expect(p('#selectLetterSpacing')).to_have_value('1px');expect(p('#selectColWidth')).to_have_value('760px');expect(p('#btnToggleBionic')).to_have_attribute('aria-pressed','false')
-    # Persist only appearance to another browser session. Make sure everything is usable without a saved text.
+    # Appearance and text are both private to this temporary scope; another tab opens a fresh accessible reader.
     plus.press('Enter');preserved()
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
     if not offline:
@@ -80,7 +80,7 @@ def check(page,lang,offline):
         try:
             cat.goto(origin+'/for-teachers/app/?lang='+lang);cat.locator('#catalogSearchInput').fill('адаптивный читатель')
             cat.locator('a[href="/app/adaptive-reader.html"]').first.click()
-            expect(cat.locator('#readerBodyText')).to_be_editable();expect(cat.locator('#fontSizeVal')).to_have_text('24px')
+            expect(cat.locator('#readerBodyText')).to_be_editable();expect(cat.locator('#fontSizeVal')).to_have_text('22px')
             assert cat.locator('#readerBodyText').inner_text()!=TEXT
         finally:cat.close()
     return 'real multiline KK paste, wraps, line anchor, selection retained, width/spacing/font/focus, reset, Zen Escape, same-tab draft'

@@ -80,7 +80,7 @@ def verify(c,origin,s,lang,cold):
   elif s=='math-shop':click('#btnOpenPricesModal');click('#btnSaveCustomPrices')
   elif s=='sentence-builder':click('[data-tab=errors]');click('#btnPracticeErrorsOnly')
   elif s=='idea-board':
-   p.evaluate('localStorage.setItem("ustazlab_ideaboard_state",JSON.stringify({notes:[],title:"Книга Ә ғ қ; −7,5 °C"}))');p.reload();act('pickRandomIdea()');assert q('#boardTitle').inner_text()=='Книга Ә ғ қ; −7,5 °C'
+   p.evaluate('window.ULPrivate.local.setItem("ustazlab_ideaboard_state",JSON.stringify({notes:[],title:"Книга Ә ғ қ; −7,5 °C"}))');p.reload();act('pickRandomIdea()');assert q('#boardTitle').inner_text()=='Книга Ә ғ қ; −7,5 °C'
   elif s=='probability-simulator':
    click('[data-tab=wheel]')
    for _ in range(13):

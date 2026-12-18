@@ -1,3 +1,4 @@
+await globalThis.window?.ULPrivate?.ready;
 import { sorExportReady } from './sor-export-ready.js?v=1';
 import { grid, tr } from './score-grid.js?v=12';
 import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
@@ -5,7 +6,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   if (!$('anGo')) return;
-  try { $('anCode').value = localStorage.getItem('ai_code') || ''; } catch (e) {}
+  try { $('anCode').value = window.ULPrivate.local.getItem('ai_code') || ''; } catch (e) {}
 
   var stats = null;
   const reportLang = (ru, kk) => $('anLang').value === 'kk' ? kk : ru;
@@ -170,7 +171,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
       note:[[kindLabel(), $('anPeriod').value].filter(Boolean).join(' '), ...notes, tr('Качество знаний ','Білім сапасы ')+dc(stats.kach)+'%'].join('\n')
     };
     try{
-      sessionStorage.setItem('ul_remedy',JSON.stringify(draft));
+      window.ULPrivate.session.setItem('ul_remedy',JSON.stringify(draft));
       location.assign('/lesson#memory');
     }catch{err(tr('Разрешите хранение данных в браузере.','Браузерде дерек сақтауға рұқсат беріңіз.'))}
   });
@@ -215,7 +216,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
     err('');
     var job = ULAi.start(b, tr('Пишем анализ…', 'Талдау жазылуда…'));
     var code = $('anCode').value.trim();
-    try { localStorage.setItem('ai_code', code); } catch (e) {}
+    try { window.ULPrivate.local.setItem('ai_code', code); } catch (e) {}
     var notes = summary(stats) + ($('anHard').value.trim() ? ' Затруднения по данным учителя: ' + $('anHard').value.trim() : '');
     fetch('/api/ai', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },

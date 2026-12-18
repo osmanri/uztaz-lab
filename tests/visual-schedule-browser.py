@@ -16,7 +16,7 @@ def t47(page,lang,offline):
         return cards.locator('.card-title-text').evaluate_all('nodes=>nodes.map(x=>[...x.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(""))')
     def now_then(a,b):expect(p('#scheduleNow')).to_have_text(a);expect(p('#scheduleThen')).to_have_text(b)
     def stats(a):expect(p('#boardStatsText')).to_have_text(re.compile(r'^'+str(a)+r'\s*/\s*3\b'))
-    def snapshot():return page.evaluate("localStorage.getItem('ustazlab_visual_schedules')")
+    def snapshot():return page.evaluate("window.ULPrivate.local.getItem('ustazlab_visual_schedules')")
     for idx,card_id in enumerate(['lib_math','lib_reading','lib_art']):
         btn=p(f'button[data-lib-id={card_id}]')
         if idx==0 and page.evaluate('navigator.maxTouchPoints>0'):btn.tap()

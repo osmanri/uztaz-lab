@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1228,7 +1228,7 @@
       try {
         const siteLang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ul_lang');
         if (siteLang === 'kk') currentLang = 'kz';
-        const saved = JSON.parse(localStorage.getItem(DRAFT) || 'null');
+        const saved = JSON.parse(window.ULPrivate.local.getItem(DRAFT) || 'null');
         if (saved?.version===1 && SUBJECTS.includes(saved.task?.subjectKey) &&
             [2,3,4,5,6].includes(saved.task.grade) &&
             ['id','subject','topic','objective'].every(k=>typeof saved.task[k]==='string') &&
@@ -1279,7 +1279,7 @@
 
       function writeDraft() {
         try {
-          localStorage.setItem(DRAFT,JSON.stringify({version:1,lang:currentLang,edited,task}));
+          window.ULPrivate.local.setItem(DRAFT,JSON.stringify({version:1,lang:currentLang,edited,task}));
           storageState='saved';
         } catch (_) { storageState='error'; }
         renderStatus();
@@ -1416,12 +1416,12 @@
       $('btnSaveSet').addEventListener('click',()=>{
         if (!requireValid()) return;
         try {
-          const list=JSON.parse(localStorage.getItem(LIBRARY)||'[]');
+          const list=JSON.parse(window.ULPrivate.local.getItem(LIBRARY)||'[]');
           if (!Array.isArray(list)) throw new Error('invalid saved library');
           const record=clone(task);
           record.savedAt=new Date().toISOString();
           list.push(record);
-          localStorage.setItem(LIBRARY,JSON.stringify(list));
+          window.ULPrivate.local.setItem(LIBRARY,JSON.stringify(list));
           message={key:'saved'};
         } catch (_) { message={key:'save_error',error:true}; }
         renderStatus();

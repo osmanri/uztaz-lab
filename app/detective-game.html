@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -4591,7 +4591,7 @@ class DetectiveGameApp {
 
   loadStorage() {
     try {
-      const raw = localStorage.getItem(DG_STORAGE_KEY);
+      const raw = window.ULPrivate.local.getItem(DG_STORAGE_KEY);
       if (raw) {
         const data = JSON.parse(raw);
         if (['ru', 'kz', 'en'].includes(data.lang)) this.currentLang = data.lang;
@@ -4648,7 +4648,7 @@ class DetectiveGameApp {
         pinboardLinks: this.pinboardLinks,
         journalChronology: this.journalChronology
       };
-      localStorage.setItem(DG_STORAGE_KEY, JSON.stringify(data));
+      window.ULPrivate.local.setItem(DG_STORAGE_KEY, JSON.stringify(data));
       return true;
     } catch (e) {
       console.warn("Storage save error:", e);

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -979,7 +979,7 @@
 
     function loadStateFromStorage() {
       try {
-        const saved = localStorage.getItem('ustazlab_ideaboard_state');
+        const saved = window.ULPrivate.local.getItem('ustazlab_ideaboard_state');
         if (saved) {
           const parsed = JSON.parse(saved);
           boardState = Object.assign(boardState, parsed);
@@ -999,7 +999,7 @@
     function saveStateToStorage() {
       try {
         boardState.mode = currentMode;
-        localStorage.setItem('ustazlab_ideaboard_state', JSON.stringify(boardState));
+        window.ULPrivate.local.setItem('ustazlab_ideaboard_state', JSON.stringify(boardState));
       } catch (e) {}
       updateNotesCounter();
     }

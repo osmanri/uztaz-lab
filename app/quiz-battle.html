@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -5856,7 +5856,7 @@ class QuizBattleApp {
 
   loadStorage() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = window.ULPrivate.local.getItem(STORAGE_KEY);
       if (raw) {
         const data = JSON.parse(raw);
         if (Array.isArray(data.customQuizzes)) this.customQuizzes = data.customQuizzes;
@@ -5877,7 +5877,7 @@ class QuizBattleApp {
         lang: this.currentLang,
         session: this.session
       };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      window.ULPrivate.local.setItem(STORAGE_KEY, JSON.stringify(data));
       document.getElementById('quizSaveWarning').hidden = true;
       return true;
     } catch (e) {

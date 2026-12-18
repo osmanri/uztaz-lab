@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -1157,7 +1157,7 @@
       // Загрузка досок
       function loadBoards() {
         try {
-          const saved = localStorage.getItem('ustazlab_aac_boards');
+          const saved = window.ULPrivate.local.getItem('ustazlab_aac_boards');
           if (saved) {
             const value = JSON.parse(saved);
             if (Array.isArray(value)) boards=value.filter(b=>AACBoardEngine.validateBoard(b).isValid).map(b=>({
@@ -1174,7 +1174,7 @@
 
       function saveBoards() {
         try {
-          localStorage.setItem('ustazlab_aac_boards', JSON.stringify(boards));
+          window.ULPrivate.local.setItem('ustazlab_aac_boards', JSON.stringify(boards));
         } catch(e) {}
       }
 

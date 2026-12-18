@@ -3,8 +3,8 @@
 (function () {
   var cards = Array.prototype.slice.call(document.querySelectorAll('.catalog-card'));
   if (!cards.length) return;
-  function read(k) { try { var a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-  function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function read(k) { try { var a = JSON.parse(window.ULPrivate.local.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function write(k, v) { try { window.ULPrivate.local.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var favs = read('ul_fav');
   var tt = function (x) { return window.UL_I18N && UL_I18N.t ? UL_I18N.t(x) : x; };
   var BM = '<svg class="ui-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';

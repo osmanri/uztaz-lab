@@ -14,24 +14,24 @@ def verify(c,o,l,cold):
     else:T['wait_for_cache'](p,[route])
     action=lambda name:p.locator('button[onclick="'+name+'()"]:visible').first
     key='economicSimulatorSave';kk=l=='kk'
-    p.evaluate('k=>localStorage.removeItem(k)',key)
+    p.evaluate('k=>window.ULPrivate.local.removeItem(k)',key)
     action('loadGame').press('Enter');assert logs.pop()==('Сақталған ойын табылмады.' if kk else 'Сохранённая игра не найдена.'),l
-    assert p.evaluate('k=>localStorage.getItem(k)',key) is None
+    assert p.evaluate('k=>window.ULPrivate.local.getItem(k)',key) is None
     action('startNewGame').press('Enter')
     p.locator('#econExpenseInput').fill('1937');p.locator('#econExpenseInput').press('Enter')
     action('saveGame').press('Enter')
     expect(p.locator('#notifications-list')).to_contain_text('Ойын сақталды' if kk else 'Игра сохранена')
-    raw=p.evaluate('k=>localStorage.getItem(k)',key);assert json.loads(raw)['baseMonthlyExpense']==1937
-    action('showMainMenu').press('Enter');p.evaluate('k=>localStorage.setItem(k,"?Книга Әғқңөұүһі")',key)
+    raw=p.evaluate('k=>window.ULPrivate.local.getItem(k)',key);assert json.loads(raw)['baseMonthlyExpense']==1937
+    action('showMainMenu').press('Enter');p.evaluate('k=>window.ULPrivate.local.setItem(k,"?Книга Әғқңөұүһі")',key)
     action('loadGame').press('Enter');assert logs.pop()==('Ойынды жүктеу мүмкін болмады. Сақталған нұсқа өзгерген жоқ.' if kk else 'Не удалось загрузить игру. Сохранённая версия не изменена.')
-    assert p.evaluate('k=>localStorage.getItem(k)',key)=='?Книга Әғқңөұүһі'
-    p.evaluate('([k,s])=>localStorage.setItem(k,s)',[key,raw]);action('loadGame').press('Enter')
+    assert p.evaluate('k=>window.ULPrivate.local.getItem(k)',key)=='?Книга Әғқңөұүһі'
+    p.evaluate('([k,s])=>window.ULPrivate.local.setItem(k,s)',[key,raw]);action('loadGame').press('Enter')
     expect(p.locator('#econExpenseInput')).to_have_value('1937')
     expect(p.locator('#notifications-list')).to_contain_text('Ойын жүктелді' if kk else 'Игра загружена')
     p.locator('#econExpenseInput').fill('2006');p.locator('#econExpenseInput').press('Enter')
-    p.evaluate("""k=>{const save=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key===k)throw new DOMException('Fixture','QuotaExceededError');return save.call(this,key,value);};}""",key)
+    p.evaluate("""k=>{const save=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key.endsWith(':local:'+k))throw new DOMException('Fixture','QuotaExceededError');return save.call(this,key,value);};}""",key)
     action('saveGame').press('Enter');assert logs.pop()==('Ойынды сақтау мүмкін болмады. Ойын әлі ашық.' if kk else 'Не удалось сохранить игру. Игра остаётся открытой.')
-    expect(p.locator('#econExpenseInput')).to_have_value('2006');assert p.evaluate('k=>localStorage.getItem(k)',key)==raw and not logs
+    expect(p.locator('#econExpenseInput')).to_have_value('2006');assert p.evaluate('k=>window.ULPrivate.local.getItem(k)',key)==raw and not logs
     print('PASS Q05c',l,'closed origin' if cold else 'warm','missing, saved, corrupt, restored, denied; material unchanged')
 def run(w,l):
     with tempfile.TemporaryDirectory() as pf:

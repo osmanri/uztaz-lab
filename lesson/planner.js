@@ -61,18 +61,15 @@ const panels = { bridge: 'memory', bundle: 'bundle', week: 'week' };
 const load = () => read('planner', []);
 const recordId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function personalAccount() {
-  try {
-    if (sessionStorage.getItem('teacher-session')) return null;
-    return JSON.parse(localStorage.getItem('teacher-session'))?.user?.id || null;
-  } catch { return null; }
+  return window.ULPrivate.mode==='verified' ? window.ULPrivate.verifiedId : null;
 }
 function update(r, creator = null) {
   const history = load().filter((item) => item.id !== r.id);
   // Keep account identifiers out of the teaching material and its exports.
   const account = personalAccount();
-  const key = 'ul_recent_lessons_' + account;
+  const key = 'ul_recent_lessons';
   let recent = [];
-  try { recent = JSON.parse(localStorage.getItem(key)) || []; } catch {}
+  try { recent = JSON.parse(window.ULPrivate.local.getItem(key)) || []; } catch {}
   if (!Array.isArray(recent)) recent = [];
   const own = account && (creator === account || recent.some(item => item?.id === r.id));
   if (creator) r.personalShortcut = true;
@@ -81,7 +78,7 @@ function update(r, creator = null) {
     const ids = new Set(history.map(item => item.id));
     const entries = recent.filter(item => ids.has(item?.id));
     entries.unshift({ id: r.id, updated: Date.now() });
-    try { localStorage.setItem(key, JSON.stringify(entries)); } catch {}
+    try { window.ULPrivate.local.setItem(key, JSON.stringify(entries)); } catch {}
   }
   return true;
 }
@@ -151,26 +148,35 @@ export function planner(transfer, updateClasses) {
     <label>${t('Первый день', 'Бірінші күн')}<input type="date" id="start" value="${start}"></label>
     <label>${t('Подтемы по порядку · необязательно', 'Ретімен бес тақырыпша · міндетті емес')}<textarea id="schedule" rows="5" maxlength="1200"></textarea></label>
     <p>${sendHint}</p><div class="actions">${btn('weekAI', t('Подготовить неделю', 'Аптаны дайындау'), 'primary')}${btn('sample-week', t('Посмотреть пример недели', 'Апта үлгісін көру'))}</div>${result('week')}</article>`;
-  const draft = read('notedraft', '');
-  $('note').value = transfer?.note || draft;
-
-  $('note').oninput = () => write('notedraft', $('note').value);
-  if (transfer) {
-    if (draft && draft !== transfer.note) write('previousdraft', draft);
-    $('note').oninput();
+  // A draft belongs to this lesson context. Existing unqualified drafts are left untouched.
+  const noteKey=()=>JSON.stringify(['grade','subject','topic'].map(k=>value(k).normalize('NFC').trim().toLocaleLowerCase().replace(/\s+/g,' ')));
+  const pendingNotes=new Map();let shown=noteKey();
+  const current=()=>pendingNotes.get(shown)??read('notes_v2',{})?.[shown]??{text:'',previous:''};
+  function saveNote(text,previous=current().previous){
+    const all=read('notes_v2',{});
+    if(!all || typeof all!=='object' || Array.isArray(all))return false;
+    const entry={text,previous};const ok=write('notes_v2',{...all,[shown]:entry});
+    if(ok)pendingNotes.delete(shown);else pendingNotes.set(shown,entry);
+    return ok;
   }
-  if (read('previousdraft', '')) {
-    const recover = document.createElement('button');
-    recover.textContent = t('Восстановить прошлый черновик', 'Алдыңғы жобаны қалпына келтіру');
-    recover.onclick = () => {
-      const saved = read('previousdraft', '');
-      write('previousdraft', value('note'));
-      $('note').value = saved;
-      $('note').oninput();
-      if (!read('previousdraft', '')) recover.remove();
-    };
-    $('note').parentElement.after(recover);
+  const recover=document.createElement('button');recover.type='button';
+  recover.textContent=t('Восстановить прошлый черновик','Алдыңғы жобаны қалпына келтіру');
+  $('note').parentElement.after(recover);
+  function restoreNote(){
+    shown=noteKey();const entry=current();
+    $('note').value=String(entry.text??'');recover.hidden=!entry.previous;
   }
+  restoreNote();
+  $('note').oninput=()=>{shown=noteKey();return saveNote($('note').value);};
+  if(transfer?.note){
+    const previous=current().text;
+    $('note').value=transfer.note;
+    saveNote(transfer.note,previous!==transfer.note?previous:current().previous);recover.hidden=!current().previous;
+  }
+  recover.onclick=()=>{
+    const old=current();if(!old.previous)return;
+    if(saveNote(old.previous,$('note').value))restoreNote();
+  };
   dictate('voice', 'note');
   $('demo').onclick = () => {
     if (value('note') && !confirm(t('Заменить черновик примером?', 'Жобаны үлгімен ауыстыру керек пе?')))
@@ -188,6 +194,7 @@ export function planner(transfer, updateClasses) {
     refresh();
   };
   function refresh() {
+    if(shown!==noteKey())restoreNote();
     updateClasses();
     const history = load(),
       c = context();
@@ -515,7 +522,7 @@ export function planner(transfer, updateClasses) {
       if (update(r, creator)) {
         if (task === 'bridge' && value('note') === note) {
           $('note').value = '';
-          write('notedraft', '');
+          saveNote('');
         }
         refresh();
       }

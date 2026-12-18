@@ -65,9 +65,9 @@
       })
     };
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(collect())); } catch (e) {} }
+  function save() { try { window.ULPrivate.local.setItem(KEY, JSON.stringify(collect())); } catch (e) {} }
   function restore() {
-    var d; try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    var d; try { d = JSON.parse(window.ULPrivate.local.getItem(KEY)); } catch (e) {}
     if (!d) return;
     var check = function (name, v) { if (!v) return; var el = main.querySelector('input[name="' + name + '"][value="' + v.replace(/"/g, '\\"') + '"]'); if (el) el.checked = true; };
     var a = d.about || {};
@@ -115,7 +115,7 @@
           acceptedDraft = signature;
           msg('ok', 'Спасибо! Ответы отправлены.');
           if (JSON.stringify(collect()) === JSON.stringify(all)) {
-            try { localStorage.removeItem(KEY); } catch {}
+            try { window.ULPrivate.local.removeItem(KEY); } catch {}
           } else save();
           return true;
         });

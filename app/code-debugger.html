@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -1930,7 +1930,7 @@ _err_text = _stderr.getvalue()
       // 1. Хранилище
       function loadStorage() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = window.ULPrivate.local.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
             if (Array.isArray(parsed.partial)) parsed.partial.forEach(key => partialAwards.add(key));
@@ -1954,7 +1954,7 @@ _err_text = _stderr.getvalue()
             m3: Array.from(mode3Solved),
             partial: Array.from(partialAwards)
           };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+          window.ULPrivate.local.setItem(STORAGE_KEY, JSON.stringify(obj));
         } catch (e) { }
         updateScoreUI();
       }
@@ -2085,12 +2085,12 @@ _err_text = _stderr.getvalue()
 
       // Prefer the current tab, then resume the last exercise when the browser reopens.
       function rememberView(key, value) {
-        try { sessionStorage.setItem(key, value); } catch {}
-        try { localStorage.setItem(key, value); } catch {}
+        try { window.ULPrivate.session.setItem(key, value); } catch {}
+        try { window.ULPrivate.local.setItem(key, value); } catch {}
       }
       function restoreView(key) {
-        try { const value = sessionStorage.getItem(key); if (value !== null) return value; } catch {}
-        try { return localStorage.getItem(key); } catch { return null; }
+        try { const value = window.ULPrivate.session.getItem(key); if (value !== null) return value; } catch {}
+        try { return window.ULPrivate.local.getItem(key); } catch { return null; }
       }
       // 3. Переключение режимов
       function setMode(mode) {
@@ -2192,7 +2192,7 @@ _err_text = _stderr.getvalue()
         // РЕЖИМ 2: ИСПРАВЬ КОД
         const key = 'code_debugger_edit_' + task.id;
         let savedCode = drafts.get(key);
-        if (savedCode === undefined) { try { savedCode = localStorage.getItem(key); } catch {} }
+        if (savedCode === undefined) { try { savedCode = window.ULPrivate.local.getItem(key); } catch {} }
         codeEditorTextarea.value = savedCode ?? task.buggyCode;
         updateEditorLineNumbers();
         diagnosticBox.style.display = 'none';
@@ -2308,7 +2308,7 @@ _err_text = _stderr.getvalue()
         clearDiagnostic(); updateEditorLineNumbers();
         const key = 'code_debugger_edit_' + APP_DATA.tasks[currentTaskIndex].id;
         drafts.set(key, codeEditorTextarea.value);
-        try { localStorage.setItem(key, codeEditorTextarea.value); } catch {}
+        try { window.ULPrivate.local.setItem(key, codeEditorTextarea.value); } catch {}
       }
       codeEditorTextarea.addEventListener('input', saveEdit);
       diagnosticGo.addEventListener('click', () => {
@@ -2364,7 +2364,7 @@ _err_text = _stderr.getvalue()
         codeEditorTextarea.value = task.buggyCode;
         clearDiagnostic(); updateEditorLineNumbers();
         const key = 'code_debugger_edit_' + task.id; drafts.delete(key);
-        try { localStorage.removeItem(key); } catch {}
+        try { window.ULPrivate.local.removeItem(key); } catch {}
       });
 
       btnStopExecution.addEventListener('click', () => {
@@ -2657,7 +2657,7 @@ _err_text = _stderr.getvalue()
           mode1Solved.clear();
           mode3Solved.clear();
           partialAwards.clear();
-          try { localStorage.removeItem(STORAGE_KEY); } catch {}
+          try { window.ULPrivate.local.removeItem(STORAGE_KEY); } catch {}
           updateScoreUI();
           renderCurrentTask();
         });

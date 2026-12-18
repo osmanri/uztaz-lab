@@ -5,7 +5,7 @@ const L=(ru,kk)=>document.documentElement.lang==='kk'?kk:ru;
 const make=(tag,txt='')=>{const n=document.createElement(tag);n.textContent=txt;return n;};
 const session=()=>{
   try {
-    const raw=sessionStorage.getItem('teacher-session')||localStorage.getItem('teacher-session');
+    const raw=window.ULPrivate.session.getItem('teacher-session')||window.ULPrivate.local.getItem('teacher-session');
     if(!raw)return {id:null,until:Infinity};
     const s=JSON.parse(raw),expiry=Number(s.expires_at??s.session?.expires_at);
     return {id:typeof s.user?.id==='string'?s.user.id:null,until:expiry>0?(expiry<1e12?expiry*1000:expiry):Infinity};

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -7282,7 +7282,7 @@ class BoardGameApp {
 
   loadStorage() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = window.ULPrivate.local.getItem(STORAGE_KEY);
       if (raw) {
         const data = JSON.parse(raw);
         if (data.customGames && Array.isArray(data.customGames)) {
@@ -7307,7 +7307,7 @@ class BoardGameApp {
         gameHistory: this.gameHistory,
         lang: this.currentLang
       };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      window.ULPrivate.local.setItem(STORAGE_KEY, JSON.stringify(data));
     } catch (e) {
       console.warn("Could not save to local storage", e);
     }

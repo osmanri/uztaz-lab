@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -2996,7 +2996,7 @@
           wheel: { totalSpins: this.wheelData.totalSpins },
           quiz: { totalSolved: this.quizData.totalSolved, correctCount: this.quizData.correctCount }
         };
-        localStorage.setItem('ustazlab_probability_simulator_v1', JSON.stringify(payload));
+        window.ULPrivate.local.setItem('ustazlab_probability_simulator_v1', JSON.stringify(payload));
       } catch (e) {
         // Обработка возможного QuotaExceeded
       }
@@ -3004,7 +3004,7 @@
 
     loadSettings() {
       try {
-        const saved = localStorage.getItem('ustazlab_probability_simulator_v1');
+        const saved = window.ULPrivate.local.getItem('ustazlab_probability_simulator_v1');
         if (!saved) return;
         const data = JSON.parse(saved);
         if(Object.hasOwn(this.i18n,data.lang))this.lang=data.lang;

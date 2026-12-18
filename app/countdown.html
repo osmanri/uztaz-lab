@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1472,7 +1472,7 @@
 
     function loadCustomSettings() {
       try {
-        const saved = localStorage.getItem('ustazlab_timer_config');
+        const saved = window.ULPrivate.local.getItem('ustazlab_timer_config');
         if (saved) {
           const parsed = JSON.parse(saved);
           config = Object.assign(config, parsed);
@@ -1497,7 +1497,7 @@
       config.soundEnabled = document.getElementById('settingSoundEnabled').checked;
 
       try {
-        localStorage.setItem('ustazlab_timer_config', JSON.stringify(config));
+        window.ULPrivate.local.setItem('ustazlab_timer_config', JSON.stringify(config));
       } catch (e) {}
 
       updateSoundIcon();

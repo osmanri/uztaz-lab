@@ -98,19 +98,18 @@ def cards(page, origin, lang, width, offline):
     expected = [('T10 Ә','Жауап A'), ('T10 Қ','Жауап B')]
     if offline:
         assert response.from_service_worker and not page.evaluate('navigator.onLine')
-    else:
-        p('button[onclick="confirmResetDeck()"]').click()
-        p('dialog[open] [data-v="1"]').click()
-        p('#deckTitleInput').fill('T10')
-        p('#deckSubjectInput').fill('T10 subject')
-        for front, back in expected:
-            p('#cardFrontTitle').fill(front)
-            p('#cardBackContent').fill(back)
-            p('button[onclick="saveCurrentCard()"]').click()
+    p('button[onclick="confirmResetDeck()"]').click()
+    p('dialog[open] [data-v="1"]').click()
+    p('#deckTitleInput').fill('T10')
+    p('#deckSubjectInput').fill('T10 subject')
+    for front, back in expected:
+        p('#cardFrontTitle').fill(front)
+        p('#cardBackContent').fill(back)
+        p('button[onclick="saveCurrentCard()"]').click()
     expect(p('#deckTitleInput')).to_have_value('T10')
     expect(p('#deckCounter')).to_have_text('2')
     def stored():
-        return page.evaluate("localStorage.getItem('ustazlab_card_set_v1')")
+        return page.evaluate("window.ULPrivate.local.getItem('ustazlab_card_set_v1')")
     before = stored()
     assert before
     seen = []
