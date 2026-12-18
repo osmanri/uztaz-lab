@@ -19,6 +19,7 @@ def escape_round(page,lang,offline):
     p=page.locator
     kk=lang=='kk'
     touch=page.evaluate('navigator.maxTouchPoints>0')
+    tablet=600 < page.viewport_size['width'] <= 1200
     errors=[]
     page.on('pageerror',lambda error:errors.append(str(error)))
     base=page.url.split('?')[0]
@@ -50,6 +51,17 @@ def escape_round(page,lang,offline):
               return [el===target||el.contains(target),el.dataset.itemId||el.id,target?.className,x,y,r.width,r.height];
             }''')
             assert hit[0] and min(hit[-2:])>=44,hit
+            if tablet:
+                # Centre-only hit-testing can miss a prop covering the edge of the door.
+                detail=control.evaluate('''el=>{
+                  const r=el.getBoundingClientRect(),door=document.getElementById('roomExitDoor').getBoundingClientRect();
+                  const overlap=el.id==='roomExitDoor'?0:Math.max(0,Math.min(r.right,door.right)-Math.max(r.left,door.left))*
+                    Math.max(0,Math.min(r.bottom,door.bottom)-Math.max(r.top,door.top));
+                  const clear=[.18,.5,.82].every(x=>[.18,.5,.82].every(y=>
+                    el.contains(document.elementFromPoint(r.left+r.width*x,r.top+r.height*y))));
+                  return {id:el.dataset.itemId||el.id, overlap, clear};
+                }''')
+                assert detail['clear'] and detail['overlap']==0,detail
     room1='Хронофизик кабинеті' if kk else 'Кабинет хронофизика'
     room2='Ежелгі өркениеттер залы' if kk else 'Зал древних цивилизаций'
     element=lambda id:p(f'#roomItemsContainer button[data-item-id="{id}"]')
@@ -76,6 +88,17 @@ def escape_round(page,lang,offline):
 
     button('button[onclick="App.startDefaultScenario()"]')
     wait_room(room1)
+    if 600 <= page.viewport_size['width'] <= 1200:
+        head=p('.app-header .header-controls')
+        for ctl in head.locator('button:visible,a:visible').all():
+            ctl.scroll_into_view_if_needed()
+            facts=ctl.evaluate('''e=>{const r=e.getBoundingClientRect();return [r.left,r.right,
+                e.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)),innerWidth,document.documentElement.scrollWidth];}''')
+            assert facts[0]>=-1 and facts[1]<=facts[3]+1 and facts[2] and facts[4]<=facts[3]+1,('HUD',facts)
+        sound=p('#btnSoundToggle');icon=p('#soundIcon');before=icon.inner_text()
+        sound.press('Enter');expect(icon).not_to_have_text(before);expect(sound).to_be_focused()
+        page.keyboard.press('Enter');expect(icon).to_have_text(before)
+        page.keyboard.press('Tab');expect(head.locator('button[onclick*=toggleFullscreen]')).to_be_focused()
     scene_hits()
     assert inventory_ids()==[]
     expect(door).to_have_attribute('data-open','false')
@@ -130,9 +153,15 @@ def escape_round(page,lang,offline):
     expect(badge).to_have_text('2 / 3');expect(door).to_have_attribute('data-open','true')
     assert inventory_ids()==['quartz_resonator','bronze_key']
     scene_hits()
-    do(door)
+    if tablet:door.click()  # real pointer on the unlocked door, without forcing the target
+    else:do(door)
     wait_room(room2)
     scene_hits()
+    if tablet:
+        door.click();expect(p('#toastMsg')).to_contain_text('әзірге жабық' if kk else 'пока закрыт')
+        relief=element('golden_warrior_relief');relief.click()
+        expect(modal).to_be_visible();expect(question).to_contain_text('қорған' if kk else 'курган')
+        button('#btnModalX');expect(relief).to_be_focused()
     expect(badge).to_have_text('0 / 3'); expect(door).to_have_attribute('data-open','false')
     # Next-room prompt is localized, contains no answer, and remains safe on neutral exit.
     do(element('archimedes_lever'))

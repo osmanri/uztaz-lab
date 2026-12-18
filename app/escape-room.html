@@ -1151,6 +1151,15 @@
     /* A large sticky HUD must not sit over keyboard-focused scene objects. */
     body:has(#view-game.active) > .app-header { position: static; }
     .escape-projector #view-builder, .escape-projector #mainNav [data-view="builder"] { display: none !important; }
+    /* Props use left-edge percentages. Reserve the full door lane plus the widest prop
+       on intermediate screens; changing their z-index would just block the other target. */
+    @media screen and (min-width: 601px) and (max-width: 1199px) {
+      #roomItemsContainer { position: absolute; inset: 0 calc(40px + 90px + 76px + 8px) 0 0; }
+    }
+    @media screen and (min-width: 601px) and (max-width: 900px) {
+      .app-header .header-inner { height: auto; min-height: 68px; padding-block: 10px; flex-wrap: wrap; }
+      .app-header .header-controls { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+    }
     @media screen and (max-width: 600px) {
       body > .app-header { position: static; }
       #view-game .room-item-prop, #view-game .room-item-prop:hover { width: 64px; height: 64px; transform: translate(-50%, -50%); }
