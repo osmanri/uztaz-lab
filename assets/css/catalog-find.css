@@ -108,36 +108,82 @@
 #apps-catalog #catalogSearchInput:focus-visible{outline:3px solid #1d4ed8!important;outline-offset:2px}
 #apps-catalog .catalog-search-clear{width:44px;height:44px;right:8px}
 
-/* Materials shelf. The screenshot stays genuine and readable; the mount carries
-   the colour, so teachers can distinguish neighbouring tools without new labels. */
+/* Studio atlas. A coloured cover shows the actual tool, while the white
+   reading area stays quiet. Shape, icon and text complement each colour. */
 @media screen {
-  #apps-catalog #catalogGrid .catalog-card {--shelf:#d8e6ff;--shelf-edge:#a9c0e9;--shelf-ink:#305889}
-  #apps-catalog #catalogGrid .catalog-card.card-green {--shelf:#cce5d8;--shelf-edge:#a5caba;--shelf-ink:#2e6550}
-  #apps-catalog #catalogGrid .catalog-card.card-cyan {--shelf:#d2ebed;--shelf-edge:#a0c8cd;--shelf-ink:#315d6a}
-  #apps-catalog #catalogGrid .catalog-card.card-purple {--shelf:#e5dbf6;--shelf-edge:#c4b4df;--shelf-ink:#5d427e}
-  #apps-catalog #catalogGrid .catalog-card.card-orange {--shelf:#ffdfc8;--shelf-edge:#e9bea0;--shelf-ink:#80482e}
-  #apps-catalog #catalogGrid .catalog-card.card-warning {--shelf:#f8e6b7;--shelf-edge:#d7bf84;--shelf-ink:#6a5326}
-  #apps-catalog #catalogGrid .catalog-card {
-    border:1px solid #cbd4db!important;border-radius:18px!important;background:#fffefa!important;
-    box-shadow:0 3px 0 #e0e3e3!important;
+  #apps-catalog{background:#f7f8fc;color:#17264b}
+  #apps-catalog .find-heading{
+    position:relative;isolation:isolate;gap:16px;min-height:94px;box-sizing:border-box;
+    padding:18px clamp(14px,2.6vw,34px);border-radius:20px 20px 7px 7px;
+    color:white;background-color:#2449cf;
+    background-image:linear-gradient(105deg,#193aaf,#315cf5 77%,#3b50cf);
   }
-  #apps-catalog #catalogGrid .catalog-card .catalog-card-image-wrap {
-    position:relative;isolation:isolate;box-sizing:border-box;padding:14px 17px 0;
-    background:radial-gradient(circle at 83% 22%,#ffffffa8 0 2px,transparent 3px),linear-gradient(130deg,var(--shelf),color-mix(in srgb,var(--shelf) 68%,white))!important;
-    border:1px solid var(--shelf-edge);box-shadow:none;border-radius:13px;overflow:hidden;
+  #apps-catalog .find-heading h1{color:#fff;line-height:1.1;letter-spacing:-.035em;font-size:clamp(26px,3.8vw,46px)}
+  #apps-catalog .find-heading a{position:relative;gap:5px;flex:none;min-height:42px;box-sizing:border-box;padding:7px 12px;border-radius:11px;background:#fff;color:#213fba;font-size:14px}
+  #apps-catalog .find-heading:after{
+    content:"";position:absolute;pointer-events:none;z-index:-1;right:clamp(125px,14vw,180px);
+    width:min(32%,292px);height:100%;top:0;
+    background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='292' height='98' viewBox='0 0 292 98'%3E%3Cg fill='none' stroke='%237d9aff' stroke-width='1.5'%3E%3Ccircle cx='220' cy='75' r='55'/%3E%3Ccircle cx='220' cy='75' r='44'/%3E%3Ccircle cx='220' cy='75' r='33'/%3E%3C/g%3E%3Cg transform='rotate(-9 84 54)'%3E%3Crect x='52' y='21' width='69' height='61' rx='8' fill='%23ffc451'/%3E%3Cg stroke='%235d4115' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M64 40h29m-29 10h21m-21 10h15'/%3E%3C/g%3E%3C/g%3E%3Cg transform='rotate(8 153 50)'%3E%3Crect x='128' y='17' width='58' height='64' rx='9' fill='%23a9f3dc'/%3E%3Ccircle cx='157' cy='51' r='15' fill='none' stroke='%23077671' stroke-width='4'/%3E%3Cpath d='M157 40v11l7 4m-11-25h8' fill='none' stroke='%23077671' stroke-width='3.5' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M219 14l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z' fill='%23ffe797'/%3E%3C/svg%3E");
   }
-  #apps-catalog #catalogGrid .catalog-card .catalog-card-image-wrap img {border:1px solid var(--shelf-edge);border-bottom:0;border-radius:9px 9px 0 0;box-sizing:border-box;object-position:center 20%;box-shadow:0 4px 9px #243c5719;transform:none}
-  #apps-catalog #catalogGrid .catalog-card .catalog-card-badge {background:#fffdf6;color:var(--shelf-ink);border:1px solid var(--shelf-edge);border-radius:7px;box-shadow:none}
-  #apps-catalog #catalogGrid .catalog-card .catalog-card-title {letter-spacing:-.03em;color:#21354d}
-  #apps-catalog #catalogGrid .catalog-card .catalog-card-actions>a.btn-primary {background:var(--shelf-ink)!important;border-color:var(--shelf-ink)!important;border-radius:11px}
-  #apps-catalog #catalogGrid .catalog-card:focus-within {border-color:var(--shelf-ink)!important}
-  @media (hover:hover) and (pointer:fine) {
-    #apps-catalog #catalogGrid .catalog-card:hover {transform:none!important;border-color:var(--shelf-edge)!important;box-shadow:0 3px 0 var(--shelf-edge)!important}
+  #apps-catalog .catalog-toolbar{padding:clamp(12px,2vw,20px);border:1px solid #d5dced;border-radius:8px 8px 18px 18px;background:#fff;box-shadow:0 4px 14px -12px #354580}
+  #apps-catalog .find-heading{margin-bottom:4px}
+  #apps-catalog #catalogSearchInput{border-radius:11px!important;background-color:#f9fbff!important;color:#17264b!important;border-color:#7585a8!important;box-shadow:none}
+  #apps-catalog .catalog-search-icon{color:#315cf5}
+  #apps-catalog .find-links a{background:#e9efff;color:#203faf;box-shadow:none;border:1px solid #afc1ff;border-radius:10px}
+  #apps-catalog .find-links a:nth-child(2){background:#f1eaff;color:#58329d;border-color:#d4bafa}
+  #apps-catalog .find-links a:last-child{background:#ddf6ef;color:#005a50;border-color:#85cfc2}
+  #apps-catalog .catalog-chip.active{background:#264bd2!important;color:white!important;box-shadow:none}
+  #apps-catalog .catalog-status-bar{margin-bottom:0;background:#eff3fb;border:0}
+  #apps-catalog .catalog-group-title{display:flex;align-items:center;gap:12px;color:#17264b;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.035em}
+  #apps-catalog .catalog-group-title:before{content:"";flex:0 0 11px;height:24px;background:#315cf5;border-radius:6px 2px 6px 2px}
+  #apps-catalog .catalog-group-title:after{content:"";flex:1;border-bottom:1px solid #c9d2e8}
+  #apps-catalog #catalogGrid .catalog-card[data-group]{
+    --poster:#315cf5;--poster-edge:#a8bcff;--poster-action:#284aca;
+    --shelf-tint:color-mix(in srgb,var(--poster) 12%,white);
+    padding:0;gap:16px;overflow:visible;border:1px solid #ccd5e6!important;background:#fff!important;
+    border-radius:17px!important;box-shadow:0 4px 12px -9px #22365f;
   }
-}
-@media screen {
-  #apps-catalog #catalogGrid .catalog-card .catalog-card-actions>a.btn-primary {
-    background:linear-gradient(110deg,transparent 36%,#ffffff15 50%,transparent 65%) 100% 0/220% 100% no-repeat,
-      linear-gradient(130deg,color-mix(in srgb,var(--shelf-ink) 92%,white),var(--shelf-ink))!important;
+  #apps-catalog #catalogGrid .catalog-card.card-green{--poster:#008773;--poster-edge:#65e0b8;--poster-action:#006858}
+  #apps-catalog #catalogGrid .catalog-card.card-cyan{--poster:#0087aa;--poster-edge:#78ddfa;--poster-action:#00647d}
+  #apps-catalog #catalogGrid .catalog-card.card-purple{--poster:#7049c9;--poster-edge:#c6a3ff;--poster-action:#6335af}
+  #apps-catalog #catalogGrid .catalog-card.card-orange{--poster:#f49a19;--poster-edge:#ffd571;--poster-action:#9a4109}
+  #apps-catalog #catalogGrid .catalog-card.card-warning{--poster:#e15c40;--poster-edge:#ffb497;--poster-action:#a73b25}
+  #apps-catalog #catalogGrid .catalog-card[data-id=spinner]{--poster:#7049c9;--poster-edge:#c6a3ff;--poster-action:#6335af}
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-image-wrap{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);column-gap:5px;align-items:center;
+    isolation:isolate;box-sizing:border-box;margin:0 0 15px;padding:4px 9px 0;
+    aspect-ratio:1.9;border:0;border-radius:16px 16px 0 0;box-shadow:none;
+    background:radial-gradient(circle at 94% 118%,transparent 0 25%,#ffffff2e 25.5% 26%,transparent 26.5% 32%,#ffffff47 32.5% 33%,transparent 33.5%),linear-gradient(118deg,var(--poster),var(--poster-edge))!important;
+  }
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-image-wrap img{grid-column:1/-1;grid-row:2;position:relative;display:block;justify-self:center;width:94%!important;object-position:top;transform:none;border:1px solid #28345659;border-bottom:0;box-sizing:border-box;border-radius:8px 8px 0 0;box-shadow:0 -2px 9px #10244330}
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-badge{position:static;grid-column:1;grid-row:1;justify-self:start;max-width:100%;box-sizing:border-box;border:0;border-radius:6px;padding:2px 7px 2px 3px;color:#fff;background:#17264b;font-size:11px;line-height:14px;box-shadow:none}
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-badge i{background:transparent;color:#fff!important;flex-basis:19px;height:17px}
+  #apps-catalog #catalogGrid .catalog-card :is(.catalog-card-meta,.catalog-card-title,.catalog-card-desc){margin-inline:clamp(12px,1.6vw,20px)}
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-title{color:#17264b;letter-spacing:-.025em}
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-desc{color:#3c4a67}
+  #apps-catalog #catalogGrid .catalog-card .catalog-subject-tag{color:var(--poster-action)!important;background:var(--shelf-tint)!important}
+  #apps-catalog #catalogGrid .catalog-card .catalog-format-tag{background:#eef1f7;color:#394562}
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-actions{box-sizing:border-box;padding:0 clamp(12px,1.6vw,20px) 16px}
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-actions>a.btn-primary{
+    border-color:var(--poster-action)!important;border-radius:10px;
+    background:linear-gradient(110deg,transparent 36%,#fff2 50%,transparent 65%) 100% 0/220% 100% no-repeat,linear-gradient(var(--poster-action),var(--poster-action))!important;
+  }
+  /* Keep the labelled bookmark above the photo. The generic .an class turns
+     an absolutely-positioned button relative and clips its hit target. */
+  #apps-catalog #catalogGrid .catalog-card .fav-btn{grid-column:2;grid-row:1;position:static!important;justify-self:end;min-height:44px;max-width:100%;padding:4px 6px!important;gap:4px!important;border-radius:8px!important;
+    font-size:12px!important;line-height:1.14!important;color:#13244a!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  #apps-catalog #catalogGrid .catalog-card .fav-btn .ui-lbl{background:#fff;border-radius:4px;padding:3px 5px}
+  #apps-catalog #catalogGrid .catalog-card .fav-btn .ui-ico{background:#fff;width:21px;height:21px;border-radius:4px;padding:3px}
+  #apps-catalog #catalogGrid .catalog-card .fav-btn[aria-pressed=true] :is(.ui-lbl,.ui-ico){background:#17264b;color:#fff!important}
+  #apps-catalog #catalogGrid .catalog-card .fav-btn:focus-visible{outline:2px solid #17264b!important;outline-offset:-2px!important;background:#fff!important}
+  #apps-catalog #catalogGrid .catalog-card:focus-within{border-color:var(--poster-action)!important}
+  @media (hover:hover) and (pointer:fine){#apps-catalog #catalogGrid .catalog-card:hover{transform:none!important;border-color:var(--poster-action)!important;box-shadow:0 5px 18px -12px var(--poster-action)}}
+  @media (max-width:700px){
+    #apps-catalog .find-heading{min-height:78px;padding:13px 15px}
+    #apps-catalog .find-heading:after{display:none}
+    #apps-catalog .find-heading a{padding:7px;min-height:40px}
+    #apps-catalog .catalog-toolbar{padding:10px}
+    #apps-catalog .find-links{align-items:stretch}
+    #apps-catalog .find-links a{min-width:0;overflow-wrap:anywhere}
   }
 }

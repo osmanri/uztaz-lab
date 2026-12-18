@@ -61,27 +61,55 @@ body.zen-reading-mode .ul-tool-brand-strip { display: none !important; }
 /* The same paper/ink identity for the chrome only; leave projectors, scores,
    diagrams, game states, embedded tasks and print on their own surfaces. */
 @media screen {
-  html:not(:fullscreen) body:not(.zen-reading-mode) .ul-tool-brand-strip {
-    background:#fffdf8;border-block-end:1px solid #d7dbd6;
-    box-shadow:inset 0 3px 0 #b9d7ca;
+  /* One bright swatch per workbench. The strip is also present on tools
+     without a header, so the visual identity does not depend on the tool UI. */
+  body[data-ul-v3-tool] {
+    --studio-accent:#315cf5; --studio-strong:#2445bc; --studio-wash:#e3edff;
+    --studio-text:#17264b; --studio-circle:#dae6ff; --studio-edge:#97b7ff;
   }
-  html:not(:fullscreen) body .ul-tool-brand-strip .ul-catalog-return {
-    min-height:40px;box-sizing:border-box;color:#26486c;text-decoration:none;
-    border:1px solid #c1cfdb;background:#f1f5f6;border-radius:12px;padding-inline:13px;
+  body[data-ul-v3-family="ink-classic"] {
+    --studio-accent:#087e83; --studio-strong:#075c65; --studio-wash:#d9f6ed;
+    --studio-circle:#116e75; --studio-edge:#49dbbd;
   }
-  html:not(:fullscreen) body .ul-tool-brand-strip .ul-catalog-return:is(:hover,:focus-visible) {border-color:#57748b;background:#e5edf0}
-  html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode) {--studio-rail:#a3caca}
-  html:not(:fullscreen) body[data-ul-v3-family="classroom"] {--studio-rail:#98b2dd}
-  html:not(:fullscreen) body[data-ul-v3-family="dark-stage"] {--studio-rail:#b7a8dd}
-  html:not(:fullscreen) body[data-ul-v3-family="code-light"] {--studio-rail:#d9b988}
-  html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode) :is(header.app-header,header.tool-header) {
-    background-color:#243a50!important;background-image:linear-gradient(105deg,#23374d,#204b56)!important;
-    border-block-end:2px solid var(--studio-rail,#a3caca)!important;box-shadow:none!important;
+  body[data-ul-v3-family="ink-workspace"] {
+    --studio-accent:#6547bd; --studio-strong:#493393; --studio-wash:#ede8ff;
+    --studio-circle:#5c44ac; --studio-edge:#bfa1ff;
+  }
+  body[data-ul-v3-family="dark-stage"] {
+    --studio-accent:#7049c9; --studio-strong:#49298e; --studio-wash:#f2e9ff;
+    --studio-circle:#6337b5; --studio-edge:#ffbf42;
+  }
+  body[data-ul-v3-family="code-light"] {
+    --studio-accent:#975400; --studio-strong:#774000; --studio-wash:#fff1cc;
+    --studio-circle:#ffe6a0; --studio-edge:#ffb439;
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode) .ul-tool-brand-strip {
+    color:#17264b;background:#fff;border-block-end-color:#cdd7ec;
+    box-shadow:inset 0 3px 0 var(--studio-accent);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool] .ul-tool-brand-strip .ul-catalog-return {
+    box-sizing:border-box;min-height:44px;color:var(--studio-strong);border:1px solid var(--studio-edge);
+    background:var(--studio-wash);border-radius:100px;padding-inline:12px;font-weight:700;text-decoration:none;
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool] .ul-tool-brand-strip .ul-catalog-return:is(:hover,:focus-visible) {
+    border-color:var(--studio-strong);background:var(--studio-strong);color:#fff;
   }
   html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode) #privacyMode {
-    box-sizing:border-box!important;color:#455363!important;background:#f3f5ef!important;
-    border-inline-start:3px solid #aebf94;max-inline-size:88rem;margin-block:7px!important;
+    box-sizing:border-box!important;color:#4c3916!important;background:#fff6dc!important;
+    border-inline-start:3px solid #b87700;max-inline-size:88rem;margin-block:7px!important;
     padding:5px clamp(10px,2vw,18px)!important;font-size:12px!important;line-height:1.45!important;
+  }
+
+  /* Ink families keep light lettering. Light-lab and coding tools already
+     have dark text and light-controls: never place them on a dark banner. */
+  html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode) :is(header.app-header,header.tool-header),
+  html:not(:fullscreen) body[data-ul-v3-family="ink-classic"]:not(.zen-reading-mode) > header {
+    background-color:var(--studio-strong)!important;
+    background-image:radial-gradient(ellipse 150px 100px at 95% 0, var(--studio-circle) 65%,transparent 66%)!important;
+    border-block-end:2px solid var(--studio-edge)!important;box-shadow:inset 5px 0 0 var(--studio-edge)!important;
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-family="light-lab"],[data-ul-v3-family="code-light"]):not(.zen-reading-mode) :is(header.app-header,header.tool-header) {
+    background-color:var(--studio-wash)!important;
   }
   html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"] .app-header .btn-catalog-back {
     flex:none;min-width:max-content;white-space:nowrap;overflow-wrap:normal;word-break:normal;border-radius:10px;
@@ -105,4 +133,31 @@ body.zen-reading-mode .ul-tool-brand-strip { display: none !important; }
   }
   html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"] .app-header .btn-catalog-back>i {display:none}
   html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"] .app-header .btn-catalog-back:is(:hover,:focus-visible) {background:#ffffff15!important}
+}
+
+/* The original import/export bars rely on external utility classes. Keep
+   their labels and wrapping usable even on a cold classroom network. */
+@media screen {
+  html:not(:fullscreen) body:is([data-ul-v3-tool="word-cloud"],[data-ul-v3-tool="crossword-generator"]) .app-header .container-fluid {
+    box-sizing:border-box;width:min(100%,88rem);margin-inline:auto;padding:10px clamp(12px,3vw,24px);
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="word-cloud"],[data-ul-v3-tool="crossword-generator"]) .app-header .d-flex {
+    display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-width:0;
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="word-cloud"],[data-ul-v3-tool="crossword-generator"]) .app-header .justify-content-between {
+    justify-content:space-between;gap:10px;
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="word-cloud"],[data-ul-v3-tool="crossword-generator"]) .app-header :is(h1,p) {margin:0}
+  html:not(:fullscreen) body:is([data-ul-v3-tool="word-cloud"],[data-ul-v3-tool="crossword-generator"]) .app-header .btn {
+    display:inline-flex;min-height:40px;align-items:center;justify-content:center;gap:4px;box-sizing:border-box;
+    border:1px solid #809bcf;border-radius:10px;background:#fff;color:#203b78;
+    font:650 .85rem/1.25 var(--ul-sans,system-ui,sans-serif);padding:5px 9px;
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="word-cloud"],[data-ul-v3-tool="crossword-generator"]) .app-header .btn:is(:hover,:focus-visible) {
+    border-color:#2445bc;background:#e7efff;color:#142d72;
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="word-cloud"],[data-ul-v3-tool="crossword-generator"]) .app-header .btn > span:is(.d-sm-inline,.d-md-inline) {display:inline!important}
+  @media(pointer:coarse) {
+    html:not(:fullscreen) body:is([data-ul-v3-tool="word-cloud"],[data-ul-v3-tool="crossword-generator"]) .app-header .btn {min-height:44px}
+  }
 }

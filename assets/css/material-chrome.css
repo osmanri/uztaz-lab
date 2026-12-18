@@ -54,42 +54,82 @@ body.ul-today .td-more a:hover,body.ul-today .td-tool:hover,body.ul-today .near-
   body.has-tabbar .ul-site-utilities #scrollToTopBtn{scroll-margin-block-end:calc(76px + env(safe-area-inset-bottom,0px))}
 }
 
-/* Teacher studio: carry the visual language into the editors, leaving fields,
-   access checks, print/export sheets and the student's view unchanged. */
+/* Teacher studio: color identifies the workspace; content stays on white paper.
+   Cover artwork is decorative and local, with no font or network dependency. */
+.editor-mark {display:none}
 @media screen {
-  #mainContent:is(:has(.lesson-top),:has(.sb-intro),:has(#anSheet),:has(.mat-heading))>.section.board {
-    --desk-hero-wash:#e3ebe5; --desk-hero-ink:#345d58;
-    padding-block:clamp(22px,3.1vw,46px);background:#faf9f5!important;
+  .studio-editor {
+    --folio:#193ea9; --folio-end:#315cf5; --folio-pop:#ffcf56;
+    --folio-ink:#17347d; --folio-tint:#edf2ff; --folio-rim:#bdcbfc;
   }
-  #mainContent:has(.sb-intro)>.section.board,#mainContent:has(#anSheet)>.section.board {--desk-hero-wash:#f7e6da;--desk-hero-ink:#754a38}
-  #mainContent:has(.mat-heading)>.section.board {--desk-hero-wash:#e5e9f7;--desk-hero-ink:#445878}
-  #mainContent:is(:has(.lesson-top),:has(.sb-intro),:has(#anSheet),:has(.mat-heading))>.section.board::before,
-  #mainContent:is(:has(.lesson-top),:has(.sb-intro),:has(#anSheet),:has(.mat-heading))>.section.board::after {display:none!important}
-  #mainContent .lesson-top .section-header,#mainContent .sb-intro,#mainContent:has(#anSheet)>.board>.container>.section-header:has(>h1),#mainContent .materials>.container>.mat-heading {
-    box-sizing:border-box;width:100%;max-width:none;margin:0 0 clamp(12px,1.8vw,24px)!important;
-    padding:clamp(17px,2.2vw,30px);background:linear-gradient(110deg,#fffdf7,var(--desk-hero-wash,#e3ebe5));
-    border:1px solid #ccd5d4;border-radius:19px;text-align:start;color:#22364d;
+  .studio-editor[data-studio=builder] {
+    --folio:#562e98; --folio-end:#7049c9; --folio-pop:#ffcf56;
+    --folio-ink:#51278b; --folio-tint:#f4eeff; --folio-rim:#d7c4f4;
   }
-  #mainContent .lesson-top .section-header h1,#mainContent .sb-intro h1,#mainContent:has(#anSheet)>.board .section-header h1,#mainContent .mat-heading h1 {
-    color:#20334b!important;margin:9px 0 8px;letter-spacing:-.045em;line-height:1.1;
+  .studio-editor[data-studio=analysis] {
+    --folio:#005b63; --folio-end:#087e83; --folio-pop:#ffcd52;
+    --folio-ink:#00555a; --folio-tint:#e5f7f3; --folio-rim:#a9dcd8;
   }
-  #mainContent .lesson-top .section-header .section-tag,#mainContent .sb-intro .section-tag,#mainContent:has(#anSheet)>.board .section-header:has(h1) .section-tag {
-    background:#fffdf6;border-color:#bdc9c4;color:var(--desk-hero-ink,#345d58);border-radius:7px;
+  .studio-editor[data-studio=files] {
+    --folio:#27389a; --folio-end:#5244b4; --folio-pop:#70efe1;
+    --folio-ink:#363392; --folio-tint:#eeedff; --folio-rim:#c6c7f3;
   }
-  #mainContent .lesson-top .section-header p,#mainContent .sb-intro p,#mainContent:has(#anSheet)>.board .section-header:has(h1) p {margin-inline:0;max-width:73ch}
-  #mainContent:is(:has(.lesson-top),:has(.sb-intro),:has(#anSheet),:has(.mat-heading)) #privacyMode {
-    text-align:start!important;color:#455461!important;border-inline-start:3px solid #d7b86f;
+  .studio-editor[data-studio=quiz] {
+    --folio:#833000; --folio-end:#a7460b; --folio-pop:#ffd660;
+    --folio-ink:#813400; --folio-tint:#fff1dd; --folio-rim:#efcf9d;
+  }
+  #mainContent.studio-editor>.section.board {
+    padding-block:clamp(22px,3.1vw,46px);background:#f8faff!important;
+  }
+  #mainContent.studio-editor>.section.board::before,#mainContent.studio-editor>.section.board::after {display:none!important}
+  #mainContent.studio-editor [data-editor-cover] {
+    position:relative;isolation:isolate;box-sizing:border-box;width:100%;max-width:none;
+    margin:0 0 clamp(12px,1.8vw,24px)!important;padding:clamp(17px,2.2vw,30px);
+    background:linear-gradient(110deg,var(--folio) 45%,var(--folio-end));color:#fff;
+    border:1px solid var(--folio);border-radius:20px;text-align:start;
+  }
+  #mainContent.studio-editor [data-editor-cover] h1 {
+    color:#fff!important;margin:9px 0 8px;letter-spacing:-.035em;line-height:1.12;text-wrap:balance;
+  }
+  #mainContent.studio-editor [data-editor-cover] .section-tag {
+    color:#17264b!important;background:var(--folio-pop)!important;border-color:transparent!important;
+    border-radius:8px;letter-spacing:.045em;
+  }
+  #mainContent.studio-editor [data-editor-cover]>p {color:#fff!important;opacity:1;margin-inline:0;max-width:73ch}
+  #mainContent.studio-editor [data-editor-cover] #privacyMode {
+    text-align:start!important;color:#fff!important;border-inline-start:3px solid var(--folio-pop);
     font-size:13px!important;line-height:1.45!important;padding-inline-start:11px!important;margin:10px 0!important;
   }
-  #mainContent .lesson-top .lesson-links,#mainContent .lesson-top .lesson-tabs {justify-content:flex-start;text-align:start}
-  #mainContent .lesson-top .lesson-tabs a {border-radius:12px}
-  #mainContent .materials>.container>.mat-heading {display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-  #mainContent .materials>.container>.mat-heading #privacyMode {order:2;flex:0 0 100%;min-width:0;box-sizing:border-box}
-  @media(min-width:980px){
-    #mainContent .lesson-top .section-header,#mainContent .sb-intro,#mainContent:has(#anSheet)>.board>.container>.section-header:has(>h1) {
-      padding-inline-end:clamp(200px,23vw,305px);
-      background-image:url("/images/studio-desk.svg"),linear-gradient(110deg,#fffdf7,var(--desk-hero-wash,#e3ebe5));
-      background-position:right 20px center,center;background-repeat:no-repeat;background-size:clamp(190px,22vw,286px) auto,100% 100%;
+  #mainContent.studio-editor .mat-heading {display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+  #mainContent.studio-editor .mat-heading a {color:#fff;text-decoration:underline;text-underline-offset:.2em}
+  #mainContent.studio-editor .mat-heading #privacyMode {order:2;flex:0 0 100%;min-width:0;box-sizing:border-box}
+  @media(min-width:980px) {
+    #mainContent.studio-editor [data-editor-cover] {padding-inline-end:clamp(255px,25vw,320px)}
+    #mainContent.studio-editor .editor-mark {
+      display:block;position:absolute;inset-inline-end:clamp(18px,4vw,68px);top:50%;
+      transform:translateY(-50%);width:clamp(160px,16vw,220px);height:auto;max-height:87%;pointer-events:none;
     }
+  }
+  /* Distinguish navigation from the working sheet without recoloring user-created content. */
+  #mainContent.studio-editor .lesson-top :is(.lesson-links,.lesson-tabs) {justify-content:flex-start;text-align:start}
+  #mainContent.studio-editor .lesson-tabs a {border-radius:12px;color:var(--folio-ink);border-color:var(--folio-rim);transform:none!important}
+  #mainContent.studio-editor .lesson-tabs a i {color:var(--folio-ink)}
+  #mainContent.studio-editor .lesson-tabs a[aria-current=page],#mainContent.studio-editor #matNav a[aria-current=page] {
+    color:white;background:var(--folio);border-color:var(--folio);
+  }
+  #mainContent.studio-editor :is(.lesson-tabs,#matNav) a[aria-current=page] i {color:white}
+  #mainContent.studio-editor .lesson-work {background:#f6f8ff!important}
+  #mainContent.studio-editor .lesson-work::before,#mainContent.studio-editor .lesson-work::after {display:none!important}
+  #mainContent.studio-editor :is(.qz-main,.qz-ai,#teacherFiles),#mainContent.studio-editor #lesson :is(#context,article:not(.lesson-board)) {
+    border-color:var(--folio-rim);box-shadow:inset 0 3px 0 var(--folio-end),0 5px 20px -15px #17264b55!important;
+  }
+  #mainContent.studio-editor :is(.sb-ai,.qz-wrap>.qz-ai,#tfFolder,#matNav) {
+    background-color:var(--folio-tint)!important;border-color:var(--folio-rim);
+  }
+  #mainContent.studio-editor :is(.sb-h,#tfTitle,.qz-ai>h3),#mainContent.studio-editor #lesson article:not(.lesson-board)>h2 {color:var(--folio-ink)}
+  #mainContent.studio-editor [data-editor-cover] a:focus-visible {outline:3px solid #fff;outline-offset:3px}
+  @media(forced-colors:active) {
+    #mainContent.studio-editor [data-editor-cover] {background:Canvas;color:CanvasText;border-color:CanvasText}
+    #mainContent.studio-editor .editor-mark {display:none}
   }
 }
