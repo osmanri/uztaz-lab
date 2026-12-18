@@ -14,13 +14,17 @@ const session=()=>{
 const group=()=>[document.getElementById('grade')?.value||'',document.getElementById('subject')?.value||''];
 export function closeStudent(){current?.end(true);}
 export function studentCommand(key){return current?.command(key)??false;}
-export function projectStudent(published,returnToTeacher){
+export function projectStudent(published,returnToTeacher,boardClock){
   if(current)return;
   let text=typeof published.text==='string'?published.text:'';
   let picture=typeof published.imageData==='string'&&published.imageData.startsWith('data:image/png;base64,')?published.imageData:'';
   const duration=Math.min(86400,Math.max(0,Math.ceil(Number(published.seconds)||0)));
   const running=published.running===true;
   // No reference to a document, blob, title, speaker notes, answer key, or roster.
+  // A crossword is a blank numeric topology only: -1 is blocked, 0 is empty, >0 is a clue number.
+  let grid=published.grid;
+  if(!Array.isArray(grid)||!grid.length||grid.length>100||!Array.isArray(grid[0])||!grid[0].length||grid[0].length>100||
+      !grid.every(row=>Array.isArray(row)&&row.length===grid[0].length&&row.every(n=>Number.isInteger(n)&&n>=-1&&n<=10000)))grid=null;
   published=null;
   const initial=session(),classes=group(),original=location.href,neutral='/student-screen.html?lang='+(document.documentElement.lang==='kk'?'kk':'ru');
   let stopped=false,invalid=false,entered=false,interval,expires,oldTitle=document.title;
@@ -37,7 +41,12 @@ export function projectStudent(published,returnToTeacher){
     #p07Surface button,#p07Surface input{font:600 1rem/1.25 system-ui;min-height:44px;color:#12243f;background:#fff;border:2px solid #c5d1e2;
       border-radius:.5rem;padding:.5rem .8rem;max-width:100%}#p07Surface input{width:5rem;}#p07Surface :focus-visible{outline:3px solid #f4c93a;outline-offset:2px;}
     #p07Surface .p07-clock{font:700 clamp(28px,4vw,54px)/1.25 system-ui;font-variant-numeric:tabular-nums;}
-    @media print{html[data-projector] body{background:#fff!important;}
+    #p07Surface .p07-crossword{width:100%;overflow:auto;background:#fff;color:#12243f;padding:.5rem;box-sizing:border-box;}
+    #p07Surface .p07-crossword table{margin:auto;border-collapse:collapse;width:max-content;max-width:none;}
+    #p07Surface .p07-crossword td{box-sizing:border-box;min-width:1.45rem;height:1.45rem;border:1.5px solid #405064;text-align:left;vertical-align:top;padding:1px 3px;font:700 .8rem/1 system-ui;}
+    #p07Surface .p07-crossword .block{border:0;background:#e5ebf1;}
+    #p07Surface .p07-crossword+pre{font-size:clamp(18px,2.3vw,29px);text-align:start;}
+    @media print{#p07Surface .p07-crossword{overflow:visible;}#p07Surface .p07-crossword td{min-width:3mm;height:4mm;font-size:7pt;}html[data-projector] body{background:#fff!important;}
       html[data-projector] body>#p07Surface{position:static!important;display:block!important;background:#fff!important;color:#111!important;
         height:auto!important;overflow:visible!important;padding:0!important}
       #p07Surface .p07-pages{width:100%;margin:0!important;color:#111!important;text-align:start;}
@@ -80,7 +89,7 @@ export function projectStudent(published,returnToTeacher){
   }
   function end(reset=false){
     invalid=invalid||reset;
-    if(stopped)return;stopped=true;clearInterval(interval);text='';picture='';
+    if(stopped)return;stopped=true;clearInterval(interval);releaseClock?.();text='';picture='';grid=null;
     area.replaceChildren(make('h1',L('Показ завершён','Көрсетілім аяқталды')));area.id='p07Neutral';
     tools.replaceChildren();
     const resume=button(L('К рабочему месту учителя','Мұғалімнің жұмыс орнына'),()=>{
@@ -108,20 +117,30 @@ export function projectStudent(published,returnToTeacher){
   document.addEventListener('input',classChanged,true);document.addEventListener('change',classChanged,true);
   window.addEventListener('pagehide',invalidate,true);window.addEventListener('pageshow',restored,true);window.addEventListener('popstate',back,true);
   document.addEventListener('fullscreenchange',fullscreen);document.addEventListener('keydown',key,true);
-  let until=0,seconds=duration;
+  let until=0,seconds=duration,releaseClock;
   const draw=()=>{clock.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');};
-  const timer=()=>{if(until){until=0;clearInterval(interval);return;}seconds=seconds||60;until=Date.now()+seconds*1000;draw();interval=setInterval(()=>{seconds=Math.max(0,Math.ceil((until-Date.now())/1000));draw();if(!seconds){clearInterval(interval);until=0;}},250);};
+  const timer=()=>{if(boardClock){boardClock.toggle();return;}if(until){until=0;clearInterval(interval);return;}seconds=seconds||60;until=Date.now()+seconds*1000;draw();interval=setInterval(()=>{seconds=Math.max(0,Math.ceil((until-Date.now())/1000));draw();if(!seconds){clearInterval(interval);until=0;}},250);};
   const count=make('input');count.type='number';count.min=1;count.max=100;count.value=25;count.setAttribute('aria-label',L('Число учеников','Оқушылар саны'));
   const pick=()=>{if(count.checkValidity()&&Number(count.value)>0)picked.textContent='№ '+(1+Math.floor(Math.random()*Number(count.value)));};
   current={end,command(k){if(stopped)return false;check();if(stopped)return false;if(k==='timer'){if(!clock.isConnected)area.append(clock);timer();}else if(k==='pick')pick();else return false;return true;}};
   expires=setInterval(check,250);
   if(!valid()){end(true);return;}
+  if(grid){
+    const wrap=make('div'),table=make('table');wrap.className='p07-crossword';wrap.tabIndex=0;
+    table.setAttribute('aria-label',L('Пустая сетка','Бос тор')+' · '+grid.length+' × '+grid[0].length);
+    for(const row of grid){const tr=table.insertRow();for(const n of row){const td=tr.insertCell();if(n<0)td.className='block';else if(n)td.textContent=String(n);}}
+    wrap.append(table);area.append(wrap);
+  }
   if(text){const p=make('pre',text);area.append(p);}
   if(picture){const img=make('img');img.alt=L('Разрешённая иллюстрация','Көрсетуге рұқсат етілген сурет');img.src=picture;area.append(img);}
-  if(duration){draw();area.append(clock);if(running)timer();}
+  if(boardClock){
+    area.append(clock);
+    // The board owns the deadline; projecting subscribes to it, never starts a second countdown.
+    releaseClock=boardClock.watch(value=>{seconds=Math.max(0,Math.ceil(value/1000));draw();});
+  }else if(duration){draw();area.append(clock);if(running)timer();}
   if(!area.children.length)area.append(make('h1',L('Экран урока','Сабақ экраны')));
   button(L('Печать задания','Тапсырманы басып шығару'),()=>{check();if(!stopped)window.print();},'p07Print');
-  button(duration?L('Таймер: старт / пауза','Таймер: бастау / кідірту'):L('Таймер · 1 мин / Стоп','Таймер · 1 мин / Тоқтату'),()=>{if(!clock.isConnected)area.append(clock);timer();},'p07Timer');
+  button(duration||boardClock?L('Таймер: старт / пауза','Таймер: бастау / кідірту'):L('Таймер · 1 мин / Стоп','Таймер · 1 мин / Тоқтату'),()=>{if(!clock.isConnected)area.append(clock);timer();},'p07Timer');
   tools.append(count);button(L('Выбрать №','№ таңдау'),pick,'p07Number');tools.append(picked);
   button(L('Завершить показ','Көрсетілімді аяқтау'),()=>end(),'p07End');
   // Degraded rendering remains isolated when a browser does not grant fullscreen.

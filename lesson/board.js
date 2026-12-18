@@ -1,11 +1,11 @@
-import { projectStudent } from '../assets/js/student-screen.js?v=1';
+import { projectStudent } from '../assets/js/student-screen.js?v=2';
 import { $, value, t, btn, esc, notify, read, write } from './common.js';
 import { shuffle } from './model.js';
 export function board() {
   const panel = $('board');
   panel.innerHTML = `<article class="lesson-board">
     <div class="row"><h2>${t('Экран урока', 'Сабақ экраны')}</h2>${btn('expand', t('Показать задание классу', 'Тапсырманы сыныпқа көрсету'))}</div>
-    <textarea rows="2" id="instruction" maxlength="500" placeholder="${t('Напишите задание для класса…', 'Сыныпқа тапсырма жазыңыз…')}"></textarea>
+    <div class="d06-board-choice"><div><label for="instruction">${t('Задание для класса','Сыныпқа арналған тапсырма')}</label><textarea rows="2" id="instruction" maxlength="500" placeholder="${t('Напишите задание для класса…', 'Сыныпқа тапсырма жазыңыз…')}"></textarea></div><aside class="d06-board-copy"><b>${t('Предпросмотр для класса','Сынып экранын алдын ала қарау')}</b><p id="d06Task"></p><output id="d06Time" aria-live="off"></output></aside></div>
     <div class="tiles"><div><div id="clock">05:00</div>
     <div class="actions center">${[1, 3, 5, 10, 15].map((n) => btn('time' + n, n + ' ' + t('мин', 'мин'), 'small')).join('')}</div>
     <div class="actions center">${btn('timer', t('Старт', 'Бастау'))}${btn('reset', t('Сброс', 'Қайта бастау'))}</div>
@@ -20,14 +20,29 @@ export function board() {
     <p>${t('Уровень звука приблизительный. Аудио не сохраняется.', 'Дыбыс деңгейі шамамен көрсетіледі. Дыбыс сақталмайды.')}</p>
   </article>`;
   let minutes=5,left=300000,timer=null,deadline;
-  $('expand').onclick=()=>{stopAudio();projectStudent({
-    text:value('instruction'),seconds:Math.ceil((timer?Math.max(0,deadline-Date.now()):left)/1000),running:!!timer
-  },()=>$('expand').focus());};
+  let clockListener=null;
+  function previewTask(){$('d06Task').textContent=value('instruction')||t('Здесь появится задание.','Тапсырма осында көрсетіледі.');}
+  $('instruction').addEventListener('input',previewTask);
+  $('expand').onclick=()=>{const opener=$('expand'),x=scrollX,top=opener.getBoundingClientRect().top;stopAudio();projectStudent({text:value('instruction')},()=>{
+    opener.focus({preventScroll:true});
+    window.scrollTo({left:x,top:scrollY+opener.getBoundingClientRect().top-top,behavior:'instant'});
+    // In saved/offline mode the site banner can appear on return, or the nav can cover a
+    // formerly visible target. Preserve the visual anchor unless a real obstruction intervenes.
+    requestAnimationFrame(()=>{
+      if(document.activeElement!==opener)return;
+      const rect=opener.getBoundingClientRect(),hit=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
+      if(!opener.contains(hit))opener.scrollIntoView({block:'center',behavior:'instant'});
+    });
+  },{
+    watch(listener){clockListener=listener;listener(timer?Math.max(0,deadline-Date.now()):left);return ()=>{clockListener=null;};},
+    toggle(){if(timer||left>0)$('timer').click();} // Expired rounds restart only from the teacher's controls.
+  });};
   function draw() {
     const seconds = Math.ceil(left / 1000);
     $('clock').textContent = seconds
       ? String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0')
       : t('Время!', 'Уақыт!');
+    $('d06Time').textContent=$('clock').textContent;clockListener?.(left);
     $('timer').textContent = timer ? t('Пауза', 'Кідірту') : t('Старт', 'Бастау');
   }
   function stop() {
@@ -45,7 +60,7 @@ export function board() {
       $('reset').click();
     };
   $('timer').onclick = () => {
-    if (timer) return stop();
+    if (timer) {left=Math.max(0,deadline-Date.now());return stop();}
     if (!left) left = minutes * 60000;
     deadline = Date.now() + left;
     timer = setInterval(() => {
@@ -55,7 +70,7 @@ export function board() {
     }, 150);
     draw();
   };
-  const forgetInstruction=()=>{$('instruction').value='';};
+  const forgetInstruction=()=>{$('instruction').value='';previewTask();};
   for(const id of ['grade','subject'])$(id)?.addEventListener('input',forgetInstruction);
   window.addEventListener('teacher-exit',forgetInstruction);
   window.addEventListener('storage',e=>{if(!e.key||e.key==='teacher-session'||e.key==='teacher-signout'||e.key==='ul_context'||e.key.startsWith('ul_classes_'))forgetInstruction();});
@@ -116,14 +131,16 @@ export function board() {
     draw();
     if (saved.deadline && left) $('timer').click();
   }
+  previewTask();draw();
   // The class list stays in this browser for the next lesson (and goes into the copy for another computer)
   const namesBox = $('names');
   if (!namesBox.value) namesBox.value = read('board_names', '');
   if (namesBox.value.trim()) namesBox.closest('details').open = true;
   namesBox.addEventListener('input', () => write('board_names', namesBox.value.slice(0, 2000)));
-  let stream, audio, raf;
+  let stream, audio, raf, micEpoch=0;
   const name = $('noise').textContent;
   function stopAudio() {
+    micEpoch++;
     cancelAnimationFrame(raf);
     stream?.getTracks().forEach((track) => track.stop());
     audio?.close();
@@ -138,8 +155,11 @@ export function board() {
     if (stream) return stopAudio();
     $('noise').disabled = true;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      if (panel.hidden) return stopAudio();
+      const epoch=micEpoch, next=await navigator.mediaDevices.getUserMedia({ audio: true });
+      // A permission prompt can outlive leaving the private editor and coming back.
+      if(epoch!==micEpoch){next.getTracks().forEach(track=>track.stop());return;}
+      stream=next;
+      if (panel.hidden || document.documentElement.hasAttribute('data-projector')) return stopAudio();
       audio = new AudioContext();
       const meter = audio.createAnalyser(),
         buffer = new Float32Array(512);
