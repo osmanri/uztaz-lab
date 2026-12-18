@@ -8,7 +8,7 @@ export function board() {
     <div class="d06-board-choice"><div><label for="instruction">${t('Задание для класса','Сыныпқа арналған тапсырма')}</label><textarea rows="2" id="instruction" maxlength="500" placeholder="${t('Напишите задание для класса…', 'Сыныпқа тапсырма жазыңыз…')}"></textarea></div><aside class="d06-board-copy"><b>${t('Предпросмотр для класса','Сынып экранын алдын ала қарау')}</b><p id="d06Task"></p><output id="d06Time" aria-live="off"></output></aside></div>
     <div class="tiles"><div><div id="clock">05:00</div>
     <div class="actions center">${[1, 3, 5, 10, 15].map((n) => btn('time' + n, n + ' ' + t('мин', 'мин'), 'small')).join('')}</div>
-    <div class="actions center">${btn('timer', t('Старт', 'Бастау'))}${btn('reset', t('Сброс', 'Қайта бастау'))}</div>
+    <div class="actions center">${btn('quickThree',t('Старт на 3 минуты','3 минутқа бастау'))}${btn('timer', t('Старт', 'Бастау'))}${btn('reset', t('Сброс', 'Қайта бастау'))}</div>
     <div class="row">${btn('noise', t('Индикатор шума', 'Шу деңгейі'), 'small')}<meter id="meter" min="0" max="1" low="0.3" high="0.7" optimum="0.1" value="0"></meter></div></div>
     <div><div class="row"><label>${t('Учеников', 'Оқушылар')}<input type="number" id="size" value="24" min="1" max="100"></label>
     <label>${t('Команд', 'Топтар')}<input type="number" min="2" max="10" value="2" id="groups"></label></div>
@@ -44,32 +44,42 @@ export function board() {
       : t('Время!', 'Уақыт!');
     $('d06Time').textContent=$('clock').textContent;clockListener?.(left);
     $('timer').textContent = timer ? t('Пауза', 'Кідірту') : t('Старт', 'Бастау');
+    $('quickThree').setAttribute('aria-disabled',String(timer!==null));
   }
-  function stop() {
-    clearInterval(timer);
-    timer = null;
-    draw();
+  // Tab-local numeric timer only: no identity, lesson content or shared storage.
+  const timerKey='ul_board_timer_v1';
+  function rememberClock(){
+    try{sessionStorage.setItem(timerKey,JSON.stringify({minutes,left,end:timer!==null?deadline:0}));}catch{}
   }
-  $('reset').onclick = () => {
-    left = minutes * 60000;
-    stop();
+  function stop(){
+    clearInterval(timer);timer=null;rememberClock();draw();
+  }
+  function tick(){
+    if(timer===null)return;
+    left=Math.min(minutes*60000,Math.max(0,deadline-Date.now()));
+    if(left===0)stop();else draw();
+  }
+  function start(end){
+    if(timer!==null)return;
+    deadline=end;timer=setInterval(tick,150);rememberClock();tick();
+  }
+  $('reset').onclick=()=>{left=minutes*60000;stop();};
+  for(const min of [1,3,5,10,15])$('time'+min).onclick=()=>{minutes=min;$('reset').click();};
+  $('timer').onclick=()=>{
+    if(timer!==null){left=Math.min(minutes*60000,Math.max(0,deadline-Date.now()));return stop();}
+    if(!left)left=minutes*60000;
+    start(Date.now()+left);
   };
-  for (const min of [1, 3, 5, 10, 15])
-    $('time' + min).onclick = () => {
-      minutes = min;
-      $('reset').click();
-    };
-  $('timer').onclick = () => {
-    if (timer) {left=Math.max(0,deadline-Date.now());return stop();}
-    if (!left) left = minutes * 60000;
-    deadline = Date.now() + left;
-    timer = setInterval(() => {
-      left = Math.max(deadline - Date.now(), 0);
-      if (!left) stop();
-      else draw();
-    }, 150);
-    draw();
+  $('quickThree').onclick=()=>{
+    if(timer!==null)return;
+    minutes=3;left=180000;start(Date.now()+left);
   };
+  window.addEventListener('pageshow',tick);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
+  window.addEventListener('teacher-exit',()=>{
+    clearInterval(timer);timer=null;minutes=5;left=300000;
+    try{sessionStorage.removeItem(timerKey);}catch{}draw();
+  });
   const forgetInstruction=()=>{$('instruction').value='';previewTask();};
   for(const id of ['grade','subject'])$(id)?.addEventListener('input',forgetInstruction);
   window.addEventListener('teacher-exit',forgetInstruction);
@@ -126,11 +136,17 @@ export function board() {
     queue = saved.queue;
     $('picked').textContent = saved.picked;
     renderTeams(saved.scores);
-    minutes = saved.minutes;
-    left = saved.deadline ? Math.max(0, saved.deadline - Date.now()) : saved.left;
-    draw();
-    if (saved.deadline && left) $('timer').click();
   }
+  // A language switch also reloads this tab. Restore one snapshot, never toggle
+  // an interval that another restorer has already started.
+  try{
+    const state=saved?{minutes:saved.minutes,left:saved.left,end:saved.deadline??0}:JSON.parse(sessionStorage.getItem(timerKey));
+    if(state&&[1,3,5,10,15].includes(state.minutes)&&Number.isFinite(state.left)&&state.left>=0&&
+        state.left<=state.minutes*60000&&Number.isFinite(state.end)&&state.end>=0){
+      minutes=state.minutes;left=state.end?Math.min(minutes*60000,Math.max(0,state.end-Date.now())):state.left;
+      if(state.end&&left)start(Math.min(state.end,Date.now()+minutes*60000));else rememberClock();
+    }
+  }catch{}
   previewTask();draw();
   // The class list stays in this browser for the next lesson (and goes into the copy for another computer)
   const namesBox = $('names');

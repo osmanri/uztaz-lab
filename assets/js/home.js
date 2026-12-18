@@ -5,6 +5,7 @@
   function T(ru, kk) { return KK ? kk : ru; }
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function $(id) { return document.getElementById(id); }
+  if ($('tdBoardHint')) $('tdBoardHint').textContent = T('Экран для класса: старт на 3 минуты, выбор ученика, группы', 'Сынып экраны: 3 минутты бастау, оқушыны таңдау, топтарға бөлу');
   // 2026-12-14 → 14 декабря 2026 / 14 желтоқсан 2026
   function niceDay(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
@@ -103,7 +104,7 @@
 
   // Tools: pinned (stars from the catalog, first 3) and recently opened
   var POPULAR = [
-    { href: '/app/countdown.html', title: T('Таймер', 'Таймер') },
+    { href: '/app/countdown.html', title: T('Расширенный таймер', 'Кеңейтілген таймер') },
     { href: '/app/randomizer.html', title: T('Выбрать ученика или разделить на группы', 'Оқушыны таңдау немесе топқа бөлу') },
     { href: '/constructor', title: T('Викторина по ссылке', 'Сілтеме арқылы викторина') }
   ];

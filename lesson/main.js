@@ -3,7 +3,7 @@ import { $, value, lang, t, read, formatDate } from './common.js';
 import { planner } from './planner.js?v=13';
 import { norm } from './model.js';
 import { games } from './games.js';
-import { board } from './board.js?v=8';
+import { board } from './board.js?v=9';
 import { scanner } from './scan.js?v=4';
 
 document.documentElement.lang = lang;
