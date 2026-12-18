@@ -4,38 +4,34 @@
   if (!card) return;
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function dec(s) {
-    s = s.replace(/-/g, '+').replace(/_/g, '/');
-    while (s.length % 4) s += '=';
-    return JSON.parse(decodeURIComponent(escape(atob(s))));
-  }
-
-  var quiz;
-  try {
-    var m = /[#&]d=([^&]+)/.exec(location.hash);
-    quiz = m ? dec(m[1]) : null;
-    if (!quiz || !Array.isArray(quiz.q) || !quiz.q.length || quiz.q.length > 40) quiz = null;
-  } catch (e) { quiz = null; }
-
+  const L=(ru,kk)=>document.documentElement.lang==='kk'?kk:ru;
+  function loadQuiz(){
+  const quiz=window.ULQuizLink?.decode(location.hash);
   if (!quiz) {
-    card.innerHTML = '<h1>Викторина не найдена</h1><p>Ссылка повреждена или неполная. Попросите учителя отправить её ещё раз.</p><a class="btn btn-secondary" href="/constructor">Составить свою викторину</a>';
+    document.title=L('Викторина','Викторина')+' | Ұстаз Лаб';
+    const h=document.createElement('h1'),hint=document.createElement('p'),back=document.createElement('a');
+    h.textContent=L('Викторина не найдена','Викторина табылмады');
+    hint.textContent=L('Ссылка неполная, повреждена или слишком длинная. Попросите полную тренировочную ссылку.','Сілтеме толық емес, бүлінген немесе тым ұзын. Толық жаттығу сілтемесін сұраңыз.');
+    back.href='/constructor/';back.textContent=L('Составить свою викторину','Өз викторинаңызды жасау');back.className='btn btn-secondary';
+    card.replaceChildren(h,hint,back);
     return;
   }
 
   var title = String(quiz.t || 'Викторина').slice(0, 80);
   document.title = title + ' | Ұстаз Лаб';
-  var i = 0, score = 0, answered = false;
+  var i = 0, score = 0, answered = false, guestAlias = '';
 
   function foot() {
     return quiz.p ? '' : '<p class="pl-foot">Сделано в «Ұстаз Лаб». <a href="/constructor">Составить свою викторину</a></p>';
   }
 
+  const disclosure=L('Тренировка без входа. Ключ содержится в ссылке и доступен каждому получателю. Это не защищённый экзамен.','Аккаунтсыз жаттығу. Кілт сілтемеде бар, оны кез келген алушы оқи алады. Бұл қорғалған емтихан емес.');
   function start() {
-    card.innerHTML = '<h1>' + esc(title) + '</h1><p>Вопросов: ' + quiz.q.length + '. Выбирайте ответ, правильный покажем сразу.</p>' +
-      '<label class="ai-l">Ваше имя<input id="plName" maxlength="40" placeholder="Например: Айдана"></label>' +
+    card.innerHTML = '<h1 data-noi18n>' + esc(title) + '</h1><p>Вопросов: ' + quiz.q.length + '. Выбирайте ответ, правильный покажем сразу.</p>' +
+      '<p class="pl-disclosure" data-noi18n>'+disclosure+'</p><label class="ai-l" data-noi18n>'+L('Псевдоним (необязательно). Не указывайте настоящее имя.','Бүркеншік ат (міндетті емес). Нақты атыңызды жазбаңыз.')+'<input id="plName" maxlength="40" autocomplete="off"></label>' +
       '<button type="button" class="pl-go" id="plStart"><span>Начать игру</span></button>' + foot();
     document.getElementById('plStart').addEventListener('click', function () {
-      window.__plName = document.getElementById('plName').value.trim();
+      guestAlias = document.getElementById('plName').value.trim();
       show();
     });
   }
@@ -45,8 +41,8 @@
     var q = quiz.q[i];
     var h = '<div class="pl-top"><span>Вопрос ' + (i + 1) + ' из ' + quiz.q.length + '</span><span>Верно: ' + score + '</span></div>' +
       '<div class="att-bar"><div class="att-fill" style="width:' + (i / quiz.q.length * 100) + '%"></div></div>' +
-      '<h3 class="pl-q">' + esc(q.q) + '</h3><div class="pl-opts">';
-    q.o.forEach(function (o, k) { h += '<button type="button" class="pl-opt" data-k="' + k + '">' + esc(o) + '</button>'; });
+      '<h3 class="pl-q" data-noi18n>' + esc(q.q) + '</h3><div class="pl-opts">';
+    q.o.forEach(function (o, k) { h += '<button type="button" class="pl-opt" data-k="' + k + '"><span data-noi18n>' + esc(o) + '</span></button>'; });
     h += '</div><p class="pl-said" role="status" aria-live="polite"></p><button type="button" class="btn btn-slide pl-next" id="plNext" hidden><span>' + (i + 1 < quiz.q.length ? 'Дальше' : 'Результат') + '</span><i aria-hidden="true">→</i></button>' + foot();
     card.innerHTML = h;
     card.querySelectorAll('.pl-opt').forEach(function (b) {
@@ -86,12 +82,12 @@
   }
 
   function finish() {
-    var n = quiz.q.length, name = window.__plName || '';
+    var n = quiz.q.length, name = guestAlias;
     var pct = Math.round(score / n * 100);
     var verdict = pct >= 80 ? 'Отлично!' : pct >= 50 ? 'Хорошо, но есть что повторить.' : 'Стоит повторить тему.';
     var text = (name ? name + ': ' : '') + score + ' из ' + n + ' (' + pct + '%) — «' + title + '»';
     card.innerHTML = '<h2>' + score + ' из ' + n + '</h2><p class="pl-verdict">' + verdict + '</p>' +
-      '<p>Отправьте результат учителю.</p><div class="qz-actions">' +
+      '<p data-noi18n>'+L('Повтор начнёт счёт с нуля. Результат можно скопировать; учителю он автоматически не отправляется.','Қайталағанда ұпай нөлден басталады. Нәтижені көшіріп алуға болады; ол мұғалімге автоматты түрде жіберілмейді.')+'</p><div class="qz-actions">' +
       '<a class="ai-btn ai-link" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' + encodeURIComponent(text) + '">В WhatsApp</a>' +
       '<button type="button" class="ai-btn" id="plCopy">Скопировать результат</button>' +
       '<button type="button" class="ai-btn" id="plAgain">Пройти ещё раз</button></div>' + foot();
@@ -103,4 +99,7 @@
   }
 
   start();
+  }
+  window.addEventListener('hashchange',loadQuiz);
+  loadQuiz();
 })();

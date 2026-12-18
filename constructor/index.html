@@ -107,11 +107,12 @@
   <div id="qzList"></div>
   <button type="button" class="ai-btn" id="inGame">Играть на уроке</button>
   <div class="qz-actions"><button type="button" class="ai-btn" id="qzAdd">Добавить вопрос</button><span class="qz-count" id="qzCount"></span></div>
+  <p id="qzDisclosure" class="qz-hint qz-keynote" data-noi18n>Только для тренировки. Вопросы и ключ доступны по ссылке. Не вводите личные данные.</p>
   <button type="button" class="btn btn-slide qz-make" id="qzMake"><span>Создать ссылку</span><i aria-hidden="true">→</i></button>
   <div class="qz-result" id="qzResult" hidden>
    <b>Ссылка готова</b>
    <input id="qzLink" readonly>
-   <p class="qz-hint qz-keynote">Правильные ответы зашифрованы в самой ссылке, чтобы игра проверяла ответы сразу, без сервера. Это тренировка: для оценки используйте бланки или конструктор СОР и СОЧ, где лист ученика без ответов.</p>
+
    <div class="qz-actions"><button type="button" class="ai-btn" id="qzCopy">Скопировать</button><a class="ai-btn ai-link" id="qzWa" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="ai-btn ai-link" id="qzTg" target="_blank" rel="noopener noreferrer">Telegram</a><a class="ai-btn ai-link" id="qzOpen" target="_blank" rel="noopener">Проверить</a></div>
   </div>
   <p class="qz-err" id="qzErr" hidden></p>
@@ -249,7 +250,8 @@
 <script src="/assets/js/app.js?v=7" defer></script>
 
 <script src="/assets/js/animata.js?v=31" defer></script>
-<script src="/assets/js/constructor.js?v=37" defer></script>
+<script src="/assets/js/quiz-link.js?v=1" defer></script>
+<script src="/assets/js/constructor.js?v=38" defer></script>
 <script src="/assets/js/shell.js?v=29" defer></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
 </body>

@@ -30,6 +30,8 @@
   var KK = document.documentElement.lang === 'kk';
   function L(ru, kk) { return KK ? kk : ru; }
   // A question with no text and no options is an unused draft: it must not take a slot.
+  document.getElementById('qzDisclosure').textContent=L('Только для тренировки, не для защищённого экзамена. Любой получатель ссылки может прочитать название, вопросы, все варианты и ключ. Не вводите имена, оценки или другие личные данные.',
+    'Тек жаттығуға арналған, қорғалған емтихан емес. Сілтемені алған адам атауды, сұрақтарды, барлық жауап нұсқаларын және кілтті оқи алады. Аты-жөнді, бағаларды немесе басқа жеке деректерді енгізбеңіз.');
   function isBlank(d) {
     return !d.querySelector('.qz-qt').value.trim() && ![].some.call(d.querySelectorAll('.qz-ot'), function (x) { return x.value.trim(); });
   }
@@ -92,11 +94,6 @@
     return qs;
   }
 
-  function enc(obj) {
-    var json = JSON.stringify(obj);
-    return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  }
-
   function checkCode() {
     var code = codeEl.value.trim();
     if (!code) { proOk = false; updCount(); return Promise.resolve(); }
@@ -142,7 +139,10 @@
     var title = document.getElementById('qzTitle').value.trim() || 'Викторина';
     if (!qs.length) { showErr(L('Добавьте хотя бы один вопрос с текстом и двумя вариантами ответа.', 'Мәтіні және екі жауап нұсқасы бар кемінде бір сұрақ қосыңыз.')); return; }
     showErr('');
-    var link = location.origin + '/play#d=' + enc({ t: title, q: qs, p: proOk ? 1 : 0 });
+    const packed=ULQuizLink.encode({t:title,q:qs,p:proOk?1:0});
+    if(!packed){invalidate();showErr(L('Ссылка слишком длинная или вопрос не помещается. Сократите текст или разделите викторину. Черновик остался здесь.',
+      'Сілтеме тым ұзын немесе сұрақ сыймайды. Мәтінді қысқартыңыз не викторинаны бөліңіз. Нобай осында қалды.'));return;}
+    var link=location.origin+'/play#d='+packed;
     document.getElementById('qzResult').hidden = false;
     document.getElementById('qzLink').value = link;
     var msg = encodeURIComponent('Викторина «' + title + '»: ' + link);
