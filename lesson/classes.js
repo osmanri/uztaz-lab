@@ -192,6 +192,9 @@ export function setupClasses() {
   }));
   const reload = () => run(render);
   window.addEventListener('pageshow', reload);
+  // A temporary login need not change localStorage's account key. The local
+  // exit event can fire before logout finishes clearing the temporary account.
+  window.addEventListener('teacher-exit',()=>queueMicrotask(reload));
   window.addEventListener('storage', e => {
     if (!e.key || e.key === owner?.name || e.key === 'teacher-session') reload();
   });

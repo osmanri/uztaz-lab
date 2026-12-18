@@ -1,6 +1,6 @@
-import { setupClasses, initialContext, saveContext } from './classes.js?v=1';
+import { setupClasses, initialContext, saveContext } from './classes.js?v=2';
 import { $, value, lang, t, read, formatDate } from './common.js';
-import { planner } from './planner.js?v=15';
+import { planner } from './planner.js?v=16';
 import { norm } from './model.js';
 import { games } from './games.js';
 import { board } from './board.js?v=9';
