@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://uztaz-lab.vercel.app/app/math-task-generator.html">
 
   <link rel="icon" type="image/svg+xml" href="images/fav-math-task-generator.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&display=swap" rel="stylesheet">
@@ -845,7 +845,7 @@
         </a>
         <div class="app-branding">
           <div class="app-title-wrap">
-            <i class="fa fa-file-pen app-logo-icon"></i>
+            <i class="fa fa-file-signature app-logo-icon"></i>
             <h1 class="app-title">Math Task Generator</h1>
           </div>
           <span class="app-subtitle" data-i18n="app_subtitle">Универсальный генератор заданий для 1–9 классов с печатью и проверкой</span>
@@ -855,7 +855,7 @@
       <!-- ПЕРЕКЛЮЧАТЕЛЬ 4 ВЕСЕЙ РАБОТЫ -->
       <div class="mode-switch-bar">
         <button class="mode-btn active" data-tab="practice" id="tabBtnPractice">
-          <i class="fa fa-pencil"></i>
+          <i class="fa fa-pencil-alt"></i>
           <span data-i18n="tab_practice">Интерактивный тренажёр</span>
         </button>
         <button class="mode-btn" data-tab="test" id="tabBtnTest">
@@ -894,7 +894,7 @@
     <aside class="sidebar-pane no-print">
       <div class="card">
         <div class="card-title">
-          <i class="fa fa-sliders"></i>
+          <i class="fa fa-sliders-h"></i>
           <span data-i18n="config_title">Параметры генератора</span>
         </div>
 
@@ -981,7 +981,7 @@
 
         <!-- КНОПКА ГЕНЕРАЦИИ -->
         <button class="btn-generate-main" id="btnGenerate">
-          <i class="fa fa-wand-magic-sparkles"></i>
+          <i class="fa fa-magic"></i>
           <span data-i18n="btn_generate">Сгенерировать задания</span>
         </button>
         <p id="generatorError" role="alert"></p>
@@ -1812,7 +1812,7 @@
           if (isMatch) {
             correctCount++;
             status.className = 'task-answer-status correct';
-            status.innerHTML = '<i class="fa fa-circle-check"></i> ' + I18N[currentLang].correct_badge;
+            status.innerHTML = '<i class="fa fa-check-circle"></i> ' + I18N[currentLang].correct_badge;
           } else {
             status.className = 'task-answer-status wrong';
             status.textContent = inp.value.trim() ? I18N[currentLang].wrong_badge : phrase('Нет ответа', 'Жауап жоқ', 'No answer');

@@ -61,15 +61,30 @@ window.ULPrivate.ready.then(() => {
     d.className = 'qz-q';
     var o = (q && q.o) || ['', '', '', ''];
     var c = q && typeof q.c === 'number' ? q.c : 0;
-    var h = '<div class="qz-qh"><b>Вопрос ' + n + '</b><button type="button" class="qz-del" aria-label="Удалить вопрос">Удалить</button></div>' +
+    var h = '<div class="qz-qh"><b tabindex="-1">Вопрос ' + n + '</b><button type="button" class="qz-del" aria-label="Удалить вопрос">Удалить</button></div>' +
       '<input class="qz-qt" maxlength="200" placeholder="Текст вопроса" value="">';
     for (var i = 0; i < 4; i++) {
-      h += '<label class="qz-opt"><input type="radio" name="c' + group + '" value="' + i + '"' + (i === c ? ' checked' : '') + '><input class="qz-ot" maxlength="120" placeholder="' + (i === 0 ? 'Верный ответ' : 'Вариант ' + (i + 1)) + '"></label>';
+      var num = i + 1, choice = L('Вариант ' + num, num + '-нұсқа');
+      var mark = L('Отметить вариант ' + num + ' как правильный', num + '-нұсқаны дұрыс жауап ретінде белгілеу');
+      h += '<div class="qz-opt"><label class="qz-mark"><input type="radio" aria-label="' + mark + '" name="c' + group + '" value="' + i + '"' + (i === c ? ' checked' : '') + '></label><input class="qz-ot" maxlength="120" aria-label="' + choice + '"></div>';
     }
     d.innerHTML = h;
     d.querySelector('.qz-qt').value = (q && q.q) || '';
     d.querySelectorAll('.qz-ot').forEach(function (el, i) { el.value = o[i] || ''; });
-    d.querySelector('.qz-del').addEventListener('click', function () { invalidate(); d.remove(); renumber(); });
+    function syncChoices() {
+      d.querySelectorAll('.qz-opt').forEach(function (row, i) {
+        var field = row.querySelector('.qz-ot'), num = i + 1;
+        field.placeholder = row.querySelector('input[type=radio]').checked
+          ? L('Верный ответ', 'Дұрыс жауап') : L('Вариант ' + num, num + '-нұсқа');
+      });
+    }
+    syncChoices();
+    d.addEventListener('change', function (event) { if (event.target.type === 'radio') syncChoices(); });
+    d.querySelector('.qz-del').addEventListener('click', function () {
+      var nearby = d.nextElementSibling || d.previousElementSibling;
+      invalidate(); d.remove(); renumber();
+      (nearby ? nearby.querySelector('.qz-qh b') : document.getElementById('qzAdd')).focus();
+    });
     list.appendChild(d);
     updCount();
     return d;
@@ -112,6 +127,7 @@ window.ULPrivate.ready.then(() => {
     const added = addQ();
     // Leave restored, imported and rejected questions still; acknowledge only this insertion.
     if (added && event.isTrusted) {
+      if (event.detail === 0) added.querySelector('.qz-qt').focus();
       pendingQuestion?.();
       pendingQuestion = window.ULStudioMotion?.onceVisible(added.querySelector('.qz-qh'), 'studio-inserted');
     }

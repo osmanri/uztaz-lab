@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://uztaz-lab.vercel.app/app/mental-math.html">
 
   <link rel="icon" type="image/svg+xml" href="images/fav-mental-math.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&display=swap" rel="stylesheet">
@@ -768,7 +768,7 @@
           <span data-i18n="tab_sprint">Спринт на время</span>
         </button>
         <button class="mode-btn" data-tab="zen" id="tabBtnZen">
-          <i class="fa fa-circle-check"></i>
+          <i class="fa fa-check-circle"></i>
           <span data-i18n="tab_zen">Без таймера</span>
         </button>
       </div>
@@ -782,7 +782,7 @@
         </div>
 
         <button class="icon-action-btn" id="btnSoundToggle" title="Звук">
-          <i class="fa fa-volume-high" id="soundIcon"></i>
+          <i class="fa fa-volume-up" id="soundIcon"></i>
         </button>
 
         <button class="icon-action-btn" id="btnFullscreen" title="Полноэкранный режим">
@@ -799,7 +799,7 @@
     <aside class="sidebar-pane no-print">
       <div class="card">
         <div class="card-title">
-          <i class="fa fa-sliders"></i>
+          <i class="fa fa-sliders-h"></i>
           <span data-i18n="settings_title">Параметры счёта</span>
         </div>
 
@@ -870,7 +870,7 @@
 
         <!-- КНОПКА СТАРТА / ПЕРЕЗАПУСКА -->
         <button class="btn-action-main" id="btnRestart">
-          <i class="fa fa-rotate-right"></i>
+          <i class="fa fa-redo"></i>
           <span data-i18n="btn_restart">Начать заново</span>
         </button>
       </div>
@@ -931,7 +931,7 @@
           <button class="numpad-key" data-key="8">8</button>
           <button class="numpad-key" data-key="9">9</button>
           <button class="numpad-key key-clear" data-key="clear" aria-label="Очистить ответ" title="Очистить ответ">
-            <i class="fa fa-delete-left"></i>
+            <i class="fa fa-backspace"></i>
           </button>
           <button class="numpad-key" data-key="0">0</button>
           <button class="numpad-key key-enter" id="btnSubmitAnswer" aria-label="Проверить ответ" title="Проверить ответ">
@@ -967,7 +967,7 @@
             Отлично (5)
           </div>
           <button type="button" class="btn-action-main" id="btnRetryMistakes" data-i18n="retry_mistakes" hidden>Повторить ошибки</button><button class="btn-action-main" id="btnSummaryRestart">
-            <i class="fa fa-rotate-right"></i> <span data-i18n="btn_restart">Начать заново</span>
+            <i class="fa fa-redo"></i> <span data-i18n="btn_restart">Начать заново</span>
           </button>
         </div>
 
@@ -1620,7 +1620,7 @@
       document.getElementById('btnSoundToggle').addEventListener('click', () => {
         SoundFX.enabled = !SoundFX.enabled;
         const icon = document.getElementById('soundIcon');
-        icon.className = SoundFX.enabled ? 'fa fa-volume-high' : 'fa fa-volume-xmark';
+        icon.className = SoundFX.enabled ? 'fa fa-volume-up' : 'fa fa-volume-mute';
       });
 
       // Полный экран

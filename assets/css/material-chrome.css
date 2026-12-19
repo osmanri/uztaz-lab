@@ -155,14 +155,14 @@ body.ul-today .td-more a:hover,body.ul-today .td-tool:hover,body.ul-today .near-
   .studio-editor .studio-tabs-used:is(.lesson-tabs, #matNav, #sbTabs) > :is(a, button)::after {
     transition:transform 190ms cubic-bezier(.2,.75,.25,1), opacity 140ms ease-out;
   }
-  /* Only the fill moves, never the computed extent, labels or layout. */
+  /* A brief color emphasis only: bar length always matches its printed percentage. */
   .studio-editor .an-bars.studio-calculated .an-bar i {
-    transform-origin:left center;animation:studio-score-fill 260ms cubic-bezier(.16,.76,.24,1);
+    animation:studio-score-fill 260ms cubic-bezier(.16,.76,.24,1);
   }
   .studio-editor .qz-qh.studio-inserted {
     animation:studio-question-in 220ms cubic-bezier(.18,.7,.25,1);
   }
-  @keyframes studio-score-fill { from {transform:scaleX(.2)} to {transform:scaleX(1)} }
+  @keyframes studio-score-fill { from {filter:brightness(1.2)} to {filter:brightness(1)} }
   @keyframes studio-question-in {
     from {transform:translateX(5px);box-shadow:inset 4px 0 var(--folio-end)}
     to {transform:translateX(0);box-shadow:inset 0 0 transparent}
@@ -173,4 +173,30 @@ body.ul-today .td-more a:hover,body.ul-today .td-tool:hover,body.ul-today .near-
   .studio-editor :is(.lesson-tabs, #matNav, #sbTabs) > :is(a, button)::after {
     transition:none!important;
   }
+}
+
+
+/* Stack icon, caption, then state indicator when three sheet tabs share a narrow sheet. */
+@media screen and (max-width:480px) {
+  #mainContent.studio-editor #sbTabs [role=tab] {
+    flex-direction:column;gap:3px;padding:6px 3px 9px;overflow-wrap:anywhere;
+  }
+}
+@media screen {
+  .studio-editor .qz-opt .qz-mark {display:grid;place-items:center;flex:0 0 44px;min-height:44px;cursor:pointer}
+  .studio-editor .qz-opt .qz-ot {min-width:0}
+  .studio-editor .qz-qh b:focus-visible {outline:2px solid var(--folio-ink);outline-offset:3px}
+}
+@media screen and (max-width:360px) {
+  #mainContent.studio-editor .sb-bar-acts .ai-btn {flex:1 1 100%}
+}
+/* Keep complete words at 320 px, including the longer Kazakh teacher label. */
+@media screen and (max-width:360px) {
+  #mainContent.studio-editor #sbTabs {display:grid;grid-template-columns:1fr}
+  #mainContent.studio-editor #sbTabs .ui-tabs-mark {display:none}
+  #mainContent.studio-editor #sbTabs [role=tab] {
+    flex-direction:row;justify-content:flex-start;gap:8px;padding:6px 12px;text-align:start;overflow-wrap:normal;
+  }
+  #mainContent.studio-editor #sbTabs [aria-selected=true] {background:white;color:var(--folio-ink)}
+  #mainContent.studio-editor #sbTabs [role=tab]::after {inset:auto auto auto 2px;height:20px;width:3px}
 }

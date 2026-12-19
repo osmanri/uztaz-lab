@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://uztaz-lab.vercel.app/app/number-composition.html">
 
   <link rel="icon" type="image/svg+xml" href="images/fav-number-composition.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&display=swap" rel="stylesheet">
@@ -920,7 +920,7 @@
         </a>
         <div class="app-branding">
           <div class="app-title-wrap">
-            <i class="fa fa-house-chimney app-logo-icon"></i>
+            <i class="fa fa-home app-logo-icon"></i>
             <h1 class="app-title" data-i18n="app_title">Состав числа</h1>
           </div>
           <span class="app-subtitle" data-i18n="app_subtitle">Интерактивный тренажёр и числовые домики для 1–2 классов</span>
@@ -930,11 +930,11 @@
       <!-- ПЕРЕКЛЮЧАТЕЛЬ 4 РЕЖИМОВ -->
       <div class="mode-switch-bar">
         <button class="mode-btn active" data-tab="house" id="tabBtnHouse">
-          <i class="fa fa-house"></i>
+          <i class="fa fa-home"></i>
           <span data-i18n="tab_house">Числовые домики</span>
         </button>
         <button class="mode-btn" data-tab="practice" id="tabBtnPractice">
-          <i class="fa fa-pen-to-square"></i>
+          <i class="fa fa-edit"></i>
           <span data-i18n="tab_practice">Тренажёр заданий</span>
         </button>
         <button class="mode-btn" data-tab="sprint" id="tabBtnSprint">
@@ -942,7 +942,7 @@
           <span data-i18n="tab_sprint">Спринт на время</span>
         </button>
         <button class="mode-btn" data-tab="chips" id="tabBtnChips">
-          <i class="fa fa-circle-dot"></i>
+          <i class="fa fa-dot-circle"></i>
           <span data-i18n="tab_chips">Схемы и фишки</span>
         </button>
       </div>
@@ -956,7 +956,7 @@
         </div>
 
         <button class="icon-action-btn" id="btnSoundToggle" title="Звуковые эффекты">
-          <i class="fa fa-volume-high" id="soundIcon"></i>
+          <i class="fa fa-volume-up" id="soundIcon"></i>
         </button>
 
         <button class="icon-action-btn" id="btnFullscreen" title="Полноэкранный режим">
@@ -973,7 +973,7 @@
     <aside class="sidebar-pane no-print">
       <div class="card">
         <div class="card-title">
-          <i class="fa fa-sliders"></i>
+          <i class="fa fa-sliders-h"></i>
           <span data-i18n="settings_title">Параметры урока</span>
         </div>
 
@@ -1107,7 +1107,7 @@
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
           <button class="key-btn backspace" data-key="backspace" aria-label="Стереть последнюю цифру" title="Стереть последнюю цифру">
-            <i class="fa fa-delete-left"></i>
+            <i class="fa fa-backspace"></i>
           </button>
           <button class="key-btn enter-btn" id="keypadBtnCheck">
             <i class="fa fa-check"></i> <span data-i18n="btn_check">Проверить</span>
@@ -1489,7 +1489,7 @@
         const banner = document.getElementById('feedbackBanner');
         banner.className = 'feedback-banner ' + type;
         banner.style.display='block';
-        banner.innerHTML = (type === 'success' ? '<i class="fa fa-circle-check"></i> ' : '<i class="fa fa-triangle-exclamation"></i> ') + text;
+        banner.innerHTML = (type === 'success' ? '<i class="fa fa-check-circle"></i> ' : '<i class="fa fa-exclamation-triangle"></i> ') + text;
       }
 
       function hideFeedback() {
@@ -1668,7 +1668,7 @@
           SoundFX.enabled = !SoundFX.enabled;
           const icon = document.getElementById('soundIcon');
           if (icon) {
-            icon.className = SoundFX.enabled ? 'fa fa-volume-high' : 'fa fa-volume-xmark';
+            icon.className = SoundFX.enabled ? 'fa fa-volume-up' : 'fa fa-volume-mute';
           }
         });
       }

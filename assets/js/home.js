@@ -134,7 +134,7 @@ window.ULPrivate.ready.then(() => {
   else $('tdPinnedHint').hidden = true;
   var ids = pinned.map(function (t) { return t.id; });
   var recent = rec.filter(function (t) { return ids.indexOf(t.id) < 0; }).slice(0, 4);
-  if (recent.length) recent.forEach(function (t) { $('tdRecent').appendChild(card(t)); });
+  if (recent.length) recent.forEach(function (t) { $('tdRecentTools').appendChild(card(t)); });
   else $('tdRecentBox').hidden = true;
 })();
 

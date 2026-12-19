@@ -40,6 +40,15 @@
       e.preventDefault(); e.stopPropagation();
       favs=read('ul_fav');
       var it = info(c), id = it.id;
+      // Before removing the focused card from a filtered view, remember its
+      // neighbours in displayed order (the grid is sorted with CSS order).
+      var neighbour = null;
+      if (onlyFav && isFav(id) && document.activeElement === b) {
+        var shown = cards.filter(function (item) { return item.getClientRects().length; })
+          .sort(function (a, z) { return a.offsetTop - z.offsetTop || a.offsetLeft - z.offsetLeft; });
+        var pos = shown.indexOf(c);
+        neighbour = shown[pos + 1] || shown[pos - 1] || filterBtn;
+      }
       favs = isFav(id) ? favs.filter(function (f) { return f.id !== id; }) : favs.concat([it]);
       write('ul_fav', favs);
       const changed=onlyFav;
@@ -55,6 +64,10 @@
         b.querySelector('.ui-lbl').appendChild(ring);
       }
       if(changed)document.dispatchEvent(new Event('catalog-favorites'));
+      if (neighbour && !b.getClientRects().length) {
+        var target = neighbour.getClientRects().length && neighbour.querySelector('.fav-btn');
+        (target || filterBtn).focus();
+      }
     });
     wrap.appendChild(b);
     // remember the tools that were opened last

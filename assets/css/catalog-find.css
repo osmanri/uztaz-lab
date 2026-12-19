@@ -234,3 +234,29 @@
     background:ButtonText;
   }
 }
+
+/* Keep the guide's category readable on its dark header. */
+@media screen {
+  #appGuideModal .app-guide-header{background:linear-gradient(112deg,#19398e,#294bb0);gap:8px}
+  #appGuideModal .app-guide-badge{color:#103d42;background:#abefda;border-color:#abefda}
+  #appGuideModal .app-guide-close{width:44px;height:44px;transform:none}
+  #appGuideModal .app-guide-header>div,#appGuideModal .app-guide-header>div>div:not(.app-guide-icon-badge){min-width:0}
+  #appGuideModal .app-guide-title{overflow-wrap:anywhere}
+}
+@media screen and (max-width:480px) {
+  #appGuideModal .app-guide-header{padding:14px}
+  #appGuideModal .app-guide-header>div{gap:8px!important}
+  #appGuideModal .app-guide-body{padding:14px}
+  #appGuideModal .guide-section{padding:14px}
+  #appGuideModal .app-guide-footer{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px;padding:12px;align-items:stretch}
+  #appGuideModal .app-guide-footer .btn{padding-inline:9px;min-height:44px;overflow-wrap:normal;word-break:normal}
+  #appGuideModal .app-guide-footer [data-modal-close]{white-space:nowrap}
+}
+@media screen and (max-width:359px) {
+  #apps-catalog .find-heading{gap:8px;flex-wrap:wrap}
+  #apps-catalog .find-heading h1{flex:1 1 min-content;font-size:clamp(21px,6.7vw,24px)}
+  #apps-catalog .find-heading a{min-height:44px}
+  #apps-catalog .find-links{display:grid;grid-template-columns:minmax(min-content,.82fr) repeat(2,minmax(min-content,1fr))}
+  #apps-catalog .find-links a{min-width:0;overflow-wrap:normal}
+  #apps-catalog #catalogSearchInput:placeholder-shown{padding-inline-end:12px!important;text-overflow:ellipsis}
+}

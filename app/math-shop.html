@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://uztaz-lab.vercel.app/app/math-shop.html">
 
   <link rel="icon" type="image/svg+xml" href="images/fav-math-shop.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&display=swap" rel="stylesheet">
@@ -815,7 +815,7 @@
       <!-- ПЕРЕКЛЮЧАТЕЛЬ 4 РЕЖИМОВ -->
       <div class="mode-switch-bar">
         <button class="mode-btn active" data-tab="shop" id="tabBtnShop">
-          <i class="fa fa-cart-shopping"></i>
+          <i class="fa fa-shopping-cart"></i>
           <span data-i18n="tab_shop">Витрина и покупка</span>
         </button>
         <button class="mode-btn" data-tab="cashier" id="tabBtnCashier">
@@ -823,11 +823,11 @@
           <span data-i18n="tab_cashier">Кассир: сдача</span>
         </button>
         <button class="mode-btn" data-tab="tasks" id="tabBtnTasks">
-          <i class="fa fa-list-check"></i>
+          <i class="fa fa-tasks"></i>
           <span data-i18n="tab_tasks">Учебные задания</span>
         </button>
         <button class="mode-btn" data-tab="compare" id="tabBtnCompare">
-          <i class="fa fa-scale-balanced"></i>
+          <i class="fa fa-balance-scale"></i>
           <span data-i18n="tab_compare">Сравнение цен</span>
         </button>
       </div>
@@ -841,7 +841,7 @@
         </div>
 
         <button class="icon-action-btn" id="btnSoundToggle" title="Звук">
-          <i class="fa fa-volume-high" id="soundIcon"></i>
+          <i class="fa fa-volume-up" id="soundIcon"></i>
         </button>
 
         <button class="icon-action-btn" id="btnFullscreen" title="Полноэкранный режим">
@@ -858,7 +858,7 @@
     <aside class="sidebar-pane no-print">
       <div class="card">
         <div class="card-title">
-          <i class="fa fa-sliders"></i>
+          <i class="fa fa-sliders-h"></i>
           <span data-i18n="settings_title">Параметры магазина</span>
         </div>
 
@@ -889,7 +889,7 @@
         </button>
 
         <button class="btn-action-main" id="btnNextQuest" style="display: none;">
-          <i class="fa fa-forward-step"></i>
+          <i class="fa fa-step-forward"></i>
           <span data-i18n="btn_next_task">Следующее задание</span>
         </button>
       </div>
@@ -897,7 +897,7 @@
       <!-- КОРЗИНА (В САЙДБАРЕ ДЛЯ РЕЖИМА ВИТРИНЫ) -->
       <div class="card" id="sidebarCartCard">
         <div class="card-title" style="justify-content: space-between;">
-          <span><i class="fa fa-cart-shopping"></i> <span data-i18n="cart_title">Корзина</span></span>
+          <span><i class="fa fa-shopping-cart"></i> <span data-i18n="cart_title">Корзина</span></span>
           <span class="product-price-badge" id="cartTotalSummary">0 ₸</span>
         </div>
         <div id="cartItemsList" style="font-size:0.9rem; color:var(--text-muted); min-height: 50px;">
@@ -994,7 +994,7 @@
 
           <div style="display: flex; justify-content: flex-end;">
             <button class="btn-action-main" id="btnSubmitChange" style="width: auto; padding: 0.8rem 2rem;">
-              <i class="fa fa-hand-holding-dollar"></i> <span data-i18n="btn_give_change">Выдать сдачу</span>
+              <i class="fa fa-hand-holding-usd"></i> <span data-i18n="btn_give_change">Выдать сдачу</span>
             </button>
           </div>
         </div>
@@ -1576,7 +1576,7 @@
       function showFeedback(type, text) {
         const b = document.getElementById('feedbackBanner');
         b.className = 'feedback-banner ' + type;
-        b.innerHTML = (type === 'success' ? '<i class="fa fa-circle-check"></i> ' : '<i class="fa fa-triangle-exclamation"></i> ') + text;
+        b.innerHTML = (type === 'success' ? '<i class="fa fa-check-circle"></i> ' : '<i class="fa fa-exclamation-triangle"></i> ') + text;
       }
 
       function hideFeedback() {
@@ -1694,7 +1694,7 @@
       document.getElementById('btnSoundToggle').addEventListener('click', () => {
         SoundFX.enabled = !SoundFX.enabled;
         const icon = document.getElementById('soundIcon');
-        icon.className = SoundFX.enabled ? 'fa fa-volume-high' : 'fa fa-volume-xmark';
+        icon.className = SoundFX.enabled ? 'fa fa-volume-up' : 'fa fa-volume-mute';
       });
 
       // Полный экран

@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://uztaz-lab.vercel.app/app/time-trainer.html">
 
   <link rel="icon" type="image/svg+xml" href="images/fav-time-trainer.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&display=swap" rel="stylesheet">
@@ -736,7 +736,7 @@
         </div>
 
         <button class="icon-action-btn" id="btnSoundToggle" title="Звук">
-          <i class="fa fa-volume-high" id="soundIcon"></i>
+          <i class="fa fa-volume-up" id="soundIcon"></i>
         </button>
 
         <button class="icon-action-btn" id="btnFullscreen" title="Полноэкранный режим">
@@ -753,7 +753,7 @@
     <aside class="sidebar-pane no-print">
       <div class="card">
         <div class="card-title">
-          <i class="fa fa-sliders"></i>
+          <i class="fa fa-sliders-h"></i>
           <span data-i18n="settings_title">Параметры урока</span>
         </div>
 
@@ -780,12 +780,12 @@
 
         <!-- КНОПКА СБРОСА ЧАСОВ НА 12:00 -->
         <button class="btn-action-main" id="btnNextTask" style="margin-bottom: 0.6rem;">
-          <i class="fa fa-forward-step"></i>
+          <i class="fa fa-step-forward"></i>
           <span data-i18n="btn_next_task">Новое задание</span>
         </button>
 
         <button class="adjust-btn" id="btnResetClock" style="width: 100%;">
-          <i class="fa fa-clock-rotate-left"></i>
+          <i class="fa fa-history"></i>
           <span data-i18n="btn_reset_clock">Сбросить на 12:00</span>
         </button>
       </div>
@@ -814,7 +814,7 @@
         </div>
         <div>
           <button class="adjust-btn" id="btnSpeakTime">
-            <i class="fa fa-volume-high" style="color:var(--brand-purple);"></i>
+            <i class="fa fa-volume-up" style="color:var(--brand-purple);"></i>
             <span data-i18n="btn_listen">Озвучить</span>
           </button>
         </div>
@@ -1518,7 +1518,7 @@
         const b = document.getElementById('feedbackBanner');
         b.className = 'feedback-banner ' + type;
         b.style.display='block';
-        b.innerHTML = (type === 'success' ? '<i class="fa fa-circle-check"></i> ' : '<i class="fa fa-triangle-exclamation"></i> ') + text;
+        b.innerHTML = (type === 'success' ? '<i class="fa fa-check-circle"></i> ' : '<i class="fa fa-exclamation-triangle"></i> ') + text;
       }
 
       function hideFeedback() {
@@ -1611,7 +1611,7 @@
       document.getElementById('btnSoundToggle').addEventListener('click', () => {
         SoundFX.enabled = !SoundFX.enabled;
         const icon = document.getElementById('soundIcon');
-        icon.className = SoundFX.enabled ? 'fa fa-volume-high' : 'fa fa-volume-xmark';
+        icon.className = SoundFX.enabled ? 'fa fa-volume-up' : 'fa fa-volume-mute';
       });
 
       // Полный экран

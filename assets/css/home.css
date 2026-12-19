@@ -140,8 +140,8 @@ html:lang(kk) .near-home [lang=ru],html:not(:lang(kk)) .near-home [lang=kk]{disp
 @media print { .day-art {display:none!important} }
 
 /* Keep the three lesson tasks first. */
-body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContinue) [lang=kk],html:lang(kk) body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContinue) [lang=ru]{display:none!important}
-html:lang(kk) body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContinue) [lang=kk]{display:block!important}
+body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContinue,#tdPinnedHint) [lang=kk],html:lang(kk) body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContinue,#tdPinnedHint) [lang=ru]{display:none!important}
+html:lang(kk) body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContinue,#tdPinnedHint) [lang=kk]{display:block!important}
 .today .td-actions{margin-top:20px}
 .today button.td-check{border:none;text-align:left;cursor:pointer;font:inherit;white-space:normal;min-width:0}
 .td-files{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -357,7 +357,7 @@ body.ul-today #tdPinnedHint{margin-top:8px;color:#475569}
   }
   /* Text and artwork never share a cell, even when Kazakh labels wrap. */
   @media(min-width:961px){
-    html body.ul-today .td-actions .td-act[data-an-glowing-card] {display:grid;grid-template-columns:minmax(0,1fr) 92px 12px;grid-template-rows:minmax(66px,1fr) auto auto;justify-content:stretch;align-items:end}
+    html body.ul-today .td-actions .td-act[data-an-glowing-card] {display:grid;grid-template-columns:minmax(0,1fr) 92px 12px;grid-template-rows:minmax(66px,max-content) auto 1fr;justify-content:stretch;align-items:end}
     html body.ul-today .td-actions .studio-phase {grid-column:1;grid-row:1;align-self:start;width:100%;margin:0;padding:0;align-content:start;align-items:start}
     html body.ul-today .td-actions .td-act .lesson-art {grid-column:2;grid-row:1;align-self:start;position:static;width:92px;height:72px;inset:auto;margin:-10px 0 0}
     html body.ul-today .td-actions .td-act[data-an-glowing-card]>b {grid-column:1/-1;grid-row:2}
