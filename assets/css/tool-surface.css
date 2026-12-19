@@ -338,3 +338,19 @@
   html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-desc {color:#eef2ff}
   html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-badge {color:#fff;background:#272445;border-color:var(--deck-band)}
 }
+
+/* Local single-state adaptation of the Animata Status Button (MIT):
+   https://animata.design/docs/button/status-button . Only a newly completed
+   step cues the eye. Restoring, reordering and undoing steps stay still. */
+body[data-ul-v3-tool="visual-schedule"] .schedule-completion-mark {
+  display:inline-block;font:bold 1.25rem/1 system-ui,sans-serif;pointer-events:none;
+}
+@keyframes studio-step-check {
+  0%{transform:scale(.72) rotate(-12deg)}
+  58%{transform:scale(1.14) rotate(2deg)}
+  100%{transform:scale(1) rotate(0)}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  html:not(:has(:fullscreen)):not(:fullscreen) body[data-ul-v3-tool="visual-schedule"]:not(.zen-reading-mode)
+  .card-check-btn[aria-pressed=true] .step-just-completed {animation:studio-step-check 260ms ease-out 1}
+}

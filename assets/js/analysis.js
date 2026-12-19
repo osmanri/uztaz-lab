@@ -32,7 +32,10 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
     $('anChanged').hidden=true;$('anReadyTitle').focus({preventScroll:true});
     $('anRes').scrollIntoView({block:'start',behavior:'instant'});
   }
+  let pendingChart;
+  function stopChart() { pendingChart?.(); pendingChart = null; }
   function renderReport(s) {
+    stopChart();
     const grade=$('anGrade').value.trim();
     $('anPrintHeading').textContent=heading();
     $('anReadyTitle').textContent=tr('Готовый отчёт','Дайын есеп')+(grade?' · '+grade:'');
@@ -51,6 +54,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
 
 
   const read = grid('an', function () {
+    stopChart();
     if(stats){$('anChanged').hidden=false;$('anAnalysisDetails').open=false;}
     stats = null;
     texts = {};
@@ -131,7 +135,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
   function err(t) { $('anErr').textContent = t || ''; $('anErr').hidden = !t; }
 
   // Status Button: "Проверить работы" -> "Проверяем…" -> the real count, or the reason in #anErr
-  $('anGo').addEventListener('click', function () {
+  $('anGo').addEventListener('click', function (event) {
     err('');
     var s;
     return ULStatus(this, {
@@ -149,7 +153,9 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
       $('anGoalChoice').replaceChildren(...choices.map(item => new Option(taskLine(item), String(item.number))));
       $('anRes').hidden = false;
       renderReport(s);
+      // An actual check, not restoring a draft, auto-demo or changing the report language.
       revealReady();
+      if (event.isTrusted) pendingChart = window.ULStudioMotion?.onceVisible($('anNums').querySelector('.an-bars'), 'studio-calculated');
       return true;
     });
   });

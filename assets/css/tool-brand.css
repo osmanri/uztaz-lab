@@ -161,3 +161,22 @@ body.zen-reading-mode .ul-tool-brand-strip { display: none !important; }
     html:not(:fullscreen) body:is([data-ul-v3-tool="word-cloud"],[data-ul-v3-tool="crossword-generator"]) .app-header .btn {min-height:44px}
   }
 }
+
+/* Animata's Slide Arrow Button, adapted for native bilingual navigation:
+   https://animata.design/docs/button/slide-arrow-button (MIT).
+   The badge and label never move or disappear, including on touchscreens. */
+@media screen {
+  .ul-tool-brand-strip .ul-catalog-return {column-gap:.32em}
+  .ul-tool-brand-strip .ul-return-arrow {display:inline-block;flex:none;line-height:1}
+}
+@keyframes studio-return-point {0%,100%{transform:translateX(0)}45%{transform:translateX(-4px)}}
+@media screen and (prefers-reduced-motion:no-preference) {
+  html:not(:has(:fullscreen)):not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode)
+  .ul-catalog-return:is(:focus-visible,:active) .ul-return-arrow {
+    animation:studio-return-point 280ms ease-out 1;
+  }
+}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html:not(:has(:fullscreen)):not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode)
+  .ul-catalog-return:hover .ul-return-arrow {animation:studio-return-point 280ms ease-out 1}
+}

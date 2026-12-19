@@ -1373,7 +1373,7 @@
         const b=node('button',cls);b.type='button';b.dataset.action=kind;b.title=label;b.setAttribute('aria-label',label);
         b.appendChild(glyph(icon));if(caption)b.appendChild(document.createTextNode(' '+caption));return b;
       }
-      function renderBoard(focusId,focusAction) {
+      function renderBoard(focusId,focusAction,justCompletedId) {
         const container=document.getElementById('scheduleItemsContainer');
         const s=currentSchedule;
         container.replaceChildren();if(!s)return;
@@ -1409,10 +1409,18 @@
             if(from!==null&&from!==idx){VisualScheduleEngine.reorderItem(s,from,idx);saveSchedules();renderBoard();}
           });
           const check=boardButton('done','card-check-btn',tr('Отметка выполнения: ','Орындалу белгісі: ')+title,'fa-check');
-          check.setAttribute('aria-pressed',String(!!item.isDone));
+          // A local mark stays legible even when the icon font is unavailable.
+          const mark=node('span','schedule-completion-mark','✓');mark.setAttribute('aria-hidden','true');
+          check.replaceChildren(mark); check.setAttribute('aria-pressed',String(!!item.isDone));
+          if (item.id===justCompletedId && item.isDone && !document.fullscreenElement &&
+              matchMedia('screen and (prefers-reduced-motion:no-preference)').matches) {
+            mark.classList.add('step-just-completed');
+            mark.addEventListener('animationend',()=>mark.classList.remove('step-just-completed'),{once:true});
+          }
           check.addEventListener('click',()=>{
-            if(VisualScheduleEngine.toggleItemDone(s,item.id))SoundFX.playChime();
-            nowThen(s);saveSchedules();renderBoard(item.id,'done');
+            const done=VisualScheduleEngine.toggleItemDone(s,item.id);
+            if(done)SoundFX.playChime();
+            nowThen(s);saveSchedules();renderBoard(item.id,'done',done?item.id:null);
           });
           const icon=node('div','card-icon-box');icon.style.backgroundColor=item.color||'#6300CA';
           icon.appendChild(glyph(/^fa-[a-z0-9-]+$/i.test(item.icon||'')?item.icon:'fa-star'));

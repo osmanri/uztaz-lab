@@ -2,6 +2,47 @@
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function el(tag,cls,html){var e=document.createElement(tag);e.className=cls;if(html)e.innerHTML=html;return e}
 
+  // Studio tabs already expose their real state through ARIA. Enable the
+  // decorative transition only after a teacher actually operates that nav.
+  var studioNav=document.querySelector('.studio-editor :is(.lesson-tabs,#matNav,#sbTabs)');
+  if(studioNav){
+    function armStudioTabs(e){
+      if(!e.isTrusted || !e.target.closest('a,button')) return;
+      studioNav.classList.add('studio-tabs-used');
+      studioNav.removeEventListener('click',armStudioTabs,true);
+      studioNav.removeEventListener('keydown',armStudioTabs,true);
+    }
+    studioNav.addEventListener('click',armStudioTabs,true);
+    studioNav.addEventListener('keydown',armStudioTabs,true);
+  }
+
+  if(document.querySelector('.studio-editor')){
+    window.ULStudioMotion={
+      onceVisible:function(target, cls){
+        var allowed=window.matchMedia('screen and (prefers-reduced-motion:no-preference)');
+        if(!target || !allowed.matches || !window.IntersectionObserver) return;
+        // The report chart and a newly added row can start below the fold.
+        // Leave the content visible throughout; only spend the effect when seen.
+        var observer=new IntersectionObserver(function(entries){
+          if(!target.isConnected || !allowed.matches) {stop();return;}
+          if(!entries.some(function(e){return e.isIntersecting && e.intersectionRatio>=.45;})) return;
+          observer.disconnect();
+          target.classList.add(cls);
+          target.addEventListener('animationend',stop,{once:true});
+          target.addEventListener('animationcancel',stop,{once:true});
+        },{threshold:.45});
+        function stop(){
+          observer.disconnect();
+          target.classList.remove(cls);
+          target.removeEventListener('animationend',stop);
+          target.removeEventListener('animationcancel',stop);
+        }
+        observer.observe(target);
+        return stop;
+      }
+    };
+  }
+
   /* scroll progress */
   var bar=el('div','az-progress');document.body.appendChild(bar);
   function prog(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')'}

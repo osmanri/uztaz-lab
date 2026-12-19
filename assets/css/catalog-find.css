@@ -192,3 +192,45 @@
     #apps-catalog #catalogGrid .catalog-card .catalog-card-badge i{display:none}
   }
 }
+
+/* Interaction references, Animata: Fluid Tabs and Icon Ripple.
+   https://animata.design/docs/navigation/fluid-tabs
+   https://animata.design/docs/button/icon-ripple
+   Original CSS adaptations: only the indicator moves, never the control. */
+@media screen {
+  #apps-catalog .catalog-quick-chips .catalog-chip[data-group] { position:relative; }
+  #apps-catalog .catalog-quick-chips .catalog-chip[data-group]::after {
+    content:""; position:absolute; pointer-events:none;
+    inset-inline:16%; inset-block-end:4px; height:3px; border-radius:3px;
+    background:#a5f3d8; opacity:0; transform:translateX(-8%) scaleX(.32);
+  }
+  #apps-catalog .catalog-quick-chips .catalog-chip[aria-pressed=true]::after {
+    opacity:1; transform:none;
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  #apps-catalog .catalog-quick-chips .catalog-chip[data-group]::after {
+    transition:transform 210ms cubic-bezier(.2,.75,.25,1), opacity 150ms ease-out;
+  }
+  #apps-catalog #catalogGrid .fav-btn .ui-lbl { position:relative; }
+  #apps-catalog #catalogGrid .fav-btn .catalog-save-ring {
+    position:absolute; pointer-events:none; inset-inline-start:-25px; top:50%;
+    width:28px; height:28px; box-sizing:border-box; border:2px solid #75f5ce;
+    border-radius:50%; box-shadow:0 0 0 1px #153d49; opacity:0;
+    animation:catalog-save-ring 360ms cubic-bezier(.2,.72,.25,1) 1;
+  }
+  @keyframes catalog-save-ring {
+    from { transform:translateY(-50%) scale(.44); opacity:.95; }
+    52% { opacity:.86; }
+    to { transform:translateY(-50%) scale(1.08); opacity:0; }
+  }
+}
+@media screen and (prefers-reduced-motion:reduce) {
+  #apps-catalog .catalog-quick-chips .catalog-chip[data-group],
+  #apps-catalog .catalog-quick-chips .catalog-chip[data-group]::after { transition:none!important; }
+}
+@media (forced-colors:active) {
+  #apps-catalog .catalog-quick-chips .catalog-chip[aria-pressed=true]::after {
+    background:ButtonText;
+  }
+}

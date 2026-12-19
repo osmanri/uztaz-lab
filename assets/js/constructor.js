@@ -72,6 +72,7 @@ window.ULPrivate.ready.then(() => {
     d.querySelector('.qz-del').addEventListener('click', function () { invalidate(); d.remove(); renumber(); });
     list.appendChild(d);
     updCount();
+    return d;
   }
   function renumber() {
     list.querySelectorAll('.qz-q').forEach(function (d, i) { d.querySelector('.qz-qh b').textContent = 'Вопрос ' + (i + 1); });
@@ -106,7 +107,15 @@ window.ULPrivate.ready.then(() => {
   }
   codeEl.addEventListener('change', checkCode);
 
-  document.getElementById('qzAdd').addEventListener('click', function () { addQ(); });
+  let pendingQuestion;
+  document.getElementById('qzAdd').addEventListener('click', function (event) {
+    const added = addQ();
+    // Leave restored, imported and rejected questions still; acknowledge only this insertion.
+    if (added && event.isTrusted) {
+      pendingQuestion?.();
+      pendingQuestion = window.ULStudioMotion?.onceVisible(added.querySelector('.qz-qh'), 'studio-inserted');
+    }
+  });
 
   document.getElementById('qzMake').addEventListener('click', function () {
     dropBlanks();

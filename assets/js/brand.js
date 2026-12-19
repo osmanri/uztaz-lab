@@ -162,7 +162,10 @@ window.ulExcelCsv = function (text) {
     var back=document.createElement('a');
     back.className='ul-catalog-return'; back.setAttribute('data-noi18n','');
     back.href='/for-teachers/app/?lang='+(kk?'kk':'ru');
-    back.textContent=kk?'← Каталогқа':'← В каталог';
+    // The decoration moves, never the hit target or either language's label.
+    var arrow=document.createElement('span');
+    arrow.className='ul-return-arrow'; arrow.setAttribute('aria-hidden','true'); arrow.textContent='←';
+    back.append(arrow, document.createTextNode(kk?' Каталогқа':' В каталог'));
     inner.appendChild(back); strip.appendChild(inner);
     // If a teacher activates the new link during loading, wait for its short-lived history handshake.
     var wiring=import('/assets/js/catalog-return.js?v=1').catch(()=>{});

@@ -133,3 +133,44 @@ body.ul-today .td-more a:hover,body.ul-today .td-tool:hover,body.ul-today .near-
     #mainContent.studio-editor .editor-mark {display:none}
   }
 }
+
+/* Original native adaptations of Animata's Fluid Tabs, Bar Chart and
+   Transaction List (animata.design). Motion belongs to an actual change;
+   no timer, loading overlay, network resource or idle animation. */
+@media screen {
+  .studio-editor :is(.lesson-tabs, #matNav, #sbTabs) > :is(a, button) {
+    position:relative;
+  }
+  .studio-editor :is(.lesson-tabs, #matNav, #sbTabs) > :is(a, button)::after {
+    content:"";position:absolute;pointer-events:none;
+    inset-inline:26%;inset-block-end:3px;height:3px;border-radius:99px;
+    background:currentColor;opacity:0;transform:scaleX(.12);
+  }
+  .studio-editor :is(.lesson-tabs, #matNav, #sbTabs) > :is([aria-current=page],[aria-selected=true])::after {
+    opacity:1;transform:scaleX(1);
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  /* A compact pill expands in place: avoids sliding across wrapped rows. */
+  .studio-editor .studio-tabs-used:is(.lesson-tabs, #matNav, #sbTabs) > :is(a, button)::after {
+    transition:transform 190ms cubic-bezier(.2,.75,.25,1), opacity 140ms ease-out;
+  }
+  /* Only the fill moves, never the computed extent, labels or layout. */
+  .studio-editor .an-bars.studio-calculated .an-bar i {
+    transform-origin:left center;animation:studio-score-fill 260ms cubic-bezier(.16,.76,.24,1);
+  }
+  .studio-editor .qz-qh.studio-inserted {
+    animation:studio-question-in 220ms cubic-bezier(.18,.7,.25,1);
+  }
+  @keyframes studio-score-fill { from {transform:scaleX(.2)} to {transform:scaleX(1)} }
+  @keyframes studio-question-in {
+    from {transform:translateX(5px);box-shadow:inset 4px 0 var(--folio-end)}
+    to {transform:translateX(0);box-shadow:inset 0 0 transparent}
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .studio-editor :is(.lesson-tabs, #matNav, #sbTabs) > :is(a, button)::after {
+    transition:none!important;
+  }
+}

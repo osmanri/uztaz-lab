@@ -45,6 +45,15 @@
       const changed=onlyFav;
       if (onlyFav && !favs.length) onlyFav = false;
       sync();
+      // An action-only confirmation. Restoring saved cards must remain still.
+      if (b.getAttribute('aria-pressed') === 'true' && window.matchMedia('screen and (prefers-reduced-motion:no-preference)').matches) {
+        var ring = document.createElement('span');
+        ring.className = 'catalog-save-ring'; ring.setAttribute('aria-hidden', 'true');
+        function clearRing() { ring.remove(); }
+        ring.addEventListener('animationend', clearRing, {once:true});
+        ring.addEventListener('animationcancel', clearRing, {once:true});
+        b.querySelector('.ui-lbl').appendChild(ring);
+      }
       if(changed)document.dispatchEvent(new Event('catalog-favorites'));
     });
     wrap.appendChild(b);

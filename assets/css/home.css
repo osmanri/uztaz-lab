@@ -213,18 +213,18 @@ html body.ul-today .td-actions .td-act[data-an-glowing-card]:focus-visible { box
   html body.ul-today .td-actions .td-act[data-an-glowing-card] { transition:box-shadow 170ms cubic-bezier(.22,1,.36,1) }
   html body.ul-today .td-actions .td-act > .lesson-art,
   html body.ul-today .td-actions .td-act .art-part,
-  html body.ul-today .td-actions .td-act::after { transition:transform 165ms cubic-bezier(.22,1,.36,1)!important }
+  html body.ul-today .td-actions .td-act::after { transition:transform 160ms cubic-bezier(.22,1,.36,1)!important }
   .td-actions :is(.td-prep,.td-run,.td-check) > .lesson-art { animation:ul-home-illustrate 175ms cubic-bezier(.22,1,.36,1) backwards }
   .td-actions .td-run > .lesson-art { animation-delay:22ms }
   .td-actions .td-check > .lesson-art { animation-delay:44ms }
   .day-art :is(.plane,.orbit) { transform-box:fill-box;transform-origin:center;animation:ul-home-doodle 175ms ease-out backwards }
   #tdChoose[open] { animation:ul-home-dialog 150ms ease-out }
   html body.ul-today .td-actions .td-act:focus-visible > .lesson-art { transform:translateY(-3px) rotate(-2deg)!important }
-  html body.ul-today .td-actions .td-act:focus-visible::after { transform:translateX(3px)!important }
+  html body.ul-today .td-actions .td-act:focus-visible::after { transform:scale(1.04)!important }
   html body.ul-today .td-actions .td-act:active > .lesson-art { transform:translateY(1px) scale(.975)!important }
   @media (hover:hover) and (pointer:fine) {
     html body.ul-today .td-actions .td-act:hover > .lesson-art { transform:translateY(-3px) rotate(-2deg)!important }
-    html body.ul-today .td-actions .td-act:hover::after { transform:translateX(3px)!important }
+    html body.ul-today .td-actions .td-act:hover::after { transform:scale(1.04)!important }
     html body.ul-today .td-actions .td-prep:hover .art-part { transform:translate(3px,-3px) rotate(6deg)!important }
     html body.ul-today .td-actions .td-run:hover .art-part { transform:scale(1.09)!important }
     html body.ul-today .td-actions .td-check:hover .art-part { transform:rotate(7deg) scale(1.08)!important }
@@ -334,17 +334,21 @@ body.ul-today #tdPinnedHint{margin-top:8px;color:#475569}
   html body.ul-today .td-actions .td-act[data-an-glowing-card] b {color:var(--desk-ink);font-size:clamp(22px,2vw,28px);letter-spacing:-.047em;line-height:1.1}
   html body.ul-today .td-actions .td-act[data-an-glowing-card]>span {color:var(--desk-ink);font-size:15px;line-height:1.43;max-width:32ch}
   html body.ul-today .td-actions .td-act[data-an-glowing-card]:focus-visible {outline:3px solid #123d70;outline-offset:3px}
-  html body.ul-today .td-actions .td-act[data-an-glowing-card]:is(:focus-visible,:hover) {transform:none!important;box-shadow:0 3px 0 var(--desk-line),inset 0 0 0 1px var(--desk-ink)!important}
+  /* Interaction design inspired by Animata Glowing Card (MIT, no source copied).
+     The colored rim follows the action, not the cursor, and never raises the card. */
+  html body.ul-today .td-actions .td-act[data-an-glowing-card] {
+    --desk-active-rim:0 3px 0 var(--desk-line),0 0 0 2px color-mix(in srgb,var(--desk-line) 54%,transparent),0 5px 16px -6px var(--desk-line),inset 0 0 0 1px var(--desk-ink);
+  }
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]:is(:focus-visible,:active) {box-shadow:var(--desk-active-rim)!important}
+  @media (hover:hover) and (pointer:fine) {
+    html body.ul-today .td-actions .td-act[data-an-glowing-card]:hover {box-shadow:var(--desk-active-rim)!important}
+  }
   body.ul-today .td-files a,body.ul-today .td-more a {border-radius:12px;box-shadow:none;border:1px solid #d4d9d9}
   body.ul-today .td-sample {border-color:#c5b6f4;background:#f5f1ff;box-shadow:none}
   body.ul-today .td-sample .td-continue-ico {background:#e2d5ff;color:#583599}
   body.ul-today .td-sample .td-go {color:#4a2b85;background:#e9ddff;border-color:#b39cdf}
   body.ul-today .td-lists .td-list h2 {font-size:clamp(19px,2vw,25px);letter-spacing:-.04em;color:var(--studio-ink)}
   body.ul-today .td-lists .td-tool {border-radius:14px;border-color:var(--td-tile-stroke,#bbcae2);box-shadow:none}
-  @media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
-    html body.ul-today .td-actions .td-act .lesson-art {transition:rotate 170ms ease,scale 170ms ease}
-    html body.ul-today .td-actions .td-act:hover .lesson-art {rotate:-3deg;scale:1.04}
-  }
   @media(max-width:760px){
     body.ul-today .studio-hero {grid-template-columns:minmax(0,1fr) minmax(120px,.43fr);gap:8px}
     html body.ul-today .td-actions .td-act[data-an-glowing-card] {padding:16px;min-height:206px}
@@ -390,10 +394,44 @@ body.ul-today #tdPinnedHint{margin-top:8px;color:#475569}
 @media screen {
   html body.ul-today .td-actions .td-act[data-an-glowing-card]::after {
     content:""!important;
-    background:#fff9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8h9m-4-4 4 4-4 4' stroke='%232d455f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px 15px no-repeat!important;
+    --desk-next:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8h9m-4-4 4 4-4 4' stroke='%232d455f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background:#fff9 var(--desk-next) center/15px 15px no-repeat!important;
   }
   body.ul-today .studio-copy #privacyMode {font-size:13px!important;max-width:74ch}
   @media(max-width:620px){body.ul-today .studio-copy #privacyMode {font-size:12.5px!important}}
   body.ul-today .desk-navlabel [lang=kk],html:lang(kk) body.ul-today .desk-navlabel [lang=ru] {display:none!important}
   html:lang(kk) body.ul-today .desk-navlabel [lang=kk]{display:inline!important}
+}
+
+/* Independently written, CSS-only interpretations of Animata's Slide Arrow
+   Button and Work Button; https://animata.design/docs/button/slide-arrow-button
+   and https://animata.design/docs/button/work-button (upstream MIT).
+   Only the ink travels: links and their translated labels stay in place. */
+@media screen {
+  body.ul-today .td-files a span[lang] {position:relative}
+  body.ul-today .td-files a span[lang]::after {
+    content:"";position:absolute;inset:auto 0 -2px;height:2px;border-radius:2px;
+    background:currentColor;pointer-events:none;transform:scaleX(0);transform-origin:left;
+  }
+  body.ul-today .td-files a:is(:focus-visible,:active) span[lang]::after {transform:scaleX(1)}
+  @media (hover:hover) and (pointer:fine) {
+    body.ul-today .td-files a:hover span[lang]::after {transform:scaleX(1)}
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]::after {
+    background-image:var(--desk-next),var(--desk-next)!important;
+    background-size:15px 15px,15px 15px!important;background-repeat:no-repeat!important;
+    background-position:center,calc(50% - 28px) center!important;
+    transition:background-position 200ms cubic-bezier(.23,.75,.26,1),transform 160ms ease-out!important;
+  }
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]:focus-visible::after {background-position:calc(50% + 28px) center,center!important}
+  body.ul-today .td-files a span[lang]::after {transition:transform 175ms cubic-bezier(.23,.75,.26,1)}
+  @media (hover:hover) and (pointer:fine) {
+    html body.ul-today .td-actions .td-act[data-an-glowing-card]:hover::after {background-position:calc(50% + 28px) center,center!important}
+  }
+}
+@media screen and (prefers-reduced-motion:reduce) {
+  /* Global motion defaults use .01ms; make this underline truly instantaneous. */
+  body.ul-today .td-files a span[lang]::after {transition:none!important}
 }
