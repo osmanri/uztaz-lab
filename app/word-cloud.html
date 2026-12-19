@@ -458,7 +458,7 @@
       <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
         <div class="d-flex align-items-center gap-3">
           <a href="/for-teachers/app" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-2" title="Вернуться в каталог приложений">
-            <i class="fas fa-arrow-left"></i>
+            <i aria-hidden="true" class="fas fa-arrow-left"></i>
             <span class="d-none d-sm-inline">Каталог</span>
           </a>
           <div>
@@ -472,23 +472,23 @@
 
         <div class="d-flex align-items-center gap-2 flex-wrap">
           <button id="btnExportPng" class="btn btn-sm btn-ustazlab-outline" title="Скачать изображение PNG">
-            <i class="fas fa-image"></i>
+            <i aria-hidden="true" class="fas fa-image"></i>
             <span class="d-none d-sm-inline">PNG</span>
           </button>
           <button id="btnExportSvg" class="btn btn-sm btn-ustazlab-outline" title="Скачать векторный файл SVG">
-            <i class="fas fa-bezier-curve"></i>
+            <i aria-hidden="true" class="fas fa-bezier-curve"></i>
             <span class="d-none d-sm-inline">SVG</span>
           </button>
           <button id="btnPrintCloud" class="btn btn-sm btn-ustazlab-outline" title="Распечатать облако">
-            <i class="fas fa-print"></i>
+            <i aria-hidden="true" class="fas fa-print"></i>
             <span class="d-none d-sm-inline">Печать</span>
           </button>
           <button id="btnExportJson" class="btn btn-sm btn-ustazlab-outline" title="Экспорт проекта в JSON">
-            <i class="fas fa-file-export"></i>
+            <i aria-hidden="true" class="fas fa-file-export"></i>
             <span class="d-none d-md-inline">JSON</span>
           </button>
           <label class="btn btn-sm btn-ustazlab-outline mb-0" title="Загрузить JSON проект">
-            <i class="fas fa-file-import"></i>
+            <i aria-hidden="true" class="fas fa-file-import"></i>
             <span class="d-none d-md-inline">Импорт</span>
             <input type="file" id="inputImportJson" accept=".json,application/json" class="wc-file-input">
           </label>
@@ -522,19 +522,19 @@
         <div class="lu-card">
           <div class="lu-card-header">
             <h2 class="lu-card-title">
-              <i class="fas fa-align-left text-primary"></i>
+              <i aria-hidden="true" class="fas fa-align-left text-primary"></i>
               <span id="wcSourceHeading">Исходный текст</span>
             </h2>
             <div class="d-flex gap-2">
               <button id="btnLoadDemo" class="btn btn-sm btn-outline-primary" title="Загрузить учебный пример">
-                <i class="fas fa-lightbulb me-1"></i>Демо
+                <i aria-hidden="true" class="fas fa-lightbulb me-1"></i>Демо
               </button>
               <label class="btn btn-sm btn-outline-secondary mb-0" title="Загрузить текстовый файл .txt">
-                <i class="fas fa-upload me-1"></i>.txt
+                <i aria-hidden="true" class="fas fa-upload me-1"></i>.txt
                 <input type="file" id="inputFileTxt" accept=".txt,text/plain" class="wc-file-input">
               </label>
               <button id="btnClearText" class="btn btn-sm btn-outline-danger" title="Очистить текст">
-                <i class="fas fa-trash-alt"></i>
+                <i aria-hidden="true" class="fas fa-trash-alt"></i>
               </button>
             </div>
           </div>
@@ -553,7 +553,7 @@
         <div class="lu-card">
           <div class="lu-card-header">
             <h3 class="lu-card-title">
-              <i class="fas fa-sliders-h text-primary"></i>
+              <i aria-hidden="true" class="fas fa-sliders-h text-primary"></i>
               <span>Параметры фильтрации</span>
             </h3>
           </div>
@@ -630,7 +630,7 @@
         <div class="lu-card">
           <div class="lu-card-header">
             <h3 class="lu-card-title">
-              <i class="fas fa-palette text-primary"></i>
+              <i aria-hidden="true" class="fas fa-palette text-primary"></i>
               <span>Оформление облака</span>
             </h3>
           </div>
@@ -675,11 +675,11 @@
 
           <div class="d-flex gap-2">
             <button id="btnBuildCloud" class="btn-ustazlab-primary flex-grow-1">
-              <i class="fas fa-magic"></i>
+              <i aria-hidden="true" class="fas fa-magic"></i>
               <span>Построить облако</span>
             </button>
             <button id="btnReshuffleCloud" class="btn btn-ustazlab-outline" title="Перегенерировать расположение слов">
-              <i class="fas fa-random"></i>
+              <i aria-hidden="true" class="fas fa-random"></i>
             </button>
           </div>
         </div>
@@ -694,12 +694,12 @@
         <div class="lu-card p-3">
           <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
             <h3 class="lu-card-title mb-0">
-              <i class="fas fa-cloud text-primary"></i>
+              <i aria-hidden="true" class="fas fa-cloud text-primary"></i>
               <span>Визуализация облака</span>
             </h3>
             <div class="d-flex gap-2">
               <button id="btnFullscreenCloud" class="btn btn-sm btn-outline-secondary" title="Полноэкранный режим для доски">
-                <i class="fas fa-expand"></i>
+                <i aria-hidden="true" class="fas fa-expand"></i>
               </button>
             </div>
           </div>
@@ -707,7 +707,7 @@
           <!-- Контейнер SVG облака -->
           <div id="cloudWrapper" class="cloud-canvas-wrapper theme-white">
             <div id="cloudPlaceholder" class="text-center py-5 text-muted">
-              <i class="fas fa-cloud fa-3x mb-3 text-secondary opacity-50"></i>
+              <i aria-hidden="true" class="fas fa-cloud fa-3x mb-3 text-secondary opacity-50"></i>
               <h5>Облако ещё не построено</h5>
               <p class="small">Введите текст слева и нажмите «Построить облако»</p>
             </div>
@@ -718,23 +718,23 @@
           <!-- Статистическая строка -->
           <div class="stats-bar">
             <div class="stat-pill primary">
-              <i class="fas fa-spell-check"></i>
+              <i aria-hidden="true" class="fas fa-spell-check"></i>
               <span id="statTotalWords">Всего слов: 0</span>
             </div>
             <div class="stat-pill">
-              <i class="fas fa-fingerprint"></i>
+              <i aria-hidden="true" class="fas fa-fingerprint"></i>
               <span id="statUniqueWords">Уникальных: 0</span>
             </div>
             <div class="stat-pill">
-              <i class="fas fa-filter"></i>
+              <i aria-hidden="true" class="fas fa-filter"></i>
               <span id="statFilteredWords">В облаке: 0</span>
             </div>
             <div class="stat-pill">
-              <i class="fas fa-trophy text-warning"></i>
+              <i aria-hidden="true" class="fas fa-trophy text-warning"></i>
               <span id="statTopWord">Топ слово: —</span>
             </div>
             <div class="stat-pill">
-              <i class="fas fa-ban text-danger"></i>
+              <i aria-hidden="true" class="fas fa-ban text-danger"></i>
               <span id="statStopWordsCount">Исключено стоп-слов: 0</span>
             </div>
           </div>
@@ -745,14 +745,14 @@
           <div class="lu-card-header">
             <div class="d-flex align-items-center gap-2">
               <h3 class="lu-card-title mb-0">
-                <i class="fas fa-list-alt text-primary"></i>
+                <i aria-hidden="true" class="fas fa-list-alt text-primary"></i>
                 <span>Частотный словарь набора</span>
               </h3>
               <span id="tableCountBadge" class="badge bg-secondary rounded-pill">0</span>
             </div>
             <div class="d-flex gap-2">
               <button id="btnCopyFrequencies" class="btn btn-sm btn-ustazlab-outline" title="Скопировать список в буфер обмена">
-                <i class="fas fa-copy me-1"></i>Копировать список
+                <i aria-hidden="true" class="fas fa-copy me-1"></i>Копировать список
               </button>
             </div>
           </div>
@@ -760,7 +760,7 @@
           <div class="row g-2 mb-3">
             <div class="col-md-7">
               <div class="input-group input-group-sm">
-                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                <span class="input-group-text"><i aria-hidden="true" class="fas fa-search"></i></span>
                 <input type="text" id="filterTableInput" class="form-control" placeholder="Поиск слова в списке...">
               </div>
             </div>
@@ -804,8 +804,8 @@
     <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
       <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Облако слов»</span>
       <div class="footer-links d-flex align-items-center gap-3">
-        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
-        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+        <a href="/for-teachers/app" class="footer-link"><i aria-hidden="true" class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i aria-hidden="true" class="fas fa-home"></i> Главная</a>
       </div>
     </div>
   </footer>
@@ -1287,7 +1287,7 @@
                 <button class="btn btn-sm ${isExcluded ? 'btn-outline-success' : 'btn-outline-danger'} py-0 px-2"
                         title="${isExcluded ? 'Вернуть в облако' : 'Исключить из облака'}"
                         onclick="window.UstazLab_Cloud.toggleExcludeWord('${item.word}')">
-                  <i class="fas ${isExcluded ? 'fa-undo' : 'fa-ban'}"></i>
+                  <i aria-hidden="true" class="fas ${isExcluded ? 'fa-undo' : 'fa-ban'}"></i>
                 </button>
               </td>
             </tr>

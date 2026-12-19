@@ -840,12 +840,12 @@
     <div class="header-container">
       <div class="header-left">
         <a href="/for-teachers/app" class="btn-catalog-back" title="Вернуться в каталог приложений">
-          <i class="fa fa-chevron-left"></i>
+          <i aria-hidden="true" class="fa fa-chevron-left"></i>
           <span data-i18n="back_catalog">Каталог</span>
         </a>
         <div class="app-branding">
           <div class="app-title-wrap">
-            <i class="fa fa-file-signature app-logo-icon"></i>
+            <i aria-hidden="true" class="fa fa-file-signature app-logo-icon"></i>
             <h1 class="app-title">Math Task Generator</h1>
           </div>
           <span class="app-subtitle" data-i18n="app_subtitle">Универсальный генератор заданий для 1–9 классов с печатью и проверкой</span>
@@ -855,19 +855,19 @@
       <!-- ПЕРЕКЛЮЧАТЕЛЬ 4 ВЕСЕЙ РАБОТЫ -->
       <div class="mode-switch-bar">
         <button class="mode-btn active" data-tab="practice" id="tabBtnPractice">
-          <i class="fa fa-pencil-alt"></i>
+          <i aria-hidden="true" class="fa fa-pencil-alt"></i>
           <span data-i18n="tab_practice">Интерактивный тренажёр</span>
         </button>
         <button class="mode-btn" data-tab="test" id="tabBtnTest">
-          <i class="fa fa-stopwatch"></i>
+          <i aria-hidden="true" class="fa fa-stopwatch"></i>
           <span data-i18n="tab_test">Контрольная работа</span>
         </button>
         <button class="mode-btn" data-tab="print" id="tabBtnPrint">
-          <i class="fa fa-print"></i>
+          <i aria-hidden="true" class="fa fa-print"></i>
           <span data-i18n="tab_print_tasks">Лист для печати</span>
         </button>
         <button class="mode-btn" data-tab="keys" id="tabBtnKeys">
-          <i class="fa fa-key"></i>
+          <i aria-hidden="true" class="fa fa-key"></i>
           <span data-i18n="tab_print_keys">Ключи ответов</span>
         </button>
       </div>
@@ -881,7 +881,7 @@
         </div>
 
         <button class="icon-action-btn" id="btnFullscreen" title="Полноэкранный режим">
-          <i class="fa fa-expand"></i>
+          <i aria-hidden="true" class="fa fa-expand"></i>
         </button>
       </div>
     </div>
@@ -894,7 +894,7 @@
     <aside class="sidebar-pane no-print">
       <div class="card">
         <div class="card-title">
-          <i class="fa fa-sliders-h"></i>
+          <i aria-hidden="true" class="fa fa-sliders-h"></i>
           <span data-i18n="config_title">Параметры генератора</span>
         </div>
 
@@ -981,7 +981,7 @@
 
         <!-- КНОПКА ГЕНЕРАЦИИ -->
         <button class="btn-generate-main" id="btnGenerate">
-          <i class="fa fa-magic"></i>
+          <i aria-hidden="true" class="fa fa-magic"></i>
           <span data-i18n="btn_generate">Сгенерировать задания</span>
         </button>
         <p id="generatorError" role="alert"></p>
@@ -989,7 +989,7 @@
 
       <!-- ПОДСКАЗКА О РЕДАКТИРОВАНИИ -->
       <div class="card" style="font-size:0.85rem; color:var(--text-muted); background:var(--bg-subtle);">
-        <i class="fa fa-info-circle" style="color:var(--brand-purple);"></i>
+        <i aria-hidden="true" class="fa fa-info-circle" style="color:var(--brand-purple);"></i>
         <span data-i18n="badge_editable">Число в текстовой задаче можно изменить в разделе «Ключи ответов». Ответ пересчитается вместе с условием.</span>
       </div>
     </aside>
@@ -1003,25 +1003,25 @@
           <div class="variant-pills-bar" id="variantPillsBar"></div>
           <span id="activeSetTitle" style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">Вариант 1 (10 заданий)</span>
           <div class="test-timer-badge" id="testTimerBadge">
-            <i class="fa fa-stopwatch"></i>
+            <i aria-hidden="true" class="fa fa-stopwatch"></i>
             <span id="testTimerText">15:00</span>
           </div>
         </div>
         <div class="toolbar-right">
           <button class="btn-tool primary" id="btnCheckAnswers">
-            <i class="fa fa-check-double"></i>
+            <i aria-hidden="true" class="fa fa-check-double"></i>
             <span data-i18n="btn_check_all">Проверить ответы</span>
           </button>
           <button class="btn-tool" id="btnToggleSolutions">
-            <i class="fa fa-lightbulb"></i>
+            <i aria-hidden="true" class="fa fa-lightbulb"></i>
             <span data-i18n="btn_show_all_solutions">Показать все решения</span>
           </button>
           <button class="btn-tool" id="btnPrintWorksheet">
-            <i class="fa fa-print"></i>
+            <i aria-hidden="true" class="fa fa-print"></i>
             <span data-i18n="btn_print_worksheet">Печать листа заданий</span>
           </button>
           <button class="btn-tool" id="btnPrintKeys">
-            <i class="fa fa-key"></i>
+            <i aria-hidden="true" class="fa fa-key"></i>
             <span data-i18n="btn_print_keys">Печать ключей</span>
           </button>
         </div>
@@ -1059,7 +1059,7 @@
       <!-- ВИД 3: КЛЮЧИ ОТВЕТОВ ДЛЯ УЧИТЕЛЯ -->
       <div class="keys-table-card" id="keysTableCard">
         <h3 style="font-size:1.2rem; font-weight:700; color:var(--text-main); margin-bottom:0.5rem;">
-          <i class="fa fa-key" style="color:var(--brand-purple);"></i> <span data-i18n="tab_print_keys">Ключи ответов</span> — <span id="keysVariantTitle">Вариант 1</span>
+          <i aria-hidden="true" class="fa fa-key" style="color:var(--brand-purple);"></i> <span data-i18n="tab_print_keys">Ключи ответов</span> — <span id="keysVariantTitle">Вариант 1</span>
         </h3>
         <table class="keys-table">
           <thead>
@@ -1082,8 +1082,8 @@
     <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
       <span class="footer-copy" data-i18n="footer_copy">© Ұстаз Лаб — Образовательное веб-приложение «Генератор математических задач»</span>
       <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
-        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> <span data-i18n="footer_catalog">Каталог приложений</span></a>
-        <a href="/" class="footer-link"><i class="fas fa-home"></i> <span data-i18n="footer_home">Главная</span></a>
+        <a href="/for-teachers/app" class="footer-link"><i aria-hidden="true" class="fas fa-th-large"></i> <span data-i18n="footer_catalog">Каталог приложений</span></a>
+        <a href="/" class="footer-link"><i aria-hidden="true" class="fas fa-home"></i> <span data-i18n="footer_home">Главная</span></a>
       </div>
     </div>
   </footer>
@@ -1812,7 +1812,7 @@
           if (isMatch) {
             correctCount++;
             status.className = 'task-answer-status correct';
-            status.innerHTML = '<i class="fa fa-check-circle"></i> ' + I18N[currentLang].correct_badge;
+            status.innerHTML = '<i aria-hidden="true" class="fa fa-check-circle"></i> ' + I18N[currentLang].correct_badge;
           } else {
             status.className = 'task-answer-status wrong';
             status.textContent = inp.value.trim() ? I18N[currentLang].wrong_badge : phrase('Нет ответа', 'Жауап жоқ', 'No answer');

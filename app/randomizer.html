@@ -786,7 +786,7 @@
       <div class="d-flex align-items-center gap-3">
         <a href="/for-teachers/app" class="text-decoration-none">
           <span class="app-brand-badge">
-            <i class="fas fa-graduation-cap"></i> Ұстаз Лаб
+            <i aria-hidden="true" class="fas fa-graduation-cap"></i> Ұстаз Лаб
           </span>
         </a>
         <h1 class="h5 m-0 fw-bold" id="appMainTitle">
@@ -802,7 +802,7 @@
         </div>
 
         <button class="btn btn-sm btn-outline-dark" onclick="toggleFullscreen()" title="На весь экран" id="fsBtn">
-          <i class="fas fa-expand"></i>
+          <i aria-hidden="true" class="fas fa-expand"></i>
         </button>
       </div>
     </div>
@@ -815,10 +815,10 @@
     <div class="d-flex justify-content-center mb-4 no-print">
       <nav class="nav nav-pills-custom" role="tablist">
         <button class="nav-link active" id="tabGroupsBtn" data-bs-toggle="pill" onclick="switchMainTab('groups')">
-          <i class="fas fa-users"></i> <span id="tabGroupsText">Генератор групп</span>
+          <i aria-hidden="true" class="fas fa-users"></i> <span id="tabGroupsText">Генератор групп</span>
         </button>
         <button class="nav-link" id="tabSingleBtn" data-bs-toggle="pill" onclick="switchMainTab('single')">
-          <i class="fas fa-dice"></i> <span id="tabSingleText">Быстрый жребий</span>
+          <i aria-hidden="true" class="fas fa-dice"></i> <span id="tabSingleText">Быстрый жребий</span>
         </button>
       </nav>
     </div>
@@ -834,7 +834,7 @@
         <div class="col-lg-6">
           <div class="tool-card h-100">
             <div class="tool-card-title">
-              <i class="fas fa-list-ol"></i>
+              <i aria-hidden="true" class="fas fa-list-ol"></i>
               <span id="labelParticipantsInput">Список учеников (по одному на строке)</span>
             </div>
 
@@ -847,15 +847,15 @@
 
             <div class="input-meta-bar">
               <span class="counter-badge" id="participantsCounter">
-                <i class="fas fa-user-check"></i> <span id="counterText">0 участников</span>
+                <i aria-hidden="true" class="fas fa-user-check"></i> <span id="counterText">0 участников</span>
               </span>
 
               <div class="d-flex gap-2">
                 <button type="button" class="btn btn-sm btn-outline-secondary" onclick="insertDemoStudents()" id="btnDemoStudents" title="Загрузить пример класса">
-                  <i class="fas fa-magic"></i> Демо-класс
+                  <i aria-hidden="true" class="fas fa-magic"></i> Демо-класс
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-danger" onclick="clearParticipantsInput()" id="btnClearInput" title="Очистить список">
-                  <i class="fas fa-trash-alt"></i> Очистить
+                  <i aria-hidden="true" class="fas fa-trash-alt"></i> Очистить
                 </button>
               </div>
             </div>
@@ -867,7 +867,7 @@
           <div class="tool-card h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="tool-card-title">
-                <i class="fas fa-sliders-h"></i>
+                <i aria-hidden="true" class="fas fa-sliders-h"></i>
                 <span id="labelDistributionSettings">Параметры распределения</span>
               </div>
 
@@ -876,7 +876,7 @@
                 <label class="mode-radio-label active" id="modeCountLabel">
                   <input type="radio" name="distributionMode" id="modeByGroups" value="byGroups" checked onchange="handleModeChange()">
                   <div class="mode-radio-title">
-                    <i class="fas fa-th-large text-primary"></i>
+                    <i aria-hidden="true" class="fas fa-th-large text-primary"></i>
                     <span id="titleModeA">По числу групп</span>
                   </div>
                   <div class="mode-radio-desc" id="descModeA">
@@ -887,7 +887,7 @@
                 <label class="mode-radio-label" id="modeSizeLabel">
                   <input type="radio" name="distributionMode" id="modeBySize" value="bySize" onchange="handleModeChange()">
                   <div class="mode-radio-title">
-                    <i class="fas fa-user-friends text-primary"></i>
+                    <i aria-hidden="true" class="fas fa-user-friends text-primary"></i>
                     <span id="titleModeB">По числу человек</span>
                   </div>
                   <div class="mode-radio-desc" id="descModeB">
@@ -937,7 +937,7 @@
             <!-- Главная кнопка генерации -->
             <div class="pt-3 border-top">
               <button type="button" class="btn btn-brand-gradient w-100" onclick="generateGroups()">
-                <i class="fas fa-random fa-lg"></i> <span id="btnGenerateGroupsText">Сформировать группы</span>
+                <i aria-hidden="true" class="fas fa-random fa-lg"></i> <span id="btnGenerateGroupsText">Сформировать группы</span>
               </button>
             </div>
           </div>
@@ -956,19 +956,19 @@
         <!-- Тулбар действий над результатом -->
         <div class="results-toolbar no-print">
           <div class="results-summary-text">
-            <i class="fas fa-check-circle text-success"></i>
+            <i aria-hidden="true" class="fas fa-check-circle text-success"></i>
             <span id="resultsSummary">Сформировано 4 группы (20 участников)</span>
           </div>
 
           <div class="d-flex align-items-center flex-wrap gap-2">
             <button type="button" class="btn btn-brand-outline" onclick="generateGroups()" id="btnShuffleAgain">
-              <i class="fas fa-sync-alt"></i> Перемешать ещё раз
+              <i aria-hidden="true" class="fas fa-sync-alt"></i> Перемешать ещё раз
             </button>
             <button type="button" class="btn btn-outline-secondary" onclick="copyGroupsToClipboard()" id="btnCopyGroups">
-              <i class="fas fa-copy"></i> Скопировать список
+              <i aria-hidden="true" class="fas fa-copy"></i> Скопировать список
             </button>
             <button type="button" class="btn btn-outline-dark" onclick="window.print()" id="btnPrintGroups">
-              <i class="fas fa-print"></i> Печать
+              <i aria-hidden="true" class="fas fa-print"></i> Печать
             </button>
           </div>
         </div>
@@ -985,7 +985,7 @@
     <div id="singleSection" style="display: none;">
       <div class="tool-card max-w-700 mx-auto" style="max-width: 680px;">
         <div class="tool-card-title justify-content-center">
-          <i class="fas fa-dice"></i>
+          <i aria-hidden="true" class="fas fa-dice"></i>
           <span id="singleModeHeader">Быстрый случайный выбор на уроке</span>
         </div>
 
@@ -1019,10 +1019,10 @@
 
         <div class="d-flex justify-content-center gap-2 mb-3">
           <button class="btn btn-brand-gradient" onclick="generateSingleChoice()">
-            <i class="fas fa-bullseye"></i> <span id="singleGenBtn">Выбрать</span>
+            <i aria-hidden="true" class="fas fa-bullseye"></i> <span id="singleGenBtn">Выбрать</span>
           </button>
           <button class="btn btn-outline-secondary" onclick="resetSingleChoice()">
-            <i class="fas fa-undo"></i> <span id="singleResetBtn">Сброс</span>
+            <i aria-hidden="true" class="fas fa-undo"></i> <span id="singleResetBtn">Сброс</span>
           </button>
         </div>
 
@@ -1040,8 +1040,8 @@
     <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
       <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Рандомайзер»</span>
       <div class="footer-links d-flex align-items-center gap-3">
-        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
-        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+        <a href="/for-teachers/app" class="footer-link"><i aria-hidden="true" class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i aria-hidden="true" class="fas fa-home"></i> Главная</a>
       </div>
     </div>
   </footer>
@@ -1051,7 +1051,7 @@
 
   <!-- УВЕДОМЛЕНИЕ (TOAST) -->
   <div id="appToast" class="custom-toast">
-    <i class="fas fa-check-circle text-success fs-5"></i>
+    <i aria-hidden="true" class="fas fa-check-circle text-success fs-5"></i>
     <span id="toastMessage">Успешно!</span>
   </div>
 
@@ -1286,8 +1286,8 @@
       document.getElementById('tabGroupsText').innerText = t.tabGroups;
       document.getElementById('tabSingleText').innerText = t.tabSingle;
       document.getElementById('labelParticipantsInput').innerText = t.participantsInputLabel;
-      document.getElementById('btnDemoStudents').innerHTML = `<i class="fas fa-magic"></i> ${t.demoBtn}`;
-      document.getElementById('btnClearInput').innerHTML = `<i class="fas fa-trash-alt"></i> ${t.clearBtn}`;
+      document.getElementById('btnDemoStudents').innerHTML = `<i aria-hidden="true" class="fas fa-magic"></i> ${t.demoBtn}`;
+      document.getElementById('btnClearInput').innerHTML = `<i aria-hidden="true" class="fas fa-trash-alt"></i> ${t.clearBtn}`;
       document.getElementById('labelDistributionSettings').innerText = t.settingsTitle;
       document.getElementById('titleModeA').innerText = t.titleModeA;
       document.getElementById('descModeA').innerText = t.descModeA;
@@ -1297,9 +1297,9 @@
       document.getElementById('labelNumSize').innerText = t.labelNumSize;
       document.getElementById('labelNamingStyle').innerText = t.namingStyle;
       document.getElementById('btnGenerateGroupsText').innerText = t.btnGenGroups;
-      document.getElementById('btnShuffleAgain').innerHTML = `<i class="fas fa-sync-alt"></i> ${t.btnShuffleAgain}`;
-      document.getElementById('btnCopyGroups').innerHTML = `<i class="fas fa-copy"></i> ${t.btnCopy}`;
-      document.getElementById('btnPrintGroups').innerHTML = `<i class="fas fa-print"></i> ${t.btnPrint}`;
+      document.getElementById('btnShuffleAgain').innerHTML = `<i aria-hidden="true" class="fas fa-sync-alt"></i> ${t.btnShuffleAgain}`;
+      document.getElementById('btnCopyGroups').innerHTML = `<i aria-hidden="true" class="fas fa-copy"></i> ${t.btnCopy}`;
+      document.getElementById('btnPrintGroups').innerHTML = `<i aria-hidden="true" class="fas fa-print"></i> ${t.btnPrint}`;
 
       // Быстрый выбор
       document.getElementById('singleModeHeader').innerText = t.singleHeader;
@@ -1587,7 +1587,7 @@
         header.className = 'team-card-header';
         header.innerHTML = `
           <h3 class="team-card-title">
-            <i class="fas fa-users"></i> ${escapeHtml(group.name)}
+            <i aria-hidden="true" class="fas fa-users"></i> ${escapeHtml(group.name)}
           </h3>
           <span class="team-count-badge">
             ${t.teamMembersCount(group.members.length)}
@@ -1625,7 +1625,7 @@
           const info = document.createElement('div');
           info.className = 'member-info';
           info.innerHTML = `
-            <i class="fas fa-grip-vertical member-drag-icon" title="Перетащите мышью"></i>
+            <i aria-hidden="true" class="fas fa-grip-vertical member-drag-icon" title="Перетащите мышью"></i>
             <span class="member-num">${mIdx + 1}.</span>
             <span class="member-name">${escapeHtml(member.name)}</span>
           `;
@@ -1636,7 +1636,7 @@
           moveBtn.className = 'member-move-btn no-print';
           moveBtn.type = 'button';
           moveBtn.title = 'Переместить в другую группу';
-          moveBtn.innerHTML = '<i class="fas fa-exchange-alt"></i>';
+          moveBtn.innerHTML = '<i aria-hidden="true" class="fas fa-exchange-alt"></i>';
           moveBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             showMoveGroupSelector(member, group.id, moveBtn);
@@ -1707,7 +1707,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'btn btn-sm btn-light text-start py-1 px-2 fw-semibold';
-          btn.innerHTML = `<i class="fas fa-arrow-right text-primary me-1"></i> ${escapeHtml(g.name)}`;
+          btn.innerHTML = `<i aria-hidden="true" class="fas fa-arrow-right text-primary me-1"></i> ${escapeHtml(g.name)}`;
           btn.addEventListener('click', () => {
             menu.remove();
             moveMemberToGroup(member.id, currentGroupId, g.id);

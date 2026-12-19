@@ -800,12 +800,12 @@
     <div class="header-container">
       <div class="header-left">
         <a href="/for-teachers/app" class="btn-catalog-back" title="Вернуться в каталог приложений">
-          <i class="fa fa-chevron-left"></i>
+          <i aria-hidden="true" class="fa fa-chevron-left"></i>
           <span data-i18n="back_catalog">Каталог</span>
         </a>
         <div class="app-branding">
           <div class="app-title-wrap">
-            <i class="fa fa-store app-logo-icon"></i>
+            <i aria-hidden="true" class="fa fa-store app-logo-icon"></i>
             <h1 class="app-title" data-i18n="app_title">Магазин: учимся считать деньги</h1>
           </div>
           <span class="app-subtitle" data-i18n="app_subtitle">Интерактивная игра-магазин и финансовая грамотность для начальной школы</span>
@@ -815,19 +815,19 @@
       <!-- ПЕРЕКЛЮЧАТЕЛЬ 4 РЕЖИМОВ -->
       <div class="mode-switch-bar">
         <button class="mode-btn active" data-tab="shop" id="tabBtnShop">
-          <i class="fa fa-shopping-cart"></i>
+          <i aria-hidden="true" class="fa fa-shopping-cart"></i>
           <span data-i18n="tab_shop">Витрина и покупка</span>
         </button>
         <button class="mode-btn" data-tab="cashier" id="tabBtnCashier">
-          <i class="fa fa-cash-register"></i>
+          <i aria-hidden="true" class="fa fa-cash-register"></i>
           <span data-i18n="tab_cashier">Кассир: сдача</span>
         </button>
         <button class="mode-btn" data-tab="tasks" id="tabBtnTasks">
-          <i class="fa fa-tasks"></i>
+          <i aria-hidden="true" class="fa fa-tasks"></i>
           <span data-i18n="tab_tasks">Учебные задания</span>
         </button>
         <button class="mode-btn" data-tab="compare" id="tabBtnCompare">
-          <i class="fa fa-balance-scale"></i>
+          <i aria-hidden="true" class="fa fa-balance-scale"></i>
           <span data-i18n="tab_compare">Сравнение цен</span>
         </button>
       </div>
@@ -841,11 +841,11 @@
         </div>
 
         <button class="icon-action-btn" id="btnSoundToggle" title="Звук">
-          <i class="fa fa-volume-up" id="soundIcon"></i>
+          <i aria-hidden="true" class="fa fa-volume-up" id="soundIcon"></i>
         </button>
 
         <button class="icon-action-btn" id="btnFullscreen" title="Полноэкранный режим">
-          <i class="fa fa-expand"></i>
+          <i aria-hidden="true" class="fa fa-expand"></i>
         </button>
       </div>
     </div>
@@ -858,7 +858,7 @@
     <aside class="sidebar-pane no-print">
       <div class="card">
         <div class="card-title">
-          <i class="fa fa-sliders-h"></i>
+          <i aria-hidden="true" class="fa fa-sliders-h"></i>
           <span data-i18n="settings_title">Параметры магазина</span>
         </div>
 
@@ -884,12 +884,12 @@
         </div>
 
         <button class="btn-secondary" id="btnOpenPricesModal" style="width: 100%; margin-bottom: 0.65rem;">
-          <i class="fa fa-tags" style="color:var(--brand-purple);"></i>
+          <i aria-hidden="true" class="fa fa-tags" style="color:var(--brand-purple);"></i>
           <span data-i18n="btn_edit_prices">Настроить цены...</span>
         </button>
 
         <button class="btn-action-main" id="btnNextQuest" style="display: none;">
-          <i class="fa fa-step-forward"></i>
+          <i aria-hidden="true" class="fa fa-step-forward"></i>
           <span data-i18n="btn_next_task">Следующее задание</span>
         </button>
       </div>
@@ -897,7 +897,7 @@
       <!-- КОРЗИНА (В САЙДБАРЕ ДЛЯ РЕЖИМА ВИТРИНЫ) -->
       <div class="card" id="sidebarCartCard">
         <div class="card-title" style="justify-content: space-between;">
-          <span><i class="fa fa-shopping-cart"></i> <span data-i18n="cart_title">Корзина</span></span>
+          <span><i aria-hidden="true" class="fa fa-shopping-cart"></i> <span data-i18n="cart_title">Корзина</span></span>
           <span class="product-price-badge" id="cartTotalSummary">0 ₸</span>
         </div>
         <div id="cartItemsList" style="font-size:0.9rem; color:var(--text-muted); min-height: 50px;">
@@ -916,7 +916,7 @@
 
       <!-- ПОДСКАЗКА -->
       <div class="card" style="font-size:0.85rem; color:var(--text-muted); background:var(--bg-subtle);">
-        <i class="fa fa-coins" style="color:#D97706; margin-right:4px;"></i>
+        <i aria-hidden="true" class="fa fa-coins" style="color:#D97706; margin-right:4px;"></i>
         <span>Все расчёты проводятся в казахстанских тенге (₸). В режиме <strong>«Кассир»</strong> ученик выдает сдачу монетами и купюрами!</span>
       </div>
     </aside>
@@ -927,12 +927,12 @@
       <!-- БАННЕР СТАТИСТИКИ -->
       <div class="status-banner">
         <div class="status-metric">
-          <i class="fa fa-wallet" style="color:var(--color-success);"></i>
+          <i aria-hidden="true" class="fa fa-wallet" style="color:var(--color-success);"></i>
           <span data-i18n="budget_label">Ваш бюджет:</span>
           <span class="metric-value" id="valBudget">1 000 ₸</span>
         </div>
         <div class="status-metric">
-          <i class="fa fa-star" style="color:#F59E0B;"></i>
+          <i aria-hidden="true" class="fa fa-star" style="color:#F59E0B;"></i>
           <span data-i18n="score_label">Решено:</span>
           <span class="metric-value" id="valScore">0</span>
         </div>
@@ -994,7 +994,7 @@
 
           <div style="display: flex; justify-content: flex-end;">
             <button class="btn-action-main" id="btnSubmitChange" style="width: auto; padding: 0.8rem 2rem;">
-              <i class="fa fa-hand-holding-usd"></i> <span data-i18n="btn_give_change">Выдать сдачу</span>
+              <i aria-hidden="true" class="fa fa-hand-holding-usd"></i> <span data-i18n="btn_give_change">Выдать сдачу</span>
             </button>
           </div>
         </div>
@@ -1007,7 +1007,7 @@
           <div id="questInteractiveArea"></div>
           <div style="display: flex; justify-content: flex-end;">
             <button class="btn-action-main" id="btnCheckQuest" style="width: auto; padding: 0.8rem 2rem;">
-              <i class="fa fa-check-circle"></i> <span data-i18n="btn_check_task">Проверить ответ</span>
+              <i aria-hidden="true" class="fa fa-check-circle"></i> <span data-i18n="btn_check_task">Проверить ответ</span>
             </button>
           </div>
         </div>
@@ -1049,8 +1049,8 @@
     <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
       <span class="footer-copy" data-i18n="footer_copy">© Ұстаз Лаб — Образовательное веб-приложение «Магазин: учимся считать деньги»</span>
       <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
-        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> <span data-i18n="footer_catalog">Каталог приложений</span></a>
-        <a href="/" class="footer-link"><i class="fas fa-home"></i> <span data-i18n="footer_home">Главная</span></a>
+        <a href="/for-teachers/app" class="footer-link"><i aria-hidden="true" class="fas fa-th-large"></i> <span data-i18n="footer_catalog">Каталог приложений</span></a>
+        <a href="/" class="footer-link"><i aria-hidden="true" class="fas fa-home"></i> <span data-i18n="footer_home">Главная</span></a>
       </div>
     </div>
   </footer>
@@ -1300,7 +1300,7 @@
             <div class="product-title">${getName(item)}</div>
             <div class="product-price-badge">${item.price} ₸</div>
             <button class="btn-add-cart" id="btnAdd_${item.id}">
-              <i class="fa fa-cart-plus"></i> + ${I18N[currentLang].cart_add}
+              <i aria-hidden="true" class="fa fa-cart-plus"></i> + ${I18N[currentLang].cart_add}
             </button>
           `;
 
@@ -1576,7 +1576,7 @@
       function showFeedback(type, text) {
         const b = document.getElementById('feedbackBanner');
         b.className = 'feedback-banner ' + type;
-        b.innerHTML = (type === 'success' ? '<i class="fa fa-check-circle"></i> ' : '<i class="fa fa-exclamation-triangle"></i> ') + text;
+        b.innerHTML = (type === 'success' ? '<i aria-hidden="true" class="fa fa-check-circle"></i> ' : '<i aria-hidden="true" class="fa fa-exclamation-triangle"></i> ') + text;
       }
 
       function hideFeedback() {

@@ -3201,6 +3201,7 @@ if (window.UL_I18N?.lang === 'kk' && window.UL_KK && window.UL_CATALOG_READING_K
             guideModal.style.display='flex';
             guideModal.classList.add('is-active');
             guideModal.showModal();
+            guideModal.querySelector('.app-guide-body').scrollTop=0; // A new guide starts at its own introduction.
             guideModal.querySelector('.app-guide-close').focus({preventScroll:true});
         }
         function closeGuideModal() { if(guideModal?.open)guideModal.close(); }
