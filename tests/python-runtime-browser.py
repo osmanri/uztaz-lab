@@ -32,9 +32,8 @@ def check(page,ctx,mode,gate):
     expect(run).to_be_disabled()
     expect(editor).to_be_editable()
     if mode=='offline':
-        expect(editor).to_have_value(DRAFT)
-    else:
-        editor.fill(DRAFT)
+        expect(editor).not_to_have_value(DRAFT)
+    editor.fill(DRAFT)
     p('#copyCodeBtn').click()
     expect(p('#editorFeedback')).not_to_be_empty()
     assert page.evaluate('navigator.clipboard.readText()') == DRAFT

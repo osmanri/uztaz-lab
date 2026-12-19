@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -943,6 +943,7 @@
   </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<script src="/assets/js/tool-tab-title.js?v=1" defer data-ru="Таблица Менделеева онлайн — Интерактивная периодическая система | Ұстаз Лаб" data-kk="Химиялық элементтердің периодтық кестесі"></script>
 </head>
 <body>
 
@@ -1670,7 +1671,7 @@
 
       // Load saved state
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = window.ULPrivate.local.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
           if (['ru','kz','en'].includes(parsed?.lang)) state.lang = parsed.lang;
@@ -1685,7 +1686,7 @@
 
       function saveState() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          window.ULPrivate.local.setItem(STORAGE_KEY, JSON.stringify({
             lang: state.lang,
             colorMode: state.colorMode,
             isCompact: state.isCompact,
@@ -2909,6 +2910,6 @@
     })();
   </script>
 <script src="/assets/js/i18n.js?v=60"></script>
-<script src="/assets/js/brand.js?v=27" defer></script>
+<script src="/assets/js/brand.js?v=28" defer></script>
 </body>
 </html>

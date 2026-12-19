@@ -1,4 +1,4 @@
-/* Teacher's library: materials from the AI assistant are kept in this browser (localStorage), nothing is sent to a server.
+/* Teacher's library: materials from the AI assistant are kept in this browser (window.ULPrivate.local), nothing is sent to a server.
    Shared by /ai and /my. Sharing a material to a colleague packs it into a link (#s=...), also without a server. */
 (function () {
   var KEY = 'ul_lib';
@@ -92,14 +92,12 @@
   }
 
   function all() {
-    try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+    try { var a = JSON.parse(window.ULPrivate.local.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
   }
   function store(list) {
-    // if the storage is full, drop the oldest items until it fits
-    for (var n = list.length; n >= 0; n--) {
-      try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, n))); return n; } catch (e) { /* try fewer */ }
-    }
-    return 0;
+    // A failed write must never trim the previous good library.
+    try { var raw=window.ULPrivate.local.getItem(KEY); if(raw!==null && !Array.isArray(JSON.parse(raw)))return 0; window.ULPrivate.local.setItem(KEY,JSON.stringify(list)); return list.length; }
+    catch { return 0; }
   }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
@@ -116,9 +114,15 @@
     };
     if (at >= 0) { rec.note = list[at].note || rec.note; list.splice(at, 1); }
     list.unshift(rec);
-    if (list.length > MAX) list.length = MAX;
-    store(list);
-    return rec.id;
+    if (list.length > MAX) return null;
+    return store(list)?rec.id:null;
+  }
+  // Add a verified version without evicting old material or silently truncating it on a full device.
+  function saveRevision(id, before, next) {
+    var list = all(), old = list.find(function (r) { return r.id === id; });
+    if (!old || old.text !== before || typeof next !== 'string' || next.length > 30000 || list.length >= MAX) return null;
+    var copy = Object.assign({},old,{id:uid(),ts:Date.now(),text:next});
+    try { window.ULPrivate.local.setItem(KEY,JSON.stringify([copy].concat(list))); return copy.id; } catch (_) { return null; }
   }
   function get(id) { return all().filter(function (x) { return x.id === id; })[0] || null; }
   function remove(id) { store(all().filter(function (x) { return x.id !== id; })); }
@@ -167,16 +171,11 @@
     return pack(x).then(function (p) { return location.origin + '/my#s=' + p; });
   }
 
-  function wordDownload(name, html) {
-    if (window.ULDocx) return window.ULDocx.download(name, html);
-    name = (name || 'material').replace(/[^\wа-яёәіңғүұқөһ -]/gi, '').trim().replace(/\s+/g, '_').slice(0, 50) || 'material';
-    var doc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>' + esc(name) + '</title>' +
-      '<style>body{font-family:Calibri,Arial,sans-serif;font-size:12pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #666;padding:4px;vertical-align:top;font-size:10pt}th{background:#eeeeee}h4{font-size:14pt;margin:14pt 0 4pt}</style></head><body>' + html + '</body></html>';
-    var blob = new Blob(['﻿', doc], { type: 'application/msword' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = name + '.doc';
-    document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  function wordDownload(name, html) {
+    if (window.ULDocx && typeof window.ULDocx.download === 'function') return window.ULDocx.download(name, html);
+    var msg=document.documentElement.lang==='kk'?'Word файлы жасалмады. Мәтін өзгерген жоқ. Басып шығаруды пайдаланыңыз немесе құрылғыны қайта дайындаңыз.':'Файл Word не создан. Текст не изменён. Используйте печать или заново подготовьте устройство.';
+    if(window.ULToast)window.ULToast(msg);else window.alert(msg);
+    return null;
   }
 
   function copyText(t) {
@@ -198,7 +197,7 @@
         title: title(x),
         lead: kk ? 'Әріптесіңіз осы материалдың көшірмесін алады. Сіздің жазбаларыңыз жіберілмейді.' : 'Коллега получит копию этого материала. Ваши заметки не передаются.',
         url: function () { return shareUrl(x); },
-        word: function () { return wordDownload(title(x), render(x.text)); }
+        word: window.ULDocx && typeof window.ULDocx.download === 'function' ? function () { return wordDownload(title(x), render(x.text)); } : null
       });
     }
     var t = btn.getAttribute('data-t') || btn.textContent; btn.setAttribute('data-t', t);
@@ -320,7 +319,7 @@
   window.ULLib = {
     gameSheet: gameSheet, keyView: keyView, markKey: markKey, printHtml: printHtml, blockText: blockText,
     shareFlow: shareFlow,
-    render: render, esc: esc, all: all, save: save, get: get, remove: remove, setNote: setNote, store: store,
+    render: render, esc: esc, all: all, save: save, saveRevision: saveRevision, get: get, remove: remove, setNote: setNote, store: store,
     title: title, label: label, labels: LABELS, shareUrl: shareUrl, unpack: unpack, wordDownload: wordDownload, copyText: copyText
   };
 })();

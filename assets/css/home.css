@@ -140,8 +140,8 @@ html:lang(kk) .near-home [lang=ru],html:not(:lang(kk)) .near-home [lang=kk]{disp
 @media print { .day-art {display:none!important} }
 
 /* Keep the three lesson tasks first. */
-body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContinue) [lang=kk],html:lang(kk) body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContinue) [lang=ru]{display:none!important}
-html:lang(kk) body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContinue) [lang=kk]{display:block!important}
+body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContinue,#tdPinnedHint) [lang=kk],html:lang(kk) body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContinue,#tdPinnedHint) [lang=ru]{display:none!important}
+html:lang(kk) body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContinue,#tdPinnedHint) [lang=kk]{display:block!important}
 .today .td-actions{margin-top:20px}
 .today button.td-check{border:none;text-align:left;cursor:pointer;font:inherit;white-space:normal;min-width:0}
 .td-files{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -213,18 +213,18 @@ html body.ul-today .td-actions .td-act[data-an-glowing-card]:focus-visible { box
   html body.ul-today .td-actions .td-act[data-an-glowing-card] { transition:box-shadow 170ms cubic-bezier(.22,1,.36,1) }
   html body.ul-today .td-actions .td-act > .lesson-art,
   html body.ul-today .td-actions .td-act .art-part,
-  html body.ul-today .td-actions .td-act::after { transition:transform 165ms cubic-bezier(.22,1,.36,1)!important }
+  html body.ul-today .td-actions .td-act::after { transition:transform 160ms cubic-bezier(.22,1,.36,1)!important }
   .td-actions :is(.td-prep,.td-run,.td-check) > .lesson-art { animation:ul-home-illustrate 175ms cubic-bezier(.22,1,.36,1) backwards }
   .td-actions .td-run > .lesson-art { animation-delay:22ms }
   .td-actions .td-check > .lesson-art { animation-delay:44ms }
   .day-art :is(.plane,.orbit) { transform-box:fill-box;transform-origin:center;animation:ul-home-doodle 175ms ease-out backwards }
   #tdChoose[open] { animation:ul-home-dialog 150ms ease-out }
   html body.ul-today .td-actions .td-act:focus-visible > .lesson-art { transform:translateY(-3px) rotate(-2deg)!important }
-  html body.ul-today .td-actions .td-act:focus-visible::after { transform:translateX(3px)!important }
+  html body.ul-today .td-actions .td-act:focus-visible::after { transform:scale(1.04)!important }
   html body.ul-today .td-actions .td-act:active > .lesson-art { transform:translateY(1px) scale(.975)!important }
   @media (hover:hover) and (pointer:fine) {
     html body.ul-today .td-actions .td-act:hover > .lesson-art { transform:translateY(-3px) rotate(-2deg)!important }
-    html body.ul-today .td-actions .td-act:hover::after { transform:translateX(3px)!important }
+    html body.ul-today .td-actions .td-act:hover::after { transform:scale(1.04)!important }
     html body.ul-today .td-actions .td-prep:hover .art-part { transform:translate(3px,-3px) rotate(6deg)!important }
     html body.ul-today .td-actions .td-run:hover .art-part { transform:scale(1.09)!important }
     html body.ul-today .td-actions .td-check:hover .art-part { transform:rotate(7deg) scale(1.08)!important }
@@ -280,3 +280,158 @@ body.ul-today #tdPinnedHint{margin-top:8px;color:#475569}
   body.ul-today .td-lists:has(> #tdRecentBox[hidden]) #tdPinned .td-tool{align-items:flex-start;flex-direction:column;gap:6px}
 }
 @media(prefers-reduced-motion:no-preference){body.ul-today .td-lists .td-tool{transition:border-color 150ms ease,box-shadow 150ms ease}}
+
+/* The teacher's desk: a paper-coloured canvas, generous type, and three distinct
+   material "folders". All illustrations are local; hints do not require motion. */
+@media screen {
+  body.ul-today { --studio-ink:#17264b; --studio-secondary:#354766; --studio-paper:#fff; }
+  body.ul-today .today,body.ul-today .td-top,body.ul-today .td-sec {background:var(--studio-paper)}
+  body.ul-today .td-top {padding-block:clamp(22px,3.1vw,46px) 0}
+  body.ul-today .studio-hero {position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(210px,.8fr);align-items:center;gap:clamp(12px,3vw,48px);text-align:start}
+  body.ul-today .studio-copy {display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"meta" "title" "search" "privacy";min-width:0;align-content:start}
+  body.ul-today .studio-meta {grid-area:meta;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  body.ul-today .studio-label {display:inline-flex;align-items:center;gap:8px;color:#284998;background:#eaf0ff;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:680;text-transform:uppercase;letter-spacing:.065em}
+  body.ul-today .studio-label:before {content:"";display:block;width:.65em;height:.65em;flex:none;border-radius:2px;background:#315cf5;box-shadow:3px -2px 0 #ffb439}
+  body.ul-today .studio-meta .td-date {margin:0;padding:0 0 0 12px;border-inline-start:1px solid #c3c9c9;color:#495770;background:none;font-size:13px;line-height:1.4}
+  body.ul-today .studio-copy .td-title {grid-area:title;margin:12px 0 17px;color:var(--studio-ink)!important;font:800 clamp(34px,4.15vw,62px)/1.03 Inter,system-ui,sans-serif!important;letter-spacing:-.052em;text-align:start}
+  body.ul-today .studio-copy .td-search {grid-area:search;margin:0;min-width:0;width:100%;max-width:650px;box-sizing:border-box;padding:5px 5px 5px 17px;border:1.5px solid #a9bceb;background:white;border-radius:15px;box-shadow:0 3px 0 #e6edfc}
+  body.ul-today .studio-copy .td-search:focus-within {outline:3px solid #315cf5;outline-offset:2px}
+  body.ul-today .studio-copy .td-search button[type=submit] {border-radius:11px;background:linear-gradient(110deg,transparent 36%,#ffffff1c 50%,transparent 65%) 100% 0/220% 100% no-repeat,#274ddb!important}
+  body.ul-today .studio-copy #privacyMode {grid-area:privacy;position:relative;min-width:0;margin:12px 0 0!important;padding:1px 0 1px 13px;border-inline-start:3px solid #ffb439;color:#4d5663!important;font-size:12px!important;line-height:1.45!important;max-width:66ch;text-align:start}
+  body.ul-today .studio-still {position:relative;display:grid;place-items:center;align-self:stretch;min-width:0;pointer-events:none;border-radius:36px;background:transparent}
+  body.ul-today .studio-still img {display:block;max-width:100%;width:min(410px,100%);height:auto}
+  body.ul-today .studio-label [lang=kk],body.ul-today .studio-phase [lang=kk],html:lang(kk) body.ul-today :is(.studio-label,.studio-phase) [lang=ru] {display:none!important}
+  html:lang(kk) body.ul-today :is(.studio-label,.studio-phase) [lang=kk] {display:inline!important}
+  html body.ul-today .td-actions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,20px);margin-top:clamp(18px,2.2vw,30px)}
+  html body.ul-today .td-actions .td-prep {--desk-bg:#2647bf;--desk-fade:#3153d3;--desk-line:#2444b0;--desk-ink:#fff;--desk-tint:#a9baff}
+  html body.ul-today .td-actions .td-run {--desk-bg:#37cfb5;--desk-fade:#7de7cc;--desk-line:#18ab94;--desk-ink:#103e45;--desk-tint:#069e89}
+  html body.ul-today .td-actions .td-check {--desk-bg:#ffbc44;--desk-fade:#ffdb70;--desk-line:#e9a530;--desk-ink:#47321d;--desk-tint:#e19514}
+  html body.ul-today .td-actions .td-act[data-an-glowing-card] {
+    position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
+    border:1px solid var(--desk-line);border-radius:23px;padding:20px 23px 22px;gap:7px;min-width:0;min-height:208px;
+    background:linear-gradient(118deg,var(--desk-fade),var(--desk-bg) 78%)!important;color:var(--desk-ink);
+    box-shadow:0 3px 0 color-mix(in srgb,var(--desk-line) 72%,transparent)!important;overflow:hidden;
+  }
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]::before {
+    content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:.55;pointer-events:none;background:none;
+  }
+  html body.ul-today .td-actions .td-prep[data-an-glowing-card]::before {
+    background-image:linear-gradient(90deg,var(--desk-tint) 1px,transparent 1px),linear-gradient(var(--desk-tint) 1px,transparent 1px);
+    background-size:17px 17px;mask-image:linear-gradient(230deg,#000,transparent 57%);
+  }
+  html body.ul-today .td-actions .td-run[data-an-glowing-card]::before {
+    background:repeating-radial-gradient(ellipse at 102% 4%,transparent 0 27px,var(--desk-tint) 28px 30px,transparent 31px 48px);
+    mask-image:linear-gradient(230deg,#000,transparent 60%);
+  }
+  html body.ul-today .td-actions .td-check[data-an-glowing-card]::before {
+    background:repeating-linear-gradient(-47deg,transparent 0 10px,var(--desk-tint) 11px 12px,transparent 13px 20px);
+    mask-image:linear-gradient(230deg,#000,transparent 52%);
+  }
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]::after {content:"↗";display:grid;place-items:center;position:absolute;inset:16px 16px auto auto;width:28px;height:28px;border:1px solid var(--desk-line);border-radius:50%;background:#fff9;color:var(--desk-ink);font:600 16px/1 system-ui;box-shadow:none}
+  html body.ul-today .td-actions .td-act .lesson-art {position:absolute;inset:6px 46px auto auto;width:105px;height:84px;margin:0;filter:drop-shadow(0 3px 1px #17264b30)}
+  html body.ul-today .td-actions .studio-phase {display:flex;align-items:center;flex-wrap:wrap;gap:7px;align-self:flex-start;margin:0 auto auto 0;padding:0 84px 20px 0;max-width:100%;box-sizing:border-box;color:var(--desk-ink);font-size:10.5px;line-height:1.3;font-weight:730;text-transform:uppercase;letter-spacing:.065em}
+  html body.ul-today .td-actions .studio-phase em {font-style:normal;letter-spacing:0;font-variant-numeric:tabular-nums;border:1px solid currentColor;padding:3px 5px;background:transparent;border-radius:5px}
+  html body.ul-today .td-actions .td-act[data-an-glowing-card] b {color:var(--desk-ink);font-size:clamp(22px,2vw,28px);letter-spacing:-.047em;line-height:1.1}
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]>span {color:var(--desk-ink);font-size:15px;line-height:1.43;max-width:32ch}
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]:focus-visible {outline:3px solid #123d70;outline-offset:3px}
+  /* Interaction design inspired by Animata Glowing Card (MIT, no source copied).
+     The colored rim follows the action, not the cursor, and never raises the card. */
+  html body.ul-today .td-actions .td-act[data-an-glowing-card] {
+    --desk-active-rim:0 3px 0 var(--desk-line),0 0 0 2px color-mix(in srgb,var(--desk-line) 54%,transparent),0 5px 16px -6px var(--desk-line),inset 0 0 0 1px var(--desk-ink);
+  }
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]:is(:focus-visible,:active) {box-shadow:var(--desk-active-rim)!important}
+  @media (hover:hover) and (pointer:fine) {
+    html body.ul-today .td-actions .td-act[data-an-glowing-card]:hover {box-shadow:var(--desk-active-rim)!important}
+  }
+  body.ul-today .td-files a,body.ul-today .td-more a {border-radius:12px;box-shadow:none;border:1px solid #d4d9d9}
+  body.ul-today .td-sample {border-color:#c5b6f4;background:#f5f1ff;box-shadow:none}
+  body.ul-today .td-sample .td-continue-ico {background:#e2d5ff;color:#583599}
+  body.ul-today .td-sample .td-go {color:#4a2b85;background:#e9ddff;border-color:#b39cdf}
+  body.ul-today .td-lists .td-list h2 {font-size:clamp(19px,2vw,25px);letter-spacing:-.04em;color:var(--studio-ink)}
+  body.ul-today .td-lists .td-tool {border-radius:14px;border-color:var(--td-tile-stroke,#bbcae2);box-shadow:none}
+  @media(max-width:760px){
+    body.ul-today .studio-hero {grid-template-columns:minmax(0,1fr) minmax(120px,.43fr);gap:8px}
+    html body.ul-today .td-actions .td-act[data-an-glowing-card] {padding:16px;min-height:206px}
+    html body.ul-today .td-actions .td-act .lesson-art {width:64px;height:57px;right:18px;top:35px}
+    html body.ul-today .td-actions .studio-phase {padding-right:14px}
+  }
+  /* Text and artwork never share a cell, even when Kazakh labels wrap. */
+  @media(min-width:961px){
+    html body.ul-today .td-actions .td-act[data-an-glowing-card] {display:grid;grid-template-columns:minmax(0,1fr) 92px 12px;grid-template-rows:minmax(66px,max-content) auto 1fr;justify-content:stretch;align-items:end}
+    html body.ul-today .td-actions .studio-phase {grid-column:1;grid-row:1;align-self:start;width:100%;margin:0;padding:0;align-content:start;align-items:start}
+    html body.ul-today .td-actions .td-act .lesson-art {grid-column:2;grid-row:1;align-self:start;position:static;width:92px;height:72px;inset:auto;margin:-10px 0 0}
+    html body.ul-today .td-actions .td-act[data-an-glowing-card]>b {grid-column:1/-1;grid-row:2}
+    html body.ul-today .td-actions .td-act[data-an-glowing-card]>span {grid-column:1/-1;grid-row:3;align-self:start}
+  }
+  /* Compact landscape and tablet: give artwork its own row rather than laying
+     it over the translated phase or title. The three action headings align. */
+  @media(min-width:621px) and (max-width:960px) {
+    html body.ul-today .td-actions .td-act[data-an-glowing-card] {justify-content:flex-start;padding:16px;gap:7px}
+    html body.ul-today .td-actions .studio-phase {padding:0 32px 0 0;margin:0;min-height:29px;align-content:flex-start}
+    html body.ul-today .td-actions .td-act .lesson-art {position:static;align-self:flex-start;flex:none;width:67px;height:58px;inset:auto;margin:0}
+    html body.ul-today .td-actions .td-act[data-an-glowing-card] b {font-size:21px}
+  }
+  @media(max-width:620px){
+    body.ul-today .studio-hero {grid-template-columns:1fr}
+    body.ul-today .studio-still {display:none}
+    body.ul-today .studio-meta {gap:8px}
+    body.ul-today .studio-label {font-size:10.5px}
+    body.ul-today .studio-meta .td-date {font-size:11px;padding-inline-start:8px}
+    body.ul-today .studio-copy .td-title {margin:11px 0 16px;font-size:clamp(29px,7.5vw,39px)!important}
+    body.ul-today .studio-copy #privacyMode {margin-top:10px!important;font-size:11.5px!important}
+    html body.ul-today .td-actions {grid-template-columns:1fr;gap:10px;margin-top:16px}
+    html body.ul-today .td-actions .td-act[data-an-glowing-card] {padding:14px 48px 14px 79px;gap:4px;min-height:105px;border-radius:18px}
+    html body.ul-today .td-actions .td-act .lesson-art {inset:50% auto auto 8px;width:61px;height:55px;translate:0 -50%;animation:none}
+    html body.ul-today .td-actions .studio-phase {padding:0;margin:0;gap:5px;font-size:9px}
+    html body.ul-today .td-actions .studio-phase em {padding:1px 4px}
+    html body.ul-today .td-actions .td-act[data-an-glowing-card]::after {inset:14px 12px auto auto;width:24px;height:24px;font-size:14px}
+    html body.ul-today .td-actions .td-act[data-an-glowing-card] b {font-size:20px}
+    html body.ul-today .td-actions .td-act[data-an-glowing-card]>span {font-size:13px;line-height:1.38}
+  }
+  @media(max-width:350px){html body.ul-today .td-actions .td-act[data-an-glowing-card] {padding-inline:65px 29px}html body.ul-today .td-actions .td-act .lesson-art{left:4px;width:55px}}
+}
+@media print {.studio-still,.studio-phase{display:none!important}}
+@media screen {
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]::after {
+    content:""!important;
+    --desk-next:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8h9m-4-4 4 4-4 4' stroke='%232d455f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background:#fff9 var(--desk-next) center/15px 15px no-repeat!important;
+  }
+  body.ul-today .studio-copy #privacyMode {font-size:13px!important;max-width:74ch}
+  @media(max-width:620px){body.ul-today .studio-copy #privacyMode {font-size:12.5px!important}}
+  body.ul-today .desk-navlabel [lang=kk],html:lang(kk) body.ul-today .desk-navlabel [lang=ru] {display:none!important}
+  html:lang(kk) body.ul-today .desk-navlabel [lang=kk]{display:inline!important}
+}
+
+/* Independently written, CSS-only interpretations of Animata's Slide Arrow
+   Button and Work Button; https://animata.design/docs/button/slide-arrow-button
+   and https://animata.design/docs/button/work-button (upstream MIT).
+   Only the ink travels: links and their translated labels stay in place. */
+@media screen {
+  body.ul-today .td-files a span[lang] {position:relative}
+  body.ul-today .td-files a span[lang]::after {
+    content:"";position:absolute;inset:auto 0 -2px;height:2px;border-radius:2px;
+    background:currentColor;pointer-events:none;transform:scaleX(0);transform-origin:left;
+  }
+  body.ul-today .td-files a:is(:focus-visible,:active) span[lang]::after {transform:scaleX(1)}
+  @media (hover:hover) and (pointer:fine) {
+    body.ul-today .td-files a:hover span[lang]::after {transform:scaleX(1)}
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]::after {
+    background-image:var(--desk-next),var(--desk-next)!important;
+    background-size:15px 15px,15px 15px!important;background-repeat:no-repeat!important;
+    background-position:center,calc(50% - 28px) center!important;
+    transition:background-position 200ms cubic-bezier(.23,.75,.26,1),transform 160ms ease-out!important;
+  }
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]:focus-visible::after {background-position:calc(50% + 28px) center,center!important}
+  body.ul-today .td-files a span[lang]::after {transition:transform 175ms cubic-bezier(.23,.75,.26,1)}
+  @media (hover:hover) and (pointer:fine) {
+    html body.ul-today .td-actions .td-act[data-an-glowing-card]:hover::after {background-position:calc(50% + 28px) center,center!important}
+  }
+}
+@media screen and (prefers-reduced-motion:reduce) {
+  /* Global motion defaults use .01ms; make this underline truly instantaneous. */
+  body.ul-today .td-files a span[lang]::after {transition:none!important}
+}

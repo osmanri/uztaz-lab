@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -745,6 +745,30 @@
   </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<style>
+    #tileInteractionContainer,#textInputContainer,#btnNextExercise,#btnCheckAnswer{min-width:0;}
+    #btnNextExercise[hidden],#btnCheckAnswer[hidden],#tileInteractionContainer[hidden],#textInputContainer[hidden]{display:none!important}
+    .token-actions {display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.6rem 0}
+    .token-actions button,.word-tile,.workbench-actions button {min-height:44px;min-width:44px;}
+    .word-tile {font:inherit;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+    .word-tile[aria-pressed=true]{border:2px solid #234ba1;background:#eaf1ff;color:#172b51;}
+    #targetSlot .token-gap {align-self:center;padding:.3rem .4rem;color:#7b2916;border:2px dashed #9e4229;border-radius:.42rem;
+      font:650 .82rem/1.35 var(--font-body,system-ui);background:#fff7ef;}
+    #targetSlot .tile-flag{background:#922b16;color:white;display:inline-grid;place-items:center;min-width:1.05em;height:1.05em;
+      margin-left:.32em;border-radius:50%;font:750 .88rem/1 system-ui;vertical-align:middle;}
+    #targetSlot .tile-flag::after{content:'!';}
+    .word-tile.token-error{box-shadow:inset 0 -4px #a83212;border-color:#a83212;}
+    #tileTools button:disabled{opacity:.53;cursor:not-allowed;}
+    .token-guide,#tokenStatus {font-size:.88rem;color:#344862;line-height:1.5;margin-block:.55rem;}
+    #tokenStatus {font-weight:650;}
+    .grade-line {line-height:1.5;margin:.25rem 0;color:#122f48;}
+    .grade-line[data-ok=false]{color:#852710;}
+    main :focus-visible{outline:3px solid #274a99;outline-offset:2px;}
+    @media(max-width:700px){header,.nav-bar{position:static!important;}main,.header-container,.session-hud,.workbench-card{min-width:0;}
+       .workbench-card{padding:.85rem;}.sentence-target-slot,.words-pool{padding:.6rem;gap:.45rem}
+       .header-actions,.card-title,.card-title > div {flex-wrap:wrap}.builder-table{min-width:36rem;}
+    }
+  </style><script src="/assets/js/tool-tab-title.js?v=1" defer data-ru="Sentence Builder — Конструктор предложений | Ұстаз Лаб" data-kk="Сөйлем құрастыру жаттықтырғышы"></script>
 </head>
 <body>
 
@@ -809,7 +833,7 @@
         <div class="hud-topic-box">
           <span class="hud-level-badge badge-a1" id="hudLevelBadge">A1</span>
           <div>
-            <div style="font-weight: 800; font-size: 1.1rem; color: var(--text);" id="hudSetTitle">A1 — Word Order</div>
+            <div style="font-weight: 800; font-size: 1.1rem; color: var(--text);" id="hudSetTitle" data-noi18n>A1 — Word Order</div>
             <div style="font-size: 0.8rem; color: var(--text-muted);" id="hudExerciseIndex">Задание 1 из 10</div>
           </div>
         </div>
@@ -850,8 +874,8 @@
               <span id="promptInstruction">Составьте грамматически правильное предложение из слов:</span>
               <button class="btn btn-sm btn-outline no-print" id="btnSpeakPrompt" title="Озвучить" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;">🔊 Озвучить</button>
             </div>
-            <div class="exercise-prompt-text" id="promptMainText">I eat an apple every morning.</div>
-            <div class="exercise-prompt-sub" id="promptSubText">Перевод: Я ем яблоко каждое утро.</div>
+            <div class="exercise-prompt-text" id="promptMainText" data-noi18n>I eat an apple every morning.</div>
+            <div class="exercise-prompt-sub" id="promptSubText" data-noi18n>Перевод: Я ем яблоко каждое утро.</div>
           </div>
 
           <!-- Dynamic Interaction Mode Container -->
@@ -859,6 +883,12 @@
             <!-- Mode A & B & E: Target Slot & Words Pool -->
             <div id="tileInteractionContainer">
               <div class="sentence-target-slot empty" id="targetSlot" data-placeholder="Нажимайте на слова ниже или перетаскивайте их сюда..."></div>
+              <p class="token-guide" id="tokenGuide"></p>
+              <div class="token-actions" id="tileTools" role="group">
+                <button type="button" class="btn btn-outline" id="moveLeft"></button><button type="button" class="btn btn-outline" id="moveRight"></button>
+                <button type="button" class="btn btn-outline" id="removeTile"></button><button type="button" class="btn btn-outline" id="undoMove"></button>
+              </div>
+              <div id="tokenStatus" data-noi18n role="status" aria-live="polite"></div>
               <div class="words-pool" id="wordsPool"></div>
             </div>
 
@@ -869,7 +899,7 @@
           </div>
 
           <!-- Feedback Box -->
-          <div class="feedback-box" id="feedbackBox"></div>
+          <div class="feedback-box" id="feedbackBox" role="status" aria-live="polite" tabindex="-1"></div>
         </div>
 
         <!-- Action Toolbar -->
@@ -2247,11 +2277,54 @@
       }
     };
 
+    const el=id=>document.getElementById(id);
+    const tr=(ru,kz,en)=>STATE.lang==='kz'?kz:STATE.lang==='en'?en:ru;
+    let selectedId=null,undoStack=[],badIds=new Set(),gaps=[],solved=false,lastAttempt='',evaluation=null;
+    const tokenize=text=>String(text||'').match(/[\p{L}\p{N}]+(?:['’‘`-][\p{L}\p{N}]+)*|[^\s]/gu)||[];
+    const isWord=s=>/[\p{L}\p{N}]/u.test(s);
+    function groupTokens(ex){
+      const parts=tokenize(ex.target);
+      if(STATE.activeMode!=='blocks'||!Array.isArray(ex.blocks))return parts;
+      // Keep the lesson's phrase boundaries but make every punctuation mark movable.
+      const groups=[],out=[];let n=0;
+      ex.blocks.forEach((b,g)=>tokenize(b).filter(isWord).forEach(()=>groups[n++]=g));
+      let k=0,last=-1;
+      parts.forEach(t=>{
+        if(!isWord(t)){out.push(t);last=-1;}
+        else {const g=groups[k++]??k+10000;if(g===last)out[out.length-1]+=' '+t;else out.push(t);last=g;}
+      });return out;
+    }
+    function analyse(parts){
+      const words=[],marks=[],wordIds=[],markIds=[],at=[];
+      for(const item of parts){
+        for(const v of tokenize(item.text)){
+          if(isWord(v)){
+            for(const w of normalizeSentence(v).split(' ')){words.push(w);wordIds.push(item.id);}
+          }else{at.push(words.length);marks.push(v);markIds.push(item.id);}
+        }
+      }
+      return {words,marks:marks.map((v,i)=>(at[i]===0?'start':at[i]===words.length?'end':at[i])+':'+v),at,wordIds,markIds};
+    }
+    function compare(attempt,ex){
+      const typed=STATE.activeMode==='transform', refs=typed&&ex.transformTarget?[ex.transformTarget,...(ex.alternatives||[])]:[ex.target,...(!ex.transformTarget?(ex.alternatives||[]):[])];
+      const got=analyse(attempt);
+      let best;
+      for(const ref of refs){
+        const want=analyse([{text:ref}]);
+        const diff=(a,b)=>{let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;return i===a.length&&i===b.length?-1:i;};
+        const w=diff(got.words,want.words),m=diff(got.marks,want.marks);
+        // Use one complete reference for both checks; never combine two alternatives.
+        const rank=(w<0?1000000:w*20)+(m<0?10:0);
+        if(!best||rank>best.rank)best={w,m,rank,got,want,ref};
+      }
+      return best;
+    }
+
     // --- LOCAL STORAGE ---
     const STORAGE_KEY = 'ustazlab_sentence_builder_v1';
     function loadStorage() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = window.ULPrivate.local.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed.lang) STATE.lang = parsed.lang;
@@ -2266,7 +2339,7 @@
     }
     function saveStorage() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        window.ULPrivate.local.setItem(STORAGE_KEY, JSON.stringify({
           lang: STATE.lang,
           customSets: STATE.customSets,
           errorRegistry: STATE.errorRegistry,
@@ -2364,27 +2437,6 @@
       return s.trim().toLowerCase();
     }
 
-    function checkAnswerAgainstTarget(userStr, currentEx) {
-      const normUser = normalizeSentence(userStr);
-      const normTarget = normalizeSentence(currentEx.target);
-
-      if (normUser === normTarget) return true;
-
-      // Check predefined alternatives
-      if (Array.isArray(currentEx.alternatives)) {
-        for (const alt of currentEx.alternatives) {
-          if (normUser === normalizeSentence(alt)) return true;
-        }
-      }
-
-      // Check transform target if in transform mode
-      if (STATE.activeMode === 'transform' && currentEx.transformTarget) {
-        if (normUser === normalizeSentence(currentEx.transformTarget)) return true;
-      }
-
-      return false;
-    }
-
     // --- INITIALIZATION ---
     document.addEventListener('DOMContentLoaded', () => {
       loadStorage();
@@ -2410,14 +2462,22 @@
           setLanguage(btn.getAttribute('data-lang'));
         });
       });
-      setLanguage(STATE.lang);
+      const explicit=new URLSearchParams(location.search).get('lang');
+      setLanguage(explicit==='kk'?'kz':explicit==='ru'?'ru':STATE.lang==='en'?'en':window.UL_I18N?.lang==='kk'?'kz':STATE.lang);
     }
 
     function setLanguage(lang) {
       if (!I18N[lang]) return;
-      STATE.lang = lang;
+      STATE.lang = lang; document.documentElement.lang=lang==='kz'?'kk':lang;
+      el('targetSlot').dataset.placeholder=tr('Добавляйте слова и знаки из набора ниже.','Төменнен сөздер мен тыныс белгілерін қосыңыз.','Add words and punctuation from the tiles below.');
+      el('tokenGuide').textContent=tr('Выберите плитку в предложении. Стрелки изменят её место. Последнее действие можно отменить.',
+        'Сөйлемдегі тақташаны таңдаңыз. Оны көрсеткілермен жылжытыңыз. Соңғы әрекетті болдырмауға болады.',
+        'Select a tile in your sentence. Use the arrows to move it, or undo your last edit.');
+      el('tileTools').setAttribute('aria-label',tr('Редактирование предложения','Сөйлемді өңдеу','Edit sentence'));
+      el('moveLeft').textContent=tr('← Раньше','← Алға','← Earlier');el('moveRight').textContent=tr('Позже →','Кейін →','Later →');
+      el('removeTile').textContent=tr('Вернуть в набор','Жинаққа қайтару','Return to pool');el('undoMove').textContent=tr('Отменить действие','Әрекетті болдырмау','Undo edit');
       document.querySelectorAll('.lang-btn').forEach(b => {
-        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===lang));
       });
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -2426,7 +2486,8 @@
       });
 
       renderSetsGrid();
-      updatePromptDisplay();
+      updatePromptDisplay();if(STATE.sessionExercises.length){updateHudMetrics();renderTilesSlots();if(evaluation)showEvaluation(evaluation);}
+
       saveStorage();
     }
 
@@ -2512,7 +2573,8 @@
     }
 
     function updateHudMetrics() {
-      document.getElementById('hudExerciseIndex').innerText = `Задание ${STATE.currentIndex + 1} из ${STATE.sessionExercises.length}`;
+      const i=STATE.currentIndex+1,n=STATE.sessionExercises.length;
+      el('hudExerciseIndex').textContent=tr('Задание '+i+' из '+n,n+' тапсырманың '+i+'-сі','Exercise '+i+' of '+n);
       document.getElementById('hudCorrectCount').innerText = STATE.correctCount;
       document.getElementById('hudErrorCount').innerText = STATE.errorCount;
     }
@@ -2526,6 +2588,9 @@
 
       const ex = STATE.sessionExercises[STATE.currentIndex];
       STATE.hintStage = 0;
+      undoStack=[];selectedId=null;solved=false;badIds.clear();gaps=[];lastAttempt='';evaluation=null;
+      el('btnCheckAnswer').disabled=false;el('btnNextExercise').hidden=true;el('btnCheckAnswer').hidden=false;
+      el('btnHint').disabled=false;el('btnResetCurrent').disabled=false;el('textAnswerInput').disabled=false;
       STATE.placedTokens = [];
       STATE.availableTokens = [];
 
@@ -2543,19 +2608,12 @@
       const inputArea = document.getElementById('textInputContainer');
 
       // Select tokens source depending on mode
-      let rawTokens = [];
-      if (STATE.activeMode === 'blocks' && Array.isArray(ex.blocks)) {
-        rawTokens = [...ex.blocks];
-      } else if (Array.isArray(ex.tokens)) {
-        rawTokens = [...ex.tokens];
-      } else {
-        // Fallback: split sentence
-        rawTokens = ex.target.replace(/[.,!?;:]/g, "").split(' ');
-      }
+      const rawTokens=groupTokens(ex);
+      tileArea.hidden=STATE.activeMode==='transform';inputArea.hidden=!tileArea.hidden;
 
       // Assign UNIQUE IDs to prevent bug with duplicates (e.g. "that that")
       STATE.availableTokens = rawTokens.map((t, i) => ({
-        id: `tok_${i}_${t}`,
+        id: `tok_${i}`,
         text: t,
         used: false
       }));
@@ -2587,12 +2645,13 @@
 
       if (STATE.activeMode === 'assemble') {
         instEl.innerText = STATE.lang === 'ru' ? 'Соберите предложение из слов:' : (STATE.lang === 'kz' ? 'Сөздерден сөйлем құрастырыңыз:' : 'Assemble the sentence from words:');
-        mainEl.innerText = ex.target.replace(/[.,!?;:]/g, "");
-        subEl.innerText = (STATE.lang === 'kz' && ex.kz) ? `Аудармасы: ${ex.kz}` : (ex.ru ? `Перевод: ${ex.ru}` : '');
+        mainEl.textContent=(STATE.lang==='kz'&&ex.kz)||ex.ru||tr('Соберите фразу.','Сөйлемді жинаңыз.','Build the sentence.');
+        subEl.textContent='';
+        subEl.textContent=tr('Добавьте слова и знаки препинания.','Сөздер мен тыныс белгілерін қосыңыз.','Include the words and punctuation.');
       } else if (STATE.activeMode === 'translate') {
         instEl.innerText = STATE.lang === 'ru' ? 'Постройте английское предложение по переводу:' : (STATE.lang === 'kz' ? 'Аударма бойынша ағылшын сөйлемін құраңыз:' : 'Translate and build the English sentence:');
         mainEl.innerText = (STATE.lang === 'kz' && ex.kz) ? ex.kz : (ex.ru || ex.target);
-        subEl.innerText = STATE.lang === 'ru' ? 'Выберите слова в правильном порядке' : 'Дұрыс ретпен таңдаңыз';
+        subEl.innerText = tr('Выберите слова в правильном порядке','Дұрыс ретпен таңдаңыз','Choose the words in the correct order');
       } else if (STATE.activeMode === 'blank') {
         instEl.innerText = STATE.lang === 'ru' ? 'Заполните пропущенное слово:' : (STATE.lang === 'kz' ? 'Бос орынды толтырыңыз:' : 'Fill in the blank:');
         const blank = ex.blankWord || ex.tokens[1] || '___';
@@ -2605,116 +2664,99 @@
       } else if (STATE.activeMode === 'blocks') {
         instEl.innerText = STATE.lang === 'ru' ? 'Расположите смысловые блоки в правильном порядке:' : 'Мағыналық блоктарды дұрыс ретпен орналастырыңыз:';
         mainEl.innerText = (STATE.lang === 'kz' && ex.kz) ? ex.kz : (ex.ru || ex.target);
-        subEl.innerText = ex.formula ? `Схема: ${ex.formula}` : '';
+        subEl.textContent = ex.formula ? tr('Схема: ','Сұлба: ','Pattern: ') + ex.formula : '';
       }
     }
 
     // --- RENDER INTERACTIVE TILES ---
-    function renderTilesSlots() {
-      const targetSlot = document.getElementById('targetSlot');
-      const wordsPool = document.getElementById('wordsPool');
-
-      targetSlot.innerHTML = '';
-      wordsPool.innerHTML = '';
-
-      targetSlot.classList.toggle('empty', STATE.placedTokens.length === 0);
-
-      // Render placed tokens in target slot
-      STATE.placedTokens.forEach((tok, idx) => {
-        const div = document.createElement('div');
-        div.className = 'word-tile placed' + (STATE.activeMode === 'blocks' ? ' block-tile' : '');
-        div.innerText = tok.text;
-        div.draggable = true;
-        div.setAttribute('data-id', tok.id);
-
-        // Click to return to pool
-        div.addEventListener('click', () => {
-          returnTokenToPool(tok);
-        });
-
-        // Reordering Drag Events inside target slot
-        div.addEventListener('dragstart', (e) => {
-          e.dataTransfer.setData('text/plain', idx);
-          div.style.opacity = '0.5';
-        });
-        div.addEventListener('dragend', () => div.style.opacity = '1');
-        div.addEventListener('dragover', (e) => e.preventDefault());
-        div.addEventListener('drop', (e) => {
-          e.preventDefault();
-          const fromIdx = parseInt(e.dataTransfer.getData('text/plain'));
-          if (!isNaN(fromIdx) && fromIdx !== idx) {
-            const moved = STATE.placedTokens.splice(fromIdx, 1)[0];
-            STATE.placedTokens.splice(idx, 0, moved);
-            renderTilesSlots();
-          }
-        });
-
-        targetSlot.appendChild(div);
-      });
-
-      // Target slot drop handler for incoming tiles from pool
-      targetSlot.ondragover = (e) => {
-        e.preventDefault();
-        targetSlot.classList.add('drag-over');
+    function displayTools(){
+      const i=STATE.placedTokens.findIndex(t=>t.id===selectedId), t=STATE.placedTokens[i];
+      el('moveLeft').disabled=solved||i<1;el('moveRight').disabled=solved||i<0||i>=STATE.placedTokens.length-1;
+      el('removeTile').disabled=solved||i<0;el('undoMove').disabled=solved||!undoStack.length;
+      el('tokenStatus').textContent=t?tr('Выбрано: ','Таңдалды: ','Selected: ')+t.text+' · '+(i+1)+' / '+STATE.placedTokens.length:'';
+    }
+    function currentTile(){return el('targetSlot').querySelector('[aria-pressed="true"]');}
+    function remember(){
+      undoStack.push({ids:STATE.placedTokens.map(t=>t.id),sel:selectedId});
+      if(undoStack.length>120)undoStack.shift();
+    }
+    function clearFeedback(){
+      evaluation=null;badIds.clear();gaps=[];const fb=el('feedbackBox');fb.className='feedback-box';fb.replaceChildren();
+    }
+    function finishEdit(focus){
+      clearFeedback();renderTilesSlots();
+      if(focus==='pool') (el('wordsPool').querySelector('button:not(:disabled)')||currentTile())?.focus({preventScroll:true});
+      else if(focus==='selected')(currentTile()||el('wordsPool').querySelector('button:not(:disabled)'))?.focus({preventScroll:true});
+    }
+    function selectTile(id){
+      selectedId=id;
+      el('targetSlot').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
+      displayTools();
+    }
+    function move(id,to,focus){
+      const from=STATE.placedTokens.findIndex(t=>t.id===id);
+      if(solved||from<0||to<0||to>=STATE.placedTokens.length||from===to)return;
+      remember();const [t]=STATE.placedTokens.splice(from,1);STATE.placedTokens.splice(to,0,t);selectedId=t.id;finishEdit(focus);
+    }
+    function placeToken(tok,at=STATE.placedTokens.length,keyboard=false){
+      if(solved||!tok||tok.used)return;
+      remember();tok.used=true;STATE.placedTokens.splice(at,0,tok);selectedId=tok.id;finishEdit(keyboard?'pool':null);
+    }
+    function removeSelected(){
+      const i=STATE.placedTokens.findIndex(t=>t.id===selectedId);
+      if(i<0||solved)return;remember();STATE.placedTokens.splice(i,1)[0].used=false;
+      selectedId=STATE.placedTokens[Math.min(i,STATE.placedTokens.length-1)]?.id||null;finishEdit('selected');
+    }
+    function undo(){
+      if(!undoStack.length||solved)return;const prev=undoStack.pop(),map=new Map(STATE.availableTokens.map(t=>[t.id,t]));
+      STATE.placedTokens=prev.ids.map(id=>map.get(id));STATE.availableTokens.forEach(t=>t.used=prev.ids.includes(t.id));selectedId=prev.sel;finishEdit('selected');
+    }
+    function renderTilesSlots(){
+      const dest=el('targetSlot'),pool=el('wordsPool');dest.replaceChildren();pool.replaceChildren();dest.classList.toggle('empty',!STATE.placedTokens.length);
+      const name=(t,idx,placed)=>{
+        const duplicates=STATE.availableTokens.filter(x=>x.text===t.text).sort((a,b)=>Number(a.id.slice(4))-Number(b.id.slice(4)));
+        const marks={',':tr('запятая','үтір','comma'),'.':tr('точка','нүкте','period'),'?':tr('вопросительный знак','сұрақ белгісі','question mark'),'!':tr('восклицательный знак','леп белгісі','exclamation mark'),';':tr('точка с запятой','нүктелі үтір','semicolon'),':':tr('двоеточие','қос нүкте','colon')};
+        return (marks[t.text]?t.text+' · '+marks[t.text]:t.text)+(duplicates.length>1?' · '+tr('копия ','дана ','copy ')+(duplicates.indexOf(t)+1)+' / '+duplicates.length:'')+(placed?' · '+tr('место ','орын ','position ')+(idx+1):'');
       };
-      targetSlot.ondragleave = () => targetSlot.classList.remove('drag-over');
-      targetSlot.ondrop = (e) => {
-        e.preventDefault();
-        targetSlot.classList.remove('drag-over');
-        const tokId = e.dataTransfer.getData('tokenId');
-        if (tokId) {
-          const tok = STATE.availableTokens.find(t => t.id === tokId && !t.used);
-          if (tok) placeToken(tok);
+      const button=(t,i,placed)=>{
+        const b=document.createElement('button');b.type='button';b.textContent=t.text;b.dataset.id=t.id;b.dataset.an='none';b.setAttribute('data-noi18n','');
+        b.className='word-tile'+(placed?' placed':'')+(!placed&&t.used?' in-pool-used':'')+(STATE.activeMode==='blocks'?' block-tile':'');
+        b.disabled=solved||(!placed&&t.used);b.draggable=!b.disabled;
+        b.setAttribute('aria-label',name(t,i,placed));if(placed){b.setAttribute('aria-pressed',String(t.id===selectedId));b.classList.toggle('token-error',badIds.has(t.id));if(badIds.has(t.id)){
+          b.setAttribute('aria-invalid','true');b.setAttribute('aria-label',name(t,i,true)+' · '+tr('проверить это место','осы орынды тексеріңіз','check this position'));
+          const flag=document.createElement('span');flag.className='tile-flag';flag.setAttribute('aria-hidden','true');b.append(flag);
+        }}
+        b.onclick=e=>placed?selectTile(t.id):placeToken(t,STATE.placedTokens.length,e.detail===0);
+        b.ondragstart=e=>{e.dataTransfer.setData(placed?'text/x-placed':'text/x-pool',t.id);};
+        if(placed){
+          b.ondragover=e=>e.preventDefault();b.ondrop=e=>{e.preventDefault();e.stopPropagation();
+            const from=e.dataTransfer.getData('text/x-placed');if(from)move(from,i,'selected');else placeToken(STATE.availableTokens.find(t=>t.id===e.dataTransfer.getData('text/x-pool')),i);};
+          b.onkeydown=e=>{if(e.altKey&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(t.id,i+(e.key==='ArrowLeft'?-1:1),'selected');}};
         }
+        return b;
       };
-
-      // Render available tokens in pool
-      STATE.availableTokens.forEach(tok => {
-        const div = document.createElement('div');
-        div.className = 'word-tile' + (tok.used ? ' in-pool-used' : '') + (STATE.activeMode === 'blocks' ? ' block-tile' : '');
-        div.innerText = tok.text;
-        div.draggable = !tok.used;
-        div.setAttribute('data-id', tok.id);
-
-        div.addEventListener('click', () => {
-          if (!tok.used) placeToken(tok);
-        });
-
-        div.addEventListener('dragstart', (e) => {
-          e.dataTransfer.setData('tokenId', tok.id);
-        });
-
-        wordsPool.appendChild(div);
+      const insertGap=after=>gaps.filter(g=>g.after===after).forEach(g=>{
+        const span=document.createElement('span');span.className='token-gap';span.dataset.kind=g.kind;
+        span.textContent=g.kind==='word'?tr('Слово?','Сөз?','Word?'):tr('Знак?','Белгі?','Mark?');dest.append(span);
       });
-    }
-
-    function placeToken(tok) {
-      tok.used = true;
-      STATE.placedTokens.push(tok);
-      renderTilesSlots();
-    }
-
-    function returnTokenToPool(tok) {
-      const pIdx = STATE.placedTokens.findIndex(t => t.id === tok.id);
-      if (pIdx !== -1) {
-        STATE.placedTokens.splice(pIdx, 1);
-        const avail = STATE.availableTokens.find(t => t.id === tok.id);
-        if (avail) avail.used = false;
-        renderTilesSlots();
-      }
+      insertGap(null);STATE.placedTokens.forEach((t,i)=>{dest.append(button(t,i,true));insertGap(t.id);});STATE.availableTokens.forEach((t,i)=>pool.append(button(t,i,false)));
+      dest.ondragover=e=>e.preventDefault();dest.ondrop=e=>{e.preventDefault();
+        const from=e.dataTransfer.getData('text/x-placed');if(from)move(from,STATE.placedTokens.length-1,'selected');else placeToken(STATE.availableTokens.find(t=>t.id===e.dataTransfer.getData('text/x-pool')));};
+      displayTools();
     }
 
     // --- CHECK ANSWER ACTION ---
     function setupTrainingActions() {
       document.getElementById('btnCheckAnswer').addEventListener('click', handleCheckAnswer);
-      document.getElementById('btnResetCurrent').addEventListener('click', () => {
-        STATE.placedTokens = [];
-        STATE.availableTokens.forEach(t => t.used = false);
-        renderTilesSlots();
-        const fb = document.getElementById('feedbackBox');
-        fb.className = 'feedback-box';
-        fb.innerHTML = '';
-      });
+      el('moveLeft').onclick=()=>move(selectedId,STATE.placedTokens.findIndex(t=>t.id===selectedId)-1,'selected');
+      el('moveRight').onclick=()=>move(selectedId,STATE.placedTokens.findIndex(t=>t.id===selectedId)+1,'selected');
+      el('removeTile').onclick=removeSelected;el('undoMove').onclick=undo;
+      el('textAnswerInput').addEventListener('input',clearFeedback);
+      el('btnResetCurrent').onclick=()=>{
+        if(solved)return;
+        if(STATE.activeMode==='transform'){el('textAnswerInput').value='';clearFeedback();el('textAnswerInput').focus();return;}
+        if(!STATE.placedTokens.length)return;remember();STATE.placedTokens=[];STATE.availableTokens.forEach(t=>t.used=false);selectedId=null;finishEdit('pool');
+      };
 
       document.getElementById('btnHint').addEventListener('click', handleHintClick);
 
@@ -2733,63 +2775,49 @@
       });
     }
 
-    function handleCheckAnswer() {
-      const ex = STATE.sessionExercises[STATE.currentIndex];
-      let userSentence = '';
-
-      if (STATE.activeMode === 'transform') {
-        userSentence = document.getElementById('textAnswerInput').value;
-      } else {
-        userSentence = STATE.placedTokens.map(t => t.text).join(' ');
+    function showEvaluation(r){
+      const ok=r.w<0&&r.m<0,fb=el('feedbackBox');fb.className='feedback-box show '+(ok?'success':'error');fb.replaceChildren();badIds.clear();gaps=[];
+      const actual=r.got.marks[r.m],wanted=r.want.marks[r.m];
+      const missing=!actual || (actual!==wanted && r.want.marks.indexOf(actual,r.m+1)!==-1 && r.got.marks.indexOf(wanted,r.m+1)===-1);
+      const source=missing?r.want:r.got, p=source.at[r.m]??0;
+      const around=source.marks[r.m]?.startsWith('end:')?tr('в конце предложения','сөйлемнің соңында','at the end of the sentence'):
+        p===0?tr('перед первым словом','бірінші сөздің алдында','before the first word'):
+        tr('после слова №','мына сөзден кейін: №','after word #')+p;
+      const line=(id,pass,title,detail)=>{const row=document.createElement('p');row.className='grade-line';row.id=id;row.dataset.ok=String(pass);
+        const h=document.createElement('strong');h.textContent=(pass?'✓ ':'✗ ')+title+': ';row.append(h,document.createTextNode(detail));fb.append(row);};
+      line('orderGrade',r.w<0,tr('Порядок слов','Сөздердің реті','Word order'),r.w<0?tr('верно','дұрыс','correct'):tr('проверьте слово №','сөзді тексеріңіз, №','check word #')+(r.w+1));
+      line('punctGrade',r.m<0,tr('Пунктуация','Тыныс белгілері','Punctuation'),r.m<0?tr('верно','дұрыс','correct'):tr('проверьте знак ','белгіні тексеріңіз: ','check the mark ')+around);
+      if(r.w>=0){
+        const aw=r.got.words[r.w],ww=r.want.words[r.w];
+        const wordMissing=!aw||(ww&&r.got.words.length<r.want.words.length&&r.want.words.indexOf(aw,r.w+1)!==-1&&r.got.words.indexOf(ww,r.w+1)===-1);
+        if(wordMissing)gaps.push({kind:'word',after:r.got.wordIds[r.w-1]||null});
+        else badIds.add(r.got.wordIds[r.w]);
       }
-
-      if (!userSentence.trim()) {
-        alert(STATE.lang === 'ru' ? 'Пожалуйста, соберите предложение перед проверкой!' : 'Тексеруден бұрын сөйлемді жинаңыз!');
-        return;
+      if(r.m>=0){
+        if(missing)gaps.push({kind:'punct',after:p===0?null:r.got.wordIds[Math.min(p,r.got.wordIds.length)-1]||null});
+        else badIds.add(r.got.markIds[r.m]);
       }
-
-      const isCorrect = checkAnswerAgainstTarget(userSentence, ex);
-      const fb = document.getElementById('feedbackBox');
-
-      if (isCorrect) {
-        playAudioTone('success');
-        STATE.correctCount++;
-        STATE.stats.totalCorrect++;
-        STATE.stats.totalCompleted++;
-
-        fb.className = 'feedback-box show success';
-        fb.innerHTML = `
-          <strong>✓ ${STATE.lang === 'ru' ? 'Правильно! Отличная работа!' : (STATE.lang === 'kz' ? 'Дұрыс! Өте жақсы!' : 'Correct! Well done!')}</strong>
-          <div style="margin-top: 0.35rem; font-weight:700;">${ex.target}</div>
-          ${ex.expl ? `<div style="font-size:0.85rem; margin-top:0.25rem; opacity:0.9;">💡 ${ex.expl}</div>` : ''}
-        `;
-
-        document.getElementById('btnCheckAnswer').style.display = 'none';
-        document.getElementById('btnNextExercise').style.display = 'inline-flex';
-
-        if (STATE.settings.tts) speakEnglishText(ex.target);
-
-      } else {
-        playAudioTone('error');
-        STATE.errorCount++;
-        STATE.stats.totalErrors++;
-        STATE.stats.totalCompleted++;
-
-        // Record into error registry
-        if (!STATE.errorRegistry[ex.target]) {
-          STATE.errorRegistry[ex.target] = { target: ex.target, ru: ex.ru, kz: ex.kz, errors: 0 };
-        }
-        STATE.errorRegistry[ex.target].errors++;
-
-        fb.className = 'feedback-box show error';
-        fb.innerHTML = `
-          <strong>✗ ${STATE.lang === 'ru' ? 'Порядок слов не совсем верен. Попробуйте скорректировать!' : (STATE.lang === 'kz' ? 'Қате бар. Қайта көріңіз!' : 'Not quite right. Try adjusting the order!')}</strong>
-          <div style="font-size:0.85rem; margin-top:0.25rem;">Воспользуйтесь кнопкой «Подсказка», если затрудняетесь.</div>
-        `;
+      if(ok){const t=document.createElement('p');t.setAttribute('data-noi18n','');t.textContent=r.ref;fb.append(t);}
+      renderTilesSlots();
+    }
+    function handleCheckAnswer(){
+      if(solved)return;
+      const ex=STATE.sessionExercises[STATE.currentIndex],typed=STATE.activeMode==='transform';
+      const parts=typed?[{text:el('textAnswerInput').value}]:STATE.placedTokens;
+      const signature=JSON.stringify(parts.map(x=>x.text));
+      if(!parts.some(x=>x.text.trim())){
+        const fb=el('feedbackBox');fb.className='feedback-box show hint-box';fb.textContent=tr('Сначала составьте ответ.','Алдымен жауап құрастырыңыз.','Build an answer first.');return;
       }
-
-      updateHudMetrics();
-      saveStorage();
+      evaluation=compare(parts,ex);const ok=evaluation.w<0&&evaluation.m<0;
+      if(signature!==lastAttempt){
+        lastAttempt=signature;STATE.stats.totalCompleted++;playAudioTone(ok?'success':'error');
+        if(ok){STATE.correctCount++;STATE.stats.totalCorrect++;}
+        else{STATE.errorCount++;STATE.stats.totalErrors++;if(!STATE.errorRegistry[ex.target])STATE.errorRegistry[ex.target]={target:ex.target,ru:ex.ru,kz:ex.kz,errors:0};STATE.errorRegistry[ex.target].errors++;}
+        updateHudMetrics();saveStorage();
+      }
+      solved=ok;showEvaluation(evaluation);
+      if(ok){el('btnCheckAnswer').hidden=true;el('btnNextExercise').hidden=false;el('btnNextExercise').style.display='inline-flex';
+        el('textAnswerInput').disabled=true;el('btnHint').disabled=true;el('btnResetCurrent').disabled=true;el('btnNextExercise').focus({preventScroll:true});if(STATE.settings.tts)speakEnglishText(evaluation.ref);}
     }
 
     // --- HINT CLICK HANDLER (5 LEVELS) ---
@@ -2800,23 +2828,21 @@
 
       fb.className = 'feedback-box show hint-box';
 
+      const hint=(label,value)=>{
+        const name=document.createElement('strong'),content=document.createElement('span');
+        name.textContent=label;content.textContent=value;content.setAttribute('data-noi18n','');
+        fb.replaceChildren('💡 ',name,' ',content);
+      };
       if (STATE.hintStage === 1) {
-        // First word hint
-        const firstToken = ex.tokens ? ex.tokens[0] : ex.target.split(' ')[0];
-        fb.innerHTML = `💡 <strong>${STATE.lang === 'ru' ? 'Подсказка 1:' : '1-көмек:'}</strong> Первое слово предложения: <strong>«${firstToken}»</strong>`;
+        hint(tr('Первое слово:','Алғашқы сөз:','First word:'), ex.tokens?.[0] || ex.target.split(' ')[0]);
       } else if (STATE.hintStage === 2) {
-        // Word count hint
-        const count = ex.tokens ? ex.tokens.length : ex.target.split(' ').length;
-        fb.innerHTML = `💡 <strong>${STATE.lang === 'ru' ? 'Подсказка 2:' : '2-көмек:'}</strong> Всего слов в предложении: <strong>${count}</strong>`;
+        hint(tr('Всего слов:','Сөз саны:','Words:'), ex.tokens?.length ?? ex.target.split(' ').length);
       } else if (STATE.hintStage === 3) {
-        // Grammar formula
-        fb.innerHTML = `💡 <strong>${STATE.lang === 'ru' ? 'Грамматическая схема:' : 'Сұлба:'}</strong> ${ex.formula || 'Subject + Verb + Object + Place + Time'}`;
+        hint(tr('Грамматическая схема:','Грамматикалық сұлба:','Grammar pattern:'), ex.formula || 'Subject + Verb + Object + Place + Time');
       } else if (STATE.hintStage === 4) {
-        // Translation
-        fb.innerHTML = `💡 <strong>${STATE.lang === 'ru' ? 'Перевод:' : 'Аударма:'}</strong> ${(STATE.lang === 'kz' && ex.kz) ? ex.kz : (ex.ru || ex.target)}`;
+        hint(tr('Перевод:','Аударма:','Translation:'), (STATE.lang === 'kz' && ex.kz) ? ex.kz : (ex.ru || ex.target));
       } else {
-        // Reveal full sentence
-        fb.innerHTML = `💡 <strong>${STATE.lang === 'ru' ? 'Правильный ответ:' : 'Дұрыс жауап:'}</strong> <span style="font-weight:800;">${ex.target}</span>`;
+        hint(tr('Правильный ответ:','Дұрыс жауап:','Correct answer:'),ex.target);
       }
     }
 
@@ -2923,12 +2949,12 @@
               STATE.customSets = STATE.customSets.concat(parsed.customSets);
               saveStorage();
               renderSetsGrid();
-              alert(`Успешно импортировано наборов: ${parsed.customSets.length}`);
+              alert(tr('Импортировано наборов: ','Импортталған жинақ: ','Imported sets: ')+parsed.customSets.length);
             } else {
-              alert('Ошибка формата файла JSON!');
+              alert(tr('Ошибка формата файла JSON!','JSON файлының пішімі дұрыс емес!','Incorrect JSON file format!'));
             }
           } catch (err) {
-            alert('Не удалось прочитать JSON: ' + err.message);
+            alert(tr('Не удалось прочитать JSON.','JSON файлын оқу мүмкін болмады.','Could not read the JSON file.'));
           }
         };
         reader.readAsText(file);
@@ -2953,16 +2979,20 @@
           <div>
             <div class="set-header">
               <span class="hud-level-badge badge-${(s.level || 'a1').toLowerCase()}">${s.level || 'A1'}</span>
-              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">${s.exercises.length} заданий</span>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">${tr('Заданий: ','Тапсырма: ','Exercises: ')}${s.exercises.length}</span>
             </div>
-            <div class="set-title">${s.title}</div>
-            <div class="set-desc">${s.desc || 'Набор практических предложений.'}</div>
+            <div class="set-title" data-noi18n></div>
+            <div class="set-desc" data-noi18n></div>
           </div>
           <div style="display:flex; justify-content:flex-end;">
-            <button class="btn btn-sm btn-brand">Выбрать ➔</button>
+            <button class="btn btn-sm btn-brand">${tr('Выбрать','Таңдау','Select')} ➔</button>
           </div>
         `;
 
+        card.querySelector('.set-title').textContent = s.title;
+        card.querySelector('.set-desc').textContent = s.desc === 'Пользовательский набор упражнений.'
+          ? tr('Пользовательский набор упражнений.','Өз жаттығулар жинағы.','Custom practice set.')
+          : s.desc || tr('Набор практических предложений.','Жаттығу сөйлемдерінің жинағы.','Practice sentences.');
         card.addEventListener('click', () => {
           loadSetAndStartSession(s.id);
           switchTab('training');
@@ -3021,13 +3051,13 @@
             target,
             ru,
             expl,
-            tokens: target.replace(/[.,!?;:]/g, "").split(' ')
+            tokens: tokenize(target).filter(isWord)
           });
         }
       });
 
       if (exercises.length < 2) {
-        alert('Заполните минимум 2 предложения для набора!');
+        alert(tr('Заполните минимум 2 предложения для набора!','Жинаққа кемінде 2 сөйлем енгізіңіз!','Enter at least 2 sentences for the set!'));
         return;
       }
 
@@ -3041,7 +3071,7 @@
 
       STATE.customSets.push(newSet);
       saveStorage();
-      alert('Набор успешно сохранен!');
+      alert(tr('Набор успешно сохранен!','Жинақ сақталды!','Set saved!'));
       loadSetAndStartSession(newSet.id);
       switchTab('training');
     }
@@ -3158,6 +3188,7 @@
 
   </script>
 <script src="/assets/js/i18n.js?v=60"></script>
-<script src="/assets/js/brand.js?v=27" defer></script>
+<script src="/assets/js/brand.js?v=28" defer></script>
+<script src="/assets/js/tool-control-names.js?v=1" defer></script>
 </body>
 </html>

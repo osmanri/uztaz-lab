@@ -31,7 +31,7 @@
   ];
   var KEY = 'att_done_v1';
   var done = {};
-  try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  try { done = JSON.parse(window.ULPrivate.local.getItem(KEY) || '{}'); } catch (e) {}
 
   var total = 0;
   var html = '';
@@ -60,7 +60,7 @@
     var cb = e.target;
     if (!cb.dataset.id) return;
     if (cb.checked) done[cb.dataset.id] = 1; else delete done[cb.dataset.id];
-    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (err) {}
+    try { window.ULPrivate.local.setItem(KEY, JSON.stringify(done)); } catch (err) {}
     update();
   });
   document.getElementById('attReset').addEventListener('click', function () {
@@ -68,7 +68,7 @@
     ULConfirm({ title: t('Сбросить все отметки?'), lead: t('Все галочки в списке документов будут сняты.'), confirm: t('Сбросить отметки'), icon: 'retry', note: t('Вернуть их будет нельзя') }).then(function (yes) {
       if (!yes) return;
       done = {};
-      try { localStorage.removeItem(KEY); } catch (e) {}
+      try { window.ULPrivate.local.removeItem(KEY); } catch (e) {}
       list.querySelectorAll('input').forEach(function (i) { i.checked = false; });
       update();
     });

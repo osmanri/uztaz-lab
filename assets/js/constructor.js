@@ -1,3 +1,4 @@
+window.ULPrivate.ready.then(() => {
 /* Quiz constructor: everything lives in the link (#d=...), no server storage. */
 (function () {
   var list = document.getElementById('qzList');
@@ -19,7 +20,7 @@
   list.addEventListener('input', invalidate);
   document.getElementById('qzTitle').addEventListener('input', invalidate);
   codeEl.addEventListener('input', invalidate);
-  try { codeEl.value = localStorage.getItem('ai_code') || ''; } catch (e) {}
+  try { codeEl.value = window.ULPrivate.local.getItem('ai_code') || ''; } catch (e) {}
 
   function limit() { return proOk ? PRO_MAX : FREE_MAX; }
   function count() { return list.querySelectorAll('.qz-q').length; }
@@ -30,6 +31,8 @@
   var KK = document.documentElement.lang === 'kk';
   function L(ru, kk) { return KK ? kk : ru; }
   // A question with no text and no options is an unused draft: it must not take a slot.
+  document.getElementById('qzDisclosure').textContent=L('Только для тренировки, не для защищённого экзамена. Любой получатель ссылки может прочитать название, вопросы, все варианты и ключ. Не вводите имена, оценки или другие личные данные.',
+    'Тек жаттығуға арналған, қорғалған емтихан емес. Сілтемені алған адам атауды, сұрақтарды, барлық жауап нұсқаларын және кілтті оқи алады. Аты-жөнді, бағаларды немесе басқа жеке деректерді енгізбеңіз.');
   function isBlank(d) {
     return !d.querySelector('.qz-qt').value.trim() && ![].some.call(d.querySelectorAll('.qz-ot'), function (x) { return x.value.trim(); });
   }
@@ -58,17 +61,33 @@
     d.className = 'qz-q';
     var o = (q && q.o) || ['', '', '', ''];
     var c = q && typeof q.c === 'number' ? q.c : 0;
-    var h = '<div class="qz-qh"><b>Вопрос ' + n + '</b><button type="button" class="qz-del" aria-label="Удалить вопрос">Удалить</button></div>' +
+    var h = '<div class="qz-qh"><b tabindex="-1">Вопрос ' + n + '</b><button type="button" class="qz-del" aria-label="Удалить вопрос">Удалить</button></div>' +
       '<input class="qz-qt" maxlength="200" placeholder="Текст вопроса" value="">';
     for (var i = 0; i < 4; i++) {
-      h += '<label class="qz-opt"><input type="radio" name="c' + group + '" value="' + i + '"' + (i === c ? ' checked' : '') + '><input class="qz-ot" maxlength="120" placeholder="' + (i === 0 ? 'Верный ответ' : 'Вариант ' + (i + 1)) + '"></label>';
+      var num = i + 1, choice = L('Вариант ' + num, num + '-нұсқа');
+      var mark = L('Отметить вариант ' + num + ' как правильный', num + '-нұсқаны дұрыс жауап ретінде белгілеу');
+      h += '<div class="qz-opt"><label class="qz-mark"><input type="radio" aria-label="' + mark + '" name="c' + group + '" value="' + i + '"' + (i === c ? ' checked' : '') + '></label><input class="qz-ot" maxlength="120" aria-label="' + choice + '"></div>';
     }
     d.innerHTML = h;
     d.querySelector('.qz-qt').value = (q && q.q) || '';
     d.querySelectorAll('.qz-ot').forEach(function (el, i) { el.value = o[i] || ''; });
-    d.querySelector('.qz-del').addEventListener('click', function () { invalidate(); d.remove(); renumber(); });
+    function syncChoices() {
+      d.querySelectorAll('.qz-opt').forEach(function (row, i) {
+        var field = row.querySelector('.qz-ot'), num = i + 1;
+        field.placeholder = row.querySelector('input[type=radio]').checked
+          ? L('Верный ответ', 'Дұрыс жауап') : L('Вариант ' + num, num + '-нұсқа');
+      });
+    }
+    syncChoices();
+    d.addEventListener('change', function (event) { if (event.target.type === 'radio') syncChoices(); });
+    d.querySelector('.qz-del').addEventListener('click', function () {
+      var nearby = d.nextElementSibling || d.previousElementSibling;
+      invalidate(); d.remove(); renumber();
+      (nearby ? nearby.querySelector('.qz-qh b') : document.getElementById('qzAdd')).focus();
+    });
     list.appendChild(d);
     updCount();
+    return d;
   }
   function renumber() {
     list.querySelectorAll('.qz-q').forEach(function (d, i) { d.querySelector('.qz-qh b').textContent = 'Вопрос ' + (i + 1); });
@@ -92,11 +111,6 @@
     return qs;
   }
 
-  function enc(obj) {
-    var json = JSON.stringify(obj);
-    return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  }
-
   function checkCode() {
     var code = codeEl.value.trim();
     if (!code) { proOk = false; updCount(); return Promise.resolve(); }
@@ -108,7 +122,16 @@
   }
   codeEl.addEventListener('change', checkCode);
 
-  document.getElementById('qzAdd').addEventListener('click', function () { addQ(); });
+  let pendingQuestion;
+  document.getElementById('qzAdd').addEventListener('click', function (event) {
+    const added = addQ();
+    // Leave restored, imported and rejected questions still; acknowledge only this insertion.
+    if (added && event.isTrusted) {
+      if (event.detail === 0) added.querySelector('.qz-qt').focus();
+      pendingQuestion?.();
+      pendingQuestion = window.ULStudioMotion?.onceVisible(added.querySelector('.qz-qh'), 'studio-inserted');
+    }
+  });
 
   document.getElementById('qzMake').addEventListener('click', function () {
     dropBlanks();
@@ -142,7 +165,10 @@
     var title = document.getElementById('qzTitle').value.trim() || 'Викторина';
     if (!qs.length) { showErr(L('Добавьте хотя бы один вопрос с текстом и двумя вариантами ответа.', 'Мәтіні және екі жауап нұсқасы бар кемінде бір сұрақ қосыңыз.')); return; }
     showErr('');
-    var link = location.origin + '/play#d=' + enc({ t: title, q: qs, p: proOk ? 1 : 0 });
+    const packed=ULQuizLink.encode({t:title,q:qs,p:proOk?1:0});
+    if(!packed){invalidate();showErr(L('Ссылка слишком длинная или вопрос не помещается. Сократите текст или разделите викторину. Черновик остался здесь.',
+      'Сілтеме тым ұзын немесе сұрақ сыймайды. Мәтінді қысқартыңыз не викторинаны бөліңіз. Нобай осында қалды.'));return;}
+    var link=location.origin+'/play#d='+packed;
     document.getElementById('qzResult').hidden = false;
     document.getElementById('qzLink').value = link;
     var msg = encodeURIComponent('Викторина «' + title + '»: ' + link);
@@ -194,12 +220,12 @@
     if(!qs.length || qs.length!==count())return showErr(document.documentElement.lang==='kk'?'Сұрақтар мен жауаптарды толтырыңыз.':'Заполните вопросы и ответы.');
     const lines=qs.map(({q,o,c})=>[q,o[c],...o.filter((_,i)=>i!==c)].join(' | '));
     try{
-      sessionStorage.setItem('ul_quizToGame',JSON.stringify(lines.join('\n')));
+      window.ULPrivate.session.setItem('ul_quizToGame',JSON.stringify(lines.join('\n')));
       location.assign('/lesson#game');
     }catch{showErr(document.documentElement.lang==='kk'?'Браузерде дерек сақтауға рұқсат беріңіз.':'Разрешите хранение данных в браузере.')}
   };
   let imported=null;
-  try { imported=JSON.parse(sessionStorage.getItem('ul_gameToQuiz')); sessionStorage.removeItem('ul_gameToQuiz'); } catch {}
+  try { imported=JSON.parse(window.ULPrivate.session.getItem('ul_gameToQuiz')); window.ULPrivate.session.removeItem('ul_gameToQuiz'); } catch {}
   const saved = window.UL_I18N?.draft?.('quiz', () => Array.from(list.querySelectorAll('.qz-q'), d => ({
     q:d.querySelector('.qz-qt').value,
     o:Array.from(d.querySelectorAll('.qz-ot'), el => el.value),
@@ -213,3 +239,5 @@
     addMany(imported.qs);
   });
 })();
+
+});

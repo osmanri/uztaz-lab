@@ -53,3 +53,150 @@ body.ul-today .td-more a:hover,body.ul-today .td-tool:hover,body.ul-today .near-
   body.has-tabbar .ul-site-utilities{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   body.has-tabbar .ul-site-utilities #scrollToTopBtn{scroll-margin-block-end:calc(76px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Teacher studio: color identifies the workspace; content stays on white paper.
+   Cover artwork is decorative and local, with no font or network dependency. */
+.editor-mark {display:none}
+@media screen {
+  .studio-editor {
+    --folio:#193ea9; --folio-end:#315cf5; --folio-pop:#ffcf56;
+    --folio-ink:#17347d; --folio-tint:#edf2ff; --folio-rim:#bdcbfc;
+  }
+  .studio-editor[data-studio=builder] {
+    --folio:#562e98; --folio-end:#7049c9; --folio-pop:#ffcf56;
+    --folio-ink:#51278b; --folio-tint:#f4eeff; --folio-rim:#d7c4f4;
+  }
+  .studio-editor[data-studio=analysis] {
+    --folio:#005b63; --folio-end:#087e83; --folio-pop:#ffcd52;
+    --folio-ink:#00555a; --folio-tint:#e5f7f3; --folio-rim:#a9dcd8;
+  }
+  .studio-editor[data-studio=files] {
+    --folio:#27389a; --folio-end:#5244b4; --folio-pop:#70efe1;
+    --folio-ink:#363392; --folio-tint:#eeedff; --folio-rim:#c6c7f3;
+  }
+  .studio-editor[data-studio=quiz] {
+    --folio:#833000; --folio-end:#a7460b; --folio-pop:#ffd660;
+    --folio-ink:#813400; --folio-tint:#fff1dd; --folio-rim:#efcf9d;
+  }
+  #mainContent.studio-editor>.section.board {
+    padding-block:clamp(22px,3.1vw,46px);background:#f8faff!important;
+  }
+  #mainContent.studio-editor>.section.board::before,#mainContent.studio-editor>.section.board::after {display:none!important}
+  #mainContent.studio-editor [data-editor-cover] {
+    position:relative;isolation:isolate;box-sizing:border-box;width:100%;max-width:none;
+    margin:0 0 clamp(12px,1.8vw,24px)!important;padding:clamp(17px,2.2vw,30px);
+    background:linear-gradient(110deg,var(--folio) 45%,var(--folio-end));color:#fff;
+    border:1px solid var(--folio);border-radius:20px;text-align:start;
+  }
+  #mainContent.studio-editor [data-editor-cover] h1 {
+    color:#fff!important;margin:9px 0 8px;letter-spacing:-.035em;line-height:1.12;text-wrap:balance;
+  }
+  #mainContent.studio-editor [data-editor-cover] .section-tag {
+    color:#17264b!important;background:var(--folio-pop)!important;border-color:transparent!important;
+    border-radius:8px;letter-spacing:.045em;
+  }
+  #mainContent.studio-editor [data-editor-cover]>p {color:#fff!important;opacity:1;margin-inline:0;max-width:73ch}
+  #mainContent.studio-editor [data-editor-cover] #privacyMode {
+    text-align:start!important;color:#fff!important;border-inline-start:3px solid var(--folio-pop);
+    font-size:13px!important;line-height:1.45!important;padding-inline-start:11px!important;margin:10px 0!important;
+  }
+  #mainContent.studio-editor .mat-heading {display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+  #mainContent.studio-editor .mat-heading a {color:#fff;text-decoration:underline;text-underline-offset:.2em}
+  #mainContent.studio-editor .mat-heading #privacyMode {order:2;flex:0 0 100%;min-width:0;box-sizing:border-box}
+  @media(min-width:980px) {
+    #mainContent.studio-editor [data-editor-cover] {padding-inline-end:clamp(255px,25vw,320px)}
+    #mainContent.studio-editor .editor-mark {
+      display:block;position:absolute;inset-inline-end:clamp(18px,4vw,68px);top:50%;
+      transform:translateY(-50%);width:clamp(160px,16vw,220px);height:auto;max-height:87%;pointer-events:none;
+    }
+  }
+  /* Distinguish navigation from the working sheet without recoloring user-created content. */
+  #mainContent.studio-editor .lesson-top :is(.lesson-links,.lesson-tabs) {justify-content:flex-start;text-align:start}
+  #mainContent.studio-editor .lesson-tabs a {border-radius:12px;color:var(--folio-ink);border-color:var(--folio-rim);transform:none!important}
+  #mainContent.studio-editor .lesson-tabs a i {color:var(--folio-ink)}
+  #mainContent.studio-editor .lesson-tabs a[aria-current=page],#mainContent.studio-editor #matNav a[aria-current=page] {
+    color:white;background:var(--folio);border-color:var(--folio);
+  }
+  #mainContent.studio-editor :is(.lesson-tabs,#matNav) a[aria-current=page] i {color:white}
+  #mainContent.studio-editor .lesson-work {background:#f6f8ff!important}
+  #mainContent.studio-editor .lesson-work::before,#mainContent.studio-editor .lesson-work::after {display:none!important}
+  #mainContent.studio-editor :is(.qz-main,.qz-ai,#teacherFiles),#mainContent.studio-editor #lesson :is(#context,article:not(.lesson-board)) {
+    border-color:var(--folio-rim);box-shadow:inset 0 3px 0 var(--folio-end),0 5px 20px -15px #17264b55!important;
+  }
+  #mainContent.studio-editor :is(.sb-ai,.qz-wrap>.qz-ai,#tfFolder,#matNav) {
+    background-color:var(--folio-tint)!important;border-color:var(--folio-rim);
+  }
+  #mainContent.studio-editor :is(.sb-h,#tfTitle,.qz-ai>h3),#mainContent.studio-editor #lesson article:not(.lesson-board)>h2 {color:var(--folio-ink)}
+  #mainContent.studio-editor [data-editor-cover] a:focus-visible {outline:3px solid #fff;outline-offset:3px}
+  @media(forced-colors:active) {
+    #mainContent.studio-editor [data-editor-cover] {background:Canvas;color:CanvasText;border-color:CanvasText}
+    #mainContent.studio-editor .editor-mark {display:none}
+  }
+}
+
+/* Original native adaptations of Animata's Fluid Tabs, Bar Chart and
+   Transaction List (animata.design). Motion belongs to an actual change;
+   no timer, loading overlay, network resource or idle animation. */
+@media screen {
+  .studio-editor :is(.lesson-tabs, #matNav, #sbTabs) > :is(a, button) {
+    position:relative;
+  }
+  .studio-editor :is(.lesson-tabs, #matNav, #sbTabs) > :is(a, button)::after {
+    content:"";position:absolute;pointer-events:none;
+    inset-inline:26%;inset-block-end:3px;height:3px;border-radius:99px;
+    background:currentColor;opacity:0;transform:scaleX(.12);
+  }
+  .studio-editor :is(.lesson-tabs, #matNav, #sbTabs) > :is([aria-current=page],[aria-selected=true])::after {
+    opacity:1;transform:scaleX(1);
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  /* A compact pill expands in place: avoids sliding across wrapped rows. */
+  .studio-editor .studio-tabs-used:is(.lesson-tabs, #matNav, #sbTabs) > :is(a, button)::after {
+    transition:transform 190ms cubic-bezier(.2,.75,.25,1), opacity 140ms ease-out;
+  }
+  /* A brief color emphasis only: bar length always matches its printed percentage. */
+  .studio-editor .an-bars.studio-calculated .an-bar i {
+    animation:studio-score-fill 260ms cubic-bezier(.16,.76,.24,1);
+  }
+  .studio-editor .qz-qh.studio-inserted {
+    animation:studio-question-in 220ms cubic-bezier(.18,.7,.25,1);
+  }
+  @keyframes studio-score-fill { from {filter:brightness(1.2)} to {filter:brightness(1)} }
+  @keyframes studio-question-in {
+    from {transform:translateX(5px);box-shadow:inset 4px 0 var(--folio-end)}
+    to {transform:translateX(0);box-shadow:inset 0 0 transparent}
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .studio-editor :is(.lesson-tabs, #matNav, #sbTabs) > :is(a, button)::after {
+    transition:none!important;
+  }
+}
+
+
+/* Stack icon, caption, then state indicator when three sheet tabs share a narrow sheet. */
+@media screen and (max-width:480px) {
+  #mainContent.studio-editor #sbTabs [role=tab] {
+    flex-direction:column;gap:3px;padding:6px 3px 9px;overflow-wrap:anywhere;
+  }
+}
+@media screen {
+  .studio-editor .qz-opt .qz-mark {display:grid;place-items:center;flex:0 0 44px;min-height:44px;cursor:pointer}
+  .studio-editor .qz-opt .qz-ot {min-width:0}
+  .studio-editor .qz-qh b:focus-visible {outline:2px solid var(--folio-ink);outline-offset:3px}
+}
+@media screen and (max-width:360px) {
+  #mainContent.studio-editor .sb-bar-acts .ai-btn {flex:1 1 100%}
+}
+/* Keep complete words at 320 px, including the longer Kazakh teacher label. */
+@media screen and (max-width:360px) {
+  #mainContent.studio-editor #sbTabs {display:grid;grid-template-columns:1fr}
+  #mainContent.studio-editor #sbTabs .ui-tabs-mark {display:none}
+  #mainContent.studio-editor #sbTabs [role=tab] {
+    flex-direction:row;justify-content:flex-start;gap:8px;padding:6px 12px;text-align:start;overflow-wrap:normal;
+  }
+  #mainContent.studio-editor #sbTabs [aria-selected=true] {background:white;color:var(--folio-ink)}
+  #mainContent.studio-editor #sbTabs [role=tab]::after {inset:auto auto auto 2px;height:20px;width:3px}
+}

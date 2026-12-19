@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru-RU" dir="ltr">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
     <script>window.dataLayer=[];window.gtag=function(){};</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -57,7 +57,7 @@
 <style>html:lang(kk) .lesson-ru,html:not(:lang(kk)) .lesson-kk{display:none!important}</style>
 <link rel="stylesheet" href="/assets/css/shell.css?v=28">
 <link rel="stylesheet" href="/assets/css/an-buttons.css?v=10">
-<link rel="stylesheet" href="/assets/css/home.css?v=21">
+<link rel="stylesheet" href="/assets/css/home.css?v=23">
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
 </head>
@@ -92,19 +92,14 @@
         </div>
     </div>
 </header>
-<nav class="tabbar" aria-label="Разделы"><a href="/" aria-current="page"><i class="fa fa-sun" aria-hidden="true"></i><span>Сегодня</span></a><a href="/my"><i class="fa fa-folder-open" aria-hidden="true"></i><span>Материалы</span></a><a href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i><span>Инструменты</span></a></nav>
+<nav class="tabbar" aria-label="Разделы"><a href="/" aria-current="page"><i class="fa fa-sun" aria-hidden="true"></i><span>Сегодня</span></a><a href="/my"><i class="fa fa-folder-open" aria-hidden="true"></i><span class="desk-navlabel" data-noi18n><span lang="ru">Материалы</span><span lang="kk">Материалдар</span></span></a><a href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i><span>Инструменты</span></a></nav>
 
 <!-- Основной контент страницы -->
 <main class="site-content today" id="mainContent">
 <section class="td-top"><div class="container td-wrap">
- <div class="day-art" aria-hidden="true" data-noi18n>
-  <svg viewBox="0 0 220 150" fill="none"><path d="M1 83C30 112 98 114 92 78S21 99 65 124C98 143 147 104 158 56" stroke="#7398e7" stroke-width="2.4" stroke-dasharray="5 7" stroke-linecap="round"/>
-  <g class="plane"><path d="M104 42L202 6 157 85 146 53Z" fill="#78b2ff"/><path d="M146 53L202 6 157 85Z" fill="#3066df"/><path d="M133 51L202 6 146 53 130 73Z" fill="#1744ae"/><path d="M130 73L146 53 150 64Z" fill="#5986ef"/></g>
-  <path d="M56 22v22m-11-11h22" stroke="#f8ac16" stroke-width="5" stroke-linecap="round"/><circle cx="197" cy="107" r="5" fill="#9f84fc"/></svg>
-  <svg viewBox="0 0 200 150" fill="none"><g class="orbit"><ellipse cx="99" cy="75" rx="70" ry="25" transform="rotate(-32 99 75)" stroke="#9679fa" stroke-width="4"/><ellipse cx="99" cy="75" rx="70" ry="25" transform="rotate(34 99 75)" stroke="#5999fc" stroke-width="4"/><circle cx="99" cy="75" r="12" fill="#ffb128"/><circle cx="153" cy="118" r="7" fill="#2473f3"/></g>
-  <path d="M40 7v22m-11-11h22" stroke="#37bd96" stroke-width="5" stroke-linecap="round"/><circle cx="180" cy="44" r="4" fill="#ff8b59"/></svg>
- </div>
- <p class="td-date" id="tdDate">Сегодня</p>
+ <div class="studio-hero"><div class="studio-copy">
+ <div class="studio-meta"><span class="studio-label" data-noi18n><span lang="ru">Мастерская учителя</span><span lang="kk">Мұғалім шеберханасы</span></span>
+ <p class="td-date" id="tdDate">Сегодня</p></div>
  <h1 class="td-title">Что делаем сегодня?</h1>
  <form class="td-search" action="/for-teachers/app" method="get" role="search">
   <label for="tdQ" class="visually-hidden">Найти инструмент</label>
@@ -112,8 +107,9 @@
   <input id="tdQ" name="q" type="search" placeholder="Найти: таймер, СОР, группы, кроссворд…" autocomplete="off" enterkeyhint="search">
   <button type="submit">Найти</button>
  </form>
+ </div><div class="studio-still" aria-hidden="true"><img src="/images/lesson-studio.svg" width="410" height="210" alt=""></div></div>
 
- <a class="td-continue" id="tdContinue" href="/lesson#bundle" hidden data-noi18n>
+ <a class="td-continue" id="tdContinue" hidden data-noi18n>
   <span class="td-continue-ico" aria-hidden="true"><i class="fa fa-history"></i></span>
   <span class="td-continue-txt"><b id="tdContinueTopic"></b><em id="tdContinueMeta"></em></span>
   <span class="td-go"><span lang="ru">Продолжить урок</span><span lang="kk">Сабақты жалғастыру</span> →</span>
@@ -124,6 +120,7 @@
  </div>
  <div class="td-actions">
   <a class="td-act td-prep" data-an-glowing-card href="/lesson#bundle">
+   <small class="studio-phase" data-noi18n aria-hidden="true"><em>01</em><span lang="ru">До урока</span><span lang="kk">Сабаққа дейін</span></small>
    <svg class="lesson-art" data-noi18n aria-hidden="true" viewBox="0 0 112 96"><g transform="rotate(-11 53 48)">
 <rect x="19" y="14" width="63" height="76" rx="8" fill="#102d85"/>
 <rect x="19" y="11" width="63" height="76" rx="8" fill="#95c6ff"/>
@@ -139,6 +136,7 @@
    <span>План, задания на трёх уровнях и раздаточный лист по теме</span>
   </a>
   <a class="td-act td-run" data-an-glowing-card href="/lesson#board">
+   <small class="studio-phase" data-noi18n aria-hidden="true"><em>02</em><span lang="ru">На уроке</span><span lang="kk">Сабақта</span></small>
    <svg class="lesson-art" data-noi18n aria-hidden="true" viewBox="0 0 112 96"><g transform="rotate(6 57 45)">
 <path d="M39 63L28 87M74 63L86 87M56 60V80" stroke="#ffc46b" stroke-width="6" stroke-linecap="round"/>
 <rect x="10" y="13" width="92" height="60" rx="7" fill="#054947"/>
@@ -149,9 +147,10 @@
 <rect x="67" y="59" width="16" height="5" rx="2" fill="white"/></g>
 <g class="art-part"><circle cx="88" cy="67" r="18" fill="#ffca52"/><path d="M84 59v16l12-8z" fill="#07504d"/></g></svg>
    <b>Провести урок</b>
-   <span>Экран для класса: таймер, выбор ученика, группы, игра</span>
+   <span id="tdBoardHint" data-noi18n>Экран для класса: старт на 3 минуты, выбор ученика, группы</span>
   </a>
   <button class="td-act td-check" data-an-glowing-card type="button" aria-haspopup="dialog" aria-controls="tdChoose" data-noi18n>
+   <small class="studio-phase" data-noi18n aria-hidden="true"><em>03</em><span lang="ru">После урока</span><span lang="kk">Сабақтан кейін</span></small>
    <svg class="lesson-art" data-noi18n aria-hidden="true" viewBox="0 0 112 96"><g transform="rotate(-9 53 46)">
 <rect x="20" y="11" width="65" height="80" rx="9" fill="#42238c"/>
 <rect x="20" y="8" width="65" height="80" rx="9" fill="#c9b8ff"/>
@@ -193,11 +192,11 @@
   <div class="td-list" id="tdPinnedBox">
    <h2>Закреплённые</h2>
    <div class="td-tools" id="tdPinned"></div>
-   <p class="td-hint" id="tdPinnedHint">Нажмите звёздочку у инструмента в каталоге, и он появится здесь.</p>
+   <p class="td-hint" id="tdPinnedHint" data-noi18n><span lang="ru">В каталоге нажмите «В избранное» на карточке, затем «Избранное», чтобы увидеть сохранённые инструменты.</span><span lang="kk">Каталогта құрал карточкасындағы «Таңдаулыларға» түймесін басыңыз. Сақталған құралдарды көру үшін «Таңдаулылар» түймесін басыңыз.</span></p>
   </div>
   <div class="td-list" id="tdRecentBox">
    <h2>Недавно открывали</h2>
-   <div class="td-tools" id="tdRecent"></div>
+   <div class="td-tools" id="tdRecentTools"></div>
   </div>
  </div>
  <p class="td-all"><a class="btn btn-secondary" href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i> Все инструменты</a></p>
@@ -323,11 +322,11 @@
 
 <!-- Modern Vanilla JS -->
 <script src="/assets/js/i18n.js?v=60"></script>
-<script src="/assets/js/app.js?v=6" defer></script>
+<script src="/assets/js/app.js?v=7" defer></script>
 
 <script src="/assets/js/animata.js?v=31" defer></script>
-<script src="/assets/js/shell.js?v=27" defer></script>
+<script src="/assets/js/shell.js?v=29" defer></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
-<script src="/assets/js/home.js?v=8" defer></script>
+<script src="/assets/js/home.js?v=11" defer></script>
 </body>
 </html>

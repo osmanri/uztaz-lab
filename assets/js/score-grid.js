@@ -1,3 +1,4 @@
+await globalThis.window?.ULPrivate?.ready;
 import { clipboard, evaluate, settingsError, summarize } from './score-model.js?v=6';
 
 const $ = id => document.getElementById(id);
@@ -52,11 +53,17 @@ export function grid(prefix, onChange) {
   const button = (id, text) => '<button type="button" class="sg-btn" data-do="' + id + '">' + text + '</button>';
 
   root.innerHTML = `
-    <div class="sg-top"><h3>${tr('Результаты учеников', 'Оқушылардың нәтижелері')}</h3>
+    <div class="sg-top"><h3 id="${prefix}GridTitle">${tr('Результаты учеников', 'Оқушылардың нәтижелері')}</h3>
       ${button('demo',tr('Заполнить пример', 'Үлгімен толтыру'))}</div>
     <p class="sg-hint"></p>
     <div class="sg-config"></div><div class="sg-goals"></div>
-    <div class="sg-scroll"><table><thead></thead><tbody></tbody></table></div>
+    <div class="sg-viewport">
+      <div class="sg-scroll" role="region" aria-labelledby="${prefix}GridTitle">
+        <table><thead></thead><tbody></tbody></table>
+      </div>
+    </div>
+    <p class="sg-scroll-note" id="${prefix}GridScroll" hidden><span aria-hidden="true">↔</span>
+      ${tr('Прокрутите таблицу вбок, чтобы увидеть другие столбцы.', 'Басқа бағандарды көру үшін кестені көлденең сырғытыңыз.')}</p>
     <div class="sg-actions">
       ${button('add',tr('+ Строка', '+ Жол'))}
       ${button('more',tr('+ 10 строк', '+ 10 жол'))}
@@ -67,10 +74,52 @@ export function grid(prefix, onChange) {
     <div class="sg-live" aria-live="polite"></div>`;
   const find = sel => root.querySelector(sel);
   const body = find('tbody');
+  const scroll = find('.sg-scroll');
+  const viewport = find('.sg-viewport');
+  const scrollNote = find('.sg-scroll-note');
+  const table = find('table');
   const config = find('.sg-config');
   const undo = find('[data-do=undo]');
   const notice = find('.sg-notice');
   const live = find('.sg-live');
+
+  function showScrollEdges() {
+    const max = Math.max(0, scroll.scrollWidth - scroll.clientWidth);
+    const across = max > 1;
+    viewport.toggleAttribute('data-before', across && scroll.scrollLeft > 1);
+    viewport.toggleAttribute('data-after', across && scroll.scrollLeft < max - 1);
+    if (scrollNote.hidden === across) {
+      scrollNote.hidden = !across;
+      if (across) scroll.setAttribute('aria-describedby', scrollNote.id);
+      else scroll.removeAttribute('aria-describedby');
+    }
+    const scrollable = across || scroll.scrollHeight > scroll.clientHeight + 1;
+    if (scrollable && scroll.tabIndex !== 0) scroll.tabIndex = 0;
+    else if (!scrollable && scroll.hasAttribute('tabindex')) scroll.removeAttribute('tabindex');
+  }
+  scroll.addEventListener('scroll', showScrollEdges, { passive: true });
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(showScrollEdges);
+    observer.observe(scroll);
+    observer.observe(table);
+  } else window.addEventListener('resize', showScrollEdges, { passive: true });
+
+  // Native Tab enters the real field; keep it clear of the sticky row number and header.
+  function revealInPane(target) {
+    const pane = scroll.getBoundingClientRect();
+    const field = target.getBoundingClientRect();
+    const detail = target.nextElementSibling?.matches('.sg-cell-error') ? target.nextElementSibling.getBoundingClientRect() : null;
+    const corner = table.tHead.rows[0].cells[0].getBoundingClientRect();
+    const left = pane.left + corner.width + 4, right = pane.left + scroll.clientWidth - 4;
+    const top = pane.top + corner.height + 4, bottom = pane.top + scroll.clientHeight - 4;
+    const dx = field.left < left ? field.left-left : field.right > right ? field.right-right : 0;
+    const below = Math.max(field.bottom, detail?.bottom ?? field.bottom);
+    const dy = field.top < top ? field.top-top : below > bottom ? below-bottom : 0;
+    if (dx || dy) scroll.scrollBy({ left: dx, top: dy, behavior: 'instant' });
+  }
+  body.addEventListener('focusin', event => {
+    if (event.target.matches('input, button')) revealInPane(event.target);
+  });
 
   function configure() {
     el('MaxL').hidden = mode.value !== 'points';
@@ -112,7 +161,11 @@ export function grid(prefix, onChange) {
   function addRow(values = []) {
     const row = body.insertRow();
     const number = body.rows.length;
-    row.insertCell().textContent = number;
+    const rowHead = document.createElement('th');
+    rowHead.scope = 'row';
+    rowHead.className = 'sg-row-index';
+    rowHead.textContent = number;
+    row.append(rowHead);
     fields.forEach((label, index) => {
       const input = document.createElement('input');
       input.autocomplete = 'off';
@@ -171,7 +224,10 @@ export function grid(prefix, onChange) {
       const output = row.querySelector('.sg-result');
       const absent = row.querySelector('[data-do=absence]');
       absent.setAttribute('aria-pressed','false');
-      row.querySelector('[aria-invalid]')?.removeAttribute('aria-invalid');
+      const wasInvalid = row.querySelector('[aria-invalid]');
+      wasInvalid?.removeAttribute('aria-invalid');
+      wasInvalid?.removeAttribute('aria-describedby');
+      row.querySelector('.sg-cell-error')?.remove();
       if (isTasks()) row.querySelector('.sg-sum').textContent = '';
       if (!isMarks()) row.querySelector('.sg-percent').textContent = '';
       output.textContent = '';
@@ -185,8 +241,14 @@ export function grid(prefix, onChange) {
       if (item.error) {
         mistakes++;
         const input = inputs[item.error === 'group' ? item.index : offset + item.index];
-        input.setAttribute('aria-invalid','true');
-        const error = rowLabel + ' ' + (row.sectionRowIndex + 1) + ' · ' + errors[item.error];
+        const detail = document.createElement('small');
+        detail.className = 'sg-cell-error';
+        detail.id = prefix + 'GridError-' + (row.sectionRowIndex + 1);
+        detail.textContent = errors[item.error];
+        input.after(detail);
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', detail.id);
+        const error = rowLabel + ' ' + (row.sectionRowIndex + 1) + ' · ' + detail.textContent;
         cache.set(row, { error, input });
         if (!message) { invalid = input; message = error; }
         output.textContent = '!';
@@ -217,6 +279,9 @@ export function grid(prefix, onChange) {
     undo.hidden = !backup;
     find('[data-do=demo]').hidden = !!rows.length || !!mistakes || !!optionsError;
     find('[data-do=add]').disabled = find('[data-do=more]').disabled = body.rows.length >= limit;
+    showScrollEdges();
+    const active = document.activeElement;
+    if (body.contains(active) && active.matches('[aria-invalid]')) revealInPane(active);
     onChange();
   }
 
@@ -351,7 +416,7 @@ export function grid(prefix, onChange) {
   let imported, fromBuilder = false;
   if (!school && location.hash==='#scan') {
     try {
-      const scan=JSON.parse(sessionStorage.getItem('ul_toAnalysis'));
+      const scan=JSON.parse(window.ULPrivate.session.getItem('ul_toAnalysis'));
       const n=scan?.rows?.[0]?.length;
       if (n>=1 && n<=10 && Array.isArray(scan.rows) && scan.rows.length<=limit &&
           scan.rows.every(row=>Array.isArray(row) && row.length===n && row.every(x=>x===0||x===1))) {
@@ -364,14 +429,14 @@ export function grid(prefix, onChange) {
         el('Subj').value=scan.subject||'';
         el('Grade').value=scan.grade||'';
         el('Period').value=(scan.topic||'').slice(0,80);
-        sessionStorage.removeItem('ul_toAnalysis');
+        window.ULPrivate.session.removeItem('ul_toAnalysis');
       }
     } catch {}
   }
   // /sor-analysis#work: the work made in the СОР/СОЧ constructor brings its tasks, points and goals
   if (!school && location.hash==='#work') {
     try {
-      const w=JSON.parse(sessionStorage.getItem('ul_sorWork'));
+      const w=JSON.parse(window.ULPrivate.session.getItem('ul_sorWork'));
       if (w && Array.isArray(w.maxima) && w.maxima.length>=1 && w.maxima.length<=taskMax.length &&
           w.maxima.every(n=>Number.isInteger(n) && n>0 && n<=200) && w.maxima.reduce((sum, n) => sum + n, 0) <= 200) {
         fromBuilder = true;
@@ -383,7 +448,7 @@ export function grid(prefix, onChange) {
         el('Grade').value=String(w.grade||'').slice(0,20);
         el('Period').value=String(w.period||'').slice(0,80);
         if (w.kind==='СОР' || w.kind==='СОЧ') el('Kind').value=w.kind;
-        sessionStorage.removeItem('ul_sorWork');
+        window.ULPrivate.session.removeItem('ul_sorWork');
         const intro = document.createElement('p');
         intro.className = 'sg-import';
         intro.setAttribute('role','status');
@@ -419,9 +484,14 @@ export function grid(prefix, onChange) {
   return () => {
     if (!state) {
       notice.textContent = message || errors.empty;
-      if (invalid) invalid.focus();
-      else if (message === errors.scale) el('Scale').open = true;
-      notice.scrollIntoView({block:'center'});
+      if (invalid) {
+        invalid.focus({ preventScroll: true });
+        scroll.scrollIntoView({ block:'center', inline:'nearest', behavior:'instant' });
+        revealInPane(invalid);
+      } else {
+        if (message === errors.scale) el('Scale').open = true;
+        notice.scrollIntoView({ block:'center', behavior:'instant' });
+      }
     }
     if (state) state.goals = isTasks() ? goals.slice(0,count) : [];
     return state;

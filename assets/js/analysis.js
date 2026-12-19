@@ -1,16 +1,45 @@
-import { grid, tr } from './score-grid.js?v=11';
+await globalThis.window?.ULPrivate?.ready;
+import { sorExportReady } from './sor-export-ready.js?v=1';
+import { grid, tr } from './score-grid.js?v=12';
 import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
 /* SOR/SOCh results analysis: all numbers are computed here, the AI only writes the text around them. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   if (!$('anGo')) return;
-  try { $('anCode').value = localStorage.getItem('ai_code') || ''; } catch (e) {}
+  try { $('anCode').value = window.ULPrivate.local.getItem('ai_code') || ''; } catch (e) {}
 
   var stats = null;
   const reportLang = (ru, kk) => $('anLang').value === 'kk' ? kk : ru;
   const kindLabel = () => $('anKind').value === 'СОР' ? reportLang('СОР','БЖБ') : reportLang('СОЧ','ТЖБ');
+  const heading = () => [
+    [reportLang('Анализ','Талдау'), kindLabel()].join(' '),
+    ...['anPeriod','anSubj','anGrade'].map(id => $(id).value.trim())
+  ].filter(Boolean).join(' · ');
   let texts = {};
+  const readyCopy = {
+    anCountLabel: tr('Проверено работ', 'Тексерілген жұмыс'),
+    anSuccessLabel: tr('Успеваемость','Үлгерім'), anQualityLabel: tr('Качество знаний','Білім сапасы'),
+    anWord: tr('Скачать в Word','Word жүктеу'), anBackToScores:tr('К таблице баллов','Балдар кестесіне'),
+    anReportLangLabel: tr('Язык отчёта','Есеп тілі'), anLongSummary:tr('Текст анализа','Талдау мәтіні'),
+    anChanged: tr('Данные изменились. Нажмите «Проверить работы», чтобы обновить отчёт.', 'Деректер өзгерді. Есепті жаңарту үшін «Жұмыстарды тексеру» батырмасын басыңыз.')
+  };
+  Object.entries(readyCopy).forEach(([id,txt])=>$(id).textContent=txt);
+  $('anBackToScores').addEventListener('click',event=>{
+    const first=$('anSheet').querySelector('.sg-score');if(!first)return;
+    event.preventDefault();first.focus({preventScroll:true});first.scrollIntoView({block:'center',behavior:'instant'});
+  });
+  function revealReady(){
+    $('anChanged').hidden=true;$('anReadyTitle').focus({preventScroll:true});
+    $('anRes').scrollIntoView({block:'start',behavior:'instant'});
+  }
+  let pendingChart;
+  function stopChart() { pendingChart?.(); pendingChart = null; }
   function renderReport(s) {
+    stopChart();
+    const grade=$('anGrade').value.trim();
+    $('anPrintHeading').textContent=heading();
+    $('anReadyTitle').textContent=tr('Готовый отчёт','Дайын есеп')+(grade?' · '+grade:'');
+    $('anCountVal').textContent=s.n;$('anSuccessVal').textContent=dc(s.usp)+'%';$('anQualityVal').textContent=dc(s.kach)+'%';
     $('anNums').innerHTML = table(s) + bars(s);
     $('anText').innerHTML = texts[$('anLang').value] || md(localDraft(s));
     $('anFocus').textContent = focusText(s);
@@ -25,6 +54,8 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
 
 
   const read = grid('an', function () {
+    stopChart();
+    if(stats){$('anChanged').hidden=false;$('anAnalysisDetails').open=false;}
     stats = null;
     texts = {};
     $('anRes').hidden = true;
@@ -79,7 +110,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
   }
   // Draft written here from the numbers, without AI: the teacher gets a text even with no free AI requests left.
   function localDraft(s) {
-    const who = [kindLabel(), $('anPeriod').value, $('anSubj').value.trim(), $('anGrade').value.trim()].filter(Boolean).join(', ');
+    const who = [kindLabel(), ...['anPeriod','anSubj','anGrade'].map(id => $(id).value.trim())].filter(Boolean).join(', ');
     const lines = [reportLang('### Анализ результатов', '### Нәтижелерді талдау') + (who ? ': ' + who : ''),
       reportLang('Работу писали ', 'Жұмысты жазғандар: ') + s.n + reportLang(' учащихся', ' оқушы') + (s.absent ? reportLang(', отсутствовали ', ', келмегендер: ') + s.absent : '') + '.',
       '- ' + reportLang('Успеваемость ', 'Үлгерім ') + dc(s.usp) + '%, ' + reportLang('качество знаний ', 'білім сапасы ') + dc(s.kach) + '%, ' + reportLang('СОУ ', 'ОДД ') + dc(s.sou) + '%.',
@@ -104,7 +135,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
   function err(t) { $('anErr').textContent = t || ''; $('anErr').hidden = !t; }
 
   // Status Button: "Проверить работы" -> "Проверяем…" -> the real count, or the reason in #anErr
-  $('anGo').addEventListener('click', function () {
+  $('anGo').addEventListener('click', function (event) {
     err('');
     var s;
     return ULStatus(this, {
@@ -114,7 +145,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
     }, function () {
       s = read();
       if (!s) return false;
-      if (stats && stats.rows === s.rows) { $('anRes').scrollIntoView({ block: 'start' }); return true; }
+      if (stats && stats.rows === s.rows) { revealReady(); return true; }
       stats = { ...s };
       const choices = weakTopics(s.tasks, s.goals);
       $('anGoalPicker').hidden = choices.length < 2;
@@ -122,7 +153,9 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
       $('anGoalChoice').replaceChildren(...choices.map(item => new Option(taskLine(item), String(item.number))));
       $('anRes').hidden = false;
       renderReport(s);
-      $('anRes').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // An actual check, not restoring a draft, auto-demo or changing the report language.
+      revealReady();
+      if (event.isTrusted) pendingChart = window.ULStudioMotion?.onceVisible($('anNums').querySelector('.an-bars'), 'studio-calculated');
       return true;
     });
   });
@@ -144,7 +177,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
       note:[[kindLabel(), $('anPeriod').value].filter(Boolean).join(' '), ...notes, tr('Качество знаний ','Білім сапасы ')+dc(stats.kach)+'%'].join('\n')
     };
     try{
-      sessionStorage.setItem('ul_remedy',JSON.stringify(draft));
+      window.ULPrivate.session.setItem('ul_remedy',JSON.stringify(draft));
       location.assign('/lesson#memory');
     }catch{err(tr('Разрешите хранение данных в браузере.','Браузерде дерек сақтауға рұқсат беріңіз.'))}
   });
@@ -189,7 +222,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
     err('');
     var job = ULAi.start(b, tr('Пишем анализ…', 'Талдау жазылуда…'));
     var code = $('anCode').value.trim();
-    try { localStorage.setItem('ai_code', code); } catch (e) {}
+    try { window.ULPrivate.local.setItem('ai_code', code); } catch (e) {}
     var notes = summary(stats) + ($('anHard').value.trim() ? ' Затруднения по данным учителя: ' + $('anHard').value.trim() : '');
     fetch('/api/ai', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -204,16 +237,26 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
     }).catch(function () { if (requested === stats && !job.cancelled) err('Нет связи с сервером.'); }).then(function () { job.stop(); });
   });
 
+  const recentDownloads=new Map();
   $('anWord').addEventListener('click', function () {
     if (!stats) return;
-    var title = reportLang('Анализ ', 'Талдау ') + kindLabel() + ' ' + $('anPeriod').value + ', ' + $('anSubj').value + ' ' + $('anGrade').value;
+    const lang=$('anLang').value,t=performance.now();
+    const format=window.ULDocx?.toPdf?'pdf':'docx';
+    if (!sorExportReady(format)) return;
+    const last=recentDownloads.get(format);
+    if(last?.stats===stats && last.lang===lang && t-last.time<1000)return;
+    var title = heading();
     const report = $('anText').cloneNode(true);
     if (!texts[$('anLang').value]) report.querySelector('.an-note:last-child')?.remove();
     var file = window.ULDocx.download(title, $('anNums').querySelector('table').outerHTML + report.innerHTML, title);
+    recentDownloads.set(format,{stats,lang,time:t});
     if (window.ULToast) window.ULToast(tr('Начато скачивание: ', 'Жүктеу басталды: ') + file);
   });
 
 
+  let recloseAnalysis=false;
+  window.addEventListener('beforeprint',()=>{if(stats&&!$('anAnalysisDetails').open){recloseAnalysis=true;$('anAnalysisDetails').open=true;}});
+  window.addEventListener('afterprint',()=>{if(recloseAnalysis)$('anAnalysisDetails').open=false;recloseAnalysis=false;});
   $('anPrint').addEventListener('click', function () { if (stats) window.print(); });
 
   $('anCsv').addEventListener('click', function () {

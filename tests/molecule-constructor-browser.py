@@ -174,7 +174,20 @@ def water_model(page, lang, offline):
     page.evaluate('Math.random=window.t37Random; delete window.t37Random')
     act('#btnUndo'); complete()
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-    assert add.bounding_box()['height'] >= 44
+    # The tab's 200ms fade includes a pure translation. Measure its final layout,
+    # not two independently rounded screen coordinates mid-animation.
+    page.wait_for_function('''() => !document.querySelector('#tab-constructor').getAnimations()
+      .some(a => a.animationName === 'fadeIn' && a.playState !== 'finished')''', timeout=3000)
+    box = add.bounding_box()
+    assert box and min(box['width'], box['height']) >= 44, ('add target', box)
+    assert add.evaluate('e=>e.offsetHeight') >= 44
+    if touch:
+        # Genuine presses at opposite ends of the visible touch target, without force.
+        for y in (2, box['height'] - 2):
+            add.tap(position={'x': box['width'] / 2, 'y': y})
+            totals(4, 2)
+            act('#btnUndo')
+            complete()
     screenshot_dir=os.environ.get('T37_SCREENSHOTS')
     if screenshot_dir:
         Path(screenshot_dir).mkdir(parents=True,exist_ok=True)

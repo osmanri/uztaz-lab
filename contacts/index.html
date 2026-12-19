@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru-RU" dir="ltr">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
     <script>window.dataLayer=[];window.gtag=function(){};</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -131,6 +131,7 @@
 <link rel="stylesheet" href="/assets/css/an-buttons.css?v=10">
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<style>html:lang(kk) .lesson-ru,html:not(:lang(kk)) .lesson-kk{display:none!important}</style>
 </head>
 <body>
 
@@ -168,6 +169,7 @@
 
 <!-- Основной контент страницы -->
 <main class="site-content" id="mainContent">
+<p class="container" data-noi18n><span class="lesson-ru" lang="ru">Технический вопрос? </span><span class="lesson-kk" lang="kk">Техникалық сұрақ бар ма? </span><a href="/help/#quick-help"><span class="lesson-ru" lang="ru">Посмотреть инструкции без отправки сообщения</span><span class="lesson-kk" lang="kk">Хабар жібермей нұсқаулықты көру</span></a>.</p>
 
 <!-- ==============================================================================
      PAGE HERO: КОНТАКТЫ
@@ -368,7 +370,7 @@
 
                 <form class="ajax-lead-form" data-source="contacts">
                     <input type="hidden" name="source" value="contacts">
-                    <input type="text" name="hp_field" style="display:none;" tabindex="-1" autocomplete="off">
+                    <input type="text" name="website_hp" style="display:none;" tabindex="-1" autocomplete="off">
 
                     <div style="margin-bottom: 14px;">
                         <label class="form-label">
@@ -576,10 +578,10 @@ document.addEventListener('DOMContentLoaded', function() {
 </button>
 
 <!-- Modern Vanilla JS -->
-<script src="/assets/js/app.js?v=6" defer></script>
+<script src="/assets/js/app.js?v=7" defer></script>
 
 <script src="/assets/js/animata.js?v=31" defer></script>
-<script src="/assets/js/shell.js?v=27" defer></script>
+<script src="/assets/js/shell.js?v=29" defer></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
 </body>
 </html>

@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LONG = 'электрлендірілмегендіктеріңізден'
 WORDS = f'{LONG.upper()} {LONG} {LONG} БІЛІМ білім сабақ пікір ынтымақ'
 CASE = 'case_math_formula'
-STORAGE = "JSON.parse(localStorage.getItem('ustazlab_detective_game_v1'))"
+STORAGE = "JSON.parse(window.ULPrivate.local.getItem('ustazlab_detective_game_v1'))"
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -50,10 +50,9 @@ def cloud(page, lang, offline):
         assert all(x['inside'] and x['visible'] for x in bounds), bounds
         assert {x['word']: x['count'] for x in bounds} == {LONG: 3, 'білім': 2, 'сабақ': 1, 'пікір': 1, 'ынтымақ': 1}
     if offline:
-        expect(input_).to_have_value(WORDS)
-        measure()
-    else:
-        input_.fill(WORDS)
+        # A closed temporary tab must never restore its predecessor's authored text.
+        expect(input_).not_to_have_value(WORDS)
+    input_.fill(WORDS)
     p('#checkShowFreq').check()
     p('#btnBuildCloud').press('Enter')
     expect(svg.locator(f'[data-word="{LONG}"]')).to_have_text(f'{LONG} (3)')
@@ -98,41 +97,41 @@ def detective(page, lang, offline):
     if lang == 'kk' and not offline:
         p('.lang-btn[data-lang=kz]').click()
     if offline:
-        assert state()['activeCaseId'] == CASE
+        prior=state()
+        assert not prior or not prior.get('activeCaseId'), prior
     card.click()
     expect(p('#view-game')).to_be_visible()
     choose_report()
-    if not offline:
-        expect(results).to_be_hidden()
-        expect(p('#report-feedback')).to_be_empty()
-        report.locator(selection).check()
-        draft.fill('Тестовая версия: проверю улики')
-        submit.press('Enter')
-        expect(results).to_be_hidden()
-        expect(report).to_be_visible()
-        expect(p('#report-feedback')).to_contain_text(re.compile(r'\S'))
-        expect(draft).to_have_value('Тестовая версия: проверю улики')
-        assert not any(x['caseId'] == CASE for x in state()['solvedHistory'])
-        p('[data-tab="journal"]').press('Enter')
-        p('#journal-tabs-content button[onclick*="puz_m_max_area"]').click()
-        modal = p('#modal-puzzle-runner')
-        expect(modal).to_be_visible()
-        expect(p('#puzzle-hint-slot')).to_be_empty()
-        p('#puzzle-text-input').fill('120')
-        p('#puzzle-text-input').press('Enter')
-        expect(p('#puzzle-feedback')).to_contain_text(re.compile(r'\S'))
-        p('#btn-puzzle-hint').press('Enter')
-        expect(p('#puzzle-hint-slot')).to_contain_text('S = a * b')
-        assert '(2a)' not in p('#puzzle-hint-slot').inner_text()
-        p('#puzzle-text-input').fill('900')
-        p('#puzzle-text-input').press('Enter')
-        expect(p('#puzzle-feedback')).to_contain_text(re.compile(r'\S'))
-        p('#btn-close-puzzle').press('Enter')
-        expect(modal).to_be_hidden()
-        assert 'puz_m_max_area' in state()['solvedPuzzleIds']
-        menu.click()
-        card.click()
-        choose_report()
+    expect(results).to_be_hidden()
+    expect(p('#report-feedback')).to_be_empty()
+    report.locator(selection).check()
+    draft.fill('Тестовая версия: проверю улики')
+    submit.press('Enter')
+    expect(results).to_be_hidden()
+    expect(report).to_be_visible()
+    expect(p('#report-feedback')).to_contain_text(re.compile(r'\S'))
+    expect(draft).to_have_value('Тестовая версия: проверю улики')
+    assert not any(x['caseId'] == CASE for x in state()['solvedHistory'])
+    p('[data-tab="journal"]').press('Enter')
+    p('#journal-tabs-content button[onclick*="puz_m_max_area"]').click()
+    modal = p('#modal-puzzle-runner')
+    expect(modal).to_be_visible()
+    expect(p('#puzzle-hint-slot')).to_be_empty()
+    p('#puzzle-text-input').fill('120')
+    p('#puzzle-text-input').press('Enter')
+    expect(p('#puzzle-feedback')).to_contain_text(re.compile(r'\S'))
+    p('#btn-puzzle-hint').press('Enter')
+    expect(p('#puzzle-hint-slot')).to_contain_text('S = a * b')
+    assert '(2a)' not in p('#puzzle-hint-slot').inner_text()
+    p('#puzzle-text-input').fill('900')
+    p('#puzzle-text-input').press('Enter')
+    expect(p('#puzzle-feedback')).to_contain_text(re.compile(r'\S'))
+    p('#btn-close-puzzle').press('Enter')
+    expect(modal).to_be_hidden()
+    assert 'puz_m_max_area' in state()['solvedPuzzleIds']
+    menu.click()
+    card.click()
+    choose_report()
     expect(report.locator(selection)).to_be_checked()
     expect(draft).to_have_value('Тестовая версия: проверю улики')
     assert 'puz_m_max_area' in state()['solvedPuzzleIds']
@@ -151,7 +150,7 @@ def detective(page, lang, offline):
         assert 'Истина восстановлена' not in p('#view-game').inner_text()
         assert state()['activeCaseId'] != CASE
         assert 'puz_m_max_area' not in state()['solvedPuzzleIds']
-    return 'wrong version retries; correct puzzle hint; draft/puzzle persist; finish and no carryover'
+    return 'wrong version retries; correct puzzle hint; draft/puzzle persist within the same tab; finish and no carryover'
 
 
 def wait_for_cache(page, routes):

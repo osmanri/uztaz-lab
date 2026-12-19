@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -52,7 +52,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
 
   <style>
     .d-none { display: none !important; }
@@ -408,9 +408,47 @@
         gap: 8px !important;
       }
     }
+    /* Keep the classroom workbench usable without loading remote utility CSS. */
+    @media screen {
+      main.container-fluid { width:min(100%,88rem); margin-inline:auto; padding:clamp(8px,2vw,24px); }
+      main.container-fluid > .row { display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(12px,2vw,24px); margin:0; }
+      main.container-fluid > .row > div { width:auto; min-width:0; padding:0; margin:0; }
+      .lu-card { padding:clamp(12px,2vw,20px); }
+      .lu-card-header, .lu-card .d-flex { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+      .lu-card :is(.justify-content-between,.lu-card-header) { justify-content:space-between; }
+      .lu-card .form-control, .lu-card .form-select {
+        box-sizing:border-box; width:100%; min-width:0; padding:9px 12px; min-height:44px; font:inherit;
+        line-height:1.4; border:1px solid #8b9fbb; border-radius:9px; background-color:white; color:#20344f;
+      }
+      #rawTextInput { display:block; resize:vertical; min-height:8rem; margin-bottom:8px; }
+      .lu-card .input-group { display:flex; align-items:center; gap:7px; }
+      .lu-card .input-group .form-control { flex:1; }
+      .lu-card .input-group-text { color:#415774; }
+      .lu-card .row { display:grid; gap:10px; margin:12px 0; }
+      .lu-card .row > div { min-width:0; padding:0; width:auto; }
+      .lu-card .form-label { display:block; margin-bottom:4px; font-weight:600; }
+      .lu-card .form-check-input { accent-color:#244fc4; }
+      .lu-card .btn:not(.an) {
+        display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px;
+        min-width:44px; padding:6px 11px; border:1px solid #8b9fbb; color:#243e65; background:#fff;
+        border-radius:9px; cursor:pointer; font:600 .88rem/1.3 var(--ul-sans,system-ui,sans-serif);
+      }
+      #btnClearText:not(.an) { color:#8e2932; }
+      .lu-card .table-responsive { overflow:auto; }
+      .table-words { border-collapse:collapse; width:100%; }
+      .table-words :is(td,th) { padding:6px; border-bottom:1px solid #e1e8f1; }
+      label:has(.wc-file-input) { position:relative; cursor:pointer; }
+      .wc-file-input { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+      label:has(.wc-file-input:focus-visible), .lu-card :is(button,input,select,textarea):focus-visible { outline:3px solid #254ec7; outline-offset:2px; }
+    }
+    @media screen and (min-width:992px) {
+      main.container-fluid > .row { grid-template-columns:minmax(0,5fr) minmax(0,7fr); }
+      .lu-card .row:has(> .col-sm-6) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
   </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<script src="/assets/js/tool-tab-title.js?v=1" defer data-ru="Облако слов онлайн для уроков | Ұстаз Лаб" data-kk="Сөз бұлтын жасау"></script>
 </head>
 <body>
 
@@ -420,7 +458,7 @@
       <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
         <div class="d-flex align-items-center gap-3">
           <a href="/for-teachers/app" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-2" title="Вернуться в каталог приложений">
-            <i class="fa-solid fa-arrow-left"></i>
+            <i aria-hidden="true" class="fas fa-arrow-left"></i>
             <span class="d-none d-sm-inline">Каталог</span>
           </a>
           <div>
@@ -434,25 +472,25 @@
 
         <div class="d-flex align-items-center gap-2 flex-wrap">
           <button id="btnExportPng" class="btn btn-sm btn-ustazlab-outline" title="Скачать изображение PNG">
-            <i class="fa-solid fa-image"></i>
+            <i aria-hidden="true" class="fas fa-image"></i>
             <span class="d-none d-sm-inline">PNG</span>
           </button>
           <button id="btnExportSvg" class="btn btn-sm btn-ustazlab-outline" title="Скачать векторный файл SVG">
-            <i class="fa-solid fa-bezier-curve"></i>
+            <i aria-hidden="true" class="fas fa-bezier-curve"></i>
             <span class="d-none d-sm-inline">SVG</span>
           </button>
           <button id="btnPrintCloud" class="btn btn-sm btn-ustazlab-outline" title="Распечатать облако">
-            <i class="fa-solid fa-print"></i>
+            <i aria-hidden="true" class="fas fa-print"></i>
             <span class="d-none d-sm-inline">Печать</span>
           </button>
           <button id="btnExportJson" class="btn btn-sm btn-ustazlab-outline" title="Экспорт проекта в JSON">
-            <i class="fa-solid fa-file-export"></i>
+            <i aria-hidden="true" class="fas fa-file-export"></i>
             <span class="d-none d-md-inline">JSON</span>
           </button>
           <label class="btn btn-sm btn-ustazlab-outline mb-0" title="Загрузить JSON проект">
-            <i class="fa-solid fa-file-import"></i>
+            <i aria-hidden="true" class="fas fa-file-import"></i>
             <span class="d-none d-md-inline">Импорт</span>
-            <input type="file" id="inputImportJson" accept=".json,application/json" style="display: none;">
+            <input type="file" id="inputImportJson" accept=".json,application/json" class="wc-file-input">
           </label>
         </div>
       </div>
@@ -484,25 +522,25 @@
         <div class="lu-card">
           <div class="lu-card-header">
             <h2 class="lu-card-title">
-              <i class="fa-solid fa-align-left text-primary"></i>
-              <span>Исходный текст</span>
+              <i aria-hidden="true" class="fas fa-align-left text-primary"></i>
+              <span id="wcSourceHeading">Исходный текст</span>
             </h2>
             <div class="d-flex gap-2">
               <button id="btnLoadDemo" class="btn btn-sm btn-outline-primary" title="Загрузить учебный пример">
-                <i class="fa-solid fa-lightbulb me-1"></i>Демо
+                <i aria-hidden="true" class="fas fa-lightbulb me-1"></i>Демо
               </button>
               <label class="btn btn-sm btn-outline-secondary mb-0" title="Загрузить текстовый файл .txt">
-                <i class="fa-solid fa-upload me-1"></i>.txt
-                <input type="file" id="inputFileTxt" accept=".txt,text/plain" style="display: none;">
+                <i aria-hidden="true" class="fas fa-upload me-1"></i>.txt
+                <input type="file" id="inputFileTxt" accept=".txt,text/plain" class="wc-file-input">
               </label>
               <button id="btnClearText" class="btn btn-sm btn-outline-danger" title="Очистить текст">
-                <i class="fa-solid fa-trash-can"></i>
+                <i aria-hidden="true" class="fas fa-trash-alt"></i>
               </button>
             </div>
           </div>
 
           <div class="mb-2">
-            <textarea id="rawTextInput" class="form-control" rows="8" placeholder="Вставьте сюда текст для анализа, ответы учащихся, ассоциации через запятую или ключевые понятия темы..."></textarea>
+            <textarea aria-labelledby="wcSourceHeading" id="rawTextInput" class="form-control" rows="8" placeholder="Вставьте сюда текст для анализа, ответы учащихся, ассоциации через запятую или ключевые понятия темы..."></textarea>
           </div>
 
           <div class="d-flex justify-content-between align-items-center small text-muted">
@@ -515,14 +553,14 @@
         <div class="lu-card">
           <div class="lu-card-header">
             <h3 class="lu-card-title">
-              <i class="fa-solid fa-sliders text-primary"></i>
+              <i aria-hidden="true" class="fas fa-sliders-h text-primary"></i>
               <span>Параметры фильтрации</span>
             </h3>
           </div>
 
           <div class="row g-3 mb-3">
             <div class="col-sm-6">
-              <label class="form-label small fw-bold text-muted mb-1">Мин. длина слова:</label>
+              <label class="form-label small fw-bold text-muted mb-1" for="minLenInput">Мин. длина слова:</label>
               <div class="input-group input-group-sm">
                 <input type="number" id="minLenInput" class="form-control" value="3" min="1" max="10">
                 <span class="input-group-text">букв</span>
@@ -592,7 +630,7 @@
         <div class="lu-card">
           <div class="lu-card-header">
             <h3 class="lu-card-title">
-              <i class="fa-solid fa-palette text-primary"></i>
+              <i aria-hidden="true" class="fas fa-palette text-primary"></i>
               <span>Оформление облака</span>
             </h3>
           </div>
@@ -637,11 +675,11 @@
 
           <div class="d-flex gap-2">
             <button id="btnBuildCloud" class="btn-ustazlab-primary flex-grow-1">
-              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <i aria-hidden="true" class="fas fa-magic"></i>
               <span>Построить облако</span>
             </button>
             <button id="btnReshuffleCloud" class="btn btn-ustazlab-outline" title="Перегенерировать расположение слов">
-              <i class="fa-solid fa-shuffle"></i>
+              <i aria-hidden="true" class="fas fa-random"></i>
             </button>
           </div>
         </div>
@@ -656,12 +694,12 @@
         <div class="lu-card p-3">
           <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
             <h3 class="lu-card-title mb-0">
-              <i class="fa-solid fa-cloud text-primary"></i>
+              <i aria-hidden="true" class="fas fa-cloud text-primary"></i>
               <span>Визуализация облака</span>
             </h3>
             <div class="d-flex gap-2">
               <button id="btnFullscreenCloud" class="btn btn-sm btn-outline-secondary" title="Полноэкранный режим для доски">
-                <i class="fa-solid fa-expand"></i>
+                <i aria-hidden="true" class="fas fa-expand"></i>
               </button>
             </div>
           </div>
@@ -669,7 +707,7 @@
           <!-- Контейнер SVG облака -->
           <div id="cloudWrapper" class="cloud-canvas-wrapper theme-white">
             <div id="cloudPlaceholder" class="text-center py-5 text-muted">
-              <i class="fa-solid fa-cloud fa-3x mb-3 text-secondary opacity-50"></i>
+              <i aria-hidden="true" class="fas fa-cloud fa-3x mb-3 text-secondary opacity-50"></i>
               <h5>Облако ещё не построено</h5>
               <p class="small">Введите текст слева и нажмите «Построить облако»</p>
             </div>
@@ -680,23 +718,23 @@
           <!-- Статистическая строка -->
           <div class="stats-bar">
             <div class="stat-pill primary">
-              <i class="fa-solid fa-spell-check"></i>
+              <i aria-hidden="true" class="fas fa-spell-check"></i>
               <span id="statTotalWords">Всего слов: 0</span>
             </div>
             <div class="stat-pill">
-              <i class="fa-solid fa-fingerprint"></i>
+              <i aria-hidden="true" class="fas fa-fingerprint"></i>
               <span id="statUniqueWords">Уникальных: 0</span>
             </div>
             <div class="stat-pill">
-              <i class="fa-solid fa-filter"></i>
+              <i aria-hidden="true" class="fas fa-filter"></i>
               <span id="statFilteredWords">В облаке: 0</span>
             </div>
             <div class="stat-pill">
-              <i class="fa-solid fa-trophy text-warning"></i>
+              <i aria-hidden="true" class="fas fa-trophy text-warning"></i>
               <span id="statTopWord">Топ слово: —</span>
             </div>
             <div class="stat-pill">
-              <i class="fa-solid fa-ban text-danger"></i>
+              <i aria-hidden="true" class="fas fa-ban text-danger"></i>
               <span id="statStopWordsCount">Исключено стоп-слов: 0</span>
             </div>
           </div>
@@ -707,14 +745,14 @@
           <div class="lu-card-header">
             <div class="d-flex align-items-center gap-2">
               <h3 class="lu-card-title mb-0">
-                <i class="fa-solid fa-table-list text-primary"></i>
+                <i aria-hidden="true" class="fas fa-list-alt text-primary"></i>
                 <span>Частотный словарь набора</span>
               </h3>
               <span id="tableCountBadge" class="badge bg-secondary rounded-pill">0</span>
             </div>
             <div class="d-flex gap-2">
               <button id="btnCopyFrequencies" class="btn btn-sm btn-ustazlab-outline" title="Скопировать список в буфер обмена">
-                <i class="fa-solid fa-copy me-1"></i>Копировать список
+                <i aria-hidden="true" class="fas fa-copy me-1"></i>Копировать список
               </button>
             </div>
           </div>
@@ -722,7 +760,7 @@
           <div class="row g-2 mb-3">
             <div class="col-md-7">
               <div class="input-group input-group-sm">
-                <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <span class="input-group-text"><i aria-hidden="true" class="fas fa-search"></i></span>
                 <input type="text" id="filterTableInput" class="form-control" placeholder="Поиск слова в списке...">
               </div>
             </div>
@@ -766,8 +804,8 @@
     <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
       <span class="footer-copy">© Ұстаз Лаб — Образовательное веб-приложение «Облако слов»</span>
       <div class="footer-links d-flex align-items-center gap-3">
-        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> Каталог приложений</a>
-        <a href="/" class="footer-link"><i class="fas fa-home"></i> Главная</a>
+        <a href="/for-teachers/app" class="footer-link"><i aria-hidden="true" class="fas fa-th-large"></i> Каталог приложений</a>
+        <a href="/" class="footer-link"><i aria-hidden="true" class="fas fa-home"></i> Главная</a>
       </div>
     </div>
   </footer>
@@ -1249,7 +1287,7 @@
                 <button class="btn btn-sm ${isExcluded ? 'btn-outline-success' : 'btn-outline-danger'} py-0 px-2"
                         title="${isExcluded ? 'Вернуть в облако' : 'Исключить из облака'}"
                         onclick="window.UstazLab_Cloud.toggleExcludeWord('${item.word}')">
-                  <i class="fa-solid ${isExcluded ? 'fa-rotate-left' : 'fa-ban'}"></i>
+                  <i aria-hidden="true" class="fas ${isExcluded ? 'fa-undo' : 'fa-ban'}"></i>
                 </button>
               </td>
             </tr>
@@ -1383,8 +1421,22 @@
         reader.onload = function (ev) {
           try {
             const data = JSON.parse(ev.target.result);
-            if (!data || typeof data !== 'object') {
-              throw new Error('Файл не содержит валидный JSON объект.');
+            const settings = data?.settings;
+            const supported = ['ignoreCase','showFreq','filterStopWords','swLangs','minLen','maxWords','palette','bgTheme','layoutMode','font'];
+            const object = v => v != null && typeof v === 'object' && !Array.isArray(v);
+            const validSettings = s => object(s) &&
+              ['ignoreCase','showFreq','filterStopWords'].every(k => !(k in s) || typeof s[k] === 'boolean') &&
+              (!('swLangs' in s) || (object(s.swLangs) && Object.values(s.swLangs).every(v => typeof v === 'boolean'))) &&
+              (!('minLen' in s) || (Number.isInteger(Number(s.minLen)) && +s.minLen >= 1 && +s.minLen <= 10)) &&
+              ['maxWords','palette','bgTheme','layoutMode','font'].every(k => !(k in s) ||
+                [...document.getElementById(k+'Select').options].some(o => o.value === String(s[k])));
+            if (!object(data) || ('rawText' in data && typeof data.rawText !== 'string') ||
+                ('settings' in data && !validSettings(settings)) ||
+                ('customStopWords' in data && (!Array.isArray(data.customStopWords) || !data.customStopWords.every(word => typeof word === 'string'))) ||
+                (typeof data.rawText !== 'string' && !Array.isArray(data.customStopWords) &&
+                 !supported.some(k => settings && Object.hasOwn(settings,k)))) {
+              alert(window.ULToolMessage('cloudShape'));
+              return;
             }
 
             if (typeof data.rawText === 'string') {
@@ -1414,9 +1466,9 @@
             saveToLocalStorage();
             renderCustomStopWords();
             runCloudGeneration();
-            alert('Проект облака слов успешно загружен!');
+            alert(window.ULToolMessage('cloudImported'));
           } catch (err) {
-            alert('Ошибка чтения JSON: ' + err.message);
+            alert(window.ULToolMessage('jsonRead') + '\n' + window.ULToolMessage('detail') + err.message);
           } finally {
             e.target.value = '';
           }
@@ -1459,7 +1511,7 @@
             layoutMode: STATE.layoutMode,
             font: STATE.font
           };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          window.ULPrivate.local.setItem(STORAGE_KEY, JSON.stringify(data));
         } catch (e) {
           console.warn('LocalStorage save failed:', e);
         }
@@ -1467,7 +1519,7 @@
 
       function loadFromLocalStorage() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = window.ULPrivate.local.getItem(STORAGE_KEY);
           if (raw) {
             const data = JSON.parse(raw);
             if (data && typeof data === 'object') {
@@ -1713,7 +1765,8 @@
       document.addEventListener('DOMContentLoaded', init);
     })();
   </script>
+<script src="/assets/js/tool-dialog-copy.js?v=2"></script>
 <script src="/assets/js/i18n.js?v=60"></script>
-<script src="/assets/js/brand.js?v=27" defer></script>
+<script src="/assets/js/brand.js?v=28" defer></script>
 </body>
 </html>

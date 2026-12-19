@@ -13,7 +13,7 @@ def circuits(page,lang,offline):
         banner=p('#ul-offline-banner button,#ulOfflineBanner button,#ulOfflineNotice button')
         if banner.count() and banner.first.is_visible(): banner.first.click()
     key='ustazlab_electric_circuits_v1'
-    stored=lambda: page.evaluate('(k)=>JSON.parse(localStorage.getItem(k))',key)
+    stored=lambda: page.evaluate('(k)=>JSON.parse(window.ULPrivate.local.getItem(k))',key)
     def edit(field,v):
         el=p('#num'+field)
         el.fill(str(v))
@@ -99,11 +99,11 @@ def circuits(page,lang,offline):
     preset('series2');totals(12,9,1.33,16)
     assert [r.locator('td').nth(3).inner_text() for r in p('#circuitElementsTableBody tr').all()]==['8.00 В','4.00 В']
     # A legacy or malformed field cannot invalidate its valid siblings.
-    page.evaluate("k=>localStorage.setItem(k,JSON.stringify({U:18,R1:9,R2:0,preset:'invalid',lang:'unknown'}))",key)
+    page.evaluate("k=>window.ULPrivate.local.setItem(k,JSON.stringify({U:18,R1:9,R2:0,preset:'invalid',lang:'unknown'}))",key)
     page.reload(); lab();totals(18,9,2,36)
     expect(p('[data-preset=simple]')).to_have_attribute('aria-pressed','true')
     expect(p('#numR2')).to_have_value('3')
-    page.evaluate("k=>localStorage.setItem(k,JSON.stringify({U:12,R1:600,R2:1000,preset:'single_r'}))",key)
+    page.evaluate("k=>window.ULPrivate.local.setItem(k,JSON.stringify({U:12,R1:600,R2:1000,preset:'single_r'}))",key)
     page.reload();lab();totals(12,600,.02,.2)
     expect(p('#sliderR1')).to_have_value('600')
     expect(p('#numR1')).to_have_value('600')

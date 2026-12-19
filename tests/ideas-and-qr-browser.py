@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 URL = 'https://example.org/ustaz?q=t12-offline'
 TITLE = 'Ұсыныстар' * 12
 NOTE = 'Оқушылардың ұсынысы: уақыт қалдыру.'
-STORAGE = "localStorage.getItem('ustazlab_ideaboard_state')"
+STORAGE = "window.ULPrivate.local.getItem('ustazlab_ideaboard_state')"
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -80,8 +80,7 @@ def board(page, lang, offline):
     create = p('#columnsWorkspace .add-column-card')
     if offline:
         old = columns.filter(has_text=TITLE)
-        expect(old).to_have_count(1)
-        expect(old.locator('textarea')).to_have_value(NOTE)
+        expect(old).to_have_count(0) # Temporary scope was closed; do not show its notes in a new tab.
     p('#btnModeColumns').click()
     start = columns.count()
     title = TITLE + ('Офлайн' if offline else '')

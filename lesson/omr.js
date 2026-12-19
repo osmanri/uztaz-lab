@@ -1,9 +1,14 @@
 // The four printed squares define the corners of a 360 × 460 reference frame.
 export const letters = 'ABCD';
+// An asymmetric printed format/orientation marker, not an authenticity or pupil identifier.
+const marker=['10110','11001'];
+const markX=180,markY=36,pitch=8;
+
 export function form() {
   return `<svg viewBox="0 0 400 500" width="400" xmlns="http://www.w3.org/2000/svg" style="display:block;max-width:100%;margin:auto" font-family="Arial" text-anchor="middle" font-size="16">
     <rect width="400" height="500" fill="white"/>
     ${[10, 370].flatMap((x) => [10, 470].map((y) => `<rect x="${x}" y="${y}" width="20" height="20"/>`)).join('')}
+    ${marker.flatMap((row,i)=>[...row].map((bit,j)=>bit==='1'?`<rect x="${markX+j*pitch}" y="${markY+i*pitch}" width="5" height="5"/>`:'')).join('')}
     <text x="200" y="28" font-weight="bold">ҰСТАЗ ЛАБ · ↑</text>
     ${[...letters].map((a, i) => `<text x="${110 + i * 75}" y="65">${a}</text>`).join('')}
     ${Array.from(
@@ -87,6 +92,54 @@ export function projector([a, b, c, d]) {
     const map = (k) => (a[k] * (1 - x - y) + b[k] * (1 + u) * x + c[k] * (1 + v) * y) / (1 + u * x + v * y);
     return { x: map('x'), y: map('y') };
   };
+}
+// Four corners alone do not identify this form. Check the printed rings in all
+// four columns and all four solid anchors. This rejects dubious geometry rather
+// than assigning confidence to arbitrary documents with four squares.
+export function inspectForm({w,h,g},pts) {
+  const project=projector(pts);
+  function light(x,y){
+    const p=project(x,y),cx=Math.round(p.x),cy=Math.round(p.y);
+    return cx>=0&&cy>=0&&cx<w&&cy<h?g[cy*w+cx]:NaN;
+  }
+  for(const x of [20,380])for(const y of [20,480]){
+    const paper=light(x+(x===20?16:-16),y+(y===20?16:-16));
+    let dark=0;
+    for(const a of [-5,0,5])for(const b of [-5,0,5])if(light(x+a,y+b)<paper*.68)dark++;
+    if(!(paper>70)||dark<8)return false;
+  }
+  const cols=[0,0,0,0],rows=[];
+  for(let i=0;i<10;i++){
+    let rings=0;
+    for(let j=0;j<4;j++){
+      const x=110+j*75,y=90+i*39;let hits=0;
+      for(let k=0;k<16;k++){
+        const a=k*Math.PI/8,cs=Math.cos(a),sn=Math.sin(a),paper=light(x+17*cs,y+17*sn);
+        if(paper>70&&[10.5,11.5,12.5,13.5].some(r=>light(x+r*cs,y+r*sn)<paper*.8))hits++;
+      }
+      if(hits>=10){cols[j]++;rings++;}
+    }
+    rows.push(rings===4);
+  }
+  if(cols.some(count=>count<7))return false;
+  // Reference the white paper next to the marker; sample the interiors, not their edges.
+  const paper=light(markX-5,markY+5);
+  const signed=paper>70&&marker.every((row,i)=>[...row].every((bit,j)=>{
+    const x=markX+j*pitch+2,y=markY+i*pitch+2;
+    const sample=[light(x-1,y),light(x,y),light(x+1,y)].sort((a,b)=>a-b)[1];
+    return bit==='1'?sample<paper*.55:sample>paper*.8;
+  }));
+  return {signed,rows};
+}
+// Deskew one row of the local photograph. No new picture is encoded or saved.
+export function lineFragment({w,h,g},pts,row){
+  const project=projector(pts),width=365,height=35,data=new Uint8ClampedArray(width*height*4);
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const p=project(x+25,y+90+39*row-17),cx=Math.round(p.x),cy=Math.round(p.y);
+    const v=cx>=0&&cy>=0&&cx<w&&cy<h?g[cy*w+cx]:255,i=4*(y*width+x);
+    data[i]=data[i+1]=data[i+2]=v;data[i+3]=255;
+  }
+  return {width,height,data};
 }
 export function detect({ w, g }, pts, count) {
   const project = projector(pts);

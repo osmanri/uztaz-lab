@@ -1,5 +1,6 @@
+window.ULPrivate.ready.then(() => {
 /* "Мои материалы": library of saved AI materials, favourite and recent tools, sharing by link, backup file.
-   Everything lives in this browser (localStorage). */
+   Everything lives in this browser (window.ULPrivate.local). */
 (function () {
   var L = window.ULLib;
   if (!L) return;
@@ -84,6 +85,13 @@
   $('myType').addEventListener('change', draw);
 
   // ---- backup file: one copy of everything the teacher keeps here (shell.js, ULBackup), to move it to another computer
+  const archiveImport=$('myImport');
+  if(archiveImport){
+    archiveImport.disabled=true;
+    const hint=document.createElement('p');hint.dataset.noi18n='';
+    hint.textContent=document.documentElement.lang==='kk'?'Тек ағымдағы режимнің жазбалары экспортталады. Иесі расталмайынша ортақ мұрағат ашылмайды.':'В копии только записи текущего режима. Восстановление общего архива недоступно без подтверждения владельца.';
+    archiveImport.parentElement.after(hint);
+  }
   $('myExport').addEventListener('click', function () { if (window.ULBackup) ULBackup.save(); });
   $('myImport').addEventListener('change', function () {
     var f = this.files && this.files[0], inp = this;
@@ -120,7 +128,7 @@
   }
 
   // ---- favourite and recent tools
-  function readList(k) { try { var a = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function readList(k) { try { var a = JSON.parse(window.ULPrivate.local.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function toolCard(t, removable) {
     var a = el('a', 'my-tool');
     a.href = t.href; a.target = '_blank'; a.rel = 'noopener';
@@ -143,3 +151,5 @@
   fillTypes(); draw(); drawTools(); fromHash();
   window.addEventListener('hashchange', fromHash);
 })();
+
+});

@@ -1,4 +1,4 @@
-import json,sys,tempfile,os,re
+import json,sys,tempfile,os,re,runpy
 from pathlib import Path
 from shutil import which
 from subprocess import check_output
@@ -47,14 +47,19 @@ with sync_playwright() as p:
       expect(loc('#tabEditor')).to_be_visible()
       if offline:assert res.from_service_worker and not page.evaluate('navigator.onLine')
       expect(loc('#viewTeacher')).to_be_hidden()
-      if not offline:
-       data=dict(title='T08',subject='T08',topic='T08',words=[dict(word=w,clue=c) for w,c in zip(letters[:3],clues[lang][:3])])
-       loc('#inputImportJson').set_input_files({'name':'t08.json','mimeType':'application/json','buffer':json.dumps(data,ensure_ascii=False).encode()})
-       expect(loc('#wordsListContainer .word-badge')).to_have_count(3)
-       loc('#wordInput').fill(letters[3]);loc('#clueInput').fill(clues[lang][3]);loc('#btnSaveWord').press('Enter')
-       loc('#wordInput').fill('Ж');loc('#clueInput').fill('T08 invalid');loc('#btnSaveWord').press('Enter')
-       expect(loc('#wordsListContainer .word-badge')).to_have_count(4)
-       loc('#wordInput').fill('');loc('#clueInput').fill('')
+      if offline:
+       # The old browser process was closed. A new temporary tab must not recover that tab's authored crossword.
+       expect(loc('#cwTitleInput')).not_to_have_value('T08')
+      data=dict(title='T08',subject='T08',topic='T08',words=[dict(word=w,clue=c) for w,c in zip(letters[:3],clues[lang][:3])])
+      loc('#inputImportJson').set_input_files({'name':'t08.json','mimeType':'application/json','buffer':json.dumps(data,ensure_ascii=False).encode()})
+      expect(loc('#wordsListContainer .word-badge')).to_have_count(3)
+      loc('#wordInput').fill(letters[3]);loc('#clueInput').fill(clues[lang][3]);loc('#btnSaveWord').press('Enter')
+      loc('#wordInput').fill('Ж');loc('#clueInput').fill('T08 invalid');loc('#btnSaveWord').press('Enter')
+      expect(loc('#wordsListContainer .word-badge')).to_have_count(4)
+      loc('#wordInput').fill('');loc('#clueInput').fill('')
+      # Both online and cold contexts now prove a genuine reload of their OWN current tab before printing.
+      reopened=page.reload(wait_until='domcontentloaded',timeout=10000)
+      if offline:assert reopened.from_service_worker
       expect(loc('#wordsListContainer .word-badge')).to_have_count(4)
       expect(loc('#cwTitleInput')).to_have_value('T08')
       loc('#btnBuildCrossword').dblclick();expect(loc('#unplacedWordsTags')).to_have_text('ФУГУ')
@@ -100,7 +105,7 @@ with sync_playwright() as p:
        data=json.loads(Path(download.value.path()).read_text())
        assert data['title']=='T08' and [(x['word'],x['clue']) for x in data['words']]==list(zip(letters[:3],clues[lang][:3])), data
       if not offline:
-       page.wait_for_function("async () => !!(navigator.serviceWorker.controller && (await (await caches.open('ul-pages')).match('/app/crossword-generator.html')))",timeout=10000)
+       runpy.run_path(str(repo/'tests/timeline-and-map-browser.py'))['wait_for_cache'](page,[route])
      except Exception as e: failed.append((key,offline,str(e).splitlines()[0]));print(key,offline,str(e).splitlines()[0],flush=True)
      finally:ctx.close()
    print(key,json.dumps(run,ensure_ascii=False),flush=True)

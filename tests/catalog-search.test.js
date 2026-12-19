@@ -26,8 +26,20 @@ test('photo checking is distinct from photosynthesis',()=>{
 });
 test('offline bundle contains the new help page and the search dependencies',()=>{
   const sw=read('sw.js');
-  for(const path of ['/help/','/assets/js/catalog-search.js?v=1','/assets/css/catalog-find.css?v=2','/assets/js/fav.js?v=8'])assert.ok(sw.includes('"'+path+'"'),path);
+  for(const path of ['/help/','/assets/js/catalog-search.js?v=2','/assets/css/catalog-find.css?v=3','/assets/js/fav.js?v=9'])assert.ok(sw.includes('"'+path+'"'),path);
   assert.ok(read('index.html').includes('href="/help" class="hdr-icon hdr-help"'));
   assert.ok(read('index.html').includes('href="/for-teachers/help"'));
   assert.ok(read('help/index.html').includes('href="/my#remote"'));
+});
+
+test('Master §05: aliases normalize whitespace, not distinct Kazakh letters, and one destination appears once',()=>{
+  for(const kk of [false,true]){
+    for(const q of ['3 минуты','3 минут','  3   МИНУТЫ  '])assert.equal(results(q,kk)[0],'/lesson#board');
+    assert.equal(results('  С    ТЕЛЕФОНА  ',kk)[0],'/my#send');
+    assert.equal(results('есеп',kk)[0],'/sor-analysis');
+    assert.ok(!results('математикалық есептер',kk).includes('/sor-analysis'));
+    const links=results('топқа бөлу таймер',kk);
+    assert.ok(links.includes('/lesson#board'));assert.equal(links.length,new Set(links).size);
+  }
+  assert.equal(window.teacherSearchQuery('  Ә Ғ Қ   Ң Ө Ұ Ү Һ І '),'ә ғ қ ң ө ұ ү һ і');
 });

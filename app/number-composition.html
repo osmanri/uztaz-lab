@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://uztaz-lab.vercel.app/app/number-composition.html">
 
   <link rel="icon" type="image/svg+xml" href="images/fav-number-composition.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&display=swap" rel="stylesheet">
@@ -906,6 +906,7 @@
   </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<script src="/assets/js/tool-tab-title.js?v=1" defer data-ru="Состав числа — Интерактивные числовые домики для 1–2 классов | Ұстаз Лаб" data-kk="Санның құрамы: 1–2-сыныптарға арналған жаттығу"></script>
 </head>
 <body>
 
@@ -914,12 +915,12 @@
     <div class="header-container">
       <div class="header-left">
         <a href="/for-teachers/app" class="btn-catalog-back" title="Вернуться в каталог приложений">
-          <i class="fa fa-chevron-left"></i>
+          <i aria-hidden="true" class="fa fa-chevron-left"></i>
           <span data-i18n="back_catalog">Каталог</span>
         </a>
         <div class="app-branding">
           <div class="app-title-wrap">
-            <i class="fa fa-house-chimney app-logo-icon"></i>
+            <i aria-hidden="true" class="fa fa-home app-logo-icon"></i>
             <h1 class="app-title" data-i18n="app_title">Состав числа</h1>
           </div>
           <span class="app-subtitle" data-i18n="app_subtitle">Интерактивный тренажёр и числовые домики для 1–2 классов</span>
@@ -929,19 +930,19 @@
       <!-- ПЕРЕКЛЮЧАТЕЛЬ 4 РЕЖИМОВ -->
       <div class="mode-switch-bar">
         <button class="mode-btn active" data-tab="house" id="tabBtnHouse">
-          <i class="fa fa-house"></i>
+          <i aria-hidden="true" class="fa fa-home"></i>
           <span data-i18n="tab_house">Числовые домики</span>
         </button>
         <button class="mode-btn" data-tab="practice" id="tabBtnPractice">
-          <i class="fa fa-pen-to-square"></i>
+          <i aria-hidden="true" class="fa fa-edit"></i>
           <span data-i18n="tab_practice">Тренажёр заданий</span>
         </button>
         <button class="mode-btn" data-tab="sprint" id="tabBtnSprint">
-          <i class="fa fa-bolt"></i>
+          <i aria-hidden="true" class="fa fa-bolt"></i>
           <span data-i18n="tab_sprint">Спринт на время</span>
         </button>
         <button class="mode-btn" data-tab="chips" id="tabBtnChips">
-          <i class="fa fa-circle-dot"></i>
+          <i aria-hidden="true" class="fa fa-dot-circle"></i>
           <span data-i18n="tab_chips">Схемы и фишки</span>
         </button>
       </div>
@@ -955,11 +956,11 @@
         </div>
 
         <button class="icon-action-btn" id="btnSoundToggle" title="Звуковые эффекты">
-          <i class="fa fa-volume-high" id="soundIcon"></i>
+          <i aria-hidden="true" class="fa fa-volume-up" id="soundIcon"></i>
         </button>
 
         <button class="icon-action-btn" id="btnFullscreen" title="Полноэкранный режим">
-          <i class="fa fa-expand"></i>
+          <i aria-hidden="true" class="fa fa-expand"></i>
         </button>
       </div>
     </div>
@@ -972,7 +973,7 @@
     <aside class="sidebar-pane no-print">
       <div class="card">
         <div class="card-title">
-          <i class="fa fa-sliders"></i>
+          <i aria-hidden="true" class="fa fa-sliders-h"></i>
           <span data-i18n="settings_title">Параметры урока</span>
         </div>
 
@@ -1003,14 +1004,14 @@
 
         <!-- КНОПКА СЛУЧАЙНОГО / НОВОГО ЧИСЛА -->
         <button class="btn-action-main" id="btnRandomNumber">
-          <i class="fa fa-dice"></i>
+          <i aria-hidden="true" class="fa fa-dice"></i>
           <span data-i18n="btn_new_task">Новое число</span>
         </button>
       </div>
 
       <!-- ПОДСКАЗКА ДЛЯ УЧИТЕЛЯ -->
       <div class="card" style="font-size:0.85rem; color:var(--text-muted); background:var(--bg-subtle);">
-        <i class="fa fa-lightbulb" style="color:var(--brand-purple); margin-right:4px;"></i>
+        <i aria-hidden="true" class="fa fa-lightbulb" style="color:var(--brand-purple); margin-right:4px;"></i>
         <span>В режиме <strong>«Числовые домики»</strong> показан полный набор пар слагаемых. В режиме <strong>«Тренажёр»</strong> ученик заполняет пустые окошки сам!</span>
       </div>
     </aside>
@@ -1021,22 +1022,22 @@
       <!-- БАННЕР СТАТУСА (ДЛЯ СПРИНТА И ТРЕНИРОВКИ) -->
       <div class="status-banner" id="statusBanner">
         <div class="status-metric">
-          <i class="fa fa-bullseye" style="color:var(--brand-purple);"></i>
+          <i aria-hidden="true" class="fa fa-bullseye" style="color:var(--brand-purple);"></i>
           <span data-i18n="score_label">Правильно:</span>
           <span class="metric-value" id="valScore">0</span>
         </div>
         <div class="status-metric" id="sprintTimerGroup" style="display: none;">
-          <i class="fa fa-stopwatch" style="color:var(--brand-accent);"></i>
+          <i aria-hidden="true" class="fa fa-stopwatch" style="color:var(--brand-accent);"></i>
           <span data-i18n="sprint_time_label">Время:</span>
           <span class="metric-value" id="valSprintTimer">60s</span>
         </div>
         <div class="status-metric">
-          <i class="fa fa-fire" style="color:var(--color-warning);"></i>
+          <i aria-hidden="true" class="fa fa-fire" style="color:var(--color-warning);"></i>
           <span data-i18n="sprint_streak_label">Серия:</span>
           <span class="metric-value" id="valStreak">0</span>
         </div>
         <button class="btn-action-main" id="btnSprintToggle" style="width:auto; padding:0.45rem 1rem; font-size:0.85rem; display:none;">
-          <i class="fa fa-play"></i> <span data-i18n="btn_start_sprint">Начать спринт</span>
+          <i aria-hidden="true" class="fa fa-play"></i> <span data-i18n="btn_start_sprint">Начать спринт</span>
         </button>
       </div>
 
@@ -1060,7 +1061,7 @@
       <!-- ВИД 3: СХЕМЫ И ФИШКИ -->
       <div id="viewChips" class="chips-explorer-card" style="display: none;">
         <h3 style="font-family:var(--font-heading); font-size:1.3rem; text-transform:uppercase; color:var(--text-main);">
-          <i class="fa fa-shapes" style="color:var(--brand-purple);"></i> <span data-i18n="tab_chips">Схемы и фишки</span>
+          <i aria-hidden="true" class="fa fa-shapes" style="color:var(--brand-purple);"></i> <span data-i18n="tab_chips">Схемы и фишки</span>
         </h3>
         <p style="font-size:0.9rem; color:var(--text-muted);" data-i18n="visual_split_hint">
           Нажимайте на фишки, чтобы разделить число на части:
@@ -1106,10 +1107,10 @@
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
           <button class="key-btn backspace" data-key="backspace" aria-label="Стереть последнюю цифру" title="Стереть последнюю цифру">
-            <i class="fa fa-delete-left"></i>
+            <i aria-hidden="true" class="fa fa-backspace"></i>
           </button>
           <button class="key-btn enter-btn" id="keypadBtnCheck">
-            <i class="fa fa-check"></i> <span data-i18n="btn_check">Проверить</span>
+            <i aria-hidden="true" class="fa fa-check"></i> <span data-i18n="btn_check">Проверить</span>
           </button>
         </div>
       </div>
@@ -1122,8 +1123,8 @@
     <div style="max-width: 1400px; margin: 0 auto; padding: 0 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
       <span class="footer-copy" data-i18n="footer_copy">© Ұстаз Лаб — Образовательное веб-приложение «Состав числа»</span>
       <div class="footer-links" style="display: flex; align-items: center; gap: 16px;">
-        <a href="/for-teachers/app" class="footer-link"><i class="fas fa-th-large"></i> <span data-i18n="footer_catalog">Каталог приложений</span></a>
-        <a href="/" class="footer-link"><i class="fas fa-home"></i> <span data-i18n="footer_home">Главная</span></a>
+        <a href="/for-teachers/app" class="footer-link"><i aria-hidden="true" class="fas fa-th-large"></i> <span data-i18n="footer_catalog">Каталог приложений</span></a>
+        <a href="/" class="footer-link"><i aria-hidden="true" class="fas fa-home"></i> <span data-i18n="footer_home">Главная</span></a>
       </div>
     </div>
   </footer>
@@ -1488,7 +1489,7 @@
         const banner = document.getElementById('feedbackBanner');
         banner.className = 'feedback-banner ' + type;
         banner.style.display='block';
-        banner.innerHTML = (type === 'success' ? '<i class="fa fa-circle-check"></i> ' : '<i class="fa fa-triangle-exclamation"></i> ') + text;
+        banner.innerHTML = (type === 'success' ? '<i aria-hidden="true" class="fa fa-check-circle"></i> ' : '<i aria-hidden="true" class="fa fa-exclamation-triangle"></i> ') + text;
       }
 
       function hideFeedback() {
@@ -1590,7 +1591,7 @@
         document.getElementById('valScore').textContent = '0';
         document.getElementById('valStreak').textContent = '0';
         document.getElementById('valSprintTimer').textContent = '60s';
-        document.getElementById('btnSprintToggle').innerHTML = '<i class="fa fa-stop"></i> ' + I18N[currentLang].btn_stop_sprint;
+        document.getElementById('btnSprintToggle').innerHTML = '<i aria-hidden="true" class="fa fa-stop"></i> ' + I18N[currentLang].btn_stop_sprint;
 
         if (sprintTimer) clearInterval(sprintTimer);
         sprintTimer = setInterval(() => {
@@ -1598,7 +1599,7 @@
           document.getElementById('valSprintTimer').textContent = sprintSeconds + 's';
           if (sprintSeconds <= 0) {
             stopSprint();
-            alert('Спринт завершен! Ваш результат: ' + scoreCount + ' правильных ответов!');
+            alert(window.ULToolMessage('sprint', currentLang, scoreCount));
           }
         }, 1000);
 
@@ -1611,7 +1612,7 @@
           clearInterval(sprintTimer);
           sprintTimer = null;
         }
-        document.getElementById('btnSprintToggle').innerHTML = '<i class="fa fa-play"></i> ' + I18N[currentLang].btn_start_sprint;
+        document.getElementById('btnSprintToggle').innerHTML = '<i aria-hidden="true" class="fa fa-play"></i> ' + I18N[currentLang].btn_start_sprint;
       }
 
       document.getElementById('btnSprintToggle').addEventListener('click', () => {
@@ -1667,7 +1668,7 @@
           SoundFX.enabled = !SoundFX.enabled;
           const icon = document.getElementById('soundIcon');
           if (icon) {
-            icon.className = SoundFX.enabled ? 'fa fa-volume-high' : 'fa fa-volume-xmark';
+            icon.className = SoundFX.enabled ? 'fa fa-volume-up' : 'fa fa-volume-mute';
           }
         });
       }
@@ -1686,7 +1687,8 @@
 
     })();
   </script>
+<script src="/assets/js/tool-dialog-copy.js?v=2"></script>
 <script src="/assets/js/i18n.js?v=60"></script>
-<script src="/assets/js/brand.js?v=27" defer></script>
+<script src="/assets/js/brand.js?v=28" defer></script>
 </body>
 </html>

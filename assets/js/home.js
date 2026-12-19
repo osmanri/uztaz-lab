@@ -1,10 +1,12 @@
+window.ULPrivate.ready.then(() => {
 /* "Сегодня": date, the lesson in progress, pinned and recent tools. Reads only this browser's storage. */
 (function () {
   'use strict';
   var KK = document.documentElement.lang === 'kk';
   function T(ru, kk) { return KK ? kk : ru; }
-  function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function read(k, d) { try { var v = JSON.parse(window.ULPrivate.local.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function $(id) { return document.getElementById(id); }
+  if ($('tdBoardHint')) $('tdBoardHint').textContent = T('Экран для класса: старт на 3 минуты, выбор ученика, группы', 'Сынып экраны: 3 минутты бастау, оқушыны таңдау, топтарға бөлу');
   // 2026-12-14 → 14 декабря 2026 / 14 желтоқсан 2026
   function niceDay(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
@@ -26,18 +28,6 @@
 
   // Never expose the class, subject or notes on a shared home screen.
   function continuation(){
-    const plans=read('ul_planner',[]);
-    const records=Array.isArray(plans)?plans.filter(p=>p&&p.id&&p.parts&&['bundle','week','bridge'].includes(p.task)):[];
-    let account=null;
-    try {
-      if (!sessionStorage.getItem('teacher-session')) account=read('teacher-session',null)?.user?.id;
-    } catch {}
-    const key='ul_recent_lessons_'+account;
-    const recent=account?read(key,[]):[];
-    const byId=new Map(records.map(r=>[r.id,r]));
-    const owned=(Array.isArray(recent)?recent:[]).filter(item=>item&&!item.hidden&&byId.get(item.id)?.personalShortcut);
-    const last=owned.length?byId.get(owned[0].id):records.find(r=>!r.personalShortcut);
-    const draft=!records.length&&read('ul_context',{})?.topic;
     const link=$('tdContinue');
     const panel=$('tdRecent');
     panel.hidden=true;
@@ -46,6 +36,21 @@
     $('tdHide').onclick=null;
     $('tdContinueTopic').textContent='';
     $('tdContinueMeta').textContent='';
+    link.removeAttribute('href');
+    link.hidden=true;
+    $('tdSample').hidden=false;
+    // A temporary profile can coexist with old device records. Hide the entry
+    // point before reading those records; never reassign, erase or migrate them.
+    try {if(window.ULPrivate.mode!=='verified')return;} catch {return;}
+    const plans=read('ul_planner',[]);
+    const records=Array.isArray(plans)?plans.filter(p=>p&&p.id&&p.parts&&['bundle','week','bridge'].includes(p.task)):[];
+    const account=window.ULPrivate.mode==='verified' && window.ULPrivate.verifiedId;
+    const key='ul_recent_lessons';
+    const recent=account?read(key,[]):[];
+    const byId=new Map(records.map(r=>[r.id,r]));
+    const owned=(Array.isArray(recent)?recent:[]).filter(item=>item&&!item.hidden&&byId.get(item.id)?.personalShortcut);
+    const last=owned.length?byId.get(owned[0].id):records.find(r=>!r.personalShortcut);
+    const draft=!records.length&&read('ul_context',{})?.topic;
     link.href='/lesson#bundle';
     link.hidden=!last&&!draft;
     $('tdSample').hidden=!link.hidden;
@@ -81,7 +86,7 @@
       const item=list.find(entry=>entry?.id===last.id&&entry.updated===owned[0].updated);
       if(item){
         item.hidden=true;
-        try{localStorage.setItem(key,JSON.stringify(list));}
+        try{window.ULPrivate.local.setItem(key,JSON.stringify(list));}
         catch{hide.textContent=T('Не удалось скрыть','Жасыру мүмкін болмады');return;}
       }
       continuation();
@@ -99,11 +104,12 @@
     }
   });
   window.addEventListener('pageshow',continuation);
+  window.addEventListener('ul:private-change',e=>{if(['ul_planner','ul_context','ul_recent_lessons'].includes(e.detail))continuation();});
   window.addEventListener('storage',e=>{if(!e.key||['ul_planner','ul_context','teacher-session','teacher-signout'].includes(e.key)||e.key.startsWith('ul_recent_lessons_'))continuation();});
 
   // Tools: pinned (stars from the catalog, first 3) and recently opened
   var POPULAR = [
-    { href: '/app/countdown.html', title: T('Таймер', 'Таймер') },
+    { href: '/app/countdown.html', title: T('Расширенный таймер', 'Кеңейтілген таймер') },
     { href: '/app/randomizer.html', title: T('Выбрать ученика или разделить на группы', 'Оқушыны таңдау немесе топқа бөлу') },
     { href: '/constructor', title: T('Викторина по ссылке', 'Сілтеме арқылы викторина') }
   ];
@@ -128,6 +134,8 @@
   else $('tdPinnedHint').hidden = true;
   var ids = pinned.map(function (t) { return t.id; });
   var recent = rec.filter(function (t) { return ids.indexOf(t.id) < 0; }).slice(0, 4);
-  if (recent.length) recent.forEach(function (t) { $('tdRecent').appendChild(card(t)); });
+  if (recent.length) recent.forEach(function (t) { $('tdRecentTools').appendChild(card(t)); });
   else $('tdRecentBox').hidden = true;
 })();
+
+});
