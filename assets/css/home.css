@@ -90,7 +90,7 @@ html:lang(kk) .near-home [lang=ru],html:not(:lang(kk)) .near-home [lang=kk]{disp
 .td-actions { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px }
 .td-act { display:flex;flex-direction:column;align-items:start;position:relative;isolation:isolate;overflow:hidden;gap:7px;padding:17px 23px 24px;border-radius:25px;background:linear-gradient(135deg,var(--shine),var(--base) 56%);box-shadow:0 12px 25px -15px var(--base);--td-arrow:#ffffff36;text-decoration:none;color:#fff }
 .td-prep { --base:#1c52cd;--shine:#387ff6 }
-.td-run { --base:#067062;--shine:#0b9f84 }
+.td-run { --base:#166534;--shine:#15803d }
 .td-check { --base:#6836c7;--shine:#9756ed }
 .td-act::before { content:"";position:absolute;inset:0;background:radial-gradient(circle at calc(100% - 30px) -38px,transparent 122px,#ffffff18 123px 149px,#ffffff0c 150px 176px,transparent 177px);z-index:-1 }
 .td-act::after { top:22px;right:22px;bottom:auto }
@@ -184,7 +184,7 @@ html:lang(kk) body.ul-today :is(.td-files,.td-note,.td-check,#tdChoose,#tdContin
    Slightly deepen each highlight for legible white labels; keep the calm
    page, keyboard focus and non-moving layout from the later accessibility pass. */
 html body.ul-today .td-actions .td-prep{--shine:#2865cf;--base:#1c52cd}
-html body.ul-today .td-actions .td-run{--shine:#087f6c;--base:#067062}
+html body.ul-today .td-actions .td-run{--shine:#15803d;--base:#166534}
 html body.ul-today .td-actions .td-check{--shine:#8648d8;--base:#6836c7}
 html body.ul-today .td-actions .td-act{
   --td-arrow:#ffffff36;background:linear-gradient(135deg,var(--shine),var(--base) 56%);
@@ -304,7 +304,7 @@ body.ul-today #tdPinnedHint{margin-top:8px;color:#475569}
   html:lang(kk) body.ul-today :is(.studio-label,.studio-phase) [lang=kk] {display:inline!important}
   html body.ul-today .td-actions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,20px);margin-top:clamp(18px,2.2vw,30px)}
   html body.ul-today .td-actions .td-prep {--desk-bg:#2647bf;--desk-fade:#3153d3;--desk-line:#2444b0;--desk-ink:#fff;--desk-tint:#a9baff}
-  html body.ul-today .td-actions .td-run {--desk-bg:#37cfb5;--desk-fade:#7de7cc;--desk-line:#18ab94;--desk-ink:#103e45;--desk-tint:#069e89}
+  html body.ul-today .td-actions .td-run {--desk-bg:#22c55e;--desk-fade:#91e8ad;--desk-line:#15803d;--desk-ink:#0f172a;--desk-tint:#17803e}
   html body.ul-today .td-actions .td-check {--desk-bg:#ffbc44;--desk-fade:#ffdb70;--desk-line:#e9a530;--desk-ink:#47321d;--desk-tint:#e19514}
   html body.ul-today .td-actions .td-act[data-an-glowing-card] {
     position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;

@@ -571,20 +571,21 @@
   // This page came from the copy saved in the browser (sw.js marks it): the network did not answer
   var fromSaved = false;
   try { var nav = performance.getEntriesByType('navigation')[0]; fromSaved = !!(nav && nav.serverTiming && nav.serverTiming.some(function (t) { return t.name === 'ul-saved'; })); } catch (e) {}
-  function updateNotice(ready) {
-    var old=document.getElementById('ulUpdateNote');
-    if(old&&old.getAttribute('data-ready')==='yes')return;
-    var bar=old||document.createElement('aside');
-    bar.id='ulUpdateNote';bar.setAttribute('role','status');bar.setAttribute('data-noi18n','');
-    bar.setAttribute('data-ready',ready?'yes':'no');
-    bar.style.cssText='background:#edf4fb;color:#153452;padding:.6rem 1rem;text-align:center;font:500 .95rem/1.5 system-ui';
-    bar.textContent=ready?T('Обновление готово. Сохраните работу, закройте все вкладки сайта и откройте его снова.',
-      'Жаңарту дайын. Жұмысты сақтап, сайттың барлық қойындысын жауып, оны қайта ашыңыз.'):
-      T('Работа продолжается в прежней версии. Изменения пока не применены.',
-      'Жұмыс бұрынғы нұсқада жалғасады. Жаңарту әлі қолданылған жоқ.');
-    if(!old){var main=document.querySelector('main');if(main)main.before(bar);else document.body.prepend(bar);}
+  // Only the untouched home screen can refresh itself. Editors, dialogs and
+  // projections are never forcibly navigated by this update flow.
+  var homeTouched = false, homeReloaded = false;
+  function quietHome() {
+    return (location.pathname === '/' || location.pathname === '/index.html') &&
+      !location.hash && !homeTouched && !document.hidden && !scrollY &&
+      !Array.from(document.querySelectorAll('dialog[open], [aria-modal="true"]')).some(function (el) {
+        return el.getClientRects().length && getComputedStyle(el).visibility!=='hidden';
+      }) && navigator.onLine;
   }
-  try{var held=performance.getEntriesByType('navigation')[0];if(held?.serverTiming?.some(t=>t.name==='ul-held'))updateNotice(false);}catch(e){}
+  if (location.pathname === '/' || location.pathname === '/index.html') {
+    ['input','change','submit','pointerdown','keydown'].forEach(function (event) {
+      document.addEventListener(event,function(){ homeTouched=true; },{capture:true,once:true});
+    });
+  }
   function offStrip() {
     var bar=document.getElementById('ulOffline');
     if(navigator.onLine&&!fromSaved){if(bar)bar.remove();return;}
@@ -609,17 +610,34 @@
       offRenderAll();
     });
     navigator.serviceWorker.startMessages && navigator.serviceWorker.startMessages();
-    // A new version of the site took over while this page is open: let it save itself now, not on the next page
-    navigator.serviceWorker.addEventListener('controllerchange', function () { offPost({ type: 'status' }); });
+    var oldController = navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      var now = navigator.serviceWorker.controller;
+      if (oldController && now && now !== oldController && quietHome() && !homeReloaded) {
+        homeReloaded = true;
+        location.reload();
+        return;
+      }
+      oldController = now;
+      offPost({ type: 'status' });
+    });
     navigator.serviceWorker.register('/sw.js').then(function (reg) {
-      function watch(){
-        if(reg.waiting&&navigator.serviceWorker.controller)updateNotice(true);
+      function askIdle() {
+        if (reg.waiting && navigator.serviceWorker.controller && quietHome()) {
+          reg.waiting.postMessage({type:'ul-update-idle-home'});
+        }
+      }
+      function watch() {
+        askIdle();
         var w=reg.installing;
-        if(w)w.addEventListener('statechange',function(){
-          if(w.state==='installed'&&navigator.serviceWorker.controller)updateNotice(true);
-        });
+        if(w) w.addEventListener('statechange',function(){if(w.state==='installed')askIdle();});
       }
       watch();reg.addEventListener('updatefound',watch);
+      if (location.pathname === '/' || location.pathname === '/index.html') {
+        window.addEventListener('focus', askIdle);
+        document.addEventListener('visibilitychange', askIdle);
+        window.addEventListener('online', askIdle);
+      }
       // files this page loaded before the worker was running (fonts picked for this browser, pictures)
       var urls = (performance.getEntriesByType ? performance.getEntriesByType('resource') : []).map(function (r) { return r.name; });
       offPost({ type: 'warm', urls: urls });

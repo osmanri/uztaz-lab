@@ -70,12 +70,12 @@ def hello(mode):
         if mode in ('quota','stale'):
             p.wait_for_function("window.events.includes('redundant')",timeout=60000)
             assert p.evaluate('window.originalController===navigator.serviceWorker.controller')
-            assert (p.evaluate(status))['version']==v['old'];assert not p.locator('#ulUpdateNote[data-ready=yes]').count()
+            assert (p.evaluate(status))['version']==v['old'];assert not p.locator('#ulUpdateNote').count()
             assert not p.evaluate("caches.keys().then(xs=>xs.some(x=>x.startsWith('ul-upgrade-')))")
             preview=b.new_page();r=preview.goto(o+'/lesson/?lang=kk&edge='+mode+'#memory',wait_until='domcontentloaded')
             preview.wait_for_function("document.documentElement.dataset.q02Js==='old'")
             assert spec['snapshot'](preview)['html']=='old' and r.headers.get('server-timing')=='ul-held'
-            expect(preview.locator('#ulUpdateNote')).to_contain_text('бұрынғы нұсқада');expect(preview.locator('#ulOffline')).to_have_count(0)
+            expect(preview.locator('#ulUpdateNote')).to_have_count(0);expect(preview.locator('#ulOffline')).to_have_count(0)
             # Even when a new executable exists at the same origin and a caller
             # uses an unknown query, the *old* release can't be made to run new bytes.
             assert preview.evaluate("fetch('/q02-not-listed.js').then(r=>r.status)")==503
@@ -87,7 +87,7 @@ def hello(mode):
             s.fault=''
             spec['update'](p);p.wait_for_function('window.updateDone')
         phase=spec['wait_new_prepared'](p,v['new']);assert phase=='waiting',phase
-        expect(p.locator('#ulUpdateNote[data-ready=yes]')).to_contain_text('Жаңарту дайын')
+        expect(p.locator('#ulUpdateNote')).to_have_count(0)
         expect(p.locator('#ulOffline')).to_have_count(0);assert p.input_value('#note')=='Q02-черновик-'+mode
         if mode=='save-data':
             newly_attempted=[path for epoch,path,served in s.seen[pos:] if epoch=='new' and path.startswith('/app/')]
