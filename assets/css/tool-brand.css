@@ -210,3 +210,56 @@ body.zen-reading-mode .ul-tool-brand-strip { display: none !important; }
     --brand-violet: var(--ul-violet-700);
   }
 }
+
+/* Flat presentation chrome. Author controls change paint only; the lesson's
+   plotted data, palettes, editable boards, status signals, print and projection are separate. */
+@media screen {
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode) {
+    --ul-v3-page:#fff;--ul-v3-card:#fff;--ul-v3-line:#dbeafe;--ul-v3-shadow:none;
+    --shadow-brand:none;--shadow-glow:none;--shadow-btn:none;
+    --ul-logo-action:var(--ul-logo-blue);--ul-logo-action-hover:var(--ul-blue-800);
+    --brand-gradient:var(--ul-logo-blue);--brand-gradient-btn:var(--ul-logo-blue);
+    --brand-gradient-hover:var(--ul-blue-800);
+  }
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-family="dark-stage"] {--ul-v3-page:var(--ul-logo-ink);--ul-v3-card:#182337;--ul-v3-line:#43516a}
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode) :is(.ul-tool-brand-strip,header.app-header,header.tool-header),
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-family="ink-classic"] > header {
+    background-image:none!important;box-shadow:none!important;
+    border-block-end:1px solid var(--ul-v3-line)!important;
+  }
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode) :is(header.app-header,header.tool-header),
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-family="ink-classic"] > header {background-color:var(--ul-logo-ink)!important}
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode):is([data-ul-v3-family="light-lab"],[data-ul-v3-family="code-light"]) :is(header.app-header,header.tool-header) {background-color:var(--ul-paper)!important}
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode) footer.ul-tool-footer {border-image:none;border-block-start:1px solid var(--ul-v3-line)}
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode) .ul-tool-brand-strip .ul-catalog-return {border-radius:8px;box-shadow:none}
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode) :is(.hero-banner,.hero-detective-banner) {background:var(--ul-logo-ink);border-color:var(--ul-v3-line);box-shadow:none}
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode) .hero-banner::before,html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode) .hero-banner::after,html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode) .hero-detective-banner::before {content:none}
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-tool="history-timeline"] .tl-set-card::before,
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-tool="grammar-trainer"] .mode-card::before,
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-tool="equation-trainer"] .equation-hero-card::before {background:var(--ul-logo-violet)}
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-family="dark-stage"] :is(.hero-title,.hero-text h2) {
+    background:none;color:#fff;-webkit-text-fill-color:currentColor;text-shadow:none;
+  }
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-family="dark-stage"] .lang-btn.active {
+    background:var(--ul-logo-blue);color:#fff;border-color:var(--ul-blue-line);box-shadow:none;
+  }
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-tool="countdown"] .timer-card {background:#fff;box-shadow:none}
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-tool="molecule-constructor"] .formula-banner {background:var(--ul-logo-ink);color:#fff;box-shadow:none}
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-tool="number-composition"] .roof-target-circle {background:var(--ul-blue-800);color:#fff;box-shadow:none}
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-tool="visual-schedule"] .visual-card-item.is-current {
+    background:var(--ul-violet-wash);border-color:var(--ul-violet-800);box-shadow:none;
+  }
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-tool="differentiated-tasks"] .objective-banner-card,
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-tool="word-match"] .choice-prompt-card {background:var(--ul-violet-wash);border-color:var(--ul-violet-line);box-shadow:none}
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-family="dark-stage"] :is(.editor-main-form,.editor-main-area,.constructor-main) {background:var(--ul-logo-ink)}
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-tool="economic-simulator"] .achievements-header {background:var(--ul-logo-ink);color:#fff}
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-tool="economic-simulator"] .achievement-card.unlocked {background:#f0fff4}
+}
+
+/* Result views reached after launch; marks and values keep their original colors. */
+@media screen {
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-tool="economic-simulator"] #achievements-screen {background:var(--ul-paper)!important}
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-tool="economic-simulator"] .achievements-container {background:#fff;border:1px solid var(--ul-v3-line);box-shadow:none;backdrop-filter:none}
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-tool="reading-comprehension"] #resultSummaryCard {background:#fff;border:1px solid var(--ul-violet-line);box-shadow:none}
+  html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-tool="board-game"] .board-main-area {background:var(--ul-logo-ink)}
+}

@@ -432,3 +432,65 @@ body.ul-today #tdPinnedHint{margin-top:8px;color:#475569}
   /* Global motion defaults use .01ms; make this underline truly instantaneous. */
   body.ul-today .td-files a span[lang]::after {transition:none!important}
 }
+
+/* Slide-style home: three honest colour fields with their own paper captions.
+   The overlay is the illustration mat, not a fading fill or an animated pattern. */
+@media screen {
+  body.ul-today .today,body.ul-today .td-top,body.ul-today .td-sec{background:#fff}
+  body.ul-today .td-top::before,body.ul-today .studio-label::before{content:none}
+  body.ul-today .studio-label{padding:0;background:none;color:var(--ul-blue-900)}
+  body.ul-today .studio-copy .td-search{border:1px solid #94a3b8;border-radius:9px;box-shadow:none}
+  body.ul-today .studio-copy .td-search button[type=submit]{border-radius:6px;background:var(--ul-logo-blue)!important}
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]{
+    --desk-ink:var(--ul-logo-ink);border:1px solid #cbd5e1;border-radius:12px;
+    background:#fff!important;box-shadow:none!important;color:var(--ul-logo-ink);
+  }
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]::before{
+    content:"";inset:0 0 auto;display:block;height:86px;opacity:1!important;
+    background:var(--desk-bg)!important;mask:none!important;border-radius:0;pointer-events:none;
+  }
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]::after{
+    background:transparent var(--desk-next) center/15px 15px no-repeat!important;
+    border-color:transparent;transform:none!important;transition:none!important;
+  }
+  html body.ul-today .td-actions .td-prep[data-an-glowing-card]::after{background-color:#fff!important;border-radius:6px}
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]:is(:hover,:focus-visible,:active){
+    box-shadow:none!important;border-color:var(--ul-logo-ink);
+  }
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]:focus-visible{
+    outline:3px solid var(--ul-logo-blue)!important;outline-offset:3px;
+  }
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]:is(:focus-visible,:hover,:active) :is(.lesson-art,.art-part),
+  html body.ul-today .td-actions .td-act .lesson-art,
+  html body.ul-today .td-actions .td-act .lesson-art .art-part{
+    filter:none;animation:none!important;transform:none!important;transition:none!important;
+  }
+  html body.ul-today .td-actions .td-act .studio-phase{color:var(--ul-logo-ink)}
+  html body.ul-today .td-actions .td-prep .studio-phase{color:#fff}
+  html body.ul-today .td-actions .studio-phase em{border:0;padding:0}
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]>b{color:var(--ul-logo-ink)}
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]>span{color:#334155;max-width:36ch}
+  body.ul-today #tdChoose,body.ul-today .td-lists .td-tool,
+  body.ul-today .td-files a,body.ul-today .td-more a,body.ul-today .td-continue{
+    box-shadow:none!important;border:1px solid #cbd5e1;border-radius:10px;background-color:#fff
+  }
+  body.ul-today .td-lists .td-tool{background:#fff;transform:none}
+  body.ul-today .td-lists .td-tool:is(:hover,:focus-visible){border-color:var(--ul-logo-blue)}
+  body.ul-today .td-lists .td-tool i{background:transparent;box-shadow:none}
+  body.ul-today #tdChoose{border:1px solid #94a3b8}
+  @media(min-width:961px){
+    html body.ul-today .td-actions .td-act[data-an-glowing-card]{row-gap:11px;grid-template-rows:minmax(64px,max-content) auto 1fr}
+  }
+  @media(min-width:621px) and (max-width:960px){
+    html body.ul-today .td-actions .td-act[data-an-glowing-card]::before{height:112px}
+    html body.ul-today .td-actions .td-act .lesson-art {margin-bottom:10px}
+  }
+  @media(max-width:620px){
+    html body.ul-today .td-actions .td-act[data-an-glowing-card]::before{
+      inset:50% auto auto 9px;width:62px;height:62px;translate:0 -50%;border-radius:8px
+    }
+    html body.ul-today .td-actions .td-act .lesson-art{left:11px;width:58px;height:54px}
+    html body.ul-today .td-actions .td-act[data-an-glowing-card]{padding-inline:83px 36px}
+    html body.ul-today .td-actions .td-act .studio-phase {color:#475569}
+  }
+}

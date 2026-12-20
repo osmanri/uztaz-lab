@@ -1,4 +1,4 @@
-"""V6 catalog and home retain functioning targets while adding subject-toned actions."""
+"""V6 catalog and home retain functioning targets with flat logo-colour covers and one consistent action colour."""
 import os, re
 from runpy import run_path
 from pathlib import Path
@@ -12,7 +12,7 @@ h=run_path(str(Path(__file__).with_name('timeline-and-map-browser.py')))
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(h['Quiet'],directory=str(root)))
 Thread(target=server.serve_forever,daemon=True).start()
 origin=f'http://127.0.0.1:{server.server_port}'
-def styles(q): return q.evaluate('e=>{let s=getComputedStyle(e),r=e.getBoundingClientRect();return {bg:s.backgroundImage,fg:s.color,shadow:s.boxShadow,transform:s.transform,transition:s.transitionDuration,h:r.height,w:r.width,x:r.x+scrollX,y:r.y+scrollY,tone:s.getPropertyValue("--catalog-tone").trim(),position:s.backgroundPosition}}')
+def styles(q): return q.evaluate('e=>{let s=getComputedStyle(e),r=e.getBoundingClientRect();return {bg:s.backgroundImage,fill:s.backgroundColor,fg:s.color,shadow:s.boxShadow,transform:s.transform,transition:s.transitionDuration,h:r.height,w:r.width,x:r.x+scrollX,y:r.y+scrollY,tone:s.getPropertyValue("--catalog-tone").trim(),position:s.backgroundPosition}}')
 try:
  with sync_playwright() as pw:
   for lang in ('ru','kk'):
@@ -28,7 +28,7 @@ try:
         expect(page.locator('.td-act[data-an-glowing-card]')).to_have_count(3)
         tiles=page.locator('#tdPinned .td-tool')
         expect(tiles).to_have_count(3)
-        assert len(set(styles(x)['bg'] for x in tiles.all()))==3
+        assert all(styles(x)['bg']=='none' for x in tiles.all())
         assert all(styles(x)['h']>=44 for x in tiles.all())
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
         if not offline: h['wait_for_cache'](page,['/','/for-teachers/app/','/app/countdown.html'])
@@ -47,7 +47,9 @@ try:
         fav=card.locator('.fav-btn')
         expect(launch).to_be_visible()
         before=styles(launch)
-        assert 'gradient' in before['bg'] and before['fg']=='rgb(255, 255, 255)' and before['h']>=44
+        assert primary.count()==47
+        assert primary.evaluate_all("""items=>items.every(el=>{const s=getComputedStyle(el);return s.backgroundImage==='none' && s.backgroundColor==='rgb(37, 99, 235)'})""")
+        assert before['bg']=='none' and before['fg']=='rgb(255, 255, 255)' and before['h']>=44
         assert styles(guide)['h']>=44
         page.keyboard.press('Tab');launch.focus();page.wait_for_timeout(200)
         after=styles(launch)

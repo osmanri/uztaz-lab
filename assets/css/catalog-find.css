@@ -270,3 +270,32 @@
   #appGuideModal .guide-tip-box{background:var(--ul-orange-wash);border-inline-start-color:var(--ul-logo-orange)}
   #appGuideModal .guide-tip-box i{color:var(--ul-orange-800)!important}
 }
+
+/* Printed-slide catalogue: keep the flat subject cover and real screenshot.
+   No gradients or decorative haloes, including the keyboard/hover states. */
+@media screen {
+  #apps-catalog{background:#fff}
+  #apps-catalog .find-heading{background:white;color:var(--ul-logo-ink);border-radius:0;padding-inline:0}
+  #apps-catalog .find-heading h1{color:var(--ul-logo-ink)}
+  #apps-catalog .find-heading::after,#apps-catalog .catalog-group-title::before{content:none}
+  #apps-catalog .find-heading a,#apps-catalog .catalog-toolbar,#apps-catalog .find-links a{
+    background:#fff;box-shadow:none!important;border:1px solid #cbd5e1;border-radius:9px
+  }
+  #apps-catalog .find-heading a,#apps-catalog .find-links a{color:var(--ul-blue-900)}
+  #apps-catalog .catalog-status-bar{background:#fff}
+  #apps-catalog #catalogGrid .catalog-card[data-group]{border-radius:12px!important;box-shadow:none!important}
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-image-wrap{border-radius:11px 11px 0 0}
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-image-wrap img{box-shadow:none}
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-actions>a.btn-primary{
+    background:var(--ul-logo-blue)!important;border-color:var(--ul-logo-blue)!important;color:#fff!important;
+    box-shadow:none!important;border-radius:7px;transition:none!important
+  }
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-actions>a.btn-primary:is(:hover,:focus-visible){
+    background:var(--ul-blue-900)!important;border-color:var(--ul-blue-900)!important
+  }
+  #apps-catalog #catalogGrid .catalog-card:is(:focus-within,:hover){box-shadow:none!important;border-color:var(--ul-blue-900)!important}
+  #apps-catalog #catalogGrid .fav-btn .catalog-save-ring{display:none}
+  #apps-catalog .catalog-quick-chips .catalog-chip[data-group]::after{content:none}
+  #appGuideModal .modal-content,#appGuideModal .app-guide-header,#appGuideModal .guide-section,
+  #appGuideModal .app-guide-body,#appGuideModal .app-guide-footer{box-shadow:none!important;background-image:none!important}
+}

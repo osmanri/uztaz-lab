@@ -16,8 +16,8 @@
 .sg-scroll { overflow:auto; max-width:100%; max-height:385px; border:1px solid #d4d4d4; border-radius:10px; background:white; overscroll-behavior-x:contain; scroll-padding:2.4rem 4px 4px calc(var(--sg-gutter) + 4px); }
 .sg-scroll:focus-visible { outline:2px solid #2563eb; outline-offset:3px; }
 .sg-viewport::before, .sg-viewport::after { content:''; position:absolute; inset-block:1px; width:10px; z-index:5; pointer-events:none; opacity:0; }
-.sg-viewport::before { inset-inline-start:calc(var(--sg-gutter) + 1px); background:linear-gradient(90deg, #1c3c7028, transparent); }
-.sg-viewport::after { inset-inline-end:1px; background:linear-gradient(-90deg, #1c3c7038, transparent); border-radius:0 9px 9px 0; }
+.sg-viewport::before { inset-inline-start:calc(var(--sg-gutter) + 1px); background:none; border-inline-start:2px solid #94a3b8; }
+.sg-viewport::after { inset-inline-end:1px; background:none; border-inline-end:2px solid #94a3b8; }
 .sg-viewport[data-before]::before, .sg-viewport[data-after]::after { opacity:1; }
 .sg .sg-scroll-note { margin:6px 0 0; color:#465974; font-size:12px; }
 .sg-scroll-note span { display:inline-block; margin-inline-end:4px; font-weight:700; }

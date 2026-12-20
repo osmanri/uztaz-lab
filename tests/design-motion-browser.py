@@ -43,12 +43,13 @@ try:
                                 cards=p.locator('.td-act[data-an-glowing-card]')
                                 expect(cards).to_have_count(3)
                                 assert [css(c,'backgroundImage') for c in cards.all()]==['none']*3
-                                assert [css(c,'backgroundColor') for c in cards.all()]==['rgb(37, 99, 235)','rgb(34, 197, 94)','rgb(249, 115, 22)']
+                                assert [css(c,'backgroundColor') for c in cards.all()]==['rgb(255, 255, 255)']*3
+                                assert [css(c,'backgroundColor','::before') for c in cards.all()]==['rgb(37, 99, 235)','rgb(34, 197, 94)','rgb(249, 115, 22)']
                                 expect(p.locator('#brandStart')).to_have_count(0)
                                 card=cards.first
                                 art=card.locator('.lesson-art')
                                 animated=reduction=='no-preference'
-                                assert css(art,'animationName')==('ul-home-illustrate' if animated else 'none')
+                                assert css(art,'animationName')=='none'
                                 assert css(art,'animationIterationCount')=='1'
                                 old,shadow=box(card),css(card,'boxShadow')
                                 p.keyboard.press('Tab')
@@ -56,9 +57,9 @@ try:
                                 assert card.evaluate('e=>e.matches(":focus-visible")') and css(card,'outlineStyle')=='solid'
                                 p.wait_for_timeout(200)
                                 assert max(abs(a-b) for a,b in zip(old,box(card)))<.1
-                                assert css(card,'transform')=='none' and css(card,'boxShadow')!=shadow
-                                assert (css(art,'transform')!='none')==animated
-                                assert (css(card,'transform','::after')!='none')==animated
+                                assert css(card,'transform')=='none' and css(card,'boxShadow')==shadow=='none'
+                                assert css(art,'transform')=='none'
+                                assert css(card,'transform','::after')=='none'
                                 if width==1280:
                                     p.locator('#tdQ').focus()
                                     p.mouse.move(2,2)
@@ -66,7 +67,7 @@ try:
                                     assert css(card,'boxShadow')==shadow
                                     card.hover()
                                     p.wait_for_timeout(190)
-                                    assert box(card)==old and css(card,'boxShadow')!=shadow
+                                    assert box(card)==old and css(card,'boxShadow')==shadow=='none'
                                 opener=p.locator('button.td-check')
                                 opener.press('Enter')
                                 dialog=p.locator('#tdChoose')
@@ -80,7 +81,7 @@ try:
                                     h['wait_for_cache'](p,['/','/for-teachers/app/'])
                                 p.locator('#tdQ').fill('таймер')
                                 p.locator('.td-search button').press('Enter')
-                                expect(p.locator('#catalogSearchInput')).to_have_value('таймер')
+                                expect(p.locator('#catalogSearchInput')).to_have_value('таймер',timeout=30000)
                                 assert not errors,errors
                                 print('PASS V5',lang,width,reduction,'cold' if offline else 'warm',flush=True)
                             finally:

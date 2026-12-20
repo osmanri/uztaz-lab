@@ -1,19 +1,15 @@
 @import url('/assets/css/logo-palette.css?v=1');
-/* Ұстаз Лаб — light, colourful theme like the big school platforms: white pages, blue #2563eb as the main colour,
-   the four logo colours for section accents, text in black. The page background is a tile of school doodles (/images/bg-school.svg, drawn for
-   this site); the gray panels use Animata "Dot" (animata.design, background/dot, MIT License, (c) Animata):
-   radial-gradient(<color> <size>px, transparent <size>px) repeated every <spacing> * <size> px.
-   No notebook paper, chalkboard, cork or wood any more; the logo keeps its own colours. */
+/* Shared school pages: white paper, navy text and small solid logo accents. */
 :root{
-  --paper:var(--ul-page-wash);--ink:var(--ul-logo-ink);--grid:#e1eaf7;--margin:var(--ul-blue-800);
-  --board:#eff6ff;--chalk:#000;--chalk-y:#525252;--wood1:#e5e5e5;--wood2:#e5e5e5;
+  --paper:var(--ul-paper);--ink:var(--ul-logo-ink);--grid:#e1eaf7;--margin:var(--ul-blue-800);
+  --board:var(--ul-paper);--chalk:#000;--chalk-y:#525252;--wood1:#e5e5e5;--wood2:#e5e5e5;
   --note-y:var(--ul-orange-wash);--note-p:var(--ul-violet-wash);--note-b:var(--ul-blue-wash);--note-g:var(--ul-green-wash);
   --hand:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --dot:radial-gradient(#cbd5e1 1px,transparent 1px);--dot-size:16px 16px;
-  --dot-dark:radial-gradient(#bfdbfe 1px,transparent 1px);
-  --card-line:#e2e8f0;--card-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 28px -18px rgba(0,0,0,.22);
+  --dot:none;--dot-size:16px 16px;
+  --dot-dark:none;
+  --card-line:#e2e8f0;--card-shadow:none;
 }
-body{background:var(--paper) url(/images/bg-school.svg?v=4) 0 0/360px 360px!important}
+body{background:var(--paper)!important;color:var(--ink)}
 main{overflow-x:clip}
 .site-header{background:rgba(255,255,255,.94)!important}
 
@@ -34,7 +30,7 @@ main{overflow-x:clip}
 .az-slot>span{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;transition:opacity .4s ease,transform .4s ease;will-change:transform,opacity}
 .az-slot>span.hide{opacity:0;transform:translateY(-45%)}
 .az-slot>span.below{opacity:0;transform:translateY(45%);transition:none}
-.az-slot b{font-weight:inherit;color:#000;background:linear-gradient(transparent 60%,#fde68a 60%,#fde68a 92%,transparent 92%);padding:0 .14em;border-radius:4px}
+.az-slot b{font-weight:inherit;color:#000;background:none;padding:0 .14em;border-radius:4px}
 
 /* ---------- section labels ---------- */
 .section-tag{font-family:var(--hand)!important;font-size:13px!important;font-weight:600!important;letter-spacing:.08em!important;text-transform:uppercase;background:#fff!important;border:1px solid var(--card-line)!important;border-radius:999px!important;animation:none!important;color:#2563eb!important;background:#eff6ff!important;border-color:#bfdbfe!important;padding:5px 12px!important;display:inline-block;transform:none}
@@ -75,7 +71,7 @@ main{overflow-x:clip}
 
 /* footer */
 .site-footer.luxury-footer{background:#f8fafc!important}
-.footer-brand-stripe{background:var(--ul-logo-stripe)!important}
+.footer-brand-stripe{background:var(--ul-logo-blue)!important}
 
 /* buttons tuned for the theme */
 @media (prefers-reduced-motion:reduce){.az-slot>span{transition:none}}
@@ -108,7 +104,7 @@ main{overflow-x:clip}
 .notebook-list h3{font-family:var(--hand)!important;font-size:31px;font-weight:700;color:var(--ink);margin:0 0 4px;letter-spacing:0}
 .notebook-list p{margin:0;font-size:16px;line-height:32px;color:#000}
 .sticky{background:var(--note-y);padding:30px 26px 26px;box-shadow:0 18px 26px -16px rgba(0,0,0,.55);transform:rotate(2deg);position:relative;
-  background-image:linear-gradient(to top left,rgba(0,0,0,.12) 0 22px,transparent 22px);background-size:44px 44px;background-position:bottom right;background-repeat:no-repeat}
+  background-image:none;background-size:44px 44px;background-position:bottom right;background-repeat:no-repeat}
 .sticky h3{font-family:var(--hand)!important;font-size:34px;line-height:1.05;margin:0 0 10px;color:#000000;letter-spacing:0}
 .sticky p{margin:0 0 18px;font-size:15px;line-height:1.5;color:#404040}
 .sticky .btn{padding:0 22px;min-height:46px}
@@ -132,7 +128,7 @@ main{overflow-x:clip}
   .toc-wrap{grid-template-columns:1fr;gap:34px}.shots{height:300px}
   .notes{grid-template-columns:1fr;gap:30px;padding-left:18px}
   .pricelist{padding-left:18px}.pricelist li{flex-wrap:wrap}.pricelist h3{white-space:normal;font-size:27px}.pricelist .d{display:none}
-  .lined{background-image:repeating-linear-gradient(transparent 0 31px,#bcd2ec 31px 32px),none!important}
+  .lined{background-image:none!important}
 }
 
 /* ---------- AI assistant + attestation pages ---------- */
@@ -197,8 +193,8 @@ main{overflow-x:clip}
 .sticky .btn-primary:not(.btn-sm){background:#2563eb!important;color:#fafafa!important}
 .chalk{z-index:0!important;pointer-events:none}
 .lead-card,.lead-info{position:relative;z-index:2}
-.btn-whatsapp{background:linear-gradient(135deg,#17936a,#0e7468)!important}
-.btn-telegram{background:linear-gradient(135deg,#1d8fc7,#12709f)!important}
+.btn-whatsapp{background:var(--ul-green-800)!important}
+.btn-telegram{background:var(--ul-logo-blue)!important}
 .catalog-format-tag{color:#404040!important}
 .ai-tablewrap{overflow-x:auto;margin:6px 0 14px}
 .ai-out table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;line-height:1.5}
@@ -448,8 +444,8 @@ main{overflow-x:clip}
 .pricelist li+li,.notebook-list li+li{border-top:1px solid #f0f0f0;padding-top:14px}
 
 /* ===== Colour: each section and icon gets its own bright, friendly colour ===== */
-.cork{background:#f0fdf4 radial-gradient(#bbf7d0 1px,transparent 1px)!important;background-size:var(--dot-size)!important}
-.lead-section{background:#fff7ed radial-gradient(#fed7aa 1px,transparent 1px)!important;background-size:var(--dot-size)!important}
+.cork{background:var(--ul-paper)!important;background-size:var(--dot-size)!important}
+.lead-section{background:var(--ul-paper)!important;background-size:var(--dot-size)!important}
 .az-ticker span:nth-child(4n+1)::before{background:#2563eb}
 .az-ticker span:nth-child(4n+2)::before{background:#22c55e}
 .az-ticker span:nth-child(4n+3)::before{background:#f97316}

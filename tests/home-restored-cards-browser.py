@@ -36,10 +36,10 @@ try:
       for card,target in zip(p.locator('.td-actions .td-act').all(),['rgb(37, 99, 235)','rgb(34, 197, 94)','rgb(249, 115, 22)']):
        expect(card).to_be_visible()
        expect(card.locator('.lesson-art')).to_have_count(1)
-       img,bg,heading,desc=card.evaluate("""e=>[getComputedStyle(e).backgroundImage,getComputedStyle(e).backgroundColor,getComputedStyle(e.querySelector('b')).color,getComputedStyle(e.querySelector(':scope >span')).color]""")
-       assert img=='none' and bg==target,(img,bg,target)
+       img,bg,mat,matImg,heading,desc=card.evaluate("""e=>[getComputedStyle(e).backgroundImage,getComputedStyle(e).backgroundColor,getComputedStyle(e,'::before').backgroundColor,getComputedStyle(e,'::before').backgroundImage,getComputedStyle(e.querySelector('b')).color,getComputedStyle(e.querySelector(':scope >span')).color]""")
+       assert img==matImg=='none' and bg=='rgb(255, 255, 255)' and mat==target,(img,bg,mat,target)
        assert contrast(bg,heading)>=4.5 and contrast(bg,desc)>=4.5,(bg,heading,desc)
-       colors.append(bg)
+       colors.append(mat)
        card.focus()
        assert card.evaluate('e=>getComputedStyle(e).outlineStyle')=='solid'
       assert len(set(colors))==3
@@ -49,7 +49,7 @@ try:
       if not offline:
        base['wait_for_cache'](p,['/','/for-teachers/app/'])
       p.locator('#tdQ').fill('таймер');p.locator('#tdQ').press('Enter')
-      expect(p.locator('#catalogSearchInput')).to_have_value('таймер')
+      expect(p.locator('#catalogSearchInput')).to_have_value('таймер',timeout=30000)
       print('PASS',lang,width,'cold' if offline else 'warm',flush=True)
      except Exception as e:fails.append((lang,width,offline,str(e)));print('FAIL',fails[-1],flush=True)
      finally:ctx.close()

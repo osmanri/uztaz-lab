@@ -9,8 +9,8 @@ h1,h2,h3,h4,.hero-title,.page-hero-title,.showcase-title,.course-title,.footer-t
 h1,.hero-title,.page-hero-title{letter-spacing:-.02em;line-height:1.14}
 .luxury-phone-number{font-family:var(--font-mono)!important}
 .logo-tagline span:last-child{font-family:var(--font-mono);font-size:10.5px}
-/* gradient text -> plain ink with a marker stroke (no gradient) */
-.text-gradient{background:linear-gradient(transparent 62%,rgba(253,224,71,.7) 62%)!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;color:#000!important;animation:none!important;padding:0 .1em;border-radius:3px}
+/* Plain, readable emphasis; no marker stroke. */
+.text-gradient{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;color:var(--ul-logo-ink)!important;animation:none!important;padding:0 .1em;border-radius:3px}
 /* labels: flat paper sticker, no animation */
 .badge-pill{background:#ffffff!important;border:1.5px dashed rgba(37,99,235,.45)!important;color:#000!important;font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:.01em;box-shadow:none!important;animation:none!important}
 .badge-pill i{color:#404040}
@@ -24,8 +24,8 @@ h1,.hero-title,.page-hero-title{letter-spacing:-.02em;line-height:1.14}
 .showcase-icon{display:none!important}
 
 /* ---- text ---- */
-.nav-link{background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0 2px;transition:background-size .35s var(--az-ease),color .25s}
-.nav-link:hover,.nav-item.active>.nav-link{background-size:100% 2px}
+.nav-link{background:none;text-decoration-thickness:2px;text-underline-offset:.28em;transition:color .15s}
+.nav-link:hover,.nav-link:focus-visible,.nav-item.active>.nav-link{text-decoration-line:underline}
 .az-fade{opacity:0;transform:translateY(12px);transition:opacity .7s var(--az-ease),transform .7s var(--az-ease)}
 .az-fade.in{opacity:1;transform:none}
 .az-stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin-top:38px}

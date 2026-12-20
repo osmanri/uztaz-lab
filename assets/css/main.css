@@ -9,9 +9,9 @@
 /* --- CSS Переменные (Tokens) --- */
 :root {
     /* Фирменный градиент брендбука USTAZLAB.KZ */
-    --brand-gradient: var(--ul-logo-action);
-    --brand-gradient-btn: var(--ul-logo-action);
-    --brand-gradient-soft: linear-gradient(115deg,var(--ul-blue-wash),var(--ul-violet-wash));
+    --brand-gradient: var(--ul-logo-blue);
+    --brand-gradient-btn: var(--ul-logo-blue);
+    --brand-gradient-soft: var(--ul-blue-wash);
     --brand-magenta: var(--ul-violet-700);
     --brand-purple: var(--ul-violet-800);
     --brand-blue: var(--ul-logo-blue);
@@ -215,7 +215,7 @@ p:last-child {
 }
 
 .btn-primary {
-    background: linear-gradient(44.2deg, #525252 0%, #1F1F1F 62%, #404040 100%);
+    background: var(--ul-logo-blue);
     color: #ffffff !important;
     box-shadow: 0 10px 25px -5px rgba(37,99,235, 0.4);
     border: none;
@@ -224,7 +224,7 @@ p:last-child {
 .btn-primary:hover {
     transform: translateY(-2px);
     box-shadow: 0 14px 30px -4px rgba(82,82,82, 0.5), 0 6px 16px rgba(64,64,64, 0.35);
-    background: linear-gradient(44.2deg, #737373 0%, #525252 62%, #2210ff 100%);
+    background: var(--ul-blue-800);
 }
 
 .btn-secondary {
@@ -242,7 +242,7 @@ p:last-child {
 }
 
 .btn-accent {
-    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-hover));
+    background: var(--ul-logo-blue);
     color: #ffffff !important;
     box-shadow: 0 4px 14px rgba(255, 87, 34, 0.35);
 }
@@ -253,7 +253,7 @@ p:last-child {
 }
 
 .btn-telegram {
-    background: linear-gradient(135deg, #229ED9, #0088cc);
+    background: var(--ul-logo-blue);
     color: #ffffff !important;
     box-shadow: 0 4px 16px rgba(34, 158, 217, 0.35);
 }
@@ -264,7 +264,7 @@ p:last-child {
 }
 
 .btn-whatsapp {
-    background: linear-gradient(135deg, #25D366, #128C7E);
+    background: var(--ul-green-800);
     color: #ffffff !important;
     box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
 }
@@ -337,7 +337,7 @@ p:last-child {
     left: 0;
     right: 0;
     height: 1.5px;
-    background: linear-gradient(90deg, rgba(82,82,82, 0.25), rgba(64,64,64, 0.45), rgba(82,82,82, 0.25));
+    background: #e2e8f0;
     pointer-events: none;
 }
 
@@ -556,7 +556,7 @@ p:last-child {
 }
 
 .messenger-btn.phone {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+    background: var(--ul-logo-blue);
 }
 
 .messenger-btn:hover {
@@ -805,12 +805,10 @@ p:last-child {
 .section-blueprint-decor .blueprint-grid {
     position: absolute;
     inset: 0;
-    background-image:
-        linear-gradient(to right, rgba(37, 99, 235, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(37, 99, 235, 0.04) 1px, transparent 1px);
+    background-image: none;
     background-size: 48px 48px;
-    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 25%, transparent 100%);
-    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 25%, transparent 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
 }
 
 .section-blueprint-decor .blueprint-glow {
@@ -859,10 +857,7 @@ p:last-child {
 .hero-section {
     position: relative;
     padding: 70px 0 95px;
-    background:
-        radial-gradient(circle at 80% 18%, rgba(82,82,82, 0.07) 0%, transparent 45%),
-        radial-gradient(circle at 12% 82%, rgba(64,64,64, 0.06) 0%, transparent 40%),
-        #ffffff;
+    background: #fff;
     border-bottom: 1px solid var(--border-color-light);
     overflow: hidden;
 }
@@ -880,21 +875,19 @@ p:last-child {
 .hero-grid-pattern {
     position: absolute;
     inset: 0;
-    background-image:
-        linear-gradient(to right, rgba(37,99,235, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(37,99,235, 0.045) 1px, transparent 1px);
+    background-image: none;
     background-size: 48px 48px;
-    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
-    mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
 }
 
 .hero-dot-matrix {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(37,99,235, 0.09) 1.2px, transparent 1.2px);
+    background-image: none;
     background-size: 24px 24px;
-    -webkit-mask-image: radial-gradient(ellipse 65% 55% at 50% 50%, #000 20%, transparent 85%);
-    mask-image: radial-gradient(ellipse 65% 55% at 50% 50%, #000 20%, transparent 85%);
+    -webkit-mask-image: none;
+    mask-image: none;
     opacity: 0.7;
 }
 
@@ -911,7 +904,7 @@ p:last-child {
     left: -100px;
     width: 480px;
     height: 480px;
-    background: radial-gradient(circle, rgba(82,82,82, 0.10) 0%, rgba(37,99,235, 0.05) 50%, transparent 70%);
+    background: none;
 }
 
 .hero-glow-2 {
@@ -919,7 +912,7 @@ p:last-child {
     right: -120px;
     width: 580px;
     height: 580px;
-    background: radial-gradient(circle, rgba(37,99,235, 0.12) 0%, rgba(64,64,64, 0.08) 50%, transparent 70%);
+    background: none;
 }
 
 .hero-glow-3 {
@@ -927,7 +920,7 @@ p:last-child {
     left: 32%;
     width: 440px;
     height: 320px;
-    background: radial-gradient(circle, rgba(82,82,82, 0.07) 0%, transparent 70%);
+    background: none;
 }
 
 /* Слой 3: Векторные SVG-орбиты и технические узлы */
@@ -967,10 +960,11 @@ p:last-child {
     font-weight: 700;
 }
 
-.hero-title .text-gradient {
-    background: linear-gradient(44.2deg, #525252 0%, #1F1F1F 62%, #404040 100%);
+ {
+    background: none;
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-text-fill-color: currentColor;
+    color: var(--ul-logo-ink);
 }
 
 /* Авторский рукотворный штрих маркером под «ИИ-решений» */
@@ -1232,7 +1226,7 @@ p:last-child {
 .showcase-slot-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(23,23,23, 0.92) 0%, rgba(23,23,23, 0.72) 55%, rgba(23,23,23, 0.25) 100%);
+    background: rgba(15,23,42,.78);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1241,7 +1235,7 @@ p:last-child {
 }
 
 .showcase-slot:hover .showcase-slot-overlay {
-    background: linear-gradient(90deg, rgba(30, 58, 138, 0.94) 0%, rgba(23,23,23, 0.75) 60%, rgba(23,23,23, 0.3) 100%);
+    background: rgba(15,23,42,.84);
 }
 
 .showcase-slot-info {
@@ -1370,10 +1364,7 @@ p:last-child {
 .page-hero {
     position: relative;
     padding: 60px 0 70px;
-    background:
-        radial-gradient(circle at 85% 15%, rgba(82,82,82, 0.07) 0%, transparent 45%),
-        radial-gradient(circle at 10% 85%, rgba(64,64,64, 0.06) 0%, transparent 45%),
-        #ffffff;
+    background: #fff;
     border-bottom: 1px solid var(--border-color-light);
     overflow: hidden;
 }
@@ -1382,12 +1373,10 @@ p:last-child {
     content: '';
     position: absolute;
     inset: 0;
-    background-image:
-        linear-gradient(to right, rgba(37,99,235, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(37,99,235, 0.035) 1px, transparent 1px);
+    background-image: none;
     background-size: 48px 48px;
-    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 30%, transparent 100%);
-    mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, #000 30%, transparent 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
     pointer-events: none;
     z-index: 0;
 }
@@ -1447,10 +1436,11 @@ p:last-child {
     font-weight: 700;
 }
 
-.page-hero-title .text-gradient {
-    background: linear-gradient(44.2deg, #525252 0%, #1F1F1F 62%, #404040 100%);
+ {
+    background: none;
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-text-fill-color: currentColor;
+    color: var(--ul-logo-ink);
 }
 
 .page-hero-subtitle {
@@ -1472,10 +1462,10 @@ p:last-child {
 .bg-dot-pattern {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(37, 99, 235, 0.08) 1.2px, transparent 1.2px);
+    background-image: none;
     background-size: 28px 28px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 100%);
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
     pointer-events: none;
     z-index: 0;
 }
@@ -1518,12 +1508,12 @@ p:last-child {
 }
 
 .bento-card.card-business {
-    background: linear-gradient(180deg, #ffffff 0%, #f1f1f1 100%);
+    background: #fff;
     border: 1px solid #E5E5E5;
 }
 
 .bento-card.card-edtech {
-    background: linear-gradient(180deg, #ffffff 0%, #FAFAFA 100%);
+    background: #fff;
     border: 1px solid #E5E5E5;
 }
 
@@ -1554,7 +1544,7 @@ p:last-child {
 .bento-card-media-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, transparent 40%, rgba(23,23,23, 0.45) 100%);
+    background: rgba(15,23,42,.28);
 }
 
 .bento-tag {
@@ -1662,7 +1652,7 @@ p:last-child {
 .showcase-card:hover .showcase-icon.orange,
 .showcase-card:hover .showcase-icon.cyan,
 .showcase-card:hover .showcase-icon.green {
-    background: linear-gradient(44.2deg, #525252 0%, #2563eb 62%, #404040 100%) !important;
+    background: var(--ul-blue-800) !important;
     color: #ffffff !important;
     transform: scale(1.05);
 }
@@ -1770,7 +1760,7 @@ p:last-child {
 
 /* Акцентный баннер: IT-копилка для учителей в Telegram */
 .telegram-banner {
-    background: linear-gradient(135deg, #0A0A0A 0%, #2a2a2a 50%, #1f1f1f 100%);
+    background: var(--ul-logo-ink);
     border-radius: var(--border-radius-xl);
     padding: 50px 60px;
     color: #ffffff;
@@ -1784,10 +1774,10 @@ p:last-child {
     content: '';
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(82,82,82, 0.22) 1.5px, transparent 1.5px);
+    background-image: none;
     background-size: 24px 24px;
-    -webkit-mask-image: radial-gradient(ellipse at 80% 50%, #000 35%, transparent 85%);
-    mask-image: radial-gradient(ellipse at 80% 50%, #000 35%, transparent 85%);
+    -webkit-mask-image: none;
+    mask-image: none;
     pointer-events: none;
     z-index: 1;
 }
@@ -1799,7 +1789,7 @@ p:last-child {
     bottom: -40px;
     width: 380px;
     height: 380px;
-    background: radial-gradient(circle, rgba(82,82,82, 0.28) 0%, rgba(64,64,64, 0.18) 50%, transparent 70%);
+    background: none;
     pointer-events: none;
     z-index: 1;
 }
@@ -2050,7 +2040,7 @@ p:last-child {
 
 /* --- 7. ФИНАЛЬНАЯ ФОРМА ЗАЯВКИ (LEAD FORM) --- */
 .lead-section {
-    background: linear-gradient(135deg, #0A0A0A 0%, #2563eb 100%);
+    background: var(--ul-logo-ink);
     color: #ffffff;
     padding: 90px 0;
 }
@@ -2243,10 +2233,7 @@ form textarea:focus {
    ============================================================================== */
 .site-footer.luxury-footer {
     background-color: #F4F4F5;
-    background-image:
-        radial-gradient(rgba(37,99,235, 0.08) 1.2px, transparent 1.2px),
-        radial-gradient(circle at 10% 15%, rgba(82,82,82, 0.05) 0%, transparent 45%),
-        radial-gradient(circle at 90% 85%, rgba(64,64,64, 0.05) 0%, transparent 45%);
+    background-image: none;
     background-size: 24px 24px, 100% 100%, 100% 100%;
     color: #5b5b5b;
     padding-top: 60px;
@@ -2262,7 +2249,7 @@ form textarea:focus {
     left: 0;
     right: 0;
     height: 3px;
-    background: var(--ul-logo-stripe);
+    background: var(--ul-logo-blue);
     z-index: 2;
 }
 
@@ -2299,7 +2286,7 @@ form textarea:focus {
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, #525252 0%, #2563eb 55%, #404040 100%);
+    background: var(--ul-logo-blue);
 }
 */
 
@@ -2419,7 +2406,7 @@ form textarea:focus {
 }
 
 .luxury-social-squircle:hover {
-    background: linear-gradient(135deg, #525252 0%, #404040 100%);
+    background: var(--ul-blue-800);
     color: #ffffff;
     border-color: transparent;
     transform: translateY(-3px);
@@ -2449,7 +2436,7 @@ form textarea:focus {
     left: 0;
     width: 24px;
     height: 2px;
-    background: linear-gradient(90deg, #525252, #2563eb);
+    background: var(--ul-logo-blue);
     border-radius: 2px;
 }
 
@@ -2512,7 +2499,7 @@ form textarea:focus {
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #229ED9 0%, #1783b7 100%);
+    background: var(--ul-blue-800);
     color: #ffffff;
     display: inline-flex;
     align-items: center;
@@ -2614,7 +2601,7 @@ form textarea:focus {
 }
 
 .luxury-map-btn:hover {
-    background: linear-gradient(135deg, #525252 0%, #404040 100%);
+    background: var(--ul-blue-800);
     color: #ffffff;
     border-color: transparent;
     transform: translateY(-2px);
@@ -2792,9 +2779,7 @@ form textarea:focus {
 /* --- Page Hero (Шапка внутренней страницы) --- */
 .page-hero {
     padding: 60px 0 65px;
-    background: radial-gradient(circle at 90% 10%, rgba(82,82,82, 0.07) 0%, transparent 50%),
-        radial-gradient(circle at 10% 90%, rgba(64,64,64, 0.06) 0%, transparent 40%),
-        #ffffff;
+    background: #fff;
     border-bottom: 1px solid var(--border-color);
     position: relative;
 }
@@ -2924,7 +2909,7 @@ form textarea:focus {
 
 .feature-box:hover .feature-box-icon,
 .feature-box:hover .feature-icon {
-    background: linear-gradient(44.2deg, #525252 0%, #2563eb 62%, #404040 100%) !important;
+    background: var(--ul-blue-800) !important;
     color: #ffffff !important;
     transform: scale(1.05);
 }
@@ -3269,7 +3254,7 @@ form textarea:focus {
 
 /* Акцентный баннер CTA внизу страниц */
 .cta-banner {
-    background: linear-gradient(135deg, #0A0A0A 0%, #2a2a2a 50%, #2563eb 100%);
+    background: var(--ul-logo-ink);
     border-radius: var(--border-radius-xl);
     padding: 56px;
     color: #ffffff;
@@ -4129,15 +4114,16 @@ form textarea:focus {
 }
 
 /* 404 Error Page */
-.error-giant-code {
+ {
     font-size: clamp(6rem, 16vw, 11rem);
     font-family: var(--font-heading);
     font-weight: 800;
     line-height: 1;
     margin: 0.5rem 0 1rem;
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 50%, var(--color-accent) 100%);
+    background: none;
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-text-fill-color: currentColor;
+    color: var(--ul-logo-ink);
     letter-spacing: -2px;
 }
 
@@ -4387,7 +4373,7 @@ textarea:focus {
 .showcase-card:hover .showcase-icon,
 .bento-card:hover .feature-icon,
 .bento-card:hover .card-icon {
-    background: linear-gradient(44.2deg, #525252 0%, #2563eb 62%, #404040 100%) !important;
+    background: var(--ul-blue-800) !important;
     color: #ffffff !important;
     transform: scale(1.05);
 }
@@ -4613,7 +4599,7 @@ textarea:focus {
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: linear-gradient(44.2deg, #525252 0%, #1F1F1F 62%, #404040 100%);
+    background: var(--ul-logo-blue);
     color: #ffffff !important;
     border: none;
     box-shadow: 0 10px 25px -5px rgba(37,99,235, 0.4);
@@ -5238,7 +5224,7 @@ textarea:focus {
 
 .app-guide-header {
     padding: 22px 28px;
-    background: linear-gradient(135deg, #0A0A0A 0%, #2a2a2a 100%);
+    background: var(--ul-logo-ink);
     color: #ffffff;
     display: flex;
     align-items: center;
@@ -5250,7 +5236,7 @@ textarea:focus {
     width: 44px;
     height: 44px;
     border-radius: var(--radius-md);
-    background: var(--ul-logo-stripe);
+    background: var(--ul-logo-blue);
     display: flex;
     align-items: center;
     justify-content: center;

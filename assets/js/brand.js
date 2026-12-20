@@ -142,7 +142,7 @@ window.ulExcelCsv = function (text) {
       home = homes[0]; // Spinner uses a separate navigation row below its form.
     }
     var styles = document.createElement('link');
-    styles.rel = 'stylesheet'; styles.href = '/assets/css/tool-brand.css?v=2';
+    styles.rel = 'stylesheet'; styles.href = '/assets/css/tool-brand.css?v=3';
     document.head.appendChild(styles);
     var kk = document.documentElement.lang === 'kk' || (window.UL_I18N && window.UL_I18N.lang === 'kk');
     var strip = document.createElement('div'), inner = document.createElement('div');

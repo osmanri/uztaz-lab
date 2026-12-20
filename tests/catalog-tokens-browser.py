@@ -47,7 +47,7 @@ def d02(page,lang,offline):
     box.fill('pomodoro');expect(x).to_be_visible();expect(card).to_be_visible()
     clear=metrics(x);x.press('Enter');expect(box).to_have_value('');expect(box).to_be_focused();expect(x).to_be_hidden()
     m,a,b=metrics(heading),metrics(launch),metrics(guide)
-    assert a['h']>=44 and b['h']>=44 and 'gradient' in a['gradient']
+    assert a['h']>=44 and b['h']>=44 and a['gradient']=='none' and a['bg']=='rgb(37, 99, 235)'
     assert p('html').evaluate('e=>e.scrollWidth<=innerWidth+1')
     tokens=page.evaluate('''()=>Object.fromEntries(['--color-primary','--color-primary-rgb','--ul-action-primary','--color-bg','--font-sans'].map(k=>[k,getComputedStyle(document.documentElement).getPropertyValue(k).trim()]))''')
     contrasts={'searchBorder':round(ratio(initial['border'],initial['bg']),3),'guideText':round(ratio(b['fg'],b['bg']),3),'searchText':round(ratio(initial['fg'],initial['bg']),3)}
@@ -72,5 +72,7 @@ def physical(page,lang,offline):
     try:return d02(page,lang,offline)
     finally:fixture.disconnected=False
 if __name__=='__main__':
+    # The D02 fixture compares 1280 px with its 200% (640 CSS-px) equivalent.
+    os.environ.setdefault('TEST_WIDTHS','1280,640')
     run.__globals__['ThreadingHTTPServer']=FixtureServer
     sys.exit(run([('D02','/for-teachers/app/',physical)]))

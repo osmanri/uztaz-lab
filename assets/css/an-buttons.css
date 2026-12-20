@@ -4,7 +4,7 @@
    the calm workspace palette and Master §05. These are mapped actions,
    never a global style for every button or classroom/game object. */
 :root{
-  --ul-action-primary:var(--ul-blue-700);
+  --ul-action-primary:var(--ul-logo-blue);
   --ul-action-primary-hover:var(--ul-blue-800);
   --ul-action-text:var(--ul-logo-ink);
   --ul-action-surface:#fff;
@@ -88,9 +88,9 @@
 .an-ai.an[aria-busy=true]{cursor:progress}
 .an-ai-sky,.an-ripple-dot{display:none!important}
 .an-shine.an{
-  background:#fff8e8!important;color:#7c4a10!important;border-color:#9f6c24!important;
+  background:var(--ul-orange-wash)!important;color:var(--ul-orange-900)!important;border-color:var(--ul-orange-700)!important;
 }
-.an-shine.an:hover:not(:disabled):not([aria-disabled=true]){background:#fff1d0!important;border-color:#92400e!important}
+.an-shine.an:hover:not(:disabled):not([aria-disabled=true]){background:var(--ul-orange-pale)!important;border-color:var(--ul-orange-800)!important}
 .an-follow.an{color:#1e40af!important;border-color:#6683b8!important}
 .an-follow.an.on,.an-follow.an[aria-pressed=true]{
   background:#e1ebff!important;border-color:#1d4ed8!important;color:#1e40af!important;

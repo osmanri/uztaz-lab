@@ -43,17 +43,19 @@ async def do_profile(browser,lang,width):
                 if kind=='TOOLS':
                     assert await page.locator('#ulBrand').count()==1
                     assert await page.locator('#ulBrand').get_attribute('href')=='/'
+                    band=page.locator('.ul-tool-brand-strip')
+                    assert await band.evaluate('e=>getComputedStyle(e).backgroundImage')=='none'
                 if path=='/':
                     for which,color in exact_cards.items():
                         card=page.locator(which)
                         await card.wait_for(state='visible',timeout=15000)
-                        actual=await card.evaluate('e=>getComputedStyle(e).backgroundColor')
-                        assert actual==color,(which,actual)
+                        actual=await card.evaluate('e=>{const s=getComputedStyle(e), a=getComputedStyle(e,"::before");return [s.backgroundColor,s.backgroundImage,a.backgroundColor,a.backgroundImage,a.opacity]}')
+                        assert actual==['rgb(255, 255, 255)','none',color,'none','1'],(which,actual)
                 if path=='/for-teachers/app/':
                     pics=page.locator('#catalogGrid .catalog-card-image-wrap')
                     assert await pics.count()==47
-                    actual=await pics.evaluate_all('els=>els.map(e=>getComputedStyle(e).backgroundColor)')
-                    assert set(actual)==set(brand.values()),set(actual)
+                    actual=await pics.evaluate_all('els=>els.map(e=>{const t=getComputedStyle(e);return [t.backgroundColor,t.backgroundImage]})')
+                    assert set(tuple(x) for x in actual)=={(c,'none') for c in brand.values()},actual
                 results[kind]+=1
             except Exception as e:
                 failures.append((lang,width,path,str(e)))
@@ -72,7 +74,9 @@ async def do_profile(browser,lang,width):
 async def run():
     async with async_playwright() as w:
         browser=await w.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--no-sandbox','--disable-background-networking'])
-        await asyncio.gather(*(do_profile(browser,lang,width) for lang,width in [('ru',390),('kk',390),('ru',1280),('kk',1280)]))
+        profiles=[('ru',390),('kk',390),('ru',1280),('kk',1280)]
+        if os.environ.get('CROSS_DEVICE_ONLY'): profiles=[('kk',390),('ru',1280)]
+        await asyncio.gather(*(do_profile(browser,lang,width) for lang,width in profiles))
         await browser.close()
 try:
     asyncio.run(run())

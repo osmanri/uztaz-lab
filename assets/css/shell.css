@@ -132,14 +132,14 @@ dialog.profile::backdrop { background: rgba(0,0,0, .45); }
 .ui-status[data-state=fail]{border-color:#b3261e!important;color:#b3261e;background:#fff5f4}
 @keyframes ui-spin{to{transform:rotate(360deg)}}
 @keyframes ui-pop{from{transform:rotate(-45deg) scale(.4);opacity:0}}
-/* AI Button: still at rest, a moving gradient edge only while waiting */
+/* AI buttons: a stable blue edge marks a pending request. */
 .ui-ai-ready .ui-ico{color:currentColor;width:20px;height:20px;flex:none}
 .ui-ai-ready{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .ui-ai-ready[aria-busy=true] .ui-ico{color:#262626}
-.ui-ai-ready[aria-busy=true]{position:relative;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#2563eb,#a3a3a3,#2161bc,#2563eb) border-box!important;background-size:100% 100%,300% 100%!important;border:2px solid transparent!important;color:#000!important;animation:ui-flow 1.6s linear infinite;opacity:1!important}
+.ui-ai-ready[aria-busy=true]{position:relative;background:var(--ul-paper)!important;border:2px solid var(--ul-logo-blue)!important;color:var(--ul-logo-ink)!important;animation:none;opacity:1!important}
 .ui-ai-ready[aria-busy=true] .ui-ico{animation:ui-twinkle 1.2s ease-in-out infinite}
 .ui-cancel{margin-left:8px}
-@keyframes ui-flow{to{background-position:0 0,300% 0}}
+
 @keyframes ui-twinkle{50%{transform:scale(.8) rotate(20deg);opacity:.6}}
 /* Fluid Tabs */
 .ui-tabs{position:relative;display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:#e5e5e5;max-width:100%}
@@ -231,7 +231,7 @@ details>summary{min-height:32px}
 .off-card .off-ico.warn { background: #fef3c7; color: #b45309; }
 .off-card .off-ico .ui-ico { width: 22px; height: 22px; }
 .off-card .off-bar { height: 8px; margin: 12px 0 0 52px; border-radius: 99px; background: #e2e8f0; overflow: hidden; }
-.off-card .off-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #60a5fa, #2563eb); transition: width .4s; }
+.off-card .off-bar i { display: block; height: 100%; border-radius: inherit; background: var(--ul-logo-blue); transition: width .4s; }
 .off-card .off-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0 52px; }
 .off-card .off-row:empty { display: none; }
 .off-card .pbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1.5px solid #2563eb; border-radius: 10px; background: #fff; color: #000; font: inherit; font-weight: 700; cursor: pointer; }
@@ -256,9 +256,9 @@ details>summary{min-height:32px}
 .off-strip.off-mini span i, .off-strip.off-mini button { display: none; }
 .off-strip.off-mini > .ui-ico { width: 18px; height: 18px; flex-basis: 18px; margin: 0; }
 
-/* Use the school's pattern as a light margin behind workspace content. */
+/* Keep the space around the workspace plain, like a presentation slide. */
 body:not(.ul-today) {
-  background-image:linear-gradient(#f8faffb8,#f8faffb8),url(/images/bg-school.svg?v=4)!important;
+  background:var(--ul-paper)!important;
 }
 @media screen and (prefers-reduced-motion:no-preference) {
   dialog.profile[open], #tfDialog[open] { animation:ul-panel-in .22s cubic-bezier(.2,.78,.28,1) }
@@ -286,4 +286,23 @@ body:not(.ul-today) {
   .hdr-icon:focus-visible,.tabbar a:focus-visible,.act:focus-visible { outline-color:var(--ul-blue-700) }
   .tabbar a { color:var(--ul-muted-ink) }
   dialog.profile { background:var(--ul-paper);color:var(--ul-logo-ink) }
+}
+
+/* Application chrome is quiet; photographs, student work, learning diagrams
+   and the projected classroom surface keep their own appearance. */
+@media screen {
+  .site-header.site-header,.tabbar.tabbar,.site-footer.luxury-footer {
+    background:var(--ul-paper)!important;box-shadow:none!important;backdrop-filter:none!important
+  }
+  .site-header.site-header{border-bottom:1px solid #e2e8f0}
+  .deco[aria-hidden=true],.blueprint-grid,.bg-dot-pattern,.hero-grid-pattern,.hero-dot-matrix,.hero-glow-1,.hero-glow-2,.hero-glow-3 {display:none!important}
+  .section .lead-card,.luxury-brand-card,.luxury-map-btn,.luxury-social-squircle,.off-page,
+  .tf,.cta-banner,.course-card,.feature-box,.showcase-card,.showcase-card:hover {
+    box-shadow:none!important
+  }
+  .section .section-header h1,.page-hero .page-hero-title {text-shadow:none}
+  .site-content .cta-banner[style*="gradient"],.site-content div[style*="background: linear-gradient(135deg, rgba(82,82,82"] {
+    background:var(--ul-paper)!important;color:var(--ul-logo-ink)
+  }
+  .school-seminar-banner,.site-content .cta-banner[style*="gradient"] {border-color:#cbd5e1!important}
 }
