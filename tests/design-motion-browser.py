@@ -42,7 +42,8 @@ try:
                                 expect(p.locator('html')).to_have_attribute('lang',re.compile('^'+lang+'(?:-|$)'))
                                 cards=p.locator('.td-act[data-an-glowing-card]')
                                 expect(cards).to_have_count(3)
-                                assert all('linear-gradient' in css(c,'backgroundImage') for c in cards.all())
+                                assert [css(c,'backgroundImage') for c in cards.all()]==['none']*3
+                                assert [css(c,'backgroundColor') for c in cards.all()]==['rgb(37, 99, 235)','rgb(34, 197, 94)','rgb(249, 115, 22)']
                                 expect(p.locator('#brandStart')).to_have_count(0)
                                 card=cards.first
                                 art=card.locator('.lesson-art')

@@ -2,39 +2,39 @@
   <!-- Original lesson-desk print: a graph sheet, a compasses lesson and a ruler. -->
   <defs>
     <pattern id="squares" width="14" height="14" patternUnits="userSpaceOnUse">
-      <path d="M14 0H0v14" stroke="#5975ed" stroke-width="1.5"/>
+      <path d="M14 0H0v14" stroke="#dbeafe" stroke-width="1.5"/>
     </pattern>
     <pattern id="ticks" width="11" height="16" patternUnits="userSpaceOnUse">
-      <path d="M1 0v10" stroke="#1b3356" stroke-width="2"/>
+      <path d="M1 0v10" stroke="#0f172a" stroke-width="2"/>
     </pattern>
   </defs>
-  <path d="M59 127a75 75 0 1 1 150 0v54H59z" fill="#fed7aa"/>
+  <path d="M59 127a75 75 0 1 1 150 0v54H59z" fill="#dbeafe"/>
   <g transform="rotate(9 285 100)">
     <rect x="201" y="18" width="146" height="149" rx="15" fill="#22c55e"/>
-    <path d="M230 115a47 47 0 0 1 94 0" stroke="#bbf7d0" stroke-width="11"/>
-    <path d="M247 114a30 30 0 0 1 60 0" stroke="#15803d" stroke-width="11"/>
-    <path d="M229 137h82" stroke="#166534" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="319" cy="42" r="7" fill="#14532d"/>
+    <path d="M230 115a47 47 0 0 1 94 0" stroke="#fff" stroke-width="11"/>
+    <path d="M247 114a30 30 0 0 1 60 0" stroke="#1e3a8a" stroke-width="11"/>
+    <path d="M229 137h82" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="319" cy="42" r="7" fill="#0f172a"/>
   </g>
   <g transform="rotate(-8 169 105)">
-    <rect x="83" y="33" width="171" height="148" rx="11" fill="#17264b"/>
-    <rect x="80" y="27" width="171" height="148" rx="11" fill="#2563eb" stroke="#233f9c" stroke-width="2"/>
+    <rect x="83" y="33" width="171" height="148" rx="11" fill="#0f172a"/>
+    <rect x="80" y="27" width="171" height="148" rx="11" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
     <rect x="80" y="27" width="171" height="148" rx="11" fill="url(#squares)"/>
-    <path d="M99 50h31m-31 8h14" stroke="#f6f8ff" stroke-width="4" stroke-linecap="round"/>
-    <path d="M118 140l28-41 27 32 28-54" stroke="#fed7aa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M190 81l12-5 3 13" stroke="#fed7aa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M99 147h128" stroke="#b3c6ff" stroke-width="2" stroke-dasharray="3 5"/>
+    <path d="M99 50h31m-31 8h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M118 140l28-41 27 32 28-54" stroke="#dbeafe" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M190 81l12-5 3 13" stroke="#dbeafe" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M99 147h128" stroke="#dbeafe" stroke-width="2" stroke-dasharray="3 5"/>
   </g>
   <g transform="rotate(-14 240 162)">
-    <rect x="168" y="145" width="154" height="34" rx="6" fill="#f97316" stroke="#463444" stroke-width="2"/>
+    <rect x="168" y="145" width="154" height="34" rx="6" fill="#f97316" stroke="#0f172a" stroke-width="2"/>
     <rect x="184" y="146" width="107" height="12" fill="url(#ticks)"/>
-    <circle cx="308" cy="162" r="4" fill="#ffedd5" stroke="#463444" stroke-width="1.8"/>
+    <circle cx="308" cy="162" r="4" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
   </g>
   <g transform="rotate(23 297 61)">
     <path d="m269 50 9-8 6-14 13 6 16-3 4 15 12 9-8 12-1 15-16 1-12 9-9-11-14-3 2-15z" fill="#8b5cf6"/>
     <path d="m285 57 9 8 17-20" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <circle cx="61" cy="56" r="7" fill="#8b5cf6"/>
-  <path d="m353 115 4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#ff8a32"/>
-  <path d="M71 164v12m-6-6h12" stroke="#14887b" stroke-width="3" stroke-linecap="round"/>
+  <path d="m353 115 4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#f97316"/>
+  <path d="M71 164v12m-6-6h12" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
 </svg>

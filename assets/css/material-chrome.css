@@ -59,25 +59,27 @@ body.ul-today .td-more a:hover,body.ul-today .td-tool:hover,body.ul-today .near-
    Cover artwork is decorative and local, with no font or network dependency. */
 .editor-mark {display:none}
 @media screen {
+  /* Use the source SVG swatch as the cover, not a gradient. Near-black ink
+     on brand violet keeps ordinary-size text above 4.5:1. */
   .studio-editor {
-    --folio:#193ea9; --folio-end:var(--ul-blue-700); --folio-pop:var(--ul-orange-line);
-    --folio-ink:#17347d; --folio-tint:#edf2ff; --folio-rim:#bdcbfc;
+    --folio:var(--ul-logo-blue); --folio-fg:var(--ul-paper); --folio-end:var(--ul-logo-blue); --folio-pop:var(--ul-orange-pale);
+    --folio-ink:var(--ul-blue-900); --folio-tint:var(--ul-blue-wash); --folio-rim:var(--ul-blue-line);
   }
   .studio-editor[data-studio=builder] {
-    --folio:#562e98; --folio-end:var(--ul-violet-700); --folio-pop:var(--ul-orange-line);
-    --folio-ink:#51278b; --folio-tint:#f4eeff; --folio-rim:#d7c4f4;
+    --folio:var(--ul-logo-violet); --folio-fg:#080c15; --folio-end:var(--ul-logo-violet); --folio-pop:var(--ul-orange-pale);
+    --folio-ink:var(--ul-violet-900); --folio-tint:var(--ul-violet-wash); --folio-rim:var(--ul-violet-line);
   }
   .studio-editor[data-studio=analysis] {
-    --folio:var(--ul-green-900); --folio-end:var(--ul-green-800); --folio-pop:var(--ul-orange-line);
+    --folio:var(--ul-logo-green); --folio-fg:var(--ul-logo-ink); --folio-end:var(--ul-logo-green); --folio-pop:var(--ul-orange-pale);
     --folio-ink:var(--ul-green-900); --folio-tint:var(--ul-green-wash); --folio-rim:var(--ul-green-line);
   }
   .studio-editor[data-studio=files] {
-    --folio:#27389a; --folio-end:#5244b4; --folio-pop:var(--ul-green-line);
-    --folio-ink:#363392; --folio-tint:#eeedff; --folio-rim:#c6c7f3;
+    --folio:var(--ul-logo-blue); --folio-fg:var(--ul-paper); --folio-end:var(--ul-logo-blue); --folio-pop:var(--ul-green-pale);
+    --folio-ink:var(--ul-blue-900); --folio-tint:var(--ul-blue-wash); --folio-rim:var(--ul-blue-line);
   }
   .studio-editor[data-studio=quiz] {
-    --folio:#833000; --folio-end:#a7460b; --folio-pop:var(--ul-orange-line);
-    --folio-ink:#813400; --folio-tint:#fff1dd; --folio-rim:#efcf9d;
+    --folio:var(--ul-logo-orange); --folio-fg:var(--ul-logo-ink); --folio-end:var(--ul-logo-orange); --folio-pop:var(--ul-green-pale);
+    --folio-ink:var(--ul-orange-900); --folio-tint:var(--ul-orange-wash); --folio-rim:var(--ul-orange-line);
   }
   #mainContent.studio-editor>.section.board {
     padding-block:clamp(22px,3.1vw,46px);background:#f8faff!important;
@@ -86,23 +88,23 @@ body.ul-today .td-more a:hover,body.ul-today .td-tool:hover,body.ul-today .near-
   #mainContent.studio-editor [data-editor-cover] {
     position:relative;isolation:isolate;box-sizing:border-box;width:100%;max-width:none;
     margin:0 0 clamp(12px,1.8vw,24px)!important;padding:clamp(17px,2.2vw,30px);
-    background:linear-gradient(110deg,var(--folio) 45%,var(--folio-end));color:#fff;
+    background:var(--folio);color:var(--folio-fg);
     border:1px solid var(--folio);border-radius:20px;text-align:start;
   }
   #mainContent.studio-editor [data-editor-cover] h1 {
-    color:#fff!important;margin:9px 0 8px;letter-spacing:-.035em;line-height:1.12;text-wrap:balance;
+    color:var(--folio-fg)!important;margin:9px 0 8px;letter-spacing:-.035em;line-height:1.12;text-wrap:balance;
   }
   #mainContent.studio-editor [data-editor-cover] .section-tag {
-    color:#17264b!important;background:var(--folio-pop)!important;border-color:transparent!important;
+    color:var(--ul-logo-ink)!important;background:var(--folio-pop)!important;border-color:transparent!important;
     border-radius:8px;letter-spacing:.045em;
   }
-  #mainContent.studio-editor [data-editor-cover]>p {color:#fff!important;opacity:1;margin-inline:0;max-width:73ch}
+  #mainContent.studio-editor [data-editor-cover]>p {color:var(--folio-fg)!important;opacity:1;margin-inline:0;max-width:73ch}
   #mainContent.studio-editor [data-editor-cover] #privacyMode {
-    text-align:start!important;color:#fff!important;border-inline-start:3px solid var(--folio-pop);
+    text-align:start!important;color:var(--folio-fg)!important;border-inline-start:3px solid var(--folio-pop);
     font-size:13px!important;line-height:1.45!important;padding-inline-start:11px!important;margin:10px 0!important;
   }
   #mainContent.studio-editor .mat-heading {display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
-  #mainContent.studio-editor .mat-heading a {color:#fff;text-decoration:underline;text-underline-offset:.2em}
+  #mainContent.studio-editor .mat-heading a {color:var(--folio-fg);text-decoration:underline;text-underline-offset:.2em}
   #mainContent.studio-editor .mat-heading #privacyMode {order:2;flex:0 0 100%;min-width:0;box-sizing:border-box}
   @media(min-width:980px) {
     #mainContent.studio-editor [data-editor-cover] {padding-inline-end:clamp(255px,25vw,320px)}
@@ -116,9 +118,9 @@ body.ul-today .td-more a:hover,body.ul-today .td-tool:hover,body.ul-today .near-
   #mainContent.studio-editor .lesson-tabs a {border-radius:12px;color:var(--folio-ink);border-color:var(--folio-rim);transform:none!important}
   #mainContent.studio-editor .lesson-tabs a i {color:var(--folio-ink)}
   #mainContent.studio-editor .lesson-tabs a[aria-current=page],#mainContent.studio-editor #matNav a[aria-current=page] {
-    color:white;background:var(--folio);border-color:var(--folio);
+    color:var(--folio-fg);background:var(--folio);border-color:var(--folio);
   }
-  #mainContent.studio-editor :is(.lesson-tabs,#matNav) a[aria-current=page] i {color:white}
+  #mainContent.studio-editor :is(.lesson-tabs,#matNav) a[aria-current=page] i {color:var(--folio-fg)}
   #mainContent.studio-editor .lesson-work {background:#f6f8ff!important}
   #mainContent.studio-editor .lesson-work::before,#mainContent.studio-editor .lesson-work::after {display:none!important}
   #mainContent.studio-editor :is(.qz-main,.qz-ai,#teacherFiles),#mainContent.studio-editor #lesson :is(#context,article:not(.lesson-board)) {
@@ -128,7 +130,7 @@ body.ul-today .td-more a:hover,body.ul-today .td-tool:hover,body.ul-today .near-
     background-color:var(--folio-tint)!important;border-color:var(--folio-rim);
   }
   #mainContent.studio-editor :is(.sb-h,#tfTitle,.qz-ai>h3),#mainContent.studio-editor #lesson article:not(.lesson-board)>h2 {color:var(--folio-ink)}
-  #mainContent.studio-editor [data-editor-cover] a:focus-visible {outline:3px solid #fff;outline-offset:3px}
+  #mainContent.studio-editor [data-editor-cover] a:focus-visible {outline:3px solid var(--folio-fg);outline-offset:3px}
   @media(forced-colors:active) {
     #mainContent.studio-editor [data-editor-cover] {background:Canvas;color:CanvasText;border-color:CanvasText}
     #mainContent.studio-editor .editor-mark {display:none}

@@ -1,4 +1,4 @@
-"""Restored illustrated home cards: actual gradients, readable text, real interactions and cold SW."""
+"""Restored illustrated home cards: exact logo colours, readable text, real interactions and cold SW."""
 import os, re, sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -33,13 +33,12 @@ try:
       expect(p.locator('.td-actions .td-act')).to_have_count(3)
       expect(p.locator('#brandStart')).to_have_count(0)
       colors=[]
-      for card in p.locator('.td-actions .td-act').all():
+      for card,target in zip(p.locator('.td-actions .td-act').all(),['rgb(37, 99, 235)','rgb(34, 197, 94)','rgb(249, 115, 22)']):
        expect(card).to_be_visible()
        expect(card.locator('.lesson-art')).to_have_count(1)
-       bg,heading,desc=card.evaluate("""e=>[getComputedStyle(e).backgroundImage,getComputedStyle(e.querySelector('b')).color,getComputedStyle(e.querySelector(':scope >span')).color]""")
-       assert 'linear-gradient' in bg,(bg,heading,desc)
-       stops=re.findall(r'rgb\([^)]*\)',bg)
-       assert len(stops)==2 and all(contrast(stop,heading)>=4.5 and contrast(stop,desc)>=4.5 for stop in stops),(stops,heading,desc)
+       img,bg,heading,desc=card.evaluate("""e=>[getComputedStyle(e).backgroundImage,getComputedStyle(e).backgroundColor,getComputedStyle(e.querySelector('b')).color,getComputedStyle(e.querySelector(':scope >span')).color]""")
+       assert img=='none' and bg==target,(img,bg,target)
+       assert contrast(bg,heading)>=4.5 and contrast(bg,desc)>=4.5,(bg,heading,desc)
        colors.append(bg)
        card.focus()
        assert card.evaluate('e=>getComputedStyle(e).outlineStyle')=='solid'

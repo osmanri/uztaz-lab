@@ -123,7 +123,7 @@
     if (k === 'slide' && el.getClientRects().length && (String(el.innerText).match(/[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]/g) || []).length < 2) k = 'white';
     el.__an = k;
     el.classList.add('an', 'an-' + k);
-    if (k === 'white' && (/удал|өшір|delete|remove/i.test(l.text) || el.matches('[data-ui=delete],.sb-danger,.my-del,.qz-del,.btn-danger'))) el.classList.add('an-danger');
+    if (k === 'white' && (/удал|(?:^|[^\p{L}])өшір|delete|remove/iu.test(l.text) || el.matches('[data-ui=delete],.sb-danger,.my-del,.qz-del,.btn-danger'))) el.classList.add('an-danger');
     if (k === 'white' && el.matches('.sb-a,.sg-btn,.small,.btn-sm')) el.classList.add('an-sm');
   }
   // Labels drawn as buttons inside a card link: they get the same look, and the card's hover drives it.

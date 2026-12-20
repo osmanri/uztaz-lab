@@ -314,30 +314,30 @@
     background:var(--studio-strong)!important;color:#fff!important;box-shadow:none!important;
   }
   html:not(:fullscreen) body[data-ul-v3-family="bare"]:not(.zen-reading-mode) #title {
-    color:#203b88;letter-spacing:-.025em;
-    text-decoration:underline;text-decoration-color:#ffb439;text-decoration-thickness:.13em;text-underline-offset:.12em;
+    color:var(--ul-blue-900);letter-spacing:-.025em;
+    text-decoration:underline;text-decoration-color:var(--ul-logo-orange);text-decoration-thickness:.13em;text-underline-offset:.12em;
   }
   html:not(:fullscreen) body[data-ul-v3-tool="countdown"] .timer-card {
     background-color:#fff;background-image:radial-gradient(#b8cbfb 1px,transparent 1.5px);
     background-size:10px 10px;background-repeat:repeat-y;background-position:6px 4px;
   }
   html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"] .card-title {
-    color:#493393;
+    color:var(--ul-violet-900);
   }
   html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #view-menu .hero-badge {
-    display:inline-block;background:#ffbd46;color:#352349;border-radius:6px;padding:3px 9px;
+    display:inline-block;background:var(--ul-logo-orange);color:var(--ul-logo-ink);border-radius:6px;padding:3px 9px;
     font-size:.75rem;line-height:1.5;font-weight:800;letter-spacing:.07em;
   }
   html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-card {
-    --deck-band:#91adff;--deck-fill:#25365e;
+    --deck-band:var(--ul-logo-blue);--deck-fill:var(--ul-blue-900);
     background:var(--deck-fill);border-color:var(--deck-band);border-block-start-width:4px;
     box-shadow:none;transform:none;
   }
-  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-card:nth-child(4n+2) {--deck-band:var(--ul-green-line);--deck-fill:#163b2a}
-  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-card:nth-child(4n+3) {--deck-band:var(--ul-orange-line);--deck-fill:#4c342c}
-  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-card:nth-child(4n) {--deck-band:var(--ul-violet-line);--deck-fill:#402b5e}
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-card:nth-child(4n+2) {--deck-band:var(--ul-logo-green);--deck-fill:var(--ul-green-900)}
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-card:nth-child(4n+3) {--deck-band:var(--ul-logo-orange);--deck-fill:var(--ul-orange-900)}
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-card:nth-child(4n) {--deck-band:var(--ul-logo-violet);--deck-fill:var(--ul-violet-900)}
   html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-desc {color:#eef2ff}
-  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-badge {color:#fff;background:#272445;border-color:var(--deck-band)}
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-badge {color:#fff;background:var(--ul-logo-ink);border-color:var(--deck-band)}
 }
 
 /* Local single-state adaptation of the Animata Status Button (MIT):
@@ -354,4 +354,204 @@ body[data-ul-v3-tool="visual-schedule"] .schedule-completion-mark {
 @media screen and (prefers-reduced-motion:no-preference) {
   html:not(:has(:fullscreen)):not(:fullscreen) body[data-ul-v3-tool="visual-schedule"]:not(.zen-reading-mode)
   .card-check-btn[aria-pressed=true] .step-just-completed {animation:studio-step-check 260ms ease-out 1}
+}
+
+/* Source: graphics in images/logo.svg. The shell already supplies the wordmark.
+   Change UI-only paint; keep scores, saved QR inks, sticky-note colours and game pieces intact. */
+@media screen {
+  html:not(:fullscreen):has(body[data-ul-v3-tool="countdown"]) {
+    /* JS selects the mode on :root, so replace its swatches at that scope. */
+    --color-countdown:var(--ul-logo-blue); --color-countdown-light:var(--ul-blue-wash);
+    --color-work:var(--ul-logo-violet); --color-work-light:var(--ul-violet-wash);
+    --color-break:var(--ul-logo-green); --color-break-light:var(--ul-green-wash);
+    --color-long-break:var(--ul-blue-800); --color-long-break-light:var(--ul-blue-pale);
+    --color-stopwatch:var(--ul-logo-orange); --color-stopwatch-light:var(--ul-orange-wash);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="countdown"] .timer-stage-pill {
+    color:color-mix(in srgb,var(--theme-active) 53%,var(--ul-logo-ink));
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="countdown"],[data-ul-v3-tool="randomizer"],[data-ul-v3-tool="crossword-generator"],[data-ul-v3-tool="idea-board"]) footer.app-footer .footer-link {
+    color:var(--ul-blue-800);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="randomizer"] .mode-radio-label.active {
+    background-color:var(--ul-blue-wash);border-color:var(--ul-logo-blue);
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="word-match"],[data-ul-v3-tool="sentence-builder"]) {
+    --brand-violet:var(--ul-violet-800);
+    --shadow:0 3px 10px #0f172a12;
+    --shadow-lg:0 9px 22px #0f172a1c;
+    --shadow-brand:0 6px 14px #8b5cf633;
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="word-match"] .mode-tab-btn.active,
+  html:not(:fullscreen) body[data-ul-v3-tool="sentence-builder"] :is(.nav-tab-btn.active,.mode-pill.active) {
+    color:var(--ul-green-800);background:var(--ul-green-pale);border-color:var(--ul-logo-green);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="word-match"] .hud-set-category {
+    color:var(--ul-violet-800);background:var(--ul-violet-pale);
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="word-match"],[data-ul-v3-tool="sentence-builder"]) footer .footer-link {
+    color:var(--ul-blue-800);
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="escape-room"],[data-ul-v3-tool="quiz-battle"],[data-ul-v3-tool="board-game"]) {
+    --border-color:#8b5cf680;--shadow-glow:0 0 16px #8b5cf63d;--shadow-btn:0 4px 12px #2563eb42;
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="escape-room"] .hero-banner {
+    background:linear-gradient(135deg,var(--ul-violet-900),var(--ul-logo-ink) 73%);
+    border-color:var(--ul-logo-violet);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="escape-room"] .header-nav .nav-btn.active {box-shadow:inset 0 -2px var(--ul-logo-violet)}
+  html:not(:fullscreen) body[data-ul-v3-tool="escape-room"] .lang-btn.active {box-shadow:0 1px 4px #0f172a40}
+  html:not(:fullscreen) body[data-ul-v3-tool="board-game"] .template-badge {
+    background:var(--ul-violet-900);color:var(--ul-violet-wash);border-color:var(--ul-logo-violet);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="crossword-generator"] .word-badge,
+  html:not(:fullscreen) body[data-ul-v3-tool="card-constructor"] .card-face-type-badge:not(.text-success),
+  html:not(:fullscreen) body[data-ul-v3-tool="idea-board"] .notes-counter-badge,
+  html:not(:fullscreen) body[data-ul-v3-tool="qr-generator"] .color-preset-pill.active {
+    background:var(--ul-blue-wash);color:var(--ul-blue-800);border-color:var(--ul-blue-line);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="card-constructor"] .card-face-type-badge.text-success {
+    background-color:var(--ul-green-wash);color:var(--ul-green-800);
+  }
+}
+
+/* T13–T24: teacher-facing accents only. Preserve the colours of plotted
+   points and series, eras, regions, currency, gameplay states and warnings. */
+@media screen {
+  html:not(:fullscreen) body:is([data-ul-v3-tool="word-cloud"],[data-ul-v3-tool="coordinate-trainer"],[data-ul-v3-tool="math-examples"]) {
+    --brand-gradient-btn:var(--ul-logo-action);
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="word-cloud"],[data-ul-v3-tool="coordinate-trainer"]) .stat-pill.primary {
+    background:var(--ul-blue-wash);color:var(--ul-blue-800);border-color:var(--ul-blue-line);
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="coordinate-trainer"],[data-ul-v3-tool="math-examples"]) :is(#tabExplore,#tabTeacher).active {
+    box-shadow:0 2px 7px color-mix(in srgb,var(--ul-logo-blue) 20%,transparent);
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="history-timeline"],[data-ul-v3-tool="kazakhstan-map"],[data-ul-v3-tool="detective-game"]) {
+    --border-color:color-mix(in srgb,var(--ul-logo-violet) 36%,transparent);
+    --shadow-glow:0 0 20px color-mix(in srgb,var(--ul-logo-violet) 21%,transparent);
+    --shadow-btn:0 4px 14px color-mix(in srgb,var(--ul-logo-blue) 24%,transparent);
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="history-timeline"],[data-ul-v3-tool="kazakhstan-map"],[data-ul-v3-tool="detective-game"]) :is(.lang-btn.active,.nav-btn.active,.nav-tab-btn.active) {box-shadow:var(--shadow-btn)}
+  html:not(:fullscreen) body[data-ul-v3-tool="history-timeline"] .hero-banner,
+  html:not(:fullscreen) body[data-ul-v3-tool="detective-game"] .hero-detective-banner {
+    background:linear-gradient(124deg,var(--ul-logo-ink),var(--ul-blue-900));border-color:var(--ul-logo-violet);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="history-timeline"] .hero-subtitle,
+  html:not(:fullscreen) body[data-ul-v3-tool="detective-game"] .hero-desc {color:var(--ul-blue-pale)}
+  html:not(:fullscreen) body[data-ul-v3-tool="detective-game"] .hero-detective-banner::before {
+    background:radial-gradient(circle,color-mix(in srgb,var(--ul-logo-violet) 29%,transparent),transparent 70%);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="detective-game"] :is(.hero-tag,.case-badge-subject),
+  html:not(:fullscreen) body[data-ul-v3-tool="history-timeline"] .hero-tag {
+    color:var(--ul-violet-pale);background:var(--ul-violet-900);border-color:var(--ul-logo-violet);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="kazakhstan-map"] .quick-jump-pill {
+    color:var(--ul-blue-pale);background:var(--ul-blue-900);border-color:var(--ul-logo-blue);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="kazakhstan-map"] .quick-jump-pill:is(:hover,:focus-visible) {
+    color:white;background:var(--ul-blue-700);border-color:var(--ul-blue-line);
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="fraction-simulator"],[data-ul-v3-tool="math-loto"]) .ul-tool-brand-strip #ulBrand,
+  html:not(:fullscreen) body[data-ul-v3-tool="function-plotter"] .app-footer .footer-link {color:var(--ul-blue-800)}
+  html:not(:fullscreen) body[data-ul-v3-tool="function-plotter"] :is(#drawPlot,.lang-switcher button[aria-pressed="true"]) {
+    color:white;background:var(--ul-logo-blue);border-color:var(--ul-logo-blue);
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="equation-trainer"],[data-ul-v3-tool="math-shop"],[data-ul-v3-tool="math-task-generator"]) {
+    --text-brand:var(--ul-violet-800);--border-active:var(--ul-logo-violet);--border-accent:var(--ul-violet-line);
+    --bg-highlight:var(--ul-violet-wash);--shadow-glow:0 0 20px color-mix(in srgb,var(--ul-logo-violet) 18%,transparent);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"] :is(.level-btn .badge-grade,.eq-type-pill,.math-key-btn.key-var),
+  html:not(:fullscreen) body[data-ul-v3-tool="math-task-generator"] .task-num-badge {
+    color:var(--ul-violet-800);background:var(--ul-violet-pale);border-color:var(--ul-violet-line);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"] .level-btn.active {box-shadow:0 2px 10px color-mix(in srgb,var(--ul-logo-violet) 15%,transparent)}
+  html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"] .equation-display-box {border-color:var(--ul-violet-line)}
+  html:not(:fullscreen) body[data-ul-v3-tool="equation-trainer"] .step-prompt-banner {color:var(--ul-blue-900);background:var(--ul-blue-wash);border-color:var(--ul-logo-blue)}
+  html:not(:fullscreen) body:is([data-ul-v3-tool="math-shop"],[data-ul-v3-tool="math-task-generator"]) .app-logo-icon {color:var(--ul-orange-pale)}
+  html:not(:fullscreen) body[data-ul-v3-tool="math-shop"] #btnCheckout,
+  html:not(:fullscreen) body[data-ul-v3-tool="math-task-generator"] #btnGenerate {box-shadow:0 4px 14px color-mix(in srgb,var(--ul-logo-violet) 20%,transparent)}
+}
+
+/* Code workbenches: progress and selected navigation, not code, scores or error colours. */
+@media screen {
+  html:not(:fullscreen) body[data-ul-v3-tool="python-trainer"]:not(.zen-reading-mode) .progress-banner {
+    background: var(--ul-blue-wash); border-color: var(--ul-blue-line);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="python-trainer"]:not(.zen-reading-mode) .progress-title {
+    color: var(--ul-blue-900);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="python-trainer"]:not(.zen-reading-mode) .progress-count {
+    color: var(--ul-logo-ink);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="python-trainer"]:not(.zen-reading-mode) .progress-bar-wrap,
+  html:not(:fullscreen) body[data-ul-v3-tool="code-debugger"]:not(.zen-reading-mode) .progress-bar-track {
+    background: var(--ul-blue-pale);
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .progress-bar-fill {
+    background: var(--ul-logo-blue);
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .term-tab-btn:is(:hover,:focus-visible,.active) {
+    background: var(--ul-blue-pale); color: var(--ul-blue-900); border-bottom-color: var(--ul-logo-blue);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="python-trainer"]:not(.zen-reading-mode) .term-clear-btn:is(:hover,:focus-visible) {
+    color: var(--ul-logo-ink); background: var(--ul-blue-wash);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="code-debugger"]:not(.zen-reading-mode) .task-item-btn.active {
+    background: var(--ul-violet-pale); border-color: var(--ul-logo-violet); box-shadow: none;
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="code-debugger"]:not(.zen-reading-mode) .section-instruction-banner {
+    background: var(--ul-violet-wash); border-left-color: var(--ul-logo-violet); color: var(--ul-violet-900);
+  }
+}
+
+/* Classroom workbenches: only navigation, utility controls, and decorative
+   frames. Never remap molecule atoms, organelles, graph traces, AAC symbols,
+   accessibility themes, student selections, results or schedule categories. */
+@media screen {
+  html:not(:fullscreen) body:is([data-ul-v3-tool="molecule-constructor"],[data-ul-v3-tool="cell-structure"],[data-ul-v3-tool="photosynthesis-simulator"]) .tabs-nav .tab-btn.active {
+    color:var(--ul-green-900);background:var(--ul-green-pale);border-bottom-color:var(--ul-logo-green);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="molecule-constructor"] .toolbar-bar .tool-btn.active {
+    color:var(--ul-paper);background:var(--ul-logo-blue);border-color:var(--ul-logo-blue);
+  }
+  html:not(:fullscreen) body:is([data-ul-v3-tool="cell-structure"],[data-ul-v3-tool="photosynthesis-simulator"]) header .lang-btn:not(.active) {
+    color:var(--ul-paper);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="cell-structure"] .cell-type-bar,
+  html:not(:fullscreen) body[data-ul-v3-tool="photosynthesis-simulator"] .equation-bar {
+    background:var(--ul-green-900);color:var(--ul-paper);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="cell-structure"] .cell-type-bar .cell-type-btn:not(.an) {
+    color:var(--ul-paper);border-color:var(--ul-green-line);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="cell-structure"] .cell-type-bar .cell-type-btn.active:not(.an) {
+    background:var(--ul-logo-green);color:var(--ul-logo-ink);border-color:var(--ul-logo-green);box-shadow:none;
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="adapted-task-builder"] .cue-card-box {
+    background:var(--ul-blue-wash);border-color:var(--ul-logo-blue);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="adapted-task-builder"] .cue-card-header,
+  html:not(:fullscreen) body[data-ul-v3-tool="adapted-task-builder"] .cue-card-content {
+    color:var(--ul-blue-900);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="differentiated-tasks"] .objective-banner-card {
+    background:linear-gradient(135deg,var(--ul-violet-wash),var(--ul-paper));
+    border-color:var(--ul-violet-line);
+  }
+  /* The legacy grammar shell used translucent magenta, not the logo violet. */
+  html:not(:fullscreen) body[data-ul-v3-tool="grammar-trainer"] :is(.app-header,.stat-card,.mode-card,.btn-secondary) {
+    --border-color:var(--ul-violet-700);--border-focus:var(--ul-blue-line);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="grammar-trainer"] .nav-btn.active {
+    border-color:var(--ul-logo-violet);box-shadow:inset 0 -2px var(--ul-logo-violet);
+  }
+}
+@media screen {
+  html:not(:fullscreen) body[data-ul-v3-tool="syllable-builder"] .hint-bubble-card {
+    color:var(--ul-violet-800);background:var(--ul-violet-wash);border-color:var(--ul-violet-line);
+  }
+  html:not(:fullscreen) body[data-ul-v3-tool="visual-schedule"] .visual-card-item.is-current {
+    background:linear-gradient(90deg,var(--ul-violet-wash),var(--ul-paper));
+  }
 }

@@ -37,6 +37,8 @@ export function projectStudent(published,returnToTeacher,boardClock){
     #p07Surface .p07-pages{width:min(100%,56rem);text-align:center;margin:auto 0;color:#fff}
     #p07Surface pre{white-space:pre-wrap;overflow-wrap:anywhere;font:600 clamp(20px,3vw,42px)/1.45 system-ui;color:inherit;margin:.5rem;}
     #p07Surface img{display:block;max-width:100%;max-height:64vh;object-fit:contain;margin:auto;}
+    #p07Surface:has(#p07Neutral){background:#0f172a}
+    #p07Surface #p07Neutral>img{width:164px;height:auto;padding:8px 13px;box-sizing:content-box;border-radius:12px;background:white}
     #p07Surface .p07-controls{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;align-items:center;max-width:100%}
     #p07Surface button,#p07Surface input{font:600 1rem/1.25 system-ui;min-height:44px;color:#12243f;background:#fff;border:2px solid #c5d1e2;
       border-radius:.5rem;padding:.5rem .8rem;max-width:100%}#p07Surface input{width:5rem;}#p07Surface :focus-visible{outline:3px solid #f4c93a;outline-offset:2px;}
@@ -90,7 +92,8 @@ export function projectStudent(published,returnToTeacher,boardClock){
   function end(reset=false){
     invalid=invalid||reset;
     if(stopped)return;stopped=true;clearInterval(interval);releaseClock?.();releaseView?.();text='';picture='';grid=null;
-    area.replaceChildren(make('h1',L('Показ завершён','Көрсетілім аяқталды')));area.id='p07Neutral';
+    const mark=make('img');mark.src='/images/logo.svg?v=7';mark.alt='Ustaz Lab';mark.width=164;mark.height=40;mark.className='p07-screen-only';
+    area.replaceChildren(mark,make('h1',L('Показ завершён','Көрсетілім аяқталды')));area.id='p07Neutral';
     tools.replaceChildren();
     const resume=button(L('К рабочему месту учителя','Мұғалімнің жұмыс орнына'),()=>{
       if(invalid||!valid()){location.replace('/?lang='+(document.documentElement.lang==='kk'?'kk':'ru'));return;}

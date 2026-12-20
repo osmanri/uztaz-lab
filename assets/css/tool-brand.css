@@ -88,8 +88,8 @@ body.zen-reading-mode .ul-tool-brand-strip { display: none !important; }
     --studio-circle:var(--ul-orange-pale); --studio-edge:var(--ul-orange-line);
   }
   html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode) .ul-tool-brand-strip {
-    color:var(--ul-logo-ink);background:#fff;border-block-end-color:#cdd7ec;
-    box-shadow:inset 0 3px 0 var(--studio-accent);
+    color:var(--ul-logo-ink);background:#fff;border-block-end-color:var(--ul-blue-pale);
+    box-shadow:inset 0 4px 0 var(--studio-accent);
   }
   html:not(:fullscreen) body[data-ul-v3-tool] .ul-tool-brand-strip .ul-catalog-return {
     box-sizing:border-box;min-height:44px;color:var(--studio-strong);border:1px solid var(--studio-edge);
@@ -99,8 +99,8 @@ body.zen-reading-mode .ul-tool-brand-strip { display: none !important; }
     border-color:var(--studio-strong);background:var(--studio-strong);color:#fff;
   }
   html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode) #privacyMode {
-    box-sizing:border-box!important;color:#4c3916!important;background:#fff6dc!important;
-    border-inline-start:3px solid #b87700;max-inline-size:88rem;margin-block:7px!important;
+    box-sizing:border-box!important;color:var(--ul-orange-900)!important;background:var(--ul-orange-wash)!important;
+    border-inline-start:3px solid var(--ul-logo-orange);max-inline-size:88rem;margin-block:7px!important;
     padding:5px clamp(10px,2vw,18px)!important;font-size:12px!important;line-height:1.45!important;
   }
 
@@ -200,5 +200,13 @@ body.zen-reading-mode .ul-tool-brand-strip { display: none !important; }
   }
   body:is([data-ul-v3-tool="math-shop"],[data-ul-v3-tool="mental-math"],[data-ul-v3-tool="math-task-generator"],[data-ul-v3-tool="number-composition"],[data-ul-v3-tool="time-trainer"]) .app-header .mode-btn {
     min-width:0; min-height:44px; justify-content:center; text-align:center; padding:6px;
+  }
+}
+
+/* The old labels refer to UI accents, not to the colours in an exercise. */
+@media screen {
+  html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode) {
+    --brand-gradient-btn: var(--ul-logo-action);
+    --brand-violet: var(--ul-violet-700);
   }
 }
