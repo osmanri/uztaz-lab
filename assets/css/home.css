@@ -320,10 +320,6 @@ body.ul-today #tdPinnedHint{margin-top:8px;color:#475569}
     background-image:linear-gradient(90deg,var(--desk-tint) 1px,transparent 1px),linear-gradient(var(--desk-tint) 1px,transparent 1px);
     background-size:17px 17px;mask-image:linear-gradient(230deg,#000,transparent 57%);
   }
-  html body.ul-today .td-actions .td-run[data-an-glowing-card]::before {
-    background:repeating-radial-gradient(ellipse at 102% 4%,transparent 0 27px,var(--desk-tint) 28px 30px,transparent 31px 48px);
-    mask-image:linear-gradient(230deg,#000,transparent 60%);
-  }
   html body.ul-today .td-actions .td-check[data-an-glowing-card]::before {
     background:repeating-linear-gradient(-47deg,transparent 0 10px,var(--desk-tint) 11px 12px,transparent 13px 20px);
     mask-image:linear-gradient(230deg,#000,transparent 52%);
