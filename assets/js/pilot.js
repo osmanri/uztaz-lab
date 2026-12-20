@@ -65,9 +65,9 @@
       })
     };
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(collect())); } catch (e) {} }
+  function save() { try { window.ULPrivate.local.setItem(KEY, JSON.stringify(collect())); } catch (e) {} }
   function restore() {
-    var d; try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    var d; try { d = JSON.parse(window.ULPrivate.local.getItem(KEY)); } catch (e) {}
     if (!d) return;
     var check = function (name, v) { if (!v) return; var el = main.querySelector('input[name="' + name + '"][value="' + v.replace(/"/g, '\\"') + '"]'); if (el) el.checked = true; };
     var a = d.about || {};
@@ -86,35 +86,41 @@
     });
   }
   restore();
-  main.addEventListener('change', save);
-  main.addEventListener('input', save);
+  function draftChanged() {
+    save();
+    if ($('pWa')) { $('pWa').remove(); msg('', ''); }
+  }
+  main.addEventListener('change', draftChanged);
+  main.addEventListener('input', draftChanged);
 
   function msg(cls, text) { $('pMsg').className = 'msg ' + cls; $('pMsg').textContent = text; }
+  let acceptedDraft = null;
   $('pSend').addEventListener('click', function () {
-    var data = collect(), b = this;
-    var any = data.tasks.some(function (t) { return t.result || t.note; }) || Object.keys(data.about).some(function (k) { return k !== 'version' && data.about[k]; });
+    const all=collect(), b=this;
+    const compact = row=>Object.fromEntries(Object.entries(row).filter(([,v])=>v!=='' && v!=null));
+    const data={about:compact(all.about),first:all.first.filter(f=>f.click||f.ok||f.sec||f.back||f.hint).map(compact),
+      tasks:all.tasks.filter(t=>t.result||t.time||t.note).map(compact)};
+    const any=data.first.length||data.tasks.length||Object.keys(data.about).some(k=>k!=='version');
     if (!any) { msg('err', 'Ответьте хотя бы на один вопрос.'); return; }
+    const signature = JSON.stringify(data);
+    if (signature === acceptedDraft) return;
     msg('', '');
     // Status Button: success only after the server accepted the answers
     ULStatus(b, { busy: 'Отправляем…', done: 'Отправлено', fail: 'Не отправлено. Повторить' }, function () {
       return fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (j.status === 'success') { msg('ok', 'Спасибо! Ответы отправлены.'); try { localStorage.removeItem(KEY); } catch (e) {} return true; }
-          throw new Error(j.message || '');
+        .then(async function (r) {
+          const j = await r.json();
+          if (!r.ok || j?.status !== 'success') throw new Error('Feedback was not accepted');
+          acceptedDraft = signature;
+          msg('ok', 'Спасибо! Ответы отправлены.');
+          if (JSON.stringify(collect()) === JSON.stringify(all)) {
+            try { window.ULPrivate.local.removeItem(KEY); } catch {}
+          } else save();
+          return true;
         });
     }).then(null, function () {}).then(function () { if ($('pSend').getAttribute('data-state') === 'fail') fail(); });
     function fail() {
-        msg('err', 'Не получилось отправить. Ответы сохранены в этом браузере. Можно отправить их в WhatsApp кнопкой ниже.');
-        if (!$('pWa')) {
-          var text = 'Отзыв о сайте Ұстаз Лаб\n' + data.tasks.filter(function (t) { return t.result || t.note; }).map(function (t) { return t.n + '. ' + t.title + ': ' + [t.result, t.time, t.note].filter(Boolean).join(' · '); }).join('\n') +
-            '\n' + ['hard', 'good', 'wish'].map(function (k) { return data.about[k]; }).filter(Boolean).join('\n');
-          var a = document.createElement('a');
-          a.id = 'pWa'; a.className = 'open'; a.style.marginTop = '10px'; a.target = '_blank'; a.rel = 'noopener';
-          a.href = 'https://wa.me/77783907486?text=' + encodeURIComponent(text.slice(0, 1800));
-          a.innerHTML = '<i class="fab fa-whatsapp" aria-hidden="true"></i> Отправить в WhatsApp';
-          $('pMsg').after(a);
-        }
+      msg('err', 'Не получилось отправить. Ответы остались в браузере. Скачайте CSV или повторите отправку.');
     }
   });
   $('pCsv').addEventListener('click', function () {

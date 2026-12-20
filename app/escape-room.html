@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Escape Room — Образовательная комната загадок | Ұстаз Лаб</title>
   <meta name="description" content="Интерактивная образовательная игра в формате квеста Escape Room от Ұстаз Лаб: 8 уникальных сценариев, комнатные головоломки, инвентарь, визуальный конструктор для учителя.">
   <link rel="canonical" href="https://uztaz-lab.vercel.app/app/escape-room.html">
@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Интерактивная образовательная игра в формате квеста Escape Room от Ұстаз Лаб: 8 уникальных сценариев, комнатные головоломки, инвентарь, визуальный конструктор для учителя.">
   <meta name="twitter:image" content="https://uztaz-lab.vercel.app/images/screenshot_escape-room.jpg">
     <link rel="icon" type="image/svg+xml" href="images/fav-escape-room.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
   <style>
     /* ==========================================================================
        ҰСТАЗ ЛАБ DESIGN SYSTEM & ESCAPE ROOM ATMOSPHERE
@@ -1083,10 +1083,11 @@
     .toast-box.show {
       opacity: 1;
       transform: translateY(0);
-      pointer-events: auto;
+      pointer-events: none;
     }
     .toast-success { border-color: #10B981; color: #6EE7B7; }
     .toast-error { border-color: #EF4444; color: #FCA5A5; }
+    .toast-info { border-color: #92a6c6; color: #f6f9ff; }
 
     /* ==========================================================================
        RESPONSIVE ADAPTATIONS
@@ -1125,6 +1126,66 @@
       }
     }
 
+    /* Accessible game controls and a dialog that stays within short projection and phone viewports. */
+    #puzzleModalOverlay .puzzle-modal-card {
+      max-height: calc(100dvh - 24px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    #modalInteractiveArea .keypad-screen {
+      max-width: 100%;
+      text-align: center;
+      color: #fff;
+    }
+    .room-item-prop:focus-visible, .room-exit-door:focus-visible,
+    .inventory-slot:focus-visible, #puzzleModalOverlay :focus-visible {
+      outline: 3px solid #7dd3fc;
+      outline-offset: 2px;
+    }
+    #puzzleModalOverlay .keypad-btn, #puzzleModalOverlay .btn, .game-actions-group .btn {
+      min-height: 44px;
+    }
+    #puzzleModalOverlay .escape-answer-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    #puzzleModalOverlay .escape-answer-row input { flex: 1 1 180px; min-width: 0; max-width: 100%; }
+    #view-game [data-escape-affordance] { touch-action: manipulation; }
+    /* A large sticky HUD must not sit over keyboard-focused scene objects. */
+    body:has(#view-game.active) > .app-header { position: static; }
+    .escape-projector #view-builder, .escape-projector #mainNav [data-view="builder"] { display: none !important; }
+    /* Props use left-edge percentages. Reserve the full door lane plus the widest prop
+       on intermediate screens; changing their z-index would just block the other target. */
+    @media screen and (min-width: 601px) and (max-width: 1199px) {
+      #roomItemsContainer { position: absolute; inset: 0 calc(40px + 90px + 76px + 8px) 0 0; }
+    }
+    @media screen and (min-width: 601px) and (max-width: 900px) {
+      .app-header .header-inner { height: auto; min-height: 68px; padding-block: 10px; flex-wrap: wrap; }
+      .app-header .header-controls { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+    }
+    @media screen and (max-width: 600px) {
+      body > .app-header { position: static; }
+      #view-game .room-item-prop, #view-game .room-item-prop:hover { width: 64px; height: 64px; transform: translate(-50%, -50%); }
+      #view-game .room-exit-door { right: 12px; width: 65px; height: 125px; }
+      #puzzleModalOverlay .puzzle-modal-card { padding: 16px; gap: 12px; }
+      #puzzleModalOverlay { padding: 12px; }
+      #puzzleModalOverlay .p-prompt-box { padding: 10px; }
+      #puzzleModalOverlay .keypad-grid { grid-template-columns: repeat(3, minmax(44px, 58px)); }
+      #puzzleModalOverlay .keypad-btn { width: 100%; height: 44px; }
+    }
+    @media screen and (max-width: 500px) {
+      .header-inner, .header-controls { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+      #view-game .game-bottom-bar { grid-template-columns: minmax(0,1fr); padding: 12px; gap: 10px; }
+      #view-game .inventory-section { display: grid; min-width: 0; overflow: visible; gap: 6px; }
+      #view-game .inventory-slots-row { display: grid; grid-template-columns: repeat(3,minmax(44px,1fr)); min-width: 0; gap: 6px; }
+      #view-game .inventory-slot { width: 100%; min-width: 44px; height: 44px; }
+      #view-game .game-actions-group { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); min-width: 0; gap: 6px; align-items: stretch; }
+      #view-game .game-actions-group .btn { min-width: 0; padding: 6px 8px; white-space: normal; line-height: 1.2; }
+      #view-game .game-stats-row { min-width: 0; flex-wrap: wrap; }
+      #toastBox { left: 12px; right: 12px; bottom: 12px; overflow-wrap: anywhere; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #puzzleModalOverlay .puzzle-modal-card, #view-game .inspect-pulse { animation: none; }
+      #view-game .room-item-prop, #view-game .room-exit-door { transition: none; }
+    }
+
     /* Print Styles */
     @media print {
       body {
@@ -1161,6 +1222,7 @@
   </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<script src="/assets/js/tool-tab-title.js?v=1" defer data-ru="Escape Room — Образовательная комната загадок | Ұстаз Лаб" data-kk="Оқу квесті: бөлмеден шығу"></script>
 </head>
 <body>
 
@@ -1194,7 +1256,7 @@
         <div class="hud-stat-badge" id="hudScoreBadge" style="display:none; color:var(--text-gold);">
           <span>🏆</span> <span id="hudScoreVal">0</span>
         </div>
-        <div class="lang-switcher">
+        <div class="lang-switcher" data-site-languages>
           <button class="lang-btn active" data-lang="ru" onclick="App.setLanguage('ru')">RU</button>
           <button class="lang-btn" data-lang="kz" onclick="App.setLanguage('kz')">KZ</button>
           <button class="lang-btn" data-lang="en" onclick="App.setLanguage('en')">EN</button>
@@ -1228,7 +1290,7 @@
             <button class="btn btn-primary" onclick="App.startDefaultScenario()">
               🚀 <span id="btnStartAdventure">Начать приключение</span>
             </button>
-            <button class="btn btn-secondary" id="btnResumeAdventure" style="display:none;" onclick="App.resumeAdventure()">
+            <button type="button" class="btn btn-secondary" id="btnResumeAdventure" style="display:none;" onclick="App.resumeAdventure()">
               ▶️ <span id="btnResumeText">Продолжить игру</span>
             </button>
             <button class="btn btn-outline" onclick="App.showRulesModal()">
@@ -1268,7 +1330,7 @@
     </section>
 
     <!-- VIEW 2: GAMEPLAY ROOM STAGE -->
-    <section class="view-section" id="view-game">
+    <section class="view-section" id="view-game" data-noi18n>
       <div class="game-stage-container">
         
         <!-- Game Top HUD -->
@@ -1302,10 +1364,10 @@
           <div id="roomItemsContainer"></div>
 
           <!-- Room Exit Door -->
-          <div class="room-exit-door" id="roomExitDoor" onclick="App.attemptExitDoor()">
-            <div class="door-lock-icon" id="doorLockIcon">🔒</div>
-            <div class="door-label" id="doorStatusLabel">ВЫХОД</div>
-          </div>
+          <button type="button" class="room-exit-door an-skip" id="roomExitDoor" data-escape-affordance onclick="App.attemptExitDoor()">
+            <span class="door-lock-icon" id="doorLockIcon" aria-hidden="true">🔒</span>
+            <span class="door-label" id="doorStatusLabel">ВЫХОД</span>
+          </button>
         </div>
 
         <!-- Bottom Inventory & Action Bar -->
@@ -1324,7 +1386,10 @@
             <button class="btn btn-outline btn-sm" onclick="App.togglePause()">
               ⏸️ <span id="btnPauseText">Пауза</span>
             </button>
-            <button class="btn btn-outline btn-sm" onclick="App.exitToLobby()">
+            <button type="button" class="btn btn-outline btn-sm" id="btnRestartRound" onclick="App.requestRoundRestart()">
+              🔄 <span id="btnRestartText">Начать заново</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnGameExit" onclick="App.exitToLobby()">
               🚪 <span id="btnExitText">В меню</span>
             </button>
           </div>
@@ -1483,7 +1548,7 @@
   <!-- ==========================================================================
        INTERACTIVE PUZZLE MODAL
        ========================================================================== -->
-  <div class="puzzle-modal-overlay" id="puzzleModalOverlay">
+  <div class="puzzle-modal-overlay" id="puzzleModalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalItemTitle" aria-describedby="modalPromptText" data-noi18n>
     <div class="puzzle-modal-card">
       <div class="p-modal-header">
         <div class="p-title-group">
@@ -1493,7 +1558,7 @@
             <div style="font-size:11.5px; color:var(--text-muted);" id="modalItemSubtitle">Интерактивная загадка</div>
           </div>
         </div>
-        <button class="btn btn-outline btn-sm" onclick="App.closePuzzleModal()">✕</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnModalX" aria-label="Закрыть загадку" onclick="App.closePuzzleModal()">✕</button>
       </div>
 
       <!-- Puzzle prompt -->
@@ -1505,11 +1570,11 @@
       </div>
 
       <!-- Feedback Banner -->
-      <div class="puzzle-feedback-card" id="modalFeedbackBanner"></div>
+      <div class="puzzle-feedback-card" id="modalFeedbackBanner" role="status" aria-live="polite"></div>
 
       <!-- Modal Footer -->
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <button class="btn btn-outline btn-sm" onclick="App.requestModalHint()">
+        <button type="button" id="btnModalHint" class="btn btn-outline btn-sm" onclick="App.requestModalHint()">
           💡 <span id="lblModalHintBtn">Подсказка</span>
         </button>
         <button class="btn btn-secondary btn-sm" onclick="App.closePuzzleModal()">
@@ -1539,7 +1604,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div class="toast-box" id="toastBox">
+  <div class="toast-box" id="toastBox" role="status" aria-live="polite" data-noi18n>
     <span id="toastIcon">✅</span>
     <span id="toastMsg">Успешно!</span>
   </div>
@@ -1646,10 +1711,10 @@
                 solved: false,
                 puzzle: {
                   type: 'caesar_cipher',
-                  promptRu: 'Запись профессора зашифрована кодом Цезаря (сдвиг +1). Расшифруйте древнегреческое слово ВРЕМЕНИ: «Х Р П О П Т»:',
+                  promptRu: 'Расшифруйте запись по русскому алфавиту. При шифровании каждую букву заменили следующей (+1). Введите получившееся слово.',
                   correct: 'ХРОНОС',
                   shift: 1,
-                  cipherText: 'Ц С П П Р У',
+                  cipherText: 'Ц С П О П Т',
                   hintRu: 'Сдвиньте каждую букву назад на 1 позицию по алфавиту. Кодовое слово — ХРОНОС.',
                   reward: { id: 'bronze_key', nameRu: 'Бронзовый ключ', icon: '🗝️', descRu: 'Ключ от сейфа с образцами' }
                 }
@@ -1664,7 +1729,7 @@
                 solved: false,
                 puzzle: {
                   type: 'keypad_code',
-                  promptRu: 'На дисплее сейфа вопрос: «В каком году была принята Декларация о государственном суверенитете Казахстана (1990) или Закон о независимости (1991)? Введите 4 цифры года независимости РК:»',
+                  promptRu: 'В каком году приняли Конституционный закон «О государственной независимости Республики Казахстан»? Введите четыре цифры года.',
                   correct: '1991',
                   hintRu: 'Год провозглашения государственной независимости Республики Казахстан — 1991.',
                   reward: { id: 'quartz_resonator', nameRu: 'Кварцевый резонатор', icon: '💎', descRu: 'Энергетический чип для открытия портала' }
@@ -2116,7 +2181,9 @@
                 solved: false,
                 puzzle: {
                   type: 'text_input',
-                  promptRu: 'Какой газ поглощают микроводоросли при фотосинтезе для выработки кислорода (введите: углекислый газ):',
+                  promptRu: "Какой газ поглощают микроводоросли при фотосинтезе? Введите название газа.",
+                  promptKz: "Микробалдырлар фотосинтез кезінде қай газды сіңіреді? Газдың атауын жазыңыз.",
+                  promptEn: "Which gas do microalgae take in for photosynthesis? Enter its name.",
                   correct: 'Углекислый газ',
                   hintRu: 'Углекислый газ (CO2).',
                   reward: { id: 'cockpit_card', nameRu: 'Карта мостика', icon: '🎫', descRu: 'Пропуск в командный отсек' }
@@ -2180,7 +2247,9 @@
                 solved: false,
                 puzzle: {
                   type: 'keypad_code',
-                  promptRu: 'Скорость света в вакууме округленно равна 300 000 км/с. Введите первые три цифры (300):',
+                  promptRu: "Округлите скорость света в вакууме в километрах в секунду до сотен тысяч. Код — первые три цифры результата.",
+                  promptKz: "Вакуумдегі жарық жылдамдығын км/с бірлігімен жүз мыңдыққа дейін дөңгелектеңіз. Код — нәтиженің алғашқы үш цифры.",
+                  promptEn: "Round the speed of light in vacuum in km/s to the nearest hundred thousand. The code is its first three digits.",
                   correct: '300',
                   hintRu: 'Введите: 300.',
                   reward: { id: 'shuttle_launch_key', nameRu: 'Ключ зажигания шаттла', icon: '🚀', descRu: 'Активатор взлетных маршевых двигателей' }
@@ -2338,7 +2407,9 @@
                 solved: false,
                 puzzle: {
                   type: 'keypad_code',
-                  promptRu: 'Сколько пар хромосом находится в соматической клетке здорового человека (23 пары)? Введите число 23:',
+                  promptRu: "Сколько пар хромосом обычно в соматической клетке человека? Введите число пар.",
+                  promptKz: "Адамның сомалық жасушасында әдетте неше жұп хромосома болады? Жұп санын жазыңыз.",
+                  promptEn: "How many pairs of chromosomes are normally in a human somatic cell? Enter the number of pairs.",
                   correct: '23',
                   hintRu: 'В ядре клетки человека 46 хромосом, то есть 23 пары.',
                   reward: { id: 'polymerase_vial', nameRu: 'Фермент полимераза', icon: '🧪', descRu: 'Фермент синтеза цепочек' }
@@ -2440,7 +2511,9 @@
                 solved: false,
                 puzzle: {
                   type: 'keypad_code',
-                  promptRu: 'Введите порядковый номер Углерода (C = 6) и Кислорода (O = 8) слитно (4 цифры: 0608):',
+                  promptRu: "Найдите номера углерода (C) и кислорода (O) в периодической таблице. Запишите каждый двумя цифрами, начиная с углерода. Пробел не нужен.",
+                  promptKz: "Периодтық кестеден көміртек (C) пен оттектің (O) реттік нөмірлерін табыңыз. Көміртектен бастап, әр нөмірді екі цифрмен, бос орынсыз жазыңыз.",
+                  promptEn: "Look up the atomic numbers of carbon and oxygen. Write each as two digits, starting with carbon, without a space.",
                   correct: '0608',
                   hintRu: 'Углерод под номером 6, кислород под номером 8 ➔ код 0608.',
                   reward: { id: 'titration_key', nameRu: 'Ключ от титрования', icon: '🔑', descRu: 'Ключ от лаборатории растворов' }
@@ -2472,7 +2545,9 @@
                 solved: false,
                 puzzle: {
                   type: 'text_input',
-                  promptRu: 'Какая формула у обычной поваренной соли? (введите: NaCl):',
+                  promptRu: "Какова химическая формула поваренной соли? Используйте символы элементов.",
+                  promptKz: "Ас тұзының химиялық формуласы қандай? Элемент таңбаларын пайдаланыңыз.",
+                  promptEn: "What is the chemical formula for table salt? Use element symbols.",
                   correct: 'NaCl',
                   hintRu: 'Хлорид натрия — NaCl.',
                   reward: { id: 'spatula_tool', nameRu: 'Фарфоровый шпатель', icon: '🥄', descRu: 'Шпатель для забора сухого вещества' }
@@ -2519,7 +2594,9 @@
                 solved: false,
                 puzzle: {
                   type: 'text_input',
-                  promptRu: 'Какой газ выделяется при взаимодействии цинка Zn с соляной кислотой HCl? (введите: Водород):',
+                  promptRu: "Какой газ выделяется в приведённой реакции цинка с соляной кислотой? Назовите газ.",
+                  promptKz: "Мырыш пен тұз қышқылы арасындағы берілген реакцияда қандай газ бөлінеді? Атауын жазыңыз.",
+                  promptEn: "What gas is released in the given reaction of zinc with hydrochloric acid? Name the gas.",
                   correct: 'Водород',
                   hintRu: 'Zn + 2HCl ➔ ZnCl2 + H2↑ (газ водород).',
                   reward: { id: 'gas_burner', nameRu: 'Газовая горелка', icon: '🔥', descRu: 'Горелка Бунзена для нагрева' }
@@ -2678,7 +2755,9 @@
                 solved: false,
                 puzzle: {
                   type: 'keypad_code',
-                  promptRu: 'Сколько букв в современном русском алфавите (33)? Введите число 33:',
+                  promptRu: "Сколько букв в русском алфавите? Введите их общее число.",
+                  promptKz: "Орыс әліпбиінде неше әріп бар? Жалпы санын жазыңыз.",
+                  promptEn: "How many letters are in the Russian alphabet? Enter the total.",
                   correct: '33',
                   hintRu: 'В русском алфавите 33 буквы.',
                   reward: { id: 'wax_seal', nameRu: 'Сургучная печать', icon: '🏮', descRu: 'Знак хранителя библиотеки' }
@@ -2737,7 +2816,9 @@
                 solved: false,
                 puzzle: {
                   type: 'keypad_code',
-                  promptRu: 'Сколько строк в классическом сонете Петрарки или Шекспира? Введите число 14:',
+                  promptRu: "Сколько строк в классическом сонете? Введите число строк.",
+                  promptKz: "Дәстүрлі сонетте неше жол бар? Жол санын жазыңыз.",
+                  promptEn: "How many lines are in a classical sonnet? Enter the number of lines.",
                   correct: '14',
                   hintRu: 'Сонет состоит ровно из 14 строк (два катрена и два терцета).',
                   reward: { id: 'sonnet_key', nameRu: 'Ключик сонета', icon: '🔑', descRu: 'Ключ от скрытой полки' }
@@ -2921,7 +3002,9 @@
                 solved: false,
                 puzzle: {
                   type: 'caesar_cipher',
-                  promptRu: 'Пароль зашифрован сдвигом Цезаря (+1). Слово: Б М Д П С Й У Н ➔ АЛГОРИТМ:',
+                  promptRu: "Расшифруйте слово, записанное с помощью шифра Цезаря. При шифровании применили сдвиг +1 по русскому алфавиту.",
+                  promptKz: "Цезарь шифрымен жазылған сөзді шешіңіз. Шифрлеуде орыс әліпбиі бойынша +1 ығысу қолданылды.",
+                  promptEn: "Decode the word. It was encrypted using a Caesar shift of +1 in the Russian alphabet.",
                   correct: 'АЛГОРИТМ',
                   shift: 1,
                   cipherText: 'Б М Д П С Й У Н',
@@ -3062,7 +3145,9 @@
                 solved: false,
                 puzzle: {
                   type: 'keypad_code',
-                  promptRu: 'Сколько всего областей насчитывается в современном административном делении Казахстана? Введите число 17:',
+                  promptRu: "Сколько областей в административном делении Казахстана? Города республиканского значения не считайте.",
+                  promptKz: "Қазақстанда неше облыс бар? Республикалық маңызы бар қалаларды санамаңыз.",
+                  promptEn: "How many regions does Kazakhstan have? Do not count cities of republican significance.",
                   correct: '17',
                   hintRu: 'В Казахстане 17 областей и 3 города республиканского значения.',
                   reward: { id: 'satellite_phone', nameRu: 'Спутниковый телефон', icon: '📞', descRu: 'Радиостанция дальней связи' }
@@ -3120,7 +3205,9 @@
                 solved: false,
                 puzzle: {
                   type: 'keypad_code',
-                  promptRu: 'Какова глубина впадины Карагие в Мангистауской области ниже уровня мирового океана в метрах? Введите число 132:',
+                  promptRu: "На сколько метров впадина Карагие ниже уровня Мирового океана? Запишите положительное число.",
+                  promptKz: "Қарақия ойпаты дүниежүзілік мұхит деңгейінен неше метр төмен? Оң сан жазыңыз.",
+                  promptEn: "How many metres below sea level is the Karagiye Depression? Enter a positive number.",
                   correct: '132',
                   hintRu: 'Впадина Карагие имеет глубину -132 метра.',
                   reward: { id: 'beacon_key', nameRu: 'Ключ от радиомаяка', icon: '🔑', descRu: 'Ключ от антенны передатчика' }
@@ -3195,7 +3282,9 @@
                 solved: false,
                 puzzle: {
                   type: 'keypad_code',
-                  promptRu: 'Международный номер экстренной службы спасения в Казахстане — 112. Введите 112:',
+                  promptRu: "Введите единый номер экстренной службы спасения в Казахстане.",
+                  promptKz: "Қазақстандағы жедел құтқару қызметінің бірыңғай нөмірін енгізіңіз.",
+                  promptEn: "Enter Kazakhstan’s unified emergency rescue number.",
                   correct: '112',
                   hintRu: 'Служба спасения: 112.',
                   reward: { id: 'chopper_call', nameRu: 'Зеленый сигнальный огонь', icon: '🟢', descRu: 'Посадочный маркер вертолета' }
@@ -3211,6 +3300,254 @@
     // ==========================================================================
     // GAME APPLICATION ENGINE CORE
     // ==========================================================================
+    const ESCAPE_UI = {
+  "ru": {
+    "neutral": "Раунд приостановлен. Его можно продолжить из меню.",
+    "locked": "Выход пока закрыт. Исследуйте предметы этой комнаты.",
+    "next": "Открыта следующая комната.",
+    "wrong": "Неверный ответ. Попробуйте ещё раз.",
+    "correct": "Загадка решена.",
+    "hint": "Подсказка",
+    "close": "Закрыть загадку",
+    "puzzle": "Интерактивная загадка",
+    "inspect": "Осмотр предмета",
+    "code": "Код загадки",
+    "answer": "Ваш ответ",
+    "clear": "Очистить код",
+    "submit": "Проверить",
+    "done": "Эта загадка уже решена.",
+    "showHint": "Откройте загадку и нажмите «Подсказка».",
+    "generic": "Перечитайте условие и проверьте, в каком формате нужен ответ.",
+    "move": "Начните с самого раннего события, затем двигайтесь вперёд по времени.",
+    "digits": "Проверьте, о каком событии и каком формате ответа спрашивают.",
+    "math": "Запишите известные величины и нужное действие отдельно.",
+    "restart": "Начать заново",
+    "restartQuestion": "Начать этот квест заново? Ключи и прогресс текущего раунда сбросятся.",
+    "pause": "Пауза",
+    "resume": "Продолжить",
+    "paused": "Раунд на паузе.",
+    "resumed": "Раунд продолжается.",
+    "attach": "Получен предмет: ",
+    "equipped": "Выбран предмет: ",
+    "bag": "Предмет убран в сумку.",
+    "needKey": "Сначала найдите нужный предмет.",
+    "needEquip": "Выберите нужный предмет в инвентаре.",
+    "useItem": "Применить предмет",
+    "using": "Выбрано: ",
+    "none": "Ничего не выбрано",
+    "badItem": "Этот предмет не подходит.",
+    "doorOpen": "ОТКРЫТО",
+    "doorClosed": "ВЫХОД",
+    "doorOpenName": "Открытый выход: перейти дальше",
+    "doorClosedName": "Закрытый выход: проверить",
+    "replay": "Пройти снова",
+    "lobby": "К списку квестов",
+    "exit": "В меню",
+    "finished": "Раунд завершён.",
+    "timeExpired": "Время раунда истекло. Можно начать новый раунд.",
+    "encoded": "Зашифрованное сообщение:",
+    "shift": "Сдвиг шифра: +",
+    "encodedAbsent": "Зашифрованное сообщение приведено в условии.",
+    "order": "Проверить порядок",
+    "matchLeft": "Сначала выберите карточку слева.",
+    "moveUp": "Переместить выше",
+    "moveDown": "Переместить ниже",
+    "fullscreen": "Проектор: на весь экран"
+  },
+  "kz": {
+    "neutral": "Раунд уақытша тоқтатылды. Оны мәзірден жалғастыруға болады.",
+    "locked": "Шығатын есік әзірге жабық. Бөлмедегі заттарды зерттеңіз.",
+    "next": "Келесі бөлме ашылды.",
+    "wrong": "Жауап қате. Қайта байқап көріңіз.",
+    "correct": "Жұмбақ шешілді.",
+    "hint": "Көмек",
+    "close": "Жұмбақты жабу",
+    "puzzle": "Интерактивті жұмбақ",
+    "inspect": "Затты зерттеу",
+    "code": "Жұмбақ коды",
+    "answer": "Жауабыңыз",
+    "clear": "Кодты тазарту",
+    "submit": "Тексеру",
+    "done": "Бұл жұмбақ шешіліп қойған.",
+    "showHint": "Жұмбақты ашып, «Көмек» батырмасын басыңыз.",
+    "generic": "Шартты қайта оқып, жауаптың пішімін тексеріңіз.",
+    "move": "Ең ерте кезеңнен бастап, кейінгі кезеңдерге өтіңіз.",
+    "digits": "Сұрақ қай оқиға туралы және жауап қандай пішімде екенін тексеріңіз.",
+    "math": "Берілген шамалар мен керекті амалды бөлек жазыңыз.",
+    "restart": "Қайта бастау",
+    "restartQuestion": "Квесті қайта бастайсыз ба? Осы раундтың кілттері мен нәтижесі өшеді.",
+    "pause": "Үзіліс",
+    "resume": "Жалғастыру",
+    "paused": "Раунд үзілісте.",
+    "resumed": "Раунд жалғасты.",
+    "attach": "Алынған зат: ",
+    "equipped": "Таңдалған зат: ",
+    "bag": "Зат сөмкеге салынды.",
+    "needKey": "Алдымен керекті затты табыңыз.",
+    "needEquip": "Тізімнен керекті затты таңдаңыз.",
+    "useItem": "Затты қолдану",
+    "using": "Таңдалған: ",
+    "none": "Ешбір зат таңдалмады",
+    "badItem": "Бұл зат жарамайды.",
+    "doorOpen": "АШЫҚ",
+    "doorClosed": "ШЫҒУ",
+    "doorOpenName": "Ашық есік: келесі бөлмеге өту",
+    "doorClosedName": "Жабық есік: тексеру",
+    "replay": "Қайта өту",
+    "lobby": "Квесттер тізімі",
+    "exit": "Мәзірге",
+    "finished": "Раунд аяқталды.",
+    "timeExpired": "Раунд уақыты аяқталды. Жаңа раунд бастауға болады.",
+    "encoded": "Шифрланған хабар:",
+    "shift": "Шифр ығысуы: +",
+    "encodedAbsent": "Шифрланған хабар тапсырма шартында берілген.",
+    "order": "Ретін тексеру",
+    "matchLeft": "Алдымен сол жақтағы карточканы таңдаңыз.",
+    "moveUp": "Жоғары жылжыту",
+    "moveDown": "Төмен жылжыту",
+    "fullscreen": "Проектор: толық экран"
+  },
+  "en": {
+    "neutral": "Round suspended. Resume it from the menu.",
+    "locked": "The exit is still closed. Inspect the room items.",
+    "next": "The next room is open.",
+    "wrong": "Not quite. Try again.",
+    "correct": "Puzzle solved.",
+    "hint": "Hint",
+    "close": "Close puzzle",
+    "puzzle": "Interactive puzzle",
+    "inspect": "Inspect item",
+    "code": "Puzzle code",
+    "answer": "Your answer",
+    "clear": "Clear code",
+    "submit": "Check",
+    "done": "This puzzle is already solved.",
+    "showHint": "Open a puzzle and select Hint.",
+    "generic": "Read the prompt again and check the required answer format.",
+    "move": "Start with the earliest stage and work forward.",
+    "digits": "Check which event is being asked about and the required format.",
+    "math": "Write down the quantities and the required operation.",
+    "restart": "Restart round",
+    "restartQuestion": "Restart this quest? Keys and progress from the current round will reset.",
+    "pause": "Pause",
+    "resume": "Continue",
+    "paused": "Round paused.",
+    "resumed": "Round resumed.",
+    "attach": "Item collected: ",
+    "equipped": "Selected: ",
+    "bag": "Item returned to the bag.",
+    "needKey": "Find the required item first.",
+    "needEquip": "Select the required item in the inventory.",
+    "useItem": "Use item",
+    "using": "Selected: ",
+    "none": "Nothing selected",
+    "badItem": "This item does not fit.",
+    "doorOpen": "OPEN",
+    "doorClosed": "EXIT",
+    "doorOpenName": "Open exit: continue",
+    "doorClosedName": "Closed exit: check",
+    "replay": "Play again",
+    "lobby": "Quest list",
+    "exit": "To menu",
+    "finished": "Round finished.",
+    "timeExpired": "Time expired. You can start a new round.",
+    "encoded": "Encrypted message:",
+    "shift": "Cipher shift: +",
+    "encodedAbsent": "The encrypted message is in the prompt.",
+    "order": "Check order",
+    "matchLeft": "Choose a card on the left first.",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "fullscreen": "Projector: fullscreen"
+  }
+};
+    const TIME_PUZZLE_COPY = {
+  "chrono_diary": [
+    [
+      "Расшифруйте запись по русскому алфавиту. При шифровании каждую букву заменили следующей (+1). Введите получившееся слово.",
+      "Сделайте обратный сдвиг: найдите предыдущую букву, начиная с первой."
+    ],
+    [
+      "Орыс әліпбиін қолданып, жазбаны шешіңіз. Шифрлеуде әр әріпті келесі әріпке ауыстырған (+1). Шыққан сөзді жазыңыз.",
+      "Кері бағытта жылжыңыз: бірінші әріптен бастап, алдындағы әріпті табыңыз."
+    ],
+    [
+      "Use the Russian alphabet. Each letter was replaced by the next one (+1). Enter the decoded word.",
+      "Reverse the shift by finding the previous letter each time."
+    ]
+  ],
+  "quantum_safe": [
+    [
+      "В каком году приняли Конституционный закон «О государственной независимости Республики Казахстан»? Введите четыре цифры года.",
+      "Смотрите на событие: нужен год принятия закона о независимости, а не год декларации о суверенитете."
+    ],
+    [
+      "«Қазақстан Республикасының мемлекеттік тәуелсіздігі туралы» Конституциялық заң қай жылы қабылданды? Жылдың төрт цифрын енгізіңіз.",
+      "Оқиғаны ажыратыңыз: егемендік туралы декларацияның емес, тәуелсіздік туралы заңның жылы қажет."
+    ],
+    [
+      "In what year was the Constitutional Law on the State Independence of the Republic of Kazakhstan adopted? Enter the four-digit year.",
+      "Look for the year of the independence law, not the declaration of sovereignty."
+    ]
+  ],
+  "specimen_locker": [
+    [
+      "Для шкафа нужен предмет из инвентаря. Выберите и примените подходящий предмет.",
+      "Осмотрите найденные предметы: среди них есть ключ для шкафа."
+    ],
+    [
+      "Шкафты ашу үшін тізімнен жарайтын затты таңдап, қолданыңыз.",
+      "Табылған заттарды қараңыз: олардың арасында шкафтың кілті бар."
+    ],
+    [
+      "Select a matching item from the inventory and apply it to the locker.",
+      "Check collected items for a locker key."
+    ]
+  ],
+  "papyrus_scroll": [
+    [
+      "Расположите эпохи в хронологическом порядке: от древнейшей к самой поздней.",
+      "Начните с каменного века."
+    ],
+    [
+      "Дәуірлерді ең ертесінен ең кейінгісіне қарай реттеңіз.",
+      "Тас дәуірінен бастаңыз."
+    ],
+    [
+      "Order the eras from earliest to latest.",
+      "Start with the Stone Age."
+    ]
+  ],
+  "archimedes_lever": [
+    [
+      "В модели рычага груз 120 находится на плече 2. Найдите число для плеча 8, чтобы произведения на обеих сторонах были равны.",
+      "Сначала найдите произведение для известной стороны, затем разделите его на длину другого плеча."
+    ],
+    [
+      "Иінтірек үлгісінде 120 жүк саны 2 иінге сәйкес келеді. Екі жақтағы көбейтінділер тең болу үшін 8 иініне сәйкес келетін санды табыңыз.",
+      "Алдымен белгілі жақтағы көбейтіндіні табыңыз, содан кейін оны екінші иіннің ұзындығына бөліңіз."
+    ],
+    [
+      "A model lever has a load number of 120 at arm 2. Find the load number at arm 8 that gives equal products.",
+      "Find the known product and divide it by the other arm length."
+    ]
+  ],
+  "golden_warrior_relief": [
+    [
+      "Назовите курган близ Алматы, где нашли сакского Золотого человека.",
+      "Вспомните находку к востоку от Алматы."
+    ],
+    [
+      "Алматы маңында сақтың Алтын адамы табылған қорғанды атаңыз.",
+      "Алматының шығыс жағындағы археологиялық олжаны еске түсіріңіз."
+    ],
+    [
+      "Name the burial mound near Almaty where the Saka Golden Man was found.",
+      "Think of the archaeological find east of Almaty."
+    ]
+  ]
+};
+
     const App = {
       currentLang: 'ru',
       currentView: 'lobby',
@@ -3232,6 +3569,12 @@
       timerInterval: null,
       isPaused: false,
       activePuzzleItem: null,
+      toastTimer: null,
+      puzzleTrigger: null,
+      round: 0,
+      roundStatus: 'idle',
+      projectorQuery: new URLSearchParams(location.search).get('projector') === '1' ||
+        new URLSearchParams(location.search).get('embed') === '1',
 
       // Matching puzzle temporary selection
       selectedMatchLeft: null,
@@ -3243,7 +3586,14 @@
       init() {
         AudioEngine.init();
         this.scenarios = JSON.parse(JSON.stringify(DEFAULT_SCENARIOS));
+        try {
+          const siteLang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ul_lang');
+          if (siteLang === 'kk') this.currentLang = 'kz';
+        } catch (_) {}
         this.loadState();
+        this.syncProjector();
+        document.addEventListener('fullscreenchange', () => this.syncProjector());
+        document.getElementById('puzzleModalOverlay').addEventListener('keydown', event => this.onPuzzleKey(event));
         this.renderScenariosGrid();
         this.renderCustomScenariosList();
         this.applyLanguage();
@@ -3252,7 +3602,7 @@
 
       loadState() {
         try {
-          const raw = localStorage.getItem('ustazlab_escape_room_v1');
+          const raw = window.ULPrivate.local.getItem('ustazlab_escape_room_v1');
           if (raw) {
             const data = JSON.parse(raw);
             if (data.lang && ['ru', 'kz', 'en'].includes(data.lang)) this.currentLang = data.lang;
@@ -3265,35 +3615,73 @@
         } catch(e) {}
       },
 
+      ui(key) {
+        return (ESCAPE_UI[this.currentLang] || ESCAPE_UI.ru)[key] || ESCAPE_UI.ru[key];
+      },
+
+      puzzleCopy(item, index) {
+        const choices = this.currentScenario?.id === 'time_lab' && TIME_PUZZLE_COPY[item.id];
+        if (!choices) return null;
+        return choices[this.currentLang === 'kz' ? 1 : this.currentLang === 'en' ? 2 : 0][index];
+      },
+
+      localized(record, field = 'name') {
+        const suffix = this.currentLang === 'kz' ? 'Kz' : this.currentLang === 'en' ? 'En' : 'Ru';
+        return record?.[field + suffix] || record?.[field + 'Ru'] || '';
+      },
+
+      syncProjector() {
+        const active = this.projectorQuery || !!document.fullscreenElement;
+        document.body.classList.toggle('escape-projector', active);
+        if (active && this.currentView === 'builder') this.showView('lobby');
+      },
+
+      canResume() {
+        const saved = this.savedGame;
+        return !!(saved?.scenarioData && Array.isArray(saved.scenarioData.rooms) &&
+          Number.isInteger(saved.roomIndex) && saved.roomIndex >= 0 &&
+          saved.roomIndex < saved.scenarioData.rooms.length && saved.timerSeconds > 0);
+      },
+
       saveState() {
+        if (this.currentScenario && ['active','suspended'].includes(this.roundStatus) &&
+            this.currentRoomIndex < this.currentScenario.rooms.length && this.timerSeconds > 0) {
+          this.savedGame = JSON.parse(JSON.stringify({
+            scenarioId: this.currentScenario.id,
+            roomIndex: this.currentRoomIndex,
+            inventory: this.inventory,
+            equippedId: this.equippedItem?.id || null,
+            score: this.score,
+            hintsUsed: this.hintsUsed,
+            mistakes: this.mistakes,
+            timerSeconds: this.timerSeconds,
+            timerInitial: this.timerInitial,
+            scenarioData: this.currentScenario
+          }));
+        }
         try {
-          const payload = {
-            lang: this.currentLang,
-            difficulty: this.difficulty,
-            customScenarios: this.customScenarios,
-            savedGame: this.currentScenario ? {
-              scenarioId: this.currentScenario.id,
-              roomIndex: this.currentRoomIndex,
-              inventory: this.inventory,
-              score: this.score,
-              hintsUsed: this.hintsUsed,
-              mistakes: this.mistakes,
-              timerSeconds: this.timerSeconds,
-              scenarioData: this.currentScenario
-            } : null
-          };
-          localStorage.setItem('ustazlab_escape_room_v1', JSON.stringify(payload));
-        } catch(e) {}
+          window.ULPrivate.local.setItem('ustazlab_escape_room_v1', JSON.stringify({
+            lang: this.currentLang, difficulty: this.difficulty, customScenarios: this.customScenarios,
+            savedGame: this.savedGame
+          }));
+        } catch (_) {}
+        this.checkResumeAvailability();
       },
 
       checkResumeAvailability() {
-        const btn = document.getElementById('btnResumeAdventure');
-        if (btn && this.savedGame && this.savedGame.scenarioId) {
-          btn.style.display = 'inline-flex';
-        }
+        document.getElementById('btnResumeAdventure').style.display = this.canResume() ? 'inline-flex' : 'none';
       },
 
       showView(viewName) {
+        if (viewName === 'builder' && (this.projectorQuery || document.fullscreenElement)) viewName = 'lobby';
+        if (viewName !== 'game' && this.currentView === 'game') {
+          if (this.roundStatus === 'active') {
+            clearInterval(this.timerInterval);
+            this.roundStatus = 'suspended';
+            this.saveState();
+          }
+          this.closePuzzleModal(false);
+        }
         this.currentView = viewName;
         document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
         const target = document.getElementById('view-' + viewName);
@@ -3309,7 +3697,7 @@
         document.getElementById('hudScoreBadge').style.display = isGame ? 'flex' : 'none';
         document.getElementById('navGameBtn').style.display = (this.currentScenario && isGame) ? 'flex' : 'none';
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       },
 
       setLanguage(lang) {
@@ -3324,6 +3712,22 @@
 
       applyLanguage() {
         const lang = this.currentLang;
+        document.querySelectorAll('.lang-btn').forEach(button => {
+          const active = button.dataset.lang === lang;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+        document.getElementById('view-game').lang = lang === 'kz' ? 'kk' : lang;
+        document.getElementById('puzzleModalOverlay').lang = lang === 'kz' ? 'kk' : lang;
+        document.getElementById('btnRestartText').textContent = this.ui('restart');
+        document.getElementById('btnExitText').textContent = this.ui('exit');
+        document.getElementById('lblModalHintBtn').textContent = this.ui('hint');
+        document.getElementById('lblModalCloseBtn').textContent = this.ui('close');
+        document.getElementById('btnModalX').setAttribute('aria-label', this.ui('close'));
+        document.getElementById('modalItemSubtitle').textContent = this.ui('puzzle');
+        document.getElementById('btnVReplay').textContent = this.ui('replay');
+        document.getElementById('btnVToLobby').textContent = this.ui('lobby');
+        document.querySelector('[onclick="App.toggleFullscreen()"]').setAttribute('aria-label', this.ui('fullscreen'));
 
         // Nav
         document.getElementById('navLobbyText').textContent = lang === 'kz' ? 'Квесттер' : (lang === 'en' ? 'Quests' : 'Квесты');
@@ -3344,8 +3748,7 @@
         // Game HUD
         document.getElementById('lblInventoryTitle').textContent = lang === 'kz' ? '🎒 Инвентарь:' : (lang === 'en' ? '🎒 Inventory:' : '🎒 Инвентарь:');
         document.getElementById('btnHintText').textContent = lang === 'kz' ? 'Көмек' : (lang === 'en' ? 'Hint' : 'Подсказка');
-        document.getElementById('btnPauseText').textContent = lang === 'kz' ? 'Үзіліс' : (lang === 'en' ? 'Pause' : 'Пауза');
-        document.getElementById('btnExitText').textContent = lang === 'kz' ? 'Мәзірге' : (lang === 'en' ? 'To Menu' : 'В меню');
+        document.getElementById('btnPauseText').textContent = this.ui(this.isPaused ? 'resume' : 'pause');
 
         // Victory
         document.getElementById('victoryTitle').textContent = lang === 'kz' ? 'Миссия орындалды!' : (lang === 'en' ? 'Mission Accomplished!' : 'Миссия выполнена!');
@@ -3356,6 +3759,7 @@
         this.renderScenariosGrid();
         if (this.currentScenario && this.currentView === 'game') {
           this.renderCurrentRoom();
+          this.renderInventory();
         }
       },
 
@@ -3375,10 +3779,11 @@
 
       showToast(msg, type = 'success') {
         const toast = document.getElementById('toastBox');
-        document.getElementById('toastIcon').textContent = type === 'error' ? '❌' : '✅';
+        clearTimeout(this.toastTimer);
+        document.getElementById('toastIcon').textContent = type === 'error' ? '❌' : type === 'info' ? 'ℹ️' : '✅';
         document.getElementById('toastMsg').textContent = msg;
-        toast.className = 'toast-box ' + (type === 'error' ? 'toast-error' : 'toast-success') + ' show';
-        setTimeout(() => toast.classList.remove('show'), 2600);
+        toast.className = 'toast-box toast-' + type + ' show';
+        this.toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
       },
 
       showRulesModal() {
@@ -3439,70 +3844,112 @@
       },
 
       startScenario(scenarioId) {
+        const source = [...this.scenarios, ...this.customScenarios].find(s => s.id === scenarioId);
+        if (!source?.rooms?.length) return;
         AudioEngine.playClick();
-        const sc = [...this.scenarios, ...this.customScenarios].find(s => s.id === scenarioId);
-        if (!sc) return;
-
-        this.currentScenario = JSON.parse(JSON.stringify(sc));
+        this.closePuzzleModal(false);
+        clearInterval(this.timerInterval);
+        this.round++;
+        this.roundStatus = 'active';
+        this.currentScenario = JSON.parse(JSON.stringify(source));
+        this.currentScenario.rooms.forEach(room => room.items.forEach(item => {
+          item.solved = false;
+          delete item.hintUsed;
+        }));
         this.currentRoomIndex = 0;
         this.inventory = [];
         this.equippedItem = null;
         this.score = 0;
         this.hintsUsed = 0;
         this.mistakes = 0;
-
-        // Difficulty timers
-        const timeMap = { easy: 900, medium: 600, hard: 420 };
-        this.timerSeconds = timeMap[this.difficulty] || 600;
-        this.timerInitial = this.timerSeconds;
+        this.timerInitial = this.roundDuration();
+        this.timerSeconds = this.timerInitial;
         this.startTimer();
-
         this.showView('game');
         this.renderCurrentRoom();
         this.renderInventory();
         this.saveState();
-        this.showToast('Квест начат! Исследуйте комнату');
+        this.focusRoom();
+      },
+
+      roundDuration() {
+        return ({easy:900, medium:600, hard:420})[this.difficulty] || 600;
+      },
+
+      focusRoom() {
+        const title = document.getElementById('currentGameRoomName');
+        title.tabIndex = -1;
+        title.focus({preventScroll:true});
       },
 
       resumeAdventure() {
-        if (!this.savedGame || !this.savedGame.scenarioData) return;
-        this.currentScenario = this.savedGame.scenarioData;
-        this.currentRoomIndex = this.savedGame.roomIndex || 0;
-        this.inventory = this.savedGame.inventory || [];
-        this.score = this.savedGame.score || 0;
-        this.hintsUsed = this.savedGame.hintsUsed || 0;
-        this.mistakes = this.savedGame.mistakes || 0;
-        this.timerSeconds = this.savedGame.timerSeconds || 600;
-
+        if (!this.canResume()) return;
+        this.closePuzzleModal(false);
+        clearInterval(this.timerInterval);
+        this.round++;
+        const saved = this.savedGame;
+        // An existing classroom save gets corrected built-in prompts and clues,
+        // while its room/key progress stays intact.
+        const fresh = this.scenarios.find(s => s.id === saved.scenarioId);
+        this.currentScenario = JSON.parse(JSON.stringify(fresh || saved.scenarioData));
+        if (fresh) this.currentScenario.rooms.forEach(room => {
+          const previous = saved.scenarioData.rooms.find(r => r.id === room.id);
+          room.items.forEach(item => {
+            const progress = previous?.items?.find(i => i.id === item.id);
+            item.solved = !!progress?.solved;
+            item.hintUsed = !!progress?.hintUsed;
+          });
+        });
+        this.currentRoomIndex = saved.roomIndex;
+        this.inventory = Array.isArray(saved.inventory) ? JSON.parse(JSON.stringify(saved.inventory)) : [];
+        this.equippedItem = this.inventory.find(item => item.id === saved.equippedId) || null;
+        this.score = saved.score || 0;
+        this.hintsUsed = saved.hintsUsed || 0;
+        this.mistakes = saved.mistakes || 0;
+        this.timerSeconds = saved.timerSeconds;
+        this.timerInitial = saved.timerInitial || this.roundDuration();
+        this.roundStatus = 'active';
         this.startTimer();
         this.showView('game');
         this.renderCurrentRoom();
         this.renderInventory();
-        this.showToast('Игра успешно продолжена!');
+        this.saveState();
+        this.focusRoom();
+      },
+
+      async requestRoundRestart() {
+        if (this.roundStatus !== 'active' || typeof window.ulConfirm !== 'function') return;
+        const round = this.round;
+        const restart = await window.ulConfirm(this.ui('restartQuestion'),{ok:this.ui('restart')});
+        if (restart && round === this.round && this.roundStatus === 'active') this.replayCurrentScenario();
       },
 
       startTimer() {
         clearInterval(this.timerInterval);
         this.isPaused = false;
+        document.getElementById('btnPauseText').textContent = this.ui('pause');
         this.updateTimerDisplay();
-
+        const round = this.round;
         this.timerInterval = setInterval(() => {
-          if (!this.isPaused) {
-            this.timerSeconds--;
-            this.updateTimerDisplay();
-            if (this.timerSeconds <= 0) {
-              clearInterval(this.timerInterval);
-              AudioEngine.playError();
-              this.showToast('Время истекло! Попробуйте снова', 'error');
-              setTimeout(() => this.showView('lobby'), 2000);
-            }
+          if (round !== this.round || this.roundStatus !== 'active' || this.isPaused) return;
+          this.timerSeconds--;
+          this.updateTimerDisplay();
+          if (this.timerSeconds <= 0) {
+            clearInterval(this.timerInterval);
+            this.roundStatus = 'expired';
+            this.savedGame = null;
+            this.saveState();
+            this.showView('lobby');
+            this.showToast(this.ui('timeExpired'), 'info');
           }
         }, 1000);
       },
 
       togglePause() {
+        if (this.roundStatus !== 'active') return;
         this.isPaused = !this.isPaused;
-        this.showToast(this.isPaused ? 'Игра на паузе ⏸️' : 'Игра возобновлена ▶️');
+        document.getElementById('btnPauseText').textContent = this.ui(this.isPaused ? 'resume' : 'pause');
+        this.showToast(this.ui(this.isPaused ? 'paused' : 'resumed'), 'info');
       },
 
       updateTimerDisplay() {
@@ -3530,7 +3977,11 @@
         const roomGoal = this.currentLang === 'kz' ? room.goalKz : (this.currentLang === 'en' ? room.goalEn : room.goalRu);
 
         document.getElementById('currentGameRoomName').textContent = roomName + ' (' + (this.currentRoomIndex + 1) + '/' + sc.rooms.length + ')';
-        document.getElementById('currentGameGoal').textContent = roomGoal || 'Исследуйте комнату и найдите ключ';
+        document.getElementById('currentGameGoal').textContent = roomGoal || ({
+          kz:'Бөлмедегі заттарды зерттеп, келесі есікті ашыңыз.',
+          en:'Inspect the room items and open the next door.',
+          ru:'Исследуйте комнату и откройте следующую дверь.'
+        })[this.currentLang];
 
         // Puzzles solved count
         const solvedCount = room.items.filter(i => i.solved).length;
@@ -3541,18 +3992,27 @@
         container.innerHTML = '';
 
         room.items.forEach(item => {
-          const prop = document.createElement('div');
-          prop.className = 'room-item-prop' + (item.solved ? ' solved' : '');
+          const prop = document.createElement('button');
+          prop.type = 'button';
+          prop.className = 'room-item-prop an-skip' + (item.solved ? ' solved' : '');
+          prop.dataset.itemId = item.id;
+          prop.setAttribute('data-escape-affordance', '');
           prop.style.left = item.x + '%';
           prop.style.top = item.y + '%';
-          const itemName = this.currentLang === 'kz' ? (item.nameKz || item.nameRu) : item.nameRu;
-
-          prop.innerHTML = `
-            <div class="inspect-pulse"></div>
-            <div class="prop-icon">${item.icon || '📦'}</div>
-            <div class="prop-label">${itemName}</div>
-          `;
-          prop.onclick = () => this.inspectRoomItem(item);
+          const itemName = this.localized(item);
+          prop.setAttribute('aria-label', itemName + (item.solved ? '. ' + this.ui('done') : ''));
+          const pulse = document.createElement('span');
+          pulse.className = 'inspect-pulse';
+          pulse.setAttribute('aria-hidden','true');
+          const icon = document.createElement('span');
+          icon.className = 'prop-icon';
+          icon.setAttribute('aria-hidden','true');
+          icon.textContent = item.icon || '📦';
+          const name = document.createElement('span');
+          name.className = 'prop-label';
+          name.textContent = itemName;
+          prop.append(pulse, icon, name);
+          prop.onclick = () => this.inspectRoomItem(item, prop);
           container.appendChild(prop);
         });
 
@@ -3577,20 +4037,24 @@
           doorEl.style.borderColor = '#10B981';
           doorEl.style.boxShadow = '0 0 25px rgba(16, 185, 129, 0.6)';
           iconEl.textContent = '🔓';
-          labelEl.textContent = this.currentLang === 'kz' ? 'АШЫҚ' : 'ОТКРЫТО';
+          labelEl.textContent = this.ui('doorOpen');
+          doorEl.setAttribute('aria-label',this.ui('doorOpenName'));
+          doorEl.dataset.open = 'true';
           labelEl.style.color = '#6EE7B7';
         } else {
           doorEl.style.borderColor = '#6300CA';
           doorEl.style.boxShadow = '0 0 20px rgba(99, 0, 202, 0.4)';
           iconEl.textContent = '🔒';
-          labelEl.textContent = this.currentLang === 'kz' ? 'ЖАБЫҚ' : 'ВЫХОД';
+          labelEl.textContent = this.ui('doorClosed');
+          doorEl.setAttribute('aria-label',this.ui('doorClosedName'));
+          doorEl.dataset.open = 'false';
           labelEl.style.color = '#D8B4FE';
         }
       },
 
-      inspectRoomItem(item) {
+      inspectRoomItem(item, trigger) {
+        if (this.currentView !== 'game' || this.roundStatus !== 'active') return;
         AudioEngine.playInspect();
-        this.activePuzzleItem = item;
 
         // Check if item requires another item first
         if (item.reqItem && !item.solved) {
@@ -3599,16 +4063,19 @@
 
           if (!hasReq) {
             AudioEngine.playError();
-            this.showToast('Этот предмет заперт! Найдите подходящий ключ или инструмент.', 'error');
+            this.showToast(this.ui('needKey'), 'info');
             return;
           }
           if (!isEquipped) {
-            this.showToast('Возьмите нужный предмет в руки (кликните по нему в инвентаре снизу)!');
+            this.showToast(this.ui('needEquip'), 'info');
             return;
           }
         }
 
         // Open puzzle modal
+        this.closePuzzleModal(false);
+        this.activePuzzleItem = item;
+        this.puzzleTrigger = trigger;
         this.openPuzzleModal(item);
       },
 
@@ -3621,18 +4088,22 @@
         const fbEl = document.getElementById('modalFeedbackBanner');
 
         iconEl.textContent = item.icon || '🔍';
-        titleEl.textContent = this.currentLang === 'kz' ? (item.nameKz || item.nameRu) : item.nameRu;
+        titleEl.textContent = this.localized(item);
         fbEl.style.display = 'none';
+        fbEl.textContent = '';
+        delete fbEl.dataset.kind;
+        document.getElementById('btnModalHint').disabled = !!item.solved;
 
         if (item.solved) {
-          promptEl.textContent = '✅ Этот объект уже исследован и решен! Награда находится в вашем инвентаре.';
-          areaEl.innerHTML = '';
+          promptEl.textContent = this.ui('done');
+          areaEl.replaceChildren();
           modal.classList.add('active');
+          document.getElementById('btnModalX').focus();
           return;
         }
 
         const p = item.puzzle;
-        promptEl.textContent = p.promptRu;
+        promptEl.textContent = this.puzzleCopy(item, 0) || this.localized(p, 'prompt');
         areaEl.innerHTML = '';
 
         // Render specific puzzle interactive mechanic
@@ -3670,94 +4141,141 @@
         }
 
         modal.classList.add('active');
+        (areaEl.querySelector('input') || areaEl.querySelector('button') || document.getElementById('btnModalX')).focus();
       },
 
-      closePuzzleModal() {
-        document.getElementById('puzzleModalOverlay').classList.remove('active');
+      closePuzzleModal(restoreFocus = true) {
+        const trigger = this.puzzleTrigger;
+        const itemId = this.activePuzzleItem?.id;
+        this.puzzleTrigger = null;
         this.activePuzzleItem = null;
+        document.getElementById('puzzleModalOverlay').classList.remove('active');
+        document.getElementById('modalInteractiveArea').replaceChildren();
+        document.getElementById('modalPromptText').textContent = '';
+        const feedback = document.getElementById('modalFeedbackBanner');
+        feedback.textContent = '';
+        feedback.style.display = 'none';
+        delete feedback.dataset.kind;
+        if (restoreFocus && this.currentView === 'game') {
+          const current = [...document.querySelectorAll('#roomItemsContainer button')].find(button => button.dataset.itemId === itemId);
+          (current || (trigger?.isConnected && trigger) || document.getElementById('roomExitDoor')).focus();
+        }
+      },
+
+      onPuzzleKey(event) {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          this.closePuzzleModal();
+        } else if (event.key === 'Tab') {
+          const focusable = [...document.getElementById('puzzleModalOverlay').querySelectorAll(
+            'button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex="0"]'
+          )].filter(el => el.getClientRects().length);
+          const target = event.shiftKey ? focusable[focusable.length-1] : focusable[0];
+          const edge = event.shiftKey ? focusable[0] : focusable[focusable.length-1];
+          if (document.activeElement === edge && target) {
+            event.preventDefault();
+            target.focus();
+          }
+        }
+      },
+
+      feedback(kind, text) {
+        const fb = document.getElementById('modalFeedbackBanner');
+        const colors = {correct:['#10B981','#6EE7B7'],wrong:['#EF4444','#FCA5A5'],hint:['#FBBF24','#FDE68A']};
+        const [border,ink] = colors[kind];
+        fb.style.display = 'block';
+        fb.style.background = 'rgba(23,45,80,.85)';
+        fb.style.border = '1px solid ' + border;
+        fb.style.color = ink;
+        fb.dataset.kind = kind;
+        fb.textContent = text;
       },
 
       requestModalHint() {
-        if (!this.activePuzzleItem || !this.activePuzzleItem.puzzle) return;
-        const p = this.activePuzzleItem.puzzle;
-        this.hintsUsed++;
-        this.score = Math.max(0, this.score - 50);
-        this.updateTimerDisplay();
-
-        const fbEl = document.getElementById('modalFeedbackBanner');
-        fbEl.style.display = 'block';
-        fbEl.style.background = 'rgba(251, 191, 36, 0.2)';
-        fbEl.style.border = '1px solid #FBBF24';
-        fbEl.style.color = '#FDE68A';
-        fbEl.textContent = '💡 ' + (p.hintRu || 'Внимательно изучите условие задания.');
+        const item = this.activePuzzleItem;
+        if (!item?.puzzle || item.solved || this.roundStatus !== 'active') return;
+        if (!item.hintUsed) {
+          item.hintUsed = true;
+          this.hintsUsed++;
+          this.score = Math.max(0, this.score - 50);
+          this.updateTimerDisplay();
+          this.saveState();
+        }
+        const category = {ordering_sequence:'move',keypad_code:'digits',math_problem:'math'};
+        this.feedback('hint','💡 ' + (this.puzzleCopy(item, 1) || this.ui(category[item.puzzle.type] || 'generic')));
         AudioEngine.playClick();
       },
 
       // --- PUZZLE RENDERERS & HANDLERS ---
 
       renderKeypadCodePuzzle(container, puzzle) {
-        let currentCode = '';
         const wrap = document.createElement('div');
         wrap.className = 'keypad-container';
-
-        const screen = document.createElement('div');
+        const screen = document.createElement('input');
+        screen.id = 'modalKeypadInput';
+        screen.type = 'text';
+        screen.inputMode = 'numeric';
+        screen.maxLength = 6;
+        screen.autocomplete = 'off';
+        screen.spellcheck = false;
         screen.className = 'keypad-screen';
-        screen.textContent = '____';
-
+        screen.setAttribute('aria-label', this.ui('code'));
+        screen.addEventListener('input', () => {screen.value = screen.value.replace(/[^0-9]/g,'');});
+        screen.addEventListener('keydown', event => {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            this.verifyPuzzleAnswer(screen.value, puzzle.correct);
+          }
+        });
         const grid = document.createElement('div');
         grid.className = 'keypad-grid';
-
-        const buttons = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', 'OK'];
-        buttons.forEach(char => {
-          const b = document.createElement('button');
-          b.className = 'keypad-btn';
-          b.textContent = char;
-          b.onclick = () => {
+        ['1','2','3','4','5','6','7','8','9','C','0','OK'].forEach(char => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'keypad-btn an-skip';
+          button.dataset.key = char;
+          button.textContent = char;
+          if (char === 'C') button.setAttribute('aria-label', this.ui('clear'));
+          if (char === 'OK') button.setAttribute('aria-label', this.ui('submit'));
+          button.onclick = () => {
             AudioEngine.playClick();
-            if (char === 'C') {
-              currentCode = '';
-              screen.textContent = '____';
-            } else if (char === 'OK') {
-              this.verifyPuzzleAnswer(currentCode.trim(), puzzle.correct);
-            } else {
-              if (currentCode.length < 6) {
-                currentCode += char;
-                screen.textContent = currentCode;
-              }
-            }
+            if (char === 'C') screen.value = '';
+            else if (char === 'OK') this.verifyPuzzleAnswer(screen.value, puzzle.correct);
+            else if (screen.value.length < screen.maxLength) screen.value += char;
           };
-          grid.appendChild(b);
+          grid.appendChild(button);
         });
-
-        wrap.appendChild(screen);
-        wrap.appendChild(grid);
+        wrap.append(screen,grid);
         container.appendChild(wrap);
       },
 
       renderTextInputPuzzle(container, puzzle) {
         const wrap = document.createElement('div');
-        wrap.style.display = 'flex';
-        wrap.style.gap = '8px';
-        wrap.style.marginTop = '10px';
+        wrap.className = 'escape-answer-row';
 
         const inp = document.createElement('input');
         inp.type = 'text';
         inp.className = 'form-control';
-        inp.placeholder = 'Введите ваш ответ...';
+        inp.placeholder = this.ui('answer');
+        inp.setAttribute('aria-label', this.ui('answer'));
+        inp.autocomplete = 'off';
         inp.id = 'modalTextInput';
         inp.onkeydown = (e) => {
-          if (e.key === 'Enter') this.verifyPuzzleAnswer(inp.value.trim(), puzzle.correct);
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            this.verifyPuzzleAnswer(inp.value.trim(), puzzle.correct);
+          }
         };
 
         const btn = document.createElement('button');
         btn.className = 'btn btn-primary';
-        btn.textContent = 'Проверить';
+        btn.textContent = this.ui('submit');
         btn.onclick = () => this.verifyPuzzleAnswer(inp.value.trim(), puzzle.correct);
 
         wrap.appendChild(inp);
         wrap.appendChild(btn);
         container.appendChild(wrap);
-        setTimeout(() => inp.focus(), 150);
+
       },
 
       renderLogicSequencePuzzle(container, puzzle) {
@@ -3818,7 +4336,7 @@
               this.selectedMatchLeft = null;
 
               if (this.matchedPairsCount >= totalPairs) {
-                setTimeout(() => this.onPuzzleSolved(puzzle), 400);
+                this.onPuzzleSolved(puzzle);
               }
             } else {
               AudioEngine.playError();
@@ -3847,13 +4365,24 @@
           this.currentOrderList.forEach((item, idx) => {
             const row = document.createElement('div');
             row.className = 'order-item-row';
-            row.innerHTML = `
-              <span><strong>${idx + 1}.</strong> ${item}</span>
-              <div class="order-btn-group">
-                <button class="btn btn-outline btn-sm" ${idx === 0 ? 'disabled' : ''}>▲</button>
-                <button class="btn btn-outline btn-sm" ${idx === this.currentOrderList.length - 1 ? 'disabled' : ''}>▼</button>
-              </div>
-            `;
+            const epochs = { 'Палеолит':['Палеолит','Paleolithic'],'Бронзовый век':['Қола дәуірі','Bronze Age'],
+              'Античность':['Антика дәуірі','Classical antiquity'],'Средневековье':['Орта ғасырлар','Middle Ages'] };
+            const label = this.activePuzzleItem?.id === 'papyrus_scroll' && this.currentLang !== 'ru'
+              ? (epochs[item]?.[this.currentLang === 'kz' ? 0 : 1] || item) : item;
+            const line = document.createElement('span');
+            line.textContent = (idx + 1) + '. ' + label;
+            const buttons = document.createElement('div');
+            buttons.className = 'order-btn-group';
+            [[-1,'▲','moveUp'],[1,'▼','moveDown']].forEach(([step,icon,name])=>{
+              const button = document.createElement('button');
+              button.type = 'button';
+              button.className = 'btn btn-outline btn-sm';
+              button.textContent = icon;
+              button.setAttribute('aria-label', this.ui(name) + ': ' + label);
+              button.disabled = idx + step < 0 || idx + step >= this.currentOrderList.length;
+              buttons.appendChild(button);
+            });
+            row.append(line, buttons);
             row.querySelectorAll('button')[0].onclick = () => {
               if (idx > 0) {
                 const temp = this.currentOrderList[idx - 1];
@@ -3882,7 +4411,7 @@
         const confirmBtn = document.createElement('button');
         confirmBtn.className = 'btn btn-primary';
         confirmBtn.style.marginTop = '12px';
-        confirmBtn.textContent = 'Подтвердить порядок';
+        confirmBtn.textContent = this.ui('order');
         confirmBtn.onclick = () => {
           const isCorrect = this.currentOrderList.every((v, i) => v === puzzle.correct[i]);
           if (isCorrect) {
@@ -3900,12 +4429,19 @@
 
         const encodedView = document.createElement('div');
         encodedView.className = 'caesar-wheels';
-        encodedView.innerHTML = '<span>Зашифрованное послание:</span> <strong style="color:#FBBF24; font-size:18px;">' + (puzzle.cipherText || puzzle.correct) + '</strong>';
+        if (puzzle.cipherText) {
+          const text = document.createElement('strong');
+          text.style.color = '#FBBF24';
+          text.textContent = puzzle.cipherText;
+          encodedView.append(this.ui('encoded') + ' ', text);
+        } else {
+          encodedView.textContent = this.ui('encodedAbsent');
+        }
 
         const shiftInfo = document.createElement('div');
         shiftInfo.style.fontSize = '12.5px';
         shiftInfo.style.color = 'var(--text-muted)';
-        shiftInfo.textContent = 'Сдвиг шифра Цезаря: +' + (puzzle.shift || 1);
+        shiftInfo.textContent = this.ui('shift') + (puzzle.shift || 1);
 
         box.appendChild(encodedView);
         box.appendChild(shiftInfo);
@@ -3989,17 +4525,17 @@
 
         const label = document.createElement('div');
         label.style.marginBottom = '14px';
-        label.innerHTML = 'Экипирован предмет: <strong>' + (this.equippedItem ? this.equippedItem.nameRu : 'Ничего не выбрано') + '</strong>';
+        label.textContent = this.ui('using') + (this.equippedItem ? this.inventoryName(this.equippedItem) : this.ui('none'));
 
         const btn = document.createElement('button');
         btn.className = 'btn btn-primary';
-        btn.textContent = '🗝️ Применить предмет';
+        btn.textContent = '🗝️ ' + this.ui('useItem');
         btn.onclick = () => {
           if (this.equippedItem && this.equippedItem.id === puzzle.correct) {
             this.onPuzzleSolved(puzzle);
           } else {
             AudioEngine.playError();
-            this.showToast('Этот предмет не подходит к замку!', 'error');
+            this.feedback('wrong', this.ui('badItem'));
           }
         };
 
@@ -4009,103 +4545,123 @@
       },
 
       verifyPuzzleAnswer(userAns, correctAns) {
-        const cleanUser = String(userAns).trim().toLowerCase();
-        const cleanCorrect = String(correctAns).trim().toLowerCase();
-
-        if (cleanUser === cleanCorrect) {
-          this.onPuzzleSolved(this.activePuzzleItem.puzzle);
-        } else {
-          this.onPuzzleFailed();
-        }
+        const item = this.activePuzzleItem;
+        if (!item || item.solved || this.roundStatus !== 'active') return;
+        const normalized = answer => String(answer).trim().toLocaleLowerCase().replace(/ё/g,'е');
+        const value = normalized(userAns);
+        if (!value) return;
+        const accepted = [normalized(correctAns)];
+        // Explicit equivalents for specific built-in classroom questions only.
+        // Teacher-authored answers keep their original exact-answer rule.
+        const aliases = {
+          'time_lab/golden_warrior_relief':['есік','есик','issyk','esik'],
+          'time_lab/portal_console':['восток-1','vostok','vostok-1'],
+          'mars_mission/algae_rack':['көмірқышқыл газы','көмір қышқыл газы','carbon dioxide','co2','co₂'],
+          'chem_code/burette_stand':['сутек','hydrogen','h2','h₂']
+        };
+        accepted.push(...(aliases[this.currentScenario?.id + '/' + item.id] || []));
+        if (accepted.includes(value)) this.onPuzzleSolved(item.puzzle);
+        else this.onPuzzleFailed();
       },
 
       onPuzzleSolved(puzzle) {
+        const item = this.activePuzzleItem;
+        if (!item || item.puzzle !== puzzle || item.solved || this.roundStatus !== 'active') return;
         AudioEngine.playSuccess();
-        this.activePuzzleItem.solved = true;
+        item.solved = true;
         this.score += 100;
         this.updateTimerDisplay();
-
-        const fb = document.getElementById('modalFeedbackBanner');
-        fb.style.display = 'block';
-        fb.style.background = 'rgba(16, 185, 129, 0.2)';
-        fb.style.border = '1px solid #10B981';
-        fb.style.color = '#6EE7B7';
+        document.getElementById('btnModalHint').disabled = true;
+        document.querySelectorAll('#modalInteractiveArea button,#modalInteractiveArea input,#modalInteractiveArea select')
+          .forEach(control => { control.disabled = true; });
+        document.getElementById('btnModalX').focus({preventScroll:true});
 
         let rewardText = '';
-        if (puzzle.reward && puzzle.reward.id) {
-          if (!this.inventory.some(i => i.id === puzzle.reward.id)) {
-            this.inventory.push(puzzle.reward);
-            this.renderInventory();
-            AudioEngine.playPickup();
-            rewardText = ' Получен предмет: ' + puzzle.reward.nameRu + '!';
-          }
+        if (puzzle.reward?.id && !this.inventory.some(i => i.id === puzzle.reward.id)) {
+          this.inventory.push(puzzle.reward);
+          this.renderInventory();
+          AudioEngine.playPickup();
+          rewardText = ' ' + this.ui('attach') + this.inventoryName(puzzle.reward) + '.';
         }
-
-        fb.textContent = '🎉 Загадка успешно разгадана!' + rewardText;
+        this.feedback('correct','✓ ' + this.ui('correct') + rewardText);
+        this.renderCurrentRoom();
         this.saveState();
 
-        setTimeout(() => {
-          this.closePuzzleModal();
-          this.renderCurrentRoom();
-        }, 1400);
       },
 
       onPuzzleFailed() {
+        if (!this.activePuzzleItem || this.activePuzzleItem.solved || this.roundStatus !== 'active') return;
         AudioEngine.playError();
         this.mistakes++;
         this.score = Math.max(0, this.score - 15);
         this.updateTimerDisplay();
-
-        const fb = document.getElementById('modalFeedbackBanner');
-        fb.style.display = 'block';
-        fb.style.background = 'rgba(239, 68, 68, 0.2)';
-        fb.style.border = '1px solid #EF4444';
-        fb.style.color = '#FCA5A5';
-        fb.textContent = '❌ Неверный ответ. Попробуйте еще раз или возьмите подсказку.';
+        this.feedback('wrong',this.ui('wrong'));
+        this.saveState();
       },
 
       // --- INVENTORY SYSTEM ---
 
+      inventoryName(item) {
+        const names = {
+          quartz_resonator:['Кварц резонаторы','Quartz resonator'],
+          bronze_key:['Қола кілт','Bronze key'],
+          chrono_lens:['Хроно-линза','Chrono lens'],
+          time_gear:['Тісті доңғалақ','Time gear'],
+          lever_handle:['Иінтірек тұтқасы','Lever handle'],
+          golden_amulet:['Алтын тұмар','Golden amulet'],
+          portal_pass:['Шығу кілті','Exit key']
+        };
+        return (names[item.id] && this.currentLang !== 'ru' && names[item.id][this.currentLang === 'kz' ? 0 : 1])
+          || this.localized(item);
+      },
+
       renderInventory() {
         const container = document.getElementById('inventorySlotsRow');
-        if (!container) return;
-        container.innerHTML = '';
-
-        for (let i = 0; i < 6; i++) {
-          const slot = document.createElement('div');
-          slot.className = 'inventory-slot';
-
-          if (this.inventory[i]) {
-            const item = this.inventory[i];
+        container.replaceChildren();
+        for (let i = 0; i < Math.max(6,this.inventory.length); i++) {
+          const item = this.inventory[i];
+          const slot = document.createElement(item ? 'button' : 'span');
+          slot.className = 'inventory-slot an-skip';
+          if (item) {
+            slot.type = 'button';
+            slot.dataset.itemId = item.id;
             slot.classList.add('filled');
-            if (this.equippedItem && this.equippedItem.id === item.id) {
-              slot.classList.add('active-selected');
-            }
-            slot.innerHTML = `
-              <span>${item.icon || '📦'}</span>
-              <div class="slot-item-tooltip">${item.nameRu}</div>
-            `;
+            const equipped = this.equippedItem?.id === item.id;
+            slot.classList.toggle('active-selected',equipped);
+            slot.setAttribute('aria-pressed',String(equipped));
+            slot.setAttribute('aria-label',this.inventoryName(item));
+            const icon = document.createElement('span');
+            icon.setAttribute('aria-hidden','true');
+            icon.textContent = item.icon || '📦';
+            const help = document.createElement('span');
+            help.className = 'slot-item-tooltip';
+            help.textContent = this.inventoryName(item);
+            slot.append(icon,help);
             slot.onclick = () => this.equipItem(item);
-          }
+          } else slot.setAttribute('aria-hidden','true');
           container.appendChild(slot);
         }
       },
 
       equipItem(item) {
         AudioEngine.playClick();
-        if (this.equippedItem && this.equippedItem.id === item.id) {
+        if (this.equippedItem?.id === item.id) {
           this.equippedItem = null;
-          this.showToast('Предмет убран в сумку');
+          this.showToast(this.ui('bag'),'info');
         } else {
           this.equippedItem = item;
-          this.showToast('Экипировано: ' + item.nameRu);
+          this.showToast(this.ui('equipped') + this.inventoryName(item),'info');
         }
+        const hadFocus = document.getElementById('inventorySlotsRow').contains(document.activeElement);
         this.renderInventory();
+        if (hadFocus) [...document.querySelectorAll('#inventorySlotsRow button')].find(b => b.dataset.itemId === item.id)?.focus();
+        this.saveState();
       },
 
       // --- ROOM EXIT & VICTORY ---
 
       attemptExitDoor() {
+        if (this.currentView !== 'game' || this.roundStatus !== 'active') return;
         const sc = this.currentScenario;
         const room = sc.rooms[this.currentRoomIndex];
         const door = room.door;
@@ -4116,21 +4672,23 @@
 
         if (!hasRequiredKey || !meetsSolvedThreshold) {
           AudioEngine.playError();
-          this.showToast(door.lockedMsg || 'Дверь заперта! Решите загадки комнаты.', 'error');
+          this.showToast(this.ui('locked'),'info');
           return;
         }
 
         // Room is clear!
         AudioEngine.playDoorOpen();
+        this.closePuzzleModal(false);
         this.currentRoomIndex++;
 
         if (this.currentRoomIndex >= sc.rooms.length) {
           // VICTORY!
           this.triggerVictory();
         } else {
-          this.showToast('Дверь открыта! Переход в следующую комнату ➔');
+          this.showToast(this.ui('next'),'info');
           this.renderCurrentRoom();
           this.saveState();
+          this.focusRoom();
         }
       },
 
@@ -4153,11 +4711,13 @@
         document.getElementById('vStatHints').textContent = this.hintsUsed;
 
         // Clear saved game
+        this.roundStatus = 'complete';
         this.savedGame = null;
         this.saveState();
-        this.checkResumeAvailability();
-
         this.showView('victory');
+        const title = document.getElementById('victoryTitle');
+        title.tabIndex = -1;
+        title.focus({preventScroll:true});
       },
 
       replayCurrentScenario() {
@@ -4169,14 +4729,14 @@
       },
 
       requestHint() {
-        this.requestModalHint();
+        if (this.activePuzzleItem) this.requestModalHint();
+        else this.showToast(this.ui('showHint'),'info');
       },
 
       exitToLobby() {
-        clearInterval(this.timerInterval);
-        this.saveState();
-        this.checkResumeAvailability();
         this.showView('lobby');
+        this.showToast(this.ui('neutral'),'info');
+        if (this.canResume()) document.getElementById('btnResumeAdventure').focus({preventScroll:true});
       },
 
       // --- VISUAL TEACHER CONSTRUCTOR ---
@@ -4288,7 +4848,7 @@
       },
 
       exportScenariosJSON() {
-        const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(this.customScenarios, null, 2));
+        const dataStr = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(this.customScenarios, null, 2));
         const a = document.createElement('a');
         a.href = dataStr;
         a.download = 'ustazlab_escape_room_custom.json';
@@ -4326,6 +4886,7 @@
     });
   </script>
 <script src="/assets/js/i18n.js?v=60"></script>
-<script src="/assets/js/brand.js?v=27" defer></script>
+<script src="/assets/js/brand.js?v=28" defer></script>
+<script src="/assets/js/tool-control-names.js?v=1" defer></script>
 </body>
 </html>

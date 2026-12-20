@@ -22,7 +22,7 @@ def equation(page, lang, offline):
         el.fill(value); el.press('Enter')
     previous=int(solved.inner_text())
     if offline:
-        assert previous==3,previous
+        assert previous==0,previous
     base=int(xp.inner_text())
     enter(custom,'2x+4=10')
     expect(rows).to_have_count(1)
@@ -81,8 +81,7 @@ def graph(page, lang, offline):
                      v['yMax']-(b-v['top'])*(v['yMax']-v['yMin'])/v['innerHeight']) for a,b in zip(ns[::2],ns[1::2])]
         return [from_path(path) for path in geometry()]
     if offline:
-        expect(field).to_have_value('1/x')
-        assert abs(axes()['xMax']-axes()['xMin']-16) < .001
+        expect(field).not_to_have_value('1/x')
     p('#resetPlot').press('Enter')
     enter('2*x+3')
     expect(paths).to_have_count(1)

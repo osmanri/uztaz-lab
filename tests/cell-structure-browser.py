@@ -52,7 +52,7 @@ def explore(page,lang,offline):
 
     # The offline case restarts with the animal model and its selected organelle.
     if offline:
-        model('animal');selected('centrosome')
+        empty() # A closed temporary scope must not restore its prior selected organelle.
     plant.click()
     model('plant');empty()
     expect(p('#detName')).to_have_text('Жасуша құрылымын таңдаңыз' if kk else 'Выберите структуру клетки')
@@ -102,21 +102,25 @@ def explore(page,lang,offline):
     expect(p('#copyFeedback')).to_have_text('Сипаттама көшірілді.' if kk else 'Описание скопировано.')
     text=page.evaluate('navigator.clipboard.readText()')
     assert text.startswith(p('#detName').inner_text()+'\n') and p('#detFunction').inner_text() in text
+    # Same-tab reload preserves the current scope's selected organelle, including offline.
+    response=page.reload()
+    if offline:assert response.from_service_worker
+    model('animal');selected('centrosome')
     if not offline:
-        # Open through the link a teacher uses, without resetting the saved model.
+        # Open through the real catalog link in an independent tab; old selection must stay private.
         origin=page.url.split('/app/')[0]
         cat=page.context.new_page()
         try:
             cat.goto(origin+'/for-teachers/app/?lang='+lang)
             cat.locator('#catalogSearchInput').fill('цитология')
             link=cat.locator('a[href="/app/cell-structure.html"]').first
-            with cat.expect_popup() as popup:link.click()
-            app=popup.value
-            try:
-                expect(app.locator('#organelleList')).to_have_value('centrosome')
-                expect(app.locator('#btnSelectAnimal')).to_have_attribute('aria-pressed','true')
-                expect(app.locator('html')).to_have_attribute('lang',lang)
-            finally:app.close()
+            link.click()
+            expect(cat.locator('#organelleList')).to_have_value('')
+            cat.locator('#btnSelectAnimal').click()
+            cat.locator('#organelleList').select_option('centrosome')
+            expect(cat.locator('#organelleList')).to_have_value('centrosome')
+            expect(page.locator('#organelleList')).to_have_value('centrosome')
+            expect(cat.locator('html')).to_have_attribute('lang',lang)
         finally:cat.close()
     return 'all model parts match list, SVG/list/keyboard/touch, type clears stale common/exclusive selection, library inspect and saved model'
 if __name__=='__main__':

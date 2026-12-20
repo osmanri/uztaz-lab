@@ -17,6 +17,15 @@ OPEN = re.compile(r'\bopen\b')
 FLIPPED = re.compile(r'\bis-flipped\b')
 
 
+class BrowserTestServer(ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        # A browser can cancel a loopback resource request during navigation or context close.
+        # This is not a page or scenario failure; preserve all other actual server exceptions.
+        if isinstance(sys.exc_info()[1], (BrokenPipeError, ConnectionResetError)):
+            return
+        super().handle_error(request, client_address)
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
@@ -98,19 +107,18 @@ def cards(page, origin, lang, width, offline):
     expected = [('T10 Ә','Жауап A'), ('T10 Қ','Жауап B')]
     if offline:
         assert response.from_service_worker and not page.evaluate('navigator.onLine')
-    else:
-        p('button[onclick="confirmResetDeck()"]').click()
-        p('dialog[open] [data-v="1"]').click()
-        p('#deckTitleInput').fill('T10')
-        p('#deckSubjectInput').fill('T10 subject')
-        for front, back in expected:
-            p('#cardFrontTitle').fill(front)
-            p('#cardBackContent').fill(back)
-            p('button[onclick="saveCurrentCard()"]').click()
+    p('button[onclick="confirmResetDeck()"]').click()
+    p('dialog[open] [data-v="1"]').click()
+    p('#deckTitleInput').fill('T10')
+    p('#deckSubjectInput').fill('T10 subject')
+    for front, back in expected:
+        p('#cardFrontTitle').fill(front)
+        p('#cardBackContent').fill(back)
+        p('button[onclick="saveCurrentCard()"]').click()
     expect(p('#deckTitleInput')).to_have_value('T10')
     expect(p('#deckCounter')).to_have_text('2')
     def stored():
-        return page.evaluate("localStorage.getItem('ustazlab_card_set_v1')")
+        return page.evaluate("window.ULPrivate.local.getItem('ustazlab_card_set_v1')")
     before = stored()
     assert before
     seen = []
@@ -169,7 +177,7 @@ def cards(page, origin, lang, width, offline):
 
 
 def main():
-    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(ROOT)))
+    server = BrowserTestServer(('127.0.0.1', 0), partial(Quiet, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
     origin = f'http://127.0.0.1:{server.server_port}'
     args = ['--no-sandbox', '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost']

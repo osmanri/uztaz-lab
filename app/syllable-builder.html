@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Собери слово по слогам — Тренажёр чтения для начальной школы | Ұстаз Лаб</title>
-  <meta name="description" content="Интерактивный игровой тренажёр чтения по слогам для 1–2 классов: сборка слов из слоговых карточек, деление на слоги, поиск пропущенных слогов, озвучивание и словари на русском и казахском языках.">
+  <meta name="description" content="70 слов для чтения по слогам: 32 русских, 29 казахских и 9 английских. Четыре упражнения с нажатием или клавиатурой; можно добавить свои слова.">
   <link rel="canonical" href="https://uztaz-lab.vercel.app/app/syllable-builder.html">
 
   <!-- Open Graph -->
@@ -13,14 +13,11 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
   <meta property="og:title" content="Собери слово по слогам — Тренажёр чтения для начальной школы">
-  <meta property="og:description" content="Увлекательное составление слов по слогам с озвучкой, эталонным словарным делением и крупными интерактивными плитками.">
+  <meta property="og:description" content="70 слов для чтения по слогам: 32 русских, 29 казахских и 9 английских. Четыре упражнения с нажатием или клавиатурой; можно добавить свои слова.">
   <meta property="og:url" content="https://uztaz-lab.vercel.app/app/syllable-builder.html">
 
   <link rel="icon" type="image/svg+xml" href="images/fav-syllable-builder.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
 
   <style>
     /* ==========================================================================
@@ -795,6 +792,30 @@
     .footer-link:hover {
       color: #ffffff;
     }
+  /* All learning actions remain in normal flow, including at phone width. */
+    .workspace-pane,.sidebar-pane,.app-main>* {min-width:0;}
+    .stage-card {gap:1.1rem;}
+    .syllable-tile,.assembly-slot {font-family:inherit;overflow-wrap:anywhere;max-width:100%;}
+    .syllable-tile:hover {transform:none;} .assembly-slot {cursor:default;}
+    .build-tools {display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;align-items:center;}
+    .build-tools button,.choice-card-btn {min-height:46px;}
+    .build-tools button:disabled {color:#58677b;background:#f1f4f8;border-color:#d0d9e5;cursor:default;}
+    #buildProgress {color:#395370;font-size:.95rem;font-weight:650;text-align:center;}
+    #feedbackBanner.success {color:#15583c;} #feedbackBanner.error {color:#892b20;}
+#voiceNote:empty, #feedbackBanner:empty,#buildProgress:empty,[hidden]{display:none!important;}
+    .syllable-tile:focus-visible,.build-tools button:focus-visible,.choice-card-btn:focus-visible {outline:3px solid #174d91;outline-offset:3px;}
+    .hint-bubble-card,.choice-card-btn,.word-assembly-line {max-width:100%;overflow-wrap:anywhere;}
+    .modal-card {max-height:90vh;overflow:auto;} #customError {color:#8c2e19;}
+    @media(max-width:650px){
+      .app-header {position:static;}
+      .app-main {padding-inline:.65rem;} .stage-card {padding:1rem .7rem;gap:1rem;}
+      .mode-switch-bar,.header-container,.header-left,.header-right,.modal-buttons-row {flex-wrap:wrap;max-width:100%;}
+      .word-assembly-line {padding:.5rem;gap:.35rem;}
+      .assembly-slot {min-width:52px;height:auto;min-height:54px;padding:0 .45rem;font-size:1.65rem;}
+      .syllables-pool {gap:.55rem;} .syllable-tile {height:auto;min-height:58px;min-width:64px;padding:.3rem .65rem;font-size:1.8rem;}
+      .choice-cards-grid {grid-template-columns:minmax(0,1fr);}
+    }
+    @media(prefers-reduced-motion:reduce){.assembly-slot,.feedback-banner,.syllable-tile{animation:none!important;transition:none;}}
   </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
@@ -858,7 +879,7 @@
   </header>
 
   <!-- ОСНОВНАЯ ОБЛАСТЬ -->
-  <main class="app-main">
+  <main class="app-main" data-noi18n>
 
     <!-- ЛЕВАЯ КОЛОНКА НАСТРОЕК -->
     <aside class="sidebar-pane no-print">
@@ -870,7 +891,7 @@
 
         <!-- ТЕМАТИЧЕСКИЙ НАБОР -->
         <div class="form-group">
-          <label class="form-label" data-i18n="topic_label">Тематический набор:</label>
+          <label class="form-label" for="selectTopic" data-i18n="topic_label">Тематический набор:</label>
           <select class="form-select" id="selectTopic">
             <option value="all" selected data-i18n="topic_all">Все темы (случайный микс)</option>
             <option value="animals" data-i18n="topic_animals">Животные и птицы</option>
@@ -884,7 +905,7 @@
 
         <!-- ФИЛЬТР ПО ЧИСЛУ СЛОГОВ -->
         <div class="form-group">
-          <label class="form-label" data-i18n="syllable_filter_label">Количество слогов:</label>
+          <label class="form-label" for="selectSyllableCount" data-i18n="syllable_filter_label">Количество слогов:</label>
           <select class="form-select" id="selectSyllableCount">
             <option value="all" selected data-i18n="syllables_all">Любое (2, 3 или 4 слога)</option>
             <option value="2" data-i18n="syllables_2">Только 2 слога (простые)</option>
@@ -909,7 +930,7 @@
       <!-- ПОДСКАЗКА МЕТОДИСТА -->
       <div class="card" style="font-size:0.85rem; color:var(--text-muted); background:var(--bg-subtle);">
         <i class="fa fa-lightbulb" style="color:var(--brand-purple); margin-right:4px;"></i>
-        <span>В приложении используются <strong>проверенные словарные записи</strong> слогоделения без искажений. Поддерживается озвучивание браузером на русском, казахском и английском языках!</span>
+        <span id="dictionaryReview"></span>
       </div>
     </aside>
 
@@ -944,22 +965,28 @@
           <span id="wordHintText">🐕 Собака</span>
         </div>
 
+        <small id="voiceNote" role="status"></small>
         <!-- ИНСТРУКЦИЯ К ТЕКУЩЕМУ РЕЖИМУ -->
         <div class="task-instruction-text" id="taskInstructionText" data-i18n="prompt_build">
           Нажимайте на слоги по порядку, чтобы составить слово:
         </div>
 
         <!-- ОБЛАСТЬ 1: СЛОТЫ СОБРАННОГО СЛОВА (ДЛЯ РЕЖИМА "СОБЕРИ СЛОВО") -->
-        <div class="word-assembly-line" id="assemblyLine"></div>
+        <div class="word-assembly-line" id="assemblyLine" role="group"></div>
 
         <!-- ОБЛАСТЬ 2: ДОСТУПНЫЕ ПЛИТКИ СЛОГОВ -->
-        <div class="syllables-pool" id="syllablesPool"></div>
+        <div class="syllables-pool" id="syllablesPool" role="group"></div>
+        <div id="buildProgress" role="status"></div>
+        <div class="build-tools" id="buildTools">
+          <button type="button" class="btn-icon-tag" id="btnUndoLast" disabled></button>
+          <button type="button" class="btn-icon-tag" id="btnRepeatWord"></button>
+        </div>
 
         <!-- ОБЛАСТЬ 3: КАРТОЧКИ ВЫБОРА (ДЛЯ РЕЖИМОВ 2, 3, 4) -->
         <div class="choice-cards-grid" id="choiceCardsGrid" style="display: none;"></div>
 
         <!-- СООБЩЕНИЕ ОБ УСПЕХЕ ИЛИ ОШИБКЕ -->
-        <div class="feedback-banner" id="feedbackBanner"></div>
+        <div class="feedback-banner" id="feedbackBanner" role="status" aria-atomic="true"></div>
 
       </div>
 
@@ -967,16 +994,17 @@
   </main>
 
   <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ВВОДА СВОИХ СЛОВ УЧИТЕЛЕМ -->
-  <div class="modal-overlay" id="customWordsModal">
+  <div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="customTitle" data-noi18n id="customWordsModal">
     <div class="modal-card">
       <div class="modal-title">
         <i class="fa fa-pen-to-square" style="color:var(--brand-purple);"></i>
-        <span data-i18n="modal_custom_title">Пользовательский словарь учителя</span>
+        <span id="customTitle" data-i18n="modal_custom_title">Пользовательский словарь учителя</span>
       </div>
       <p style="font-size:0.88rem; color:var(--text-muted);" data-i18n="modal_custom_desc">
         Введите слова через запятую. Слоги разделяйте дефисом (например: ма-ма, ка-ран-даш, ра-ду-га):
       </p>
       <textarea class="modal-textarea" id="customWordsTextarea" placeholder="ма-ма, шко-ла, ка-ран-даш, ра-ду-га, ба-ра-бан"></textarea>
+      <p role="status" id="customError" hidden></p>
       <div class="modal-buttons-row">
         <button class="btn-sidebar-tool" id="btnCloseCustomModal" style="width:auto;" data-i18n="btn_close">Закрыть</button>
         <button class="btn-action-main" id="btnSaveCustomWords" style="width:auto;" data-i18n="btn_save_words">Сохранить</button>
@@ -1001,6 +1029,66 @@
     const DICTIONARIES = {"ru":[{"word":"мама","syllables":["ма","ма"],"topic":"family","hint":"👩 Родная мама"},{"word":"папа","syllables":["па","па"],"topic":"family","hint":"👨 Любимый папа"},{"word":"рыба","syllables":["ры","ба"],"topic":"animals","hint":"🐟 Плавает в воде"},{"word":"лиса","syllables":["ли","са"],"topic":"animals","hint":"🦊 Рыжая плутовка"},{"word":"заяц","syllables":["за","яц"],"topic":"animals","hint":"🐰 Длинные уши"},{"word":"парта","syllables":["пар","та"],"topic":"school","hint":"🪑 Школьный стол"},{"word":"книга","syllables":["кни","га"],"topic":"school","hint":"📖 Источник знаний"},{"word":"ручка","syllables":["руч","ка"],"topic":"school","hint":"🖊️ Пишет в тетради"},{"word":"пенал","syllables":["пе","нал"],"topic":"school","hint":"✏️ Домик для карандашей"},{"word":"школа","syllables":["шко","ла"],"topic":"school","hint":"🏫 Место учебы"},{"word":"солнце","syllables":["солн","це"],"topic":"nature","hint":"☀️ Светит на небе"},{"word":"река","syllables":["ре","ка"],"topic":"nature","hint":"🌊 Течет вдаль"},{"word":"ветер","syllables":["ве","тер"],"topic":"nature","hint":"💨 Дует в кронах деревьев"},{"word":"каша","syllables":["ка","ша"],"topic":"food","hint":"🥣 Полезный завтрак"},{"word":"груша","syllables":["гру","ша"],"topic":"food","hint":"🍐 Сладкий фрукт"},{"word":"банан","syllables":["ба","нан"],"topic":"food","hint":"🍌 Жёлтый и сладкий"},{"word":"собака","syllables":["со","ба","ка"],"topic":"animals","hint":"🐶 Верный друг человека"},{"word":"корова","syllables":["ко","ро","ва"],"topic":"animals","hint":"🐄 Дает полезное молоко"},{"word":"медведь","syllables":["мед","ведь"],"topic":"animals","hint":"🐻 Хозяин леса"},{"word":"воробей","syllables":["во","ро","бей"],"topic":"animals","hint":"🐦 Маленькая шустрая птичка"},{"word":"учитель","syllables":["у","чи","тель"],"topic":"school","hint":"🧑‍🏫 Учит детей в школе"},{"word":"ромашка","syllables":["ро","маш","ка"],"topic":"nature","hint":"🌼 Цветок с белыми лепестками"},{"word":"яблоко","syllables":["яб","ло","ко"],"topic":"food","hint":"🍎 Сочный плод на яблоне"},{"word":"молоко","syllables":["мо","ло","ко"],"topic":"food","hint":"🥛 Белый полезный напиток"},{"word":"малина","syllables":["ма","ли","на"],"topic":"food","hint":"🫐 Сладкая лесная ягода"},{"word":"береза","syllables":["бе","ре","за"],"topic":"nature","hint":"🌳 Белоствольное дерево"},{"word":"бабушка","syllables":["ба","буш","ка"],"topic":"family","hint":"👵 Печет вкусные пирожки"},{"word":"дедушка","syllables":["де","душ","ка"],"topic":"family","hint":"👴 Мудрый и добрый"},{"word":"черепаха","syllables":["че","ре","па","ха"],"topic":"animals","hint":"🐢 Носит панцирь на спине"},{"word":"земляника","syllables":["зем","ля","ни","ка"],"topic":"food","hint":"🍓 Ароматная лесная ягода"},{"word":"буратино","syllables":["бу","ра","ти","но"],"topic":"school","hint":"🪵 Сказочный деревянный мальчик"},{"word":"велосипед","syllables":["ве","ло","си","пед"],"topic":"family","hint":"🚲 Двухколесный транспорт"}],"kz":[{"word":"ана","syllables":["а","на"],"topic":"family","hint":"👩 Аяулы ана"},{"word":"әке","syllables":["ә","ке"],"topic":"family","hint":"👨 Ардақты әке"},{"word":"ата","syllables":["а","та"],"topic":"family","hint":"👴 Ақсақал ата"},{"word":"әже","syllables":["ә","же"],"topic":"family","hint":"👵 Мейірімді әже"},{"word":"бала","syllables":["ба","ла"],"topic":"family","hint":"🧒 Кішкентай бала"},{"word":"кітап","syllables":["кі","тап"],"topic":"school","hint":"📖 Білім қайнары"},{"word":"қалам","syllables":["қа","лам"],"topic":"school","hint":"🖊️ Жазу құралы"},{"word":"парта","syllables":["пар","та"],"topic":"school","hint":"🪑 Оқушы үстелі"},{"word":"сынып","syllables":["сы","нып"],"topic":"school","hint":"🏫 Оқу сыныбы"},{"word":"мектеп","syllables":["мек","теп"],"topic":"school","hint":"🏫 Алтын ұя мектеп"},{"word":"дәптер","syllables":["дәп","тер"],"topic":"school","hint":"📓 Жазу дәптері"},{"word":"жылқы","syllables":["жыл","қы"],"topic":"animals","hint":"🐎 Жүйрік жануар"},{"word":"сиыр","syllables":["си","ыр"],"topic":"animals","hint":"🐄 Сүт беретін мал"},{"word":"қоян","syllables":["қо","ян"],"topic":"animals","hint":"🐰 Қорқақ аң"},{"word":"балық","syllables":["ба","лық"],"topic":"animals","hint":"🐟 Суда жүзеді"},{"word":"түлкі","syllables":["түл","кі"],"topic":"animals","hint":"🦊 Қу аң"},{"word":"орман","syllables":["ор","ман"],"topic":"nature","hint":"🌲 Ағаштар мекені"},{"word":"бұлақ","syllables":["бұ","лақ"],"topic":"nature","hint":"💧 Мөлдір таза су"},{"word":"алма","syllables":["ал","ма"],"topic":"food","hint":"🍎 Тәтті қызыл жеміс"},{"word":"айран","syllables":["ай","ран"],"topic":"food","hint":"🥛 Ұлттық пайдалы сусын"},{"word":"оқушы","syllables":["о","қу","шы"],"topic":"school","hint":"🎒 Сабақ оқитын бала"},{"word":"қоңырау","syllables":["қо","ңы","рау"],"topic":"school","hint":"🔔 Үзіліске шақырады"},{"word":"бауырсақ","syllables":["бау","ыр","сақ"],"topic":"food","hint":"🥖 Дәмді ұлттық тағам"},{"word":"шаңырақ","syllables":["ша","ңы","рақ"],"topic":"family","hint":"⛺ Киіз үйдің төбесі"},{"word":"қарлығаш","syllables":["қар","лы","ғаш"],"topic":"animals","hint":"🕊️ Киелі құс"},{"word":"көбелек","syllables":["кө","бе","лек"],"topic":"nature","hint":"🦋 Әдемі қанатты жәндік"},{"word":"айдаһар","syllables":["ай","да","һар"],"topic":"nature","hint":"🐉 Ертегі кейіпкері"},{"word":"балабақша","syllables":["ба","ла","бақ","ша"],"topic":"school","hint":"🧸 Бүлдіршіндер мекені"},{"word":"құлыншағым","syllables":["құ","лын","ша","ғым"],"topic":"family","hint":"🐴 Еркелету сөзі"}],"en":[{"word":"tiger","syllables":["ti","ger"],"topic":"animals","hint":"🐅 Big wild cat"},{"word":"rabbit","syllables":["rab","bit"],"topic":"animals","hint":"🐰 Cute animal with long ears"},{"word":"pencil","syllables":["pen","cil"],"topic":"school","hint":"✏️ Used for writing"},{"word":"teacher","syllables":["teach","er"],"topic":"school","hint":"🧑‍🏫 Guides students"},{"word":"apple","syllables":["ap","ple"],"topic":"food","hint":"🍎 Sweet crisp fruit"},{"word":"banana","syllables":["ba","nan","a"],"topic":"food","hint":"🍌 Yellow fruit"},{"word":"elephant","syllables":["el","e","phant"],"topic":"animals","hint":"🐘 Huge gentle giant"},{"word":"computer","syllables":["com","pu","ter"],"topic":"school","hint":"💻 Smart electronic device"},{"word":"watermelon","syllables":["wa","ter","mel","on"],"topic":"food","hint":"🍉 Refreshing summer berry"}]};
     window.DICTIONARIES = DICTIONARIES;
 
+    const GAME_WORDS = {
+  "ru": {
+    "undo": "Отменить последний слог",
+    "again": "Ещё раз это слово",
+    "step": "Выбрано слогов",
+    "fix": "Проверь порядок слогов. Отмени последний слог и попробуй ещё раз.",
+    "review": "Перед уроком проверьте слова и границы слогов. Для казахского набора нужна проверка носителем языка. Озвучивание зависит от голосов на устройстве.",
+    "empty": "Для выбранных условий нет слов. Измените тему или число слогов.",
+    "listError": "Разделите каждое слово на слоги дефисами, без пустых частей. Пример: ма-ли-на.",
+    "listLabel": "Слова учителя с границами слогов",
+    "placeholder": "ма-ли-на, ма-ма",
+    "sound": "Звук",
+    "fullscreen": "Полный экран",
+    "draft": "Собранные слоги",
+    "practice": "Верно! Это повтор: счёт не изменился.",
+    "againTip": "Повтор этого слова не приносит второго балла.",
+    "noVoice": "На устройстве нет голоса для этого языка. Слово можно прочитать на экране.",
+    "slot": "Слог",
+    "pool": "Выбор слогов"
+  },
+  "kz": {
+    "undo": "Соңғы буынды қайтару",
+    "again": "Осы сөзді қайталау",
+    "step": "Таңдалған буын саны",
+    "fix": "Буындардың ретін тексер. Соңғы буынды қайтарып, қайтадан байқап көр.",
+    "review": "Сабақ алдында сөздер мен буын жігін тексеріңіз. Қазақша жинақты қазақ тілін ана тілі ретінде меңгерген маман тексеруі қажет. Дыбыстау құрылғыдағы дауыстарға байланысты.",
+    "empty": "Таңдалған шарттарға сай сөз жоқ. Тақырыпты немесе буын санын өзгертіңіз.",
+    "listError": "Әр сөздің буындарын дефиспен бөліңіз. Бос бөлік қалдырмаңыз. Мысалы: ба-ла.",
+    "listLabel": "Буынға бөлінген мұғалім сөздері",
+    "placeholder": "ба-ла, ә-ке",
+    "sound": "Дыбыс",
+    "fullscreen": "Толық экран",
+    "draft": "Құралған буындар",
+    "practice": "Дұрыс! Бұл қайталау: ұпай өзгерген жоқ.",
+    "againTip": "Осы сөзді қайталағанда қосымша ұпай берілмейді.",
+    "noVoice": "Құрылғыда осы тілге арналған дауыс жоқ. Сөзді экраннан оқуға болады.",
+    "slot": "Буын",
+    "pool": "Буындарды таңдау"
+  },
+  "en": {
+    "undo": "Undo last syllable",
+    "again": "Try this word again",
+    "step": "Syllables selected",
+    "fix": "Check the order of the syllables. Undo the last syllable and try again.",
+    "review": "Before class, check the words and syllable boundaries. The Kazakh set needs review by a native speaker. Speech depends on voices available on this device.",
+    "empty": "No words match these settings. Change the topic or syllable count.",
+    "listError": "Separate each word into syllables with hyphens, with no empty parts. Example: ti-ger.",
+    "listLabel": "Teacher words with syllable boundaries",
+    "placeholder": "ti-ger, pen-cil",
+    "sound": "Sound",
+    "fullscreen": "Full screen",
+    "draft": "Assembled syllables",
+    "practice": "Correct! This is a repeat: the score is unchanged.",
+    "againTip": "Repeating this word does not earn a second point.",
+    "noVoice": "No voice for this language is available on this device. Read the word on screen.",
+    "slot": "Syllable",
+    "pool": "Choose syllables"
+  }
+};
+
     // Экспортируемый модуль слогового процессора
     const SyllableProcessor = (() => {
       'use strict';
@@ -1012,15 +1100,15 @@
         const results = [];
 
         raw.forEach(entry => {
-          const clean = entry.trim();
+          const clean = entry.trim().normalize('NFC');
           if (!clean) return;
-          const parts = clean.split('-').map(s => s.trim().toLowerCase()).filter(Boolean);
-          if (parts.length >= 2) {
+          const parts = clean.split('-').map(s => s.trim().toLowerCase());
+          if (parts.length >= 2 && parts.every(part=>/^[\p{L}\p{M}]+$/u.test(part))) {
             results.push({
               word: parts.join(''),
               syllables: parts,
               topic: 'custom',
-              hint: parts.join('-')
+              hint: parts.join('')
             });
           }
         });
@@ -1062,10 +1150,10 @@
           if (p3 !== correctSplit) candidates.add(p3);
         }
 
-        while (candidates.size < 2) {
-          candidates.add(letters.slice(0, -2) + '-' + letters.slice(-2));
+        // A short word can have fewer than two distractors. Enumerate, never spin on the same split.
+        for (let cut=1;cut<letters.length && candidates.size<3;cut++){
+          const alt=letters.slice(0,cut)+'-'+letters.slice(cut);if(alt!==correctSplit)candidates.add(alt);
         }
-
         const res = Array.from(candidates).filter(c => c !== correctSplit).slice(0, 2);
         return res;
       }
@@ -1090,6 +1178,26 @@
       let assembledSyllables = [];
       let scoreCount = 0;
       let streakCount = 0;
+      let solved=false, attemptedWrong=false,credited=new Set();
+      const bankByLanguage={ru:[],kz:[],en:[]};
+      const ui=()=>GAME_WORDS[currentLang];
+      const button=id=>document.getElementById(id);
+      const locale=()=>currentLang==='kz'?'kk':currentLang;
+      function syncBuild() {
+        const active=currentTab==='build'&&!!currentWordObj;
+        button('buildTools').hidden=!active;
+        button('btnUndoLast').disabled=!active||solved||!assembledSyllables.length;
+        button('btnRepeatWord').disabled=!active;
+        button('buildProgress').textContent=active?ui().step+': '+assembledSyllables.length+' / '+currentWordObj.syllables.length:'';
+      }
+      function repeatWord() {
+        if(!currentWordObj || currentTab!=='build')return;
+        renderActiveGame();
+        const tile=button('syllablesPool').querySelector('button:not(:disabled)');if(tile)tile.focus();
+      }
+      button('btnUndoLast').addEventListener('click',()=>resetLastSyllable(true));
+      button('btnRepeatWord').addEventListener('click',repeatWord);
+
 
       // Синтезатор звуков
       const SoundFX = {
@@ -1137,8 +1245,9 @@
       };
 
       // Браузерное озвучивание слова (Web Speech API)
-      function speakWord(text) {
-        if (!('speechSynthesis' in window)) return;
+      function speakWord(text,manual=false) {
+        const note=button('voiceNote'), unavailable=()=>{if(manual)note.textContent=ui().noVoice;};
+        if (!('speechSynthesis' in window)) {unavailable();return;}
         try {
           window.speechSynthesis.cancel();
           const utterance = new SpeechSynthesisUtterance(text);
@@ -1146,8 +1255,13 @@
           if (currentLang === 'kz') utterance.lang = 'kk-KZ';
           else if (currentLang === 'en') utterance.lang = 'en-US';
           else utterance.lang = 'ru-RU';
+          const voices=window.speechSynthesis.getVoices();
+          const voice=voices.find(v=>v.lang.toLowerCase().split(/[-_]/)[0]===locale());
+          if(!voice){unavailable();return;}
+          note.textContent='';utterance.voice=voice;
+          if(manual)utterance.onerror=unavailable;
           window.speechSynthesis.speak(utterance);
-        } catch (e) {}
+        } catch (e) {unavailable();}
       }
 
       // Получение фильтрованного пула слов
@@ -1157,7 +1271,7 @@
 
         let basePool = DICTIONARIES[currentLang] || DICTIONARIES['ru'];
         if (topic === 'custom') {
-          basePool = customDictionary.length > 0 ? customDictionary : basePool;
+          basePool = customDictionary;
         } else if (topic !== 'all') {
           basePool = basePool.filter(w => w.topic === topic);
         }
@@ -1167,30 +1281,27 @@
           basePool = basePool.filter(w => w.syllables.length === req);
         }
 
-        if (!basePool || basePool.length === 0) {
-          basePool = DICTIONARIES[currentLang] || DICTIONARIES['ru'];
-        }
         return basePool;
       }
 
       // Выбор случайного нового слова
       function pickRandomWord() {
         const pool = getFilteredWords();
-        let next = pool[Math.floor(Math.random() * pool.length)];
-        let tries = 0;
-        while (currentWordObj && next.word === currentWordObj.word && pool.length > 1 && tries < 10) {
-          next = pool[Math.floor(Math.random() * pool.length)];
-          tries++;
-        }
-        currentWordObj = next;
+        const alternatives=pool.filter(w=>!currentWordObj||w.word!==currentWordObj.word);
+        const candidates=alternatives.length?alternatives:pool;
+        currentWordObj=candidates.length?candidates[Math.floor(Math.random()*candidates.length)]:null;
+        credited=new Set();
         renderActiveGame();
       }
 
       // Отрисовка активного режима
       function renderActiveGame() {
-        if (!currentWordObj) return;
-
-        hideFeedback();
+        button('voiceNote').textContent='';solved=false;attemptedWrong=false;assembledSyllables=[];syncBuild();hideFeedback();
+        if (!currentWordObj) {
+          button('wordHintText').textContent=ui().empty;button('taskInstructionText').textContent='';
+          for (const id of ['syllablesPool','assemblyLine','choiceCardsGrid']){const e=button(id);e.replaceChildren();e.style.display='none';}
+          return;
+        }
         document.getElementById('wordHintText').textContent = currentWordObj.hint || currentWordObj.word;
 
         const assemblyLine = document.getElementById('assemblyLine');
@@ -1218,12 +1329,6 @@
             slot.className = 'assembly-slot empty';
             slot.id = 'slot_' + i;
             slot.textContent = '___';
-            // Клик на слот сбрасывает последнюю букву
-            slot.addEventListener('click', () => {
-              if (assembledSyllables.length > 0) {
-                resetLastSyllable();
-              }
-            });
             assemblyLine.appendChild(slot);
           }
 
@@ -1233,12 +1338,12 @@
             .sort(() => Math.random() - 0.5);
 
           shuffledSyllables.forEach((item, poolIdx) => {
-            const tile = document.createElement('div');
+            const tile = document.createElement('button');tile.type='button';
             tile.className = 'syllable-tile';
             tile.id = 'poolTile_' + poolIdx;
             tile.textContent = item.text.toUpperCase();
-            tile.addEventListener('click', () => {
-              handleSyllableTileClick(item.text, poolIdx);
+            tile.addEventListener('click', (event) => {
+              handleSyllableTileClick(item.text, poolIdx,event.detail===0);
             });
             syllablesPool.appendChild(tile);
           });
@@ -1332,7 +1437,7 @@
           assemblyLine.appendChild(wholeWordSlot);
 
           const correctCount = currentWordObj.syllables.length;
-          const options = [1, 2, 3, 4];
+          const options = [...new Set([1,2,3,4,...(correctCount>4?[correctCount]:[])])];
 
           options.forEach(opt => {
             const card = document.createElement('button');
@@ -1353,9 +1458,9 @@
       }
 
       // Клик по плитке слога в режиме "Собери слово"
-      function handleSyllableTileClick(syllableText, poolIdx) {
+      function handleSyllableTileClick(syllableText, poolIdx,keyboard) {
         const targetCount = currentWordObj.syllables.length;
-        if (assembledSyllables.length >= targetCount) return;
+        if (solved || assembledSyllables.length >= targetCount || assembledSyllables.some(s=>s.poolIdx===poolIdx)) return;
 
         SoundFX.click();
         const currentSlotIdx = assembledSyllables.length;
@@ -1368,20 +1473,24 @@
         }
 
         if (tile) {
-          tile.classList.add('used');
+          tile.classList.add('used');tile.disabled=true;
         }
 
         assembledSyllables.push({ text: syllableText, poolIdx });
 
         // Если собраны все слоты - проверяем слово
+        syncBuild();
         if (assembledSyllables.length === targetCount) {
           checkAssembledWord();
+          if(keyboard)button(solved?'btnRepeatWord':'btnUndoLast').focus();
+        }else if(keyboard){
+          const next=button('syllablesPool').querySelector('button:not(:disabled)');if(next)next.focus();
         }
       }
 
       // Отмена последнего выбранного слога
-      function resetLastSyllable() {
-        if (assembledSyllables.length === 0) return;
+      function resetLastSyllable(restoreFocus=false) {
+        if (solved || assembledSyllables.length === 0) return;
         const last = assembledSyllables.pop();
         const slotIdx = assembledSyllables.length;
         const slot = document.getElementById('slot_' + slotIdx);
@@ -1392,62 +1501,60 @@
           slot.textContent = '___';
         }
         if (tile) {
-          tile.classList.remove('used');
+          tile.classList.remove('used');tile.disabled=false;
+          if(restoreFocus)tile.focus();
         }
-        hideFeedback();
+        button('assemblyLine').querySelectorAll('.wrong').forEach(el=>el.classList.remove('wrong'));
+        syncBuild();hideFeedback();
       }
 
       // Проверка собранного слова
       function checkAssembledWord() {
-        const userWord = assembledSyllables.map(s => s.text).join('').toLowerCase();
-        const correctWord = currentWordObj.syllables.join('').toLowerCase();
-
-        if (userWord === correctWord) {
-          document.querySelectorAll('.assembly-slot').forEach(s => s.classList.add('correct'));
+        const match=assembledSyllables.every((s,i)=>s.text===currentWordObj.syllables[i]);
+        if(match){
+          button('assemblyLine').querySelectorAll('.assembly-slot').forEach(s=>s.classList.add('correct'));
           handleSuccess();
-        } else {
-          document.querySelectorAll('.assembly-slot').forEach(s => s.classList.add('wrong'));
+        }else{
+          assembledSyllables.forEach((s,i)=>button('slot_'+i).classList.toggle('wrong',s.text!==currentWordObj.syllables[i]));
           handleFailure();
-          setTimeout(() => {
-            // Сброс неправильной попытки
-            while (assembledSyllables.length > 0) {
-              resetLastSyllable();
-            }
-          }, 800);
         }
       }
 
       function handleSuccess() {
-        scoreCount++;
-        streakCount++;
-        document.getElementById('valScore').textContent = scoreCount;
-        document.getElementById('valStreak').textContent = streakCount;
-        showFeedback('success', I18N[currentLang].feedback_correct);
+        if(solved)return;
+        solved=true;
+        const practice=credited.has(currentTab);
+        if(!practice){
+          credited.add(currentTab);scoreCount++;
+          if(!attemptedWrong)streakCount++;
+          button('valScore').textContent=scoreCount;button('valStreak').textContent=streakCount;
+        }
+        syncBuild();
+        button('choiceCardsGrid').querySelectorAll('button').forEach(b=>b.disabled=true);
+        showFeedback('success',practice?ui().practice:I18N[currentLang].feedback_correct);
         SoundFX.correct();
-        speakWord(currentWordObj.word);
-
-        setTimeout(() => {
-          pickRandomWord();
-        }, 1300);
+        if(SoundFX.enabled)speakWord(currentWordObj.word);
       }
 
       function handleFailure() {
-        streakCount = 0;
+        if(solved)return;
+        attemptedWrong=true;
+        if(!credited.has(currentTab))streakCount = 0;
         document.getElementById('valStreak').textContent = streakCount;
-        showFeedback('error', I18N[currentLang].feedback_wrong);
+        showFeedback('error', currentTab==='build'?ui().fix:I18N[currentLang].feedback_wrong);
         SoundFX.wrong();
       }
 
       function showFeedback(type, text) {
         const banner = document.getElementById('feedbackBanner');
         banner.className = 'feedback-banner ' + type;
-        banner.innerHTML = (type === 'success' ? '<i class="fa fa-circle-check"></i> ' : '<i class="fa fa-triangle-exclamation"></i> ') + text;
+        banner.textContent=(type==='success'?'✓ ':'')+text;banner.style.removeProperty('display');
       }
 
       function hideFeedback() {
         const banner = document.getElementById('feedbackBanner');
         banner.className = 'feedback-banner';
-        banner.style.display = 'none';
+        banner.textContent='';banner.style.removeProperty('display');
       }
 
       // Переключение вкладок
@@ -1467,9 +1574,30 @@
 
       // Переключение языка
       function applyLanguage(lang) {
-        currentLang = lang;
+        if(!Object.hasOwn(I18N,lang))return;
+        currentLang = lang;document.documentElement.lang=locale();
+        const pageCopy = ({"ru": {"title": "Собери слово по слогам — Тренажёр чтения для начальной школы | Ұстаз Лаб", "desc": "70 слов для чтения по слогам: 32 русских, 29 казахских и 9 английских. Четыре упражнения с нажатием или клавиатурой; можно добавить свои слова.", "locale": "ru_RU"}, "kz": {"title": "Буындардан сөз құра — Бастауыш сыныпқа арналған оқу тренажері | Ұстаз Лаб", "desc": "Буынға бөліп оқуға арналған 70 сөз: 32 орысша, 29 қазақша және 9 ағылшынша. Төрт жаттығуды басып немесе пернетақтамен орындауға және өз сөздеріңізді қосуға болады.", "locale": "kk_KZ"}, "en": {"title": "Build a word from syllables — Early reading practice | Ustaz Lab", "desc": "70 words: 32 Russian, 29 Kazakh and 9 English. Four keyboard- or tap-based activities. Add your own word list.", "locale": "en_US"}})[lang];
+        document.title = pageCopy.title;
+        document.querySelector('meta[name="description"]').content = pageCopy.desc;
+        document.querySelector('meta[property="og:title"]').content = pageCopy.title;
+        document.querySelector('meta[property="og:description"]').content = pageCopy.desc;
+        document.querySelector('meta[property="og:locale"]').content = pageCopy.locale;
+        customDictionary=bankByLanguage[lang];
+        try{
+          const saved=window.ULPrivate.session.getItem('ul_syllables_teacher_'+lang);
+          if(saved!==null){customDictionary=SyllableProcessor.parseCustomWords(saved);bankByLanguage[lang]=customDictionary;}
+        }catch{}
+        const d=ui();
+        button('btnUndoLast').textContent=d.undo;button('btnRepeatWord').textContent=d.again;button('btnRepeatWord').title=d.againTip;
+        button('dictionaryReview').textContent=d.review;
+        button('assemblyLine').setAttribute('aria-label',d.draft);button('syllablesPool').setAttribute('aria-label',d.pool);
+        button('btnSoundToggle').setAttribute('aria-label',d.sound);button('btnSoundToggle').title=d.sound;
+        button('btnSoundToggle').setAttribute('aria-pressed',String(SoundFX.enabled));
+        button('btnFullscreen').setAttribute('aria-label',d.fullscreen);button('btnFullscreen').title=d.fullscreen;
+        button('btnSpeakWord').title=I18N[lang].btn_listen;
+        button('customWordsTextarea').placeholder=d.placeholder;button('customWordsTextarea').setAttribute('aria-label',d.listLabel);
         document.querySelectorAll('.lang-btn').forEach(b => {
-          b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+          b.classList.toggle('active',b.dataset.lang===lang);b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
         });
 
         document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -1484,43 +1612,57 @@
 
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          applyLanguage(btn.getAttribute('data-lang'));
+          const lang=btn.dataset.lang,site=lang==='kz'?'kk':lang;
+          if(site!=='en' && window.UL_I18N && window.UL_I18N.lang!==site){window.UL_I18N.set(site);return;}
+          const url=new URL(location.href);url.searchParams.set('lang',site);history.replaceState(history.state,'',url);
+          applyLanguage(lang);
         });
       });
 
       // Модальное окно пользовательских слов учителя
-      const modal = document.getElementById('customWordsModal');
-      document.getElementById('btnOpenCustomModal').addEventListener('click', () => {
-        modal.style.display = 'flex';
+      const modal=button('customWordsModal'),textarea=button('customWordsTextarea'),savedInert=[];
+      function closeList(){
+        modal.style.display='none';
+        savedInert.splice(0).forEach(el=>el.inert=false);button('btnOpenCustomModal').focus();
+      }
+      button('btnOpenCustomModal').addEventListener('click',()=>{
+        modal.style.display='flex';button('customError').hidden=true;
+        textarea.value=customDictionary.map(w=>w.syllables.join('-')).join(', ');
+        [...document.body.children].filter(el=>el!==modal&&el.tagName!=='SCRIPT'&&!el.inert).forEach(el=>{el.inert=true;savedInert.push(el);});
+        textarea.focus();
       });
-
-      document.getElementById('btnCloseCustomModal').addEventListener('click', () => {
-        modal.style.display = 'none';
-      });
-
-      document.getElementById('btnSaveCustomWords').addEventListener('click', () => {
-        const val = document.getElementById('customWordsTextarea').value;
-        const parsed = SyllableProcessor.parseCustomWords(val);
-        if (parsed.length > 0) {
-          customDictionary = parsed;
-          document.getElementById('selectTopic').value = 'custom';
-          modal.style.display = 'none';
-          pickRandomWord();
-          alert('Сохранено ' + parsed.length + ' слов в пользовательский словарь!');
-        } else {
-          alert('Пожалуйста, введите слова через дефис (например: ма-ма, ка-ран-даш)');
+      button('btnCloseCustomModal').addEventListener('click',closeList);
+      modal.addEventListener('keydown',e=>{
+        if(e.key==='Escape'){e.preventDefault();closeList();}
+        if(e.key==='Tab'){
+          const last=button('btnSaveCustomWords');
+          if(e.shiftKey&&document.activeElement===textarea){e.preventDefault();last.focus();}
+          else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();textarea.focus();}
         }
+      });
+      button('btnSaveCustomWords').addEventListener('click',()=>{
+        const text=textarea.value.normalize('NFC'),parsed=SyllableProcessor.parseCustomWords(text);
+        const entries=text.split(/[,\n;]+/).filter(v=>v.trim());
+        if(!entries.length||parsed.length!==entries.length){
+          const error=button('customError');error.textContent=ui().listError;error.hidden=false;textarea.focus();return;
+        }
+        customDictionary=parsed;bankByLanguage[currentLang]=parsed;
+        try{window.ULPrivate.session.setItem('ul_syllables_teacher_'+currentLang,text);}catch{}
+        button('selectTopic').value='custom';button('selectSyllableCount').value='all';
+        closeList();pickRandomWord();
       });
 
       // Кнопки тулбара
       document.getElementById('btnNextWord').addEventListener('click', pickRandomWord);
       document.getElementById('btnSpeakWord').addEventListener('click', () => {
-        if (currentWordObj) speakWord(currentWordObj.word);
+        if (currentWordObj) speakWord(currentWordObj.word,true);
       });
 
       // Переключатель звука
       document.getElementById('btnSoundToggle').addEventListener('click', () => {
         SoundFX.enabled = !SoundFX.enabled;
+        button('btnSoundToggle').setAttribute('aria-pressed',String(SoundFX.enabled));
+        if(!SoundFX.enabled && 'speechSynthesis' in window)window.speechSynthesis.cancel();
         const icon = document.getElementById('soundIcon');
         icon.className = SoundFX.enabled ? 'fa fa-volume-high' : 'fa fa-volume-xmark';
       });
@@ -1538,12 +1680,14 @@
         }
       });
 
-      // Старт
-      pickRandomWord();
+      // Choose the word bank before rendering, not merely the translated labels.
+      let siteLanguage;try {siteLanguage=localStorage.getItem('ul_lang');}catch{}
+      const lang=[new URLSearchParams(location.search).get('lang'),siteLanguage,'ru'].find(v=>['ru','kk','kz','en'].includes(v));
+      applyLanguage(lang==='kk'?'kz':lang);
 
     })();
   </script>
 <script src="/assets/js/i18n.js?v=60"></script>
-<script src="/assets/js/brand.js?v=27" defer></script>
+<script src="/assets/js/brand.js?v=28" defer></script>
 </body>
 </html>

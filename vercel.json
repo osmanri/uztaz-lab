@@ -45,5 +45,10 @@
     "api/ai.js": {
       "maxDuration": 60
     }
+  },
+  "git": {
+    "deploymentEnabled": {
+      "dot/review-plan3-20261220": false
+    }
   }
 }

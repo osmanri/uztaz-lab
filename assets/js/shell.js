@@ -4,8 +4,8 @@
   'use strict';
   var KK = document.documentElement.lang === 'kk';
   function T(ru, kk) { return KK ? kk : ru; }
-  function get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
-  function set(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); return true; } catch (e) { return false; } }
+  function get(k) { try { return window.ULPrivate.local.getItem(k) || ''; } catch (e) { return ''; } }
+  function set(k, v) { try { if (v) window.ULPrivate.local.setItem(k, v); else window.ULPrivate.local.removeItem(k); return true; } catch (e) { return false; } }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   if (document.querySelector('.tabbar')) document.body.classList.add('has-tabbar');
@@ -53,31 +53,27 @@
   // Cloud sessions are separate from local lesson drafts and the Pro code.
   var accountKey = 'teacher-session', exitKey = 'teacher-signout';
   function account() {
-    try { return JSON.parse(localStorage.getItem(accountKey) || sessionStorage.getItem(accountKey)); } catch (_) { return null; }
+    try { var a=JSON.parse(window.ULPrivate.session.getItem(accountKey)||window.ULPrivate.local.getItem(accountKey));return a?.user?.id===window.ULPrivate.verifiedId?a:null; } catch (_) { return null; }
   }
   var idleKey='teacher-last-active', idleLimit=15*60*1000;
   function schoolSession(e) {
     try {
-      if (!sessionStorage.getItem(accountKey) || localStorage.getItem(accountKey)) return;
-      var last=Number(sessionStorage.getItem(idleKey)), now=Date.now();
+      if (!window.ULPrivate.session.getItem(accountKey) || window.ULPrivate.local.getItem(accountKey)) return;
+      var last=Number(window.ULPrivate.session.getItem(idleKey)), now=Date.now();
       if (last && now-last>=idleLimit) {
         window.ULFilesExit();
         return;
       }
-      if (!last || (e && e.isTrusted && now-last>1000)) sessionStorage.setItem(idleKey,String(now));
+      if (!last || (e && e.isTrusted && now-last>1000)) window.ULPrivate.session.setItem(idleKey,String(now));
     } catch (_) {}
   }
   function clearFiles() {
-    var previous=account();
-    if(previous?.user?.id){
-      localStorage.removeItem('lessons:'+previous.user.id);
-      sessionStorage.removeItem('lessons:'+previous.user.id);
-    }
-    sessionStorage.removeItem(idleKey);
+    // Old device records / file DB are quarantined, not erased by another login.
+    window.ULPrivate.session.removeItem(idleKey);
     window.dispatchEvent(new Event('teacher-exit'));
-    sessionStorage.removeItem(accountKey);
-    localStorage.removeItem(accountKey);
-    if (window.indexedDB) indexedDB.deleteDatabase('teacher-files');
+    window.ULPrivate.session.removeItem(accountKey);
+    window.ULPrivate.local.removeItem(accountKey);
+
   }
   window.ULFilesExit = function () {
     var auth = account();
@@ -99,11 +95,22 @@
   window.addEventListener('pageshow',function(){schoolSession();});
   document.addEventListener('visibilitychange',function(){schoolSession();});
   window.addEventListener('storage', function(e) {
-    if (e.key === exitKey) { sessionStorage.removeItem(accountKey); window.dispatchEvent(new Event('teacher-exit')); if (dlg && dlg.open) dlg.close(); }
+    if (e.key === exitKey) { window.ULPrivate.session.removeItem(accountKey); window.dispatchEvent(new Event('teacher-exit')); if (dlg && dlg.open) dlg.close(); }
   });
   window.addEventListener('pageshow', function(e){
     if (e.persisted && document.getElementById('teacherFiles')) location.reload();
   });
+  // Only a pointer gesture that begins and ends on the actual backdrop dismisses a dialog.
+  function dismissOutside(d) {
+    let began=false;
+    const outside=e=>{const r=d.getBoundingClientRect();return e.target===d &&
+      (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom);};
+    d.addEventListener('pointerdown',e=>{began=outside(e);});
+    d.addEventListener('click',e=>{if(began && outside(e))d.close();began=false;});
+  }
+  const dialogStyle=document.createElement('link');dialogStyle.rel='stylesheet';
+  dialogStyle.href='/assets/css/dialogs.css?v=1';document.head.append(dialogStyle);
+  var profileOpener;
   var dlg;
   function build() {
     dlg = document.createElement('dialog');
@@ -115,23 +122,24 @@
       '<section><a class="pbtn primary" id="pfFiles" href="/my#teacherFiles"></a><button type="button" class="pbtn" id="pfFilesExit"></button></section>' +
       '<section><h3>' + T('Подписка Pro', 'Pro жазылымы') + '</h3>' +
       '<p>' + T('Без кода: все инструменты и 6 материалов ИИ в сутки. С кодом Pro: до 60 материалов в час.', 'Кодсыз: барлық құралдар және тәулігіне 6 ЖИ материалы. Pro кодымен: сағатына 60 материалға дейін.') + '</p>' +
-      '<div class="row"><input type="text" id="pfCode" maxlength="60" autocomplete="off" placeholder="' + T('Код доступа', 'Қол жеткізу коды') + '" aria-label="' + T('Код Pro', 'Pro коды') + '"><button type="button" class="pbtn primary" id="pfCheck">' + T('Проверить', 'Тексеру') + '</button></div>' +
+      '<div class="row"><input type="text" id="pfCode" maxlength="60" autocomplete="off" aria-describedby="pfStatus" placeholder="' + T('Код доступа', 'Қол жеткізу коды') + '" aria-label="' + T('Код Pro', 'Pro коды') + '"><button type="button" class="pbtn primary" id="pfCheck">' + T('Проверить', 'Тексеру') + '</button></div>' +
       '<div class="status" id="pfStatus" role="status"></div></section>' +
       '<section><h3>' + T('Мои данные', 'Менің деректерім') + '</h3>' +
-      '<p>' + T('Уроки, материалы и избранное хранятся в этом браузере. Чтобы перенести их на другой компьютер, сохраните копию и загрузите её там.', 'Сабақтар, материалдар және таңдаулылар осы браузерде сақталады. Басқа компьютерге көшіру үшін көшірмені сақтап, сол жерде жүктеңіз.') + '</p>' +
-      '<div class="row"><button type="button" class="pbtn" id="pfExport">' + T('Сохранить копию', 'Көшірмені сақтау') + '</button><label class="pbtn" style="display:inline-flex;align-items:center">' + T('Загрузить копию', 'Көшірмені жүктеу') + '<input type="file" id="pfImport" accept="application/json,.json" hidden></label></div>' +
+      '<p>' + T('Копия содержит только записи текущего режима. Общий архив нельзя восстановить, пока владелец не подтверждён.', 'Көшірмеге тек ағымдағы режимнің жазбалары кіреді. Иесі расталмайынша ортақ мұрағат қалпына келтірілмейді.') + '</p>' +
+      '<div class="row"><button type="button" class="pbtn" id="pfExport">' + T('Сохранить копию', 'Көшірмені сақтау') + '</button><label class="pbtn" style="display:inline-flex;align-items:center">' + T('Восстановление недоступно', 'Қалпына келтіру қолжетімсіз') + '<input type="file" id="pfImport" accept="application/json,.json" hidden></label></div>' +
       '<div class="status" id="pfDataStatus" role="status"></div></section>' +
       '<section class="off-card" data-offline-card></section>' +
       '<section><h3>' + T('Разделы', 'Бөлімдер') + '</h3><div class="profile-links">' +
       LINKS.map(function (l) { return '<a href="' + l[0] + '"><i class="fa fa-' + l[1] + '" aria-hidden="true"></i>' + esc(l[2]) + '</a>'; }).join('') +
       '</div></section>' +
       '<section><button type="button" class="logout" id="pfLogout" data-action="logout">' + svg('logout') + '<span>' + T('Выйти из аккаунта', 'Аккаунттан шығу') + '</span></button>' +
-      '<p style="margin:8px 0 0">' + T('Выход удалит код Pro и офлайн-копии облачных файлов. Местные уроки останутся.', 'Pro коды мен бұлттағы файлдардың офлайн көшірмелері осы құрылғыдан өшіріледі. Материалдарыңыз сақталады.') + '</p></section>' +
+      '<p style="margin:8px 0 0">' + T('Выход закроет доступ к личным файлам и урокам. Скачанные файлы останутся в «Загрузках» или выбранной папке.','Аккаунттан шыққанда жеке файлдар мен сабақтарға кіру жабылады. Жүктелген файлдар «Жүктеулерде» не таңдаған қалтада қалады.') + '</p></section>' +
       '</div>';
     document.body.appendChild(dlg);
     var $ = function (id) { return dlg.querySelector('#' + id); };
     dlg.querySelector('.profile-close').onclick = function () { dlg.close(); };
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dismissOutside(dlg);
+    dlg.addEventListener('close',()=>{if(!dlg.open && profileOpener?.isConnected)profileOpener.focus({preventScroll:true});});
 
     function status(id, cls, msg) { var el = $(id); el.className = 'status ' + cls; el.textContent = msg; }
     function syncCode() {
@@ -155,24 +163,22 @@
       });
     };
     $('pfLogout').onclick = function () {
-      ULSheet.open(T('Выйти из аккаунта?', 'Аккаунттан шығасыз ба?'), T('Офлайн-копии облачных файлов и код Pro удалятся. Местные уроки и материалы останутся в этом браузере.', 'Pro коды мен бұлттағы файлдардың офлайн көшірмелері осы құрылғыдан өшіріледі. Сабақтар мен материалдар осы браузерде қалады.'), [
+      ULSheet.open(T('Выйти из аккаунта?', 'Аккаунттан шығасыз ба?'), T('Доступ к файлам и личным урокам закроется. Старые записи не будут удалены. На общем ПК удалите скачанные файлы из «Загрузок» или выбранной папки отдельно.','Файлдар мен жеке сабақтарға кіру жабылады. Бұрынғы жазбалар өшірілмейді. Ортақ компьютерде жүктелген файлдарды «Жүктеулерден» не таңдаған қалтадан бөлек өшіріңіз.'), [
         { icon: 'back', label: T('Остаться в профиле', 'Профильде қалу'), run: function (say, d) { d.close(); } },
         { icon: 'logout', label: T('Выйти из аккаунта', 'Аккаунттан шығу'), danger: true, run: function (say, d) {
           window.ULFilesExit();
           set('ai_code', '');
           d.close();
           syncCode();
-          status('pfStatus', 'ok', T('Вы вышли. Код Pro удалён с этого устройства.', 'Сіз шықтыңыз. Pro коды осы құрылғыдан өшірілді.'));
+          status('pfStatus', 'ok', T('Вы вышли. Доступ к личным записям закрыт.', 'Сіз шықтыңыз. Жеке жазбаларға кіру жабылды.'));
         } },
         // On someone else's computer the teacher's lessons should not stay behind
-        { icon: 'logout', label: T('Выйти и удалить мои данные', 'Шығу және деректерімді өшіру'), note: T('На этом компьютере удалятся уроки, работы, заметки, данные тренажёров и избранное. Отменить нельзя.', 'Осы браузерден сабақтар, жұмыстар, жазбалар, жаттығу деректері және таңдаулылар өшіріледі. Қайтару мүмкін емес.'), danger: true, run: function (say, d) {
+        { icon: 'logout', label: T('Удалить записи текущего режима и выйти', 'Ағымдағы режим жазбаларын өшіріп шығу'), note: T('Удалятся только записи текущего режима. Скрытый старый архив и другие аккаунты не изменятся. Это действие нельзя отменить.', 'Тек ағымдағы режим жазбалары өшіріледі. Жасырылған ескі мұрағат пен басқа аккаунттар өзгермейді. Бұл әрекетті кері қайтару мүмкін емес.'), danger: true, run: function (say, d) {
           try {
+            // Clear only the workspace that was open before signing out.
+            window.ULPrivate.local.clear();
+            window.ULPrivate.session.clear();
             window.ULFilesExit();
-            Object.keys(localStorage).forEach(function (k) {
-              if (k !== 'ul_lang' && (/^(ul_|ustazlab_|code_debugger_edit_|python_code_)/.test(k) ||
-                  k === 'economicSimulatorSave' || k === 'ai_code')) localStorage.removeItem(k);
-            });
-            sessionStorage.clear();
           } catch (e) {
             say(T('Не удалось полностью удалить данные. Очистите данные сайта в браузере.', 'Деректер толық өшірілмеді. Браузердегі сайт деректерін тазалаңыз.'));
             return;
@@ -185,8 +191,8 @@
     };
     // One copy of everything the teacher keeps in this browser (see ULBackup below)
     $('pfExport').onclick = function () {
-      ULBackup.save();
-      status('pfDataStatus', 'ok', T('Копия сохранена в загрузки. Загрузите её на другом компьютере здесь же, в профиле.', 'Көшірме жүктеулерге сақталды. Оны басқа компьютерде осы профильде жүктеңіз.'));
+      if(ULBackup.save()===false)return;
+      status('pfDataStatus', 'ok', T('Копия сохранена в загрузки. Файл содержит только записи текущего режима.', 'Көшірме жүктеулерге сақталды. Файлда тек ағымдағы режим жазбалары бар.'));
     };
     $('pfImport').onchange = function () {
       var f = this.files[0];
@@ -194,8 +200,10 @@
       if (!f) return;
       ULBackup.load(f).then(function (r) {
         status('pfDataStatus', 'ok', ULBackup.say(r));
-      }, function () { status('pfDataStatus', 'err', T('Это не копия данных Ұстаз Лаб.', 'Бұл Ұстаз Лаб деректерінің көшірмесі емес.')); });
+      }, function () { status('pfDataStatus', 'err', T('Импорт общего архива недоступен без подтверждения владельца.', 'Иесі расталмайынша ортақ мұрағатты импорттау мүмкін емес.')); });
     };
+    $('pfImport').disabled=true;
+    $('pfImport').parentElement.title=T('Общий архив нельзя восстановить без подтверждения владельца.','Иесі расталмайынша ортақ мұрағат қалпына келтірілмейді.');
     offRenderAll();
     syncCode();
   }
@@ -204,13 +212,13 @@
   var sheet, opener;
   window.ULSheet = {
     open: function (title, lead, rows) {
-      opener = document.activeElement;
+      if(!sheet?.open)opener = document.activeElement;
       if (!sheet) {
         sheet = document.createElement('dialog');
         sheet.className = 'profile ui-sheet';
         sheet.setAttribute('aria-labelledby', 'uiSheetTitle');
-        sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
-        sheet.addEventListener('close', function () { if (opener && opener.focus) opener.focus(); });
+        dismissOutside(sheet);
+        sheet.addEventListener('close', function () { if (!sheet.open && opener?.isConnected) opener.focus({preventScroll:true}); });
         document.body.appendChild(sheet);
       }
       sheet.innerHTML = '<div class="profile-in"><div class="profile-head"><h2 id="uiSheetTitle"></h2><button type="button" class="profile-close" aria-label="' + T('Закрыть', 'Жабу') + '">' + svg('close') + '</button></div>' +
@@ -232,6 +240,9 @@
         sheet.querySelector('.ui-rows').appendChild(b);
       });
       if (sheet.showModal) { if (!sheet.open) sheet.showModal(); } else sheet.setAttribute('open', '');
+      // The explicit safe row (e.g. Cancel) is first for confirmations; otherwise focus Close.
+      const firstSafe=rows[0]?.icon==='back' && !rows[0].danger ? sheet.querySelector('.ui-rows button') : null;
+      (firstSafe || sheet.querySelector('.profile-close')).focus({preventScroll:true});
       return { close: function () { sheet.close(); }, feedback: feedback };
     }
   };
@@ -466,51 +477,22 @@
 
 
   // ---------- Copy of the teacher's data, to move it to another computer ----------
-  // Everything the site keeps in this browser: materials, favourites, lessons, class memory, tool saves.
-  // Not the Pro code and not the language. Loading a copy adds materials and favourites to what is here
-  // (nothing is lost) and takes lesson and tool data from the copy.
+  // Export only the current v2 namespace. Old archives cannot prove ownership.
   var DATA_KEY = /^(ul_|ustazlab_|code_debugger_edit_|python_code_)|^economicSimulatorSave$/;
-  var LISTS = { ul_lib: 150, ul_fav: 200, ul_recent: 30 };
-  function parseList(v) { try { var a = JSON.parse(v); return Array.isArray(a) ? a : null; } catch (e) { return null; } }
-  function cleanMaterial(x) {
-    return { id: String(x.id), ts: +x.ts || Date.now(), task: String(x.task || 'other'), subject: String(x.subject || ''), grade: String(x.grade || ''), topic: String(x.topic || ''), text: x.text.slice(0, 30000), note: String(x.note || '').slice(0, 300) };
-  }
+
   window.ULBackup = {
     save: function () {
       var data = {};
-      try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (DATA_KEY.test(k) && k !== 'ul_lang') data[k] = localStorage.getItem(k); } } catch (e) {}
-      var blob = new Blob([JSON.stringify({ app: 'ustaz-lab', v: 2, saved: new Date().toISOString(), data: data })], { type: 'application/json' });
+      try { for (var i = 0; i < window.ULPrivate.local.length; i++) { var k = window.ULPrivate.local.key(i); if (DATA_KEY.test(k) && k !== 'ul_lang') data[k] = window.ULPrivate.local.getItem(k); } } catch (e) { window.ULToast?.(T('Копия недоступна.','Көшірме қолжетімсіз.')); return false; }
+      var blob = new Blob([JSON.stringify({ app: 'ustaz-lab', v: 3, saved: new Date().toISOString(), data: data })], { type: 'application/json' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'ustaz-lab-' + new Date().toISOString().slice(0, 10) + '.json';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
     },
-    load: function (file) {
-      return file.text().then(function (txt) {
-        var j = JSON.parse(txt), data;
-        if (Array.isArray(j)) data = { ul_lib: JSON.stringify(j) };
-        else if (j && j.app === 'ustaz-lab' && j.data && typeof j.data === 'object') data = j.data;
-        else if (j && j.app === 'ustaz-lab' && Array.isArray(j.items)) data = { ul_lib: JSON.stringify(j.items) }; // copy from the old "Мои материалы" button
-        else throw new Error('format');
-        var r = { materials: 0, other: 0 };
-        Object.keys(data).forEach(function (k) {
-          if (!DATA_KEY.test(k) || k === 'ul_lang' || data[k] == null) return;
-          var v = String(data[k]);
-          if (LISTS[k]) {
-            var mine = parseList(localStorage.getItem(k)) || [], have = {};
-            mine.forEach(function (x) { if (x && x.id != null) have[x.id] = 1; });
-            var fresh = (parseList(v) || []).filter(function (x) { return x && x.id != null && !have[x.id]; });
-            if (k === 'ul_lib') { fresh = fresh.filter(function (x) { return typeof x.text === 'string'; }).map(cleanMaterial); r.materials += fresh.length; }
-            if (!fresh.length) return;
-            var all = mine.concat(fresh);
-            if (k === 'ul_lib') all.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
-            localStorage.setItem(k, JSON.stringify(all.slice(0, LISTS[k])));
-          } else if (localStorage.getItem(k) !== v) { localStorage.setItem(k, v); r.other++; }
-        });
-        return r;
-      });
-    },
+    // A caller-supplied JSON label or filename is not proof of its origin.
+    load: function () { return Promise.reject(Error('Unverified archive')); },
     say: function (r) {
       var parts = [];
       parts.push(r.materials ? T('Добавлено материалов: ', 'Қосылған материалдар: ') + r.materials + '.' : T('Новых материалов в копии нет.', 'Көшірмеде жаңа материал жоқ.'));
@@ -543,9 +525,10 @@
       var pct = s && s.total ? Math.min(99, Math.round(s.done / s.total * 100)) : 0;
       return { cls: 'busy', pct: pct, text: T('Сохраняем сайт в этот браузер', 'Сайтты осы браузерге сақтап жатырмыз') + (pct ? ': ' + pct + '%' : '…') + ' ' + T('Можно спокойно работать.', 'Жұмысты жалғастыра беріңіз.') };
     }
-    if (!s.extra) return { cls: 'warn', save: true, text: T('Без интернета уже откроются материалы и экран урока. Включена экономия трафика, поэтому инструменты не сохранены.', 'Интернетсіз материалдар мен сабақ экраны ашылады. Трафикті үнемдеу қосулы, сондықтан құралдар сақталмады.') };
-    if (s.failed && s.failed.length) return { cls: 'warn', save: true, text: T('Почти всё сохранено. Остальное сохранится, когда вы снова откроете сайт с интернетом.', 'Барлығы дерлік сақталды. Қалғаны сайтты интернетпен қайта ашқанда сақталады.') };
-    return { cls: 'ok', text: T('Готово. Материалы, экран урока и все инструменты откроются в этом браузере даже без интернета.', 'Дайын. Материалдар, сабақ экраны және барлық құралдар осы браузерде интернетсіз де ашылады.') };
+    if (Array.isArray(s.failed)&&s.failed.some(function(u){return typeof u==='string'&&!/^https?:/.test(u);})) return {cls:'warn',save:true,text:T('Часть файлов сайта не сохранена. Полная работа без интернета пока не подтверждена.','Сайт файлдарының бір бөлігі сақталмады. Офлайн жұмыстың толық мүмкіндігі әлі расталған жоқ.')};
+    if (!s.extra) return { cls: 'warn', save: true, text: T('Страница материалов и экран урока сохранены. Для личных файлов нужен подтверждённый аккаунт. Из-за экономии трафика инструменты ещё не сохранены.','Материалдар беті мен сабақ экраны сақталды. Жеке файлдар үшін аккаунтты растау қажет. Трафикті үнемдеу қосулы болғандықтан, құралдар әлі сақталмады.') };
+    if (s.failed && s.failed.length) return { cls: 'warn', save: true, text: T('Не все ресурсы сайта сохранены. Снова откройте сайт с интернетом и повторите сохранение.','Сайттың барлық ресурсы сақталмады. Сайтты интернетке қосылып қайта ашыңыз да, сақтауды қайталаңыз.') };
+    return { cls: 'ok', text: T('Страницы сайта и инструменты готовы к работе без сети. Личные записи откроются после проверки аккаунта через интернет.', 'Сайт беттері мен құралдар желісіз жұмысқа дайын. Жеке жазбалар аккаунт интернет арқылы расталғаннан кейін ашылады.') };
   }
   function offRender(box) {
     var st = offState();
@@ -566,14 +549,14 @@
       p.prompt();
       p.userChoice.then(function (c) { if (c && c.outcome === 'accepted') offPersist(true); offRenderAll(); });
     }, true);
-    if (st.save && navigator.onLine) button('down', T('Сохранить всё сейчас', 'Барлығын қазір сақтау'), function () {
+    if (st.save && navigator.onLine) button('down', T('Сохранить сайт для работы без сети','Сайтты желісіз жұмыс істеу үшін сақтау'), function () {
       OFF.status = Object.assign({}, OFF.status, { busy: true, done: 0 }); offPersist(true); offPost({ type: 'save-all' }); offRenderAll();
     }, !OFF.prompt);
     var tip = '';
     if (OFF.installed) tip = T('Сайт установлен как приложение: открывайте его значком на рабочем столе или на экране телефона.', 'Сайт қолданба ретінде орнатылған: оны жұмыс үстеліндегі немесе телефон экранындағы белгішеден ашыңыз.');
     else if (OFF.ios) tip = T('На iPhone и iPad: в Safari нажмите «Поделиться», затем «На экран “Домой”». Сайт появится значком, как приложение.', 'iPhone мен iPad-та: Safari-де «Бөлісу», содан кейін «Басты экранға» түймесін басыңыз. Сайт қолданба сияқты белгіше болып шығады.');
     else if (!OFF.prompt) tip = T('Совет: добавьте сайт в закладки. Без интернета откройте его как обычно, по тому же адресу.', 'Кеңес: сайтты бетбелгіге қосыңыз. Интернетсіз оны әдеттегідей, сол мекенжаймен ашыңыз.');
-    tip += (tip ? ' ' : '') + T('Уроки и материалы ИИ хранятся в этом браузере. Чтобы работать на другом компьютере, нажмите «Сохранить копию» и загрузите файл там.', 'Сабақтар мен ЖИ материалдары осы браузерде сақталады. Басқа компьютерде жұмыс істеу үшін «Көшірмені сақтау» түймесін басып, файлды сонда жүктеңіз.');
+    tip += (tip ? ' ' : '') + T('Офлайн можно работать во временном режиме. Скачайте результат до выхода или закрытия вкладки.', 'Интернетсіз уақытша режимде жұмыс істеуге болады. Шығу немесе қойындыны жабу алдында нәтижені жүктеп алыңыз.');
     hint.textContent = tip;
   }
   function offRenderAll() { Array.prototype.forEach.call(document.querySelectorAll('[data-offline-card]'), offRender); }
@@ -588,13 +571,27 @@
   // This page came from the copy saved in the browser (sw.js marks it): the network did not answer
   var fromSaved = false;
   try { var nav = performance.getEntriesByType('navigation')[0]; fromSaved = !!(nav && nav.serverTiming && nav.serverTiming.some(function (t) { return t.name === 'ul-saved'; })); } catch (e) {}
+  function updateNotice(ready) {
+    var old=document.getElementById('ulUpdateNote');
+    if(old&&old.getAttribute('data-ready')==='yes')return;
+    var bar=old||document.createElement('aside');
+    bar.id='ulUpdateNote';bar.setAttribute('role','status');bar.setAttribute('data-noi18n','');
+    bar.setAttribute('data-ready',ready?'yes':'no');
+    bar.style.cssText='background:#edf4fb;color:#153452;padding:.6rem 1rem;text-align:center;font:500 .95rem/1.5 system-ui';
+    bar.textContent=ready?T('Обновление готово. Сохраните работу, закройте все вкладки сайта и откройте его снова.',
+      'Жаңарту дайын. Жұмысты сақтап, сайттың барлық қойындысын жауып, оны қайта ашыңыз.'):
+      T('Работа продолжается в прежней версии. Изменения пока не применены.',
+      'Жұмыс бұрынғы нұсқада жалғасады. Жаңарту әлі қолданылған жоқ.');
+    if(!old){var main=document.querySelector('main');if(main)main.before(bar);else document.body.prepend(bar);}
+  }
+  try{var held=performance.getEntriesByType('navigation')[0];if(held?.serverTiming?.some(t=>t.name==='ul-held'))updateNotice(false);}catch(e){}
   function offStrip() {
     var bar=document.getElementById('ulOffline');
     if(navigator.onLine&&!fromSaved){if(bar)bar.remove();return;}
     if(bar)return;
     bar=document.createElement('details');bar.id='ulOffline';bar.className='ul-site-offline';bar.setAttribute('data-noi18n','');
     var summary=document.createElement('summary');summary.textContent=T('Нет интернета','Интернет жоқ');
-    var message=document.createElement('p');message.textContent=T('Доступны сохранённые на этом устройстве страницы и файлы.','Осы құрылғыда сақталған беттер мен файлдар қолжетімді.');
+    var message=document.createElement('p');message.textContent=T('Откроются страницы, заранее сохранённые в этом браузере. Для личных файлов нужна проверка аккаунта через интернет. Без неё можно открыть свой архив .ulab с отдельным паролем в подготовленном разделе «Файлы».','Осы браузерде алдын ала сақталған беттер ашылады. Жеке файлдар үшін аккаунтты интернет арқылы растау қажет. Аккаунтқа кірмей-ақ алдын ала дайындалған «Файлдар» бөлімінде өз .ulab мұрағатыңызды бөлек құпиясөзбен аша аласыз.');
     bar.append(summary,message);
     var main=document.querySelector('main');
     if(main)main.before(bar);else document.body.prepend(bar);
@@ -614,7 +611,15 @@
     navigator.serviceWorker.startMessages && navigator.serviceWorker.startMessages();
     // A new version of the site took over while this page is open: let it save itself now, not on the next page
     navigator.serviceWorker.addEventListener('controllerchange', function () { offPost({ type: 'status' }); });
-    navigator.serviceWorker.register('/sw.js').then(function () {
+    navigator.serviceWorker.register('/sw.js').then(function (reg) {
+      function watch(){
+        if(reg.waiting&&navigator.serviceWorker.controller)updateNotice(true);
+        var w=reg.installing;
+        if(w)w.addEventListener('statechange',function(){
+          if(w.state==='installed'&&navigator.serviceWorker.controller)updateNotice(true);
+        });
+      }
+      watch();reg.addEventListener('updatefound',watch);
       // files this page loaded before the worker was running (fonts picked for this browser, pictures)
       var urls = (performance.getEntriesByType ? performance.getEntriesByType('resource') : []).map(function (r) { return r.name; });
       offPost({ type: 'warm', urls: urls });
@@ -631,13 +636,14 @@
     var out = document.getElementById('pfFilesExit');
     out.hidden = !user;
     out.style.display = user ? 'inline-flex' : 'none';
-    out.textContent = T('Выйти и убрать офлайн-файлы','Шығу және офлайн файлдарды өшіру');
+    out.textContent = T('Выйти из «Моих файлов»','«Файлдарым» бөлімінен шығу');
     out.onclick = window.ULFilesExit;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    dlg.querySelector('.profile-close').focus({preventScroll:true});
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-profile]');
-    if (b) { e.preventDefault(); openProfile(); }
+    if (b) { e.preventDefault(); profileOpener=b; openProfile(); }
   });
   if (location.hash === '#profile') openProfile();
 })();

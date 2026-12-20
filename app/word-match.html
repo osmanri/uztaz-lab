@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,7 +23,7 @@
   <meta name="twitter:description" content="Интерактивный тренажёр сопоставления слов, переводов, определений, формул и изображений для уроков.">
   <meta name="twitter:image" content="https://uztaz-lab.vercel.app/images/screenshot_word-match.jpg">
     <link rel="icon" type="image/svg+xml" href="images/fav-word-match.svg">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
   <style>
     :root {
       --brand-magenta: #9C00AE;
@@ -810,6 +810,32 @@
 <style id="ul-mobile-fix">@media(max-width:600px){.game-hud .no-print{flex-wrap:wrap;max-width:100%}}</style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<style>
+      .match-tools{display:grid;gap:.55rem;padding:0 0 1rem;max-width:55rem;color:#314763;font-size:.96rem}.match-tools[hidden]{display:none}
+      .match-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}.match-actions .btn{min-height:44px}
+      .match-actions .btn:disabled{color:#58697c;background:#f3f5f8;cursor:default}
+      #matchVoice[aria-pressed=true]{color:#134e3b;border-color:#27805a}
+      #matchVoiceNote:empty,#builderNotice:empty{display:none}#matchVoiceNote{color:#45566b}
+      #matchStatus{font-weight:650;min-height:1.6em}#matchStatus[data-kind=error],#builderNotice{color:#8b2c23}#matchStatus[data-kind=success]{color:#1d6047}
+      #gameModeContent button.match-card{font-family:inherit;width:100%;min-width:0;overflow-wrap:anywhere;word-break:normal;transform:none}
+      #gameModeContent .match-card{background:#fff;border:1px solid #919fb3;color:#172d50;border-radius:12px;box-shadow:none}
+      #gameModeContent .match-card.selected{background:#e8f0ff;border:2px solid #28569a;color:#163e78}
+      #gameModeContent .match-card.wrong{background:#fff1ed;border:2px solid #ad4431;color:#7b2c23}
+      #gameModeContent .match-card.matched{background:#edf8f3;border:2px solid #478269;color:#174e36;opacity:1}
+      .columns-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.match-col,.col-header{min-width:0;overflow-wrap:anywhere}
+      .match-card.matched{opacity:1;padding-right:1.8rem}.match-card.matched::after{color:#17653e;right:.45rem}
+      #gameModeContent button:focus-visible,.match-actions button:focus-visible,.end-card button:focus-visible{outline:3px solid #174d91;outline-offset:3px}
+      .end-card{max-height:90vh;overflow:auto}.end-screen{z-index:1000}.end-metric-box{min-width:0}
+      @media(max-width:650px){
+        header,.modes-bar{position:static}.header-container,.card-title,.card-title>div,.hud-metrics,.header-actions{flex-wrap:wrap;max-width:100%}
+        main{min-width:0;padding:.55rem;max-width:100%}.game-hud,.game-board-container,.card{padding:.75rem;min-width:0}
+        .columns-grid{gap:.5rem}.match-card{padding:.65rem .35rem;font-size:.95rem;min-height:54px}.col-header{font-size:.8rem}.end-card{padding:.9rem}
+        #tab-builder .card>div[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+        .builder-input{min-width:0}.modes-container{max-width:100%}#tab-builder .builder-table{min-width:610px}
+        .match-col{gap:.5rem}.match-tools{font-size:.9rem}
+      }
+      @media(prefers-reduced-motion:reduce){.match-card,.end-screen{animation:none!important;transition:none!important}}
+    </style><script src="/assets/js/tool-tab-title.js?v=1" defer data-ru="Word Match — Интерактивный тренажёр сопоставления | Ұстаз Лаб" data-kk="Сөздерді сәйкестендіру жаттықтырғышы"></script>
 </head>
 <body>
 
@@ -870,7 +896,7 @@
       <div class="game-hud">
         <div class="hud-left">
           <div>
-            <div class="hud-set-title" id="hudSetTitle">English A1 — Базовые слова</div>
+            <div class="hud-set-title" data-noi18n id="hudSetTitle">English A1 — Базовые слова</div>
             <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.25rem;">
               <span class="hud-set-category" id="hudSetCategory">Английский язык</span>
               <span style="font-size: 0.8rem; color: var(--text-muted);" id="hudPairCount">8 пар</span>
@@ -912,7 +938,11 @@
         <svg class="line-canvas-svg" id="lineCanvasSvg"></svg>
 
         <!-- Dynamic Game Containers for 5 Modes -->
-        <div id="gameModeContent">
+        <section class="match-tools no-print" id="matchTools" data-noi18n>
+          <p id="matchHow"></p><div class="match-actions"><button type="button" class="btn btn-outline" id="matchCancel" disabled></button><button type="button" class="btn btn-outline" id="matchVoice" aria-pressed="false" aria-describedby="matchVoiceNote"></button></div>
+          <small id="matchVoiceNote"></small><p id="matchStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+        </section>
+        <div id="gameModeContent" data-noi18n>
           <!-- Rendered dynamically -->
         </div>
       </div>
@@ -995,7 +1025,7 @@
 
         <!-- Pairs Table -->
         <div style="overflow-x: auto;">
-          <table class="builder-table" id="builderPairsTable">
+          <table class="builder-table" id="builderPairsTable" data-noi18n>
             <thead>
               <tr>
                 <th style="width: 50px;">#</th>
@@ -1011,7 +1041,7 @@
           </table>
         </div>
 
-        <div style="margin-top: 1rem; display: flex; gap: 0.75rem;">
+        <p id="builderNotice" role="status" data-noi18n></p><div style="margin-top: 1rem; display: flex; gap: 0.75rem;">
           <button class="btn btn-outline" id="btnAddPairRow">➕ Добавить пару</button>
         </div>
       </div>
@@ -1089,7 +1119,7 @@
   </main>
 
   <!-- End Game Modal -->
-  <div class="end-screen" id="endScreenModal">
+  <div class="end-screen" id="endScreenModal" data-noi18n role="dialog" aria-modal="true" aria-labelledby="endTitle" aria-describedby="endSubtitle">
     <div class="end-card">
       <div class="end-badge">🏆</div>
       <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--text);" id="endTitle">Отличная работа!</h2>
@@ -1495,7 +1525,7 @@
     const STORAGE_KEY = 'ustazlab_word_match_v1';
     function loadStorage() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = window.ULPrivate.local.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed.lang) STATE.lang = parsed.lang;
@@ -1509,7 +1539,7 @@
     }
     function saveStorage() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        window.ULPrivate.local.setItem(STORAGE_KEY, JSON.stringify({
           lang: STATE.lang,
           customSets: STATE.customSets,
           errorRegistry: STATE.errorRegistry,
@@ -1557,6 +1587,13 @@
     // --- INITIALIZATION ---
     document.addEventListener('DOMContentLoaded', () => {
       loadStorage();
+      let stored;try{stored=localStorage.getItem('ul_lang');}catch{}
+      const requested=new URLSearchParams(location.search).get('lang')||stored||STATE.lang;
+      STATE.lang=requested==='kk'?'kz':(Object.hasOwn(I18N,requested)?requested:'ru');
+      byId('matchVoice').addEventListener('click',()=>{if(!localVoice()){syncVoice();return;}voiceWanted=!voiceWanted;syncVoice();if(voiceWanted)announce(byId('matchStatus').textContent||msg().ready);else window.speechSynthesis.cancel();});
+      window.speechSynthesis?.addEventListener?.('voiceschanged',syncVoice);
+      byId('matchCancel').addEventListener('click',()=>clearChoice(true,true));
+      byId('gameBoardContainer').addEventListener('keydown',e=>{if(e.key==='Escape'&&(STATE.selectedLeft||STATE.selectedRight)){e.preventDefault();clearChoice(true,true);}});
       setupLocalization();
       setupTabs();
       setupGameModeButtons();
@@ -1574,7 +1611,10 @@
     function setupLocalization() {
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          setLanguage(btn.getAttribute('data-lang'));
+          const next=btn.dataset.lang,site=next==='kz'?'kk':next;
+          if(site!=='en'&&window.UL_I18N&&window.UL_I18N.lang!==site){window.UL_I18N.set(site);return;}
+          const u=new URL(location.href);u.searchParams.set('lang',site);history.replaceState(history.state,'',u);
+          setLanguage(next);restartCurrentGame();
         });
       });
       setLanguage(STATE.lang);
@@ -1582,7 +1622,17 @@
 
     function setLanguage(lang) {
       if (!I18N[lang]) return;
-      STATE.lang = lang;
+      STATE.lang = lang;document.documentElement.lang=lang==='kz'?'kk':lang;
+      const d=msg();byId('matchCancel').textContent=d.cancel;syncVoice();
+      const modes=lang==='kz'?['🎴 Карточкалар','🖐️ Сүйреп апару','〰️ Сызықпен қосу','🧠 Есте сақтау','🎯 Тест']:
+        lang==='en'?['🎴 Cards','🖐️ Drag & drop','〰️ Connect lines','🧠 Memory','🎯 Quiz']:
+        ['🎴 Карточки','🖐️ Перетаскивание','〰️ Соединить линиями','🧠 На память','🎯 Тест'];
+      ['cards','drag','lines','memory','choice'].forEach((id,i)=>{
+        const b=document.querySelector('[data-mode="'+id+'"]');b.textContent=modes[i];b.title=modes[i].slice(modes[i].indexOf(' ')+1);
+      });
+      const ids={btnEndPlayAgain:d.again,btnEndClose:d.close,btnEndReviewErrors:d.review,btnEndCopyStats:d.copy,endTitle:d.done};
+      for(const [id,label] of Object.entries(ids))byId(id).textContent=label;
+      document.querySelectorAll('.end-metric-label').forEach((e,i)=>e.textContent=[d.pair,d.errs,d.accuracy,d.time][i]);
       document.querySelectorAll('.lang-btn').forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-lang') === lang);
       });
@@ -1645,7 +1695,7 @@
       document.getElementById('hudSetCategory').innerText = set.category.toUpperCase();
 
       // Filter pairs
-      let sourcePairs = errorSubset ? errorSubset : [...set.pairs];
+      let sourcePairs = errorSubset ? [...errorSubset] : set.pairs.map((p,i)=>({...p,sourceKey:JSON.stringify([set.id,i])}));
       if (STATE.settings.shuffle) {
         sourcePairs.sort(() => Math.random() - 0.5);
       }
@@ -1653,11 +1703,12 @@
       const maxCount = Math.min(sourcePairs.length, parseInt(STATE.settings.numPairs) || 8);
       STATE.gamePairs = sourcePairs.slice(0, maxCount);
 
-      document.getElementById('hudPairCount').innerText = `${STATE.gamePairs.length} пар`;
+      document.getElementById('hudPairCount').innerText = msg().pair+': '+STATE.gamePairs.length;
       restartCurrentGame();
     }
 
     function restartCurrentGame() {
+      roundId++;over=false;roundErrors=new Set();
       // Clear line SVG
       const svg = document.getElementById('lineCanvasSvg');
       svg.innerHTML = '';
@@ -1686,7 +1737,7 @@
         return;
       }
 
-      STATE.timerInterval = setInterval(() => {
+      timerEl.textContent="00:00";STATE.timerInterval = setInterval(() => {
         STATE.elapsedSeconds = Math.floor((Date.now() - STATE.startTime) / 1000);
         const mins = String(Math.floor(STATE.elapsedSeconds / 60)).padStart(2, '0');
         const secs = String(STATE.elapsedSeconds % 60).padStart(2, '0');
@@ -1700,7 +1751,8 @@
     }
 
     function checkGameVictory() {
-      if (STATE.matchedCount >= STATE.gamePairs.length) {
+      if (!over && STATE.gamePairs.length && STATE.matchedCount >= STATE.gamePairs.length) {
+        over=true;
         if (STATE.timerInterval) clearInterval(STATE.timerInterval);
         playBeep('success');
         showEndScreen();
@@ -1713,6 +1765,8 @@
       container.innerHTML = '';
       const set = getActiveSet();
 
+      const tools=byId('matchTools');tools.hidden=!['cards','lines','drag'].includes(STATE.activeMode);
+      if(!tools.hidden){byId('matchHow').textContent=msg().how+(STATE.activeMode==='drag'?' '+msg().drag:'');byId('matchCancel').disabled=true;announce(msg().ready);}
       if (STATE.activeMode === 'cards') {
         renderModeCards(container, set);
       } else if (STATE.activeMode === 'drag') {
@@ -1726,226 +1780,88 @@
       }
     }
 
-    // --- MODE A: TWO COLUMN CLICK CARDS ---
-    function renderModeCards(container, set) {
-      const leftItems = STATE.gamePairs.map((p, i) => ({ text: p.left, pairIdx: i, hint: p.hint }));
-      const rightItems = STATE.gamePairs.map((p, i) => ({ text: p.right, pairIdx: i, hint: p.hint }));
-      
-      // Shuffle columns
-      leftItems.sort(() => Math.random() - 0.5);
-      rightItems.sort(() => Math.random() - 0.5);
-
-      container.innerHTML = `
-        <div class="columns-grid">
-          <div class="match-col" id="colLeft">
-            <div class="col-header">${set.colLeft || 'Колонка A'}</div>
-          </div>
-          <div class="match-col" id="colRight">
-            <div class="col-header">${set.colRight || 'Колонка B'}</div>
-          </div>
-        </div>
-      `;
-
-      const colL = document.getElementById('colLeft');
-      const colR = document.getElementById('colRight');
-
-      leftItems.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'match-card';
-        div.innerText = item.text;
-        div.setAttribute('data-side', 'left');
-        div.setAttribute('data-idx', item.pairIdx);
-        div.addEventListener('click', () => handleCardClick(div, 'left', item.pairIdx));
-        colL.appendChild(div);
-      });
-
-      rightItems.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'match-card';
-        div.innerText = item.text;
-        div.setAttribute('data-side', 'right');
-        div.setAttribute('data-idx', item.pairIdx);
-        div.addEventListener('click', () => handleCardClick(div, 'right', item.pairIdx));
-        colR.appendChild(div);
-      });
+    const GAME_TEXT={
+      ru:{how:'Выбери по одной карточке из разных колонок. Подойдут касание, Enter или пробел. Повторное нажатие или Esc отменяет выбор.',drag:'Можно перетащить левую карточку или просто выбрать две кнопки.',left:'Слева',right:'Справа',chosen:'Выбрано',cancel:'Снять выбор',reset:'Выбор снят.',wrong:'Не совпало. Попробуй другую пару.',yes:'Верно',done:'Все пары собраны.',pair:'Пар',errs:'Ошибок',voice:'Голосовые подсказки',noVoice:'На устройстве нет доступного локального русского голоса. Подсказки показаны текстом.',speakFail:'Голос недоступен. Прочитай подсказку на экране.',ready:'Выбери первую карточку.',saved:'Набор сохранён.',missing:'Заполни обе стороны каждой пары. Нужно минимум две полные пары.',again:'Играть снова',close:'Закрыть',review:'Повторить ошибки',copy:'Скопировать отчёт',accuracy:'Точность',time:'Время'},
+      kz:{how:'Екі бағаннан бір-бір карточка таңда. Түртуге, Enter не бос орын пернесін басуға болады. Таңдауды қайтару үшін қайта бас немесе Esc пернесін қолдан.',drag:'Сол жақтағы карточканы сүйреп апаруға немесе екі карточканы кезекпен таңдауға болады.',left:'Сол жақ',right:'Оң жақ',chosen:'Таңдалды',cancel:'Таңдаудан бас тарту',reset:'Таңдау алынды.',wrong:'Жұп сәйкес емес. Басқа жұпты таңда.',yes:'Дұрыс',done:'Барлық жұп табылды.',pair:'Жұп саны',errs:'Қателер',voice:'Дауыстық көмек',noVoice:'Құрылғыда қазақша оқитын жергілікті дауыс жоқ. Нұсқаулар мәтінмен берілген.',speakFail:'Дауыс қолжетімсіз. Экрандағы нұсқауды оқы.',ready:'Бірінші карточканы таңда.',saved:'Жинақ сақталды.',missing:'Әр жұптың екі жағын да толтыр. Кемінде екі толық жұп қажет.',again:'Қайта ойнау',close:'Жабу',review:'Қателерді қайталау',copy:'Есепті көшіру',accuracy:'Дәлдік',time:'Уақыт'},
+      en:{how:'Choose one card from each column. Tap, press Enter or Space. Choose it again or press Esc to cancel.',drag:'Drag a card from the left or simply select two cards.',left:'Left',right:'Right',chosen:'Selected',cancel:'Clear selection',reset:'Selection cleared.',wrong:'Not a match. Try another pair.',yes:'Matched',done:'All pairs matched.',pair:'Pairs',errs:'Errors',voice:'Voice cues',noVoice:'No local English voice is available on this device. Cues are shown as text.',speakFail:'Voice unavailable. Read the on-screen cue.',ready:'Choose the first card.',saved:'Set saved.',missing:'Complete both sides of each entry. At least two full pairs are needed.',again:'Play again',close:'Close',review:'Review mistakes',copy:'Copy report',accuracy:'Accuracy',time:'Time'}
+    };
+    const msg=()=>GAME_TEXT[STATE.lang]||GAME_TEXT.ru;
+    const byId=id=>document.getElementById(id);
+    const safeText=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    let voiceWanted=false,roundId=0,over=false,roundErrors=new Set();
+    const voiceLang=()=>STATE.lang==='kz'?'kk':STATE.lang;
+    function localVoice(){try{return window.speechSynthesis?.getVoices().find(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===voiceLang());}catch{return null;}}
+    function syncVoice(){
+      const control=byId('matchVoice'),v=localVoice();
+      if(!v)voiceWanted=false;
+      control.disabled=!v;control.textContent=msg().voice;control.setAttribute('aria-pressed',String(voiceWanted));
+      byId('matchVoiceNote').textContent=v?'':msg().noVoice;
     }
-
-    function handleCardClick(card, side, pairIdx) {
-      if (card.classList.contains('matched')) return;
-
-      if (side === 'left') {
-        document.querySelectorAll('#colLeft .match-card').forEach(c => c.classList.remove('selected'));
-        card.classList.add('selected');
-        STATE.selectedLeft = { el: card, idx: pairIdx };
-      } else {
-        document.querySelectorAll('#colRight .match-card').forEach(c => c.classList.remove('selected'));
-        card.classList.add('selected');
-        STATE.selectedRight = { el: card, idx: pairIdx };
-      }
-
-      // Check if both selected
-      if (STATE.selectedLeft && STATE.selectedRight) {
-        if (STATE.selectedLeft.idx === STATE.selectedRight.idx) {
-          // Success Match
-          playBeep('success');
-          STATE.selectedLeft.el.className = 'match-card matched';
-          STATE.selectedRight.el.className = 'match-card matched';
-          STATE.matchedCount++;
-          STATE.matchedPairs.add(STATE.selectedLeft.idx);
-          STATE.selectedLeft = null;
-          STATE.selectedRight = null;
-          updateHud();
-          checkGameVictory();
-        } else {
-          // Error Mismatch
-          playBeep('error');
-          STATE.errorsCount++;
-          recordPairError(STATE.selectedLeft.idx);
-          const leftEl = STATE.selectedLeft.el;
-          const rightEl = STATE.selectedRight.el;
-          leftEl.classList.add('wrong');
-          rightEl.classList.add('wrong');
-          setTimeout(() => {
-            leftEl.classList.remove('wrong', 'selected');
-            rightEl.classList.remove('wrong', 'selected');
-          }, 600);
-          STATE.selectedLeft = null;
-          STATE.selectedRight = null;
-          updateHud();
+    function announce(text,kind='info'){
+      const out=byId('matchStatus');out.textContent=text;out.dataset.kind=kind;
+      if(!voiceWanted)return;
+      try{const v=localVoice();if(!v){syncVoice();return;}
+        window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;
+        u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))byId('matchVoiceNote').textContent=msg().speakFail;};
+        window.speechSynthesis.speak(u);
+      }catch{byId('matchVoiceNote').textContent=msg().speakFail;}
+    }
+    function clearChoice(notice=false,focus=false){
+      const prior=STATE.selectedLeft||STATE.selectedRight;
+      document.querySelectorAll('#gameModeContent button[aria-pressed="true"]').forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false');});
+      STATE.selectedLeft=null;STATE.selectedRight=null;byId('matchCancel').disabled=true;
+      if(notice)announce(msg().reset);
+      if(focus&&prior?.el.isConnected&&!prior.el.disabled)prior.el.focus();
+    }
+    function renderModeCards(container,set){
+      const d=msg(),drag=STATE.activeMode==='drag';
+      container.innerHTML='<div class="columns-grid"><div class="match-col" id="colLeft"></div><div class="match-col" id="colRight"></div></div>';
+      for(const side of ['left','right']){
+        const box=byId(side==='left'?'colLeft':'colRight'),head=document.createElement('div');
+        head.className='col-header';head.textContent=(side==='left'?set.colLeft:set.colRight)||d[side];box.append(head);
+        const items=STATE.gamePairs.map((p,idx)=>({text:p[side],idx}));
+        if(STATE.settings.shuffle)for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}
+        for(const item of items){
+          const b=document.createElement('button');b.type='button';b.className='match-card';b.dataset.an='none';b.dataset.side=side;b.dataset.idx=item.idx;
+          b.textContent=item.text;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',d[side]+': '+item.text);
+          b.addEventListener('click',e=>pickCard(b,e.detail===0));
+          if(drag&&side==='left'){b.draggable=true;b.addEventListener('dragstart',e=>{if(b.disabled){e.preventDefault();return;}e.dataTransfer.setData('text/plain',String(item.idx));});}
+          if(drag&&side==='right'){b.addEventListener('dragover',e=>{if(!b.disabled)e.preventDefault();});
+            b.addEventListener('drop',e=>{e.preventDefault();const i=e.dataTransfer.getData('text/plain');if(!/^\d+$/.test(i)||b.disabled)return;
+              const l=byId('colLeft').querySelector('[data-idx="'+i+'"]');if(!l||l.disabled)return;clearChoice();pickCard(l,false);pickCard(b,false);});}
+          box.append(b);
         }
       }
     }
-
-    // --- MODE B: DRAG AND DROP ---
-    function renderModeDrag(container, set) {
-      const leftItems = STATE.gamePairs.map((p, i) => ({ text: p.left, pairIdx: i }));
-      const rightItems = STATE.gamePairs.map((p, i) => ({ text: p.right, pairIdx: i }));
-      leftItems.sort(() => Math.random() - 0.5);
-      rightItems.sort(() => Math.random() - 0.5);
-
-      container.innerHTML = `
-        <div class="columns-grid">
-          <div class="match-col" id="dragColLeft">
-            <div class="col-header">${set.colLeft || 'Перетащите отсюда'}</div>
-          </div>
-          <div class="match-col" id="dragColRight">
-            <div class="col-header">${set.colRight || 'Целевая колонка'}</div>
-          </div>
-        </div>
-      `;
-
-      const cL = document.getElementById('dragColLeft');
-      const cR = document.getElementById('dragColRight');
-
-      leftItems.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'match-card draggable-item';
-        div.innerText = item.text;
-        div.draggable = true;
-        div.setAttribute('data-idx', item.pairIdx);
-
-        div.addEventListener('dragstart', (e) => {
-          e.dataTransfer.setData('text/plain', item.pairIdx);
-          div.classList.add('selected');
-        });
-        div.addEventListener('dragend', () => div.classList.remove('selected'));
-
-        cL.appendChild(div);
-      });
-
-      rightItems.forEach(item => {
-        const zone = document.createElement('div');
-        zone.className = 'drag-target-zone';
-        zone.setAttribute('data-idx', item.pairIdx);
-        zone.innerHTML = `<div class="match-card" style="width:100%; border:none; box-shadow:none;">${item.text}</div>`;
-
-        zone.addEventListener('dragover', (e) => {
-          e.preventDefault();
-          zone.classList.add('drag-over');
-        });
-        zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
-        zone.addEventListener('drop', (e) => {
-          e.preventDefault();
-          zone.classList.remove('drag-over');
-          const draggedIdx = parseInt(e.dataTransfer.getData('text/plain'));
-          if (draggedIdx === item.pairIdx) {
-            playBeep('success');
-            zone.className = 'match-card matched';
-            const matchedLeft = document.querySelector(`#dragColLeft .draggable-item[data-idx="${draggedIdx}"]`);
-            if (matchedLeft) matchedLeft.className = 'match-card matched';
-            STATE.matchedCount++;
-            updateHud();
-            checkGameVictory();
-          } else {
-            playBeep('error');
-            STATE.errorsCount++;
-            recordPairError(draggedIdx);
-            zone.classList.add('wrong');
-            setTimeout(() => zone.classList.remove('wrong'), 500);
-            updateHud();
-          }
-        });
-
-        cR.appendChild(zone);
-      });
+    function pickCard(card,keyboard){
+      if(card.disabled||over)return;
+      const d=msg(),side=card.dataset.side,other=side==='left'?'right':'left',key=side==='left'?'selectedLeft':'selectedRight';
+      if(STATE[key]?.el===card){clearChoice(true,true);return;}
+      document.querySelectorAll('#gameModeContent .wrong').forEach(c=>c.classList.remove('wrong'));
+      if(STATE[key]){STATE[key].el.classList.remove('selected');STATE[key].el.setAttribute('aria-pressed','false');}
+      STATE[key]={el:card,idx:Number(card.dataset.idx)};card.classList.add('selected');card.setAttribute('aria-pressed','true');byId('matchCancel').disabled=false;
+      const l=STATE.selectedLeft,r=STATE.selectedRight;
+      if(!l||!r){announce(d.chosen+': '+d[side]+', '+card.textContent+'.');
+        if(keyboard)byId(other==='left'?'colLeft':'colRight').querySelector('button:not(:disabled)')?.focus();return;}
+      // Consume one authored pair, not either visible row number. Identical face values are interchangeable, never merged.
+      const left=STATE.gamePairs[l.idx].left,right=STATE.gamePairs[r.idx].right;
+      const id=STATE.gamePairs.findIndex((p,i)=>!STATE.matchedPairs.has(i)&&p.left===left&&p.right===right);
+      clearChoice();
+      if(id<0){
+        l.el.classList.add('wrong');r.el.classList.add('wrong');STATE.errorsCount++;
+        const errIdx=STATE.gamePairs.findIndex((p,i)=>!STATE.matchedPairs.has(i)&&p.left===left);
+        if(errIdx>=0)recordPairError(errIdx);
+        playBeep('error');updateHud();announce(d.wrong,'error');if(keyboard)l.el.focus();return;
+      }
+      STATE.matchedPairs.add(id);STATE.matchedCount=STATE.matchedPairs.size;
+      for(const b of [l.el,r.el]){b.classList.add('matched');b.disabled=true;b.draggable=false;b.removeAttribute('aria-pressed');}
+      if(STATE.activeMode==='lines')drawLineBetweenCards(l.el,r.el);
+      updateHud();if(STATE.matchedCount===STATE.gamePairs.length){checkGameVictory();return;}
+      playBeep('success');announce(d.yes+': '+left+' — '+right+'. '+STATE.matchedCount+' / '+STATE.gamePairs.length,'success');
+      if(keyboard)byId('colLeft').querySelector('button:not(:disabled)')?.focus();
     }
-
-    // --- MODE C: SVG CONNECTING LINES ---
-    function renderModeLines(container, set) {
-      renderModeCards(container, set);
-      const svg = document.getElementById('lineCanvasSvg');
-      svg.innerHTML = '';
-
-      // Re-route click handling to draw connecting SVG lines
-      let firstEl = null;
-
-      document.querySelectorAll('#gameBoardContainer .match-card').forEach(card => {
-        card.onclick = (e) => {
-          if (card.classList.contains('matched')) return;
-          if (!firstEl) {
-            firstEl = card;
-            card.classList.add('selected');
-          } else {
-            if (firstEl.getAttribute('data-side') === card.getAttribute('data-side')) {
-              firstEl.classList.remove('selected');
-              firstEl = card;
-              card.classList.add('selected');
-              return;
-            }
-
-            const idx1 = parseInt(firstEl.getAttribute('data-idx'));
-            const idx2 = parseInt(card.getAttribute('data-idx'));
-
-            if (idx1 === idx2) {
-              playBeep('success');
-              firstEl.className = 'match-card matched';
-              card.className = 'match-card matched';
-
-              // Draw SVG line connecting cards
-              drawLineBetweenCards(firstEl, card);
-
-              STATE.matchedCount++;
-              updateHud();
-              checkGameVictory();
-            } else {
-              playBeep('error');
-              STATE.errorsCount++;
-              recordPairError(idx1);
-              firstEl.classList.add('wrong');
-              card.classList.add('wrong');
-              const el1 = firstEl;
-              const el2 = card;
-              setTimeout(() => {
-                el1.classList.remove('wrong', 'selected');
-                el2.classList.remove('wrong', 'selected');
-              }, 500);
-            }
-            firstEl = null;
-          }
-        };
-      });
-    }
-
+    function renderModeDrag(container,set){renderModeCards(container,set);}
+    function renderModeLines(container,set){renderModeCards(container,set);}
     function drawLineBetweenCards(el1, el2) {
       const board = document.getElementById('gameBoardContainer').getBoundingClientRect();
       const r1 = el1.getBoundingClientRect();
@@ -1967,7 +1883,7 @@
 
     // --- MODE D: MEMORY FLIP CARDS ---
     function renderModeMemory(container) {
-      const cards = [];
+      const generation=roundId;const cards = [];
       STATE.gamePairs.forEach((p, idx) => {
         cards.push({ id: idx, side: 'A', text: p.left });
         cards.push({ id: idx, side: 'B', text: p.right });
@@ -1978,22 +1894,29 @@
       const grid = document.getElementById('memoryGrid');
 
       cards.forEach(c => {
-        const cardDiv = document.createElement('div');
-        cardDiv.className = 'memory-card';
+        const cardDiv = document.createElement('button');cardDiv.type='button';
+        cardDiv.className='memory-card';cardDiv.dataset.an='none';cardDiv.dataset.side=c.side;
+        const numbered=(STATE.lang==='kz'?'Карточка':(STATE.lang==='en'?'Card':'Карточка'))+' '+(grid.childElementCount+1);
+        cardDiv.setAttribute('aria-label',numbered);cardDiv.setAttribute('aria-pressed','false');
         cardDiv.setAttribute('data-pair-id', c.id);
         cardDiv.innerHTML = `
           <div class="memory-card-face memory-card-back">⚡</div>
-          <div class="memory-card-face memory-card-front">${c.text}</div>
+          <div class="memory-card-face memory-card-front">${safeText(c.text)}</div>
         `;
 
         cardDiv.addEventListener('click', () => {
           if (cardDiv.classList.contains('flipped') || cardDiv.classList.contains('matched') || STATE.memoryFlipped.length >= 2) return;
           cardDiv.classList.add('flipped');
-          STATE.memoryFlipped.push({ el: cardDiv, id: c.id });
+          cardDiv.setAttribute('aria-label',numbered+': '+c.text);cardDiv.setAttribute('aria-pressed','true');
+          STATE.memoryFlipped.push({el:cardDiv,id:c.id,side:c.side,text:c.text,label:numbered});
 
           if (STATE.memoryFlipped.length === 2) {
             const [c1, c2] = STATE.memoryFlipped;
-            if (c1.id === c2.id) {
+            const l=c1.side==='A'?c1:c2,r=c1.side==='B'?c1:c2;
+            const found=c1.side===c2.side?-1:STATE.gamePairs.findIndex((p,i)=>!STATE.matchedPairs.has(i)&&p.left===l.text&&p.right===r.text);
+            if (found>=0) {
+              STATE.matchedPairs.add(found);
+              for(const picked of [c1,c2]){picked.el.disabled=true;picked.el.removeAttribute('aria-pressed');}
               playBeep('success');
               c1.el.classList.add('matched');
               c2.el.classList.add('matched');
@@ -2004,11 +1927,12 @@
             } else {
               playBeep('error');
               STATE.errorsCount++;
-              recordPairError(c1.id);
+              const first=STATE.gamePairs.findIndex((p,i)=>!STATE.matchedPairs.has(i)&&p[c1.side==='A'?'left':'right']===c1.text);if(first>=0)recordPairError(first);
               setTimeout(() => {
                 c1.el.classList.remove('flipped');
                 c2.el.classList.remove('flipped');
-                STATE.memoryFlipped = [];
+                for(const picked of [c1,c2]){picked.el.setAttribute('aria-pressed','false');picked.el.setAttribute('aria-label',picked.label);}
+                if(generation===roundId)STATE.memoryFlipped = [];
               }, 900);
               updateHud();
             }
@@ -2026,22 +1950,23 @@
         return;
       }
 
-      const currentPair = STATE.gamePairs[STATE.choiceCurrentIndex];
+      let answered=false;const generation=roundId;const currentPair = STATE.gamePairs[STATE.choiceCurrentIndex];
 
       // Form 4 options: 1 correct, 3 distractors
       const distractors = STATE.gamePairs
-        .filter((_, idx) => idx !== STATE.choiceCurrentIndex)
+        // Never present another authored meaning of the same prompt as a wrong answer.
+        .filter(p=>!STATE.gamePairs.some(t=>t.left===currentPair.left&&t.right===p.right))
         .map(p => p.right)
         .sort(() => Math.random() - 0.5)
         .slice(0, 3);
       
-      const options = [currentPair.right, ...distractors].sort(() => Math.random() - 0.5);
+      const options = [...new Set([currentPair.right,...distractors])].sort(() => Math.random() - 0.5);
 
       container.innerHTML = `
         <div class="choice-game-wrap">
           <div class="choice-prompt-card">
-            <div class="choice-prompt-title">Вопрос ${STATE.choiceCurrentIndex + 1} из ${STATE.gamePairs.length}</div>
-            <div class="choice-prompt-word">${currentPair.left}</div>
+            <div class="choice-prompt-title">${STATE.lang==='kz'?'Сұрақ':STATE.lang==='en'?'Question':'Вопрос'} ${STATE.choiceCurrentIndex + 1} / ${STATE.gamePairs.length}</div>
+            <div class="choice-prompt-word">${safeText(currentPair.left)}</div>
           </div>
           <div class="choice-options-grid" id="choiceOpts"></div>
         </div>
@@ -2050,17 +1975,19 @@
       const optsBox = document.getElementById('choiceOpts');
       options.forEach(optText => {
         const btn = document.createElement('button');
-        btn.className = 'choice-btn';
+        btn.className='choice-btn';btn.dataset.an='none';
         btn.innerText = optText;
         btn.onclick = () => {
+          if(answered||over)return;
           if (optText === currentPair.right) {
+            answered=true;optsBox.querySelectorAll("button").forEach(b=>b.disabled=true);
             playBeep('success');
             btn.style.background = 'var(--success-light)';
             btn.style.borderColor = 'var(--success)';
             STATE.matchedCount++;
             updateHud();
             setTimeout(() => {
-              STATE.choiceCurrentIndex++;
+              if(roundId!==generation)return;STATE.choiceCurrentIndex++;
               renderActiveMode();
             }, 400);
           } else {
@@ -2080,12 +2007,12 @@
     function recordPairError(pairIdx) {
       const p = STATE.gamePairs[pairIdx];
       if (!p) return;
-      const key = `${p.left}|${p.right}`;
-      if (!STATE.errorRegistry[key]) {
+      const key = p.sourceKey||JSON.stringify([STATE.currentSetId,p.left,p.right,pairIdx]);
+      roundErrors.add(key);if (!STATE.errorRegistry[key]) {
         STATE.errorRegistry[key] = {
           left: p.left,
           right: p.right,
-          setName: getActiveSet().title,
+          sourceKey:key, setName: getActiveSet().title,
           errors: 0
         };
       }
@@ -2111,21 +2038,29 @@
 
       const errBtn = document.getElementById('btnEndReviewErrors');
       errBtn.style.display = STATE.errorsCount > 0 ? 'inline-flex' : 'none';
+      const d=msg(),summary=d.pair+': '+STATE.matchedCount+'. '+d.errs+': '+STATE.errorsCount+'. '+d.accuracy+': '+accuracy+'%.';
+      byId('endSubtitle').textContent=summary;announce(d.done+' '+summary,'success');byId('btnEndPlayAgain').focus();
     }
 
     function setupModalAndActions() {
+      const modal=byId('endScreenModal');
+      modal.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();byId('btnEndClose').click();return;}
+        if(e.key!=='Tab')return;const bs=[...modal.querySelectorAll('button')].filter(b=>b.offsetWidth&&!b.disabled);
+        if(e.shiftKey&&document.activeElement===bs[0]){e.preventDefault();bs.at(-1).focus();}
+        else if(!e.shiftKey&&document.activeElement===bs.at(-1)){e.preventDefault();bs[0].focus();}});
       document.getElementById('btnRestartGame').addEventListener('click', restartCurrentGame);
       document.getElementById('btnEndPlayAgain').addEventListener('click', () => {
         document.getElementById('endScreenModal').classList.remove('show');
-        restartCurrentGame();
+        restartCurrentGame();(byId('colLeft')?.querySelector('button')||byId('btnRestartGame')).focus();
       });
       document.getElementById('btnEndClose').addEventListener('click', () => {
         document.getElementById('endScreenModal').classList.remove('show');
+        byId('btnRestartGame').focus();
       });
 
       document.getElementById('btnEndReviewErrors').addEventListener('click', () => {
         document.getElementById('endScreenModal').classList.remove('show');
-        startErrorReviewFromGame();
+        startErrorReviewFromGame(true);
       });
 
       document.getElementById('btnEndCopyStats').addEventListener('click', () => {
@@ -2150,17 +2085,17 @@
       });
     }
 
-    function startErrorReviewFromGame() {
-      const errorKeys = Object.keys(STATE.errorRegistry);
+    function startErrorReviewFromGame(onlyThisRound=false) {
+      const errorKeys = onlyThisRound===true?[...roundErrors]:Object.keys(STATE.errorRegistry);
       if (errorKeys.length === 0) {
         alert('Ошибок нет! Отличная память!');
         return;
       }
       const errorPairs = errorKeys.map(k => ({
         left: STATE.errorRegistry[k].left,
-        right: STATE.errorRegistry[k].right
+        sourceKey:k,right: STATE.errorRegistry[k].right
       }));
-      loadSetAndStartGame(STATE.currentSetId, errorPairs);
+      loadSetAndStartGame(STATE.currentSetId, errorPairs);switchTab('game');
     }
 
     // --- TAB 2: SETS LIBRARY ---
@@ -2196,16 +2131,16 @@
         reader.onload = (ev) => {
           try {
             const parsed = JSON.parse(ev.target.result);
-            if (Array.isArray(parsed.customSets)) {
+            if (Array.isArray(parsed?.customSets) && parsed.customSets.every(set => set && Array.isArray(set.pairs) && set.pairs.every(p => p && typeof p.left === 'string' && typeof p.right === 'string'))) {
               STATE.customSets = STATE.customSets.concat(parsed.customSets);
               saveStorage();
               renderSetsGrid();
-              alert(`Успешно импортировано наборов: ${parsed.customSets.length}`);
+              alert(window.ULToolMessage('setsImported', undefined, parsed.customSets.length));
             } else {
-              alert('Ошибка формата файла JSON!');
+              alert(window.ULToolMessage('setsNeeded'));
             }
           } catch (err) {
-            alert('Не удалось прочитать JSON: ' + err.message);
+            alert(window.ULToolMessage('jsonRead') + '\n' + window.ULToolMessage('detail') + err.message);
           }
         };
         reader.readAsText(file);
@@ -2229,14 +2164,14 @@
         card.innerHTML = `
           <div>
             <div class="set-top">
-              <div class="set-icon">${s.icon || '📖'}</div>
+              <div class="set-icon">${safeText(s.icon || '📖')}</div>
               <span class="hud-set-category">${s.pairs.length} пар</span>
             </div>
-            <div class="set-title">${s.title}</div>
-            <div class="set-desc">${s.desc || 'Образовательный набор для сопоставления.'}</div>
+            <div class="set-title" data-noi18n>${safeText(s.title)}</div>
+            <div class="set-desc" data-noi18n>${safeText(s.desc || 'Образовательный набор для сопоставления.')}</div>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">${s.colLeft || 'A'} ➔ ${s.colRight || 'B'}</span>
+            <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">${safeText(s.colLeft || 'A')} ➔ ${safeText(s.colRight || 'B')}</span>
             <button class="btn btn-sm btn-brand">Выбрать</button>
           </div>
         `;
@@ -2293,14 +2228,15 @@
 
       tr.innerHTML = `
         <td style="font-weight:700; color:var(--text-muted);">${rowIdx}</td>
-        <td><input type="text" class="builder-input in-left" value="${left}" placeholder="Слово / Понятие"></td>
-        <td><input type="text" class="builder-input in-right" value="${right}" placeholder="Перевод / Определение"></td>
-        <td><input type="text" class="builder-input in-hint" value="${hint}" placeholder="Подсказка"></td>
+        <td><input type="text" class="builder-input in-left" value="${safeText(left)}" placeholder="Слово / Понятие"></td>
+        <td><input type="text" class="builder-input in-right" value="${safeText(right)}" placeholder="Перевод / Определение"></td>
+        <td><input type="text" class="builder-input in-hint" value="${safeText(hint)}" placeholder="Подсказка"></td>
         <td>
           <button class="btn btn-sm btn-outline btn-del-row" style="color:var(--danger);">🗑️</button>
         </td>
       `;
 
+      tr.querySelectorAll('input').forEach((b,i)=>b.setAttribute('aria-label',(i===2?'?':i===0?msg().left:msg().right)+' '+rowIdx));
       tr.querySelector('.btn-del-row').addEventListener('click', () => {
         tr.remove();
       });
@@ -2324,8 +2260,8 @@
         }
       });
 
-      if (pairs.length < 2) {
-        alert('Заполните минимум 2 пары для создания набора!');
+      if (pairs.length < 2 || [...byId('builderPairsTbody').rows].some(row=>{const x=[...row.querySelectorAll('input')].map(b=>b.value.trim());return x.some(Boolean)&&(!x[0]||!x[1]);})) {
+        byId('builderNotice').textContent=msg().missing;
         return;
       }
 
@@ -2342,9 +2278,9 @@
 
       STATE.customSets.push(newSet);
       saveStorage();
-      alert('Набор успешно сохранен!');
+      byId('builderNotice').textContent='';
       loadSetAndStartGame(newSet.id);
-      switchTab('game');
+      switchTab('game');byId('colLeft')?.querySelector('button')?.focus();announce(msg().saved+' '+msg().ready);
     }
 
     // --- TAB 4: ERROR REVISION ---
@@ -2385,10 +2321,10 @@
         const item = STATE.errorRegistry[k];
         html += `
           <tr>
-            <td><strong>${item.left}</strong></td>
-            <td>${item.right}</td>
-            <td><span class="hud-set-category">${item.setName}</span></td>
-            <td><span style="color:var(--danger); font-weight:800;">${item.errors}</span></td>
+            <td><strong>${safeText(item.left)}</strong></td>
+            <td>${safeText(item.right)}</td>
+            <td><span class="hud-set-category">${safeText(item.setName)}</span></td>
+            <td><span style="color:var(--danger); font-weight:800;">${safeText(item.errors)}</span></td>
           </tr>
         `;
       });
@@ -2446,7 +2382,9 @@
     }
 
   </script>
+<script src="/assets/js/tool-dialog-copy.js?v=2"></script>
 <script src="/assets/js/i18n.js?v=60"></script>
-<script src="/assets/js/brand.js?v=27" defer></script>
+<script src="/assets/js/brand.js?v=28" defer></script>
+<script src="/assets/js/tool-control-names.js?v=1" defer></script>
 </body>
 </html>

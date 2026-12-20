@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -532,6 +532,7 @@
 <style id="ul-mobile-fix">@media(max-width:600px){.nav-pills-custom{flex-wrap:wrap;max-width:100%}}</style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<script src="/assets/js/tool-tab-title.js?v=1" defer data-ru="Генератор математических примеров онлайн | Ұстаз Лаб" data-kk="Арифметикалық мысалдар құрастыру"></script>
 </head>
 <body>
 
@@ -705,17 +706,17 @@
               <div class="col-6">
                 <span class="small text-muted" data-i18n="rangeA">Число 1 (от / до):</span>
                 <div class="input-group input-group-sm mt-1">
-                  <input type="number" id="minAInput" class="form-control" value="2">
+                  <input type="number" id="minAInput" data-range-name="0" class="form-control" value="2">
                   <span class="input-group-text">—</span>
-                  <input type="number" id="maxAInput" class="form-control" value="50">
+                  <input type="number" id="maxAInput" data-range-name="1" class="form-control" value="50">
                 </div>
               </div>
               <div class="col-6">
                 <span class="small text-muted" data-i18n="rangeB">Число 2 (от / до):</span>
                 <div class="input-group input-group-sm mt-1">
-                  <input type="number" id="minBInput" class="form-control" value="2">
+                  <input type="number" id="minBInput" data-range-name="2" class="form-control" value="2">
                   <span class="input-group-text">—</span>
-                  <input type="number" id="maxBInput" class="form-control" value="20">
+                  <input type="number" id="maxBInput" data-range-name="3" class="form-control" value="20">
                 </div>
               </div>
             </div>
@@ -819,9 +820,9 @@
                 <i class="fa-solid fa-sliders text-primary"></i>
                 <span data-i18n="printSettingsTitle">Настройки рабочего листа</span>
               </h3>
-              <button id="btnTriggerPrint" class="btn-ustazlab-primary">
+              <button id="btnTriggerPrint" data-command="browser-print" class="btn-ustazlab-primary">
                 <i class="fa-solid fa-print"></i>
-                <span data-i18n="btnPrint">Распечатать / Сохранить в PDF</span>
+                <span data-i18n="btnPrint">Печать в браузере</span>
               </button>
             </div>
 
@@ -897,7 +898,7 @@
           catalog: 'Каталог',
           appTitle: 'Генератор математических примеров',
           appSubtitle: 'Создание наборов математических заданий, выражений и проверочных карточек',
-          export: 'Экспорт',
+          export: 'Скачать JSON',
           import: 'Импорт',
           copy: 'Копировать',
           modeTeacher: 'Режим учителя',
@@ -931,7 +932,7 @@
           btnCheck: 'Проверить ответы',
           btnRetry: 'Пройти повторно',
           printSettingsTitle: 'Настройки рабочего листа',
-          btnPrint: 'Распечатать / Сохранить в PDF',
+          btnPrint: 'Печать в браузере',
           printColsLabel: 'Количество колонок:',
           printCols1: '1 колонка (крупно)',
           printCols2: '2 колонки (компактно)',
@@ -956,12 +957,12 @@
           catalog: 'Каталог',
           appTitle: 'Математикалық мысалдар генераторы',
           appSubtitle: 'Математикалық тапсырмалар, өрнектер мен тексеру карточкаларын құрастыру',
-          export: 'Экспорт',
+          export: 'JSON жүктеу',
           import: 'Импорт',
           copy: 'Көшіру',
           modeTeacher: 'Мұғалім режимі',
           modeStudent: 'Оқушы режимі',
-          modePrint: 'Басып шығару (А4)',
+          modePrint: 'Баспа парағы (A4)',
           btnGenerate: 'Мысалдар құрастыру',
           btnShuffle: 'Араластыру',
           settingsTitle: 'Құрастыру параметрлері',
@@ -977,8 +978,8 @@
           operationsLabel: 'Амалдар:',
           countLabel: 'Мысалдар саны:',
           rangesLabel: 'Сандар ауқымы:',
-          rangeA: '1-сан (дейін / кейін):',
-          rangeB: '2-сан (дейін / кейін):',
+          rangeA: '1-сан (ең кіші / ең үлкен):',
+          rangeB: '2-сан (ең кіші / ең үлкен):',
           constraintsLabel: 'Шектеулер:',
           noNegative: 'Теріс жауаптарға тыйым салу',
           exactDivision: 'Тек қалдықсыз бөлу',
@@ -990,7 +991,7 @@
           btnCheck: 'Жауаптарды тексеру',
           btnRetry: 'Қайта орындау',
           printSettingsTitle: 'Жұмыс парағының баптаулары',
-          btnPrint: 'Басып шығару / PDF сақтау',
+          btnPrint: 'Браузерде басып шығару',
           printColsLabel: 'Бағандар саны:',
           printCols1: '1 баған (ірі)',
           printCols2: '2 баған (ықшам)',
@@ -1015,7 +1016,7 @@
           catalog: 'Catalog',
           appTitle: 'Math Problem Generator',
           appSubtitle: 'Generate worksheets, arithmetic expressions and math flashcards',
-          export: 'Export',
+          export: 'Download JSON',
           import: 'Import',
           copy: 'Copy',
           modeTeacher: 'Teacher Mode',
@@ -1049,7 +1050,7 @@
           btnCheck: 'Check Answers',
           btnRetry: 'Retry Problems',
           printSettingsTitle: 'Worksheet Settings',
-          btnPrint: 'Print / Save as PDF',
+          btnPrint: 'Print in browser',
           printColsLabel: 'Columns:',
           printCols1: '1 column (large)',
           printCols2: '2 columns (compact)',
@@ -1611,6 +1612,10 @@
         });
 
         const dict = I18N[lang] || I18N.ru;
+        const rangeNames=lang==='kz'?['Бірінші санның ең кіші мәні','Бірінші санның ең үлкен мәні','Екінші санның ең кіші мәні','Екінші санның ең үлкен мәні']:
+          lang==='en'?['First number minimum','First number maximum','Second number minimum','Second number maximum']:
+          ['Минимум первого числа','Максимум первого числа','Минимум второго числа','Максимум второго числа'];
+        document.querySelectorAll('[data-range-name]').forEach(el=>el.setAttribute('aria-label',rangeNames[el.dataset.rangeName]));
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const key = el.dataset.i18n;
           if (dict[key]) {
@@ -1692,12 +1697,12 @@
         reader.onload = function (ev) {
           try {
             const data = JSON.parse(ev.target.result);
-            if (!data || typeof data !== 'object') throw new Error('Некорректный JSON');
-            if (!Array.isArray(data.problems) || data.problems.length === 0) throw new Error('В файле нет массива заданий');
+            if (!data || typeof data !== 'object' || Array.isArray(data)) return alert(window.ULToolMessage('objectNeeded'));
+            if (!Array.isArray(data.problems) || data.problems.length === 0) return alert(window.ULToolMessage('problemsNeeded'));
 
             if (data.problems.length > 200 || data.problems.some(p => !p || typeof p.textDisplay !== 'string' || !p.textDisplay.includes('____') ||
                 p.textDisplay.length > 500 || !['string','number'].includes(typeof p.answer) || String(p.answer).length > 100 ||
-                (p.solution != null && typeof p.solution !== 'string'))) throw new Error('Некорректные задания');
+                (p.solution != null && typeof p.solution !== 'string'))) return alert(window.ULToolMessage('problemsInvalid'));
             STATE.problems = data.problems.map((p, i) => ({
               id: 'import_' + i,
               a: p.a,
@@ -1714,9 +1719,9 @@
 
             renderAllViews();
             saveToLocalStorage();
-            alert('Набор заданий успешно загружен!');
+            alert(window.ULToolMessage('problemsImported'));
           } catch (err) {
-            alert('Ошибка чтения файла: ' + err.message);
+            alert(window.ULToolMessage('jsonRead') + '\n' + window.ULToolMessage('detail') + err.message);
           } finally {
             e.target.value = '';
           }
@@ -1754,7 +1759,7 @@
             allowParentheses: STATE.allowParentheses,
             problems: STATE.problems
           };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          window.ULPrivate.local.setItem(STORAGE_KEY, JSON.stringify(data));
         } catch (e) {
           console.warn('LocalStorage save failed:', e);
         }
@@ -1762,7 +1767,7 @@
 
       function loadFromLocalStorage() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = window.ULPrivate.local.getItem(STORAGE_KEY);
           if (raw) {
             const data = JSON.parse(raw);
             if (data && typeof data === 'object') {
@@ -1953,7 +1958,8 @@
       document.addEventListener('DOMContentLoaded', init);
     })();
   </script>
+<script src="/assets/js/tool-dialog-copy.js?v=2"></script>
 <script src="/assets/js/i18n.js?v=60"></script>
-<script src="/assets/js/brand.js?v=27" defer></script>
+<script src="/assets/js/brand.js?v=28" defer></script>
 </body>
 </html>

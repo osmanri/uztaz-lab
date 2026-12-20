@@ -1,17 +1,21 @@
+import {projectStudent} from '../assets/js/student-screen.js?v=3';
 export const $ = (id) => document.getElementById(id);
 export const value = (id) => $(id).value.trim();
 export const { esc, render, wordDownload, copyText } = window.ULLib;
 export const attr = (v) => esc(v).replaceAll('"', '&quot;');
 export function read(key, fallback, store = 'localStorage') {
   try {
-    return JSON.parse(window[store].getItem('ul_' + key)) ?? fallback;
+    return JSON.parse((store === 'sessionStorage' ? window.ULPrivate.session : window.ULPrivate.local).getItem('ul_' + key)) ?? fallback;
   } catch {
     return fallback;
   }
 }
 export function write(key, data, store = 'localStorage') {
   try {
-    window[store].setItem('ul_' + key, JSON.stringify(data));
+    const target=store==='sessionStorage'?window.ULPrivate.session:window.ULPrivate.local;
+    const old=target.getItem('ul_'+key);
+    if(old!==null)JSON.parse(old); // Never overwrite a malformed previous record as if it were empty.
+    target.setItem('ul_'+key,JSON.stringify(data));
     return true;
   } catch {
     notify(
@@ -27,12 +31,12 @@ export const lang = (() => {
   const preferred = new URLSearchParams(location.search).get('lang');
   if (['ru', 'kk'].includes(preferred)) {
     try {
-      localStorage.setItem('ul_lang', preferred);
+      window.ULPrivate.local.setItem('ul_lang', preferred);
     } catch {}
     return preferred;
   }
   try {
-    return localStorage.getItem('ul_lang') === 'kk' ? 'kk' : 'ru';
+    return window.ULPrivate.local.getItem('ul_lang') === 'kk' ? 'kk' : 'ru';
   } catch {
     return 'ru';
   }
@@ -74,13 +78,15 @@ export function print(html) {
   $('print').innerHTML = html;
   window.print();
 }
-export function display(pages, caption) {
+export function display(pages, caption, allowStudent=false) {
   let index = 0;
   const dialog = $('show');
   function draw() {
-    $('stage').innerHTML = `<div class="row"><b>${esc(caption)}</b>${btn('closeShow', '×')}</div>
+    $('stage').innerHTML = `<div class="row"><b>${t('Предпросмотр учителя','Мұғалімнің алдын ала қарауы')} · ${esc(caption)}</b>${btn('closeShow', '×')}</div>
       <div class="screen">${esc(pages[index])}</div><div class="row center">
-      ${btn('prev', '←')} ${index + 1} / ${pages.length} ${btn('next', '→')}</div>`;
+      ${btn('prev', '←')} ${index + 1} / ${pages.length} ${btn('next', '→')}</div>
+      ${allowStudent?btn('projectShown',t('Разрешить и показать только эту страницу','Тек осы бетті көрсетуге рұқсат беру')):''}`;
+    if(allowStudent)$('projectShown').onclick=()=>{const text=String(pages[index]||'');if(text)projectStudent({text},()=>{dialog.showModal();$('projectShown').focus();});};
     $('prev').disabled = index === 0;
     $('next').disabled = index === pages.length - 1;
     $('prev').onclick = () => {
@@ -101,7 +107,7 @@ export function display(pages, caption) {
   dialog.showModal();
 }
 
-export async function generate(id, params, accept) {
+export async function generate(id, params, accept, incomplete) {
   const b = $(id);
   if (b.disabled) return;
   const status = b.parentElement.nextElementSibling;
@@ -128,7 +134,10 @@ export async function generate(id, params, accept) {
         ),
       );
     }
-    if (resp.status !== 'success' || !resp.text) throw Error(resp.message || t('Нет ответа', 'Жауап жоқ'));
+    if(incomplete&&(resp.status==='incomplete'||(resp.status==='success'&&!String(resp.text||'').trim()))){
+      status.textContent='';incomplete(typeof resp.text==='string'?resp.text:'',resp.status==='incomplete');return;
+    }
+    if (resp.status !== 'success' || typeof resp.text!=='string' || !resp.text.trim()) throw Error(resp.message || t('Нет ответа', 'Жауап жоқ'));
     status.textContent = '';
     accept(resp.text);
   } catch (err) {

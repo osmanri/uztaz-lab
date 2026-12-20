@@ -1,10 +1,11 @@
-import { setupClasses, initialContext, saveContext } from './classes.js?v=1';
+await globalThis.window?.ULPrivate?.ready;
+import { setupClasses, initialContext, saveContext } from './classes.js?v=2';
 import { $, value, lang, t, read, formatDate } from './common.js';
-import { planner } from './planner.js?v=11';
+import { planner } from './planner.js?v=17';
 import { norm } from './model.js';
 import { games } from './games.js';
-import { board } from './board.js?v=6';
-import { scanner } from './scan.js?v=4';
+import { board } from './board.js?v=11';
+import { scanner } from './scan.js?v=5';
 
 document.documentElement.lang = lang;
 document.title = t('Мой урок', 'Менің сабағым') + ' | Ұстаз Лаб';
@@ -43,7 +44,7 @@ $('context').innerHTML =
 </div><div id="myClasses"></div><datalist id="classes"></datalist><datalist id="subjects"></datalist><datalist id="topics"></datalist>`;
 $('today').textContent = formatDate(new Date());
 try {
-  $('pro').value = localStorage.getItem('ai_code') || '';
+  $('pro').value = window.ULPrivate.local.getItem('ai_code') || '';
 } catch {}
 const transfer = read('remedy', null, 'sessionStorage');
 const initial = transfer || initialContext();
@@ -52,7 +53,7 @@ const updateClasses = setupClasses();
 const refresh = planner(transfer, updateClasses);
 if (transfer) {
   saveContext();
-  sessionStorage.removeItem('ul_remedy');
+  window.ULPrivate.session.removeItem('ul_remedy');
 }
 $('context').oninput = (e) => {
   if ($('myClasses').contains(e.target) || e.target.id === 'pro') return;

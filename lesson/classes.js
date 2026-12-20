@@ -5,13 +5,9 @@ const key = ({ grade, subject }) =>
   JSON.stringify([norm(grade), subject.trim().toLowerCase().replace(/\s+/g, ' ')]);
 
 function scope() {
-  const shared = sessionStorage.getItem('teacher-session');
-  const id = JSON.parse(shared || localStorage.getItem('teacher-session'))?.user?.id;
-  return {
-    name: 'ul_classes_v1_' + JSON.stringify(id || null),
-    identity: JSON.stringify([id || null, !!shared]),
-    store: id && !shared ? localStorage : sessionStorage,
-  };
+  const identity = window.ULPrivate.scopeId();
+  if (!identity) throw Error('Private storage unavailable');
+  return {identity, name:'ul_classes', store:window.ULPrivate.local};
 }
 
 // Keep a selected shortcut out of the unscoped home-page draft.
@@ -30,7 +26,7 @@ export function saveContext() {
     if (store.getItem(name) !== null) {
       return write('selectedClass', { owner:identity, fields }, 'sessionStorage');
     }
-    sessionStorage.removeItem('ul_selectedClass');
+    window.ULPrivate.session.removeItem('ul_selectedClass');
   } catch {
     return false;
   }
@@ -60,7 +56,7 @@ export function setupClasses() {
     if (owner && owner.identity !== next.identity) {
       if (read('selectedClass', null, 'sessionStorage')?.owner === owner.identity) {
         for (const id of ['grade','subject','topic','parallel']) $(id).value = '';
-        sessionStorage.removeItem('ul_selectedClass');
+        window.ULPrivate.session.removeItem('ul_selectedClass');
       }
       removed = null;
       $('undoClass').hidden = true;
@@ -100,7 +96,7 @@ export function setupClasses() {
       });
       choices.append(button);
     }
-    $('classHint').textContent = owner.store === localStorage
+    $('classHint').textContent = owner.store === window.ULPrivate.local
       ? t('Классы и их темы сохраняются в этом браузере для вашего аккаунта.',
           'Сыныптар мен тақырыптар осы браузерде аккаунтыңыз үшін сақталады.')
       : t('Классы и их темы доступны до закрытия вкладки.',
@@ -132,8 +128,8 @@ export function setupClasses() {
     const same = key(current) === key(item) && current.topic === item.topic;
     const unsaved = current.topic && !list.some(r => key(r) === key(current) && r.topic === current.topic);
     if (!same && (unsaved || value('note')) && !confirm(t(
-      'Сменить класс или предмет? Несохранённая тема будет заменена. Заметка останется в поле, проверьте её перед созданием урока.',
-      'Сыныпты немесе пәнді ауыстырасыз ба? Сақталмаған тақырып ауысады. Жазба өрісте қалады, сабақ жасамас бұрын оны тексеріңіз.'))) return;
+      'Сменить класс или предмет? Несохранённая тема будет заменена. Откроется черновик выбранного класса и предмета.',
+      'Сыныпты немесе пәнді ауыстырасыз ба? Сақталмаған тақырып ауысады. Таңдалған сынып пен пәннің жазбасы ашылады.'))) return;
     if (create) {
       list.push(item);
       save(list);
@@ -192,6 +188,10 @@ export function setupClasses() {
   }));
   const reload = () => run(render);
   window.addEventListener('pageshow', reload);
+  window.addEventListener('ul:private-change',e=>{if(e.detail===owner?.name)reload();});
+  // A temporary login need not change localStorage's account key. The local
+  // exit event can fire before logout finishes clearing the temporary account.
+  window.addEventListener('teacher-exit',()=>queueMicrotask(reload));
   window.addEventListener('storage', e => {
     if (!e.key || e.key === owner?.name || e.key === 'teacher-session') reload();
   });

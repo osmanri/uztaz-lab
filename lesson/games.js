@@ -25,7 +25,7 @@ export function games() {
   const fromQuiz = read('quizToGame', null, 'sessionStorage');
   if (fromQuiz) {
     $('questions').value = fromQuiz;
-    sessionStorage.removeItem('ul_quizToGame');
+    window.ULPrivate.session.removeItem('ul_quizToGame');
   }
   $('example').onclick = () =>
     ($('questions').value =

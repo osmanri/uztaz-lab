@@ -61,11 +61,9 @@ try:
         old=fav.get_attribute('aria-pressed')
         fav.press('Space');expect(fav).to_have_attribute('aria-pressed','false' if old=='true' else 'true')
         fav.press('Space');expect(fav).to_have_attribute('aria-pressed',old)
-        with ctx.expect_page() as new:
-         launch.press('Enter')
-        popup=new.value;popup.wait_for_load_state('domcontentloaded')
-        assert '/app/countdown.html' in popup.url,popup.url
-        popup.close()
+        launch.press('Enter')
+        page.wait_for_load_state('domcontentloaded')
+        assert '/app/countdown.html' in page.url,page.url
         print('PASS V6',lang,width,mode,'cold' if offline else 'warm',flush=True)
        finally: ctx.close()
 finally: server.shutdown();server.server_close()

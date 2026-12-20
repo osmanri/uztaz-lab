@@ -779,3 +779,40 @@ body:has(dialog[open]) {
 }
 #lesson #newClass label { flex: 1 1 150px; min-width: 0; }
 #lesson #classHint:not([hidden]) { display: block; margin-top: 8px; }
+
+/* Teacher-only preview; on narrow screens the direct class button takes its place. */
+.d06-board-copy{display:none}
+@media(min-width:900px){.d06-board-choice{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}.d06-board-copy{display:block;padding:12px 16px;background:#edf4fc;color:#1b3352;border-radius:12px;overflow-wrap:anywhere}.d06-board-copy p{white-space:pre-wrap;margin:.3em 0}.d06-board-copy output{font-variant-numeric:tabular-nums}}
+/* Native fragment/focus scrolling on this board must settle before a rapid touch on the next control. */
+html:has(#board:not([hidden])){scroll-behavior:auto}
+#board button{touch-action:manipulation;scroll-margin-block:5rem}
+/* Classroom projection only. Other P07 surfaces (files, keys, crossword, neutral screen) retain their roles. */
+html[data-projector] body>#p07Surface.p07-lesson{width:100%;max-width:none;gap:clamp(6px,1.3vh,14px);padding:clamp(12px,2.5vw,40px)!important;overflow-x:hidden;overflow-y:auto}
+#p07Surface.p07-lesson .p07-pages{width:min(100%,88rem);min-width:0;margin:auto 0}
+#p07Surface.p07-lesson .d11-part{margin:0 0 .4em;color:#d5e4f5;font:650 clamp(16px,1.6vw,25px)/1.2 system-ui}
+#p07Surface.p07-lesson .d11-stage{position:relative;width:100%;font:650 clamp(24px,3.65vw,64px)/1.26 system-ui;height:clamp(3lh,34dvh,5lh);min-width:0}
+#p07Surface.p07-lesson .d11-task{box-sizing:border-box;margin:0;padding:0;width:100%;height:100%;max-width:none;overflow:hidden;text-align:start;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;tab-size:2;font:inherit;color:#fff}
+#p07Surface.p07-lesson .d11-measure{position:absolute;inset:0;visibility:hidden;pointer-events:none}
+#p07Surface.p07-lesson .p07-clock{color:#ffe29a;font:750 clamp(54px,7.5vw,132px)/1.12 system-ui;font-variant-numeric:tabular-nums;margin:.18em 0 0}
+#p07Surface.p07-lesson .p07-controls{width:min(100%,80rem);flex-shrink:0}
+#p07Surface.p07-lesson .d11-toggle{font-size:1rem;color:#fff;background:#273f5b;border-color:#91a9c4}
+#p07Surface.p07-lesson [hidden],#p07Surface.p07-lesson .d11-print-task{display:none!important}
+#p07Surface.p07-lesson [aria-disabled=true]{color:#4c5563;background:#e1e8ee}
+@media print{
+ #p07Surface.p07-lesson .d11-stage,#p07Surface.p07-lesson .d11-part,#p07Surface.p07-lesson .d11-toggle,#p07Surface.p07-lesson .p07-clock{display:none!important}
+ #p07Surface.p07-lesson .d11-print-task{display:block!important;white-space:pre-wrap;color:#111;overflow-wrap:anywhere;font:14pt/1.45 system-ui}
+}
+
+#marks label.scan-ambiguous{width:min(100%,345px);display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 8px}
+#marks .scan-ambiguous canvas,#marks .scan-ambiguous small{grid-column:1/-1}
+#marks .scan-ambiguous canvas{width:100%;height:auto;cursor:default;border:1px solid #8793a2}
+
+/* R14: the selected timer action stands apart from the shortcut and reset. */
+#lesson #board .r14-start #timer{min-height:48px;font-size:1rem;padding-inline:1.25rem}
+#lesson #board .r14-shortcut #quickThree{min-height:40px;border:1px solid #a9bcd7;background:#fff;color:#203652}
+#lesson #board .r14-shortcut #quickThree[aria-disabled=true]{opacity:.65;cursor:not-allowed}
+#lesson #board button[id^="time"][aria-pressed=true]{border-color:#365d95;background:#dceaff;color:#183a6a}
+#lesson #board button[id^="time"][aria-pressed=true]::before{content:'✓ ';content:'✓ '/''}
+#lesson #board #groupSettings summary{padding-block:10px;cursor:pointer;color:#203652}
+#lesson #board #groupSettings summary:focus-visible{outline:2px solid #294ea0;outline-offset:2px;border-radius:5px}
+@media(max-width:700px){#lesson #board .r14-shortcut #quickThree,#lesson #board #groupSettings summary{min-height:44px}}

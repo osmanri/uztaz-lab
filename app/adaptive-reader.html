@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
+  <script>
+    // Strip the one-use capability before loading any page scripts or resources.
+    (()=>{if(new URLSearchParams(location.search).get('view')!=='reviewed')return;
+      const ticket=/^#read-([a-f0-9]{32})$/.exec(location.hash);
+      if(!ticket)return;history.replaceState(history.state,'',location.pathname+location.search);
+      if(!window.opener&&typeof BroadcastChannel==='function')window.ulPendingTaskChannel=new BroadcastChannel('ul-read-once:'+ticket[1]);
+    })();
+  </script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -548,6 +556,19 @@
     }
 
     /* РЕЖИМ ПЕЧАТИ */
+    .read-actions { display:flex; align-items:center; gap:.5rem .75rem; flex-wrap:wrap; }
+    .read-actions button { min-height:44px; }
+    .read-actions p { margin:0; color:#334155; }
+    .sr-note { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); }
+    #readerBodyText { max-height:65vh; min-height:4em; overflow-y:auto; overflow-x:hidden; overflow-wrap:anywhere; white-space:pre-wrap; overflow-anchor:none; tab-size:4; }
+    #readerBodyText:focus-visible { outline:2px solid #2563eb; outline-offset:3px; }
+    .reader-content-card { transition:background .15s ease,color .15s ease; }
+    .reader-workspace.focus-paragraphs .reader-paragraph.current-paragraph { background:rgba(130,130,130,.19); text-decoration:underline; text-decoration-color:currentColor; text-underline-offset:.18em; }
+    body.zen-reading-mode .read-actions { display:none; }
+    @media(max-width:768px) { .app-header { position:static; } .header-container, .toolbar-group { flex-wrap:wrap; } .toolbar-group,.ui-select,.read-actions { min-width:0; max-width:100%; }
+      .reader-content-card { padding:.8rem; } }
+    #taskReadControls[hidden],.sample-texts-row[hidden]{display:none!important}
+    @media print { #readerBodyText { max-height:none; overflow:visible; } }
     @media print {
       body {
         background: #FFFFFF !important;
@@ -580,11 +601,12 @@
   </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<script src="/assets/js/tool-tab-title.js?v=1" defer data-ru="Адаптивный читатель — Инструмент доступного чтения текста | Ұстаз Лаб" data-kk="Мәтінді бейімдеп оқу"></script>
 </head>
 <body>
 
   <!-- ШАПКА ПРИЛОЖЕНИЯ -->
-  <header class="app-header no-print">
+  <header class="app-header no-print" data-noi18n>
     <div class="header-container">
       <a href="/for-teachers/app" class="brand-section">
         <div class="brand-logo-badge">
@@ -597,15 +619,15 @@
       </a>
 
       <div class="header-controls">
-        <div class="lang-switcher">
+        <div class="lang-switcher" data-site-languages>
           <button class="lang-btn active" data-lang="ru">RU</button>
           <button class="lang-btn" data-lang="kz">KZ</button>
         </div>
         <button class="icon-header-btn" id="btnPrintText" title="Распечатать текст" aria-label="Печать">
-          <i class="fas fa-print"></i>
+          <span aria-hidden="true">⎙</span>
         </button>
         <button class="icon-header-btn" id="btnFullscreen" title="На весь экран" aria-label="Полный экран">
-          <i class="fas fa-expand"></i>
+          <span aria-hidden="true">⛶</span>
         </button>
       </div>
     </div>
@@ -615,7 +637,7 @@
   <main class="app-main">
 
     <!-- ПАНЕЛЬ УПРАВЛЕНИЯ ПАРАМЕТРАМИ ЧТЕНИЯ -->
-    <section class="controls-panel-card no-print">
+    <section class="controls-panel-card no-print" data-noi18n>
 
       <!-- СТРОКА 1: ТИПОГРАФИКА И РАЗМЕР -->
       <div class="toolbar-row">
@@ -718,21 +740,32 @@
     </section>
 
     <!-- ПРИМЕРЫ ТЕКСТОВ ДЛЯ БЫСТРОЙ ЗАГРУЗКИ -->
-    <div class="sample-texts-row no-print">
+    <div class="sample-texts-row no-print" data-noi18n>
       <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);" data-i18n="label_samples">Примеры текстов:</span>
       <button class="toggle-pill-btn" id="btnSample1" style="font-size:0.8rem; padding:0.25rem 0.65rem;" data-i18n="sample_nature">🌳 Как общаются деревья</button>
       <button class="toggle-pill-btn" id="btnSample2" style="font-size:0.8rem; padding:0.25rem 0.65rem;" data-i18n="sample_fairy">⭐ Сказка о звёздочке</button>
     </div>
 
     <!-- РАБОЧАЯ ОБЛАСТЬ ЧТЕНИЯ -->
-    <section class="reader-workspace" id="readerWorkspace">
+    <div class="read-actions no-print" data-noi18n>
+      <p id="readHint" data-i18n="read_hint">Вставьте или отредактируйте текст в поле. Сброс меняет только оформление.</p>
+      <button type="button" class="toggle-pill-btn" id="btnReaderReset" data-i18n="reset_read">Сбросить оформление</button>
+      <button type="button" class="toggle-pill-btn" id="btnResume" data-i18n="resume">Вернуться к месту чтения</button>
+    </div>
+    <span id="readerStatus" role="status" class="sr-note" data-noi18n></span>
+    <nav id="taskReadControls" class="read-actions no-print" hidden data-noi18n>
+      <button type="button" id="taskCondition" class="toggle-pill-btn"></button><button type="button" id="taskAll" class="toggle-pill-btn"></button>
+      <button type="button" id="taskPrev" class="toggle-pill-btn"></button><button type="button" id="taskNext" class="toggle-pill-btn"></button>
+      <span id="taskPosition" role="status"></span><button type="button" id="taskReturn" class="toggle-pill-btn"></button>
+    </nav>
+    <section class="reader-workspace" id="readerWorkspace" data-noi18n>
 
       <!-- НАКЛАДНАЯ ЛИНЕЙКА ЧТЕНИЯ -->
-      <div class="reading-ruler-overlay" id="readingRuler"></div>
+      <div class="reading-ruler-overlay" id="readingRuler" aria-hidden="true"></div>
 
       <!-- КАРТОЧКА С АДАПТИРОВАННЫМ ТЕКСТОМ -->
       <article class="reader-content-card reader-theme-cream" id="readerContentCard">
-        <div class="reader-body-text" id="readerBodyText" contenteditable="true" spellcheck="false">
+        <div class="reader-body-text" id="readerBodyText" role="textbox" aria-multiline="true" aria-label="Текст для чтения" aria-describedby="readHint" contenteditable="plaintext-only" spellcheck="false" tabindex="0">
           <!-- Текст вставляется скриптом или редактируется пользователем -->
         </div>
       </article>
@@ -805,34 +838,25 @@
         bionicActive: false
       };
 
-      // Преобразование текста в бионик-формат (выделение первых букв каждого слова)
-      function formatBionicText(paragraphs) {
-        let paras = paragraphs;
-        if (typeof paras === 'string') {
-          paras = paras.split(/\r?\n/).filter(p => p.trim().length > 0);
-        }
-        if (!Array.isArray(paras) || paras.length === 0) return '';
-        return paras.map(p => {
-          const words = p.split(' ');
-          const bionicWords = words.map(w => {
-            if (w.length <= 1) return '<b>' + w + '</b>';
-            const mid = Math.ceil(w.length * 0.45);
-            const boldPart = w.slice(0, mid);
-            const rest = w.slice(mid);
-            return '<b>' + boldPart + '</b>' + rest;
-          });
-          return '<p>' + bionicWords.join(' ') + '</p>';
-        }).join('');
+      // These formatters preserve every source character and keep literal text separate from markup.
+      const escapeText = part => part.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined,{granularity:'grapheme'}) : null;
+      function format(paragraphs, bionic) {
+        const lines = typeof paragraphs === 'string' ? paragraphs.split(/\r\n?|\n/) : paragraphs;
+        if (!Array.isArray(lines)) return '';
+        return lines.map((line,i) => {
+          const text = String(line);
+          const safe = bionic ? text.split(/([\p{L}\p{N}\p{M}]+)/gu).map((part,j) => {
+            if (j%2 === 0) return escapeText(part);
+            const chars = segmenter ? Array.from(segmenter.segment(part), x=>x.segment) : Array.from(part);
+            const n = Math.ceil(chars.length*.45);
+            return '<b>'+escapeText(chars.slice(0,n).join(''))+'</b>'+escapeText(chars.slice(n).join(''));
+          }).join('') : escapeText(text);
+          return '<span class="reader-paragraph" data-paragraph="'+i+'">'+safe+'</span>';
+        }).join('\n');
       }
-
-      function formatStandardText(paragraphs) {
-        let paras = paragraphs;
-        if (typeof paras === 'string') {
-          paras = paras.split(/\r?\n/).filter(p => p.trim().length > 0);
-        }
-        if (!Array.isArray(paras) || paras.length === 0) return '';
-        return paras.map(p => '<p>' + p + '</p>').join('');
-      }
+      const formatStandardText = paragraphs => format(paragraphs,false);
+      const formatBionicText = paragraphs => format(paragraphs,true);
 
       function validateSettings(s) {
         if (!s || typeof s !== 'object') return { isValid: false, error: 'Настройки должны быть объектом' };
@@ -857,6 +881,22 @@
     // 3. СЛОВАРИ ЛОКАЛИЗАЦИИ
     const I18N = {
       ru: {
+        reset_read: "Сбросить оформление",
+        read_hint: "Вставьте свой текст в поле. Если браузер разрешает, черновик сохраняется в этой вкладке. Сброс меняет только оформление.",
+        resume: "Вернуться к месту чтения",
+        read_text: "Текст для чтения",
+        reset_done: "Исходное оформление восстановлено. Текст сохранён.",
+        font_down: "Уменьшить шрифт",
+        font_up: "Увеличить шрифт",
+        reset_title: "Вернуть исходное оформление, не меняя текст",
+        print_label: "Печать",
+        full_label: "Полный экран",
+        sample_confirm: "Заменить введённый текст новым примером?",
+        themes: ["Белая", "Тёплая бумага", "Голубая", "Мятная", "Тёмная"],
+        fonts: ["Inter · гротеск", "Lexend · гротеск", "Comic · рукописный", "Lora · с засечками", "Fira Code · моноширинный"],
+        heights: ["1,5 · обычный", "1,8 · просторный", "2,2 · широкий", "2,6 · максимум"],
+        widths: ["Узкая · до 580 px", "Средняя · до 760 px", "Широкая · до 960 px", "На всю ширину"],
+        std: "Стандарт",
         app_title: 'Адаптивный читатель',
         app_subtitle: 'Настройка комфортного отображения текста для учеников начальной школы',
         label_font: 'Шрифт:',
@@ -879,6 +919,22 @@
         footer_home: 'Главная'
       },
       kz: {
+        reset_read: "Безендіруді қалпына келтіру",
+        read_hint: "Өз мәтініңізді өріске қойыңыз. Браузер рұқсат етсе, нобай осы қойындыда сақталады. Қалпына келтіру тек безендіруді өзгертеді.",
+        resume: "Оқыған жерге оралу",
+        read_text: "Оқуға арналған мәтін",
+        reset_done: "Бастапқы безендіру қалпына келтірілді. Мәтін сақталды.",
+        font_down: "Қаріпті кішірейту",
+        font_up: "Қаріпті үлкейту",
+        reset_title: "Мәтінді өзгертпей бастапқы безендіруді қалпына келтіру",
+        print_label: "Басып шығару",
+        full_label: "Толық экран",
+        sample_confirm: "Енгізілген мәтінді жаңа үлгімен ауыстырасыз ба?",
+        themes: ["Ақ", "Жылы қағаз", "Көгілдір", "Жалбыз түсті", "Қараңғы"],
+        fonts: ["Inter · кертіксіз", "Lexend · кертіксіз", "Comic · қолжазба", "Lora · кертікті", "Fira Code · ені бірдей"],
+        heights: ["1,5 · қалыпты", "1,8 · кеңдеу", "2,2 · кең", "2,6 · ең кең"],
+        widths: ["Тар · 580 px дейін", "Орташа · 760 px дейін", "Кең · 960 px дейін", "Толық ені"],
+        std: "Қалыпты",
         app_title: 'Бейімделгіш оқырман',
         app_subtitle: 'Бастауыш сынып оқушыларына арналған мәтінді ыңғайлы оқу құралы',
         label_font: 'Қаріп:',
@@ -889,7 +945,7 @@
         label_theme: 'Фон / Тақырып:',
         tool_ruler: 'Оқу сызғышы',
         tool_focus_para: 'Абзац фокусы',
-        tool_bionic: 'Бионик-акцент',
+        tool_bionic: 'Сөз басын қалыңдату',
         btn_zen_mode: 'Оқу режимі',
         btn_reset: 'Қалпына келтіру',
         label_samples: 'Үлгі мәтіндер:',
@@ -907,28 +963,134 @@
     (() => {
       'use strict';
 
-      let currentLang = 'ru';
-      let currentTextParagraphs = SAMPLE_TEXTS.ru.nature.slice();
-      let settings = JSON.parse(JSON.stringify(AdaptiveReaderEngine.DEFAULT_SETTINGS));
+      const $ = id => document.getElementById(id);
+      const editor = $('readerBodyText'), reviewed=new URLSearchParams(location.search).get('view')==='reviewed';
+      let task=null,step=-1,returnPort=null;
+      function taskView(move){
+        if(!reviewed)return;
+        const kk=currentLang==='kz',tr=(a,b)=>kk?b:a,nav=$('taskReadControls');nav.hidden=false;
+        const labels={taskCondition:tr('Только условие','Тек шарт'),taskAll:tr('Условие и все шаги','Шарт және барлық қадамдар'),taskPrev:tr('Предыдущий шаг','Алдыңғы қадам'),taskNext:tr('Следующий шаг','Келесі қадам'),taskReturn:tr('Вернуться в конструктор','Құрастырушыға оралу')};
+        for(const [id,label] of Object.entries(labels))$(id).textContent=label;
+        if(typeof move==='number')step=move;
+        const n=task?.steps.length||0;
+        text=!task?'':step===-2?[task.condition,...task.steps].join('\n\n'):step<0?task.condition:task.steps[step];
+        sample=null;bookmark={start:0,end:0};needsFormatting=true;renderTextContent();editor.scrollTop=0;
+        $('taskPosition').textContent=!task?tr('Откройте читатель из проверенного задания.','Оқу құралын тексерілген тапсырмадан ашыңыз.'):
+          step<0?(step===-1?labels.taskCondition:labels.taskAll):tr('Шаг ','Қадам ')+(step+1)+' / '+n;
+        $('taskCondition').setAttribute('aria-pressed',String(step===-1));$('taskAll').setAttribute('aria-pressed',String(step===-2));
+        $('taskPrev').disabled=step<=0;$('taskNext').disabled=!n||step===n-1;
+        $('taskCondition').disabled=!task;$('taskAll').disabled=!task;$('taskReturn').disabled=!returnPort;
+        $('readHint').textContent=tr('Показан только выбранный учебный текст. Оформление можно менять.','Тек таңдалған оқу мәтіні көрсетіледі. Көрінісін өзгертуге болады.');
+      }
+      function startReviewed(){
+        const controls=$('taskReadControls');controls.hidden=false;
+        document.querySelector('.sample-texts-row').hidden=true;
+        editor.contentEditable='false';editor.setAttribute('role','document');editor.removeAttribute('aria-multiline');
+        $('taskCondition').onclick=()=>taskView(-1);$('taskAll').onclick=()=>taskView(-2);
+        $('taskNext').onclick=()=>taskView(Math.max(0,step+1));$('taskPrev').onclick=()=>taskView(step-1);
+        $('taskReturn').onclick=()=>{returnPort?.postMessage('return');window.close();};taskView(-1);
+        const channel=window.ulPendingTaskChannel;delete window.ulPendingTaskChannel;
+        if(!channel)return;returnPort=channel;
+        channel.onmessage=e=>{
+          const data=e.data;
+          if(data==='close'){task=null;returnPort=null;taskView(-1);channel.close();window.close();return;}
+          if(task||!data||typeof data!=='object'||Object.keys(data).sort().join(',')!=='condition,steps'||
+            typeof data.condition!=='string'||!data.condition.trim()||data.condition.length>3000||!Array.isArray(data.steps)||data.steps.length>16||
+            !data.steps.every(x=>typeof x==='string'&&x.length<=420))return;
+          task={condition:data.condition,steps:[...data.steps]};taskView(-1);channel.postMessage('shown');
+        };
+        channel.postMessage('ready');
+        window.addEventListener('pagehide',()=>{try{channel.postMessage('gone');}catch{}channel.close();},{once:true});
+      }
+      const defaults=AdaptiveReaderEngine.DEFAULT_SETTINGS;
+      let currentLang='ru', sample='nature', text='', renderedBionic=null;
+      let settings={...defaults}, bookmark={start:0,end:0}, needsFormatting=false, draftPlace=null;
+      const storageKey='ustazlab_adaptive_reader_settings', draftKey='ustazlab_reader_tab_draft_v1';
 
-      // Загрузка сохранённых настроек из localStorage
       function loadSavedSettings() {
         try {
-          const saved = localStorage.getItem('ustazlab_adaptive_reader_settings');
-          if (saved) {
-            settings = Object.assign(settings, JSON.parse(saved));
+          const raw=JSON.parse(window.ULPrivate.local.getItem(storageKey)||'{}')||{};
+          if (Number.isInteger(raw.fontSize) && raw.fontSize>=14 && raw.fontSize<=44) settings.fontSize=raw.fontSize;
+          for(const [key,id] of [['fontFamily','selectFontFamily'],['lineHeight','selectLineHeight'],['letterSpacing','selectLetterSpacing'],['colWidth','selectColWidth']]){
+            if(Array.from($(id).options).some(opt=>opt.value===String(raw[key]))) settings[key]=key==='lineHeight'?Number(raw[key]):raw[key];
           }
-        } catch(e) {}
+          if(['cream','light','mint','dark','blue'].includes(raw.colorTheme))settings.colorTheme=raw.colorTheme;
+          for(const key of ['rulerActive','focusParaActive','bionicActive'])if(typeof raw[key]==='boolean')settings[key]=raw[key];
+        } catch {}
       }
-
-      function saveSettings() {
-        try {
-          localStorage.setItem('ustazlab_adaptive_reader_settings', JSON.stringify(settings));
-        } catch(e) {}
+      function saveSettings() { if(reviewed)return;try { window.ULPrivate.local.setItem(storageKey,JSON.stringify(settings)); } catch {} }
+      function saveDraft(capturePlace=false) {
+        if(reviewed)return;
+        if(capturePlace)draftPlace=visiblePlace();
+        try { window.ULPrivate.session.setItem(draftKey,JSON.stringify({text,sample,bookmark,place:draftPlace})); } catch {}
+      }
+      function saveBookmark() {
+        const s=getSelection();
+        if(!s?.rangeCount || !editor.contains(s.anchorNode) || !editor.contains(s.focusNode)) return;
+        const r=s.getRangeAt(0), before=document.createRange();before.selectNodeContents(editor);
+        before.setEnd(r.startContainer,r.startOffset);
+        const start=before.toString().length;
+        bookmark={start,end:start+r.toString().length};
+      }
+      function textMap() {
+        const walker=document.createTreeWalker(editor,NodeFilter.SHOW_TEXT);
+        const nodes=[];let length=0, node;
+        while((node=walker.nextNode())) {nodes.push([length,node]);length+=node.length;}
+        return {length,point(offset) {
+          if(!nodes.length)return [editor,0];
+          offset=Math.max(0,Math.min(length,offset));
+          let lo=0,hi=nodes.length-1;
+          while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(nodes[mid][0]<=offset)lo=mid;else hi=mid-1;}
+          return [nodes[lo][1],offset-nodes[lo][0]];
+        }};
+      }
+      function rectAt(map,index) {
+        if (!map.length) return null;
+        const i=Math.max(0,Math.min(map.length-1,index)),r=document.createRange();
+        r.setStart(...map.point(i));r.setEnd(...map.point(i+1));
+        return r.getClientRects()[0] || null;
+      }
+      // Anchor an actual visible character, not a pixel offset that changes after text reflows.
+      function visiblePlace() {
+        if (editor.scrollTop<1) return null;
+        const map=textMap(), top=editor.getBoundingClientRect().top;
+        let lo=0,hi=map.length-1;
+        while(lo<hi){const mid=Math.floor((lo+hi)/2),rect=rectAt(map,mid);
+          if(rect && rect.bottom>top+1)hi=mid;else lo=mid+1;}
+        const rect=rectAt(map,lo);return rect?{index:lo,dy:rect.top-top}:null;
+      }
+      function restorePlace(place) {
+        if(!place){editor.scrollTop=0;return;}
+        const rect=rectAt(textMap(),place.index);if(rect)editor.scrollTop+=rect.top-editor.getBoundingClientRect().top-place.dy;
+      }
+      function restoreSelection(focus=false) {
+        if(focus)editor.focus({preventScroll:true});
+        const r=document.createRange(), map=textMap();r.setStart(...map.point(bookmark.start));r.setEnd(...map.point(bookmark.end));
+        const sel=getSelection();sel.removeAllRanges();sel.addRange(r);return r;
+      }
+      function paragraphAtCaret(){
+        const node=getSelection()?.focusNode;
+        const p=(node?.nodeType===1?node:node?.parentElement)?.closest('.reader-paragraph');
+        if(p && editor.contains(p))markParagraph(p);
+      }
+      function markParagraph(p) {
+        if(!settings.focusParaActive)return;
+        editor.querySelector('.current-paragraph')?.classList.remove('current-paragraph');
+        p.classList.add('current-paragraph');
+      }
+      function renderTextContent() {
+        editor.innerHTML=(settings.bionicActive?AdaptiveReaderEngine.formatBionicText:AdaptiveReaderEngine.formatStandardText)(text);
+        renderedBionic=settings.bionicActive;needsFormatting=false;
+      }
+      function chooseSample(name) {
+        if(sample===null && text.trim() && !window.confirm(I18N[currentLang].sample_confirm))return;
+        sample=name;text=SAMPLE_TEXTS[currentLang][name].join('\n\n');bookmark={start:0,end:0};
+        renderTextContent();editor.scrollTop=0;saveDraft();
       }
 
       // Применение всех стилей к рабочей карточке
       function applyStyles() {
+        const place=visiblePlace();
         const card = document.getElementById('readerContentCard');
         const textBody = document.getElementById('readerBodyText');
         const workspace = document.getElementById('readerWorkspace');
@@ -948,11 +1110,14 @@
 
         // Ширина колонки
         card.style.maxWidth = settings.colWidth;
+        card.style.width = settings.colWidth==='580px'?'82%':settings.colWidth==='760px'?'94%':'100%';
+        $('btnSizeDec').disabled=settings.fontSize<=14; $('btnSizeInc').disabled=settings.fontSize>=44;
 
         // Цветовая тема
         card.className = 'reader-content-card reader-theme-' + settings.colorTheme;
         document.querySelectorAll('.theme-swatch').forEach(s => {
           s.classList.toggle('active', s.getAttribute('data-theme') === settings.colorTheme);
+          s.setAttribute('aria-pressed', String(s.classList.contains('active')));
         });
 
         // Линейка чтения
@@ -966,27 +1131,11 @@
         // Бионик-акцент
         document.getElementById('btnToggleBionic').classList.toggle('active', settings.bionicActive);
 
-        renderTextContent();
-      }
-
-      // Отрисовка текста (бионик или обычный)
-      function renderTextContent() {
-        const textBody = document.getElementById('readerBodyText');
-        if (settings.bionicActive) {
-          textBody.innerHTML = AdaptiveReaderEngine.formatBionicText(currentTextParagraphs);
-        } else {
-          textBody.innerHTML = AdaptiveReaderEngine.formatStandardText(currentTextParagraphs);
+        for(const [id,key] of [['btnToggleRuler','rulerActive'],['btnToggleFocusPara','focusParaActive'],['btnToggleBionic','bionicActive']]){
+          $(id).setAttribute('aria-pressed',String(settings[key]));
         }
-
-        // Подключение слушателей фокуса абзацев
-        textBody.querySelectorAll('p').forEach(p => {
-          p.addEventListener('mouseenter', () => {
-            if (settings.focusParaActive) {
-              textBody.querySelectorAll('p').forEach(el => el.classList.remove('current-paragraph'));
-              p.classList.add('current-paragraph');
-            }
-          });
-        });
+        if(renderedBionic!==settings.bionicActive || (needsFormatting && settings.focusParaActive))renderTextContent();
+        restorePlace(place);
       }
 
       // Перемещение линейки чтения за мышью
@@ -1001,15 +1150,11 @@
           ruler.style.top = Math.max(0, y - 24) + 'px';
         });
 
-        // Управление стрелками клавиатуры
-        window.addEventListener('keydown', (e) => {
-          if (!settings.rulerActive) return;
-          const currentTop = parseInt(ruler.style.top, 10) || 0;
-          if (e.key === 'ArrowDown') {
-            ruler.style.top = (currentTop + 36) + 'px';
-          } else if (e.key === 'ArrowUp') {
-            ruler.style.top = Math.max(0, currentTop - 36) + 'px';
-          }
+        // Editing arrows remain native. Alt + arrows moves the optional reading ruler.
+        workspace.addEventListener('keydown', e => {
+          if(!settings.rulerActive || !e.altKey || !['ArrowDown','ArrowUp'].includes(e.key))return;
+          e.preventDefault();const max=Math.max(0,workspace.clientHeight-ruler.offsetHeight);
+          ruler.style.top=Math.min(max,Math.max(0,(parseFloat(ruler.style.top)||0)+(e.key==='ArrowDown'?36:-36)))+'px';
         });
       }
 
@@ -1027,22 +1172,37 @@
           }
         });
 
-        // Загрузка дефолтного текста на выбранном языке
-        currentTextParagraphs = SAMPLE_TEXTS[lang].nature.slice();
-        renderTextContent();
+        document.documentElement.lang=lang==='kz'?'kk':lang;
+        const words=I18N[lang];
+        editor.setAttribute('aria-label',words.read_text);
+        for(const [id,key] of [['btnSizeInc','font_up'],['btnSizeDec','font_down'],['btnPrintText','print_label'],['btnFullscreen','full_label'],['btnResetSettings','reset_title']]){
+          $(id).title=words[key];$(id).setAttribute('aria-label',words[key]);
+        }
+        for(const [id,key] of [['selectFontFamily','fonts'],['selectLineHeight','heights'],['selectColWidth','widths']])
+          Array.from($(id).options).forEach((o,i)=>o.textContent=words[key][i]);
+        $('selectLetterSpacing').options[0].textContent=words.std;
+        document.querySelectorAll('.theme-swatch').forEach((b,i)=>{b.title=words.themes[i];b.setAttribute('aria-label',b.title);});
+        document.querySelectorAll('.lang-btn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+        // Only untouched built-in samples follow the interface language.
+        if(sample!==null){const place=visiblePlace();text=SAMPLE_TEXTS[lang][sample].join('\n\n');renderTextContent();restorePlace(place);}
       }
 
       // Инициализация событий интерфейса
       function initEvents() {
         // Язык
         document.querySelectorAll('.lang-btn').forEach(btn => {
-          btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+          btn.addEventListener('click', () => {
+            const lang=btn.dataset.lang;applyLanguage(lang);if(reviewed){taskView(step);return;}
+            try { const code=lang==='kz'?'kk':'ru';localStorage.setItem('ul_lang',code);const url=new URL(location.href);
+              if(url.searchParams.has('lang')){url.searchParams.set('lang',code);history.replaceState(history.state,'',url);}
+            } catch {}
+          });
         });
 
         // Размер шрифта
         document.getElementById('btnSizeInc').addEventListener('click', () => {
           if (settings.fontSize < 44) {
-            settings.fontSize += 2;
+            settings.fontSize = Math.min(44,settings.fontSize+2);
             saveSettings();
             applyStyles();
           }
@@ -1050,7 +1210,7 @@
 
         document.getElementById('btnSizeDec').addEventListener('click', () => {
           if (settings.fontSize > 14) {
-            settings.fontSize -= 2;
+            settings.fontSize = Math.max(14,settings.fontSize-2);
             saveSettings();
             applyStyles();
           }
@@ -1113,7 +1273,8 @@
 
         // Сброс настроек
         document.getElementById('btnResetSettings').addEventListener('click', () => {
-          settings = JSON.parse(JSON.stringify(AdaptiveReaderEngine.DEFAULT_SETTINGS));
+          settings = {...defaults};
+          $('readerStatus').textContent=I18N[currentLang].reset_done;
           saveSettings();
           applyStyles();
         });
@@ -1121,27 +1282,28 @@
         // Режим чтения (Zen)
         document.getElementById('btnEnterZen').addEventListener('click', () => {
           document.body.classList.add('zen-reading-mode');
+          $('btnExitZen').focus({preventScroll:true});
         });
 
         document.getElementById('btnExitZen').addEventListener('click', () => {
           document.body.classList.remove('zen-reading-mode');
+          $('btnEnterZen').focus({preventScroll:true});
         });
 
         window.addEventListener('keydown', (e) => {
           if (e.key === 'Escape' && document.body.classList.contains('zen-reading-mode')) {
             document.body.classList.remove('zen-reading-mode');
+          $('btnEnterZen').focus({preventScroll:true});
           }
         });
 
         // Примеры текстов
         document.getElementById('btnSample1').addEventListener('click', () => {
-          currentTextParagraphs = SAMPLE_TEXTS[currentLang].nature.slice();
-          renderTextContent();
+          chooseSample('nature');
         });
 
         document.getElementById('btnSample2').addEventListener('click', () => {
-          currentTextParagraphs = SAMPLE_TEXTS[currentLang].fairy.slice();
-          renderTextContent();
+          chooseSample('fairy');
         });
 
         // Печать
@@ -1160,13 +1322,49 @@
       }
 
       // Старт
-      loadSavedSettings();
-      initEvents();
-      applyStyles();
+      document.addEventListener('DOMContentLoaded',()=>{
+        if(!reviewed)loadSavedSettings();
+        try {
+          const d=reviewed?null:JSON.parse(window.ULPrivate.session.getItem(draftKey)||'null');
+          if(d && typeof d.text==='string' && [null,'nature','fairy'].includes(d.sample)) {
+            text=d.text;sample=d.sample;
+            if(Number.isInteger(d.place?.index)&&Number.isFinite(d.place?.dy))draftPlace=d.place;
+            if(Number.isInteger(d.bookmark?.start)&&Number.isInteger(d.bookmark?.end))bookmark=d.bookmark;
+          }
+        }catch{}
+        initEvents();
+        const wanted=new URLSearchParams(location.search).get('lang') || window.UL_I18N?.lang;
+        applyLanguage(['kk','kz'].includes(wanted)?'kz':'ru');
+        applyStyles();restorePlace(draftPlace);if(reviewed)startReviewed();
+        editor.addEventListener('input',()=>{text=editor.textContent;sample=null;needsFormatting=true;saveBookmark();saveDraft();});
+        editor.addEventListener('pointerover',e=>{const p=e.target.closest('.reader-paragraph');if(p)markParagraph(p);});
+        editor.addEventListener('keyup',()=>{saveBookmark();paragraphAtCaret();});
+        document.addEventListener('selectionchange',()=>{if(editor.contains(document.activeElement))saveBookmark();});
+        editor.addEventListener('focusout',()=>{
+          saveBookmark();saveDraft(true);
+          if(needsFormatting && (settings.bionicActive || settings.focusParaActive)){
+            const place=visiblePlace();renderTextContent();restorePlace(place);
+          }
+        });
+        $('btnReaderReset').addEventListener('click',()=>$('btnResetSettings').click());
+        window.addEventListener('pagehide',()=>saveDraft(true));
+        $('btnResume').addEventListener('click',()=>{
+          const place=visiblePlace(), actual=rectAt(textMap(),bookmark.start),box=editor.getBoundingClientRect();
+          // Scrolling alone is a reading position too; do not return to an old offscreen caret.
+          if(place && bookmark.start===bookmark.end && actual && (actual.bottom<=box.top || actual.top>=box.bottom)){
+            bookmark={start:place.index,end:place.index};
+          }
+          const r=restoreSelection(true),bound=r.getBoundingClientRect();
+          if(!place || !r.collapsed) {
+            if(bound.top<box.top||bound.bottom>box.bottom)editor.scrollTop+=bound.top-box.top-editor.clientHeight*.25;
+          } else restorePlace(place);
+          editor.scrollIntoView({block:'nearest'}); paragraphAtCaret();
+        });
+      },{once:true});
 
     })();
   </script>
 <script src="/assets/js/i18n.js?v=60"></script>
-<script src="/assets/js/brand.js?v=27" defer></script>
+<script src="/assets/js/brand.js?v=28" defer></script>
 </body>
 </html>

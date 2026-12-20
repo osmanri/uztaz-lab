@@ -138,12 +138,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 <i class="fas ${isError ? 'fa-exclamation-triangle' : 'fa-check'}"></i>
             </div>
             <div style="flex: 1;">
-                <div class="lead-toast-title">${title}</div>
-                <div class="lead-toast-text">${message}</div>
+                <div class="lead-toast-title"></div>
+                <div class="lead-toast-text"></div>
             </div>
             <button class="lead-toast-close" aria-label="Закрыть">&times;</button>
         `;
 
+        toast.querySelector('.lead-toast-title').textContent = title;
+        toast.querySelector('.lead-toast-text').textContent = message;
+        toast.setAttribute('role', isError ? 'alert' : 'status');
         toast.querySelector('.lead-toast-close').addEventListener('click', () => {
             toast.classList.remove('active');
         });
@@ -223,9 +226,23 @@ document.addEventListener('DOMContentLoaded', () => {
     function initLeadForms() {
         const forms = document.querySelectorAll('.ajax-lead-form, #mainLeadForm');
 
+        const allowed = ['name', 'phone', 'email', 'type', 'subject', 'comment', 'source'];
         forms.forEach(form => {
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const alertBox = form.querySelector('#formSuccessAlert, .form-alert');
+            let pending = false, revision = 0;
+            function clearSuccess() {
+                if (alertBox) { alertBox.classList.remove('success'); alertBox.style.display = 'none'; }
+                const toast = document.querySelector('.lead-toast');
+                if (toast?.querySelector('.lead-toast-icon:not(.error)')) toast.classList.remove('active');
+            }
+            const draftChanged = () => { revision++; clearSuccess(); };
+            form.addEventListener('input', draftChanged);
+            form.addEventListener('change', draftChanged);
             form.addEventListener('submit', async (e) => {
                 e.preventDefault();
+                if (pending || submitBtn?.disabled) return;
+                clearSuccess();
 
                 const phoneInput = form.querySelector('input[type="tel"], input[name="phone"]');
                 if (phoneInput) {
@@ -233,14 +250,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (digits.length !== 11) {
                         phoneInput.style.borderColor = '#ef4444';
                         phoneInput.focus();
-                        showLeadToast('Неполный номер телефона', 'Пожалуйста, укажите все 11 цифр номера телефона (например: +7 778 390-74-86)', true);
+                        showLeadToast('Неполный номер телефона', 'Пожалуйста, укажите все 11 цифр номера телефона', true);
                         return;
                     } else {
                         phoneInput.style.borderColor = '';
                     }
                 }
 
-                const submitBtn = form.querySelector('button[type="submit"]');
+                pending = true;
+                const sentRevision = revision;
                 const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
 
                 if (submitBtn) {
@@ -248,13 +266,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка заявки...';
                 }
 
-                const formData = new FormData(form);
-                if (!formData.has('page_url')) {
-                    formData.append('page_url', window.location.href);
+                const raw = new FormData(form), formData = new FormData();
+                for (const field of allowed) {
+                    const value = raw.get(field);
+                    if (typeof value === 'string') formData.set(field, value);
                 }
-                if (!formData.has('page_title')) {
-                    formData.append('page_title', document.title);
-                }
+                const honeypot = raw.get('website_hp') || raw.get('hp_field');
+                formData.set('website_hp', typeof honeypot === 'string' ? honeypot : '');
+                formData.set('page_url', window.location.pathname);
 
                 try {
                     const res = await fetch('/api/send-lead.php', {
@@ -269,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
                         showLeadToast('Заявка не отправлена', local
                             ? 'На локальной копии сайта отправка форм не работает. Проверьте форму на uztaz-lab.vercel.app.'
-                            : 'Сервер не ответил (код ' + res.status + '). Напишите нам в WhatsApp: +7 (778) 390-74-86', true);
+                            : 'Сервер не ответил (код ' + res.status + '). Повторите отправку позже.', true);
                         if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origBtnHtml; }
                         return;
                     }
@@ -278,12 +297,14 @@ document.addEventListener('DOMContentLoaded', () => {
                         if (typeof gtag === 'function') {
                             gtag('event', 'generate_lead', { event_category: 'form', event_label: window.location.pathname });
                         }
-                        form.reset();
-                        showLeadToast('Заявка принята! 🔥', data.message || 'Спасибо! Эксперт Ұстаз Лаб свяжется с вами в течение 15 минут.');
+                        const sameDraft = revision === sentRevision;
+                        if (sameDraft) form.reset();
+                        const kk = document.documentElement.lang === 'kk';
+                        const headline = sameDraft ? 'Заявка принята! 🔥' :
+                            kk ? 'Алдыңғы өтінім қабылданды' : 'Предыдущая заявка принята';
+                        showLeadToast(headline, data.message || (kk ? 'Рақмет! Сізбен байланысамыз.' : 'Спасибо! Мы свяжемся с вами.'));
 
-                        // Inline form alert if present
-                        const alertBox = form.querySelector('#formSuccessAlert, .form-alert');
-                        if (alertBox) {
+                        if (sameDraft && alertBox) {
                             alertBox.style.display = 'block';
                             alertBox.classList.add('success');
                         }
@@ -302,13 +323,14 @@ document.addEventListener('DOMContentLoaded', () => {
                             submitBtn.innerHTML = origBtnHtml;
                         }
                     }
-                } catch (err) {
-                    console.error('Lead submission error:', err);
-                    showLeadToast('Нет связи', 'Похоже, пропал интернет. Попробуйте ещё раз или напишите нам в WhatsApp: +7 (778) 390-74-86', true);
+                } catch {
+                    showLeadToast('Нет связи', 'Похоже, пропал интернет. Попробуйте ещё раз, когда интернет восстановится.', true);
                     if (submitBtn) {
                         submitBtn.disabled = false;
                         submitBtn.innerHTML = origBtnHtml;
                     }
+                } finally {
+                    pending = false;
                 }
             });
         });

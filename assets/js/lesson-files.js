@@ -48,33 +48,111 @@ export function hasCopy(file,local){
   const row=local.get(file.path);
   return !!file.size && row?.blob?.size===file.size && (!row.id || !file.id || row.id===file.id);
 }
-// Compare by storage path. Two uploads may have the same display name.
+// A local fingerprint is a reference for later reads, not proof of authorship or a verified cloud signature.
+export async function sha256(data){
+  const sum=await crypto.subtle.digest('SHA-256',data);
+  return Array.from(new Uint8Array(sum),n=>n.toString(16).padStart(2,'0')).join('');
+}
+export async function inspectCopy(file,row){
+  if(!row?.blob)return 'missing';
+  if(!file.size || row.blob.size!==file.size || (row.id && file.id && row.id!==file.id))return 'different';
+  let data;
+  try{data=await row.blob.arrayBuffer();}catch{return 'unreadable';}
+  if(data.byteLength!==file.size)return 'different';
+  const expected=[file.sha256,row.sha256].filter(x=>x!=null && x!=='');
+  if(!expected.length)return 'legacy';
+  if(expected.some(v=>typeof v!=='string' || !/^[a-f0-9]{64}$/i.test(v)))return 'unverified';
+  try{
+    const actual=await sha256(data);
+    return expected.every(v=>v.toLowerCase()===actual)?'verified':'corrupt';
+  }catch{return 'unverified';}
+}
+// Compare by storage path. Two uploads may have the same display name. Never write or upgrade legacy rows here.
 export async function inspectCopies(rows,local){
   const results=[];
   for(const file of rows){
-    let available=false;
-    if(hasCopy(file,local)){
-      try{
-        const data=await local.get(file.path).blob.arrayBuffer();
-        available=data.byteLength===file.size;
-      }catch{ /* A file can disappear while this page is open. */ }
-    }
-    results.push({file,available});
+    const detail=await inspectCopy(file,local.get(file.path));
+    results.push({file,detail,available:detail==='verified'||detail==='legacy'});
   }
   return results;
+}
+function copyHint(detail){
+  switch(detail){
+    case 'unchecked':return T('Размер и версия совпадают. Содержимое ещё не проверялось.','Көлемі мен нұсқасы сәйкес. Мазмұны әлі тексерілмеді.');
+    case 'verified':return T('Копия: размер и SHA-256 совпадают.','Көшірме: көлемі мен SHA-256 сәйкес.');
+    case 'legacy':return T('Копия читается, размер совпадает. SHA-256 не сохранена: содержимое не сверено.','Көшірме оқылады, көлемі сәйкес. SHA-256 сақталмаған: мазмұны салыстырылмады.');
+    case 'corrupt':return T('Копия повреждена: SHA-256 не совпадает.','Көшірме бүлінген: SHA-256 сәйкес емес.');
+    case 'different':return T('Копия отличается по версии или размеру.','Көшірменің нұсқасы не көлемі сәйкес емес.');
+    case 'unreadable':return T('Копия не читается.','Көшірме оқылмайды.');
+    case 'unverified':return T('Не удалось сверить контрольную сумму.','Бақылау сомасын тексеру мүмкін болмады.');
+    default:return T('Нет локальной копии на устройстве.','Осы құрылғыда жергілікті көшірме жоқ.');
+  }
 }
 export async function verify(rows,local){
   return (await inspectCopies(rows,local)).filter(item=>!item.available).map(item=>item.file.name);
 }
 function displayHint(name){
   switch(name.split('.').pop().toLowerCase()){
-    case 'docx':return T('На доске только текст без оформления','Тақтада тек пішімсіз мәтін');
-    case 'pptx':return T('Упрощённые слайды. Проверьте вёрстку','Жеңілдетілген слайдтар. Пішімін тексеріңіз');
+    case 'docx':return T('На доске только текст без оформления. Для полной версии скачайте оригинал.','Тақтада тек пішімсіз мәтін көрсетіледі. Толық нұсқа үшін түпнұсқаны жүктеңіз.');
+    case 'pptx':return T('Упрощённые слайды. Для точного оформления откройте оригинал в приложении.','Слайдтар жеңілдетіліп көрсетіледі. Бастапқы пішімін көру үшін түпнұсқаны қолданбада ашыңыз.');
     case 'txt':return T('На доске текст до 1 МБ','Тақтада 1 МБ дейінгі мәтін');
     case 'pdf':case 'png':case 'jpg':case 'jpeg':case 'webp':
       return T('Формат поддерживается на доске','Бұл пішімді тақтада көрсетуге болады');
     default:return T('Скачайте оригинал и откройте в приложении','Түпнұсқаны жүктеп алып, қолданбада ашыңыз');
   }
+}
+// Display-only: never recalculate or persist a fingerprint while drawing a row.
+export function rowState(ctx,file){
+  return ctx.copyChecks?.get(file.path)?.detail ??
+    (!ctx.local.has(file.path)?'missing':hasCopy(file,ctx.local)?'unchecked':'different');
+}
+const isUsable=s=>['unchecked','legacy','verified'].includes(s);
+const priority=s=>s==='missing'?0:isUsable(s)?2:1;
+function byReadiness(a,b,aState,bState,today,tomorrow){
+  const delta=priority(aState)-priority(bState);
+  if(delta||aState!=='missing'||bState!=='missing')return delta;
+  const when=f=>f.planned===today?0:f.planned===tomorrow?1:2;
+  return when(a)-when(b);
+}
+export function copyLabel(s){
+  const text={missing:['Нет локальной копии','Жергілікті көшірме жоқ'],unchecked:['Есть копия · ещё не проверена','Көшірме бар · әлі тексерілмеген'],
+    verified:['Копия проверена','Көшірме тексерілді'],legacy:['Копия читается · без проверки содержимого','Көшірме оқылады · мазмұны тексерілмеген'],
+    corrupt:['Копия повреждена','Көшірме бүлінген'],different:['Копия отличается','Көшірме сәйкес емес'],
+    unreadable:['Копия не читается','Көшірме оқылмайды'],unverified:['Копия не подтверждена','Көшірме расталмады']};
+  return T(...text[s]);
+}
+function nameOrdinals(files){
+  const groups=new Map(),ordinals=new Map();
+  for(const f of files){
+    const key=f.name.normalize('NFC').toLowerCase();
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(f.path);
+  }
+  for(const paths of groups.values())if(paths.length>1){
+    paths.sort().forEach((path,i)=>ordinals.set(path,(i+1)+'/'+paths.length));
+  }
+  return ordinals;
+}
+export function fileFacts(file,ordinals){
+  const type=file.name.includes('.')?file.name.split('.').pop().toUpperCase():'';
+  const bytes=file.size,fmt=new Intl.NumberFormat(document.documentElement.lang==='kk'?'kk-KZ':'ru-KZ',{maximumFractionDigits:1});
+  const size=!Number.isFinite(bytes)?T('Размер неизвестен','Көлемі белгісіз'):bytes<1024?fmt.format(bytes)+' Б':
+    bytes<1048576?fmt.format(bytes/1024)+' КБ':fmt.format(bytes/1048576)+' МБ';
+  const ordinal=ordinals.get(file.path);
+  return [type||T('Файл','Файл'),size,...(ordinal?[T('Одноимённый файл ','Аттас файл ')+ordinal]:[])].join(' · ');
+}
+export function formatLine(file){return el('span',T('Показ по формату: ','Пішім бойынша көрсету: ')+displayHint(file.name),'lf-format-hint');}
+export function copyDetails(detail,file){
+  const box=el('details',null,'lf-copy-details');
+  box.append(el('summary',T('Как проверена копия','Көшірме қалай тексерілді')),el('span',copyHint(detail),'lf-copy-state'));
+  if(Number.isSafeInteger(file.size))box.append(el('span',T('Точный размер: ','Нақты көлемі: ')+file.size+T(' байт',' байт')));
+  return box;
+}
+export function nextAction(ctx,file,detail,show,refresh){
+  if(isUsable(detail))return action(T('Открыть файл','Файлды ашу'),()=>show(ctx,file),'lf-next');
+  if(!navigator.onLine){const link=el('a',T('Принять с телефона','Телефоннан қабылдау'),'tf-main lf-next');link.href='#receive';return link;}
+  return ctx.trusted?action(T('Обновить файлы','Файлдарды жаңарту'),refresh,'lf-next'):
+    action(T('Открыть из облака','Бұлттан ашу'),()=>show(ctx,file),'lf-next');
 }
 export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh}){
   const root=document.getElementById('tfPanel'),search=document.getElementById('tfSearch');
@@ -83,14 +161,16 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
   search.placeholder=T('Поиск по названию и классу · дроби 5А','Атауы мен сыныбы бойынша · бөлшек 5А');
   root.append(filters,ops,status);
   let group='',rows=[],version=0;
-  const cache=ctx.trusted?localStorage:sessionStorage,key='lessons:'+ctx.uid;
+  ctx.copyChecks=new Map(); // transient results only; reset when the list is synchronized
+  const availableHere=f=>ctx.copyChecks.get(f.path)?.available ?? hasCopy(f,ctx.local);
+  const cache=ctx.trusted?window.ULPrivate.local:window.ULPrivate.session,key='lessons:'+ctx.uid;
   let labels={};
   try{
     labels=JSON.parse(cache.getItem(key))||{};
-    if(ctx.trusted && sessionStorage.getItem(key)){
-      Object.assign(labels,JSON.parse(sessionStorage.getItem(key)));
+    if(ctx.trusted && window.ULPrivate.session.getItem(key)){
+      Object.assign(labels,JSON.parse(window.ULPrivate.session.getItem(key)));
       cache.setItem(key,JSON.stringify(labels));
-      sessionStorage.removeItem(key);
+      window.ULPrivate.session.removeItem(key);
     }
   }catch{}
   const store=()=>{try{cache.setItem(key,JSON.stringify(labels));}catch{status.textContent=T('Метки не сохранены на устройстве','Белгілер құрылғыға сақталмады');}};
@@ -110,6 +190,7 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
       const index=ctx.files.findIndex(file=>file.path===f.path);
       if(index<0)ctx.files.push({...f});
       else if(!hasCopy(f,ctx.local))ctx.files[index]={...f};
+      else if(f.sha256)ctx.files[index]={...ctx.files[index],sha256:f.sha256};
     }
   }
   const table=()=>ctx.client.from('lesson_labels');
@@ -176,12 +257,15 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
     renderedDate=day();
     if(status.querySelector(".lf-checklist"))status.replaceChildren();
     version++;apply();filters.replaceChildren();ops.replaceChildren();
+    ctx.fileOrdinals=nameOrdinals(ctx.files);
     rows=selectFiles(ctx.files,group,search.value);
-    const available=ctx.files.filter(f=>hasCopy(f,ctx.local));
+    const available=ctx.files.filter(availableHere);
     if(group==='offline')rows=selectFiles(available,'',search.value);
+    const today=renderedDate,tomorrow=day(1);
+    if(group!=='recent')rows.sort((a,b)=>byReadiness(a,b,rowState(ctx,a),rowState(ctx,b),today,tomorrow));
     const groups=[['',T('Все','Барлығы')],['today',T('Сегодня','Бүгін')],['tomorrow',T('На завтра','Ертеңге')],['recent',T('Недавние','Соңғылар')]];
     if(ctx.trusted && (group==='offline' || available.length<ctx.files.length)){
-      groups.splice(1,0,['offline',T('Без интернета','Офлайн')+' · '+available.length]);
+      groups.splice(1,0,['offline',T('Копии на устройстве','Құрылғыдағы көшірмелер')+' · '+available.length]);
     }
     for(const c of new Set(ctx.files.map(f=>f.classroom).filter(Boolean)))groups.push(['class:'+c,c]);
     for(const [value,name] of groups){
@@ -197,7 +281,7 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
       if(navigator.onLine){
         const retry=action(T('Обновить файлы','Файлдарды жаңарту'),refresh,'tf-main');
         retry.disabled=working();
-        empty.append(el('span',T('Для работы без сети дождитесь загрузки копий.','Офлайн жұмыс үшін көшірмелер жүктелгенше күтіңіз.')),retry);
+        empty.append(el('span',T('Нажмите «Обновить» и дождитесь копирования. Для урока без сети подготовьте отдельный архив .ulab.','«Жаңарту» түймесін басып, көшірілгенін күтіңіз. Интернетсіз сабақ үшін бөлек .ulab мұрағатын дайындаңыз.')),retry);
       }else{
         const link=el('a',T('Принять с телефона','Телефоннан қабылдау'),'tf-main');
         link.href='#receive';
@@ -217,7 +301,7 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
     // The offline filter hides missing documents, but they still matter for preparation.
     const offlineView=group==='offline';
     const scope=offlineView?ctx.files:rows;
-    const pending=scope.filter(f=>!hasCopy(f,ctx.local));
+    const pending=scope.filter(f=>!availableHere(f));
     const coverage=(scope.length-pending.length)+' / '+scope.length;
     const copies=el('div',null,'mat-copies');
     copies.append(el('i',null,'fa fa-'+(pending.length?'cloud':'download')),
@@ -244,39 +328,29 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
       status.textContent=T('Проверяем копии…','Көшірмелер тексерілуде…');
       let local=new Map();
       try{
-        if(ctx.trusted)local=new Map((await stored('readonly',s=>s.getAll())).map(f=>[f.path,f]));
+        if(ctx.trusted){
+          const prefix=ctx.uid+'/';
+          local=new Map((await stored('readonly',s=>s.getAll(IDBKeyRange.bound(prefix,prefix+'\uffff')))).map(f=>[f.path,f]));
+        }
         await viewer();
         const results=await inspectCopies(rows,local);
         if(!valid(ctx)||v!==version)return;
+        for(const result of results)ctx.copyChecks.set(result.file.path,result);
+        draw(ctx); // regular list and filter must not continue to mark a damaged copy as ready
         const site=document.getElementById('tfReady').classList.contains('tf-ready');
-        status.replaceChildren(el('p',site?T('✓ Сайт доступен без сети','✓ Сайт желісіз ашылады'):T('Оставьте сайт открытым с интернетом до готовности.','Дайын болғанша сайтты интернетпен ашық қалдырыңыз.')));
-        if(rows.length<ctx.files.length){
-          status.append(el('p',T('Проверены только файлы в списке','Тек тізімдегі файлдар тексерілді')+' · '+rows.length+' / '+ctx.files.length));
+        status.replaceChildren(el('p',site?T('✓ Сайт доступен без сети. Личные файлы требуют проверки аккаунта через интернет.','✓ Сайт желісіз ашылады. Жеке файлдар үшін аккаунтты интернет арқылы растау қажет.'):T('Оставьте сайт открытым с интернетом до готовности.','Дайын болғанша сайтты интернетпен ашық қалдырыңыз.')));
+        if(results.length<ctx.files.length){
+          status.append(el('p',T('Проверены только файлы в списке','Тек тізімдегі файлдар тексерілді')+' · '+results.length+' / '+ctx.files.length));
         }
         const missing=results.filter(item=>!item.available);
         const saved=results.filter(item=>item.available);
-        status.append(el('strong',T('Проверено копий на устройстве','Құрылғыда тексерілген көшірмелер')+' · '+saved.length+' / '+results.length));
+        status.append(el('strong',T('Копии в этом браузере','Осы браузердегі көшірмелер')+' · '+saved.length+' / '+results.length));
         const list=el('ul',null,'lf-checklist');
-        for(const {file,available} of [...missing,...saved]){
-          const row=el('li');
-          row.append(el('b',file.name));
-          let control;
-          if(available){
-            row.append(el('span',T('✓ Есть копия','✓ Көшірме бар')+' · '+displayHint(file.name)));
-            control=action(T('Открыть','Ашу'),()=>show(ctx,file));
-          }else{
-            row.append(el('span',T('Нет доступной копии на устройстве','Құрылғыда қолжетімді көшірме жоқ')));
-            if(!navigator.onLine){
-              control=el('a',T('Принять с телефона','Телефоннан қабылдау'),'tf-main');
-              control.href='#receive';
-            }else if(ctx.trusted){
-              control=action(T('Обновить файлы','Файлдарды жаңарту'),refresh);
-            }else{
-              control=action(T('Открыть из облака','Бұлттан ашу'),()=>show(ctx,file));
-            }
-          }
-          control.setAttribute('aria-label',control.textContent+' · '+file.name);
-          row.append(control);
+        for(const {file,detail} of [...results].sort((a,b)=>byReadiness(a.file,b.file,a.detail,b.detail,today,tomorrow))){
+          const row=el('li');row.dataset.copyState=detail;
+          const summary=el('div',null,'lf-file-summary');
+          summary.append(el('b',file.name),el('span',fileFacts(file,ctx.fileOrdinals),'lf-file-facts'),el('span',copyLabel(detail),'lf-short-copy'),formatLine(file));
+          row.append(summary,nextAction(ctx,file,detail,show,refresh),copyDetails(detail,file));
           list.append(row);
         }
         status.append(list);
@@ -305,7 +379,7 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
   }
   search.oninput=()=>{status.replaceChildren();draw(ctx);};
   return {render,controls,update,restore,snapshot,
-    rollover(){if(day()!==renderedDate&&!document.activeElement?.closest('.lf-edit')){status.replaceChildren();draw(ctx);}},clear:()=>status.replaceChildren(),forget:()=>cache.removeItem(key),
+    rollover(){if(day()!==renderedDate&&!document.activeElement?.closest('.lf-edit')){status.replaceChildren();draw(ctx);}},clear:()=>{ctx.copyChecks.clear();status.replaceChildren();},forget:()=>cache.removeItem(key),
     recent(f){(labels[f.path]??={}).opened=Date.now();store();},
     async remove(f){delete labels[f.path];store();if(f.id)await table().delete().eq('file_id',f.id);}
   };

@@ -1,0 +1,3 @@
+/* Keep scrolling inside the active panel when its contents exceed the short viewport. */
+html:has(dialog.profile[open]) { overflow:hidden; }
+dialog.profile[open] { overscroll-behavior:contain; max-height:min(88dvh,calc(100% - 12px)); overflow:auto; }

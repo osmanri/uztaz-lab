@@ -5,9 +5,9 @@
 (function () {
   var KEY = 'ul_lang';
   var qs = /[?&]lang=(kk|ru)\b/.exec(location.search);
-  if (qs) { try { localStorage.setItem(KEY, qs[1]); } catch (e) {} }
+  if (qs) { try { window.ULPrivate.local.setItem(KEY, qs[1]); } catch (e) {} }
   var lang = qs ? qs[1] : 'ru';
-  try { lang = localStorage.getItem(KEY) === 'kk' ? 'kk' : 'ru'; } catch (e) {}
+  try { lang = window.ULPrivate.local.getItem(KEY) === 'kk' ? 'kk' : 'ru'; } catch (e) {}
 
   var INLINE = /^(A|B|STRONG|I|EM|SPAN|BR|SMALL|U|MARK|SUP|SUB|S|ABBR|TIME|IMG|LABEL)$/;
   var SKIP = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|PRE|CODE|TEMPLATE|IFRAME|CANVAS)$/;
@@ -168,15 +168,16 @@
   )).filter(el => !['hidden','password','file','submit'].includes(el.type) &&
     !['lang','code','hp_field','website_hp'].includes(el.name) && el.matches('input,textarea,select'));
   let saved = {};
-  try {
-    const raw = sessionStorage.getItem(draftKey);
+  function recover() {try {
+    const raw = window.ULPrivate.session.getItem(draftKey);
     if (raw) {
-      sessionStorage.removeItem(draftKey);
+      window.ULPrivate.session.removeItem(draftKey);
       const d = JSON.parse(raw);
       if (d.page === pageId && d.lang === lang && d.until > Date.now()) saved = d;
     }
   } catch {}
-  api.restoring = !!saved.fields;
+  api.restoring=!!saved.fields;}
+  recover();if(window.ULPrivate.mode==='pending')window.ULPrivate.ready.then(recover);
   const collectors = new Map();
   api.draft = function (name, collect) {
     collectors.set(name, collect);
@@ -184,7 +185,8 @@
     delete saved[name];
     return value;
   };
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', async () => {
+    await window.ULPrivate.ready;
     if (!saved.fields) return;
     for (const el of fields()) {
       const item = saved.fields[el.name || el.id];
@@ -209,13 +211,13 @@
         d.fields[el.name || el.id] = el.tagName === 'SELECT' ? {index:el.selectedIndex} : {value:el.value};
       }
       collectors.forEach((fn, name) => { d[name] = fn(); });
-      if (collectors.size || Object.keys(d.fields).length) sessionStorage.setItem(draftKey, JSON.stringify(d));
+      if (collectors.size || Object.keys(d.fields).length) window.ULPrivate.session.setItem(draftKey, JSON.stringify(d));
     } catch {
       alert(lang === 'kk' ? 'Жоба сақталмады. Деректерді жоғалтпау үшін тіл өзгермеді.' :
         'Не удалось сохранить черновик. Язык не изменён, чтобы сохранить введённые данные.');
       return;
     }
-    try { localStorage.setItem(KEY, l); url.searchParams.delete('lang'); }
+    try { window.ULPrivate.local.setItem(KEY, l); url.searchParams.delete('lang'); }
     catch { url.searchParams.set('lang', l); }
     // Assigning an identical hash URL only scrolls to the anchor.
     history.replaceState(history.state, '', url);

@@ -1,4 +1,5 @@
-import {T,el,action} from './lesson-files.js?v=6';
+import {projectStudent,studentCommand} from './student-screen.js?v=3';
+import {T,el,action} from './lesson-files.js?v=9';
 import {unzipSync,strFromU8} from './files-vendor.js?v=1';
 
 // Read only slide text and embedded pictures. Ignore external links, scripts and OLE.
@@ -49,14 +50,33 @@ function slides(bytes){
     if(!pane.children.length)pane.textContent=T('Нет текста и изображений. Откройте оригинал.','Мәтін мен сурет жоқ. Түпнұсқаны ашыңыз.');
   }};
 }
+async function approvedPage(area){
+  const pre=area.querySelector('pre');if(pre)return {text:pre.textContent};
+  const pdf=area.querySelector('canvas');if(pdf?.width&&pdf.height)return {imageData:pdf.toDataURL('image/png')};
+  const slide=area.querySelector('.lf-slide'),pictures=[...area.querySelectorAll('img')],text=slide?.querySelector('.lf-copy')?.innerText||'';
+  if(!pictures.length)return text?{text}:null;
+  await Promise.all(pictures.map(img=>img.decode()));
+  const w=slide?slide.clientWidth:pictures[0].naturalWidth,h=slide?slide.clientHeight:pictures[0].naturalHeight;
+  if(!w||!h)throw Error('No page');
+  const factor=Math.min(1,2000/Math.max(w,h)),canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(w*factor));canvas.height=Math.max(1,Math.round(h*factor));
+  const c=canvas.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height);
+  for(const img of pictures){
+    if(slide){const rect=slide.getBoundingClientRect(),r=img.getBoundingClientRect();
+      c.drawImage(img,(r.x-rect.x)*factor,(r.y-rect.y)*factor,r.width*factor,r.height*factor);}
+    else c.drawImage(img,0,0,canvas.width,canvas.height);
+  }
+  return {text,imageData:canvas.toDataURL('image/png')};
+}
 let receive=()=>{},dismiss=()=>{};
-export function command(key){receive(key);}
+export function command(key){if(!studentCommand(key))receive(key);}
 export function closeBoard(){dismiss();}
 export function offerBoard(dialog,blob,type,url,plain){
   if(!['pdf','pptx','jpg','jpeg','png','webp','txt','docx'].includes(type))return;
-  const start=action(T('На доску','Тақтаға'),()=>open(false),'tf-main');
+  const start=action(T('Выбрать страницу для показа','Көрсетілетін бетті таңдау'),()=>open(true),'tf-main');
   const preview=action(T('Что увидят ученики','Оқушылар не көреді'),()=>open(true),'lf-preview');
-  const hint=el('p',T('Проверьте страницы до показа. Всё содержимое файла будет видно классу.','Көрсетер алдында беттерді тексеріңіз. Сынып файлдың барлық мазмұнын көреді.'));
+  const hint=el('p',T('Это просмотр учителя. Проверьте страницу перед показом: всё на выбранной странице, включая изображения, увидит класс. Другие страницы не передаются.','Бұл мұғалімнің қарау режимі. Таңдалған беттегі мәтін мен суретті сынып көреді. Басқа беттер берілмейді.'));
+  if(type==='txt'||type==='docx')hint.append(' ',T('Для текста страница показа — фрагмент, а не страница оригинала.','Мәтін үшін көрсетілетін бет — түпнұсқа беті емес, бір үзінді.'));
   if(type==='pptx'||type==='docx')hint.append(' ',T('Упрощённый вид. Для точной вёрстки используйте PDF.','Жеңілдетілген көрініс. Пішімді сақтау үшін PDF қолданыңыз.'));
   hint.prepend(preview);
   dialog.querySelector('#tfBody').before(hint);
@@ -83,13 +103,14 @@ export function offerBoard(dialog,blob,type,url,plain){
     dialog.append(board);dialog.classList.add('lf-show');
     returnFocus=previewing?preview:start;
     board.replaceChildren(area,tools);
+    let approved=null;
     function present(){
-      dialog.classList.remove('lf-previewing');
-      project.remove();
-      back.focus();
-      board.requestFullscreen?.().catch(()=>{});
+      if(!active||!approved||project.disabled)return;
+      const payload=approved;approved=null;exit();
+      projectStudent(payload,()=>{if(!dialog.open)dialog.showModal();start.focus();});
     }
-    const project=action(T('Показать классу','Сыныпқа көрсету'),present,'tf-main lf-present');
+    const project=action(T('Разрешить и показать только эту страницу','Тек осы бетті көрсетуге рұқсат беру'),present,'tf-main lf-present');
+    project.disabled=true;
     const back=action(T('Выйти с доски','Тақтадан шығу'),exit);
     tools.replaceChildren(back);
     document.addEventListener('keydown',keys);
@@ -132,10 +153,14 @@ export function offerBoard(dialog,blob,type,url,plain){
       tools.replaceChildren(prev,page,next,action(T('1 мин / Стоп','1 мин / Тоқтату'),()=>receive('timer')),time,el('span',T('Учеников','Оқушы')),size,action(T('Выбрать №','№ таңдау'),()=>receive('pick')),winner,back);
       if(type==='pptx')tools.append(el('span',T('Упрощённый вид · для точной верстки используйте PDF','Жеңілдетілген көрініс · дәл көрсету үшін PDF қолданыңыз')));
       async function render(){
-        busy=true;
+        busy=true;approved=null;project.disabled=true;const pageIndex=n;
         page.textContent=(n+1)+' / '+deck.count;prev.disabled=!n;next.disabled=n===deck.count-1;
         area.replaceChildren();area.scrollTop=0;
-        try{await deck.render(n,area);}catch{area.textContent=T('Страница недоступна. Откройте оригинал.','Бетті ашу мүмкін емес. Түпнұсқаны ашыңыз.');}
+        try{
+          await deck.render(pageIndex,area);
+          const copy=await approvedPage(area);
+          if(active&&!pending&&n===pageIndex){approved=copy;project.disabled=!copy;}
+        }catch{area.textContent=T('Страница недоступна. Откройте оригинал.','Бетті ашу мүмкін емес. Түпнұсқаны ашыңыз.');}
         finally{busy=false;if(pending&&active){pending=false;render();}}
       }
       receive=key=>{

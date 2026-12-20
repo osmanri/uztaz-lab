@@ -16,6 +16,8 @@
     "esbuild": "0.25.12"
   },
   "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "check:offline": "node scripts/build-offline.mjs --check",
     "build:files": "esbuild scripts/files-vendor.js --bundle --minify --format=esm --outfile=assets/js/files-vendor.js && node scripts/build-offline.mjs",
     "build:transfer": "esbuild scripts/transfer-vendor.js --bundle --minify --format=esm --outfile=assets/js/transfer-vendor.js && node scripts/build-offline.mjs"
   }

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
   <script>window.dataLayer=[];window.gtag=function(){};</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -703,6 +703,7 @@
 </style>
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<script src="/assets/js/tool-tab-title.js?v=1" defer data-ru="Электрические цепи онлайн | Ұстаз Лаб" data-kk="Электр тізбектері"></script>
 </head>
 <body>
 
@@ -1093,19 +1094,10 @@
         <div class="lu-card-header">
           <h2 class="lu-card-title">🔀 <span id="mixedCardTitle">Смешанное соединение: R₁ + (R₂ ∥ R₃)</span></h2>
         </div>
-        <p style="font-size: 0.95rem; color: #475569;">
-          Резистор $R_1$ включён последовательно с параллельным блоком $(R_2 \parallel R_3)$.
-        </p>
+        <p id="mixedIntro" style="font-size: 0.95rem; color: #475569;">Резистор R₁ соединён последовательно с параллельными ветвями R₂ и R₃.</p>
         <div style="background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 12px; padding: 16px; margin-bottom: 16px;">
           <h4 style="margin: 0 0 8px; color: var(--brand-purple);">Пошаговый эквивалентный расчёт:</h4>
-          <ol style="margin: 0; padding-left: 20px; font-size: 0.95rem; line-height: 1.6;" id="mixedStepsList">
-            <li>Параллельный блок: $R_{23} = \frac{R_2 \cdot R_3}{R_2 + R_3} = \frac{6 \cdot 3}{6 + 3} = 2.0\ \Omega$</li>
-            <li>Общее сопротивление: $R_{\text{общ}} = R_1 + R_{23} = 2.0 + 2.0 = 4.0\ \Omega$</li>
-            <li>Общий ток цепи: $I_{\text{общ}} = \frac{U}{R_{\text{общ}}} = \frac{12.0}{4.0} = 3.0\ \text{А}$</li>
-            <li>Падение напряжения на $R_1$: $U_1 = I_{\text{общ}} \cdot R_1 = 3.0 \cdot 2.0 = 6.0\ \text{В}$</li>
-            <li>Напряжение на параллельном блоке: $U_{23} = U - U_1 = 12.0 - 6.0 = 6.0\ \text{В}$</li>
-            <li>Токи ветвей: $I_2 = \frac{U_{23}}{R_2} = \frac{6.0}{6.0} = 1.0\ \text{А}$, $I_3 = \frac{U_{23}}{R_3} = \frac{6.0}{3.0} = 2.0\ \text{А}$</li>
-          </ol>
+          <ol style="margin: 0; padding-left: 20px; font-size: 0.95rem; line-height: 1.6;" id="mixedStepsList"></ol>
         </div>
       </div>
     </section>
@@ -1194,6 +1186,13 @@
    * ҰСТАЗ ЛАБ — Электрические цепи
    * 100% автономный Vanilla JS, точный расчёт постоянного тока.
    */
+  // Keep familiar meter precision, but never round a live reading down to displayed zero.
+  const smallReading = new Intl.NumberFormat('en-US', { useGrouping: false, maximumSignificantDigits: 2 });
+  function meterValue(value, digits) {
+    const ordinary = value.toFixed(digits);
+    return value !== 0 && Number(ordinary) === 0 ? smallReading.format(value) : ordinary;
+  }
+
   const circuitApp = {
     lang: 'ru',
     activeTab: 'theory',
@@ -1468,7 +1467,7 @@
       const status = document.getElementById('circuitState');
       const selected = document.querySelector('.preset-chip[aria-pressed="true"]');
       const state = c.switchClosed
-        ? T('Цепь замкнута','Тізбек тұйық','Closed circuit') + ': I = U / R = ' + c.U + ' ' + volt + ' / ' + Number(calc.Req.toFixed(2)) + ' ' + ohm + (Number(calc.Req.toFixed(2)) === calc.Req && Number(calc.Itotal.toFixed(2)) === calc.Itotal ? ' = ' : ' ≈ ') + calc.Itotal.toFixed(2) + ' ' + amp + '.'
+        ? T('Цепь замкнута','Тізбек тұйық','Closed circuit') + ': I = U / R = ' + c.U + ' ' + volt + ' / ' + Number(calc.Req.toFixed(2)) + ' ' + ohm + (Number(calc.Req.toFixed(2)) === calc.Req && Number(meterValue(calc.Itotal, 2)) === calc.Itotal ? ' = ' : ' ≈ ') + meterValue(calc.Itotal, 2) + ' ' + amp + '.'
         : T('Цепь разомкнута: ток не течёт. Напряжение источника сохраняется.',
             'Тізбек ажыратылған: ток жүрмейді. Ток көзінің кернеуі сақталады.',
             'Open circuit: no current flows. The source voltage is unchanged.');
@@ -1480,10 +1479,10 @@
       document.getElementById('shortCircuitAlert').style.display = calc.isShortCircuit ? 'flex' : 'none';
 
       // Плашки
-      document.getElementById('statTotalI').textContent = `${calc.Itotal.toFixed(2)} ${amp}`;
+      document.getElementById('statTotalI').textContent = `${meterValue(calc.Itotal, 2)} ${amp}`;
       document.getElementById('statTotalR').textContent = `${calc.isClosed ? calc.Req.toFixed(2) : '∞'} ${ohm}`;
       document.getElementById('statTotalU').textContent = `${c.U.toFixed(1)} ${volt}`;
-      document.getElementById('statTotalP').textContent = `${calc.Ptotal.toFixed(1)} ${watt}`;
+      document.getElementById('statTotalP').textContent = `${meterValue(calc.Ptotal, 1)} ${watt}`;
 
       // Лампа
       const lampBulb = document.getElementById('lampBulb');
@@ -1493,8 +1492,8 @@
         const bright = Math.min(1, calc.Ptotal / 48); // нормализация до 48 Вт
         lampBulb.style.background = `rgb(${Math.round(250 * bright + 50)}, ${Math.round(200 * bright + 50)}, 50)`;
         lampBulb.style.boxShadow = `0 0 ${Math.round(30 * bright)}px rgba(250, 204, 21, ${bright})`;
-        document.getElementById('lampPowerLabel').textContent = `${power}: ${calc.Ptotal.toFixed(1)} ${watt}`;
-        document.getElementById('lampCurrentLabel').textContent = `${current}: ${calc.Itotal.toFixed(2)} ${amp}`;
+        document.getElementById('lampPowerLabel').textContent = `${power}: ${meterValue(calc.Ptotal, 1)} ${watt}`;
+        document.getElementById('lampCurrentLabel').textContent = `${current}: ${meterValue(calc.Itotal, 2)} ${amp}`;
       } else if (c.preset === 'simple') {
         lampSect.style.display = 'flex';
         lampBulb.style.background = '#334155';
@@ -1511,9 +1510,9 @@
         <tr>
           <td><strong>${this.componentName(el.name)}</strong></td>
           <td>${Number.isFinite(el.R) ? el.R.toFixed(2) : '∞'} ${ohm}</td>
-          <td><strong style="color: var(--color-ammeter);">${el.I.toFixed(2)} ${amp}</strong></td>
-          <td><strong style="color: var(--color-voltmeter);">${el.U.toFixed(2)} ${volt}</strong></td>
-          <td>${el.P.toFixed(1)} ${watt}</td>
+          <td><strong style="color: var(--color-ammeter);">${meterValue(el.I, 2)} ${amp}</strong></td>
+          <td><strong style="color: var(--color-voltmeter);">${meterValue(el.U, 2)} ${volt}</strong></td>
+          <td>${meterValue(el.P, 1)} ${watt}</td>
         </tr>
       `).join('');
 
@@ -1528,24 +1527,24 @@
       const serCalc = this.calculateCircuit('series2', c.U, c.R1, c.R2, 0, true);
       document.getElementById('serU').textContent = `${c.U.toFixed(1)} В`;
       document.getElementById('serR').textContent = `${(c.R1 + c.R2).toFixed(1)} Ом`;
-      document.getElementById('serI').textContent = `${serCalc.Itotal.toFixed(2)} А`;
+      document.getElementById('serI').textContent = `${meterValue(serCalc.Itotal, 2)} А`;
       const serU1 = serCalc.elements[0].U;
       const serU2 = serCalc.elements[1].U;
       document.getElementById('serSumU').textContent = `${(serU1 + serU2).toFixed(1)} В`;
       document.getElementById('seriesTableBody').innerHTML = serCalc.elements.map(el => `
-        <tr><td><strong>${el.name}</strong></td><td>${el.R} Ом</td><td>${el.U.toFixed(2)} В</td><td>${el.P.toFixed(1)} Вт</td></tr>
+        <tr><td><strong>${el.name}</strong></td><td>${el.R} Ом</td><td>${meterValue(el.U, 2)} В</td><td>${meterValue(el.P, 1)} Вт</td></tr>
       `).join('');
 
       // 2. Параллельное соединение
       const parCalc = this.calculateCircuit('parallel2', c.U, c.R1, c.R2, 0, true);
       document.getElementById('parU').textContent = `${c.U.toFixed(1)} В`;
       document.getElementById('parR').textContent = `${parCalc.Req.toFixed(2)} Ом`;
-      document.getElementById('parI').textContent = `${parCalc.Itotal.toFixed(2)} А`;
+      document.getElementById('parI').textContent = `${meterValue(parCalc.Itotal, 2)} А`;
       const parI1 = parCalc.elements[0].I;
       const parI2 = parCalc.elements[1].I;
-      document.getElementById('parSumI').textContent = `${(parI1 + parI2).toFixed(2)} А`;
+      document.getElementById('parSumI').textContent = `${meterValue(parI1 + parI2, 2)} А`;
       document.getElementById('parallelTableBody').innerHTML = parCalc.elements.map(el => `
-        <tr><td><strong>${el.name}</strong></td><td>${el.R} Ом</td><td>${el.I.toFixed(2)} А</td><td>${el.P.toFixed(1)} Вт</td></tr>
+        <tr><td><strong>${el.name}</strong></td><td>${el.R} Ом</td><td>${meterValue(el.I, 2)} А</td><td>${meterValue(el.P, 1)} Вт</td></tr>
       `).join('');
 
       // 3. Смешанное соединение: R1 + (R2 || R3)
@@ -1557,14 +1556,32 @@
       const I2mix = U23mix / c.R2;
       const I3mix = U23mix / c.R3;
 
-      document.getElementById('mixedStepsList').innerHTML = `
-        <li>Параллельный блок: $R_{23} = \\frac{R_2 \\cdot R_3}{R_2 + R_3} = \\frac{${c.R2} \\cdot ${c.R3}}{${c.R2} + ${c.R3}} = ${R23.toFixed(2)}\\ \\Omega$</li>
-        <li>Общее сопротивление: $R_{\\text{общ}} = R_1 + R_{23} = ${c.R1} + ${R23.toFixed(2)} = ${ReqMix.toFixed(2)}\\ \\Omega$</li>
-        <li>Общий ток цепи: $I_{\\text{общ}} = \\frac{U}{R_{\\text{общ}}} = \\frac{${c.U}}{${ReqMix.toFixed(2)}} = ${Imix.toFixed(2)}\\ \\text{А}$</li>
-        <li>Падение напряжения на $R_1$: $U_1 = I_{\\text{общ}} \\cdot R_1 = ${Imix.toFixed(2)} \\cdot ${c.R1} = ${U1mix.toFixed(2)}\\ \\text{В}$</li>
-        <li>Напряжение на параллельном блоке: $U_{23} = U - U_1 = ${c.U} - ${U1mix.toFixed(2)} = ${U23mix.toFixed(2)}\\ \\text{В}$</li>
-        <li>Токи ветвей: $I_2 = \\frac{U_{23}}{R_2} = \\frac{${U23mix.toFixed(2)}}{${c.R2}} = ${I2mix.toFixed(2)}\\ \\text{А}$, $I_3 = \\frac{U_{23}}{R_3} = \\frac{${U23mix.toFixed(2)}}{${c.R3}} = ${I3mix.toFixed(2)}\\ \\text{А}$</li>
-      `;
+      // Native text and native list semantics work offline without a TeX renderer.
+      const T = (ru, kk, en) => this.tr(ru, kk, en);
+      document.getElementById('mixedIntro').textContent = T(
+        'Резистор R₁ соединён последовательно с параллельными ветвями R₂ и R₃.',
+        'R₁ резисторы параллель жалғанған R₂ және R₃ тармақтарымен тізбектей қосылған.',
+        'Resistor R₁ is in series with the parallel branches R₂ and R₃.');
+      const ohm = T('Ом','Ом','Ω'), volt = T('В','В','V'), amp = T('А','А','A');
+      function result(value, unit) {
+        const shown = meterValue(value, 2);
+        // Allow only floating-point noise around the displayed decimal.
+        const exact = Math.abs(Number(shown) - value) <= Number.EPSILON * 8 * Math.abs(value);
+        return (exact ? ' = ' : ' ≈ ') + shown + ' ' + unit;
+      }
+      const lines = [
+        [T('Параллельный блок','Параллель бөлік','Parallel block'), `R₂₃ = (R₂ × R₃) / (R₂ + R₃) = (${c.R2} × ${c.R3}) / (${c.R2} + ${c.R3})${result(R23, ohm)}`],
+        [T('Общее сопротивление','Жалпы кедергі','Total resistance'), 'R = R₁ + R₂₃' + result(ReqMix, ohm)],
+        [T('Общий ток','Жалпы ток күші','Total current'), 'I = U / R' + result(Imix, amp)],
+        [T('Напряжение на R₁','R₁ резисторындағы кернеу','Voltage across R₁'), 'U₁ = I × R₁' + result(U1mix, volt)],
+        [T('Напряжение на параллельных ветвях','Параллель тармақтардағы кернеу','Voltage across the parallel branches'), 'U₂₃ = U − U₁' + result(U23mix, volt)],
+        [T('Токи в ветвях','Тармақтардағы ток күші','Branch currents'), 'I₂ = U₂₃ / R₂' + result(I2mix, amp) + '; I₃ = U₂₃ / R₃' + result(I3mix, amp)]
+      ];
+      document.getElementById('mixedStepsList').replaceChildren(...lines.map(([label, formula]) => {
+        const item = document.createElement('li');
+        item.textContent = label + ': ' + formula;
+        return item;
+      }));
     },
 
     componentName(name) {
@@ -1893,8 +1910,8 @@
     updateOhmCalculations() {
       const I = this.ohm.U / this.ohm.R;
       const P = this.ohm.U * I;
-      document.getElementById('statOhmI').textContent = `${I.toFixed(2)} А`;
-      document.getElementById('statOhmP').textContent = `${P.toFixed(1)} Вт`;
+      document.getElementById('statOhmI').textContent = `${meterValue(I, 2)} А`;
+      document.getElementById('statOhmP').textContent = `${meterValue(P, 1)} Вт`;
       this.drawOhmCharts();
     },
 
@@ -1972,7 +1989,7 @@
       ctx.fillStyle = '#64748b';
       ctx.font = `${9 * window.devicePixelRatio}px Inter, sans-serif`;
       ctx.textAlign = 'right';
-      ctx.fillText(maxY.toFixed(1), padL - 4 * window.devicePixelRatio, padT + 8 * window.devicePixelRatio);
+      ctx.fillText(meterValue(maxY, 1), padL - 4 * window.devicePixelRatio, padT + 8 * window.devicePixelRatio);
       ctx.textAlign = 'center';
       ctx.fillText(maxX, w - padR, h - 8 * window.devicePixelRatio);
     },
@@ -2101,7 +2118,7 @@
       const calc = this.calculateCircuit(c.preset, c.U, c.R1, c.R2, c.R3, c.switchClosed);
       let csv = 'Элемент,Сопротивление_Ом,Ток_А,Напряжение_В,Мощность_Вт\n';
       calc.elements.forEach(el => {
-        csv += `${this.componentName(el.name)},${Number.isFinite(el.R) ? el.R : '∞'},${el.I.toFixed(2)},${el.U.toFixed(2)},${el.P.toFixed(1)}\n`;
+        csv += `${this.componentName(el.name)},${Number.isFinite(el.R) ? el.R : '∞'},${meterValue(el.I, 2)},${meterValue(el.U, 2)},${meterValue(el.P, 1)}\n`;
       });
 
       const blob = new Blob([ulExcelCsv(csv)], { type: 'text/csv;charset=utf-8;' });
@@ -2136,13 +2153,13 @@
           switchClosed: this.circuit.switchClosed,
           R3: this.circuit.R3
         };
-        localStorage.setItem('ustazlab_electric_circuits_v1', JSON.stringify(payload));
+        window.ULPrivate.local.setItem('ustazlab_electric_circuits_v1', JSON.stringify(payload));
       } catch (e) {}
     },
 
     loadSettings() {
       try {
-        const saved = localStorage.getItem('ustazlab_electric_circuits_v1');
+        const saved = window.ULPrivate.local.getItem('ustazlab_electric_circuits_v1');
         if (!saved) return;
         const d = JSON.parse(saved);
         if (!d || Array.isArray(d) || typeof d !== 'object') return;
@@ -2161,6 +2178,6 @@
   });
   </script>
 <script src="/assets/js/i18n.js?v=60"></script>
-<script src="/assets/js/brand.js?v=27" defer></script>
+<script src="/assets/js/brand.js?v=28" defer></script>
 </body>
 </html>

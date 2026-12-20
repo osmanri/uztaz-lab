@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru-RU" dir="ltr">
-<head>
+<head><script src="/assets/js/private-storage.js?v=1"></script>
     <script>window.dataLayer=[];window.gtag=function(){};</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,11 +11,6 @@
         
     
     <!-- Geo Meta Tags (Локальное SEO для Атырау и Атырауской области, Казахстан) -->
-    <meta name="geo.region" content="KZ-ATY">
-    <meta name="geo.placename" content="Атырау">
-    <meta name="geo.position" content="47.1167;51.8833">
-    <meta name="ICBM" content="47.1167, 51.8833">
-
     <meta name="robots" content="index, follow">
 
         <link rel="canonical" href="https://uztaz-lab.vercel.app/schools">
@@ -60,6 +55,7 @@
 <link rel="stylesheet" href="/assets/css/an-buttons.css?v=10">
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<style>html:lang(kk) .limits-ru,html:not(:lang(kk)) .limits-kk{display:none!important}</style>
 </head>
 <body>
 
@@ -109,7 +105,7 @@
   <a class="btn btn-slide" href="#school-form"><span>Запросить предложение</span><i aria-hidden="true">→</i></a>
  </div>
  <ol class="notebook-list sch-list">
-  <li><h3>Коды доступа для каждого учителя</h3><p>ИИ-помощник без дневного лимита: планы уроков, ҚМЖ, тесты, самоанализ для аттестации.</p></li>
+  <li><h3>Коды доступа для каждого учителя</h3><p data-r11-code-limit data-noi18n><span class="limits-ru" lang="ru">ИИ-помощник: до 60 запросов в час на один код. Планы уроков, ҚМЖ, тесты, самоанализ для аттестации.</span><span class="limits-kk" lang="kk">ЖИ көмекшісі: бір кодқа сағатына 60 сұрауға дейін. Сабақ жоспарлары, ҚМЖ, тесттер, аттестаттауға арналған өзіндік талдау.</span></p></li>
   <li><h3>Счёт и закрывающие документы</h3><p>Оплата по счёту от школы. Договор и акт по запросу.</p></li>
   <li><h3>Обучение коллектива</h3><p>Короткий семинар для учителей: как готовить материалы быстрее и проверять результат ИИ.</p></li>
   <li><h3>Единые материалы по школе</h3><p>Шаблоны планов и критериев в едином формате для методобъединений.</p></li>
@@ -123,7 +119,7 @@
             <div class="lead-perks"><div class="lead-perk-item"><i class="fa fa-check-circle"></i><span>Фиксируем цену раннего доступа за вами</span></div><div class="lead-perk-item"><i class="fa fa-check-circle"></i><span>Сообщим, когда тариф будет готов</span></div><div class="lead-perk-item"><i class="fa fa-check-circle"></i><span>Вы можете влиять на то, какие функции появятся</span></div></div>
             <div style="margin-top: 32px;"><div style="font-size: 14px; color: #a4a4a4; margin-bottom: 12px;">Быстрая связь в один клик:</div>
             <div class="lead-contacts-direct">
-                <a href="https://wa.me/+77783907486" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Написать в WhatsApp</a>
+                <a href="/contacts/#contact-request" class="public-contact-link"><span lang="ru">Форма связи</span> / <span lang="kk">Байланыс нысаны</span></a>
                 <a href="https://t.me/grossmate" target="_blank" rel="noopener noreferrer" class="btn btn-telegram"><i class="fab fa-telegram-plane"></i> Написать в Telegram</a>
             </div></div>
         </div>
@@ -138,6 +134,7 @@
                         <select name="type" class="form-control" required><option value="Лицензия для школы">Лицензия для школы</option><option value="Обучение коллектива">Обучение коллектива</option><option value="Другой вопрос">Другой вопрос</option></select></div>
                     <div class="form-group"><label class="form-label">Опишите задачу или пожелания</label>
                         <textarea name="comment" class="form-control" rows="3" placeholder="Название школы, город, число учителей"></textarea></div>
+                    <p class="form-privacy" data-r11-inquiry data-noi18n><span class="limits-ru" lang="ru">Отправка формы не списывает деньги и не подключает доступ.</span><span class="limits-kk" lang="kk">Өтінім жіберілгенде ақша алынбайды және қолжетімділік қосылмайды.</span></p>
                     <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;"><span>Отправить</span> <i class="fa fa-arrow-right"></i></button>
                     <div class="form-alert" id="formSuccessAlert"><i class="fa fa-check-circle"></i> Спасибо! Заявка принята, мы свяжемся с вами в ближайшее время.</div>
                     <p class="form-privacy">Нажимая кнопку, вы соглашаетесь с <a href="/home/privacy-policy" target="_blank">Политикой конфиденциальности</a>.</p>
@@ -165,9 +162,7 @@
 
                 <!-- Кнопки соцсетей (Squircle 42x42px, border-radius 12px) -->
                 <div class="luxury-socials">
-                    <a href="https://wa.me/+77783907486" target="_blank" rel="noopener noreferrer" class="luxury-social-squircle" title="WhatsApp" aria-label="WhatsApp">
-                        <i class="fab fa-whatsapp"></i>
-                    </a>
+                    <a href="/contacts/#contact-request" class="public-contact-link"><span lang="ru">Форма связи</span> / <span lang="kk">Байланыс нысаны</span></a>
                     <a href="https://t.me/grossmate" target="_blank" rel="noopener noreferrer" class="luxury-social-squircle" title="Telegram" aria-label="Telegram">
                         <i class="fab fa-telegram-plane"></i>
                     </a>
@@ -212,9 +207,7 @@
                 <h3 class="footer-title">Контакты</h3>
                 
                 <!-- Крупный выразительный телефон шрифтом Oswald -->
-                <a href="tel:+77783907486" class="luxury-phone-number">
-                    +7 778 390-74-86
-                </a>
+                <a href="/contacts/#contact-request" class="public-contact-link"><span lang="ru">Форма связи</span> / <span lang="kk">Байланыс нысаны</span></a>
 
                 <div class="footer-contacts-list luxury-contacts-list">
                     <div class="footer-contact-item">
@@ -262,7 +255,7 @@
 
 <!-- Modern Vanilla JS -->
 <script src="/assets/js/i18n.js?v=60"></script>
-<script src="/assets/js/app.js?v=6" defer></script>
+<script src="/assets/js/app.js?v=7" defer></script>
 
 <script src="/assets/js/animata.js?v=31" defer></script>
 <script>
@@ -279,7 +272,7 @@ function f(){
 }
 n.addEventListener('input',f);f()})();
 </script>
-<script src="/assets/js/shell.js?v=27" defer></script>
+<script src="/assets/js/shell.js?v=30" defer></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
 </body>
 </html>

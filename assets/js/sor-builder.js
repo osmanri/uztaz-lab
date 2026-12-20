@@ -1,7 +1,9 @@
+await globalThis.window?.ULPrivate?.ready;
 // СОР/СОЧ constructor page: an editable table of tasks (goal, level, criterion, task and answer for variants A and B,
 // descriptors with points), variant B made by the computer or by AI, a check of the whole work, dependent fields
 // updated only after the teacher confirms, and the student and teacher versions as Word, PDF and print.
 // Works are kept in this browser (ul_sor_works); nothing is sent anywhere except the AI requests the teacher starts.
+import { sorExportReady } from './sor-export-ready.js?v=1';
 import {
   assessmentTemplate, readTemplate, workFromTemplate, templateLimit,
   newWork, newTask, copyAssessment, example, check, variantB, findExample, format, points, total, LEVELS,
@@ -13,15 +15,19 @@ const KK = document.documentElement.lang === 'kk';
 const T = (ru, kk) => KK && kk ? kk : (KK && window.UL_I18N && UL_I18N.t ? UL_I18N.t(ru) : ru);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const icon = (id) => (window.ULIcon ? window.ULIcon(id) : '');
-const KEY = 'ul_sor_works', CUR = 'ul_sor_current';
-
-function storedWorks() {
-  const list = JSON.parse(localStorage.getItem(KEY) || '[]');
-  if (!Array.isArray(list)) throw new Error('Invalid work list');
-  return list;
+const KEY='ul_sor_workspace';
+function packet(){
+  const raw=window.ULPrivate.local.getItem(KEY);
+  if(raw===null)return {current:null,works:[]};
+  const p=JSON.parse(raw);
+  if(!p || !Array.isArray(p.works) || ![null,'string'].includes(p.current===null?null:typeof p.current))throw Error('Invalid assessment workspace');
+  return p;
 }
-function readAll() { try { return storedWorks(); } catch { return []; } }
-function writeAll(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch { return false; } }
+function storedWorks(){return packet().works;}
+function readAll(){try{return storedWorks();}catch{return [];}}
+function writeAll(works,current=works[0]?.id??null){
+  try{window.ULPrivate.local.setItem(KEY,JSON.stringify({current,works}));return true;}catch{return false;}
+}
 function normalize(w) {
   const base = newWork();
   w = { ...base, ...w };
@@ -30,6 +36,7 @@ function normalize(w) {
 }
 
 let work, view = 'A', saveTimer, cleared = false;
+let previewId = null; // Merely viewing an example is not a new draft. The first edit can save it under its own id.
 window.addEventListener('ul:clear-data', () => {
   cleared = true;
   clearTimeout(saveTimer);
@@ -43,10 +50,10 @@ function bindTemplates() {
   const accept = $('sbAccept'), send = $('sbSend'), reviewed = $('sbReviewed');
   const error = $('sbExchangeError'), info = $('sbExchangeInfo');
   const label = (id, ru, kk) => { $(id).textContent = T(ru,kk); };
-  label('sbImport','Открыть шаблон','Үлгіні ашу');
+  label('sbImport','Открыть шаблон из файла','Файлдан үлгіні ашу');
   label('sbTemplate','Шаблон для коллеги','Әріптеске арналған үлгі');
-  label('sbTransferHint','Для печати скачайте Word. Чтобы коллега мог редактировать задания, передайте файл шаблона. Его можно открыть здесь через «Открыть шаблон».',
-    'Басып шығару үшін Word файлын жүктеңіз. Әріптесіңіз тапсырмаларды өңдей алуы үшін үлгі файлын жіберіңіз. Оны осында «Үлгіні ашу» арқылы ашуға болады.');
+  label('sbTransferHint','Для печати скачайте Word. Чтобы коллега мог редактировать задания, передайте файл шаблона. Его можно открыть здесь через «Открыть шаблон из файла».',
+    'Басып шығару үшін Word файлын жүктеңіз. Әріптесіңіз тапсырмаларды өңдей алуы үшін үлгі файлын жіберіңіз. Оны осында «Файлдан үлгіні ашу» арқылы ашуға болады.');
   label('sbCancel','Закрыть','Жабу');
   label('sbReviewText','Я проверил текст и убрал личные данные и ответы.','Мәтінді тексердім, жеке деректер мен жауаптарды алып тастадым.');
   label('sbSend','Поделиться файлом','Файлмен бөлісу');
@@ -189,7 +196,7 @@ function bindTemplates() {
 function init() {
   const all = readAll();
   let cur;
-  try { cur = localStorage.getItem(CUR); } catch {}
+  try { cur = packet().current; } catch {}
   work = normalize(all.find((w) => w.id === cur) || all[0] || newWork());
   fillMeta();
   drawWorks();
@@ -197,13 +204,15 @@ function init() {
   bind();
   setupTabs();
   bindTemplates();
+  $('sbExample').querySelector('.ui-lbl').textContent = T('Открыть пример', 'Мысалды ашу');
   preview();
-  if (new URLSearchParams(location.search).get('example') && empty(work)) loadExample();
+  if (new URLSearchParams(location.search).get('example') && !all.length && empty(work)) loadExample();
 }
 
 // ---------- saving ----------
 function save(now) {
   if (cleared) return false;
+  if (work.id === previewId) previewId = null; // An intentional edit, copy or variant, not a navigation.
   if (!now) staleCheck();
   clearTimeout(saveTimer);
   const run = () => {
@@ -219,9 +228,9 @@ function save(now) {
     const list = stored.filter((w) => w.id !== work.id);
     if (empty(work) && list.length === stored.length) { $('sbSaved').textContent = ''; drawWorks(); return true; }   // an untouched new work is not stored
     const ok = writeAll([work, ...list]);
-    if (ok) { try { localStorage.setItem(CUR, work.id); } catch {} }
+
     const s = $('sbSaved');
-    s.textContent = ok ? T('Сохранено на этом устройстве') : T('Не сохранилось: в браузере нет места. Скачайте Word, чтобы не потерять работу.');
+    s.textContent = ok ? (window.ULPrivate.mode==='verified'?T('Сохранено для вашего аккаунта','Аккаунтыңызға сақталды'):T('Сохранено в этой вкладке','Осы қойындыда сақталды')) : T('Не сохранилось: в браузере нет места. Скачайте Word, чтобы не потерять работу.');
     s.className = 'sb-saved ' + (ok ? 'ok' : 'err');
     drawWorks();
     return ok;
@@ -241,6 +250,7 @@ function empty(w) {
     w.minutes === 20 && w.tasks.length === 1 && blankTask(w.tasks[0]);
 }
 function persistBeforeLeaving() {
+  if (work.id === previewId) return true;
   if (save(true)) return true;
   $('sbSaved').scrollIntoView({ block: 'center' });
   say($('sbSaved').textContent);
@@ -250,6 +260,10 @@ function title(w) { return [T(w.kind), w.subject, w.grade, w.section, w.copyNumb
 function drawWorks() {
   const sel = $('sbWorks'), list = readAll();
   const here = list.some((w) => w.id === work.id);
+  sel.closest('label').hidden = !list.length;
+  const start = !here && empty(work);
+  $('sbStartLabel').textContent = start ? T('С чего начать?', 'Неден бастайсыз?') : T('Действия с работой', 'Жұмыспен әрекеттер');
+  $('sbNew').querySelector('.ui-lbl').textContent = start ? T('Начать с нуля', 'Басынан бастау') : T('Новая работа', 'Жаңа жұмыс');
   sel.innerHTML = (here ? '' : `<option value="" selected>${esc(empty(work) ? T('Новая работа: начните заполнять') : title(work))}</option>`) +
     list.map((w) => `<option value="${esc(w.id)}"${w.id === work.id ? ' selected' : ''}>${esc(title(w))}</option>`).join('');
   $('sbDup').hidden = empty(work);
@@ -418,7 +432,8 @@ function bind() {
     if (!w) return;
     if (!persistBeforeLeaving()) return;
     work = normalize(w); fillMeta(); draw(); preview(); drawWorks();
-    try { localStorage.setItem(CUR, work.id); } catch {}
+    $('sbSaved').textContent = '';
+    try { writeAll(storedWorks(),work.id); } catch {}
     say(T('Открыта работа') + ': ' + title(work));
   });
   $('sbDelWork').addEventListener('click', () => {
@@ -474,11 +489,25 @@ function redrawSuggest(i) {
   }
 }
 function loadExample() {
-  const go = () => { if (!persistBeforeLeaving()) return; work = example(KK ? 'kk' : 'ru'); fillMeta(); draw(); preview(); if (!persistBeforeLeaving()) return; say(T('Открыт пример: математика, 5 класс, дроби. Нажмите «Создать вариант Б».')); };
-  if (work.tasks.some((t) => !blankTask(t))) {
-    window.ULSheet.open(T('Открыть пример?'), T('Текущая работа сохранится в списке «Мои работы».'), [
+  const go = () => {
+    // Flush unsaved edits, but don't rewrite an unchanged draft or change the current-work pointer.
+    if ((saveTimer || $('sbSaved').classList.contains('err')) && !persistBeforeLeaving()) return;
+    work = example(KK ? 'kk' : 'ru');
+    previewId = work.id;
+    fillMeta(); draw(); preview(); drawWorks();
+    $('sbSaved').className = 'sb-saved';
+    $('sbSaved').textContent = T('Это пример. Если его изменить, он сохранится как отдельная работа.',
+      'Бұл мысал. Оған өзгеріс енгізсеңіз, ол бөлек жұмыс ретінде сақталады.');
+    $('sbSubj').focus();
+  };
+  if (work.id !== previewId && (!empty(work) || readAll().some(w => w.id === work.id))) {
+    window.ULSheet.open(T('Открыть пример?', 'Мысалды ашасыз ба?'), T('Ваша работа останется в списке «Мои работы». Открыть пример отдельно?', 'Жұмысыңыз «Менің жұмыстарым» тізімінде қалады. Мысалды бөлек ашасыз ба?'), [
       { icon: 'back', label: T('Отмена'), run: (s, d) => d.close() },
-      { icon: 'student', label: T('Открыть пример'), run: (s, d) => { d.close(); go(); } },
+      { icon: 'student', label: T('Открыть пример', 'Мысалды ашу'), run: (s, d) => {
+        // ULSheet restores its opener on 'close'. Move to the example after that restoration.
+        d.addEventListener('close', go, { once: true });
+        d.close();
+      } },
     ]);
   } else go();
 }
@@ -554,7 +583,7 @@ async function ai(btn, busy, body) {
   const job = window.ULAi.start(btn, busy);
   const timer = setTimeout(() => job.abort(), 58000);
   try {
-    let code = ''; try { code = localStorage.getItem('ai_code') || ''; } catch {}
+    let code = ''; try { code = window.ULPrivate.local.getItem('ai_code') || ''; } catch {}
     const r = await fetch('/api/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: job.signal, body: JSON.stringify({ ...body, lang: KK ? 'kk' : 'ru', code }) });
     let res; try { res = await r.json(); } catch { throw new Error(T('Сервер ИИ не ответил. Попробуйте позже.')); }
     if (res.status !== 'success' || !res.text) throw new Error(res.message || T('ИИ не ответил.'));
@@ -661,9 +690,11 @@ function preview() {
 }
 function exportDoc(kind) {
   // the "Скачать PDF" row next to Word asks this button for the same content
-  if (kind === 'word' && window.ULDocx.toPdf) { kind = 'pdf'; window.ULDocx.toPdf = false; }
+  if (kind === 'word' && window.ULDocx?.toPdf) { kind = 'pdf'; window.ULDocx.toPdf = false; }
+  if (kind !== 'print' && !sorExportReady(kind)) return;
   const problems = runCheck(false);
   const go = () => {
+    if (kind !== 'print' && !sorExportReady(kind)) return; // confirmation can arrive later
     const h = html(), name = fileTitle();
     if (kind === 'print') return printHtml(h);
     const file = kind === 'pdf' ? window.ULPdf.download(name, h, '') : window.ULDocx.download(name, h, '');
@@ -705,7 +736,7 @@ function toCheck() {
   }
   if (maxima.length > 10) { say(T('В проверке по заданиям до 10 заданий. Объедините задания или проверяйте по общему баллу.')); return; }
   try {
-    sessionStorage.setItem('ul_sorWork', JSON.stringify({ maxima, goals: work.tasks.map((t) => t.goal.slice(0, 80)), subject: work.subject, grade: work.grade, kind: work.kind, period: work.section }));
+    window.ULPrivate.session.setItem('ul_sorWork', JSON.stringify({ maxima, goals: work.tasks.map((t) => t.goal.slice(0, 80)), subject: work.subject, grade: work.grade, kind: work.kind, period: work.section }));
     location.assign('/sor-analysis#work');
   } catch { say(T('Разрешите хранение данных в браузере.')); }
 }
