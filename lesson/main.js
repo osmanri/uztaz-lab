@@ -1,7 +1,7 @@
 await globalThis.window?.ULPrivate?.ready;
 import { setupClasses, initialContext, saveContext } from './classes.js?v=2';
 import { $, value, lang, t, read, formatDate } from './common.js';
-import { planner } from './planner.js?v=17';
+import { planner } from './planner.js?v=18';
 import { norm } from './model.js';
 import { games } from './games.js';
 import { board } from './board.js?v=11';

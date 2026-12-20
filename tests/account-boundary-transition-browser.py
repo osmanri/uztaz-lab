@@ -107,7 +107,7 @@ def run():
       entry=lesson.locator('#history button[data-open]').first
       if entry.count():
         entry.click()
-        print_button=lesson.locator('#result-bridge button[id^=print-]').first
+        print_button=lesson.locator('#result-bridge #print-retry')
         if print_button.count() and print_button.is_visible():
           lesson.evaluate('window.print=()=>{}')
           print_button.click();lesson.emulate_media(media='print')

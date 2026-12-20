@@ -1,7 +1,7 @@
 """Q02 edge regressions. Local static origin only. CDP quota is synthetic.
 Q02_EDGE=quota|stale|save-data (or omit for all); CHROME points to Chromium.
 """
-import os,re,shutil,sys,tempfile
+import os,re,shutil,sys,tempfile,zipfile
 from pathlib import Path
 from runpy import run_path
 from urllib.parse import urlsplit
@@ -50,6 +50,17 @@ def hello(mode):
         status="async()=>await(await(await caches.open('ul-meta')).match('/__ul-offline-status')).json()"
         st=p.evaluate(status);assert st['version']==v['old'] and all(x.startswith('http') for x in st['failed']) and bool(st['failed'])
         assert st['extra']==(mode!='save-data'),st
+        p.wait_for_function("window.ULPrivate?.mode==='temporary'")
+        if mode=='restart':
+            # Closing a temporary tab does not transfer its work to a fresh browser.
+            # Exercise the supported recovery path: explicitly save a Word copy first.
+            for field,value in [('grade','7А'),('subject','Математика'),('topic','Q02-тема'),('note','Q02-сохранено-в-файл')]:
+                p.fill('#'+field,value)
+            p.click('#quick');expect(p.locator('#word-bridge')).to_be_visible()
+            with p.expect_download() as doc:
+                p.locator('#word-bridge').press('Enter')
+            copy=root/'lesson.docx';doc.value.save_as(copy)
+            assert zipfile.is_zipfile(copy)
         p.fill('#note','Q02-черновик-'+mode);p.evaluate("""async()=>{window.originalController=navigator.serviceWorker.controller;window.events=[];const r=await navigator.serviceWorker.getRegistration();
             r.addEventListener('updatefound',()=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>window.events.push(w.state));})}""")
         cdp=b.new_cdp_session(p);before=p.evaluate("navigator.storage.estimate().then(x=>x.usage)")
@@ -65,7 +76,13 @@ def hello(mode):
             rr=p.goto(o+'/lesson/?lang=kk&fresh=interrupted-restart#memory',wait_until='domcontentloaded')
             assert rr.from_service_worker and rr.headers.get('server-timing')=='ul-saved'
             p.wait_for_function("document.documentElement.dataset.q02Js==='old'")
-            assert spec['snapshot'](p)['html']=='old' and p.input_value('#note')=='Q02-черновик-restart'
+            assert spec['snapshot'](p)['html']=='old'
+            expect(p.locator('#note')).to_have_value('')
+            with zipfile.ZipFile(copy) as doc:
+                assert doc.testzip() is None
+                xml=doc.read('word/document.xml').decode()
+                assert 'Q02-тема' in xml and 'Q02-черновик-restart' not in xml
+            p.fill('#note','Q02-после-перезапуска')
             s.cut=False;b.set_offline(False);spec['update'](p);p.wait_for_function('window.updateDone')
         if mode in ('quota','stale'):
             p.wait_for_function("window.events.includes('redundant')",timeout=60000)
@@ -82,13 +99,15 @@ def hello(mode):
             alias=preview.evaluate("fetch('/lesson/main.js?edgeAlias=yes').then(r=>r.text())")
             assert not re.search(r'dataset\.q02Js="new"',alias)
             if alias:assert 'dataset.q02Js="old"' in alias
-            assert preview.input_value('#note')=='Q02-черновик-'+mode;preview.close()
+            # This is an independent temporary tab, not a duplicate or a recovery action.
+            expect(preview.locator('#note')).to_have_value('');preview.close()
+            expect(p.locator('#note')).to_have_value('Q02-черновик-'+mode)
             if mode=='quota':cdp.send('Storage.overrideQuotaForOrigin',{'origin':o})
             s.fault=''
             spec['update'](p);p.wait_for_function('window.updateDone')
         phase=spec['wait_new_prepared'](p,v['new']);assert phase=='waiting',phase
         expect(p.locator('#ulUpdateNote')).to_have_count(0)
-        expect(p.locator('#ulOffline')).to_have_count(0);assert p.input_value('#note')=='Q02-черновик-'+mode
+        expect(p.locator('#ulOffline')).to_have_count(0);expect(p.locator('#note')).to_have_value('Q02-после-перезапуска' if mode=='restart' else 'Q02-черновик-'+mode)
         if mode=='save-data':
             newly_attempted=[path for epoch,path,served in s.seen[pos:] if epoch=='new' and path.startswith('/app/')]
             assert not newly_attempted,newly_attempted

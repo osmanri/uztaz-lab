@@ -214,7 +214,7 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
   }
   let saving=false;
   async function flush(){
-    if(!valid(ctx)||saving)return;
+    if(!valid(ctx)||saving||ctx.removing)return;
     saving=true;
     try{
       for(const f of ctx.files){
@@ -231,6 +231,7 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
     finally{saving=false;}
   }
   function change(f,patch){
+    if(!valid(ctx)||ctx.removing)return;
     labels[f.path]={...labels[f.path],...patch,pending:true};
     store();status.replaceChildren();draw(ctx);flush();
   }
@@ -381,6 +382,11 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
   return {render,controls,update,restore,snapshot,
     rollover(){if(day()!==renderedDate&&!document.activeElement?.closest('.lf-edit')){status.replaceChildren();draw(ctx);}},clear:()=>{ctx.copyChecks.clear();status.replaceChildren();},forget:()=>cache.removeItem(key),
     recent(f){(labels[f.path]??={}).opened=Date.now();store();},
-    async remove(f){delete labels[f.path];store();if(f.id)await table().delete().eq('file_id',f.id);}
+    async remove(f){
+      if(!valid(ctx)||!f.id||saving)throw Error('label-not-ready');
+      const {error}=await table().delete().eq('user_id',ctx.uid).eq('file_id',f.id);
+      if(error||!valid(ctx))throw Error('label-not-confirmed');
+      delete labels[f.path];store();apply();
+    }
   };
 }

@@ -1,5 +1,5 @@
 await globalThis.window?.ULPrivate?.ready;
-import {organizer,el,hasCopy,inspectCopy,sha256,rowState,copyLabel,fileFacts,formatLine,copyDetails,nextAction} from './lesson-files.js?v=9';
+import {organizer,el,hasCopy,inspectCopy,sha256,rowState,copyLabel,fileFacts,formatLine,copyDetails,nextAction} from './lesson-files.js?v=10';
 import {guide,receiveShare} from './lesson-guide.js?v=11';
 import {command,offerBoard,closeBoard} from './lesson-board.js?v=13';
 import {mountNearby} from './nearby.js?v=5';
@@ -401,17 +401,35 @@ function draw(ctx) {
     }else actions.append(nextAction(ctx,f,detail,show,()=>sync(ctx)));
     actions.append(copyDetails(detail,f));
     const del=button(T('Удалить','Өшіру'),async()=>{
-      if(working || !confirm(T('Удалить из облака и с устройств при обновлении? ','Бұлттан және жаңарту кезінде құрылғылардан өшірілсін бе? ')+f.name)) return;
-      del.disabled=true;
+      if(working || !valid(ctx) || !f.id || !confirm(T('Сначала снять метку класса и даты, затем удалить файл из облака? Скачанные файлы останутся на диске. ','Алдымен сынып пен күн белгісін, содан кейін файлды бұлттан өшіресіз бе? Бұрын жүктелген файлдар дискіде қалады. ')+f.name)) return;
+      working=true;ctx.removing=true;del.disabled=true;
+      let labelDone=false,removed=false;
       try {
+        // A failed label removal must leave the object available for a normal retry.
+        await ctx.org.remove(f);
+        if(!valid(ctx))return;
+        labelDone=true;
         const {error,data}=await ctx.bucket.remove([f.path]);
         if(error || !data?.length) throw Error();
-        await ctx.org.remove(f);
-        await sync(ctx);
-      } catch { if(valid(ctx)) message(T('Удаление не подтверждено. Обновите список.','Өшіру расталмады. Тізімді жаңартыңыз.')); }
-      finally { del.disabled=false; }
+        removed=true;
+      } catch { /* Unknown outcomes are reported separately below. */ }
+      finally { ctx.removing=false;if(valid(ctx)){working=false;del.disabled=false;} }
+      if(!valid(ctx))return;
+      if(!labelDone){
+        message(T('Снятие метки не подтверждено. Файл не удаляли. Обновите список и повторите.', 'Белгінің өшірілгені расталмады. Файлды өшіру сұралған жоқ. Тізімді жаңартып, қайталаңыз.'));
+        return;
+      }
+      await sync(ctx);
+      if(valid(ctx)&&!removed){
+        const detail=T('Метки для этого файла больше нет. Удаление самого файла не подтверждено. Если файл всё ещё виден после обновления, удалите его ещё раз.', 'Бұл файлдың белгісі енді жоқ. Файлдың өшірілгені расталмады. Жаңартқаннан кейін файл әлі көрінсе, оны қайта өшіріңіз.');
+        message([detail,$('Status').textContent].filter(Boolean).join(' '));
+      }
     },'tf-delete');
-    del.disabled=working || !navigator.onLine;
+    del.disabled=working || !navigator.onLine || !f.id;
+    if(!f.id){
+      del.title=T('Обновите список через интернет, чтобы подтвердить файл для удаления.','Файлды өшіру үшін интернетке қосылып, тізімді жаңартыңыз.');
+      actions.append(el('small',del.title,'lf-format-hint'));
+    }
     row.append(icon,body,del,actions,ctx.org.controls(f));
     list.append(row);
   }
@@ -569,7 +587,7 @@ async function checkViewer(){
     const neutral=await (await caches.open('ul-pages')).match('/student-screen.html');
     if(!neutral?.ok||!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
     const assets=await caches.open('ul-files');
-    const urls=[import.meta.url,'./student-screen.js?v=3','../../lesson/projector.js?v=1','./lesson-guide.js?v=11','./lesson-board.js?v=13','./lesson-files.js?v=9','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=5','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
+    const urls=[import.meta.url,'./student-screen.js?v=3','../../lesson/projector.js?v=1','./lesson-guide.js?v=11','./lesson-board.js?v=13','./lesson-files.js?v=10','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=5','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
       './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=30','../css/teacher-files.css?v=9'];
     const found=await Promise.all(urls.map(u=>assets.match(new URL(u,import.meta.url),{ignoreVary:true})));
     if(found.some(r=>!r?.ok)) throw Error();

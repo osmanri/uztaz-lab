@@ -305,25 +305,32 @@ export function planner(transfer, updateClasses) {
   function show(r) {
     const out = $('result-' + r.task);
     const hasKey = groups[r.task].includes('key');
-    // Student version by default: no answers on screen, in print or in the Word file
+    const isBridge = r.task === 'bridge';
+    const teacherLabel = isBridge ? t('Заметка и ответы · учителю', 'Жазба мен жауаптар · мұғалімге') : t('Ответы учителю', 'Мұғалімге жауаптар');
+    const pupilParts = ['retry', 'before', 'home'];
+    // Class notes and teaching instructions belong on the teacher side of the worksheet.
     let view = hasKey ? 'student' : 'all';
     const icon = (id) => (window.ULIcon ? window.ULIcon(id) : '');
-    const partsFor = () => groups[r.task].filter((k) => (view === 'student' ? k !== 'key' : view === 'key' ? k === 'key' : true));
-    const textFor = () => ['## ' + title(r) + (view === 'key' ? ' · ' + t('Ответы учителю', 'Мұғалімге жауаптар') : ''), ...partsFor().map((k) => '## ' + label(r, k) + '\n' + printablePart(r, k))].join('\n\n');
+    const partsFor = () => groups[r.task].filter((k) => {
+      if (view === 'all') return true;
+      const pupil = isBridge ? pupilParts.includes(k) : k !== 'key';
+      return view === 'student' ? pupil : !pupil;
+    });
+    const textFor = () => ['## ' + title(r) + (view === 'key' ? ' · ' + teacherLabel : ''), ...partsFor().map((k) => '## ' + label(r, k) + '\n' + printablePart(r, k))].join('\n\n');
     out.dataset.id = r.id;
     out.dataset.ctx = [r.grade, r.subject, r.topic].map((v) => norm(v || '')).join('|');
     out.innerHTML = `<p class="stale" role="status" hidden>${t(
       'Этот материал подготовлен для данных из заголовка ниже. Поля сверху изменились: чтобы получить материал для новых данных, нажмите кнопку со звёздочкой ещё раз. Этот материал сохранён в истории.',
       'Бұл материал төмендегі тақырыптағы деректерге дайындалған. Жоғарыдағы өрістер өзгерді: жаңа деректерге материал алу үшін жұлдызшасы бар батырманы қайта басыңыз. Бұл материал тарихта сақталған.',
     )}</p><div class="result"><small>${esc(day(r.date))} · ${names[r.task]}</small><h2>${esc(title(r))}</h2>
-    ${r.task === 'bridge' ? `<details><summary>${t('Заметка', 'Жазба')}</summary>${esc(r.note)}</details>` : ''}
+    ${isBridge ? `<details data-bridge-note hidden><summary>${t('Исходная заметка · только учителю', 'Бастапқы жазба · тек мұғалімге')}</summary>${esc(r.note)}</details>` : ''}
     <p>${hint}</p><div class="actions">${btn('word-' + r.task, 'Word')}${btn('save-' + r.task, t('В мои материалы', 'Материалдарыма қосу'))}
     ${r.task === 'bridge' ? btn('use-in-plan', t('К комплекту урока', 'Сабақ жинағына өту'), 'ui-next') : ''}
     ${r.task === 'bridge' ? btn('reuse', t('Взять заметку за основу', 'Жазбаны негізге алу')) : ''}
     ${r.task === 'week' ? btn('shift', t('Сдвинуть на день', 'Бір күнге жылжыту')) : ''}</div>
     ${hasKey ? `<div role="tablist" class="view-tabs" aria-label="${t('Чья версия', 'Кімге арналған нұсқа')}">
       <button type="button" role="tab" aria-selected="true" data-view="student">${icon('student')}<span>${t('Лист ученика', 'Оқушы парағы')}</span></button>
-      <button type="button" role="tab" aria-selected="false" data-view="key" data-key>${icon('key')}<span>${t('Ответы учителю', 'Мұғалімге жауаптар')}</span></button></div>
+      <button type="button" role="tab" aria-selected="false" data-view="key" data-key>${icon('key')}<span>${teacherLabel}</span></button></div>
       <p class="view-note" role="status"></p>` : ''}
     <details class="p07-publish" data-noi18n><summary>${t('Задание на экран ученика','Оқушы экранына тапсырма')}</summary>
       <label>${t('Напишите только то, что должен увидеть класс. Ключ, список оценок и заметки не переносятся.','Сыныпқа көрсетілетін тапсырманы ғана жазыңыз. Жауап кілті, бағалар мен жеке жазбалар көшірілмейді.')}
@@ -331,7 +338,7 @@ export function planner(transfer, updateClasses) {
       <button type="button" class="p07-project" disabled>${t('Показать задание классу','Тапсырманы сыныпқа көрсету')}</button></details>
     ${groups[r.task]
       .map(
-        (k) => `<div class="part" data-part="${k}">
+        (k) => `<div class="part" data-part="${k}"${isBridge && !partsFor().includes(k) ? ' hidden' : ''}>
       <div class="row"><h3>${esc(label(r, k))}</h3><div class="actions">
       ${k === 'quiz' ? btn('runquiz', t('Открыть в играх', 'Ойындарда ашу'), 'ui-next') : k === 'key' || k.startsWith('day') ? '' : btn('show-' + k, (['slides','sheet','levels'].includes(k)?t('Предпросмотр и показ','Алдын ала қарау және көрсету'):t('Предпросмотр учителя','Мұғалімнің алдын ала қарауы')), 'small')}
       ${k.startsWith('day') ? btn('make-' + k, t('Собрать урок', 'Сабақ жасау'), 'ui-next') : ''}
@@ -345,20 +352,30 @@ export function planner(transfer, updateClasses) {
     launch.onclick=()=>{if(publicInput.value.trim())projectStudent({text:publicInput.value.trim()},()=>launch.focus());};
     const find = (id) => out.querySelector('#' + id);
     find('word-' + r.task).onclick = () =>
-      wordDownload(title(r) + (view === 'key' ? ' ' + t('ответы', 'жауаптар') : ''), render(textFor()));
+      wordDownload(title(r) + (view === 'key' ? ' · ' + (isBridge ? t('только учителю', 'тек мұғалімге') : t('ответы', 'жауаптар')) : ''), render(textFor()));
     if (hasKey) {
       const res = out.querySelector('.result'),
         note = out.querySelector('.view-note');
       const notes = {
-        student: t('Без ответов. Так получат дети: на экране, в печати и в файле Word.', 'Жауапсыз. Балалар осылай алады: экранда, баспада және Word файлында.'),
-        key: t('Только для вас. Ответы не выводятся на экран класса.', 'Тек сізге. Жауаптар сынып экранына шықпайды.'),
+        student: isBridge
+          ? t('Только задания. Перед выдачей проверьте текст.', 'Тек тапсырмалар. Таратпас бұрын мәтінді тексеріңіз.')
+          : t('Без ответов. Так получат дети: на экране, в печати и в файле Word.', 'Жауапсыз. Балалар осылай алады: экранда, баспада және Word файлында.'),
+        key: isBridge
+          ? t('Только для учителя. Не раздавайте эту версию классу.', 'Тек мұғалімге. Бұл нұсқаны сыныпқа таратпаңыз.')
+          : t('Только для вас. Ответы не выводятся на экран класса.', 'Тек сізге. Жауаптар сынып экранына шықпайды.'),
       };
       res.classList.add('lesson-view-student');
       note.textContent = notes.student;
       window.ULTabs(out.querySelector('.view-tabs'), (tab) => {
         view = tab.dataset.view;
         res.classList.toggle('lesson-view-student', view === 'student');
-        res.classList.toggle('lesson-view-key', view === 'key');
+        res.classList.toggle('lesson-view-key', !isBridge && view === 'key');
+        if (isBridge) {
+          out.querySelector('[data-bridge-note]').hidden = view !== 'key';
+          const shown = partsFor();
+          out.querySelectorAll('[data-part]').forEach(part => { part.hidden = !shown.includes(part.dataset.part); });
+          $('print').replaceChildren();
+        }
         note.textContent = notes[view];
       });
     }
@@ -449,8 +466,13 @@ export function planner(transfer, updateClasses) {
           }, 1600);
         }
       };
-      find('print-' + k).onclick = () =>
+      find('print-' + k).onclick = () => {
+        if (isBridge) {
+          if (!partsFor().includes(k)) return;
+          if (view === 'key') window.addEventListener('afterprint', () => $('print').replaceChildren(), { once: true });
+        }
         print(`<h2>${esc(title(r))}</h2><h3>${esc(label(r, k))}</h3>` + render(printablePart(r, k)));
+      };
       if (find('show-' + k))
         find('show-' + k).onclick = () =>
           display(k === 'slides' ? r.parts[k].split(/\n+/) : [r.parts[k]], r.topic, ['slides','sheet','levels'].includes(k));

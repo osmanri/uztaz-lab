@@ -43,7 +43,7 @@ def inspect(p,role,origin):
     loc('#search').fill('P01-NONMATCH');r['search-unrelated-absent']=not visible(loc('#history'),topic)
     loc('#search').fill('')
     # Print the document the learner actually generated; never open the operating system dialog.
-    printButton=loc('#result-bridge button[id^=print-]').first
+    printButton=loc('#result-bridge #print-retry')
     p.evaluate('() => {window.__p01Print=0;window.print=()=>{window.__p01Print++}}');printButton.click()
     p.emulate_media(media='print');r['lesson-print-css']=topic if visible(loc('#print'),topic) else 'not observed'
     r['lesson-print-request']=p.evaluate('window.__p01Print===1')
