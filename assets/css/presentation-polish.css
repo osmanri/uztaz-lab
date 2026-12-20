@@ -1,0 +1,106 @@
+/* Small visual refinements. Keep the existing layout, exact illustration
+   palette, animations and teaching interactions. */
+@media screen {
+  html body.ul-today .studio-copy h1.td-title,
+  html body [data-editor-cover] h1 {
+    font-weight:730!important;
+    line-height:1.1!important;
+    letter-spacing:-.022em!important;
+  }
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]>b {
+    font-weight:680!important;
+    line-height:1.19!important;
+    letter-spacing:-.015em!important;
+  }
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]>b::before {content:none!important}
+  html body.ul-today .td-list h2 {font-weight:690!important;line-height:1.2}
+  /* The footer is a single warm-neutral surface, without a blue accent
+     stripe or a contrasting dark legal band. Brand artwork is unchanged. */
+  html body footer.site-footer.luxury-footer {
+    --ul-footer-paper:#fafafa;
+    --ul-footer-ink:#292929;
+    --ul-footer-muted:#4d4d4d;
+    --ul-footer-rule:#dedede;
+    background:var(--ul-footer-paper)!important;
+    color:var(--ul-footer-muted);
+    border-top:1px solid var(--ul-footer-rule);
+  }
+  #siteFooter .footer-brand-stripe {display:none!important}
+  #siteFooter .luxury-brand-card {background:#fff;box-shadow:none}
+  #siteFooter :is(.luxury-badge,.luxury-status-pill) {
+    color:var(--ul-footer-ink);
+    background:#f3f3f3;
+    border-color:var(--ul-footer-rule);
+    font-weight:620;
+  }
+  #siteFooter .status-pulse-dot {background:#6a6a6a}
+  #siteFooter .status-pulse-dot::before {animation:none;content:none}
+  #siteFooter .open-footer-col .footer-title {font-weight:660;color:var(--ul-footer-ink)}
+  #siteFooter .open-footer-col .footer-title::after {background:#c8c8c8}
+  #siteFooter :is(.luxury-about-text,.luxury-nav-links a,.luxury-contacts-list .footer-contact-item,.luxury-contacts-list .footer-contact-item a) {color:var(--ul-footer-muted)}
+  #siteFooter :is(.luxury-social-squircle,.luxury-it-capsule,.luxury-map-btn) {
+    color:var(--ul-footer-ink)!important;background:#fff!important;border-color:var(--ul-footer-rule)!important;box-shadow:none!important;
+  }
+  #siteFooter :is(.luxury-social-squircle,.luxury-it-capsule,.luxury-map-btn) :is(i,.capsule-text) {color:inherit!important}
+  #siteFooter .luxury-it-capsule .capsule-icon {color:inherit;background:transparent}
+  #siteFooter :is(.luxury-social-squircle,.luxury-it-capsule,.luxury-map-btn):is(:hover,:focus-visible) {
+    color:#171717!important;background:#eee!important;
+  }
+  #siteFooter .footer-bottom.luxury-dark-bottom {
+    background:var(--ul-footer-paper)!important;color:var(--ul-footer-muted);
+    border-top:1px solid var(--ul-footer-rule);
+  }
+  #siteFooter :is(.luxury-copyright,.luxury-legal-links a,.legal-bullet) {color:var(--ul-footer-muted)}
+  #siteFooter .luxury-copyright .brand-name {color:var(--ul-footer-ink);font-weight:670}
+  #siteFooter :is(.luxury-nav-links a,.luxury-legal-links a):is(:hover,:focus-visible) {
+    color:#171717;
+    text-decoration:underline;
+    text-underline-offset:.18em;
+  }
+}
+/* Presentation typography for secondary pages and the tool catalogue. */
+@media screen {
+  html #mainContent[data-slide-page] :is([data-slide-cover], .legal) h1,
+  #apps-catalog .slide-catalog-heading h1 {
+    font-weight: 730 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.02em !important;
+  }
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-title {
+    font-weight: 680;
+    line-height: 1.24;
+  }
+}
+@media screen and (min-width: 761px) {
+  html #mainContent[data-slide-page] :is([data-slide-cover], .legal) h1 {
+    font-size: clamp(36px, 4vw, 56px) !important;
+  }
+  #apps-catalog .slide-catalog-heading h1 {
+    font-size: clamp(34px, 4vw, 56px);
+  }
+}
+/* A lighter hierarchy for the 47 tool start/workbench screens. Theme, academic
+   emphasis, chart/canvas labels, pupil surfaces and print keep their own weights. */
+@media screen {
+  html:not(:fullscreen):not(:has(:fullscreen)):not([data-projector])
+    body[data-ul-v3-tool][data-ul-slide-tool]:not(.zen-reading-mode) {
+    --slide-title-weight:680;
+    --slide-section-weight:620;
+    --slide-control-weight:600;
+
+    & header :is(h1,.brand-title,.app-title-gradient,.brand-text h2,.header-title h2),
+    &[data-ul-v3-family="bare"] #title,
+    & :is(.menu-hero,.hero-detective-banner,.hero-section,#main-menu,.container) > h1:not([contenteditable]),
+    & #main-menu .welcome-header > h1, & main > h1, & h1.hero-title, & h1#title {
+      font-weight:var(--slide-title-weight)!important;
+    }
+    & :is(main,.app-main,.menu-section,.menu-hero,.workspace-section) > h2:not([contenteditable]),
+    & :is(.menu-section,.workspace-section) > .section-title {
+      font-weight:var(--slide-section-weight)!important;
+    }
+    & .ul-tool-brand-strip .ul-catalog-return,
+    & header :is(.btn-catalog-back,.header-back-btn,.lang-btn,.mode-btn,.nav-btn,.btn) {
+      font-weight:var(--slide-control-weight)!important;
+    }
+  }
+}
