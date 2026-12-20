@@ -93,8 +93,8 @@ export async function verify(rows,local){
 }
 function displayHint(name){
   switch(name.split('.').pop().toLowerCase()){
-    case 'docx':return T('На доске только текст без оформления','Тақтада тек пішімсіз мәтін');
-    case 'pptx':return T('Упрощённые слайды. Проверьте вёрстку','Жеңілдетілген слайдтар. Пішімін тексеріңіз');
+    case 'docx':return T('На доске только текст без оформления. Для полной версии скачайте оригинал.','Тақтада тек пішімсіз мәтін көрсетіледі. Толық нұсқа үшін түпнұсқаны жүктеңіз.');
+    case 'pptx':return T('Упрощённые слайды. Для точного оформления откройте оригинал в приложении.','Слайдтар жеңілдетіліп көрсетіледі. Бастапқы пішімін көру үшін түпнұсқаны қолданбада ашыңыз.');
     case 'txt':return T('На доске текст до 1 МБ','Тақтада 1 МБ дейінгі мәтін');
     case 'pdf':case 'png':case 'jpg':case 'jpeg':case 'webp':
       return T('Формат поддерживается на доске','Бұл пішімді тақтада көрсетуге болады');
@@ -265,7 +265,7 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
     if(group!=='recent')rows.sort((a,b)=>byReadiness(a,b,rowState(ctx,a),rowState(ctx,b),today,tomorrow));
     const groups=[['',T('Все','Барлығы')],['today',T('Сегодня','Бүгін')],['tomorrow',T('На завтра','Ертеңге')],['recent',T('Недавние','Соңғылар')]];
     if(ctx.trusted && (group==='offline' || available.length<ctx.files.length)){
-      groups.splice(1,0,['offline',T('Без интернета','Офлайн')+' · '+available.length]);
+      groups.splice(1,0,['offline',T('Копии на устройстве','Құрылғыдағы көшірмелер')+' · '+available.length]);
     }
     for(const c of new Set(ctx.files.map(f=>f.classroom).filter(Boolean)))groups.push(['class:'+c,c]);
     for(const [value,name] of groups){
@@ -281,7 +281,7 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
       if(navigator.onLine){
         const retry=action(T('Обновить файлы','Файлдарды жаңарту'),refresh,'tf-main');
         retry.disabled=working();
-        empty.append(el('span',T('Для работы без сети дождитесь загрузки копий.','Офлайн жұмыс үшін көшірмелер жүктелгенше күтіңіз.')),retry);
+        empty.append(el('span',T('Нажмите «Обновить» и дождитесь копирования. Для урока без сети подготовьте отдельный архив .ulab.','«Жаңарту» түймесін басып, көшірілгенін күтіңіз. Интернетсіз сабақ үшін бөлек .ulab мұрағатын дайындаңыз.')),retry);
       }else{
         const link=el('a',T('Принять с телефона','Телефоннан қабылдау'),'tf-main');
         link.href='#receive';
@@ -338,13 +338,13 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
         for(const result of results)ctx.copyChecks.set(result.file.path,result);
         draw(ctx); // regular list and filter must not continue to mark a damaged copy as ready
         const site=document.getElementById('tfReady').classList.contains('tf-ready');
-        status.replaceChildren(el('p',site?T('✓ Сайт доступен без сети','✓ Сайт желісіз ашылады'):T('Оставьте сайт открытым с интернетом до готовности.','Дайын болғанша сайтты интернетпен ашық қалдырыңыз.')));
+        status.replaceChildren(el('p',site?T('✓ Сайт доступен без сети. Личные файлы требуют проверки аккаунта через интернет.','✓ Сайт желісіз ашылады. Жеке файлдар үшін аккаунтты интернет арқылы растау қажет.'):T('Оставьте сайт открытым с интернетом до готовности.','Дайын болғанша сайтты интернетпен ашық қалдырыңыз.')));
         if(results.length<ctx.files.length){
           status.append(el('p',T('Проверены только файлы в списке','Тек тізімдегі файлдар тексерілді')+' · '+results.length+' / '+ctx.files.length));
         }
         const missing=results.filter(item=>!item.available);
         const saved=results.filter(item=>item.available);
-        status.append(el('strong',T('Доступные локальные копии','Қолжетімді жергілікті көшірмелер')+' · '+saved.length+' / '+results.length));
+        status.append(el('strong',T('Копии в этом браузере','Осы браузердегі көшірмелер')+' · '+saved.length+' / '+results.length));
         const list=el('ul',null,'lf-checklist');
         for(const {file,detail} of [...results].sort((a,b)=>byReadiness(a.file,b.file,a.detail,b.detail,today,tomorrow))){
           const row=el('li');row.dataset.copyState=detail;

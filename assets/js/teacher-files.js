@@ -1,7 +1,7 @@
 await globalThis.window?.ULPrivate?.ready;
-import {organizer,el,hasCopy,inspectCopy,sha256,rowState,copyLabel,fileFacts,formatLine,copyDetails,nextAction} from './lesson-files.js?v=8';
-import {guide,receiveShare} from './lesson-guide.js?v=10';
-import {command,offerBoard,closeBoard} from './lesson-board.js?v=12';
+import {organizer,el,hasCopy,inspectCopy,sha256,rowState,copyLabel,fileFacts,formatLine,copyDetails,nextAction} from './lesson-files.js?v=9';
+import {guide,receiveShare} from './lesson-guide.js?v=11';
+import {command,offerBoard,closeBoard} from './lesson-board.js?v=13';
 import {mountNearby} from './nearby.js?v=5';
 let localReader=null;
 import {pack,unpack} from './offline-folder.js?v=1';
@@ -51,7 +51,7 @@ function folderControls(ctx=null){
   box.id='tfFolder';
   box.open=false;
   box.innerHTML=`<summary>${ctx?T('Подготовить папку для школьного ПК','Мектеп компьютеріне папка дайындау'):T('Открыть архив .ulab с флешки','Флешкадан .ulab мұрағатын ашу')}</summary>
-    <p>${ctx?T('Скачайте копию выбранных документов с отдельным паролем. Перенесите файл .ulab на ПК по USB. На ПК заранее откройте сайт с интернетом и дождитесь готовности.','Таңдалған құжаттарды жеке құпиясөзбен сақтаңыз. .ulab файлын компьютерге USB арқылы көшіріңіз. Алдын ала компьютерде сайтты интернетпен ашып, дайын болғанша күтіңіз.'):T('Выберите файл .ulab с телефона или флешки. Пароль папки работает без входа в аккаунт.','Телефоннан немесе флешкадан .ulab файлын таңдаңыз. Папка құпиясөзімен аккаунтқа кірмей ашуға болады.')}</p>
+    <p>${ctx?T('Выберите документы, задайте отдельный пароль архива и скачайте файл .ulab. Перенесите его на школьный ПК. Заранее откройте сайт в нужном браузере с интернетом и дождитесь отметки готовности.','Құжаттарды таңдап, мұрағатқа бөлек құпиясөз қойыңыз. .ulab файлын жүктеп алып, мектеп компьютеріне көшіріңіз. Сайтты қолданатын браузерде интернетпен алдын ала ашып, дайындық белгісін күтіңіз.'):T('В заранее подготовленном браузере выберите свой файл .ulab с телефона или флешки и введите отдельный пароль архива. Вход в аккаунт не нужен.','Алдын ала дайындалған браузерде телефоннан немесе флешкадан өз .ulab файлыңызды таңдап, мұрағаттың бөлек құпиясөзін енгізіңіз. Аккаунтқа кіру қажет емес.')}</p>
     <form id="tfFolderForm">
     ${ctx?'<div id="tfChoices"></div>':'<input id="tfArchive" type="file" accept=".ulab" required aria-label=".ulab">'}
     <label>${T('Пароль папки','Папка құпиясөзі')}<input type="password" autocomplete="new-password" required minlength="10" maxlength="128" id="tfKey" placeholder="${T('От 10 символов','Кемінде 10 таңба')}"></label>
@@ -114,7 +114,7 @@ function folderControls(ctx=null){
         a.className='tf-main';
         a.textContent=T('Скачать папку','Папканы жүктеу');
         result.append(a);
-        progress.textContent=T('Запомните пароль. На школьном ПК выберите «Открыть папку без интернета».','Құпиясөзді сақтаңыз. Мектепте «Папканы интернетсіз ашу» таңдаңыз.');
+        progress.textContent=T('Сохраните файл .ulab и запомните его отдельный пароль. На школьном ПК без входа откройте «Файлы» → «Открыть архив .ulab с флешки».','.ulab файлын сақтап, оның бөлек құпиясөзін есте сақтаңыз. Мектеп компьютерінде аккаунтқа кірмей, «Файлдар» → «Флешкадан .ulab мұрағатын ашу» тармағын таңдаңыз.');
       } else {
         const rows=await unpack(file,password);
         if(!box.isConnected || !box.open) return;
@@ -126,7 +126,7 @@ function folderControls(ctx=null){
       }
     } catch {
       progress.textContent=ctx?T('Не удалось собрать папку. Проверьте доступность файлов и свободное место.','Папка жасалмады. Файлдар мен бос орынды тексеріңіз.'):
-        T('Неверный пароль или файл повреждён. Выберите .ulab и повторите.','Құпиясөз қате немесе файл бүлінген. .ulab файлын қайта таңдаңыз.');
+        T('Не удалось открыть архив. Проверьте, что выбрали нужный файл .ulab и ввели пароль именно этого архива. Если он не откроется, скопируйте файл заново.','Мұрағат ашылмады. Дұрыс .ulab файлын таңдап, осы мұрағаттың құпиясөзін енгізгеніңізді тексеріңіз. Ашылмаса, файлды қайта көшіріңіз.');
     } finally { submit.disabled=false; }
   };
 }
@@ -164,14 +164,14 @@ function loginForm(register=false) {
   $('Title').textContent=register?T('Создать аккаунт','Тіркелу'):T('Вход в мои файлы','Файлдарыма кіру');
   message('');
   root.innerHTML=`
-    <p>${T('Загрузите файлы с телефона и откройте их на компьютере. Для первого входа нужен интернет.','Телефоннан файлдарды жүктеп, компьютерден ашыңыз. Алғашқы кіруге интернет қажет.')}</p>
+    <p>${T('Чтобы открыть личные файлы, подтвердите аккаунт через интернет. Сохранённая копия в этом браузере не заменяет вход.','Жеке файлдарды ашу үшін аккаунтты интернет арқылы растаңыз. Осы браузерде сақталған көшірме аккаунтқа кіруді алмастырмайды.')}</p>
     <p><a href="#guide">${T('Общий ПК: как открыть папку без сохранения и что останется в «Загрузках»','Ортақ компьютер: қалтаны сақтамай ашу және «Жүктеулерде» не қалатынын білу')}</a></p>
     <form id="tfForm">
       <label>${T('Логин','Логин')}<input id="tfLogin" autocomplete="username" required maxlength="32" autocapitalize="none" placeholder="aigul_7a"></label>
       <label>${T('Пароль','Құпиясөз')}<input id="tfPass" required type="password" autocomplete="${register?'new':'current'}-password"></label>
       ${register?`<label>${T('Повторите пароль','Құпиясөзді қайталаңыз')}<input id="tfRepeat" required type="password" autocomplete="new-password"></label>`:''}
       <button class="tf-main" type="submit">${register?T('Создать аккаунт','Тіркелу'):T('Войти','Кіру')}</button>
-      <label class="tf-check"><input type="checkbox" id="tfTrust">${T('Только на личном ПК: сохранить вход и загрузить доступные файлы из облака в этот браузер до выхода','Тек жеке компьютерде: кіру деректерін сақтап, бұлттағы қолжетімді файлдарды аккаунттан шыққанға дейін осы браузерге жүктеу')}</label>
+      <label class="tf-check"><input type="checkbox" id="tfTrust">${T('Только на личном ПК: запомнить вход и загрузить доступные копии в этот браузер. Чтобы их открыть, нужна проверка аккаунта через интернет.','Тек жеке компьютерде: кіру деректерін сақтап, қолжетімді көшірмелерді осы браузерге жүктеу. Оларды ашу үшін аккаунтты интернет арқылы растау қажет.')}</label>
     </form>
     <p>${register?T('Логин — 4–32 символа, латиница, цифры, _ или -. Пароль от 10 символов. Запишите его в надёжном месте, восстановления по почте пока нет.','Логин 4–32 таңба, латын әріптері, сандар, _ немесе -. Құпиясөз кемінде 10 таңба. Оны сақтаңыз, пошта арқылы қалпына келтіру әзірге жоқ.'):T('На школьном ПК оставьте галочку пустой и выйдите после урока. Код Pro вводится отдельно.','Мектеп компьютерінде белгі қоймаңыз, сабақтан кейін шығыңыз. Pro коды бөлек енгізіледі.')}</p>`;
   if(register) {
@@ -242,7 +242,7 @@ function enter(session) {
   document.getElementById('matFiles').classList.add('mat-account');
   $('Title').textContent=T('Мои файлы','Файлдарым');
   root.innerHTML=`<div class="tf-row"><strong id="tfUser"></strong></div>
-    <p>${ctx.trusted?T('Личное устройство · файлы сохраняются автоматически. Выход уберёт офлайн-копии.','Жеке құрылғы · файлдар автоматты сақталады. Шыққанда офлайн көшірмелер өшеді.'):T('Общий ПК · выход через 15 минут бездействия. После урока удалите скачанные файлы.','Ортақ компьютер · 15 минут әрекетсіздіктен кейін автоматты шығу. Жүктелген файлдарды өшіріңіз.')}</p>
+    <p>${ctx.trusted?T('Личное устройство: доступные файлы копируются в этот браузер. Выход закрывает доступ к ним. Для повторного открытия подтвердите тот же аккаунт через интернет.','Жеке құрылғы: қолжетімді файлдар осы браузерге көшіріледі. Аккаунттан шыққанда оларға кіру жабылады. Қайта ашу үшін сол аккаунтты интернет арқылы растаңыз.'):T('Общий ПК: выйдите после урока. Через 15 минут бездействия вход также закроется. Скачанные файлы останутся в «Загрузках» или выбранной папке: удалите их отдельно.','Ортақ компьютер: сабақтан кейін аккаунттан шығыңыз. Әрекет болмаса, сеанс 15 минуттан кейін де жабылады. Жүктелген файлдар «Жүктеулерде» не таңдаған қалтада қалады: оларды бөлек өшіріңіз.')}</p>
     <div class="tf-row" id="tfActions"><input type="file" multiple hidden id="tfPick" accept="${Object.keys(types).map(x=>'.'+x).join(',')}"></div>
     <details class="mat-formats"><summary>${T('Форматы и ограничения','Пішімдер мен шектеулер')}</summary><p>${T('PDF, Word, PowerPoint, Excel, TXT, JPG, PNG, WebP · до 20 МБ каждый. Не загружайте личные данные учеников.','PDF, Word, PowerPoint, Excel, TXT, JPG, PNG, WebP · әрқайсысы 20 МБ дейін. Оқушылардың жеке деректерін жүктемеңіз.')}</p></details>
     <input type="search" id="tfSearch" placeholder="${T('Найти по имени файла','Атауы бойынша іздеу')}" aria-label="${T('Поиск файлов','Файл іздеу')}">`;
@@ -252,7 +252,7 @@ function enter(session) {
   $('User').after(button(T('Выйти','Шығу'),()=>window.ULFilesExit()));
   $('Actions').append(button(T('↑ Загрузить файлы','↑ Файл жүктеу'),()=>$('Pick').click(),'tf-main'),button(T('↻ Обновить','↻ Жаңарту'),()=>sync(ctx)));
   if(!ctx.trusted) $('Actions').append(button(T('Сохранить на личном ПК','Жеке компьютерге сақтау'),()=>{
-    if(!valid(ctx) || working || !confirm(T('Начать загрузку доступных файлов из облака на этот личный ПК? Вход и офлайн-копии сохранятся в этом браузере до выхода. Скачанные оригиналы выход не удалит.','Бұлттағы қолжетімді файлдарды осы жеке компьютерге жүктеуді бастайсыз ба? Кіру деректері мен офлайн көшірмелер шыққанға дейін осы браузерде қалады. Жүктелген түпнұсқалар өшірілмейді.'))) return;
+    if(!valid(ctx) || working || !confirm(T('Сохранить вход и загрузить копии на этот личный ПК? Для доступа нужен подтверждённый через интернет аккаунт. Выход закроет доступ, но не удалит скачанные оригиналы.','Кіру деректерін сақтап, көшірмелерді осы жеке компьютерге жүктейсіз бе? Файлдарды ашу үшін аккаунтты интернет арқылы растау қажет. Шыққанда кіру жабылады, бірақ жүктелген түпнұсқалар өшірілмейді.'))) return;
     try {
       const active=savedSession();
       window.ULPrivate.local.setItem(sessionKey,JSON.stringify(active));
@@ -340,7 +340,7 @@ async function sync(ctx, uploads=[]) {
         }
         ctx.local.delete(f.path);
       }
-      message(T('Сохраняем без интернета · ','Офлайн сақталуда · ')+f.name);
+      message(T('Копируем на это устройство: ','Осы құрылғыға көшіріліп жатыр: ')+f.name);
       try {
         const blob=await getFile(ctx,f);
         if(!valid(ctx)) return;
@@ -361,12 +361,12 @@ async function sync(ctx, uploads=[]) {
     if(!disk) info.push(T('Не всё сохранено. Проверьте место на устройстве и нажмите «Обновить».','Барлығы сақталмады. Құрылғы жадын тексеріп, жаңартыңыз.'));
     if(!ctx.files.length) info.push(T('Пока пусто. Загрузите первый файл.','Әзірше бос. Алғашқы файлды жүктеңіз.'));
 
-    if(ctx.trusted && !navigator.serviceWorker?.controller) info.push(T('Перед отключением сети дождитесь готовности сайта ниже.','Желіні ажыратпас бұрын төмендегі дайындықты күтіңіз.'));
+    if(ctx.trusted && !navigator.serviceWorker?.controller) info.push(T('Дождитесь отметки готовности сайта ниже. Для работы без сети заранее подготовьте отдельный архив .ulab.','Төмендегі сайттың дайындық белгісін күтіңіз. Интернетсіз жұмыс үшін бөлек .ulab мұрағатын алдын ала дайындаңыз.'));
     message(info.join(' '));
   } catch(e) {
     if(valid(ctx)) message((uploads.length?T('Загрузка не подтверждена. ','Жүктеу расталмады. '):'')+
       (e.message==='auth'?T('Для обновления войдите заново с интернетом.','Жаңарту үшін интернетпен қайта кіріңіз.'):
-      T('Нет связи с облаком. Доступны только сохранённые файлы.','Бұлтпен байланыс жоқ. Тек сақталған файлдар қолжетімді.')));
+      T('Нет связи с облаком. Чтобы открыть личные файлы, подключитесь к интернету и подтвердите тот же аккаунт.','Бұлтпен байланыс жоқ. Жеке файлдарды ашу үшін интернетке қосылып, сол аккаунтты растаңыз.')));
   } finally {
     if(valid(ctx)) {
       working=false;
@@ -569,12 +569,12 @@ async function checkViewer(){
     const neutral=await (await caches.open('ul-pages')).match('/student-screen.html');
     if(!neutral?.ok||!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
     const assets=await caches.open('ul-files');
-    const urls=[import.meta.url,'./student-screen.js?v=3','../../lesson/projector.js?v=1','./lesson-guide.js?v=10','./lesson-board.js?v=12','./lesson-files.js?v=8','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=5','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
-      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=29','../css/teacher-files.css?v=9'];
+    const urls=[import.meta.url,'./student-screen.js?v=3','../../lesson/projector.js?v=1','./lesson-guide.js?v=11','./lesson-board.js?v=13','./lesson-files.js?v=9','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=5','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
+      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=30','../css/teacher-files.css?v=9'];
     const found=await Promise.all(urls.map(u=>assets.match(new URL(u,import.meta.url),{ignoreVary:true})));
     if(found.some(r=>!r?.ok)) throw Error();
     ready.className='tf-ready';
-    ready.textContent=T('✓ Сайт готов к работе без сети. Наличие файлов проверяется отдельно.','✓ Сайт желісіз жұмысқа дайын. Файлдарды бөлек тексеріңіз.');
+    ready.textContent=T('✓ Сайт готов к работе без сети. Это не подтверждает доступ к личным файлам: для них нужна проверка аккаунта через интернет.','✓ Сайт желісіз жұмысқа дайын. Бұл жеке файлдарға кіру ашық деген сөз емес: олар үшін аккаунтты интернет арқылы растау қажет.');
   } catch {
     ready.className='';
     ready.textContent=T('Для работы без сети оставьте страницу открытой с интернетом до отметки готовности. Если отметка не появилась, обновите страницу.','Офлайн дайындық белгісі шыққанша бетті интернетпен ашық қалдырыңыз. Белгі шықпаса, бетті жаңартыңыз.');

@@ -1,0 +1,4 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>R21 · 5А / 5Б</title>
+<style>*{box-sizing:border-box}body{max-width:43rem;margin:1rem auto;padding:0 1rem;font:1rem/1.5 system-ui;color:#152a40}label{display:block;margin:.65rem 0}textarea,input,select,button{font:inherit;padding:.35rem;max-width:100%}textarea{display:block;width:100%}button,select{min-height:44px;margin:.2rem}aside{padding:1rem;background:#e5f5fa}h1{font-size:1.45rem}p{white-space:pre-line}button:focus-visible{outline:3px solid #0465a0}</style>
+<header><button id="ru" lang="ru">Русский</button><button id="kk" lang="kk">Қазақша</button></header><main id="app"></main>
+<script type="module" src="./r21-sample.js"></script></html>

@@ -6,23 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Таблица Менделеева онлайн — Интерактивная периодическая система | Ұстаз Лаб</title>
   <meta name="description" content="Интерактивная периодическая таблица химических элементов Менделеева для 7-11 классов: 118 элементов, электронные оболочки, сравнение, закономерности, тренажёр и викторина.">
-  <link rel="canonical" href="https://uztaz-lab.vercel.app/app/periodic-table.html">
-
   <!-- Open Graph Tags -->
-  <meta property="og:locale" content="ru_RU">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Ұстаз Лаб — AI & EdTech Hub">
-  <meta property="og:title" content="Таблица Менделеева онлайн — Интерактивная периодическая система | Ұстаз Лаб">
-  <meta property="og:description" content="Интерактивная периодическая таблица химических элементов Менделеева для 7-11 классов: 118 элементов, электронные оболочки, сравнение, закономерности, тренажёр и викторина.">
-  <meta property="og:url" content="https://uztaz-lab.vercel.app/app/periodic-table.html">
-  <meta property="og:image" content="https://uztaz-lab.vercel.app/images/screenshot_periodic-table.jpg">
-
   <!-- Twitter Card Tags -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Таблица Менделеева онлайн — Интерактивная периодическая система | Ұстаз Лаб">
-  <meta name="twitter:description" content="Интерактивная периодическая таблица химических элементов Менделеева: 118 элементов, электронные оболочки, свойства и викторина.">
-  <meta name="twitter:image" content="https://uztaz-lab.vercel.app/images/screenshot_periodic-table.jpg">
-    <link rel="icon" type="image/svg+xml" href="images/fav-periodic-table.svg">
+  <link rel="icon" type="image/svg+xml" href="images/fav-periodic-table.svg">
   <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
   <style>
     :root {
@@ -1084,7 +1070,7 @@
     </div>
 
     <!-- Tab 2: Comparison -->
-    <div id="tab-compare" class="tab-pane">
+    <div id="tab-compare" class="tab-pane" data-noi18n>
       <div class="compare-container">
         <h2 style="margin-bottom: 1rem; font-size: 1.4rem;" id="txt-compare-head">Сравнение химических элементов</h2>
         <p style="color: var(--text-muted); margin-bottom: 1.5rem;" id="txt-compare-sub">
@@ -1093,15 +1079,15 @@
 
         <div class="compare-selectors">
           <div>
-            <label style="font-weight: 600; font-size: 0.85rem; display: block; margin-bottom: 0.35rem;" id="lbl-el1">Элемент 1:</label>
+            <label style="font-weight: 600; font-size: 0.85rem; display: block; margin-bottom: 0.35rem;" for="compareSelect1" id="lbl-el1">Элемент 1:</label>
             <select id="compareSelect1" class="select-custom" style="width: 100%;"></select>
           </div>
           <div>
-            <label style="font-weight: 600; font-size: 0.85rem; display: block; margin-bottom: 0.35rem;" id="lbl-el2">Элемент 2:</label>
+            <label style="font-weight: 600; font-size: 0.85rem; display: block; margin-bottom: 0.35rem;" for="compareSelect2" id="lbl-el2">Элемент 2:</label>
             <select id="compareSelect2" class="select-custom" style="width: 100%;"></select>
           </div>
           <div>
-            <label style="font-weight: 600; font-size: 0.85rem; display: block; margin-bottom: 0.35rem;" id="lbl-el3">Элемент 3 (необязательно):</label>
+            <label style="font-weight: 600; font-size: 0.85rem; display: block; margin-bottom: 0.35rem;" for="compareSelect3" id="lbl-el3">Элемент 3 (необязательно):</label>
             <select id="compareSelect3" class="select-custom" style="width: 100%;"></select>
           </div>
         </div>
@@ -1661,7 +1647,7 @@
         quiz: {
           currentIndex: 0,
           score: 0,
-          answered: false,
+          finished: false,
           userAnswers: []
         }
       };
@@ -2337,7 +2323,8 @@
 
       function updateCompareSelectors() {
         [compareSelect1, compareSelect2, compareSelect3].forEach((sel, idx) => {
-          sel.innerHTML = idx === 2 ? '<option value="0">-- Выберите 3-й элемент --</option>' : '';
+          sel.replaceChildren();
+          if (idx === 2) sel.add(new Option(tr('Без третьего элемента','Үшінші элементсіз','No third element'), '0'));
           ELEMENTS_DATA.forEach(el => {
             const opt = document.createElement('option');
             opt.value = el.num;
@@ -2348,65 +2335,68 @@
         });
       }
 
-      function renderCompareTable() {
-        const nums = [
-          parseInt(compareSelect1.value, 10),
-          parseInt(compareSelect2.value, 10),
-          parseInt(compareSelect3.value, 10) || null
-        ].filter(n => n && n > 0);
+      function comparedItems() {
+        return [compareSelect1, compareSelect2, compareSelect3].map(s => getEl(Number(s.value))).filter(Boolean);
+      }
 
-        const items = nums.map(n => getEl(n));
-        const table = document.getElementById('compareTable');
-        
-        let html = `<thead><tr><th>Свойство</th>`;
-        items.forEach(el => {
-          const color = getElementColor(el);
-          html += `<th style="border-top: 4px solid ${color};"><span style="font-size: 1.2rem; font-weight: 800; color:${color}">${el.sym}</span><br>${getName(el)} (#${el.num})</th>`;
-        });
-        html += `</tr></thead><tbody>`;
-
-        const rows = [
-          { label: 'Атомная масса', get: el => el.mass + ' а.е.м.' },
-          { label: 'Период', get: el => el.per },
-          { label: 'Группа', get: el => el.grp || 'f-блок' },
-          { label: 'Категория', get: el => I18N[state.lang].categories[el.cat] || el.cat },
-          { label: 'Электронный блок', get: el => el.blk + '-блок' },
-          { label: 'Агрегатное состояние', get: el => I18N[state.lang].states[el.st] || el.st },
-          { label: 'Электроотрицательность', get: el => el.en !== null ? el.en : I18N[state.lang].unknown },
-          { label: 'Плотность', get: el => el.d || I18N[state.lang].unknown },
-          { label: 'Температура плавления', get: el => el.mp !== null ? el.mp + ' °C' : I18N[state.lang].unknown },
-          { label: 'Температура кипения', get: el => el.bp !== null ? el.bp + ' °C' : I18N[state.lang].unknown },
-          { label: 'Электронная конфигурация', get: el => el.cfg },
-          { label: 'Валентные электроны', get: el => el.shells[el.shells.length - 1] }
+      function comparisonRows() {
+        const t = I18N[state.lang];
+        return [
+          [tr('Атомный номер','Атомдық нөмір','Atomic number'), e => e.num],
+          [tr('Атомная масса, u','Атомдық масса, u','Atomic mass, u'), e => e.mass],
+          [tr('Период','Период','Period'), e => e.per],
+          [tr('Группа','Топ','Group'), e => e.grp ?? '—'],
+          [tr('Категория','Санаты','Category'), e => t.categories[e.cat] || e.cat],
+          [tr('Электронный блок','Электрондық блок','Electron block'), e => t.blocks[e.blk] || e.blk],
+          [tr('Агрегатное состояние','Агрегаттық күйі','Physical state'), e => t.states[e.st] || e.st],
+          [tr('Электроотрицательность','Электртерістілік','Electronegativity'), e => e.en ?? t.unknown],
+          [tr('Плотность','Тығыздығы','Density'), e => e.d || t.unknown],
+          [tr('Температура плавления, °C','Балқу температурасы, °C','Melting point, °C'), e => e.mp ?? t.unknown],
+          [tr('Температура кипения, °C','Қайнау температурасы, °C','Boiling point, °C'), e => e.bp ?? t.unknown],
+          [tr('Электронная конфигурация','Электрондық конфигурация','Electron configuration'), e => e.cfg],
+          [tr('Электронов на внешней занятой оболочке','Ең сыртқы электрондық қабаттағы электрондар саны','Electrons in the outermost occupied shell'), e => e.shells[e.shells.length - 1]]
         ];
+      }
 
-        rows.forEach(r => {
-          html += `<tr><td><strong>${r.label}</strong></td>`;
-          const vals = items.map(el => r.get(el));
-          const allSame = vals.length > 1 && vals.every(v => v === vals[0] && v !== I18N[state.lang].unknown);
-          vals.forEach(v => {
-            html += `<td class="${allSame ? 'same-highlight' : ''}">${v}</td>`;
-          });
-          html += `</tr>`;
-        });
-
-        html += `</tbody>`;
-        table.innerHTML = html;
-
-        // Generate dynamic insight notes
-        const insights = document.getElementById('compareInsights');
-        let note = '';
-        if (items.length >= 2) {
-          const e1 = items[0], e2 = items[1];
-          if (e1.grp && e1.grp === e2.grp) {
-            note = `💡 <strong>Элементы одной группы (${e1.grp}):</strong> ${e1.sym} и ${e2.sym} обладают сходной конфигурацией внешнего электронного уровня (${e1.shells[e1.shells.length - 1]} валентных e⁻), поэтому проявляют похожие химические свойства. При этом радиус атома ${e2.num > e1.num ? e2.sym : e1.sym} больше, а его металлическая активность выше.`;
-          } else if (e1.per === e2.per) {
-            note = `💡 <strong>Элементы одного периода (${e1.per}):</strong> При переходе от ${e1.sym} к ${e2.sym} заряд ядра растёт, число электронных слоёв остаётся прежним, радиус атома закономерно сжимается, а электроотрицательность возрастает.`;
-          } else {
-            note = `💡 <strong>Сравнение:</strong> ${e1.sym} (${I18N[state.lang].categories[e1.cat]}) и ${e2.sym} (${I18N[state.lang].categories[e2.cat]}) относятся к разным химическим семействам, что определяет контраст в их физических свойствах и температурах фазовых переходов.`;
+      function renderCompareTable() {
+        const items = comparedItems(), table = $('compareTable'), t = I18N[state.lang];
+        table.replaceChildren();
+        const header = table.createTHead().insertRow();
+        const th = (row, label, scope) => {
+          const cell = document.createElement('th'); cell.scope = scope; cell.textContent = label;
+          row.appendChild(cell); return cell;
+        };
+        th(header, tr('Свойство','Қасиет','Property'), 'col');
+        for (const el of items) {
+          const cell = th(header, '', 'col'), symbol = document.createElement('strong');
+          cell.style.borderTop = '4px solid ' + getElementColor(el); symbol.textContent = el.sym;
+          cell.append(symbol, document.createElement('br'), getName(el) + ' (#' + el.num + ')');
+        }
+        const body = table.createTBody();
+        for (const [label, get] of comparisonRows()) {
+          const row = body.insertRow(), vals = items.map(get);
+          th(row, label, 'row');
+          const same = new Set(items.map(e => e.num)).size > 1 && vals.every(v => v === vals[0]) &&
+            ![t.unknown, t.states.unknown, '—'].includes(vals[0]);
+          for (const value of vals) {
+            const cell = row.insertCell(); cell.textContent = value;
+            if (same) cell.classList.add('same-highlight');
           }
         }
-        insights.innerHTML = note;
+
+        // Compare what is actually selected, in selection order. Group membership alone
+        // cannot establish equal outer-shell occupations, metal activity or a radius ranking.
+        const info = $('compareInsights'), [a,b] = items;
+        if (!a || !b) { info.textContent = ''; return; }
+        if (a.num === b.num) {
+          info.textContent = tr('В первых двух столбцах один и тот же элемент: ','Алғашқы екі бағанда бірдей элемент таңдалған: ','The first two columns show the same element: ') + a.sym + '.';
+          return;
+        }
+        const comparison = a.num < b.num ? '<' : '>';
+        const charge = tr('Число протонов в ядре','Ядродағы протондар саны','Number of protons in the nucleus');
+        const shell = tr('Электронов на внешней занятой оболочке','Ең сыртқы электрондық қабаттағы электрондар саны','Electrons in the outermost occupied shell');
+        info.textContent = charge + ': ' + a.sym + ' (' + a.num + ') ' + comparison + ' ' + b.sym + ' (' + b.num + '). ' +
+          shell + ': ' + a.sym + ' (' + a.shells.at(-1) + '), ' + b.sym + ' (' + b.shells.at(-1) + ').';
       }
 
       compareSelect1.addEventListener('change', () => { state.compareElements[0] = parseInt(compareSelect1.value, 10); renderCompareTable(); });
@@ -2415,35 +2405,18 @@
 
       // Export CSV
       document.getElementById('btnExportCompareCsv').addEventListener('click', () => {
-        const nums = [
-          parseInt(compareSelect1.value, 10),
-          parseInt(compareSelect2.value, 10),
-          parseInt(compareSelect3.value, 10) || null
-        ].filter(n => n && n > 0);
-        const items = nums.map(n => getEl(n));
-
-        let csv = 'Свойство,' + items.map(e => `"${getName(e)} (${e.sym})"`).join(',') + '\n';
-        const rows = [
-          { label: 'Номер', get: e => e.num },
-          { label: 'Масса', get: e => e.mass },
-          { label: 'Группа', get: e => e.grp || 'f-блок' },
-          { label: 'Период', get: e => e.per },
-          { label: 'Категория', get: e => I18N[state.lang].categories[e.cat] || e.cat },
-          { label: 'Конфигурация', get: e => e.cfg },
-          { label: 'Электроотрицательность', get: e => e.en || '' },
-          { label: 'Плотность', get: e => e.d || '' }
-        ];
-
-        rows.forEach(r => {
-          csv += `"${r.label}",` + items.map(e => `"${r.get(e)}"`).join(',') + '\n';
-        });
-
+        const items = comparedItems();
+        const rows = [[tr('Свойство','Қасиет','Property'), ...items.map(el => getName(el) + ' (' + el.sym + ')')]];
+        for (const [label, get] of comparisonRows()) rows.push([label, ...items.map(get)]);
+        const quote = v => '"' + String(v).replaceAll('"', '""') + '"';
+        const csv = rows.map(row => row.map(quote).join(',')).join('\n');
         const blob = new Blob([ulExcelCsv(csv)], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
         a.download = 'elements_comparison.csv';
         a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
 
       // Trainer Generator
@@ -2536,11 +2509,14 @@
         trainerQuestionText.textContent = qText;
         const allOpts = [correctVal, ...distractors].sort(() => Math.random() - 0.5);
 
+        let submitted = false;
         allOpts.forEach(opt => {
           const btn = document.createElement('button');
           btn.className = 'quiz-option';
           btn.textContent = opt;
           btn.onclick = () => {
+            if (submitted) return;
+            submitted = true;
             const isCorrect = opt === correctVal;
             state.trainer.total++;
             if (isCorrect) state.trainer.score++;
@@ -2552,7 +2528,7 @@
 
             // Disable options & reveal
             document.querySelectorAll('#trainerOptions .quiz-option').forEach(b => {
-              b.style.pointerEvents = 'none';
+              b.disabled = true;
               if (b.textContent === correctVal) b.classList.add('correct');
               else if (b.textContent === opt && !isCorrect) b.classList.add('wrong');
             });
@@ -2663,7 +2639,8 @@
       ];
 
       function renderQuizQuestion() {
-        const qData = QUIZ_QUESTIONS[state.quiz.currentIndex];
+        if (state.quiz.finished) { showQuizResults(); return; }
+        const questionIndex = state.quiz.currentIndex, qData = QUIZ_QUESTIONS[questionIndex];
         document.getElementById('quizProgress').textContent = `${state.lang === 'ru' ? 'Вопрос ' : state.lang === 'kz' ? 'Сұрақ ' : 'Question '} ${state.quiz.currentIndex + 1} / ${QUIZ_QUESTIONS.length}`;
         document.getElementById('quizQuestionText').textContent = qData.q;
         
@@ -2676,32 +2653,31 @@
         feedback.textContent = '';
         nextBtn.style.display = 'none';
 
+        const labels = I18N[state.lang];
+        const last = questionIndex === QUIZ_QUESTIONS.length - 1;
+        $('txt-next-q').textContent = last ? tr('Показать результат','Нәтижені көру','Show result') : labels.nextQ;
+        const reveal = chosen => {
+          const correct = chosen === qData.correct;
+          [...optsContainer.children].forEach((b, i) => {
+            b.disabled = true;
+            if (i === qData.correct) b.classList.add('correct');
+            else if (i === chosen) b.classList.add('wrong');
+          });
+          feedback.className = 'feedback-box show ' + (correct ? 'correct' : 'wrong');
+          feedback.textContent = (correct ? tr('Верно! ', 'Дұрыс! ', 'Correct! ') : tr('Неверно. ', 'Дұрыс емес. ', 'Incorrect. ')) + qData.exp;
+          nextBtn.style.display = 'inline-flex';
+        };
         qData.opts.forEach((optText, idx) => {
-          const btn = document.createElement('button');
-          btn.className = 'quiz-option';
-          btn.textContent = optText;
+          const btn = document.createElement('button'); btn.className = 'quiz-option'; btn.textContent = optText;
           btn.onclick = () => {
-            const isCorrect = idx === qData.correct;
-            if (isCorrect) state.quiz.score++;
-
-            document.querySelectorAll('#quizOptions .quiz-option').forEach((b, bIdx) => {
-              b.style.pointerEvents = 'none';
-              if (bIdx === qData.correct) b.classList.add('correct');
-              else if (bIdx === idx && !isCorrect) b.classList.add('wrong');
-            });
-
-            feedback.className = 'feedback-box show ' + (isCorrect ? 'correct' : 'wrong');
-            feedback.innerHTML = (isCorrect ? '✅ <strong>Верно!</strong> ' : '❌ <strong>Неверно!</strong> ') + qData.exp;
-
-            if (state.quiz.currentIndex < QUIZ_QUESTIONS.length - 1) {
-              nextBtn.style.display = 'inline-flex';
-            } else {
-              // Finish quiz
-              setTimeout(showQuizResults, 1200);
-            }
+            if (state.quiz.userAnswers[questionIndex] !== undefined) return;
+            state.quiz.userAnswers[questionIndex] = idx;
+            if (idx === qData.correct) state.quiz.score++;
+            reveal(idx);
           };
           optsContainer.appendChild(btn);
         });
+        if (state.quiz.userAnswers[questionIndex] !== undefined) reveal(state.quiz.userAnswers[questionIndex]);
       }
 
       function showQuizResults() {
@@ -2719,26 +2695,30 @@
 
         if (pct >= 85) {
           emoji.textContent = '🏆';
-          title.textContent = 'Превосходное знание химии!';
+          title.textContent = tr('Превосходное знание химии!', 'Химиядан өте жақсы нәтиже!', 'Excellent chemistry result!');
         } else if (pct >= 60) {
           emoji.textContent = '👍';
-          title.textContent = 'Хороший результат!';
+          title.textContent = tr('Хороший результат!', 'Жақсы нәтиже!', 'Good result!');
         } else {
           emoji.textContent = '📚';
-          title.textContent = 'Рекомендуем повторить материал!';
+          title.textContent = tr('Рекомендуем повторить материал!', 'Материалды қайталап көріңіз.', 'Try reviewing the material.');
         }
 
-        scoreText.textContent = `Правильных ответов: ${score} из ${total} (${pct}%)`;
+        scoreText.textContent = tr('Правильных ответов: ', 'Дұрыс жауаптар: ', 'Correct answers: ') + `${score} / ${total} (${pct}%)`;
       }
 
       document.getElementById('btnNextQuiz').addEventListener('click', () => {
-        state.quiz.currentIndex++;
+        if (state.quiz.userAnswers[state.quiz.currentIndex] === undefined || state.quiz.finished) return;
+        if (state.quiz.currentIndex === QUIZ_QUESTIONS.length - 1) state.quiz.finished = true;
+        else state.quiz.currentIndex++;
         renderQuizQuestion();
       });
 
       document.getElementById('btnRestartQuiz').addEventListener('click', () => {
         state.quiz.currentIndex = 0;
         state.quiz.score = 0;
+        state.quiz.finished = false;
+        state.quiz.userAnswers = [];
         document.getElementById('quizContainer').style.display = 'block';
         document.getElementById('quizResultScreen').style.display = 'none';
         renderQuizQuestion();
@@ -2863,6 +2843,11 @@
 
         const t=I18N[newLang];
         const text = {
+          'txt-restart-quiz':t.restartQuiz,
+          'txt-compare-head':tr('Сравнение химических элементов','Химиялық элементтерді салыстыру','Compare chemical elements'),
+          'txt-compare-sub':tr('Выберите два или три элемента. Сравните их свойства по строкам.','Екі немесе үш элементті таңдаңыз. Олардың қасиеттерін жолдар бойынша салыстырыңыз.','Choose two or three elements and compare their properties row by row.'),
+          'lbl-el1':tr('Элемент 1:','1-элемент:','Element 1:'),'lbl-el2':tr('Элемент 2:','2-элемент:','Element 2:'),
+          'lbl-el3':tr('Элемент 3 (необязательно):','3-элемент (міндетті емес):','Element 3 (optional):'),'txt-export-csv':t.exportCsv,
           viewList:tr('Список','Тізім','List'),viewGrid:t.table,'txt-modal-prev':t.prev,'txt-modal-next':t.next,
           'txt-modal-copy':t.copy,'txt-modal-print':t.print,'txt-modal-png':t.exportPng,'txt-modal-compare':t.inCompare,
           'lbl-prop-cat':tr('Категория','Санаты','Category'),'lbl-prop-pos':tr('Положение в таблице','Кестедегі орны','Position in the table'),
@@ -2889,6 +2874,8 @@
           for(const opt of $(id).options) opt.textContent=entries[opt.value]||all;
         }
         $('colorModeSelect').value=state.colorMode;
+        if ($('tab-compare').classList.contains('active')) { updateCompareSelectors(); renderCompareTable(); }
+        if ($('tab-quiz').classList.contains('active')) renderQuizQuestion();
         renderTable();
         if (modal.open && state.selectedElement) {
           openElementModal(state.selectedElement.num);

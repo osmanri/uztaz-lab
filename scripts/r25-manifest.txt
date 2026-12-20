@@ -1,0 +1,41 @@
+# card(s) | script basename | evidence group(s) | native or requested widths | checked test file SHA256
+T01 | countdown-visibility-browser.py | T01 | 320,390,768,1280 | b662516fb4d5131eb5fb892775f5888be4298876d0aaf0861aa696ce072f6c0d
+T02 | randomizer-narrow-browser.py | T02 | 320,390,768,1280 | 200ad57daa2e2a50fc13e7fbc0a8c400659248da8b9d209d0bb6e93f359460a6
+T03 | spinner-physical-browser.py | T03 physical,T03 no-repeat | 320,390,768,1280 | 6dbcf34fa8f425b44eb827a002e7a0e4e782cb2a05fca1e2e0560bc8146ebffb
+T03 | spinner-round-browser.py | T03 | 320,390,768,1280 | a664a72625cb5f73119a7f3ccb57bbaca725e49aeb0b1f7048bb5cc56d95dbec
+T03 | spinner-close-focus-browser.py | T03 moved focus,T03 prior focus | 320,390,768,1280 | c1a1f5bb91887bbba2b611242037e0dd9182186cc5c4121f385213a7cfbffee5
+T04 | quiz-battle-browser.py | T04 | 320,390,768,1280 | 21e105c948c5dbed26d0720bac70a91eb7a15d6d6d9a542e3df206b377edc9cb
+T05 | word-match-browser.py | T05 | 320,390,768,1280 | 04a3bcd6a0273b8ae9c37533f84767270d29c9669860bde1fb292a29193ffe1b
+T06 | sentence-builder-browser.py | T06 | 320,390,768,1280 | 1290aa578c21387034f36c4b1f26dc3ed5f89cd83980048895a140271f7bf802
+T07 | escape-room-browser.py | T07 | 320,390,768,1280 | 7c776a733989de2e41f09aea9c51c1bc879da125976cdbdad57665caa5a8614f
+T08 | crossword-print-browser.py | T08 | 390,1280 | 4fbc1403b2656f192d8f39f26f8d3896c3f872e23ddde2b40c7f99783ff868ff
+T09,T10 | board-and-cards-browser.py | T09,T10 | 320,1280 | 28c267a5d1d828c3bd88f42cb63ec8c3a67884ad27666fd9555cca40d52e6b2f
+T11,T12 | ideas-and-qr-browser.py | T11,T12 | 320,390,768,1280 | 71e2f3809e82ec1c77fea388b1d4e77362e059a9dc6974bf1db6f2d0edbfa6df
+T13,T14 | cloud-and-detective-browser.py | T13,T14 | 320,390,768,1280 | 1a7cfa09453ebebcf7af035affe40266ca6e165805b2d81a23a5febf1e5ab099
+T15,T16 | timeline-and-map-browser.py | T15,T16 | 320,390,768,1280 | 42475b72bee6f04c853301027b17d3e4a8bb67d98f2ece25495745d94ebd0ac5
+T17,T18 | fractions-and-coordinates-browser.py | T17,T18 | 320,390,768,1280 | a99068d717376a951019120ce4ebbffb8e6b541cbb762f87024a15c24af4849d
+T19,T20 | equations-and-graphs-browser.py | T19,T20 | 320,390,768,1280 | b1ce68e60bed76159d3535fea75c243199f747c8e24ce51a790e0330e35306a8
+T21,T22 | examples-and-loto-browser.py | T21,T22 | 320,390,768,1280 | 0f422aa7c9beae7fbf21eb38a1f44d816c2b69fe6ce8a91ab43b4ba2bb8b6d15
+T23,T24 | shop-and-tasks-browser.py | T23,T24 | 320,390,768,1280 | 4ea1fd4f7fab921e8417646c97839e691b16d7651982079a6037348448c3579a
+T25,T26 | mental-and-composition-browser.py | T25,T26 | 320,390,768,1280 | b79837520fccd982e4b4ad1a266b431689d47c3126771f8923dcdde13016b781
+T27,T28 | probability-and-pythagoras-browser.py | T27,T28 | 320,390,768,1280 | ae36aa9cacddf5a1152d9ad65b44f45291a0fe2fcac99835e73c0ca12bd3184c
+T29 | time-browser.py | T29 | 320,390,768,1280 | 08e693348bffb057d1fabc979a1314e29aec5ac686b994509622e918bb8e5fc1
+T30 | python-runtime-browser.py | T30 | 320,390,768,1280 | b31fe4018c90f981cf7e7dae433ed732b1530d5735fc51a6eec3bcdaf7fd47e2
+T31 | code-debugger-browser.py | normal | 390,1280 | 05f578d0617c5419661b9a6f1802e92b60558b075295df044ab480593707e28f
+T31 | code-debugger-cold-browser.py | prepare,cold | 390,1280 | 295abed70a8bd963313e8e52d3356aa36c70188399b3f1e404c1f41eb67d8bce
+T32 | economic-model-browser.py | T32 | 320,390,768,1280 | a80ce5c9ab92085dc6a525edb3dce32ee770ba5f3df87e33d52bbcef095bd022
+T33 | electric-circuits-browser.py | electric circuits | 320,390,768,1280 | 2925971c13be5fb57bfbcda4cbe845c57e027c2a2c2467401735c759aa648c7f
+T34 | lens-simulator-browser.py | T34 | 320,390,768,1280 | 492a3ae25d50962a498e5ff9efecafb4985281ab75e790b1f61a37dab7f495cb
+T35 | motion-simulator-browser.py | T35 | 320,390,768,1280 | 37a6cc2b60718a8e98d8d8aa9783a2435cf52049b651af7d4b3d8fb71d5e3709
+T36 | periodic-table-browser.py | T36 | 320,390,768,1280 | 2fc68b7387ed820a3749bbaf488ed06b52a1b2f39108ac7a1f6eed5c84dce5e9
+T37 | molecule-constructor-browser.py | T37 | 320,390,768,1280 | bf295a7529e041005a44867831a2210e67ea427c78883507d544ea875a03e608
+T38 | cell-structure-browser.py | T38 | 320,390,768,1280 | 5b1cea5baa79ae51d2c50efe3f492784a006b22da506fca8ccedd8552d467b95
+T39 | photosynthesis-browser.py | T39 | 320,390,768,1280 | 5a789e312e499cc0d776b0097fd9df7dc240916bb2d745d1a64aba0538d849ab
+T40 | aac-board-browser.py | T40 | 320,390,768,1280 | 073bdb1c861a1518f66555fcf918f054819ecf31b75319d2bf8bc62cbc1c553a
+T41 | adapted-task-builder-browser.py | T41 | 320,390,768,1280 | 7ffe2fd10073910e9156a83a16757222f48d8b7528f925a7ff7d68004d101282
+T42 | adaptive-reader-browser.py | T42 | 320,390,768,1280 | 101a8e2befe2c172897f59d2f4992210143f1f26f330fb0e51413fab59942c92
+T43 | differentiated-tasks-browser.py | T43 | 320,390,768,1280 | 7e7c355ab30d488bc9f10bb113322707ce88460b27242cae1f9865c96e248cd7
+T44 | grammar-trainer-browser.py | T44 | 320,390,768,1280 | b3117e82493273501917663e485e6d8309686b0daf8fae6a9e52874391d6fba2
+T45 | reading-comprehension-browser.py | T45,T45 startup guard | 320,390,768,1280 | 6a50dc12b93d9dcefe0fd32cc5dfbbbf71d42fb7d9ed8b091ebbc2cabfc25a34
+T46 | syllable-builder-browser.py | T46 | 320,390,768,1280 | ade8dc3465a53541c2e65cc741d7ae138a466d7a886f472eef0304cadc8d3a66
+T47 | visual-schedule-browser.py | T47 | 320,390,768,1280 | 332449df977868e8275a7a6675e6bc12e1a107171a6533613c917b619173d706

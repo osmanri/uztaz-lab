@@ -20,6 +20,18 @@ def init_mock(p):
 def controls(box):
     box.locator('summary').click()
     ar=box.locator('textarea');bs=box.locator('button');return ar.nth(0),ar.nth(1),ar.nth(2),bs.nth(0),bs.nth(1),bs.nth(2)
+def planner_records(page):
+    # Production read API respects the tab/account boundary. Never inspect raw storage keys.
+    return page.evaluate("async()=>{const {read}=await import('/lesson/common.js');return read('planner',[])}")
+def matching_record(page,record_id):
+    [record]=[r for r in planner_records(page) if r['id']==record_id]
+    return record
+def assert_one_edit(page,before,source,new):
+    assert source!=new and before['parts']['sheet'].count(source)==1
+    expected={**before['parts'],'sheet':before['parts']['sheet'].replace(source,new,1)}
+    assert matching_record(page,before['id'])=={**before,'parts':expected}
+    sheet=page.locator('#result-bundle [data-part=sheet] .content')
+    expect(sheet).to_contain_text(new);expect(sheet).not_to_contain_text(source)
 def run(w,lang,width):
   with tempfile.TemporaryDirectory() as profile:
     srv=H['Server'](('127.0.0.1',0),partial(G['Fake'],directory=str(H['ROOT'])));srv.posts=0;srv.cut=False
@@ -45,25 +57,46 @@ def run(w,lang,width):
       # Keep the accepted record intact even when a proposed score fails F07.
       alt.fill(expected.replace('3 балл','7 балл'));accept.click();assert library()==before
       z=c.new_page();z.goto(o+'/lesson/?sample=bundle&lang='+lang+'#bundle');Z=z.locator
+      out=Z('#result-bundle');expect(out.locator('.result')).to_be_visible()
+      record_id=out.get_attribute('data-id');prev=matching_record(z,record_id)
+      # Create a second similar lesson and deliberately reopen the older one.
+      # An implementation that always updates the latest row must fail here.
+      Z('#sample-bundle').click();other_id=out.get_attribute('data-id');assert other_id!=record_id
+      other=matching_record(z,other_id);Z('#to-memory').click()
+      history=Z('#history button[data-open]');expect(history).to_have_count(2);history.nth(1).click()
+      expect(out).to_have_attribute('data-id',record_id)
       zz=Z('#result-bundle [data-part=sheet] .f08-fragment');ss,aa,vv,go,yes,no=controls(zz)
-      records=lambda page:page.evaluate("JSON.parse(localStorage.getItem('ul_planner'))");prev=records(z)[0]
+      assert z.evaluate("ULPrivate.mode")==p.evaluate("ULPrivate.mode")=="temporary"
       first=ss.input_value();changed='Сравни ½ и 3/4.' if lang=='ru' else '½ және 3/4 салыстыр.'
-      aa.fill(request);vv.fill(changed);grade=Z('#grade').input_value();Z('#grade').fill('8');yes.click();assert records(z)[0]==prev
+      aa.fill(request);vv.fill(changed);grade=Z('#grade').input_value();Z('#grade').fill('8');yes.click();assert planner_records(z)==[other,prev]
       Z('#grade').fill(grade);expect(vv).to_have_value(changed);expect(aa).to_have_value(request)
       srv.shutdown();srv.server_close();th.join();closed=True;c.set_offline(True)
       with socket.socket() as s:assert s.connect_ex(('127.0.0.1',srv.server_port))!=0
-      yes.click();r=records(z)[0];assert r['parts']=={**prev['parts'],'sheet':prev['parts']['sheet'].replace(first,changed,1)}
+      yes.click();assert_one_edit(z,prev,first,changed);assert matching_record(z,other_id)==other and len(planner_records(z))==2
       # Offline /ai keeps old record; refuses a full/blocked write without evicting it.
-      alt.fill(expected);p.evaluate("()=>{const old=Storage.prototype.setItem;window.unblock=()=>Storage.prototype.setItem=old;Storage.prototype.setItem=function(k,v){if(k==='ul_lib')throw Error('fixture full');return old.call(this,k,v)}}")
-      accept.click();assert library()==before;expect(alt).to_have_value(expected);p.evaluate('()=>{unblock()}')
+      alt.fill(expected)
+      # Simulate browser storage quota only during this user's explicit accept;
+      # no reliance on the physical key or writes to another tab's records.
+      accept.evaluate("""b=>{const original=Storage.prototype.setItem;let attempts=0;
+        try{Storage.prototype.setItem=function(){attempts++;throw new DOMException('Fixture quota','QuotaExceededError')};b.click()}
+        finally{Storage.prototype.setItem=original}
+        if(!attempts)throw Error('Unable to exercise the real storage failure path');
+      }""")
+      assert library()==before;expect(alt).to_have_value(expected)
       accept.click();after=library();assert len(after)==2 and after[1]==before[0] and after[0]['text']==before[0]['text'].replace(selected,expected,1)
       assert p.evaluate('frags.length')==5 and srv.posts==1;expect(box.locator('summary')).to_be_visible()
       c.close();c=H['open_ctx'](w,profile,lang,width,True);z=c.pages[0]
-      res=z.goto(o+'/lesson/?sample=bundle&lang='+lang+'&offline=f08#bundle',wait_until='domcontentloaded')
+      res=z.goto(o+'/lesson/?lang='+lang+'&offline=f08#bundle',wait_until='domcontentloaded')
       assert res.from_service_worker and res.headers.get('server-timing')=='ul-saved'
-      ZZ=z.locator('#result-bundle [data-part=sheet] .f08-fragment');s,a,v,b,accept,_=controls(ZZ);old=records(z)[0];line=s.input_value()
-      v.fill(changed);accept.focus();z.keyboard.press('Enter');r=records(z)[0];assert r['parts']=={**old['parts'],'sheet':old['parts']['sheet'].replace(line,changed,1)}
-      print('PASS F08',lang,width,'one exact POST per deliberate request, double-click/cancel/class change/timeout/limit/blocked storage safe; exact /ai and lesson manual revisions offline including cold restart',flush=True)
+      # Cold start should restore the shell, not reopen the previous guest tab's material.
+      sample=z.locator('#sample-bundle');expect(sample).to_be_visible()
+      assert z.evaluate('ULPrivate.mode')=='temporary' and planner_records(z)==[]
+      sample.click()
+      ZZ=z.locator('#result-bundle [data-part=sheet] .f08-fragment');s,a,v,b,accept,_=controls(ZZ)
+      new_id=z.locator('#result-bundle').get_attribute('data-id');assert new_id!=record_id
+      old=matching_record(z,new_id);line=s.input_value()
+      v.fill(changed);accept.focus();z.keyboard.press('Enter');assert_one_edit(z,old,line,changed)
+      print('PASS F08',lang,width,'one exact POST per deliberate request, double-click/cancel/class change/timeout/limit/blocked storage safe; exact /ai and lesson manual edits offline; cold shell opens a fresh guest sample',flush=True)
     finally:
       c.close()
       if not closed:srv.shutdown();srv.server_close();th.join()

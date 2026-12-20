@@ -68,7 +68,10 @@ def verify(c,o,s,lang,w,cold):
     print('PASS D09 warm',lang,w,'denied/change code, busy/no repeat, prior answer + revision, catalog/edit',flush=True)
 
 def empty(w,o,lang,width):
-    # Block all remote requests; only the empty file list and label fixtures exist.
+    # Use the normal sign-in form against a synthetic in-process provider. No remote traffic.
+    login,password,token='demo_d09','local-fixture-d09','d09-fixture-token'
+    user={'id':'d09-owner','email':login+'@users.ustaz.invalid'}
+    calls=[]
     with tempfile.TemporaryDirectory() as tmp:
         c=w.chromium.launch_persistent_context(tmp,executable_path=os.environ.get('CHROME') or 'chromium',service_workers='block',
             viewport={'width':width,'height':850},args=['--no-sandbox','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
@@ -76,16 +79,29 @@ def empty(w,o,lang,width):
             def route(r):
                 u=urlsplit(r.request.url)
                 if u.netloc==urlsplit(o).netloc:
-                    if u.path=='/assets/js/files-config.js':return r.fulfill(content_type='application/javascript',body="export const endpoint='https://fixture.invalid';export const anon='fixture';")
                     if r.request.method=='GET' and not u.path.startswith('/api/'):return r.continue_()
-                if u.hostname=='fixture.invalid':
+                if u.scheme=='https' and u.netloc==H['PROVIDER']:
                     headers={'access-control-allow-origin':o,'access-control-allow-methods':'GET, POST, OPTIONS','access-control-allow-headers':r.request.headers.get('access-control-request-headers','*')}
                     if r.request.method=='OPTIONS':return r.fulfill(status=204,headers=headers)
-                    if u.path in ['/storage/v1/object/list/teacher-files','/rest/v1/lesson_labels']:return r.fulfill(headers=headers,json=[])
+                    req=r.request
+                    if req.method=='POST' and u.path=='/auth/v1/token':
+                        body=req.post_data_json
+                        if body.get('email')==user['email'] and body.get('password')==password:
+                            calls.append('sign-in')
+                            return r.fulfill(headers=headers,json={'access_token':token,'refresh_token':'d09-refresh',
+                                'token_type':'bearer','expires_in':3600,'user':user})
+                    if req.headers.get('authorization')!='Bearer '+token:return r.fulfill(status=401,headers=headers,json={})
+                    if req.method=='GET' and u.path=='/auth/v1/user':
+                        calls.append('verify');return r.fulfill(headers=headers,json=user)
+                    if req.method=='POST' and u.path=='/storage/v1/object/list/teacher-files' and req.post_data_json.get('prefix')==user['id']:
+                        calls.append('list');return r.fulfill(headers=headers,json=[])
+                    if req.method=='GET' and u.path=='/rest/v1/lesson_labels':return r.fulfill(headers=headers,json=[])
                 return r.abort()
-            c.route('**/*',route);p=c.pages[0];p.goto(o+'/my/?lang='+lang,wait_until='domcontentloaded')
-            p.evaluate("""sessionStorage.setItem('teacher-session',JSON.stringify({user:{id:'d09-synthetic'},access_token:'fixture',expires_at:Date.now()/1000+3600}))""")
-            p.reload(wait_until='domcontentloaded');expect(p.locator('#tfStatus')).to_contain_text('Пока пусто' if lang=='ru' else 'Әзірше бос')
+            c.route('**/*',route);p=c.pages[0];p.goto(o+'/my/?lang='+lang+'#files',wait_until='domcontentloaded')
+            p.locator('#tfLogin').fill(login);p.locator('#tfPass').fill(password)
+            p.locator('#tfForm button[type=submit]').click();expect(p.locator('#tfUser')).to_have_text(login)
+            expect(p.locator('#tfStatus')).to_contain_text('Пока пусто' if lang=='ru' else 'Әзірше бос')
+            assert calls.index('sign-in') < calls.index('verify') < calls.index('list'),calls
             with p.expect_file_chooser():p.locator('#tfActions button').first.click()
             assert not p.locator('#tfList .tf-open').count();print('PASS D09 empty',lang,width,'synthetic zero rows; actual local file chooser',flush=True)
         finally:c.close()

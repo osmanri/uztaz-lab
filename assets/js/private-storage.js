@@ -20,7 +20,7 @@ return module.exports;})();
   const initial = snapshot(), [ts,ls,exit] = JSON.parse(initial);
   let session, ambiguous=!!(ts && ls);
   try {session=JSON.parse(ts||ls||'null');}catch{ambiguous=true;}
-  let scope=null, epoch=null, owner=null, phase='pending', expires=0, timer, reload=false;
+  let scope=null, epoch=null, owner=null, phase='pending', expires=0, timer, renewTimer, proofRisk=false, reload=false;
   function live(){
     if(phase==='revoked')return false;
     if(snapshot()!==initial || (owner && (Date.now()>=expires || !navigator.onLine))) {revoke();return false;}
@@ -28,7 +28,7 @@ return module.exports;})();
   }
   function revoke(){
     if(phase==='revoked')return;
-    phase='revoked';scope=epoch=owner=null;clearTimeout(timer);
+    phase='revoked';scope=epoch=owner=null;clearTimeout(timer);clearTimeout(renewTimer);
     document.documentElement.style.visibility='hidden';
     window.dispatchEvent(new Event('ul:clear-data'));
     if(!reload){reload=true;setTimeout(()=>location.reload(),0);}
@@ -59,6 +59,42 @@ return module.exports;})();
     epoch=id;scope='tab:'+id;phase='temporary';
   }
   function initTemp(binding){try{temporary(binding);}catch{phase='unavailable';scope=null;}}
+  // A lease is never extended by interaction, cached identity, or a delayed response.
+  // The school/shared-PC inactivity policy is independent and is never refreshed here.
+  async function proofEnd(){
+    const {endpoint,anon}=await import('./files-config.js?v=1');
+    if(endpoint!==pinned)return 0;
+    const r=await fetch(endpoint+'/auth/v1/user',{method:'GET',headers:{apikey:anon,Authorization:'Bearer '+session.access_token},cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4000)});
+    if(r.status===401 || r.status===403)return 0;
+    if(!r.ok)throw Error('Verification unavailable');
+    const user=await r.json(),end=Number(session.expires_at)*1000;
+    return user && typeof user.id==='string' && user.id===session.user.id &&
+      Number.isFinite(end) && end>Date.now()?end:0;
+  }
+  function risk(value){
+    if(proofRisk===value)return;
+    proofRisk=value;window.dispatchEvent(new Event('ul:proof-risk'));
+  }
+  function grant(end){
+    clearTimeout(timer);clearTimeout(renewTimer);
+    const now=Date.now();
+    expires=Math.min(end,now+15*60*1000);
+    timer=setTimeout(revoke,Math.max(1,expires-now));
+    if(route!=='/lesson' || phase!=='verified')return;
+    risk(false);
+    // Let the teacher keep a copy before an unrenewable token expires.
+    const lead=60000,delay=Math.max(0,expires-now-lead);
+    renewTimer=setTimeout(async()=>{
+      if(!live())return;
+      if(expires===end){risk(true);return;}
+      try{
+        const next=await proofEnd();
+        if(!live())return; // logout, changed identity, offline or hard deadline wins
+        if(!next){revoke();return;}
+        grant(next);
+      }catch{if(live())risk(true);} // hard deadline remains armed
+    },delay);
+  }
   function readyMode(){
     if(!ts && !ls){initTemp(JSON.stringify(['guest',exit]));return Promise.resolve();}
     let bind;
@@ -77,19 +113,14 @@ return module.exports;})();
       if(!live())return;
       if(!ambiguous && core && session?.access_token && session?.user?.id && navigator.onLine){
         try {
-          const {endpoint,anon}=await import('./files-config.js?v=1');
-          if(endpoint!==pinned)throw Error('endpoint');
-          const r=await fetch(endpoint+'/auth/v1/user',{method:'GET',headers:{apikey:anon,Authorization:'Bearer '+session.access_token},cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4000)});
-          if(!r.ok)throw Error('auth');
-          const user=await r.json();
+          const end=await proofEnd();
           if(!live())return;
-          const end=Number(session.expires_at)*1000;
-          if(!user || typeof user.id!=='string' || user.id!==session.user.id || !Number.isFinite(end) || end<=Date.now())throw Error('identity');
+          if(!end || !navigator.onLine)throw Error('identity');
           initTemp((ts?'verified-shared:':'verified-personal:')+bind);
           if(!epoch)return;
-          owner=user.id;expires=Math.min(end,Date.now()+15*60*1000);
+          owner=session.user.id;
           if(!ts){scope='user:'+encodeURIComponent(owner);phase='verified';}
-          timer=setTimeout(revoke,Math.max(1,expires-Date.now()));
+          grant(end);
           return;
         } catch {/* No stale/offline proof. Preserve durable data but don't open it. */}
       }
@@ -136,7 +167,7 @@ return module.exports;})();
     });
   }
   window.ULPrivate=Object.freeze({ready,local:facade('local'),session:facade('session'),
-    get mode(){return live()?phase:'revoked';},get verifiedId(){return live()?owner:null;},
+    get mode(){return live()?phase:'revoked';},get verifiedId(){return live()?owner:null;},get proofAtRisk(){return proofRisk;},
     scopeId(){return live()?epoch:null;},get scope(){return live()?epoch:null;},revoke});
   ready.then(()=>{
     function note(){

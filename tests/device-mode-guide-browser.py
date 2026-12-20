@@ -1,12 +1,13 @@
 """U06: real /my device choices with inert synthetic files in a disposable Chromium profile.
 No real account, permissions, cloud requests or user data. No isolation/migration claims.
 """
-import base64,os,re,socket,tempfile
+import base64,os,re,socket,tempfile,time
 from functools import partial
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from runpy import run_path
 from threading import Thread
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright,expect
 H=run_path(str(Path(__file__).with_name('file-cold-start-browser.py')))
 LOGIN='school-fixture'
@@ -55,16 +56,40 @@ def verify(c,origin,lang,width,cold,out):
         form.locator('button[type=submit]').click();expect(q('#tfNearby .near-file')).to_be_visible();assert vault()
         q('#tfNearby button').filter(has_text='Закрыть папку' if ru else 'Папканы жабу').click()
         p.evaluate("location.hash='#files'");expect(q('#tfTrust')).not_to_be_checked()
-        expect(q('#tfTrust').locator('..')).to_contain_text('из облака' if ru else 'бұлттағы')
+        expect(q('#tfTrust').locator('..')).to_contain_text('Только на личном ПК' if ru else 'Тек жеке компьютерде')
+        expect(q('#tfTrust').locator('..')).to_contain_text('проверка аккаунта через интернет' if ru else 'аккаунтты интернет арқылы растау')
         q('#tfTrust').check();q('#tfTrust').uncheck();assert not p.evaluate("localStorage.getItem('teacher-session')")
-        p.evaluate("sessionStorage.setItem('teacher-session',JSON.stringify({user:{id:'u06-test-shared'}}))")
-        p.reload(wait_until='domcontentloaded');switch=q('#tfActions button').filter(has_text='Сохранить на личном' if ru else 'Жеке компьютерге сақтау')
+        # This is a local provider fixture; a remembered ID without a genuine
+        # successful verification response must never unlock this flow.
+        uid='u06-test-shared';token='u06-synthetic-token'
+        def provider(route):
+            req=route.request;path=urlsplit(req.url).path
+            h={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET,POST,OPTIONS',
+               'Access-Control-Allow-Headers':req.headers.get('access-control-request-headers','authorization,apikey,content-type,x-client-info')}
+            if req.method=='OPTIONS':return route.fulfill(status=204,headers=h)
+            if req.headers.get('authorization')!='Bearer '+token:return route.fulfill(status=401,json={},headers=h)
+            if path=='/auth/v1/user':return route.fulfill(json={'id':uid},headers=h)
+            if path=='/storage/v1/object/list/teacher-files' or path=='/rest/v1/lesson_labels':
+                return route.fulfill(json=[],headers=h)
+            if path=='/auth/v1/logout':return route.fulfill(status=204,headers=h)
+            return route.abort()
+        c.route('https://'+H['PROVIDER']+'/**',provider)
+        p.evaluate("s=>sessionStorage.setItem('teacher-session',JSON.stringify(s))",
+                   {'user':{'id':uid},'access_token':token,'expires_at':int(time.time())+3600})
+        p.reload(wait_until='domcontentloaded')
+        p.wait_for_function('uid=>window.ULPrivate?.verifiedId===uid',arg=uid)
+        switch=q('#tfActions button').filter(has_text='Сохранить на личном' if ru else 'Жеке компьютерге сақтау')
         watched=[]
         def cancel(d):watched.append(d.message);d.dismiss()
-        p.once('dialog',cancel);switch.click();assert watched and ('из облака' if ru else 'Бұлттағы') in watched[0]
+        p.once('dialog',cancel);switch.click()
+        assert watched and ('подтверждённый через интернет' if ru else 'интернет арқылы') in watched[0]
+        assert ('не удалит скачанные оригиналы' if ru else 'жүктелген түпнұсқалар өшірілмейді') in watched[0]
         assert p.evaluate("!!sessionStorage.getItem('teacher-session')&&!localStorage.getItem('teacher-session')")
-        # Exercise logout without any live authentication provider.
-        c.set_offline(True);q('#tfPanel button').filter(has_text=re.compile('^Выйти$' if ru else '^Шығу$')).click()
+        # Use the actual logout action, while the fake verification is still
+        # active. Putting the browser offline would close account access first.
+        with p.expect_navigation(wait_until='domcontentloaded'):
+            q('#tfPanel button').filter(has_text=re.compile('^Выйти$' if ru else '^Шығу$')).click()
+        expect(q('#tfLogin')).to_be_visible()
         assert not p.evaluate("localStorage.getItem('teacher-session')||sessionStorage.getItem('teacher-session')")
         assert vault() and f.read_bytes()==DATA
         p.evaluate("location.hash='#offline-login'");form=q('#tfNearby form')
@@ -96,4 +121,6 @@ def run(w,lang,width):
 
 if __name__=='__main__':
     with sync_playwright() as w:
-        for lang,width in [('ru',320),('kk',390),('ru',1280),('kk',1280)]:run(w,lang,width)
+        languages=os.getenv('TEST_LANGS','ru,kk').split(',')
+        for lang,width in [('ru',320),('kk',390),('ru',1280),('kk',1280)]:
+            if lang in languages:run(w,lang,width)

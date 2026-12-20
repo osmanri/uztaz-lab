@@ -806,3 +806,13 @@ html[data-projector] body>#p07Surface.p07-lesson{width:100%;max-width:none;gap:c
 #marks label.scan-ambiguous{width:min(100%,345px);display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 8px}
 #marks .scan-ambiguous canvas,#marks .scan-ambiguous small{grid-column:1/-1}
 #marks .scan-ambiguous canvas{width:100%;height:auto;cursor:default;border:1px solid #8793a2}
+
+/* R14: the selected timer action stands apart from the shortcut and reset. */
+#lesson #board .r14-start #timer{min-height:48px;font-size:1rem;padding-inline:1.25rem}
+#lesson #board .r14-shortcut #quickThree{min-height:40px;border:1px solid #a9bcd7;background:#fff;color:#203652}
+#lesson #board .r14-shortcut #quickThree[aria-disabled=true]{opacity:.65;cursor:not-allowed}
+#lesson #board button[id^="time"][aria-pressed=true]{border-color:#365d95;background:#dceaff;color:#183a6a}
+#lesson #board button[id^="time"][aria-pressed=true]::before{content:'✓ ';content:'✓ '/''}
+#lesson #board #groupSettings summary{padding-block:10px;cursor:pointer;color:#203652}
+#lesson #board #groupSettings summary:focus-visible{outline:2px solid #294ea0;outline-offset:2px;border-radius:5px}
+@media(max-width:700px){#lesson #board .r14-shortcut #quickThree,#lesson #board #groupSettings summary{min-height:44px}}

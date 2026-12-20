@@ -104,7 +104,6 @@
     if (!any) { msg('err', 'Ответьте хотя бы на один вопрос.'); return; }
     const signature = JSON.stringify(data);
     if (signature === acceptedDraft) return;
-    $('pWa')?.remove();
     msg('', '');
     // Status Button: success only after the server accepted the answers
     ULStatus(b, { busy: 'Отправляем…', done: 'Отправлено', fail: 'Не отправлено. Повторить' }, function () {
@@ -121,16 +120,7 @@
         });
     }).then(null, function () {}).then(function () { if ($('pSend').getAttribute('data-state') === 'fail') fail(); });
     function fail() {
-        msg('err', 'Не получилось отправить. Ответы сохранены в этом браузере. Можно отправить их в WhatsApp кнопкой ниже.');
-        {
-          var text = 'Отзыв о сайте Ұстаз Лаб\n' + data.tasks.filter(function (t) { return t.result || t.note; }).map(function (t) { return t.n + '. ' + t.title + ': ' + [t.result, t.time, t.note].filter(Boolean).join(' · '); }).join('\n') +
-            '\n' + ['hard', 'good', 'wish'].map(function (k) { return data.about[k]; }).filter(Boolean).join('\n');
-          var a = document.createElement('a');
-          a.id = 'pWa'; a.className = 'open'; a.style.marginTop = '10px'; a.target = '_blank'; a.rel = 'noopener';
-          a.href = 'https://wa.me/77783907486?text=' + encodeURIComponent(text.slice(0, 1800));
-          a.innerHTML = '<i class="fab fa-whatsapp" aria-hidden="true"></i> Отправить в WhatsApp';
-          $('pMsg').after(a);
-        }
+      msg('err', 'Не получилось отправить. Ответы остались в браузере. Скачайте CSV или повторите отправку.');
     }
   });
   $('pCsv').addEventListener('click', function () {

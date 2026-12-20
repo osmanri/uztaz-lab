@@ -1,0 +1,36 @@
+// Non-shipping facilitator fixture: fixed imaginary groups, in-memory only. No routes or production stores.
+import {evaluate, summarize} from '../../../assets/js/score-model.js';
+import {weakTopics} from '../../../lesson/model.js';
+let lang='ru',group='5А',sample='low',board=false,selected=0;
+const groups=['5А','5Б'],state=new Map(),undo=new Map();
+const t=(ru,kk)=>lang==='kk'?kk:ru;
+const goals=()=>[t('Периметр','Периметр'),t('Сравнение дробей','Бөлшектерді салыстыру')];
+const fixtures={low:[['0','1'],['1','2'],['Н','']],high:[['4','5'],['5','4']],absent:[['Н',''],['Ж','']]};
+function choices(){const rows=fixtures[sample].map(row=>evaluate(row,[5,5],[40,65,85],false));const s=summarize(rows,[5,5],true);return s?weakTopics(s.tasks,goals()):[]}
+function remember(next){undo.set(group,structuredClone(state.get(group)??null));if(next)state.set(group,next);else state.delete(group)}
+function initial(){const fraction=selected===2;return {origin:group,subject:'math',objective:selected||null,
+  prompt:fraction?t('За 3 минуты: нарисуйте две одинаковые полоски. Первую разделите пополам и закрасьте 1/2, вторую разделите на четыре равные части и закрасьте 2/4. Что замечаете?', '3 минут: екі бірдей жолақ сызыңдар. Біріншісінің 1/2 бөлігін, екіншісінің 2/4 бөлігін бояңдар. Не байқадыңдар?'):'',
+  question:fraction?(group==='5А'?t('Сравни 3/6 и 1/2. Объясни с помощью одинаковых полосок.','3/6 және 1/2 бөлшектерін салыстыр. Бірдей жолақтарды пайдаланып түсіндір.'):t('Сравни 4/8 и 2/4. Докажи рисунком.','4/8 және 2/4 бөлшектерін салыстыр. Суретпен дәлелде.')):'',
+  key:fraction?'1/2 = 2/4; '+(group==='5А'?'3/6 = 1/2':'4/8 = 2/4'):'',scheduled:1,status:'draft'};}
+function draw(){const app=document.querySelector('#app');app.replaceChildren();document.documentElement.lang=lang;
+ function el(tag,txt,par=app){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;par.append(n);return n}
+ function btn(id,txt,fn){let n=el('button',txt);n.id=id;n.onclick=fn;return n}
+ function select(id,title,opts,value,fn){const label=el('label',title+' '),s=el('select',null,label);s.id=id;for(const [v,txt] of opts){const o=el('option',txt,s);o.value=v} s.value=String(value);s.onchange=()=>fn(s.value);return s}
+ const rec=state.get(group); const head=t('Закрытая репетиция · только вымышленные примеры','Ішкі сынақ · тек ойдан алынған мысалдар');
+ if(board&&rec){document.querySelector('header').hidden=true;el('h1',group+' · '+t('Вопрос классу','Сыныпқа сұрақ'));el('p',rec.question).id='studentQuestion';btn('teacher',t('Вернуться','Қайту'),()=>{board=false;draw()});return}
+ document.querySelector('header').hidden=false;el('h1',head);el('p',t('Ничего не отправляется и не сохраняется после обновления страницы. Не вводите данные учеников.','Бет жаңартылса, жазбалар жойылады. Оқушы деректерін енгізбеңіз.'));
+ select('group',t('Математика · класс','Математика · сынып'),groups.map(g=>[g,g]),group,v=>{group=v;selected=0;draw()});
+ if(!rec){select('sample',t('Набор баллов','Ұпайлар үлгісі'),[['low',t('Есть две цели ниже 70%','Екі мақсат 70%-дан төмен')],['high',t('Высокий результат','Жоғары нәтиже')],['absent',t('Нет работ','Жазылған жұмыс жоқ')]],sample,v=>{sample=v;selected=0;draw()});
+ const opts=choices();el('p',!opts.length?(sample==='absent'?t('Нет работ для вывода.','Қорытынды жасауға жұмыс жоқ.'):t('Нет цели ниже порога.','Шектен төмен мақсат жоқ.')):t('Выберите одну цель из отчёта; процент не объясняет причину.','Есептен бір мақсатты таңдаңыз; пайыз себепті ашпайды.'));
+ select('goal',t('Цель','Мақсат'),[['0',t('Свой вопрос, без вывода по оценкам','Жеке сұрақ, ұпай бойынша қорытындысыз')],...opts.map(o=>[String(o.number),o.goal+' · '+o.percent+'%'])],selected,v=>{selected=Number(v)});
+ btn('create',t('Подготовить разбор','Талдау дайындау'),()=>{remember(initial());draw()});}
+ if(rec){el('h2', group+' · '+(rec.objective?goals()[rec.objective-1]:t('Свой вопрос','Жеке сұрақ')));
+ const draft=rec.status==='draft';el('p',(draft?t('Черновик','Нобай'):rec.status==='done'?t('Завершено','Аяқталды'):t('Запланирован урок №','Жоспарланған сабақ №')+rec.scheduled)).id='status';
+ if(draft){const fields=['prompt','question','key'],names=[t('Разбор на 3 минуты','3 минуттық талдау'),t('Самостоятельный вопрос','Өзіндік сұрақ'),t('Ключ для учителя (необязательно)','Мұғалімге арналған жауап (міндетті емес)')];
+ for(let i=0;i<3;i++){const l=el('label',names[i]),v=el('textarea',null,l);v.id=fields[i];v.maxLength=600;v.value=rec[fields[i]];v.oninput=()=>{rec[fields[i]]=v.value;save.disabled=!rec.prompt.trim()||!rec.question.trim()}}
+ const save=btn('save',t('Оставить на следующее занятие','Келесі сабаққа қалдыру'),()=>{remember({...rec,status:'ready'});draw()});save.disabled=!rec.prompt.trim()||!rec.question.trim();
+ }else{el('p',rec.prompt);el('p',rec.question).id='savedQuestion';if(rec.status!=='done'){btn('board',t('Показать только вопрос','Тек сұрақты көрсету'),()=>{board=true;draw()});btn('later',t('Отложить на одно занятие','Бір сабаққа шегеру'),()=>{remember({...rec,scheduled:rec.scheduled+1});draw()});btn('done',t('Завершить','Аяқтау'),()=>{remember({...rec,status:'done'});draw()})}}}
+ if(undo.has(group))btn('undo',t('Отменить последнее действие','Соңғы әрекеттен бас тарту'),()=>{const prev=undo.get(group);if(prev)state.set(group,prev);else state.delete(group);undo.delete(group);draw()});
+}
+for(const l of ['ru','kk'])document.getElementById(l).onclick=()=>{lang=l;draw()};
+addEventListener('keydown',e=>{if(board&&e.key==='Escape'){board=false;draw()}});draw();

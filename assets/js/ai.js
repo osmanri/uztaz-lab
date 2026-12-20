@@ -33,15 +33,18 @@ window.ULPrivate.ready.then(() => {
   }
   function showLimit() {
     if (codeInput.value.trim()) {
-      limitEl.textContent = proState === 'ok' ? 'Код Pro подтверждён · до ' + PRO_PER_HOUR + ' материалов в час'
-        : proState === 'bad' ? 'Код Pro не найден. Проверьте код или очистите поле'
-        : proState === 'offline' ? 'Код Pro не удалось проверить сейчас. Его проверят при отправке'
-        : 'Код Pro проверяется…';
+      limitEl.removeAttribute('title');
+      limitEl.textContent = proState === 'ok' ? T('Код Pro подтверждён · до ' + PRO_PER_HOUR + ' запросов в час на код','Pro коды расталды · бір кодқа сағатына ' + PRO_PER_HOUR + ' сұрауға дейін')
+        : proState === 'bad' ? T('Код Pro не найден. Проверьте код или очистите поле','Pro коды табылмады. Кодты тексеріңіз немесе өрісті босатыңыз')
+        : proState === 'offline' ? T('Код Pro не удалось проверить сейчас. Его проверят при отправке','Pro кодын қазір тексеру мүмкін болмады. Ол сұрау жіберілгенде тексеріледі')
+        : T('Код Pro проверяется…','Pro коды тексеріліп жатыр…');
       return;
     }
     var left = Math.max(0, FREE_PER_DAY - used());
-    limitEl.textContent = 'Бесплатно осталось: ' + left + ' из ' + FREE_PER_DAY + ' за сутки';
-    limitEl.title = 'Лимит считается по подключению к интернету. В школьной сети его могут расходовать коллеги.';
+    limitEl.textContent = T('Оценка в этом браузере: '+left+' из '+FREE_PER_DAY+' бесплатных запросов',
+      'Осы браузердегі болжам: '+FREE_PER_DAY+' тегін сұраудың '+left+'-і қалды');
+    limitEl.title = T('Точный остаток определяет сервер. В школьной сети запросы коллег могут уменьшать общий лимит.',
+      'Нақты қалдықты сервер анықтайды. Мектеп желісінде әріптестердің сұраулары ортақ лимитті азайтуы мүмкін.');
   }
   // Pro is shown only after the server confirms the code.
   var verifyTimer;

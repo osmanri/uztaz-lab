@@ -133,7 +133,7 @@
       LINKS.map(function (l) { return '<a href="' + l[0] + '"><i class="fa fa-' + l[1] + '" aria-hidden="true"></i>' + esc(l[2]) + '</a>'; }).join('') +
       '</div></section>' +
       '<section><button type="button" class="logout" id="pfLogout" data-action="logout">' + svg('logout') + '<span>' + T('Выйти из аккаунта', 'Аккаунттан шығу') + '</span></button>' +
-      '<p style="margin:8px 0 0">' + T('Выход удалит код Pro и офлайн-копии облачных файлов. Местные уроки останутся.', 'Pro коды мен бұлттағы файлдардың офлайн көшірмелері осы құрылғыдан өшіріледі. Материалдарыңыз сақталады.') + '</p></section>' +
+      '<p style="margin:8px 0 0">' + T('Выход закроет доступ к личным файлам и урокам. Скачанные файлы останутся в «Загрузках» или выбранной папке.','Аккаунттан шыққанда жеке файлдар мен сабақтарға кіру жабылады. Жүктелген файлдар «Жүктеулерде» не таңдаған қалтада қалады.') + '</p></section>' +
       '</div>';
     document.body.appendChild(dlg);
     var $ = function (id) { return dlg.querySelector('#' + id); };
@@ -163,7 +163,7 @@
       });
     };
     $('pfLogout').onclick = function () {
-      ULSheet.open(T('Выйти из аккаунта?', 'Аккаунттан шығасыз ба?'), T('Доступ к файлам и личным урокам закроется. Старые записи не будут удалены.', 'Файлдар мен жеке сабақтарға кіру жабылады. Бұрынғы жазбалар өшірілмейді.'), [
+      ULSheet.open(T('Выйти из аккаунта?', 'Аккаунттан шығасыз ба?'), T('Доступ к файлам и личным урокам закроется. Старые записи не будут удалены. На общем ПК удалите скачанные файлы из «Загрузок» или выбранной папки отдельно.','Файлдар мен жеке сабақтарға кіру жабылады. Бұрынғы жазбалар өшірілмейді. Ортақ компьютерде жүктелген файлдарды «Жүктеулерден» не таңдаған қалтадан бөлек өшіріңіз.'), [
         { icon: 'back', label: T('Остаться в профиле', 'Профильде қалу'), run: function (say, d) { d.close(); } },
         { icon: 'logout', label: T('Выйти из аккаунта', 'Аккаунттан шығу'), danger: true, run: function (say, d) {
           window.ULFilesExit();
@@ -526,8 +526,8 @@
       return { cls: 'busy', pct: pct, text: T('Сохраняем сайт в этот браузер', 'Сайтты осы браузерге сақтап жатырмыз') + (pct ? ': ' + pct + '%' : '…') + ' ' + T('Можно спокойно работать.', 'Жұмысты жалғастыра беріңіз.') };
     }
     if (Array.isArray(s.failed)&&s.failed.some(function(u){return typeof u==='string'&&!/^https?:/.test(u);})) return {cls:'warn',save:true,text:T('Часть файлов сайта не сохранена. Полная работа без интернета пока не подтверждена.','Сайт файлдарының бір бөлігі сақталмады. Офлайн жұмыстың толық мүмкіндігі әлі расталған жоқ.')};
-    if (!s.extra) return { cls: 'warn', save: true, text: T('Без интернета уже откроются материалы и экран урока. Включена экономия трафика, поэтому инструменты не сохранены.', 'Интернетсіз материалдар мен сабақ экраны ашылады. Трафикті үнемдеу қосулы, сондықтан құралдар сақталмады.') };
-    if (s.failed && s.failed.length) return { cls: 'warn', save: true, text: T('Почти всё сохранено. Остальное сохранится, когда вы снова откроете сайт с интернетом.', 'Барлығы дерлік сақталды. Қалғаны сайтты интернетпен қайта ашқанда сақталады.') };
+    if (!s.extra) return { cls: 'warn', save: true, text: T('Страница материалов и экран урока сохранены. Для личных файлов нужен подтверждённый аккаунт. Из-за экономии трафика инструменты ещё не сохранены.','Материалдар беті мен сабақ экраны сақталды. Жеке файлдар үшін аккаунтты растау қажет. Трафикті үнемдеу қосулы болғандықтан, құралдар әлі сақталмады.') };
+    if (s.failed && s.failed.length) return { cls: 'warn', save: true, text: T('Не все ресурсы сайта сохранены. Снова откройте сайт с интернетом и повторите сохранение.','Сайттың барлық ресурсы сақталмады. Сайтты интернетке қосылып қайта ашыңыз да, сақтауды қайталаңыз.') };
     return { cls: 'ok', text: T('Страницы сайта и инструменты готовы к работе без сети. Личные записи откроются после проверки аккаунта через интернет.', 'Сайт беттері мен құралдар желісіз жұмысқа дайын. Жеке жазбалар аккаунт интернет арқылы расталғаннан кейін ашылады.') };
   }
   function offRender(box) {
@@ -549,7 +549,7 @@
       p.prompt();
       p.userChoice.then(function (c) { if (c && c.outcome === 'accepted') offPersist(true); offRenderAll(); });
     }, true);
-    if (st.save && navigator.onLine) button('down', T('Сохранить всё сейчас', 'Барлығын қазір сақтау'), function () {
+    if (st.save && navigator.onLine) button('down', T('Сохранить сайт для работы без сети','Сайтты желісіз жұмыс істеу үшін сақтау'), function () {
       OFF.status = Object.assign({}, OFF.status, { busy: true, done: 0 }); offPersist(true); offPost({ type: 'save-all' }); offRenderAll();
     }, !OFF.prompt);
     var tip = '';
@@ -591,7 +591,7 @@
     if(bar)return;
     bar=document.createElement('details');bar.id='ulOffline';bar.className='ul-site-offline';bar.setAttribute('data-noi18n','');
     var summary=document.createElement('summary');summary.textContent=T('Нет интернета','Интернет жоқ');
-    var message=document.createElement('p');message.textContent=T('Доступны сохранённые на этом устройстве страницы и файлы.','Осы құрылғыда сақталған беттер мен файлдар қолжетімді.');
+    var message=document.createElement('p');message.textContent=T('Откроются страницы, заранее сохранённые в этом браузере. Для личных файлов нужна проверка аккаунта через интернет. Без неё можно открыть свой архив .ulab с отдельным паролем в подготовленном разделе «Файлы».','Осы браузерде алдын ала сақталған беттер ашылады. Жеке файлдар үшін аккаунтты интернет арқылы растау қажет. Аккаунтқа кірмей-ақ алдын ала дайындалған «Файлдар» бөлімінде өз .ulab мұрағатыңызды бөлек құпиясөзбен аша аласыз.');
     bar.append(summary,message);
     var main=document.querySelector('main');
     if(main)main.before(bar);else document.body.prepend(bar);
@@ -636,7 +636,7 @@
     var out = document.getElementById('pfFilesExit');
     out.hidden = !user;
     out.style.display = user ? 'inline-flex' : 'none';
-    out.textContent = T('Выйти и убрать офлайн-файлы','Шығу және офлайн файлдарды өшіру');
+    out.textContent = T('Выйти из «Моих файлов»','«Файлдарым» бөлімінен шығу');
     out.onclick = window.ULFilesExit;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
     dlg.querySelector('.profile-close').focus({preventScroll:true});

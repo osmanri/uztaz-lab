@@ -1,7 +1,7 @@
 """T33: check the classroom electric circuit through its real controls."""
 import importlib.util
 from pathlib import Path
-import re
+import csv, re
 from playwright.sync_api import expect
 spec = importlib.util.spec_from_file_location("common", Path(__file__).with_name('timeline-and-map-browser.py'))
 common = importlib.util.module_from_spec(spec)
@@ -124,8 +124,44 @@ def circuits(page,lang,offline):
     p('[data-lang="'+('kz' if lang=='kk' else 'ru')+'"]').press('Enter')
     page.wait_for_url('**/app/electric-circuits.html?lang='+lang+'&view=ohm')
     expect(p('#numOhmR')).to_have_value('800');expect(p('#statOhmI')).to_have_text(current)
+    # A driven circuit is not an open circuit: smallest permitted U / largest R.
+    edit('OhmU','1');edit('OhmR','1000')
+    expect(p('#statOhmI')).to_have_text('0.001 А')
+    expect(p('#statOhmP')).to_have_text('0.001 Вт')
+    lab();reset(True);preset('single_r');edit('U','1');edit('R1','1000')
+    expect(p('#statTotalI')).to_have_text('0.001 А')
+    expect(p('#statTotalP')).to_have_text('0.001 Вт')
+    expect(p('#circuitState')).to_contain_text('= 0.001 А')
+    row=p('#circuitElementsTableBody tr').first
+    assert row.locator('td').all_text_contents()[1:]==['1000.00 Ом','0.001 А','1.00 В','0.001 Вт']
+    with page.expect_download() as download:
+        p('button[onclick="circuitApp.exportCSV()"]').press('Enter')
+    with download.value.path().open(encoding='utf-8-sig',newline='') as saved_csv:
+        headers,values=list(csv.reader(saved_csv,delimiter=';'))
+    assert headers[1:]==['Сопротивление_Ом','Ток_А','Напряжение_В','Мощность_Вт']
+    assert values[1:]==['1000','0,001','1,00','0,001'], values
+    # Keep true zero, and don't label a rounded, non-exact fraction with an equality sign.
+    p('#btnSwitchToggle').press('Space');expect(p('#statTotalI')).to_have_text('0.00 А')
+    expect(p('#statTotalP')).to_have_text('0.0 Вт')
+    p('#btnSwitchToggle').press('Space');edit('R1','999')
+    expect(p('#circuitState')).to_contain_text('≈ 0.001 А')
+    reset(True)
+    p('[data-tab=mixed]').press('Enter')
+    steps=p('#mixedStepsList li')
+    expect(steps).to_have_count(6)
+    assert steps.nth(0).inner_text().startswith('Параллель бөлік:' if lang=='kk' else 'Параллельный блок:')
+    assert steps.nth(1).inner_text().endswith('R = R₁ + R₂₃ = 7.50 Ом')
+    assert steps.nth(2).inner_text().endswith('I = U / R = 1.60 А')
+    assert steps.nth(3).inner_text().endswith('U₁ = I × R₁ = 9.60 В')
+    assert steps.nth(4).inner_text().endswith('U₂₃ = U − U₁ = 2.40 В')
+    assert steps.nth(5).inner_text().endswith('I₂ = U₂₃ / R₂ = 0.80 А; I₃ = U₂₃ / R₃ = 0.80 А')
+    assert not re.search(r'[$\\]', p('#tab-mixed').inner_text())
+    lab();edit('U','10')
+    p('[data-tab=mixed]').press('Enter')
+    assert steps.nth(2).inner_text().endswith('I = U / R ≈ 1.33 А')
+    lab();reset(True)
     assert p('html').evaluate('e=>e.scrollWidth<=innerWidth+1')
-    return 'verified Ohm units, one edit, rejected drafts, cancel/focus, open/closed canvas+results, hydration, reset, series+parallel'
+    return 'verified nonzero low readings vs true zero, Ohm units, one edit, rejected drafts, cancel/focus, open/closed canvas+results, hydration, reset, series+parallel'
 
 if __name__=='__main__':
     raise SystemExit(common.run_checks([('electric circuits','/app/electric-circuits.html',circuits)]))

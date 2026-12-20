@@ -250,7 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (digits.length !== 11) {
                         phoneInput.style.borderColor = '#ef4444';
                         phoneInput.focus();
-                        showLeadToast('Неполный номер телефона', 'Пожалуйста, укажите все 11 цифр номера телефона (например: +7 778 390-74-86)', true);
+                        showLeadToast('Неполный номер телефона', 'Пожалуйста, укажите все 11 цифр номера телефона', true);
                         return;
                     } else {
                         phoneInput.style.borderColor = '';
@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
                         showLeadToast('Заявка не отправлена', local
                             ? 'На локальной копии сайта отправка форм не работает. Проверьте форму на uztaz-lab.vercel.app.'
-                            : 'Сервер не ответил (код ' + res.status + '). Напишите нам в WhatsApp: +7 (778) 390-74-86', true);
+                            : 'Сервер не ответил (код ' + res.status + '). Повторите отправку позже.', true);
                         if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origBtnHtml; }
                         return;
                     }
@@ -324,7 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     }
                 } catch {
-                    showLeadToast('Нет связи', 'Похоже, пропал интернет. Попробуйте ещё раз или напишите нам в WhatsApp: +7 (778) 390-74-86', true);
+                    showLeadToast('Нет связи', 'Похоже, пропал интернет. Попробуйте ещё раз, когда интернет восстановится.', true);
                     if (submitBtn) {
                         submitBtn.disabled = false;
                         submitBtn.innerHTML = origBtnHtml;

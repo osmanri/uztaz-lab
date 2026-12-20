@@ -9,11 +9,6 @@
         <meta name="description" content="Бесплатные интерактивные мини-приложения для школы: колесо фортуны, таймер, рандомайзер и тренажеры. Запускайте прямо в браузере без регистрации на уроке!">
     
     <!-- Geo Meta Tags (Локальное SEO для Атырау и Атырауской области, Казахстан) -->
-    <meta name="geo.region" content="KZ-ATY">
-    <meta name="geo.placename" content="Атырау">
-    <meta name="geo.position" content="47.1167;51.8833">
-    <meta name="ICBM" content="47.1167, 51.8833">
-
     <meta name="robots" content="index, follow">
 
         <link rel="canonical" href="https://uztaz-lab.vercel.app/for-teachers/app">
@@ -38,85 +33,6 @@
     <meta name="twitter:image" content="https://uztaz-lab.vercel.app/images/img-app-200px.jpg">
 
     <!-- Schema.org JSON-LD -->
-        <script type="application/ld+json">
-    [
-    {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Интерактивные мини-сервисы для уроков Ұстаз Лаб",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "All",
-        "url": "https://uztaz-lab.vercel.app/for-teachers/app",
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "KZT"
-        }
-    },
-    {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Главная",
-                "item": "https://uztaz-lab.vercel.app/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Мини-сервисы для уроков",
-                "item": "https://uztaz-lab.vercel.app/for-teachers/app"
-            }
-        ]
-    },
-    {
-        "@context": "https://schema.org",
-        "@type": [
-            "ProfessionalService",
-            "EducationalOrganization"
-        ],
-        "name": "Ұстаз Лаб",
-        "legalName": "Ұстаз Лаб — Платформа для учителей",
-        "url": "https://uztaz-lab.vercel.app/",
-        "logo": "https://uztaz-lab.vercel.app/images/logo-512.png",
-        "image": "https://uztaz-lab.vercel.app/images/og-card.jpg",
-        "telephone": "+7 778 390-74-86",
-        "priceRange": "$$",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "г. Атырау",
-            "addressLocality": "Атырау",
-            "addressRegion": "Атырауская область",
-            "postalCode": "000000",
-            "addressCountry": "KZ"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": "47.1167",
-            "longitude": "51.8833"
-        },
-        "openingHoursSpecification": [
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                    "Monday",
-                    "Tuesday",
-                    "Wednesday",
-                    "Thursday",
-                    "Friday"
-                ],
-                "opens": "09:00",
-                "closes": "19:00"
-            }
-        ],
-        "sameAs": [
-            "https://wa.me/77783907486",
-            "https://t.me/grossmate"
-        ]
-    }
-]    </script>
     
     <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=6">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png?v=6">
@@ -3112,9 +3028,26 @@ if (window.UL_I18N?.lang === 'kk' && window.UL_KK && window.UL_CATALOG_READING_K
                 if(guardOwner())return;
                 const modal=document.getElementById('appGuideModal');
                 if(modal?.open){guideOpener=null;closeGuideModal();}
-                target.focus({preventScroll:true});
                 if(card)window.scrollTo({top:Math.max(0,Number(anchor.y)||0),behavior:'instant'});
                 else target.scrollIntoView({block:'center',behavior:'instant'});
+                target.focus({preventScroll:true});
+                if(document.activeElement===target)return;
+                // On Back the catalog can be laid out but still hidden during Chrome's first paints.
+                // Restore focus once visible; a new interaction or an owner change ends this attempt.
+                const pending=new AbortController(), stop=()=>pending.abort(), until=performance.now()+650;
+                for(const event of ['pointerdown','keydown','wheel','pagehide'])
+                    window.addEventListener(event,stop,{capture:true,once:true,signal:pending.signal});
+                function retryFocus(){
+                    if(pending.signal.aborted)return;
+                    const entry=history.state?.ulCatalogAnchor, active=document.activeElement;
+                    if(activeOwner!==trip.owner() || entry?.owner!==anchor.owner || entry.id!==anchor.id ||
+                       !target.isConnected || performance.now()>=until ||
+                       active && active!==document.body && active!==document.documentElement){stop();return;}
+                    if(getComputedStyle(target).visibility==='visible')target.focus({preventScroll:true});
+                    if(document.activeElement===target)stop();
+                    else requestAnimationFrame(retryFocus);
+                }
+                requestAnimationFrame(retryFocus);
             });
         }
         let rejectedEntry=!!candidate && !previous;
@@ -3350,9 +3283,7 @@ if (window.UL_I18N?.lang === 'kk' && window.UL_KK && window.UL_CATALOG_READING_K
 
                 <!-- Кнопки соцсетей (Squircle 42x42px, border-radius 12px) -->
                 <div class="luxury-socials">
-                    <a href="https://wa.me/+77783907486" target="_blank" rel="noopener noreferrer" class="luxury-social-squircle" title="WhatsApp" aria-label="WhatsApp">
-                        <i class="fab fa-whatsapp"></i>
-                    </a>
+                    <a href="/contacts/#contact-request" class="public-contact-link"><span lang="ru">Форма связи</span> / <span lang="kk">Байланыс нысаны</span></a>
                     <a href="https://t.me/grossmate" target="_blank" rel="noopener noreferrer" class="luxury-social-squircle" title="Telegram" aria-label="Telegram">
                         <i class="fab fa-telegram-plane"></i>
                     </a>
@@ -3397,9 +3328,7 @@ if (window.UL_I18N?.lang === 'kk' && window.UL_KK && window.UL_CATALOG_READING_K
                 <h3 class="footer-title">Контакты</h3>
                 
                 <!-- Крупный выразительный телефон шрифтом Oswald -->
-                <a href="tel:+77783907486" class="luxury-phone-number">
-                    +7 778 390-74-86
-                </a>
+                <a href="/contacts/#contact-request" class="public-contact-link"><span lang="ru">Форма связи</span> / <span lang="kk">Байланыс нысаны</span></a>
 
                 <div class="footer-contacts-list luxury-contacts-list">
                     <div class="footer-contact-item">
@@ -3450,7 +3379,7 @@ if (window.UL_I18N?.lang === 'kk' && window.UL_KK && window.UL_CATALOG_READING_K
 <script src="/assets/js/fav.js?v=9" defer></script>
 
 <script src="/assets/js/animata.js?v=31" defer></script>
-<script src="/assets/js/shell.js?v=29" defer></script>
+<script src="/assets/js/shell.js?v=30" defer></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
 </body>
 </html>

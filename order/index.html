@@ -9,11 +9,6 @@
         <meta name="description" content="Закажите интерактивный тренажёр, ЦОР, электронный учебник или материалы для аттестации и конкурса. Бесплатная консультация и оценка.">
     
     <!-- Geo Meta Tags (Локальное SEO для Атырау и Атырауской области, Казахстан) -->
-    <meta name="geo.region" content="KZ-ATY">
-    <meta name="geo.placename" content="Атырау">
-    <meta name="geo.position" content="47.1167;51.8833">
-    <meta name="ICBM" content="47.1167, 51.8833">
-
     <meta name="robots" content="index, follow">
 
         <link rel="canonical" href="https://uztaz-lab.vercel.app/order">
@@ -58,6 +53,7 @@
 <link rel="stylesheet" href="/assets/css/an-buttons.css?v=10">
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<style>html:lang(kk) .limits-ru,html:not(:lang(kk)) .limits-kk{display:none!important}</style>
 </head>
 <body>
 
@@ -103,7 +99,7 @@
             <div class="lead-perks"><div class="lead-perk-item"><i class="fa fa-check-circle"></i><span>Бесплатная консультация и оценка задачи</span></div><div class="lead-perk-item"><i class="fa fa-check-circle"></i><span>Согласуем результат до начала работы</span></div><div class="lead-perk-item"><i class="fa fa-check-circle"></i><span>Передадим материалы в удобном формате</span></div></div>
             <div style="margin-top: 32px;"><div style="font-size: 14px; color: #a4a4a4; margin-bottom: 12px;">Быстрая связь в один клик:</div>
             <div class="lead-contacts-direct">
-                <a href="https://wa.me/+77783907486" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Написать в WhatsApp</a>
+                <a href="/contacts/#contact-request" class="public-contact-link"><span lang="ru">Форма связи</span> / <span lang="kk">Байланыс нысаны</span></a>
                 <a href="https://t.me/grossmate" target="_blank" rel="noopener noreferrer" class="btn btn-telegram"><i class="fab fa-telegram-plane"></i> Написать в Telegram</a>
             </div></div>
         </div>
@@ -118,6 +114,7 @@
                         <select name="type" class="form-control" required><option value="Интерактивный тренажёр или игра">Интерактивный тренажёр или игра</option><option value="Цифровой образовательный ресурс (ЦОР)">Цифровой образовательный ресурс (ЦОР)</option><option value="Материалы для аттестации или конкурса">Материалы для аттестации или конкурса</option><option value="Упаковка авторской методики">Упаковка авторской методики</option><option value="Другое">Другое</option></select></div>
                     <div class="form-group"><label class="form-label">Опишите задачу или пожелания</label>
                         <textarea name="comment" class="form-control" rows="3" placeholder="Предмет, класс, тема, к какому сроку нужно..."></textarea></div>
+                    <p class="form-privacy" data-r11-inquiry data-noi18n><span class="limits-ru" lang="ru">Это запрос на обсуждение задачи, не оплата и не подтверждённый заказ.</span><span class="limits-kk" lang="kk">Бұл тапсырманы талқылауға арналған өтінім. Ол төлем де, расталған тапсырыс та емес.</span></p>
                     <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;"><span>Отправить</span> <i class="fa fa-arrow-right"></i></button>
                     <div class="form-alert" id="formSuccessAlert"><i class="fa fa-check-circle"></i> Спасибо! Заявка принята, мы свяжемся с вами в ближайшее время.</div>
                     <p class="form-privacy">Нажимая кнопку, вы соглашаетесь с <a href="/home/privacy-policy" target="_blank">Политикой конфиденциальности</a>.</p>
@@ -145,9 +142,7 @@
 
                 <!-- Кнопки соцсетей (Squircle 42x42px, border-radius 12px) -->
                 <div class="luxury-socials">
-                    <a href="https://wa.me/+77783907486" target="_blank" rel="noopener noreferrer" class="luxury-social-squircle" title="WhatsApp" aria-label="WhatsApp">
-                        <i class="fab fa-whatsapp"></i>
-                    </a>
+                    <a href="/contacts/#contact-request" class="public-contact-link"><span lang="ru">Форма связи</span> / <span lang="kk">Байланыс нысаны</span></a>
                     <a href="https://t.me/grossmate" target="_blank" rel="noopener noreferrer" class="luxury-social-squircle" title="Telegram" aria-label="Telegram">
                         <i class="fab fa-telegram-plane"></i>
                     </a>
@@ -192,9 +187,7 @@
                 <h3 class="footer-title">Контакты</h3>
                 
                 <!-- Крупный выразительный телефон шрифтом Oswald -->
-                <a href="tel:+77783907486" class="luxury-phone-number">
-                    +7 778 390-74-86
-                </a>
+                <a href="/contacts/#contact-request" class="public-contact-link"><span lang="ru">Форма связи</span> / <span lang="kk">Байланыс нысаны</span></a>
 
                 <div class="footer-contacts-list luxury-contacts-list">
                     <div class="footer-contact-item">
@@ -245,7 +238,7 @@
 <script src="/assets/js/app.js?v=7" defer></script>
 
 <script src="/assets/js/animata.js?v=31" defer></script>
-<script src="/assets/js/shell.js?v=29" defer></script>
+<script src="/assets/js/shell.js?v=30" defer></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
 </body>
 </html>
