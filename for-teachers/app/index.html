@@ -87,6 +87,7 @@
 #appGuideModal .app-guide-dialog{max-height:calc(100dvh - 40px);overscroll-behavior:contain}
 html:has(#appGuideModal[open]){overflow:hidden}
 </style>
+<link rel="stylesheet" href="/assets/css/slide-catalog.css?v=1">
 </head>
 <body>
 
@@ -129,9 +130,12 @@ html:has(#appGuideModal[open]){overflow:hidden}
 
 <section id="apps-catalog" class="section">
     <div class="container">
-        <div class="find-heading" data-noi18n>
-          <h1><span class="lesson-ru">Все инструменты</span><span class="lesson-kk">Барлық құралдар</span></h1>
-          <a href="/help"><i class="fa fa-question-circle"></i> <span class="lesson-ru">Помощь</span><span class="lesson-kk">Көмек</span></a>
+        <div class="find-heading slide-catalog-heading" data-noi18n>
+          <div>
+            <h1><span class="lesson-ru">Все инструменты</span><span class="lesson-kk">Барлық құралдар</span></h1>
+            <a href="/help"><i class="fa fa-question-circle"></i> <span class="lesson-ru">Помощь</span><span class="lesson-kk">Көмек</span></a>
+          </div>
+          <img class="slide-catalog-art" src="/images/slide-catalog-class.svg?v=1" alt="" width="528" height="360">
         </div>
         <div class="catalog-toolbar" id="search">
             <!-- 1. Строка живого поиска -->

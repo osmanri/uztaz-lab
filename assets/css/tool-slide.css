@@ -1,0 +1,95 @@
+/* Teacher workbench chrome; the archive's small laptop drawings are re-used verbatim.
+   Nothing in the exercise canvas, scoring, accessibility preferences or focus modes is recolored. */
+@media screen {
+html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool][data-ul-slide-tool]:not(.zen-reading-mode) {
+  --slide-ink:#0F172A; --slide-secondary:#475569; --slide-line:#94A3B8; --slide-page:#FFF;
+  --slide-blue:#2563EB; --slide-tint:#EAF1FF; --slide-field:var(--slide-blue);
+  --slide-art:url('/app/images/slide-tools/prepare.svg?v=1');
+  --ul-v3-shadow:none;
+  &[data-ul-slide-tool="board"] {--slide-art:url('/app/images/slide-tools/board.svg?v=1');--slide-tint:#E6F9ED;--slide-field:#22C55E}
+  &[data-ul-slide-tool="checked"] {--slide-art:url('/app/images/slide-tools/checked.svg?v=1');--slide-tint:#E6F9ED;--slide-field:#22C55E}
+  &[data-ul-slide-tool="quiz"] {--slide-art:url('/app/images/slide-tools/quiz.svg?v=1');--slide-tint:#F2EDFF;--slide-field:#8B5CF6}
+  &[data-ul-slide-tool="report"] {--slide-art:url('/app/images/slide-tools/report.svg?v=1');--slide-tint:#FFF0E5;--slide-field:#F97316}
+  &[data-ul-slide-tool="site"] {--slide-art:url('/app/images/slide-tools/site.svg?v=1')}
+  &[data-ul-slide-tool="class"] {--slide-art:url('/app/images/slide-tools/class.svg?v=1')}
+  &[data-ul-slide-tool="qr"] {--slide-art:url('/app/images/slide-tools/qr.svg?v=1')}
+  /* The outer workbench is paper; dark game stages and user-selected reading themes
+     are not decorative and retain their original foreground/background pair. */
+  &:not([data-ul-v3-family="dark-stage"]):not([data-ul-v3-family="economy"]) {
+    background:var(--slide-page)!important;--ul-v3-page:var(--slide-page);
+  }
+  & .ul-tool-brand-strip {
+    background:#FFF!important;color:var(--slide-ink)!important;border:0!important;box-shadow:none!important;
+  }
+  & .ul-tool-brand-strip > div {
+    column-gap:clamp(5px,1.5vw,20px);padding-block:5px;
+  }
+  & .ul-tool-brand-strip > div::after {
+    content:"";display:block;flex:none;inline-size:70px;aspect-ratio:528 / 360;order:1;margin-inline-start:auto;
+    background:var(--slide-art) center / contain no-repeat;pointer-events:none;
+  }
+  & .ul-tool-brand-strip #ulBrand {order:0;color:var(--slide-ink)}
+  & .ul-tool-brand-strip .ul-tool-brand-tagline {border:0;color:var(--slide-secondary);padding:0}
+  & .ul-tool-brand-strip .ul-catalog-return {
+    order:2;margin-inline-start:0;padding-inline:14px;border-radius:12px!important;
+    background:var(--slide-tint)!important;color:var(--slide-ink)!important;border:1px solid transparent!important;
+    font:700 14px/1.25 "Golos Text",Arial,sans-serif;box-shadow:none!important;
+  }
+  & .ul-tool-brand-strip .ul-catalog-return:is(:focus-visible,:hover) {
+    color:var(--slide-ink)!important;background:#FFF!important;border-color:var(--slide-ink)!important;text-decoration:underline;
+  }
+  & :is(header.app-header,header.tool-header),
+  &[data-ul-v3-family="ink-classic"] > header {
+    color:var(--slide-ink)!important;background:var(--slide-tint)!important;
+    box-shadow:none!important;border:0!important;
+  }
+  & header :is(h1,.brand-title,.app-title-gradient,.brand-text h2,.header-title h2),
+  &[data-ul-v3-family="bare"] #title {
+    font-family:"Golos Text",Arial,sans-serif!important;font-weight:850!important;line-height:1.16!important;
+    letter-spacing:-.025em!important;color:var(--slide-ink)!important;-webkit-text-fill-color:currentColor!important;
+    background:none!important;text-shadow:none!important;overflow-wrap:anywhere;
+  }
+  & header .brand-title > span:not(.brand-sub) {color:var(--slide-ink)!important;-webkit-text-fill-color:currentColor!important}
+  /* These old badges only wrap a remote icon-font glyph; when the font is unavailable
+     they become empty boxes. The actual clickable title and navigation remain intact. */
+  & header .brand-section .brand-logo-badge:has(> i:only-child) {display:none}
+  & header :is(.brand-sub,.app-subtitle,.brand-subtitle,.header-title p,.brand-title-wrap p,.brand-text p,.brand-text > span,.text-muted) {
+    color:var(--slide-secondary)!important;opacity:1;
+  }
+  & header :is(.btn-catalog-back,.header-back-btn,.icon-action-btn,.lang-btn,.btn-icon,.icon-ctrl-btn,.icon-header-btn,.mode-btn,.nav-btn,.btn,.icon-btn) {
+    background:#FFF!important;color:var(--slide-ink)!important;border:1px solid var(--slide-line)!important;
+    border-radius:9px!important;box-shadow:none!important;text-shadow:none!important;
+  }
+  & header :is(.lang-btn,.mode-btn,.nav-btn,.btn):is(.active,[aria-pressed="true"],[aria-selected="true"]) {
+    background:var(--slide-ink)!important;color:#FFF!important;border-color:var(--slide-ink)!important;
+  }
+  & header :is(a,button):focus-visible, & .ul-tool-brand-strip a:focus-visible {
+    outline:3px solid var(--slide-blue)!important;outline-offset:1px;
+  }
+  & header :is(.mode-switch-bar,.lang-switch,.lang-switcher,.lang-btn-group,.header-nav) {
+    background:transparent!important;border-color:transparent!important;box-shadow:none!important;
+  }
+  & header :is(.header-back-btn,.btn-catalog-back,.app-logo-icon) {color:var(--slide-ink)!important}
+  & header :is(.brand-logo-badge,.brand-badge,.app-brand-badge,.brand-logo-icon) {
+    color:var(--slide-ink)!important;background:#FFF!important;box-shadow:none!important;text-shadow:none!important;
+  }
+  & header :is(.engine-status-badge,.hud-stat-badge,.engine-status,.streak-badge) {color:var(--slide-ink)!important;background:#FFF!important}
+  & header .stat-pill {background:#FFF!important;color:var(--slide-ink)!important;border:1px solid var(--slide-line)!important;box-shadow:none}
+  & header .stat-pill :is(span,i) {color:var(--slide-ink)!important}
+  & .ul-tool-footer {background:#FFF;color:var(--slide-ink);box-shadow:none}
+  & .ul-tool-footer :is(.footer-copy,.footer-link) {color:var(--slide-secondary)}
+  @media(max-width:540px) {
+    & .ul-tool-brand-strip > div {padding-block:1px}
+    & .ul-tool-brand-strip > div::after {inline-size:48px}
+    & .ul-tool-brand-strip .ul-catalog-return {padding-inline:8px}
+  }
+  @media(max-width:340px) {
+    & .ul-tool-brand-strip > div::after {inline-size:34px}
+    /* The two original worksheets also inset the whole body by 20px. At 320
+       keep their home link and full catalog wording; the picture is decorative. */
+    &:is([data-ul-v3-tool="fraction-simulator"],[data-ul-v3-tool="math-loto"]) .ul-tool-brand-strip > div {padding-inline:4px}
+    &:is([data-ul-v3-tool="fraction-simulator"],[data-ul-v3-tool="math-loto"]) .ul-tool-brand-strip > div::after {display:none}
+    &:is([data-ul-v3-tool="fraction-simulator"],[data-ul-v3-tool="math-loto"]) .ul-catalog-return {margin-inline-start:auto}
+  }
+}
+}

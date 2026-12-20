@@ -48,7 +48,8 @@
   },
   "git": {
     "deploymentEnabled": {
-      "dot/review-plan3-20261220": false
+      "dot/review-plan3-20261220": false,
+      "design/slide-reference-phase2": false
     }
   }
 }

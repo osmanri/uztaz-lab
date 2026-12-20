@@ -54,6 +54,7 @@
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
 <style>html:lang(kk) .lesson-ru,html:not(:lang(kk)) .lesson-kk{display:none!important}</style>
+<link rel="stylesheet" href="/assets/css/slide-pages.css?v=1">
 </head>
 <body>
 
@@ -90,16 +91,17 @@
 <nav class="tabbar" aria-label="Разделы"><a href="/"><i class="fa fa-sun" aria-hidden="true"></i><span>Сегодня</span></a><a href="/my"><i class="fa fa-folder-open" aria-hidden="true"></i><span>Материалы</span></a><a href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i><span>Инструменты</span></a></nav>
 
 <!-- Основной контент страницы -->
-<main class="site-content" id="mainContent">
+<main class="site-content" id="mainContent" data-slide-page="orange">
 <p class="container" data-noi18n><span class="lesson-ru" lang="ru">Технический вопрос? </span><span class="lesson-kk" lang="kk">Техникалық сұрақ бар ма? </span><a href="/help/#quick-help"><span class="lesson-ru" lang="ru">Посмотреть инструкции без отправки сообщения</span><span class="lesson-kk" lang="kk">Хабар жібермей нұсқаулықты көру</span></a>.</p>
 
 <!-- ==============================================================================
      PAGE HERO: КОНТАКТЫ
      ============================================================================== -->
-<section class="page-hero">
+<section class="page-hero" data-slide-band>
     <div class="container">
         <div class="page-hero-grid reveal-init">
-            <div class="page-hero-inner">
+            <div class="page-hero-inner" data-slide-cover>
+                <img class="slide-page-art" src="/images/slide-pages/transfer.svg" width="528" height="360" alt="" aria-hidden="true" data-noi18n>
                 <nav class="breadcrumb" aria-label="Хлебные крошки">
                     <a href="/"><i class="fa fa-home"></i> Главная</a>
                     <span class="breadcrumb-separator"><i class="fa fa-chevron-right"></i></span>
@@ -113,96 +115,6 @@
                 <p class="page-hero-subtitle">
                     Ответим на вопросы о платформе, лицензии для школ, семинарах и заказах материалов. Напишите нам в мессенджерах
                 </p>
-            </div>
-
-            <!-- Тематическая векторная инфографика: Petropavlovsk Radar & Comms -->
-            <div class="page-hero-visual" aria-hidden="true">
-                <svg class="page-hero-svg" viewBox="0 0 380 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="cnt-grad-blue" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#2563eb"/>
-                            <stop offset="100%" stop-color="#2563eb"/>
-                        </linearGradient>
-                        <linearGradient id="cnt-grad-green" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#525252"/>
-                            <stop offset="100%" stop-color="#2563eb"/>
-                        </linearGradient>
-                        <linearGradient id="cnt-glow" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.14"/>
-                            <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
-                        </linearGradient>
-                    </defs>
-
-                    <!-- Фоновый радар и концентрические кольца связи -->
-                    <circle cx="190" cy="130" r="115" fill="url(#cnt-glow)"/>
-                    <circle cx="190" cy="130" r="105" stroke="#2563eb" stroke-width="1" stroke-dasharray="4 8" opacity="0.25"/>
-                    <circle cx="190" cy="130" r="75" stroke="#2563eb" stroke-width="1" stroke-dasharray="3 6" opacity="0.25"/>
-                    <circle cx="190" cy="130" r="45" stroke="#2563eb" stroke-width="1" opacity="0.2"/>
-
-                    <!-- Инженерные перекрестья радара -->
-                    <line x1="60" y1="130" x2="320" y2="130" stroke="#2563eb" stroke-width="1" stroke-dasharray="2 4" opacity="0.2"/>
-                    <line x1="190" y1="20" x2="190" y2="240" stroke="#2563eb" stroke-width="1" stroke-dasharray="2 4" opacity="0.2"/>
-
-                    <!-- Инженерные маркеры и точные координаты Атырау -->
-                    <path d="M35 30v-6m-3 3h6" stroke="#2563eb" stroke-width="1.2" opacity="0.3"/>
-                    <path d="M345 30v-6m-3 3h6" stroke="#2563eb" stroke-width="1.2" opacity="0.3"/>
-                    <path d="M35 230v-6m-3 3h6" stroke="#2563eb" stroke-width="1.2" opacity="0.3"/>
-                    <path d="M345 230v-6m-3 3h6" stroke="#2563eb" stroke-width="1.2" opacity="0.3"/>
-                    <text x="35" y="245" fill="#2563eb" font-size="9" font-family="monospace" letter-spacing="1" opacity="0.45">KZ // ҚАЗАҚСТАН</text>
-                    <text x="245" y="25" fill="#2563eb" font-size="9" font-family="monospace" letter-spacing="1" opacity="0.45">HUB // PETROPAVLOVSK</text>
-
-                    <!-- Изометрическая карта-подложка (Городской сектор) -->
-                    <polygon points="190,195 270,150 190,105 110,150" fill="#2563eb" fill-opacity="0.06" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3 3"/>
-                    <line x1="150" y1="128" x2="230" y2="172" stroke="#2563eb" stroke-width="1" opacity="0.4"/>
-                    <line x1="150" y1="172" x2="230" y2="128" stroke="#2563eb" stroke-width="1" opacity="0.4"/>
-
-                    <!-- Центральный гео-маркер (HQ Ұстаз Лаб) -->
-                    <!-- Тень маркера на карте -->
-                    <ellipse cx="190" cy="150" rx="14" ry="7" fill="#2563eb" fill-opacity="0.3"/>
-                    <!-- Вертикальный лазерный луч -->
-                    <line x1="190" y1="150" x2="190" y2="85" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="2 3" opacity="0.6"/>
-
-                    <!-- Парящий 3D Pin-маркер с ядром -->
-                    <path d="M190 70 C176 70 166 80 166 94 C166 112 190 135 190 135 C190 135 214 112 214 94 C214 80 204 70 190 70 Z" fill="#ffffff" stroke="#2563eb" stroke-width="2" filter="drop-shadow(0 4px 12px rgba(37,99,235,0.25))"/>
-                    <circle cx="190" cy="92" r="10" fill="url(#cnt-grad-blue)"/>
-                    <circle cx="190" cy="92" r="4" fill="#ffffff"/>
-
-                    <!-- Парящий конверт сообщения (Email / Заявка) слева -->
-                    <g transform="translate(85, 95) rotate(-6)">
-                        <rect width="52" height="36" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.4" filter="drop-shadow(0 2px 6px rgba(37,99,235, 0.16))"/>
-                        <polyline points="4,4 26,20 48,4" stroke="#2563eb" stroke-width="1.4" fill="none"/>
-                    </g>
-
-                    <!-- Парящая иконка мессенджера (WhatsApp / TG) справа -->
-                    <g transform="translate(250, 105) rotate(6)">
-                        <rect width="46" height="38" rx="8" fill="#ffffff" stroke="#525252" stroke-width="1.4" filter="drop-shadow(0 2px 6px rgba(37,99,235, 0.16))"/>
-                        <circle cx="18" cy="19" r="3" fill="#525252"/>
-                        <circle cx="28" cy="19" r="3" fill="#525252"/>
-                        <path d="M12 30 L8 36 L18 33" stroke="#525252" stroke-width="1.2" fill="#ffffff"/>
-                    </g>
-
-                    <!-- Парящие бейджи (Micro-Badges) -->
-                    <!-- Верхний левый: Офис открыт -->
-                    <g transform="translate(42, 50)">
-                        <rect width="120" height="28" rx="14" fill="#ffffff" stroke="#525252" stroke-width="1.4" filter="drop-shadow(0 2px 8px rgba(37,99,235, 0.16))"/>
-                        <circle cx="16" cy="14" r="4" fill="#525252"/>
-                        <text x="28" y="18" fill="#1d4ed8" font-size="11" font-weight="700" font-family="system-ui, sans-serif">График: Пн-Пт</text>
-                    </g>
-
-                    <!-- Правый бейдж: Мессенджеры 24/7 -->
-                    <g transform="translate(225, 48)">
-                        <rect width="126" height="28" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="1.4" filter="drop-shadow(0 2px 8px rgba(37,99,235,0.15))"/>
-                        <circle cx="16" cy="14" r="4" fill="#2563eb"/>
-                        <text x="28" y="18" fill="#1d4ed8" font-size="11" font-weight="700" font-family="system-ui, sans-serif">WhatsApp & TG</text>
-                    </g>
-
-                    <!-- Нижний правый: Быстрый ответ -->
-                    <g transform="translate(225, 192)">
-                        <rect width="115" height="26" rx="13" fill="#ffffff" stroke="#737373" stroke-width="1.3" filter="drop-shadow(0 2px 6px rgba(255,87,34,0.15))"/>
-                        <circle cx="14" cy="13" r="3.5" fill="#737373"/>
-                        <text x="25" y="17" fill="#1d4ed8" font-size="10.5" font-weight="700" font-family="system-ui, sans-serif">Ответ ~15 мин</text>
-                    </g>
-                </svg>
             </div>
         </div>
     </div>
