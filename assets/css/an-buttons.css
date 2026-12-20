@@ -1,18 +1,19 @@
+@import url('/assets/css/logo-palette.css?v=1');
 /* Shared action vocabulary. Purpose class names are retained from Animata
    (animata.design, MIT License, (c) Animata); visual treatment now follows
    the calm workspace palette and Master §05. These are mapped actions,
    never a global style for every button or classroom/game object. */
 :root{
-  --ul-action-primary:#1d4ed8;
-  --ul-action-primary-hover:#1e40af;
-  --ul-action-text:#172d50;
+  --ul-action-primary:var(--ul-blue-700);
+  --ul-action-primary-hover:var(--ul-blue-800);
+  --ul-action-text:var(--ul-logo-ink);
   --ul-action-surface:#fff;
   --ul-action-border:#64748b;
   --ul-action-hover:#eff6ff;
   --ul-action-tonal:#e8f0ff;
   --ul-action-radius:12px;
-  --ul-action-violet:#5b3a94;
-  --ul-action-violet-surface:#f3efff;
+  --ul-action-violet:var(--ul-violet-800);
+  --ul-action-violet-surface:var(--ul-violet-wash);
 }
 :is(.an-start,.an-slide,.an-status,.an-ai,.an-blue,.an-white,.an-duo,.an-shine,.an-work,.an-ripple,.an-follow).an{
   position:relative!important;display:inline-flex!important;flex-direction:row!important;

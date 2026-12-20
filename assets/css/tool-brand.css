@@ -1,3 +1,4 @@
+@import url('/assets/css/logo-palette.css?v=1');
 /* The site wordmark is shared in the normal document flow, never over a tool. */
 .ul-tool-brand-strip {
   box-sizing: border-box;
@@ -50,7 +51,7 @@
   }
   footer.ul-tool-footer {
     border-block-start: 2px solid #2563eb;
-    border-image: linear-gradient(44.2deg, #525252 0%, #2563eb 62%, #404040 100%) 1;
+    border-image: var(--ul-logo-stripe) 1;
   }
 }
 body [data-ul-replaced-brand][hidden] { display: none !important; }
@@ -64,27 +65,30 @@ body.zen-reading-mode .ul-tool-brand-strip { display: none !important; }
   /* One bright swatch per workbench. The strip is also present on tools
      without a header, so the visual identity does not depend on the tool UI. */
   body[data-ul-v3-tool] {
-    --studio-accent:#315cf5; --studio-strong:#2445bc; --studio-wash:#e3edff;
-    --studio-text:#17264b; --studio-circle:#dae6ff; --studio-edge:#97b7ff;
+    --studio-accent:var(--ul-logo-blue); --studio-strong:var(--ul-blue-800); --studio-wash:var(--ul-blue-wash);
+    --studio-text:var(--ul-logo-ink); --studio-circle:var(--ul-blue-pale); --studio-edge:var(--ul-blue-line);
+    /* The old variable name is kept for legacy tool templates. */
+    --brand-magenta:var(--ul-logo-violet); --brand-purple:var(--ul-violet-700); --brand-blue:var(--ul-logo-blue);
+    --brand-gradient:var(--ul-logo-action); --brand-gradient-hover:var(--ul-logo-action-hover);
   }
   body[data-ul-v3-family="ink-classic"] {
-    --studio-accent:#087e83; --studio-strong:#075c65; --studio-wash:#d9f6ed;
-    --studio-circle:#116e75; --studio-edge:#49dbbd;
+    --studio-accent:var(--ul-logo-green); --studio-strong:var(--ul-green-800); --studio-wash:var(--ul-green-pale);
+    --studio-circle:var(--ul-green-700); --studio-edge:var(--ul-green-line);
   }
   body[data-ul-v3-family="ink-workspace"] {
-    --studio-accent:#6547bd; --studio-strong:#493393; --studio-wash:#ede8ff;
-    --studio-circle:#5c44ac; --studio-edge:#bfa1ff;
+    --studio-accent:var(--ul-logo-violet); --studio-strong:var(--ul-violet-800); --studio-wash:var(--ul-violet-wash);
+    --studio-circle:var(--ul-violet-700); --studio-edge:var(--ul-violet-line);
   }
   body[data-ul-v3-family="dark-stage"] {
-    --studio-accent:#7049c9; --studio-strong:#49298e; --studio-wash:#f2e9ff;
-    --studio-circle:#6337b5; --studio-edge:#ffbf42;
+    --studio-accent:var(--ul-logo-violet); --studio-strong:var(--ul-violet-900); --studio-wash:var(--ul-violet-wash);
+    --studio-circle:var(--ul-violet-800); --studio-edge:var(--ul-orange-line);
   }
   body[data-ul-v3-family="code-light"] {
-    --studio-accent:#975400; --studio-strong:#774000; --studio-wash:#fff1cc;
-    --studio-circle:#ffe6a0; --studio-edge:#ffb439;
+    --studio-accent:var(--ul-logo-orange); --studio-strong:var(--ul-orange-800); --studio-wash:var(--ul-orange-wash);
+    --studio-circle:var(--ul-orange-pale); --studio-edge:var(--ul-orange-line);
   }
   html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode) .ul-tool-brand-strip {
-    color:#17264b;background:#fff;border-block-end-color:#cdd7ec;
+    color:var(--ul-logo-ink);background:#fff;border-block-end-color:#cdd7ec;
     box-shadow:inset 0 3px 0 var(--studio-accent);
   }
   html:not(:fullscreen) body[data-ul-v3-tool] .ul-tool-brand-strip .ul-catalog-return {

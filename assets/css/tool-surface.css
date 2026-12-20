@@ -1,13 +1,14 @@
+@import url('/assets/css/logo-palette.css?v=1');
 /* Ustaz Lab V3 independently tested candidate; use only with explicit /app/ slug opt-in.
    It does not alter classes, scripts, button states, picture/card contents, or print styles. */
 @media screen {
-  html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode) { --ul-v3-page: #f6f9ff; --ul-v3-card: #ffffff;
-    --ul-v3-line: #dbe5f2; --ul-v3-title: #172d50; --ul-v3-muted: #4b6280;
+  html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode) { --ul-v3-page: var(--ul-page-wash); --ul-v3-card: #ffffff;
+    --ul-v3-line: #dbe5f2; --ul-v3-title: var(--ul-logo-ink); --ul-v3-muted: #4b6280;
     --ul-v3-accent: #1d4ed8; --ul-v3-ink-chip: #e6edfa;
     --ul-v3-shadow: 0 3px 14px rgba(31,61,104,0.07);
     background: var(--ul-v3-page); }
   html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode)[data-ul-v3-family="dark-stage"] { --ul-v3-page: #101d32; --ul-v3-card: #1a2c46;
-    --ul-v3-line: #344b6a; --ul-v3-title: #f6f9ff; --ul-v3-muted: #cbd8ec;
+    --ul-v3-line: #344b6a; --ul-v3-title: var(--ul-page-wash); --ul-v3-muted: #cbd8ec;
     --ul-v3-shadow: 0 3px 14px rgba(5,12,26,0.19); }
   html:not(:fullscreen) body[data-ul-v3-tool="card-constructor"]:not(.zen-reading-mode) .app-header,
   html:not(:fullscreen) body[data-ul-v3-tool="coordinate-trainer"]:not(.zen-reading-mode) .app-header,
@@ -24,7 +25,7 @@
   html:not(:fullscreen) body[data-ul-v3-tool="randomizer"]:not(.zen-reading-mode) .app-header,
   html:not(:fullscreen) body[data-ul-v3-tool="word-cloud"]:not(.zen-reading-mode) .app-header,
   html:not(:fullscreen) body[data-ul-v3-tool="code-debugger"]:not(.zen-reading-mode) .app-header,
-  html:not(:fullscreen) body[data-ul-v3-tool="python-trainer"]:not(.zen-reading-mode) .app-header { background: #ffffff; color: #172d50; border-bottom-color: #dbe5f2; box-shadow: none; }
+  html:not(:fullscreen) body[data-ul-v3-tool="python-trainer"]:not(.zen-reading-mode) .app-header { background: #ffffff; color: var(--ul-logo-ink); border-bottom-color: #dbe5f2; box-shadow: none; }
   html:not(:fullscreen) body[data-ul-v3-tool="aac-board"]:not(.zen-reading-mode) .app-header,
   html:not(:fullscreen) body[data-ul-v3-tool="adapted-task-builder"]:not(.zen-reading-mode) .app-header,
   html:not(:fullscreen) body[data-ul-v3-tool="adaptive-reader"]:not(.zen-reading-mode) .app-header,
@@ -50,7 +51,7 @@
   html:not(:fullscreen) body[data-ul-v3-tool="grammar-trainer"]:not(.zen-reading-mode) .app-header,
   html:not(:fullscreen) body[data-ul-v3-tool="history-timeline"]:not(.zen-reading-mode) .app-header,
   html:not(:fullscreen) body[data-ul-v3-tool="kazakhstan-map"]:not(.zen-reading-mode) .app-header,
-  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"]:not(.zen-reading-mode) .app-header { background: #172d50; color: #f6f9ff; border-bottom-color: #324d71; box-shadow: none; }
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"]:not(.zen-reading-mode) .app-header { background: var(--ul-logo-ink); color: var(--ul-page-wash); border-bottom-color: #324d71; box-shadow: none; }
   html:not(:fullscreen) body[data-ul-v3-tool="card-constructor"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
   html:not(:fullscreen) body[data-ul-v3-tool="coordinate-trainer"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
   html:not(:fullscreen) body[data-ul-v3-tool="countdown"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
@@ -71,7 +72,7 @@
   html:not(:fullscreen) body[data-ul-v3-tool="function-plotter"]:not(.zen-reading-mode) #title,
   html:not(:fullscreen) body[data-ul-v3-tool="math-loto"]:not(.zen-reading-mode) #title,
   html:not(:fullscreen) body[data-ul-v3-tool="spinner"]:not(.zen-reading-mode) #title,
-  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) .welcome-header h1 { color: #172d50; -webkit-text-fill-color: currentColor; background: none; text-shadow: none; }
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) .welcome-header h1 { color: var(--ul-logo-ink); -webkit-text-fill-color: currentColor; background: none; text-shadow: none; }
   html:not(:fullscreen) body[data-ul-v3-tool="aac-board"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
   html:not(:fullscreen) body[data-ul-v3-tool="adapted-task-builder"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
   html:not(:fullscreen) body[data-ul-v3-tool="adaptive-reader"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
@@ -97,7 +98,7 @@
   html:not(:fullscreen) body[data-ul-v3-tool="grammar-trainer"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
   html:not(:fullscreen) body[data-ul-v3-tool="history-timeline"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
   html:not(:fullscreen) body[data-ul-v3-tool="kazakhstan-map"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient),
-  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient) { color: #f6f9ff; -webkit-text-fill-color: currentColor; background: none; text-shadow: none; }
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"]:not(.zen-reading-mode) .app-header :is(h1,.brand-title > span:first-child,.app-title-gradient) { color: var(--ul-page-wash); -webkit-text-fill-color: currentColor; background: none; text-shadow: none; }
   html:not(:fullscreen) body[data-ul-v3-tool="card-constructor"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
   html:not(:fullscreen) body[data-ul-v3-tool="coordinate-trainer"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
   html:not(:fullscreen) body[data-ul-v3-tool="countdown"]:not(.zen-reading-mode) .app-header :is(.brand-sub,.brand-text > span,.brand-title-wrap p,.header-title p,[data-i18n="appSubtitle"],.app-subtitle),
@@ -156,7 +157,7 @@
   html:not(:fullscreen) body[data-ul-v3-tool="randomizer"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
   html:not(:fullscreen) body[data-ul-v3-tool="word-cloud"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
   html:not(:fullscreen) body[data-ul-v3-tool="code-debugger"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
-  html:not(:fullscreen) body[data-ul-v3-tool="python-trainer"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge) { color: #172d50; -webkit-text-fill-color: currentColor; background: #e6efff; border-color: #d2dff4; box-shadow: none; }
+  html:not(:fullscreen) body[data-ul-v3-tool="python-trainer"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge) { color: var(--ul-logo-ink); -webkit-text-fill-color: currentColor; background: #e6efff; border-color: #d2dff4; box-shadow: none; }
   html:not(:fullscreen) body[data-ul-v3-tool="aac-board"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
   html:not(:fullscreen) body[data-ul-v3-tool="adapted-task-builder"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
   html:not(:fullscreen) body[data-ul-v3-tool="adaptive-reader"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
@@ -182,7 +183,7 @@
   html:not(:fullscreen) body[data-ul-v3-tool="grammar-trainer"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
   html:not(:fullscreen) body[data-ul-v3-tool="history-timeline"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
   html:not(:fullscreen) body[data-ul-v3-tool="kazakhstan-map"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge),
-  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge) { color: #f6f9ff; -webkit-text-fill-color: currentColor; background: #2b466a; border-color: #566f93; box-shadow: none; }
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"]:not(.zen-reading-mode) .app-header :is(.app-brand-badge,.brand-logo-badge,.brand-badge,.logo-area > .badge) { color: var(--ul-page-wash); -webkit-text-fill-color: currentColor; background: #2b466a; border-color: #566f93; box-shadow: none; }
   html:not(:fullscreen) body[data-ul-v3-tool="card-constructor"]:not(.zen-reading-mode) .tool-box:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
   html:not(:fullscreen) body[data-ul-v3-tool="card-constructor"]:not(.zen-reading-mode) .print-setup-panel:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
   html:not(:fullscreen) body[data-ul-v3-tool="coordinate-trainer"]:not(.zen-reading-mode) .lu-card:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
@@ -243,10 +244,10 @@
   html:not(:fullscreen) body[data-ul-v3-tool="kazakhstan-map"]:not(.zen-reading-mode) .tour-nav-bar:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
   html:not(:fullscreen) body[data-ul-v3-tool="kazakhstan-map"]:not(.zen-reading-mode) .map-toolbar:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error),
   html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) .achievements-container:not([role="button"],[role="option"],[onclick],.selected,.active,.correct,.wrong,.warning,.error) { background: var(--ul-v3-card); border-color: var(--ul-v3-line); border-radius: 14px; box-shadow: var(--ul-v3-shadow); }
-  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) #main-menu.active { background: #f6f9ff !important; }
-  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) .welcome-header .feature-item { background: #ffffff; color: #172d50; border-color: #dbe5f2; }
-  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) #achievements-screen.active { background: #f6f9ff !important; }
-  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) .achievements-header { background: #172d50; color: #f6f9ff; }
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) #main-menu.active { background: var(--ul-page-wash) !important; }
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) .welcome-header .feature-item { background: #ffffff; color: var(--ul-logo-ink); border-color: #dbe5f2; }
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) #achievements-screen.active { background: var(--ul-page-wash) !important; }
+  html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) .achievements-header { background: var(--ul-logo-ink); color: var(--ul-page-wash); }
 }
 @media screen and (max-width: 540px) {
   html:not(:fullscreen) body[data-ul-v3-tool="economic-simulator"]:not(.zen-reading-mode) #main-menu.active .welcome-container { padding-inline: 16px; }
@@ -268,12 +269,12 @@
 /* Local controls must adapt to the actual light code-workbench header. */
 @media screen{
   html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .app-header :is(.engine-status-badge,.engine-status,.lang-switcher){
-    background:#eef3fa;color:#172d50;border:1px solid #64748b;box-shadow:none;backdrop-filter:none;
+    background:#eef3fa;color:var(--ul-logo-ink);border:1px solid #64748b;box-shadow:none;backdrop-filter:none;
   }
-  html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .app-header #engineStatusText{color:#172d50}
+  html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .app-header #engineStatusText{color:var(--ul-logo-ink)}
   html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .app-header .lang-btn{color:#334155;background:transparent}
   html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .app-header .lang-btn:is(.active,:hover){color:#1e40af;background:#dbeafe}
-  html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .app-header :is(.icon-btn,.icon-action-btn){color:#172d50;background:#fff;border:1px solid #64748b}
+  html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .app-header :is(.icon-btn,.icon-action-btn){color:var(--ul-logo-ink);background:#fff;border:1px solid #64748b}
   html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .app-header :is(.lang-btn,.icon-btn,.icon-action-btn):focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
   html:not(:fullscreen) body:is([data-ul-v3-tool="python-trainer"],[data-ul-v3-tool="code-debugger"]):not(.zen-reading-mode) .app-header .status-dot{box-shadow:none}
 }
@@ -298,14 +299,14 @@
    to an answer's meaning. Keep learning canvases and native input states alone. */
 @media screen {
   html:not(:fullscreen) body[data-ul-v3-tool]:not(.zen-reading-mode) {
-    --ul-v3-page:#f5f8ff;--ul-v3-card:#fff;--ul-v3-line:#c7d8f0;--ul-v3-title:#17264b;
+    --ul-v3-page:var(--ul-page-wash);--ul-v3-card:#fff;--ul-v3-line:#c7d8f0;--ul-v3-title:var(--ul-logo-ink);
     --ul-v3-shadow:inset 0 3px 0 var(--studio-edge,#97b7ff),0 2px 6px rgb(23 38 75 / .07);
   }
-  html:not(:fullscreen) body[data-ul-v3-family="ink-classic"]:not(.zen-reading-mode) {--ul-v3-page:#f1fbf8;--ul-v3-line:#bcddd6}
-  html:not(:fullscreen) body[data-ul-v3-family="ink-workspace"]:not(.zen-reading-mode) {--ul-v3-page:#f7f5ff;--ul-v3-line:#d5cbed}
-  html:not(:fullscreen) body[data-ul-v3-family="code-light"]:not(.zen-reading-mode) {--ul-v3-page:#fff9ed;--ul-v3-line:#e4d4b4}
+  html:not(:fullscreen) body[data-ul-v3-family="ink-classic"]:not(.zen-reading-mode) {--ul-v3-page:var(--ul-green-wash);--ul-v3-line:var(--ul-green-line)}
+  html:not(:fullscreen) body[data-ul-v3-family="ink-workspace"]:not(.zen-reading-mode) {--ul-v3-page:var(--ul-violet-wash);--ul-v3-line:var(--ul-violet-line)}
+  html:not(:fullscreen) body[data-ul-v3-family="code-light"]:not(.zen-reading-mode) {--ul-v3-page:var(--ul-orange-wash);--ul-v3-line:var(--ul-orange-line)}
   html:not(:fullscreen) body[data-ul-v3-family="dark-stage"]:not(.zen-reading-mode) {
-    --ul-v3-page:#181734;--ul-v3-card:#232044;--ul-v3-line:#67548d;--ul-v3-title:#fff;
+    --ul-v3-page:var(--ul-logo-ink);--ul-v3-card:#1d2442;--ul-v3-line:var(--ul-violet-700);--ul-v3-title:#fff;
   }
   /* A solid tab distinguishes the selected workspace even without motion. */
   html:not(:fullscreen) body:is([data-ul-v3-tool="periodic-table"],[data-ul-v3-tool="countdown"],[data-ul-v3-tool="crossword-generator"])
@@ -332,9 +333,9 @@
     background:var(--deck-fill);border-color:var(--deck-band);border-block-start-width:4px;
     box-shadow:none;transform:none;
   }
-  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-card:nth-child(4n+2) {--deck-band:#5be1c8;--deck-fill:#174748}
-  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-card:nth-child(4n+3) {--deck-band:#ffc65c;--deck-fill:#4c342c}
-  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-card:nth-child(4n) {--deck-band:#c7a4ff;--deck-fill:#402b5e}
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-card:nth-child(4n+2) {--deck-band:var(--ul-green-line);--deck-fill:#163b2a}
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-card:nth-child(4n+3) {--deck-band:var(--ul-orange-line);--deck-fill:#4c342c}
+  html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-card:nth-child(4n) {--deck-band:var(--ul-violet-line);--deck-fill:#402b5e}
   html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-desc {color:#eef2ff}
   html:not(:fullscreen) body[data-ul-v3-tool="quiz-battle"] #menu-decks-grid .deck-badge {color:#fff;background:#272445;border-color:var(--deck-band)}
 }

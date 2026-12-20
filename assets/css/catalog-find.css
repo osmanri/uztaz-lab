@@ -1,3 +1,4 @@
+@import url('/assets/css/logo-palette.css?v=1');
 #apps-catalog{padding-top:clamp(22px,3vw,42px)}
 #apps-catalog [hidden],#catalogGrid .catalog-card.is-hidden{display:none!important}
 #search,.catalog-card{scroll-margin-top:105px}
@@ -44,7 +45,7 @@
    https://animata.design/docs/card/glowing-card ; https://animata.design/docs/button/shining-button
    Animata upstream, MIT: https://github.com/codse/animata/blob/main/LICENSE.md */
 #apps-catalog #catalogGrid .catalog-card[data-group]{
-  --catalog-tone:#22529b;--catalog-tint:#eaf2ff;
+  --catalog-tone:var(--ul-blue-800);--catalog-tint:var(--ul-blue-wash);
   --catalog-rim:color-mix(in srgb,var(--catalog-tone) 30%,white);
   --catalog-ink:color-mix(in srgb,var(--catalog-tone) 73%,#102139);
   --catalog-well:color-mix(in srgb,var(--catalog-tint) 68%,white);
@@ -52,18 +53,18 @@
   border-color:var(--catalog-rim)!important;border-top-color:var(--catalog-tone)!important;
   box-shadow:0 7px 16px -13px var(--catalog-tone);
 }
-#apps-catalog #catalogGrid .catalog-card[data-group=tasks]{--catalog-tone:#47449b;--catalog-tint:#eeedff}
-#apps-catalog #catalogGrid .catalog-card[data-group=discuss]{--catalog-tone:#16627a;--catalog-tint:#e2f3f8}
-#apps-catalog #catalogGrid .catalog-card[data-group=more]{--catalog-tone:#983a60;--catalog-tint:#fbeaf2}
-#apps-catalog #catalogGrid .catalog-card[data-group=access]{--catalog-tone:#14645d;--catalog-tint:#e2f4ee}
-#apps-catalog #catalogGrid .catalog-card[data-group=it]{--catalog-tone:#5f429b;--catalog-tint:#f0eafd}
-#apps-catalog #catalogGrid .catalog-card:is([data-subjects="math"],[data-subjects^="math,"]){--catalog-tone:#254f9a;--catalog-tint:#e7f1ff}
-#apps-catalog #catalogGrid .catalog-card:is([data-subjects="physics"],[data-subjects^="physics,"]){--catalog-tone:#126273;--catalog-tint:#e2f5fa}
-#apps-catalog #catalogGrid .catalog-card:is([data-subjects="chemistry"],[data-subjects^="chemistry,"]){--catalog-tone:#684499;--catalog-tint:#f3ecfe}
-#apps-catalog #catalogGrid .catalog-card:is([data-subjects="biology"],[data-subjects^="biology,"]){--catalog-tone:#28654c;--catalog-tint:#e5f4eb}
-#apps-catalog #catalogGrid .catalog-card:is([data-subjects="languages"],[data-subjects^="languages,"]){--catalog-tone:#974c22;--catalog-tint:#fff0e3}
-#apps-catalog #catalogGrid .catalog-card:is([data-subjects="history"],[data-subjects^="history,"],[data-subjects="geography"],[data-subjects^="geography,"]){--catalog-tone:#815522;--catalog-tint:#fff3df}
-#apps-catalog #catalogGrid .catalog-card:is([data-subjects="informatics"],[data-subjects^="informatics,"]){--catalog-tone:#5c419a;--catalog-tint:#eee9ff}
+#apps-catalog #catalogGrid .catalog-card[data-group=tasks]{--catalog-tone:var(--ul-violet-700);--catalog-tint:var(--ul-violet-wash)}
+#apps-catalog #catalogGrid .catalog-card[data-group=discuss]{--catalog-tone:var(--ul-blue-900);--catalog-tint:var(--ul-blue-pale)}
+#apps-catalog #catalogGrid .catalog-card[data-group=more]{--catalog-tone:var(--ul-violet-900);--catalog-tint:var(--ul-violet-pale)}
+#apps-catalog #catalogGrid .catalog-card[data-group=access]{--catalog-tone:var(--ul-green-900);--catalog-tint:var(--ul-green-pale)}
+#apps-catalog #catalogGrid .catalog-card[data-group=it]{--catalog-tone:var(--ul-violet-800);--catalog-tint:var(--ul-violet-pale)}
+#apps-catalog #catalogGrid .catalog-card:is([data-subjects="math"],[data-subjects^="math,"]){--catalog-tone:var(--ul-blue-700);--catalog-tint:var(--ul-blue-wash)}
+#apps-catalog #catalogGrid .catalog-card:is([data-subjects="physics"],[data-subjects^="physics,"]){--catalog-tone:var(--ul-green-800);--catalog-tint:var(--ul-green-wash)}
+#apps-catalog #catalogGrid .catalog-card:is([data-subjects="chemistry"],[data-subjects^="chemistry,"]){--catalog-tone:var(--ul-violet-800);--catalog-tint:var(--ul-violet-wash)}
+#apps-catalog #catalogGrid .catalog-card:is([data-subjects="biology"],[data-subjects^="biology,"]){--catalog-tone:var(--ul-green-700);--catalog-tint:var(--ul-green-wash)}
+#apps-catalog #catalogGrid .catalog-card:is([data-subjects="languages"],[data-subjects^="languages,"]){--catalog-tone:var(--ul-orange-800);--catalog-tint:var(--ul-orange-wash)}
+#apps-catalog #catalogGrid .catalog-card:is([data-subjects="history"],[data-subjects^="history,"],[data-subjects="geography"],[data-subjects^="geography,"]){--catalog-tone:var(--ul-orange-900);--catalog-tint:var(--ul-orange-pale)}
+#apps-catalog #catalogGrid .catalog-card:is([data-subjects="informatics"],[data-subjects^="informatics,"]){--catalog-tone:var(--ul-violet-700);--catalog-tint:var(--ul-violet-pale)}
 #apps-catalog #catalogGrid .catalog-card .catalog-card-image-wrap{background:var(--catalog-well);box-shadow:0 0 0 1px var(--catalog-rim)}
 #apps-catalog #catalogGrid .catalog-card .catalog-card-badge{
   display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 20px);
@@ -111,44 +112,44 @@
 /* Studio atlas. A coloured cover shows the actual tool, while the white
    reading area stays quiet. Shape, icon and text complement each colour. */
 @media screen {
-  #apps-catalog{background:#f7f8fc;color:#17264b}
+  #apps-catalog{background:var(--ul-page-wash);color:var(--ul-logo-ink)}
   #apps-catalog .find-heading{
     position:relative;isolation:isolate;gap:16px;min-height:94px;box-sizing:border-box;
     padding:18px clamp(14px,2.6vw,34px);border-radius:20px 20px 7px 7px;
-    color:white;background-color:#2449cf;
-    background-image:linear-gradient(105deg,#193aaf,#315cf5 77%,#3b50cf);
+    color:white;background-color:var(--ul-blue-800);
+    background-image:linear-gradient(105deg,var(--ul-blue-900),var(--ul-blue-700) 77%,var(--ul-violet-800));
   }
   #apps-catalog .find-heading h1{color:#fff;line-height:1.1;letter-spacing:-.035em;font-size:clamp(26px,3.8vw,46px)}
   #apps-catalog .find-heading a{position:relative;gap:5px;flex:none;min-height:42px;box-sizing:border-box;padding:7px 12px;border-radius:11px;background:#fff;color:#213fba;font-size:14px}
   #apps-catalog .find-heading:after{
     content:"";position:absolute;pointer-events:none;z-index:-1;right:clamp(125px,14vw,180px);
     width:min(32%,292px);height:100%;top:0;
-    background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='292' height='98' viewBox='0 0 292 98'%3E%3Cg fill='none' stroke='%237d9aff' stroke-width='1.5'%3E%3Ccircle cx='220' cy='75' r='55'/%3E%3Ccircle cx='220' cy='75' r='44'/%3E%3Ccircle cx='220' cy='75' r='33'/%3E%3C/g%3E%3Cg transform='rotate(-9 84 54)'%3E%3Crect x='52' y='21' width='69' height='61' rx='8' fill='%23ffc451'/%3E%3Cg stroke='%235d4115' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M64 40h29m-29 10h21m-21 10h15'/%3E%3C/g%3E%3C/g%3E%3Cg transform='rotate(8 153 50)'%3E%3Crect x='128' y='17' width='58' height='64' rx='9' fill='%23a9f3dc'/%3E%3Ccircle cx='157' cy='51' r='15' fill='none' stroke='%23077671' stroke-width='4'/%3E%3Cpath d='M157 40v11l7 4m-11-25h8' fill='none' stroke='%23077671' stroke-width='3.5' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M219 14l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z' fill='%23ffe797'/%3E%3C/svg%3E");
+    background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='292' height='98' viewBox='0 0 292 98'%3E%3Cg fill='none' stroke='%237d9aff' stroke-width='1.5'%3E%3Ccircle cx='220' cy='75' r='55'/%3E%3Ccircle cx='220' cy='75' r='44'/%3E%3Ccircle cx='220' cy='75' r='33'/%3E%3C/g%3E%3Cg transform='rotate(-9 84 54)'%3E%3Crect x='52' y='21' width='69' height='61' rx='8' fill='%23ffc451'/%3E%3Cg stroke='%235d4115' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M64 40h29m-29 10h21m-21 10h15'/%3E%3C/g%3E%3C/g%3E%3Cg transform='rotate(8 153 50)'%3E%3Crect x='128' y='17' width='58' height='64' rx='9' fill='%23bbf7d0'/%3E%3Ccircle cx='157' cy='51' r='15' fill='none' stroke='%23166534' stroke-width='4'/%3E%3Cpath d='M157 40v11l7 4m-11-25h8' fill='none' stroke='%23166534' stroke-width='3.5' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M219 14l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z' fill='%23ffe797'/%3E%3C/svg%3E");
   }
   #apps-catalog .catalog-toolbar{padding:clamp(12px,2vw,20px);border:1px solid #d5dced;border-radius:8px 8px 18px 18px;background:#fff;box-shadow:0 4px 14px -12px #354580}
   #apps-catalog .find-heading{margin-bottom:4px}
-  #apps-catalog #catalogSearchInput{border-radius:11px!important;background-color:#f9fbff!important;color:#17264b!important;border-color:#7585a8!important;box-shadow:none}
+  #apps-catalog #catalogSearchInput{border-radius:11px!important;background-color:#f9fbff!important;color:var(--ul-logo-ink)!important;border-color:#7585a8!important;box-shadow:none}
   #apps-catalog .catalog-search-icon{color:#315cf5}
   #apps-catalog .find-links a{background:#e9efff;color:#203faf;box-shadow:none;border:1px solid #afc1ff;border-radius:10px}
   #apps-catalog .find-links a:nth-child(2){background:#f1eaff;color:#58329d;border-color:#d4bafa}
-  #apps-catalog .find-links a:last-child{background:#ddf6ef;color:#005a50;border-color:#85cfc2}
+  #apps-catalog .find-links a:last-child{background:var(--ul-green-pale);color:var(--ul-green-900);border-color:var(--ul-green-line)}
   #apps-catalog .catalog-chip.active{background:#264bd2!important;color:white!important;box-shadow:none}
   #apps-catalog .catalog-status-bar{margin-bottom:0;background:#eff3fb;border:0}
-  #apps-catalog .catalog-group-title{display:flex;align-items:center;gap:12px;color:#17264b;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.035em}
+  #apps-catalog .catalog-group-title{display:flex;align-items:center;gap:12px;color:var(--ul-logo-ink);font-size:clamp(20px,2.4vw,28px);letter-spacing:-.035em}
   #apps-catalog .catalog-group-title:before{content:"";flex:0 0 11px;height:24px;background:#315cf5;border-radius:6px 2px 6px 2px}
   #apps-catalog .catalog-group-title:after{content:"";flex:1;border-bottom:1px solid #c9d2e8}
   #apps-catalog #catalogGrid .catalog-card[data-group]{
-    --poster:#315cf5;--poster-edge:#a8bcff;--poster-action:#284aca;
+    --poster:var(--ul-logo-blue);--poster-edge:var(--ul-blue-line);--poster-action:var(--ul-blue-800);
     --shelf-tint:color-mix(in srgb,var(--poster) 12%,white);
     padding:0;gap:16px;overflow:visible;border:1px solid #ccd5e6!important;background:#fff!important;
     border-radius:17px!important;box-shadow:0 4px 12px -9px #22365f;
   }
-  #apps-catalog #catalogGrid .catalog-card.card-green{--poster:#008773;--poster-edge:#65e0b8;--poster-action:#006858}
-  #apps-catalog #catalogGrid .catalog-card.card-cyan{--poster:#0087aa;--poster-edge:#78ddfa;--poster-action:#00647d}
-  #apps-catalog #catalogGrid .catalog-card.card-purple{--poster:#7049c9;--poster-edge:#c6a3ff;--poster-action:#6335af}
-  #apps-catalog #catalogGrid .catalog-card.card-orange{--poster:#f49a19;--poster-edge:#ffd571;--poster-action:#9a4109}
-  #apps-catalog #catalogGrid .catalog-card.card-warning{--poster:#e15c40;--poster-edge:#ffb497;--poster-action:#a73b25}
-  #apps-catalog #catalogGrid .catalog-card[data-id=spinner]{--poster:#7049c9;--poster-edge:#c6a3ff;--poster-action:#6335af}
+  #apps-catalog #catalogGrid .catalog-card.card-green{--poster:var(--ul-logo-green);--poster-edge:var(--ul-green-line);--poster-action:var(--ul-green-800)}
+  #apps-catalog #catalogGrid .catalog-card.card-cyan{--poster:var(--ul-logo-blue);--poster-edge:var(--ul-blue-pale);--poster-action:var(--ul-blue-900)}
+  #apps-catalog #catalogGrid .catalog-card.card-purple{--poster:var(--ul-logo-violet);--poster-edge:var(--ul-violet-line);--poster-action:var(--ul-violet-800)}
+  #apps-catalog #catalogGrid .catalog-card.card-orange{--poster:var(--ul-logo-orange);--poster-edge:var(--ul-orange-line);--poster-action:var(--ul-orange-800)}
+  #apps-catalog #catalogGrid .catalog-card.card-warning{--poster:var(--ul-logo-orange);--poster-edge:var(--ul-orange-pale);--poster-action:var(--ul-orange-900)}
+  #apps-catalog #catalogGrid .catalog-card[data-id=spinner]{--poster:var(--ul-logo-violet);--poster-edge:var(--ul-violet-line);--poster-action:var(--ul-violet-800)}
   #apps-catalog #catalogGrid .catalog-card .catalog-card-image-wrap{
     display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);column-gap:5px;align-items:center;
     isolation:isolate;box-sizing:border-box;margin:0 0 15px;padding:4px 9px 0;
@@ -156,10 +157,10 @@
     background:radial-gradient(circle at 94% 118%,transparent 0 25%,#ffffff2e 25.5% 26%,transparent 26.5% 32%,#ffffff47 32.5% 33%,transparent 33.5%),linear-gradient(118deg,var(--poster),var(--poster-edge))!important;
   }
   #apps-catalog #catalogGrid .catalog-card .catalog-card-image-wrap img{grid-column:1/-1;grid-row:2;position:relative;display:block;justify-self:center;width:94%!important;object-position:top;transform:none;border:1px solid #28345659;border-bottom:0;box-sizing:border-box;border-radius:8px 8px 0 0;box-shadow:0 -2px 9px #10244330}
-  #apps-catalog #catalogGrid .catalog-card .catalog-card-badge{position:static;grid-column:1;grid-row:1;justify-self:start;max-width:100%;box-sizing:border-box;border:0;border-radius:6px;padding:2px 7px 2px 3px;color:#fff;background:#17264b;font-size:11px;line-height:14px;box-shadow:none}
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-badge{position:static;grid-column:1;grid-row:1;justify-self:start;max-width:100%;box-sizing:border-box;border:0;border-radius:6px;padding:2px 7px 2px 3px;color:#fff;background:var(--ul-logo-ink);font-size:11px;line-height:14px;box-shadow:none}
   #apps-catalog #catalogGrid .catalog-card .catalog-card-badge i{background:transparent;color:#fff!important;flex-basis:19px;height:17px}
   #apps-catalog #catalogGrid .catalog-card :is(.catalog-card-meta,.catalog-card-title,.catalog-card-desc){margin-inline:clamp(12px,1.6vw,20px)}
-  #apps-catalog #catalogGrid .catalog-card .catalog-card-title{color:#17264b;letter-spacing:-.025em}
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-title{color:var(--ul-logo-ink);letter-spacing:-.025em}
   #apps-catalog #catalogGrid .catalog-card .catalog-card-desc{color:#3c4a67}
   #apps-catalog #catalogGrid .catalog-card .catalog-subject-tag{color:var(--poster-action)!important;background:var(--shelf-tint)!important}
   #apps-catalog #catalogGrid .catalog-card .catalog-format-tag{background:#eef1f7;color:#394562}
@@ -174,8 +175,8 @@
     font-size:12px!important;line-height:1.14!important;color:#13244a!important;background:transparent!important;border:0!important;box-shadow:none!important}
   #apps-catalog #catalogGrid .catalog-card .fav-btn .ui-lbl{display:inline-flex;align-items:center;box-sizing:border-box;min-height:22px;background:#fff;border-radius:0 6px 6px 0;padding:3px 5px 3px 1px}
   #apps-catalog #catalogGrid .catalog-card .fav-btn .ui-ico{background:#fff;width:22px;height:22px;border-radius:6px 0 0 6px;padding:3px}
-  #apps-catalog #catalogGrid .catalog-card .fav-btn[aria-pressed=true] :is(.ui-lbl,.ui-ico){background:#17264b;color:#fff!important}
-  #apps-catalog #catalogGrid .catalog-card .fav-btn:focus-visible{outline:2px solid #17264b!important;outline-offset:-2px!important;background:#fff!important}
+  #apps-catalog #catalogGrid .catalog-card .fav-btn[aria-pressed=true] :is(.ui-lbl,.ui-ico){background:var(--ul-logo-ink);color:#fff!important}
+  #apps-catalog #catalogGrid .catalog-card .fav-btn:focus-visible{outline:2px solid var(--ul-logo-ink)!important;outline-offset:-2px!important;background:#fff!important}
   #apps-catalog #catalogGrid .catalog-card:focus-within{border-color:var(--poster-action)!important}
   @media (hover:hover) and (pointer:fine){#apps-catalog #catalogGrid .catalog-card:hover{transform:none!important;border-color:var(--poster-action)!important;box-shadow:0 5px 18px -12px var(--poster-action)}}
   @media (max-width:700px){

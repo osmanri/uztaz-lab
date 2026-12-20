@@ -1,3 +1,4 @@
+@import url('/assets/css/logo-palette.css?v=1');
 /* Site shell: three-item menu, icon buttons with labels, phone tab bar, profile panel, and the shared action icons
    (Word, PDF, print, share). Loaded after style.css on every site page. */
 
@@ -273,4 +274,16 @@ body:not(.ul-today) {
   }
   @keyframes ul-panel-in { from { opacity:0;transform:translateY(12px) } }
   @keyframes ul-shade-in { from { opacity:0 } }
+}
+
+/* Shared navigation and profile chrome. Status meanings stay separate. */
+@media screen {
+  .site-header .main-nav .nav-link, .hdr-icon, .hdr-icon i { color:var(--ul-logo-ink) }
+  .site-header .main-nav .nav-link:is(.active,[aria-current="page"]), .tabbar a[aria-current="page"] {
+    color:var(--ul-blue-800);background:var(--ul-blue-pale)
+  }
+  .hdr-icon:is(:hover,:focus-visible), .profile-close { background:var(--ul-blue-wash) }
+  .hdr-icon:focus-visible,.tabbar a:focus-visible,.act:focus-visible { outline-color:var(--ul-blue-700) }
+  .tabbar a { color:var(--ul-muted-ink) }
+  dialog.profile { background:var(--ul-paper);color:var(--ul-logo-ink) }
 }

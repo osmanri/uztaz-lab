@@ -1,3 +1,4 @@
+@import url('/assets/css/logo-palette.css?v=1');
 /* "Сегодня": the new home page. Search, the lesson in progress, three main actions, pinned and recent tools. */
 .today { background: transparent; }
 .td-search { position: relative; display: flex; gap: 8px; margin-bottom: 16px; }
@@ -57,13 +58,13 @@
 .td-more a:nth-child(5n+2) i { background: #dcfce7; color: #15803d; }
 .td-more a:nth-child(5n+3) i { background: #ffedd5; color: #c2410c; }
 .td-more a:nth-child(5n+4) i { background: #ede9fe; color: #6d28d9; }
-.td-more a:nth-child(5n+5) i { background: #fce7f3; color: #be185d; }
+.td-more a:nth-child(5n+5) i { background: var(--ul-violet-pale); color: var(--ul-violet-800); }
 .td-more a:hover { box-shadow: inset 0 0 0 1.5px #2563eb; background-color: #eff6ff; }
 .td-tools > :nth-child(5n+1) i { background: #dbeafe; color: #1d4ed8; }
 .td-tools > :nth-child(5n+2) i { background: #dcfce7; color: #15803d; }
 .td-tools > :nth-child(5n+3) i { background: #ffedd5; color: #c2410c; }
 .td-tools > :nth-child(5n+4) i { background: #ede9fe; color: #6d28d9; }
-.td-tools > :nth-child(5n+5) i { background: #fce7f3; color: #be185d; }
+.td-tools > :nth-child(5n+5) i { background: var(--ul-violet-pale); color: var(--ul-violet-800); }
 /* Home workspace */
 body.ul-today { background:#f6f9ff!important }
 .td-wrap { max-width:1110px }
@@ -269,7 +270,7 @@ body.ul-today .td-lists .td-tool{
   background:linear-gradient(145deg,#fff 12%,var(--td-tile-wash));color:#172d50;
   box-shadow:0 5px 13px -12px var(--td-tile-ink);overflow-wrap:anywhere;
 }
-body.ul-today .td-lists .td-tool:nth-child(3n+2){--td-tile-ink:#12604f;--td-tile-wash:#e8f6f0;--td-tile-edge:#b8dcce}
+body.ul-today .td-lists .td-tool:nth-child(3n+2){--td-tile-ink:var(--ul-green-800);--td-tile-wash:var(--ul-green-wash);--td-tile-edge:var(--ul-green-line)}
 body.ul-today .td-lists .td-tool:nth-child(3n+3){--td-tile-ink:#5d4092;--td-tile-wash:#f2edff;--td-tile-edge:#d5c6ee}
 body.ul-today .td-lists .td-tool i{width:38px;height:38px;border-radius:12px;background:var(--td-tile-wash);color:var(--td-tile-ink);box-shadow:inset 0 0 0 1px var(--td-tile-edge)}
 body.ul-today .td-lists .td-tool:is(:focus-visible,:hover){border-color:var(--td-tile-ink);box-shadow:0 8px 17px -12px var(--td-tile-ink);transform:none}
@@ -284,7 +285,7 @@ body.ul-today #tdPinnedHint{margin-top:8px;color:#475569}
 /* The teacher's desk: a paper-coloured canvas, generous type, and three distinct
    material "folders". All illustrations are local; hints do not require motion. */
 @media screen {
-  body.ul-today { --studio-ink:#17264b; --studio-secondary:#354766; --studio-paper:#fff; }
+  body.ul-today { --studio-ink:var(--ul-logo-ink); --studio-secondary:var(--ul-muted-ink); --studio-paper:#fff; }
   body.ul-today .today,body.ul-today .td-top,body.ul-today .td-sec {background:var(--studio-paper)}
   body.ul-today .td-top {padding-block:clamp(22px,3.1vw,46px) 0}
   body.ul-today .studio-hero {position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(210px,.8fr);align-items:center;gap:clamp(12px,3vw,48px);text-align:start}
@@ -303,9 +304,9 @@ body.ul-today #tdPinnedHint{margin-top:8px;color:#475569}
   body.ul-today .studio-label [lang=kk],body.ul-today .studio-phase [lang=kk],html:lang(kk) body.ul-today :is(.studio-label,.studio-phase) [lang=ru] {display:none!important}
   html:lang(kk) body.ul-today :is(.studio-label,.studio-phase) [lang=kk] {display:inline!important}
   html body.ul-today .td-actions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,20px);margin-top:clamp(18px,2.2vw,30px)}
-  html body.ul-today .td-actions .td-prep {--desk-bg:#2647bf;--desk-fade:#3153d3;--desk-line:#2444b0;--desk-ink:#fff;--desk-tint:#a9baff}
-  html body.ul-today .td-actions .td-run {--desk-bg:#22c55e;--desk-fade:#91e8ad;--desk-line:#15803d;--desk-ink:#0f172a;--desk-tint:#17803e}
-  html body.ul-today .td-actions .td-check {--desk-bg:#ffbc44;--desk-fade:#ffdb70;--desk-line:#e9a530;--desk-ink:#47321d;--desk-tint:#e19514}
+  html body.ul-today .td-actions .td-prep {--desk-bg:var(--ul-blue-800);--desk-fade:var(--ul-logo-blue);--desk-line:var(--ul-blue-900);--desk-ink:#fff;--desk-tint:var(--ul-blue-line)}
+  html body.ul-today .td-actions .td-run {--desk-bg:var(--ul-logo-green);--desk-fade:#91e8ad;--desk-line:var(--ul-green-700);--desk-ink:var(--ul-logo-ink);--desk-tint:var(--ul-green-700)}
+  html body.ul-today .td-actions .td-check {--desk-bg:var(--ul-logo-orange);--desk-fade:var(--ul-orange-line);--desk-line:var(--ul-orange-700);--desk-ink:var(--ul-logo-ink);--desk-tint:#d85b0c}
   html body.ul-today .td-actions .td-act[data-an-glowing-card] {
     position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
     border:1px solid var(--desk-line);border-radius:23px;padding:20px 23px 22px;gap:7px;min-width:0;min-height:208px;

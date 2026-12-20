@@ -1,3 +1,4 @@
+@import url('/assets/css/logo-palette.css?v=1');
 /* ==============================================================================
    ҰСТАЗ ЛАБ (ustazlab.kz) - Modern Clean Design System
    Чистый современный CSS без SP Page Builder и Helix Ultimate
@@ -8,25 +9,25 @@
 /* --- CSS Переменные (Tokens) --- */
 :root {
     /* Фирменный градиент брендбука USTAZLAB.KZ */
-    --brand-gradient: linear-gradient(44.2deg, #525252 0%, #2563eb 62%, #404040 100%);
-    --brand-gradient-btn: linear-gradient(44.2deg, #525252 0%, #1F1F1F 62%, #404040 100%);
-    --brand-gradient-soft: linear-gradient(44.2deg, rgba(82,82,82, 0.08) 0%, rgba(64,64,64, 0.08) 100%);
-    --brand-magenta: #525252;
-    --brand-purple: #2563eb;
-    --brand-blue: #404040;
+    --brand-gradient: var(--ul-logo-action);
+    --brand-gradient-btn: var(--ul-logo-action);
+    --brand-gradient-soft: linear-gradient(115deg,var(--ul-blue-wash),var(--ul-violet-wash));
+    --brand-magenta: var(--ul-violet-700);
+    --brand-purple: var(--ul-violet-800);
+    --brand-blue: var(--ul-logo-blue);
 
     /* Цветовая палитра */
-    --color-primary: #2563eb;
+    --color-primary: var(--ul-logo-blue);
     /* Magenta-Violet Brandbook */
-    --color-primary-hover: #1d4ed8;
-    --color-primary-light: rgba(82,82,82, 0.08);
-    --color-primary-rgb: 46, 139, 110;
+    --color-primary-hover: var(--ul-blue-700);
+    --color-primary-light: var(--ul-blue-wash);
+    --color-primary-rgb: 37, 99, 235;
 
-    --color-secondary: #404040;
+    --color-secondary: var(--ul-violet-800);
     /* Electric Ultramarine */
-    --color-accent: #525252;
+    --color-accent: var(--ul-blue-800);
     /* Warm Orange со старого сайта */
-    --color-accent-hover: #404040;
+    --color-accent-hover: var(--ul-blue-900);
     --color-telegram: #229ED9;
     /* Telegram Brand Blue */
     --color-whatsapp: #25D366;
@@ -35,34 +36,34 @@
     /* Kaspi Brand Red */
 
     /* Тёмные и глубокие оттенки */
-    --color-dark: #171717;
+    --color-dark: var(--ul-logo-ink);
     /* Slate 900 (Глубокий индиго/угольный) */
-    --color-dark-surface: #262626;
+    --color-dark-surface: #1e293b;
     /* Slate 800 */
-    --color-dark-card: #0A0A0A;
+    --color-dark-card: #101a30;
     /* Deep Navy */
 
     /* Нейтральные и светлые фоны */
-    --color-bg: #FAFAFA;
-    --color-bg-alt: #F4F4F5;
+    --color-bg: var(--ul-page-wash);
+    --color-bg-alt: var(--ul-blue-wash);
     /* Slate 50 */
-    --color-bg-gray: #ECECEC;
+    --color-bg-gray: #edf2fb;
     /* Slate 100 - Светло-серый футер */
     --color-bg-card: #ffffff;
 
     /* Текст */
-    --color-text: #000;
+    --color-text: var(--ul-logo-ink);
     /* Основной текст */
-    --color-text-muted: #595959;
+    --color-text-muted: var(--ul-muted-ink);
     /* Второстепенный текст */
-    --color-text-light: #8a8a8a;
-    --color-heading: #000;
+    --color-text-light: #536682;
+    --color-heading: var(--ul-logo-ink);
     /* Заголовки */
 
     /* Границы и тени */
-    --border-color: #E5E5E5;
+    --border-color: #dbe5f2;
     /* Slate 200 */
-    --border-color-light: #ECECEC;
+    --border-color-light: #e7eef8;
     --border-radius-sm: 8px;
     --border-radius-md: 14px;
     --border-radius-lg: 20px;
@@ -2261,7 +2262,7 @@ form textarea:focus {
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(44.2deg, #525252 0%, #2563eb 62%, #404040 100%);
+    background: var(--ul-logo-stripe);
     z-index: 2;
 }
 
@@ -5249,7 +5250,7 @@ textarea:focus {
     width: 44px;
     height: 44px;
     border-radius: var(--radius-md);
-    background: linear-gradient(44.2deg, #525252 0%, #2563eb 62%, #404040 100%);
+    background: var(--ul-logo-stripe);
     display: flex;
     align-items: center;
     justify-content: center;

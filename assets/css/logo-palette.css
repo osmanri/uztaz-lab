@@ -1,0 +1,39 @@
+/* Shared UI colours, from images/logo.svg. Dark tones are for legible text
+   and controls; the bright originals are for accents, never white body copy. */
+:root {
+  --ul-logo-ink: #0f172a;
+  --ul-logo-blue: #2563eb;
+  --ul-logo-green: #22c55e;
+  --ul-logo-orange: #f97316;
+  --ul-logo-violet: #8b5cf6;
+  --ul-paper: #fff;
+  --ul-page-wash: #f5f8ff;
+  --ul-muted-ink: #475569;
+  --ul-blue-700: #1d4ed8;
+  --ul-blue-800: #1e40af;
+  --ul-blue-900: #1e3a8a;
+  --ul-blue-wash: #eff6ff;
+  --ul-blue-pale: #dbeafe;
+  --ul-blue-line: #bfdbfe;
+  --ul-green-700: #15803d;
+  --ul-green-800: #166534;
+  --ul-green-900: #14532d;
+  --ul-green-wash: #f0fdf4;
+  --ul-green-pale: #dcfce7;
+  --ul-green-line: #86efac;
+  --ul-orange-700: #c2410c;
+  --ul-orange-800: #9a3412;
+  --ul-orange-900: #7c2d12;
+  --ul-orange-wash: #fff7ed;
+  --ul-orange-pale: #ffedd5;
+  --ul-orange-line: #fed7aa;
+  --ul-violet-700: #6d28d9;
+  --ul-violet-800: #5b21b6;
+  --ul-violet-900: #4c1d95;
+  --ul-violet-wash: #f5f3ff;
+  --ul-violet-pale: #ede9fe;
+  --ul-violet-line: #ddd6fe;
+  --ul-logo-stripe: linear-gradient(90deg, var(--ul-logo-blue) 0 25%, var(--ul-logo-green) 25% 50%, var(--ul-logo-orange) 50% 75%, var(--ul-logo-violet) 75% 100%);
+  --ul-logo-action: linear-gradient(115deg, var(--ul-blue-900), var(--ul-blue-800) 62%, var(--ul-violet-800));
+  --ul-logo-action-hover: linear-gradient(115deg, var(--ul-blue-800), var(--ul-blue-700) 62%, var(--ul-violet-800));
+}

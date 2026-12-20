@@ -1,12 +1,13 @@
+@import url('/assets/css/logo-palette.css?v=1');
 /* Ұстаз Лаб — light, colourful theme like the big school platforms: white pages, blue #2563eb as the main colour,
-   green, orange, violet and pink for sections and icons, text in black. The page background is a tile of school doodles (/images/bg-school.svg, drawn for
+   the four logo colours for section accents, text in black. The page background is a tile of school doodles (/images/bg-school.svg, drawn for
    this site); the gray panels use Animata "Dot" (animata.design, background/dot, MIT License, (c) Animata):
    radial-gradient(<color> <size>px, transparent <size>px) repeated every <spacing> * <size> px.
    No notebook paper, chalkboard, cork or wood any more; the logo keeps its own colours. */
 :root{
-  --paper:#f8fafc;--ink:#404040;--grid:#e5e5e5;--margin:#525252;
+  --paper:var(--ul-page-wash);--ink:var(--ul-logo-ink);--grid:#e1eaf7;--margin:var(--ul-blue-800);
   --board:#eff6ff;--chalk:#000;--chalk-y:#525252;--wood1:#e5e5e5;--wood2:#e5e5e5;
-  --note-y:#f4f4f5;--note-p:#f4f4f5;--note-b:#f4f4f5;--note-g:#f4f4f5;
+  --note-y:var(--ul-orange-wash);--note-p:var(--ul-violet-wash);--note-b:var(--ul-blue-wash);--note-g:var(--ul-green-wash);
   --hand:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --dot:radial-gradient(#cbd5e1 1px,transparent 1px);--dot-size:16px 16px;
   --dot-dark:radial-gradient(#bfdbfe 1px,transparent 1px);
@@ -74,7 +75,7 @@ main{overflow-x:clip}
 
 /* footer */
 .site-footer.luxury-footer{background:#f8fafc!important}
-.footer-brand-stripe{height:1px!important;background:var(--card-line)!important}
+.footer-brand-stripe{background:var(--ul-logo-stripe)!important}
 
 /* buttons tuned for the theme */
 @media (prefers-reduced-motion:reduce){.az-slot>span{transition:none}}
@@ -466,17 +467,17 @@ main{overflow-x:clip}
 .showcase-grid>:nth-child(4n+4).showcase-card,.showcase-grid>:nth-child(4n+4) .showcase-card{border-top-color:#8b5cf6!important}
 /* catalog: every subject group has its own colour on the card edge, the subject label, the badge icon and the filter chip */
 :is(.catalog-card,.catalog-chip)[data-group]{--g:#2563eb;--gs:#dbeafe}
-:is(.catalog-card,.catalog-chip)[data-group=lesson]{--g:#0284c7;--gs:#e0f2fe}
-:is(.catalog-card,.catalog-chip)[data-group=tasks]{--g:#4f46e5;--gs:#e0e7ff}
-:is(.catalog-card,.catalog-chip)[data-group=discuss]{--g:#0891b2;--gs:#cffafe}
-:is(.catalog-card,.catalog-chip)[data-group=math]{--g:#2563eb;--gs:#dbeafe}
-:is(.catalog-card,.catalog-chip)[data-group=science]{--g:#16a34a;--gs:#dcfce7}
-:is(.catalog-card,.catalog-chip)[data-group=lang]{--g:#ea580c;--gs:#ffedd5}
-:is(.catalog-card,.catalog-chip)[data-group=history]{--g:#b45309;--gs:#fef3c7}
-:is(.catalog-card,.catalog-chip)[data-group=it]{--g:#7c3aed;--gs:#ede9fe}
-:is(.catalog-card,.catalog-chip)[data-group=primary]{--g:#db2777;--gs:#fce7f3}
-:is(.catalog-card,.catalog-chip)[data-group=access]{--g:#0d9488;--gs:#ccfbf1}
-:is(.catalog-card,.catalog-chip)[data-group=more]{--g:#e11d48;--gs:#ffe4e6}
+:is(.catalog-card,.catalog-chip)[data-group=lesson]{--g:var(--ul-blue-900);--gs:var(--ul-blue-pale)}
+:is(.catalog-card,.catalog-chip)[data-group=tasks]{--g:var(--ul-violet-700);--gs:var(--ul-violet-pale)}
+:is(.catalog-card,.catalog-chip)[data-group=discuss]{--g:var(--ul-blue-800);--gs:var(--ul-blue-pale)}
+:is(.catalog-card,.catalog-chip)[data-group=math]{--g:var(--ul-blue-700);--gs:var(--ul-blue-pale)}
+:is(.catalog-card,.catalog-chip)[data-group=science]{--g:var(--ul-green-800);--gs:var(--ul-green-pale)}
+:is(.catalog-card,.catalog-chip)[data-group=lang]{--g:var(--ul-orange-700);--gs:var(--ul-orange-pale)}
+:is(.catalog-card,.catalog-chip)[data-group=history]{--g:var(--ul-orange-900);--gs:var(--ul-orange-pale)}
+:is(.catalog-card,.catalog-chip)[data-group=it]{--g:var(--ul-violet-800);--gs:var(--ul-violet-pale)}
+:is(.catalog-card,.catalog-chip)[data-group=primary]{--g:var(--ul-orange-800);--gs:var(--ul-orange-pale)}
+:is(.catalog-card,.catalog-chip)[data-group=access]{--g:var(--ul-green-900);--gs:var(--ul-green-pale)}
+:is(.catalog-card,.catalog-chip)[data-group=more]{--g:var(--ul-violet-700);--gs:var(--ul-violet-pale)}
 .catalog-card[data-group]{border-top:4px solid var(--g)!important}
 .catalog-card[data-group] .catalog-subject-tag{color:var(--g)!important;background:var(--gs)!important;border-color:transparent!important}
 .catalog-card[data-group] .catalog-card-badge i{color:var(--g)!important}
