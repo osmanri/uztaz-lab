@@ -43,8 +43,10 @@ window.ULPrivate.ready.then(() => {
       return;
     }
     var left = Math.max(0, FREE_PER_DAY - used());
-    limitEl.textContent = T('Оценка в этом браузере: '+left+' из '+FREE_PER_DAY+' бесплатных запросов',
-      'Осы браузердегі болжам: '+FREE_PER_DAY+' тегін сұраудың '+left+'-і қалды');
+    limitEl.textContent = left === 0
+      ? T('Точный остаток определит сервер при следующем запросе.', 'Нақты қалдықты сервер келесі сұрауда анықтайды.')
+      : T('Оценка в этом браузере: '+left+' из '+FREE_PER_DAY+' бесплатных запросов',
+        'Осы браузердегі болжам: '+FREE_PER_DAY+' тегін сұраудың '+left+'-і қалды');
     limitEl.title = T('Точный остаток определяет сервер. В школьной сети запросы коллег могут уменьшать общий лимит.',
       'Нақты қалдықты сервер анықтайды. Мектеп желісінде әріптестердің сұраулары ортақ лимитті азайтуы мүмкін.');
   }
@@ -106,9 +108,9 @@ window.ULPrivate.ready.then(() => {
 
   var issue=document.getElementById('aiIssue'), correct=document.getElementById('aiCorrect'),
     local=document.getElementById('aiLocal'), reviseGo=document.getElementById('aiReviseGo');
-  var active=false, deniedCode=null, cooldown=0, offlineBlock=false, dailyBlock=false, needsEdit=false;
+  var active=false, deniedCode=null, cooldown=0, offlineBlock=false, needsEdit=false;
   function T(ru,kk){return window.UL_I18N?.lang==='kk'?kk:ru;}
-  function locked(){return active || needsEdit || (dailyBlock && used()>=FREE_PER_DAY && !codeInput.value.trim()) || Date.now()<cooldown || (offlineBlock&&!navigator.onLine) ||
+  function locked(){return active || needsEdit || Date.now()<cooldown || (offlineBlock&&!navigator.onLine) ||
     (deniedCode!==null && codeInput.value.trim()===deniedCode);}
   function syncButtons(){btn.disabled=reviseGo.disabled=locked();}
   form.addEventListener('input',()=>{needsEdit=false;syncButtons();});
@@ -120,15 +122,15 @@ window.ULPrivate.ready.then(() => {
       denied?T('Код доступа не принят. Исправьте его или очистите поле.','Кіру коды қабылданбады. Кодты түзетіңіз немесе өрісті босатыңыз.'):
       fields?T('Проверьте тему и исходный текст задания.','Тақырып пен тапсырманың бастапқы мәтінін тексеріңіз.'):
       kind==='offline'?T('Нет сети. Введённый текст остаётся в этой вкладке.','Интернет жоқ. Енгізілген мәтін осы қойындыда қалады.'):
-      kind==='daily'?T('Суточный лимит исчерпан. Черновик остаётся здесь.','Тәуліктік шекке жеттіңіз. Нобай осы қойындыда қалады.'):
-      kind==='hourly'?T('Часовой лимит исчерпан. Черновик остаётся здесь.','Сағаттық шекке жеттіңіз. Нобай осы қойындыда қалады.'):
+      kind==='daily'?T('Суточный лимит исчерпан. Черновик остаётся здесь. Проверить остаток можно через минуту.','Тәуліктік шекке жеттіңіз. Нобай осы қойындыда қалады. Қалған сұрауды бір минуттан кейін тексеруге болады.'):
+      kind==='hourly'?T('Часовой лимит исчерпан. Черновик остаётся здесь. Проверить остаток можно через минуту.','Сағаттық шекке жеттіңіз. Нобай осы қойындыда қалады. Қалған сұрауды бір минуттан кейін тексеруге болады.'):
       T('Сервис не ответил. Черновик остаётся здесь.','Сервистен жауап келмеді. Нобай осы қойындыда қалады.');
-    if(busy||kind==='unavailable'||kind==='hourly'){
-      const wait=kind==='hourly'?3600000:60000;cooldown=Date.now()+wait;setTimeout(syncButtons,wait+50);
+    if(busy||kind==='unavailable'||kind==='hourly'||kind==='daily'){
+      // Avoid repeat clicks without inventing a reset time for the server's window.
+      const wait=60000;cooldown=Date.now()+wait;setTimeout(syncButtons,wait+50);
     }
     if(denied)deniedCode=attemptCode;
     if(fields)needsEdit=true;
-    if(kind==='daily'){dailyBlock=true;setTimeout(syncButtons,86400050-Date.now()%86400000);}
     if(kind==='offline')offlineBlock=true;
     if(lastText){show(render(lastText),false);kv=ULLib.keyView(out);}else{out.hidden=true;empty.hidden=true;}
     issue.hidden=false;document.getElementById('aiDiagnosis').textContent=text;
@@ -179,10 +181,7 @@ window.ULPrivate.ready.then(() => {
     if(!navigator.onLine){recover('offline');return;}
     var code = (data.code || '').trim();
     deniedCode=null;offlineBlock=false;
-    if (!code && used() >= FREE_PER_DAY) {
-      recover('daily');
-      return;
-    }
+    // The local count is an estimate, not the server's rolling quota window.
     if(reviewArea.querySelector('textarea[data-edited]')&&!confirm(T('Заменить непроверенный черновик новым запросом?','Тексерілмеген нобайдың орнына жаңа сұрау жіберу керек пе?')))return;
     forgetReview();const epoch=reviewEpoch;
     try { window.ULPrivate.local.setItem('ai_code', code); } catch (err) {}
