@@ -395,9 +395,8 @@ export function planner(transfer, updateClasses) {
       };
     if (r.task === 'week')
       find('shift').onclick = () => {
-        r.start = localDate(r.start + 'T12:00:00', 1);
-        update(r);
-        show(r);
+        const next = { ...r, start: localDate(r.start + 'T12:00:00', 1) };
+        if (update(next)) show(next);
       };
     for (const k of groups[r.task]) {
       const part = find('edit-' + k).closest('.part'),
