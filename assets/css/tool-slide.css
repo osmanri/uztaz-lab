@@ -32,8 +32,7 @@ html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool][data-ul-slide
   & .ul-tool-brand-strip .ul-tool-brand-tagline {border:0;color:var(--slide-secondary);padding:0}
   & .ul-tool-brand-strip .ul-catalog-return {
     order:2;margin-inline-start:0;padding-inline:14px;border-radius:12px!important;
-    background:var(--slide-tint)!important;color:var(--slide-ink)!important;border:1px solid transparent!important;
-    font:700 14px/1.25 "Golos Text",Arial,sans-serif;box-shadow:none!important;
+    background:var(--slide-tint)!important;color:var(--slide-ink)!important;border:1px solid transparent!important;box-shadow:none!important;
   }
   & .ul-tool-brand-strip .ul-catalog-return:is(:focus-visible,:hover) {
     color:var(--slide-ink)!important;background:#FFF!important;border-color:var(--slide-ink)!important;text-decoration:underline;
@@ -44,9 +43,7 @@ html:not(:fullscreen):not(:has(:fullscreen)) body[data-ul-v3-tool][data-ul-slide
     box-shadow:none!important;border:0!important;
   }
   & header :is(h1,.brand-title,.app-title-gradient,.brand-text h2,.header-title h2),
-  &[data-ul-v3-family="bare"] #title {
-    font-family:"Golos Text",Arial,sans-serif!important;font-weight:850!important;line-height:1.16!important;
-    letter-spacing:-.025em!important;color:var(--slide-ink)!important;-webkit-text-fill-color:currentColor!important;
+  &[data-ul-v3-family="bare"] #title {color:var(--slide-ink)!important;-webkit-text-fill-color:currentColor!important;
     background:none!important;text-shadow:none!important;overflow-wrap:anywhere;
   }
   & header .brand-title > span:not(.brand-sub) {color:var(--slide-ink)!important;-webkit-text-fill-color:currentColor!important}

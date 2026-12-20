@@ -5,9 +5,8 @@
   --sl-ink:#0F172A;--sl-soft:#475569;--sl-radius:24px;
   --sl-blue-l:#EAF1FF;--sl-green-l:#E6F9ED;--sl-orange-l:#FFF0E5;--sl-violet-l:#F2EDFF;
 }
-/* Заголовок страницы: самое тяжёлое начертание, плотный */
-html body.ul-today .studio-copy h1.td-title,html body [data-editor-cover] h1,html body .find-heading h1{
-  font-family:'Golos Text',Arial,sans-serif!important;font-weight:900!important;letter-spacing:-.03em!important;line-height:1.04!important;color:var(--sl-ink)!important;
+/* Цвет заголовка; прежняя типографика остаётся в базовых стилях. */
+html body.ul-today .studio-copy h1.td-title,html body [data-editor-cover] h1,html body .find-heading h1{color:var(--sl-ink)!important;
 }
 
 /* ---------- Главная ---------- */
@@ -37,12 +36,11 @@ html body.ul-today .td-actions .td-act .lesson-art{
 }
 /* подпись под полем */
 html body.ul-today .td-actions .td-act[data-an-glowing-card]>b{
-  display:block;margin:20px 0 0!important;font-size:clamp(22px,2vw,27px)!important;line-height:1.15!important;
-  font-weight:800!important;letter-spacing:-.02em!important;color:var(--sl-ink)!important;
+  display:block;margin:20px 0 0!important;color:var(--sl-ink)!important;
 }
 html body.ul-today .td-actions .td-act[data-an-glowing-card]>b::before{content:counter(step) ". "}
 html body.ul-today .td-actions .td-act[data-an-glowing-card]>span:not(.an-glow){
-  display:block;margin:7px 0 0!important;max-width:34ch!important;font-size:17px!important;line-height:1.4!important;font-weight:400;color:var(--sl-ink)!important;
+  display:block;margin:7px 0 0!important;max-width:34ch!important;color:var(--sl-ink)!important;
 }
 /* сайт прячет второй язык через lang; не показывать его из-за display:block */
 html[lang^="ru"] body.ul-today .td-actions .td-act[data-an-glowing-card]>:is(b,span)[lang="kk"],
@@ -52,11 +50,9 @@ html body.ul-today .td-actions .td-act[data-an-glowing-card]:focus-visible{outli
 
 /* ряд ссылок и нижние плитки: без рамок, светлые заливки */
 body.ul-today .td-files{border:0!important;margin-top:30px!important}
-body.ul-today :is(.td-files,.td-more) a{font-size:16px!important;font-weight:700!important}
 body.ul-today .td-continue{border:0!important;border-radius:var(--sl-radius)!important;background:var(--sl-violet-l)!important;padding:20px 24px!important}
 body.ul-today .td-continue .td-continue-ico{background:var(--sl-violet)!important;color:#fff!important;border-radius:14px!important}
 body.ul-today .td-continue .td-go{background:var(--sl-ink)!important;color:#fff!important;border:0!important;border-radius:14px!important}
-body.ul-today .td-list h2{font-weight:800!important;letter-spacing:-.02em!important}
 body.ul-today .td-lists .td-tool{border:0!important;border-radius:18px!important;background:var(--sl-blue-l)!important}
 body.ul-today .td-lists .td-tool:nth-child(3n+2){background:var(--sl-green-l)!important}
 body.ul-today .td-lists .td-tool:nth-child(3n){background:var(--sl-orange-l)!important}
@@ -73,8 +69,8 @@ body.ul-today .td-lists .td-tool:is(:hover,:focus-visible){outline:3px solid var
   position:absolute!important;inset:0 0 auto auto!important;display:block!important;width:340px!important;height:232px!important;max-width:none!important;
   margin:0!important;padding:0!important;transform:none!important;opacity:1!important;background:none!important;border:0!important;
 }
-[data-editor-cover] h1{font-size:clamp(40px,4.4vw,60px)!important;margin:10px 0 12px!important}
-[data-editor-cover] #lead{font-size:18px!important;line-height:1.45!important;color:var(--sl-ink)!important;margin:0!important}
+[data-editor-cover] h1{margin:10px 0 12px!important}
+[data-editor-cover] #lead{color:var(--sl-ink)!important;margin:0!important}
 
 /* ---------- Телефон: поле слева, подпись справа ---------- */
 @media(max-width:760px){
@@ -84,15 +80,13 @@ body.ul-today .td-lists .td-tool:is(:hover,:focus-visible){outline:3px solid var
   }
   html body.ul-today .td-actions .td-act[data-an-glowing-card]::before{inset:50% auto auto 0!important;translate:0 -50%!important;width:132px!important;height:90px!important;aspect-ratio:auto;border-radius:16px!important}
   html body.ul-today .td-actions .td-act .lesson-art{grid-column:1;grid-row:1/3;align-self:center;width:132px!important;height:90px!important}
-  html body.ul-today .td-actions .td-act[data-an-glowing-card]>b{grid-column:2;margin:0!important;align-self:end;font-size:20px!important}
-  html body.ul-today .td-actions .td-act[data-an-glowing-card]>span:not(.an-glow){grid-column:2;margin:0!important;align-self:start;font-size:15px!important;line-height:1.35!important}
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]>b{grid-column:2;margin:0!important;align-self:end;}
+  html body.ul-today .td-actions .td-act[data-an-glowing-card]>span:not(.an-glow){grid-column:2;margin:0!important;align-self:start;}
   [data-editor-cover]{padding:0!important;min-height:0!important}
   [data-editor-cover] .editor-mark{position:static!important;width:220px!important;height:150px!important;margin:0 0 14px!important}
-  [data-editor-cover] h1{font-size:36px!important}
 }
 @media(max-width:350px){
   html body.ul-today .td-actions .td-act[data-an-glowing-card]{grid-template-columns:104px minmax(0,1fr)!important;column-gap:12px!important}
   html body.ul-today .td-actions .td-act[data-an-glowing-card]::before,html body.ul-today .td-actions .td-act .lesson-art{width:104px!important;height:71px!important}
-  html body.ul-today .td-actions .td-act[data-an-glowing-card]>b{font-size:18px!important}
 }
 }

@@ -4,7 +4,6 @@
     --page-ink: #0F172A;
     --page-line: #E2E8F0;
     --page-wash: #EAF1FF;
-    --page-heading: 'Golos Text', Arial, sans-serif;
   }
   #mainContent[data-slide-page="green"] { --page-wash: #E6F9ED; }
   #mainContent[data-slide-page="orange"] { --page-wash: #FFF0E5; }
@@ -54,8 +53,6 @@
   html #mainContent[data-slide-page] :is([data-slide-cover], .legal) h1 {
     margin: 8px 0 12px;
     color: var(--page-ink) !important;
-    font: 900 clamp(38px, 4.25vw, 60px)/1.06 var(--page-heading) !important;
-    letter-spacing: -.03em;
     overflow-wrap: anywhere;
     text-wrap: balance;
     text-shadow: none;
@@ -69,9 +66,6 @@
     margin: 0;
     max-inline-size: 63ch;
     color: var(--page-ink) !important;
-    font-size: clamp(1rem, 1.4vw, 1.125rem);
-    font-weight: 400;
-    line-height: 1.5;
   }
   #mainContent[data-slide-page] [data-slide-cover] :is(.section-tag, .breadcrumb) {
     margin-block-end: 6px;
@@ -110,9 +104,6 @@
   #mainContent[data-slide-page] .legal {
     color: var(--page-ink);
   }
-  #mainContent[data-slide-page] .legal h2 {
-    font-family: var(--page-heading);
-  }
   #mainContent[data-slide-page] .pk-list li {
     border-block-end: 1px solid var(--page-line);
   }
@@ -130,9 +121,6 @@
       position: static;
       inline-size: min(220px, 62%);
       margin-block-end: 14px;
-    }
-    html #mainContent[data-slide-page] :is([data-slide-cover], .legal) h1 {
-      font-size: clamp(1.85rem, 7vw, 2.25rem) !important;
     }
   }
   @media (forced-colors: active) {
