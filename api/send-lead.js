@@ -20,6 +20,13 @@ export async function POST(request) {
   // honeypot: bots fill the hidden field
   if (clean(form.get("website_hp")) || clean(form.get("hp_field"))) return json({ status: "success", message: "Спасибо!" });
 
+  // A cached pricing form may still submit the retired purchase option. Do not
+  // forward it as a new lead; school requests and support still use this API.
+  const type = clean(form.get("type"), 200);
+  if (type === "Учитель Pro (ранний доступ)" || type === "Мұғалім Pro (ерте қолжетімділік)") {
+    return json({ status: "error", message: "Приём новых заявок на подписку закрыт. Жазылымға жаңа өтінімдер қабылданбайды." }, 410);
+  }
+
   const name = clean(form.get("name"), 100);
   const phone = clean(form.get("phone"), 40);
   if (!name || phone.replace(/\D/g, "").length !== 11) {
@@ -44,7 +51,7 @@ export async function POST(request) {
     `Телефон: ${phone}`,
     form.get("email") ? "Email: " + clean(form.get("email"), 254) : "",
     form.get("subject") ? "Предмет: " + clean(form.get("subject"), 200) : "",
-    form.get("type") ? `Тема: ${clean(form.get("type"), 200)}` : "",
+    form.get("type") ? `Тема: ${type}` : "",
     form.get("comment") ? `Комментарий: ${clean(form.get("comment"), 1500)}` : "",
     form.get("source") ? `Форма: ${clean(form.get("source"), 200)}` : "",
     page ? `Страница: ${page}` : "",

@@ -278,11 +278,28 @@
   #apps-catalog .find-heading{background:white;color:var(--ul-logo-ink);border-radius:0;padding-inline:0}
   #apps-catalog .find-heading h1{color:var(--ul-logo-ink)}
   #apps-catalog .find-heading::after,#apps-catalog .catalog-group-title::before{content:none}
-  #apps-catalog .find-heading a,#apps-catalog .catalog-toolbar,#apps-catalog .find-links a{
-    background:#fff;box-shadow:none!important;border:1px solid #cbd5e1;border-radius:9px
+  #apps-catalog .find-heading a{background:#fff;color:var(--ul-blue-900);box-shadow:none!important;border:1px solid #cbd5e1;border-radius:9px}
+  /* Search, shortcuts and filters are one region, not cards within a card. */
+  #apps-catalog .catalog-toolbar{
+    padding:0;border:0;border-radius:0;background:#fff;box-shadow:none!important;
   }
-  #apps-catalog .find-heading a,#apps-catalog .find-links a{color:var(--ul-blue-900)}
-  #apps-catalog .catalog-status-bar{background:#fff}
+  #apps-catalog .find-links{gap:4px 16px}
+  #apps-catalog .find-links a:nth-child(n){
+    background:transparent;color:var(--ul-logo-ink);border:0;border-radius:3px;
+    box-shadow:none!important;min-height:44px;padding:6px 2px;gap:7px;
+  }
+  #apps-catalog .find-links a i{color:var(--ul-blue-800)}
+  #apps-catalog .find-links a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em}
+  #apps-catalog .catalog-status-bar{background:#fff;padding-inline:0;border-block-end:1px solid #cbd5e1;border-radius:0}
+  #apps-catalog .catalog-group-title::after{content:none}
+  /* Subject and format describe the cover; unlike the bookmark they're
+     not controls. Set them as a single quiet, wrapping caption. */
+  #apps-catalog #catalogGrid .catalog-card .catalog-card-meta{gap:4px 12px}
+  #apps-catalog #catalogGrid .catalog-card :is(.catalog-subject-tag,.catalog-format-tag){
+    padding:0;background:transparent!important;color:var(--ul-muted-ink)!important;
+    font-weight:600;line-height:1.4;
+  }
+  #apps-catalog #catalogGrid .catalog-card :is(.catalog-subject-tag,.catalog-format-tag) i{color:inherit!important}
   #apps-catalog #catalogGrid .catalog-card[data-group]{border-radius:12px!important;box-shadow:none!important}
   #apps-catalog #catalogGrid .catalog-card .catalog-card-image-wrap{border-radius:11px 11px 0 0}
   #apps-catalog #catalogGrid .catalog-card .catalog-card-image-wrap img{box-shadow:none}

@@ -46,14 +46,14 @@ window.ULPrivate.ready.then(() => {
     var room = Math.max(0, limit() - count()), added = qs.slice(0, room);
     added.forEach(addQ);
     var lost = qs.length - added.length;
-    if (lost) showErr(L('Добавлено ' + added.length + ' из ' + qs.length + ' вопросов. В бесплатной викторине до ' + FREE_MAX + ' вопросов, с кодом Pro до ' + PRO_MAX + '. Остальные ' + lost + ' не добавлены: удалите лишние или введите код Pro и повторите.',
-      added.length + ' / ' + qs.length + ' сұрақ қосылды. Тегін викторинада ' + FREE_MAX + ' сұраққа дейін, Pro кодымен ' + PRO_MAX + ' сұраққа дейін. Қалған ' + lost + ' сұрақ қосылмады.'));
+    if (lost) showErr(L('Добавлено ' + added.length + ' из ' + qs.length + ' вопросов. В бесплатной викторине до ' + FREE_MAX + ' вопросов, с ранее выданным кодом до ' + PRO_MAX + '. Остальные ' + lost + ' не добавлены: удалите лишние или введите ранее выданный код и повторите.',
+      added.length + ' / ' + qs.length + ' сұрақ қосылды. Тегін викторинада ' + FREE_MAX + ' сұраққа дейін, бұрын берілген кодпен ' + PRO_MAX + ' сұраққа дейін. Қалған ' + lost + ' сұрақ қосылмады.'));
     if (!count()) addQ();
     return added.length;
   }
 
   function addQ(q, restoring) {
-    if (restoring !== true && count() >= limit()) { showErr('Достигнут лимит вопросов: ' + limit() + (proOk ? '' : '. Введите код Pro, чтобы добавить больше.')); return; }
+    if (restoring !== true && count() >= limit()) { showErr('Достигнут лимит вопросов: ' + limit() + (proOk ? '' : '. Удалите лишний вопрос или введите ранее выданный код.')); return; }
     showErr('');
     invalidate();
     var n = count() + 1, group = ++nextId;
@@ -116,7 +116,7 @@ window.ULPrivate.ready.then(() => {
     if (!code) { proOk = false; updCount(); return Promise.resolve(); }
     return fetch('/api/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code }) })
       .then(function (r) { return r.json(); })
-      .then(function (j) { proOk = !!(j && j.valid); document.getElementById('qzHint').textContent = proOk ? 'Режим Pro: до ' + PRO_MAX + ' вопросов, без подписи платформы.' : (j && j.configured === false ? 'Проверка кодов ещё не настроена, действует бесплатный лимит.' : 'Код не найден. Действует бесплатный лимит.'); })
+      .then(function (j) { proOk = !!(j && j.valid); document.getElementById('qzHint').textContent = proOk ? 'Код подтверждён: до ' + PRO_MAX + ' вопросов, без подписи платформы.' : (j && j.configured === false ? 'Проверка кодов ещё не настроена, действует бесплатный лимит.' : 'Код не найден. Действует бесплатный лимит.'); })
       .catch(function () { proOk = false; })
       .then(updCount);
   }
@@ -157,8 +157,8 @@ window.ULPrivate.ready.then(() => {
       return;
     }
     if (count() > limit()) {
-      showErr(L('Черновик восстановлен. Для создания ссылки подтвердите Pro или сократите число вопросов.',
-        'Жоба қалпына келтірілді. Сілтеме жасау үшін Pro кодын растаңыз немесе сұрақ санын азайтыңыз.'));
+      showErr(L('Черновик восстановлен. Для создания ссылки подтвердите ранее выданный код или сократите число вопросов.',
+        'Жоба қалпына келтірілді. Сілтеме жасау үшін бұрын берілген кодты растаңыз немесе сұрақ санын азайтыңыз.'));
       return;
     }
     var qs = collect();

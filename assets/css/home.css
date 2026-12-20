@@ -470,9 +470,30 @@ body.ul-today #tdPinnedHint{margin-top:8px;color:#475569}
   html body.ul-today .td-actions .studio-phase em{border:0;padding:0}
   html body.ul-today .td-actions .td-act[data-an-glowing-card]>b{color:var(--ul-logo-ink)}
   html body.ul-today .td-actions .td-act[data-an-glowing-card]>span{color:#334155;max-width:36ch}
-  body.ul-today #tdChoose,body.ul-today .td-lists .td-tool,
-  body.ul-today .td-files a,body.ul-today .td-more a,body.ul-today .td-continue{
+  body.ul-today #tdChoose,body.ul-today .td-lists .td-tool,body.ul-today .td-continue{
     box-shadow:none!important;border:1px solid #cbd5e1;border-radius:10px;background-color:#fff
+  }
+  /* Utility links read like a small index below the three lesson actions.
+     Only the actions are framed; real links still have generous hit areas. */
+  body.ul-today .td-files,body.ul-today .td-more{
+    column-gap:clamp(12px,2vw,24px);row-gap:0;
+  }
+  body.ul-today .td-files{border-block-start:1px solid #cbd5e1;padding-top:7px}
+  body.ul-today .td-more{margin-top:0}
+  body.ul-today :is(.td-files,.td-more) a{
+    background:transparent;border:0;border-radius:3px;box-shadow:none!important;
+    min-height:44px;justify-content:flex-start;text-align:start;padding:8px 2px;
+    gap:9px;color:var(--ul-logo-ink);font-size:14px;font-weight:650;
+  }
+  body.ul-today .td-files a i,body.ul-today .td-more a i{
+    width:20px;height:20px;flex:none;display:grid;place-items:center;
+    background:transparent;border-radius:0;color:var(--ul-blue-800);font-size:15px;
+  }
+  body.ul-today :is(.td-files,.td-more) a:is(:focus-visible,:hover){
+    color:var(--ul-blue-800);text-decoration:underline;text-underline-offset:.2em;
+  }
+  @media(min-width:761px){
+    body.ul-today :is(.td-files,.td-more){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   }
   body.ul-today .td-lists .td-tool{background:#fff;transform:none}
   body.ul-today .td-lists .td-tool:is(:hover,:focus-visible){border-color:var(--ul-logo-blue)}
@@ -491,6 +512,19 @@ body.ul-today #tdPinnedHint{margin-top:8px;color:#475569}
     }
     html body.ul-today .td-actions .td-act .lesson-art{left:11px;width:58px;height:54px}
     html body.ul-today .td-actions .td-act[data-an-glowing-card]{padding-inline:83px 36px}
+    /* On narrow screens the three illustrations are chapter markers; a
+       single divider between chapters replaces three competing outlines. */
+    html body.ul-today .td-actions{gap:0;border-block:1px solid #cbd5e1}
+    html body.ul-today .td-actions .td-act[data-an-glowing-card]{
+      border:0;border-radius:0;padding-block:15px;
+    }
+    html body.ul-today .td-actions .td-act[data-an-glowing-card]+.td-act{
+      border-block-start:1px solid #cbd5e1;
+    }
+    html body.ul-today .td-actions .td-act[data-an-glowing-card]:focus-visible{
+      outline-offset:-3px;
+    }
+    body.ul-today .td-files{border:0;margin-top:8px;padding-top:0}
     html body.ul-today .td-actions .td-act .studio-phase {color:#475569}
   }
 }

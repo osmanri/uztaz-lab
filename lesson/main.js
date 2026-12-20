@@ -35,7 +35,7 @@ $('panels').innerHTML = Object.keys(tabs)
   .map((id) => `<section hidden id="${id}"></section>`)
   .join('');
 $('context').innerHTML =
-  `<div class="row"><b id="today"></b><details><summary>${t('Код Pro', 'Pro коды')}</summary>
+  `<div class="row"><b id="today"></b><details><summary>${t('Ранее выданный код', 'Бұрын берілген код')}</summary>
 <input type="password" maxlength="60" id="pro" placeholder="${t('Если есть', 'Бар болса')}"></details></div>
 <div class="fields">
 <label>${t('Класс', 'Сынып')}<input id="grade" list="classes" placeholder="5А" maxlength="20"></label>

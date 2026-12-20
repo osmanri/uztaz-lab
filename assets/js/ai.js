@@ -14,11 +14,13 @@ window.ULPrivate.ready.then(() => {
   var limitEl = document.getElementById('aiLimit');
   var btn = document.getElementById('aiGo');
   var codeInput = document.getElementById('aiCode');
+  var oldAccess = document.getElementById('aiLegacy');
   var lastText = '';
   var lastData = null;
   var lastId = null;
 
   try { codeInput.value = window.ULPrivate.local.getItem('ai_code') || ''; } catch (e) {}
+  if (oldAccess && codeInput.value.trim()) oldAccess.open = true;
 
   function today() { return new Date().toISOString().slice(0, 10); }
   function used() {
@@ -34,10 +36,10 @@ window.ULPrivate.ready.then(() => {
   function showLimit() {
     if (codeInput.value.trim()) {
       limitEl.removeAttribute('title');
-      limitEl.textContent = proState === 'ok' ? T('Код Pro подтверждён · до ' + PRO_PER_HOUR + ' запросов в час на код','Pro коды расталды · бір кодқа сағатына ' + PRO_PER_HOUR + ' сұрауға дейін')
-        : proState === 'bad' ? T('Код Pro не найден. Проверьте код или очистите поле','Pro коды табылмады. Кодты тексеріңіз немесе өрісті босатыңыз')
-        : proState === 'offline' ? T('Код Pro не удалось проверить сейчас. Его проверят при отправке','Pro кодын қазір тексеру мүмкін болмады. Ол сұрау жіберілгенде тексеріледі')
-        : T('Код Pro проверяется…','Pro коды тексеріліп жатыр…');
+      limitEl.textContent = proState === 'ok' ? T('Код доступа подтверждён · до ' + PRO_PER_HOUR + ' запросов в час на код','Қолжетімділік коды расталды · бір кодқа сағатына ' + PRO_PER_HOUR + ' сұрауға дейін')
+        : proState === 'bad' ? T('Код доступа не найден. Проверьте код или очистите поле','Қолжетімділік коды табылмады. Кодты тексеріңіз немесе өрісті босатыңыз')
+        : proState === 'offline' ? T('Код доступа не удалось проверить сейчас. Его проверят при отправке','Pro кодын қазір тексеру мүмкін болмады. Ол сұрау жіберілгенде тексеріледі')
+        : T('Код доступа проверяется…','Қолжетімділік коды тексеріліп жатыр…');
       return;
     }
     var left = Math.max(0, FREE_PER_DAY - used());
@@ -133,7 +135,7 @@ window.ULPrivate.ready.then(() => {
     correct.hidden=!(denied||fields);local.hidden=!correct.hidden;
     if(!correct.hidden){
       correct.textContent=denied?T('Проверить код','Кодты тексеру'):T('Исправить запрос','Сұрауды түзету');
-      correct.onclick=()=>{(denied?codeInput:form.querySelector('#aiSourceL:not([hidden]) textarea')||document.getElementById('aiTopic')).focus();};
+      correct.onclick=()=>{if(denied && oldAccess)oldAccess.open=true;(denied?codeInput:form.querySelector('#aiSourceL:not([hidden]) textarea')||document.getElementById('aiTopic')).focus();};
     }else local.textContent=T('Открыть инструменты без ИИ в новой вкладке','ЖИ-сіз құралдарды жаңа қойындыда ашу');
     local.href='/for-teachers/app/?lang='+T('ru','kk');
     syncButtons();

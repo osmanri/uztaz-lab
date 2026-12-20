@@ -9,6 +9,11 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   if (document.querySelector('.tabbar')) document.body.classList.add('has-tabbar');
+  document.querySelectorAll('footer a[href="/pricing"]').forEach(function (a) {
+    Array.prototype.forEach.call(a.childNodes,function(n){
+      if(n.nodeType===3 && /Тарифы и ранний доступ|Тарифтер және ерте қолжетімділік/.test(n.nodeValue)) n.nodeValue=' '+T('Тарифы','Тарифтер');
+    });
+  });
 
   // ---------- Share: the phone's own share sheet, otherwise copy the link ----------
   function toast(msg) {
@@ -42,7 +47,7 @@
   // ---------- Profile ----------
   var LINKS = [
     ['/schools', 'school', T('Для школ', 'Мектептерге')],
-    ['/pricing', 'tags', T('Тарифы и Pro', 'Тарифтер және Pro')],
+    ['/pricing', 'tags', T('Тарифы', 'Тарифтер')],
     ['/for-teachers/seminar-webinar', 'chalkboard-teacher', T('Обучение', 'Оқыту')],
     ['/order', 'paper-plane', T('Заказать материал', 'Материал тапсырыс беру')],
     ['/attestation', 'award', T('Аттестация', 'Аттестаттау')],
@@ -120,10 +125,10 @@
       '<div class="profile-in">' +
       '<div class="profile-head"><h2 id="profileTitle">' + T('Профиль', 'Профиль') + '</h2><button type="button" class="profile-close" aria-label="' + T('Закрыть', 'Жабу') + '">' + svg('close') + '</button></div>' +
       '<section><a class="pbtn primary" id="pfFiles" href="/my#teacherFiles"></a><button type="button" class="pbtn" id="pfFilesExit"></button></section>' +
-      '<section><h3>' + T('Подписка Pro', 'Pro жазылымы') + '</h3>' +
-      '<p>' + T('Без кода: все инструменты и 6 материалов ИИ в сутки. С кодом Pro: до 60 материалов в час.', 'Кодсыз: барлық құралдар және тәулігіне 6 ЖИ материалы. Pro кодымен: сағатына 60 материалға дейін.') + '</p>' +
-      '<div class="row"><input type="text" id="pfCode" maxlength="60" autocomplete="off" aria-describedby="pfStatus" placeholder="' + T('Код доступа', 'Қол жеткізу коды') + '" aria-label="' + T('Код Pro', 'Pro коды') + '"><button type="button" class="pbtn primary" id="pfCheck">' + T('Проверить', 'Тексеру') + '</button></div>' +
-      '<div class="status" id="pfStatus" role="status"></div></section>' +
+      '<section><details><summary>' + T('Ранее выданный код', 'Бұрын берілген код') + '</summary>' +
+      '<p>' + T('Новый код не нужен. Если вы уже получили код, введите его здесь.', 'Жаңа код қажет емес. Егер кодты бұрын алған болсаңыз, осы жерге енгізіңіз.') + '</p>' +
+      '<div class="row"><input type="text" id="pfCode" maxlength="60" autocomplete="off" aria-describedby="pfStatus" placeholder="' + T('Код доступа', 'Қол жеткізу коды') + '" aria-label="' + T('Код доступа', 'Қол жеткізу коды') + '"><button type="button" class="pbtn primary" id="pfCheck">' + T('Проверить', 'Тексеру') + '</button></div>' +
+      '<div class="status" id="pfStatus" role="status"></div></details></section>' +
       '<section><h3>' + T('Мои данные', 'Менің деректерім') + '</h3>' +
       '<p>' + T('Копия содержит только записи текущего режима. Общий архив нельзя восстановить, пока владелец не подтверждён.', 'Көшірмеге тек ағымдағы режимнің жазбалары кіреді. Иесі расталмайынша ортақ мұрағат қалпына келтірілмейді.') + '</p>' +
       '<div class="row"><button type="button" class="pbtn" id="pfExport">' + T('Сохранить копию', 'Көшірмені сақтау') + '</button><label class="pbtn" style="display:inline-flex;align-items:center">' + T('Восстановление недоступно', 'Қалпына келтіру қолжетімсіз') + '<input type="file" id="pfImport" accept="application/json,.json" hidden></label></div>' +
@@ -155,7 +160,7 @@
         return fetch('/api/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code }) })
           .then(function (r) { return r.json(); })
           .then(function (j) {
-            if (j && j.valid) { set('ai_code', code); syncCode(); status('pfStatus', 'ok', T('Код Pro подтверждён и сохранён на этом устройстве.', 'Pro коды расталды және осы құрылғыда сақталды.')); return true; }
+            if (j && j.valid) { set('ai_code', code); syncCode(); status('pfStatus', 'ok', T('Код доступа подтверждён и сохранён на этом устройстве.', 'Қолжетімділік коды расталды және осы құрылғыда сақталды.')); return true; }
             if (j && j.configured === false) status('pfStatus', 'warn', T('Проверка кодов на сайте ещё не настроена. Напишите нам.', 'Сайтта кодтарды тексеру әлі бапталмаған. Бізге жазыңыз.'));
             else status('pfStatus', 'err', T('Код не найден. Проверьте его или напишите нам.', 'Код табылмады. Оны тексеріңіз немесе бізге жазыңыз.'));
             return false;

@@ -58,6 +58,7 @@
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
 <style>html:lang(kk) .pi-ru,html:not(:lang(kk)) .pi-kk{display:none}</style>
 <style>html:lang(kk) .limits-ru,html:not(:lang(kk)) .limits-kk{display:none!important}</style>
+<style>#aiLegacy{margin: .35rem 0 .8rem;color:#475569;font-size:.9rem}#aiLegacy summary{width:fit-content;cursor:pointer;padding:.45rem 0}#aiLegacy[open] .ai-l{margin-top:.4rem}#aiLegacy summary:focus-visible{outline:2px solid #2563eb;outline-offset:3px}</style>
 </head>
 <body>
 
@@ -134,8 +135,11 @@
   <div class="ai-row ai-row-end">
    <label class="ai-l"><span id="aiLangL">Язык</span>
     <select name="lang" id="aiLangSel"><option value="ru">Русский</option><option value="kk">Қазақша</option></select></label>
-   <label class="ai-l">Код Pro <span class="ai-o">если есть</span><input name="code" id="aiCode" maxlength="60" placeholder="Код доступа"></label>
+
   </div>
+  <details class="ai-legacy" id="aiLegacy"><summary data-noi18n><span class="limits-ru" lang="ru">У меня есть ранее выданный код</span><span class="limits-kk" lang="kk">Менде бұрын берілген код бар</span></summary>
+   <label class="ai-l">Код доступа<input name="code" id="aiCode" maxlength="60" autocomplete="off" placeholder="Код доступа"></label>
+  </details>
   <button type="submit" class="btn btn-slide ai-go" id="aiGo" data-ai><span>Подготовить материал</span></button>
   <p class="ai-limit" id="aiLimit"></p>
  </form>
@@ -158,8 +162,8 @@
 </div></section>
 <section class="section cork"><div class="container">
 <div class="pro-note"><h3 data-noi18n><span class="limits-ru" lang="ru">Лимиты ИИ-помощника</span><span class="limits-kk" lang="kk">ЖИ көмекшісінің лимиттері</span></h3>
-<p data-noi18n><span class="limits-ru" lang="ru">Без кода: до 6 запросов за 24 часа на подключение к интернету. В школьной сети лимит может быть общим. С кодом Pro: до 60 запросов в час на один код. Если поставщик ИИ не ответил, попытка всё равно может быть учтена.</span><span class="limits-kk" lang="kk">Кодсыз: бір интернет қосылымына 24 сағатта 6 сұрауға дейін. Мектеп желісінде лимит ортақ болуы мүмкін. Pro кодымен: бір кодқа сағатына 60 сұрауға дейін. ЖИ провайдері жауап бермесе де, сұрау есептелуі мүмкін.</span></p>
-<a class="btn btn-secondary" href="https://t.me/grossmate?text=%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D1%8C%20Pro%20%D0%B4%D0%BB%D1%8F%20%D0%98%D0%98-%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%BD%D0%B8%D0%BA%D0%B0" target="_blank" rel="noopener noreferrer" data-noi18n><span class="limits-ru" lang="ru">Запросить код Pro в Telegram</span><span class="limits-kk" lang="kk">Pro кодын Telegram арқылы сұрау</span></a></div>
+<p data-noi18n><span class="limits-ru" lang="ru">До 6 запросов за 24 часа на интернет-подключение, без подписки. В школьной сети лимит может быть общим. Условия ранее выданных кодов не меняются. Если сервис ИИ не ответил, попытка всё равно может быть учтена.</span><span class="limits-kk" lang="kk">Жазылым қажет емес: бір интернет қосылымына 24 сағатта 6 сұрауға дейін. Мектеп желісінде лимит ортақ болуы мүмкін. Бұрын берілген кодтардың шарттары өзгермейді. ЖИ сервисі жауап бермесе де, сұрау есептелуі мүмкін.</span></p>
+</div>
 </div></section>
 </main><!-- /#mainContent -->
 
@@ -282,7 +286,7 @@
 <script src="/assets/js/pdf.js?v=7" defer></script>
 <script src="/assets/js/docx.js?v=7"></script>
 <script src="/assets/js/lib.js?v=13"></script>
-<script src="/assets/js/ai.js?v=45" defer></script>
+<script src="/assets/js/ai.js?v=46" defer></script>
 <script src="/assets/js/shell.js?v=30" defer></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
 </body>

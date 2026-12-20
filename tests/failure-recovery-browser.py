@@ -49,6 +49,7 @@ def verify(c,o,s,lang,w,cold):
         q('#aiForm').evaluate('f=>{f.requestSubmit();f.requestSubmit()}')
         expect(q('#aiGo')).to_be_disabled();assert not requests
         catalog();print('PASS D09 cold',lang,w,'offline/no requests + prepared catalog/edit + original',flush=True);return
+    q('#aiLegacy summary').click()
     s.reply=403;q('#aiCode').fill('fixture-only');q('#aiGo').press('Enter')
     expect(q('#aiDiagnosis')).to_contain_text('Код доступа' if ru else 'Кіру коды');expect(q('#aiGo')).to_be_disabled()
     q('#aiCorrect').click();expect(q('#aiCode')).to_be_focused();original()

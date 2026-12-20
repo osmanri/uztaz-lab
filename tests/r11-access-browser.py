@@ -33,19 +33,19 @@ def language_copy(page, lang, slug):
         explain = page.locator('.pro-note p [lang='+lang+']')
         expect(explain).to_be_visible()
         expect(explain).to_contain_text(re.compile(r'6.+24|24.+6'))
-        expect(explain).to_contain_text('60')
         assert 'приоритет' not in explain.inner_text()
-        link = page.locator('.pro-note a')
-        expect(link).to_contain_text('Запросить' if lang=='ru' else 'сұрау')
-        assert urlsplit(link.get_attribute('href')).hostname == 't.me'
+        assert page.locator('.pro-note a[href*="t.me"]').count()==0
+        expect(page.locator('#aiLegacy summary')).to_be_visible()
         expect(page.locator('#aiLimit')).to_contain_text('Оценка' if lang=='ru' else 'болжам')
     else:
         note = page.locator('[data-r11-inquiry] [lang='+lang+']')
         expect(note).to_be_visible()
         expect(note).to_contain_text('не подтверждённый' if lang=='ru' and slug=='order' else
             'не списывает' if lang=='ru' else 'расталған' if slug=='order' else 'ақша алынбайды')
-        if slug != 'order':
-            expect(page.locator('[data-r11-code-limit] [lang='+lang+']')).to_contain_text('60')
+        if slug == 'schools':
+            expect(page.locator('[data-r11-code-limit] [lang='+lang+']')).to_contain_text(re.compile(r'6.+24|24.+6'))
+        if slug == 'pricing':
+            assert page.locator('form[data-source=pricing] option[value*="Pro"]').count()==0
     expect(page.locator('.limits-'+('kk' if lang=='ru' else 'ru')).first).to_be_hidden()
 
 
@@ -109,6 +109,7 @@ def online(w, origin):
             language_copy(page, lang, 'ai')
             code, limit = page.locator('#aiCode'), page.locator('#aiLimit')
             expect(limit).to_have_attribute('title', re.compile('сервер'))
+            page.locator('#aiLegacy summary').click()
             code.fill('R11-LOCAL-FIXTURE')
             expect(limit).to_contain_text('60')
             assert limit.get_attribute('title') is None
@@ -126,6 +127,9 @@ def online(w, origin):
                 name.fill('R11 synthetic only')
                 form.locator('[name=phone]').fill('+7 000 000 00 00')
                 comment.fill('Fixture only; no real recipient.')
+                if slug == 'pricing':
+                    form.locator('select[name=type]').select_option(value='Лицензия для школы')
+                assert form.evaluate('el => el.checkValidity()')
                 success = form.locator('#formSuccessAlert')
                 expect(success).to_be_hidden()
                 press = submit.tap if width==390 else submit.click

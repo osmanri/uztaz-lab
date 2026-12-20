@@ -41,6 +41,7 @@ def check(p,lang,offline):
     profile=q('[data-profile]:visible').first;hit(profile)
     d=q('dialog.profile:not(.ui-sheet)');expect(d).to_be_visible()
     expect(d.locator('.profile-close')).to_be_focused()
+    hit(q('details:has(#pfCode) > summary'))
     code=q('#pfCode');code.fill('mock-d08-not-a-real-code')
     original=p.viewport_size
     p.set_viewport_size({'width':original['width'],'height':430});code.focus()

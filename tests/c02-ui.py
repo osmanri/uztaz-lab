@@ -109,6 +109,7 @@ try:
             doc=word.read('word/document.xml').decode()
             assert 'Synthetic fixture' in doc and 'uztaz-lab.vercel.app' in doc
           snap['freeFileExtension']=Path(d.value.suggested_filename).suffix
+          p('#aiLegacy summary').click()
           p('#aiCode').fill('C02-STUB')
           expect(p('#aiLimit')).to_contain_text('60')
           assert inbox['verify'][-1]=='C02-STUB'
