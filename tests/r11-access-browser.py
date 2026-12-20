@@ -43,6 +43,15 @@ def language_copy(page, lang, slug):
         expect(note).to_contain_text('не подтверждённый' if lang=='ru' and slug=='order' else
             'не списывает' if lang=='ru' else 'расталған' if slug=='order' else 'ақша алынбайды')
         if slug == 'schools':
+            other = 'kk' if lang=='ru' else 'ru'
+            for selector, phrase in [('#schoolDemoScope', 'вымышленные' if lang=='ru' else 'ойдан шығарылған'),
+                                     ('#schoolInquiryScope', 'взрослый представитель' if lang=='ru' else 'кәмелетке толған')]:
+                expect(page.locator(selector+' [lang='+lang+']')).to_be_visible()
+                expect(page.locator(selector+' [lang='+lang+']')).to_contain_text(phrase)
+                expect(page.locator(selector+' [lang='+other+']')).to_be_hidden()
+            for name in ('name', 'phone', 'comment'):
+                expect(page.locator('form[data-source=schools] [name='+name+']')).to_have_attribute(
+                    'aria-describedby', 'schoolInquiryScope')
             expect(page.locator('[data-r11-code-limit] [lang='+lang+']')).to_contain_text(re.compile(r'6.+24|24.+6'))
         if slug == 'pricing':
             assert page.locator('form[data-source=pricing] option[value*="Pro"]').count()==0

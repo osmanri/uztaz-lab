@@ -94,7 +94,7 @@
 <!-- Основной контент страницы -->
 <main class="site-content" id="mainContent">
 <section class="section lined"><div class="container">
-<div class="section-header"><span class="badge-pill badge-accent section-tag">Для школ</span><h1>Один счёт на всех учителей школы</h1><p>Директору или завучу не нужно собирать деньги с коллектива. Школа оформляет лицензию, а учителя получают коды доступа к ИИ-помощнику и материалам.</p></div>
+<div class="section-header"><span class="badge-pill badge-accent section-tag">Для школ</span><h1 data-noi18n><span class="limits-ru" lang="ru">Знакомство со школьной версией</span><span class="limits-kk" lang="kk">Мектепке арналған нұсқамен танысу</span></h1><p id="schoolDemoScope" data-noi18n><span class="limits-ru" lang="ru">Пока это демонстрация. Для пробы берите только вымышленные имена, работы и оценки. Запуск для всей школы с реальными данными учеников ещё не согласован.</span><span class="limits-kk" lang="kk">Әзірге бұл таныстыру нұсқасы. Сынақ кезінде тек ойдан шығарылған есімдерді, жұмыстар мен бағаларды пайдаланыңыз. Оқушылардың нақты деректерімен бүкіл мектепте жұмыс істеу әлі келісілген жоқ.</span></p></div>
 <div class="sch-grid">
  <div class="sch-calc">
   <h3>Сколько это стоит</h3>
@@ -123,17 +123,17 @@
                 <a href="https://t.me/grossmate" target="_blank" rel="noopener noreferrer" class="btn btn-telegram"><i class="fab fa-telegram-plane"></i> Написать в Telegram</a>
             </div></div>
         </div>
-        <div class="lead-card reveal-init reveal-delay-2"><div class="lead-card-header"><h3>Заявка от школы</h3><p>Ответим в течение рабочего дня</p></div><form class="ajax-lead-form" data-source="schools">
+        <div class="lead-card reveal-init reveal-delay-2"><div class="lead-card-header"><h3>Заявка от школы</h3><p id="schoolInquiryScope" data-noi18n><span class="limits-ru" lang="ru">Форму заполняет взрослый представитель школы. Укажите только свои контакты. Не присылайте сведения об учениках или их работы.</span><span class="limits-kk" lang="kk">Бұл нысанды мектептің кәмелетке толған өкілі толтырады. Тек өзіңіздің байланыс деректеріңізді көрсетіңіз. Оқушылар туралы мәліметтерді немесе олардың жұмыстарын жібермеңіз.</span></p></div><form class="ajax-lead-form" data-source="schools">
                     <input type="hidden" name="source" value="Школьная лицензия (schools)">
                     <input type="text" name="website_hp" style="display:none !important;" tabindex="-1" autocomplete="off">
-                    <div class="form-group"><label class="form-label">Ваше имя *</label>
-                        <input type="text" name="name" class="form-control" placeholder="Например: Айгерим Сериковна" required></div>
-                    <div class="form-group"><label class="form-label">Телефон или WhatsApp *</label>
-                        <input type="tel" name="phone" class="form-control phone-mask" placeholder="+7 (___) ___-__-__" required></div>
+                    <div class="form-group"><label class="form-label" for="school-name">Ваше имя *</label>
+                        <input type="text" id="school-name" aria-describedby="schoolInquiryScope" name="name" class="form-control" placeholder="Например: Айгерим Сериковна" required></div>
+                    <div class="form-group"><label class="form-label" for="school-phone">Телефон или WhatsApp *</label>
+                        <input type="tel" id="school-phone" aria-describedby="schoolInquiryScope" name="phone" class="form-control phone-mask" placeholder="+7 (___) ___-__-__" required></div>
                     <div class="form-group"><label class="form-label">Тариф *</label>
                         <select name="type" class="form-control" required><option value="Лицензия для школы">Лицензия для школы</option><option value="Обучение коллектива">Обучение коллектива</option><option value="Другой вопрос">Другой вопрос</option></select></div>
-                    <div class="form-group"><label class="form-label">Опишите задачу или пожелания</label>
-                        <textarea name="comment" class="form-control" rows="3" placeholder="Название школы, город, число учителей"></textarea></div>
+                    <div class="form-group"><label class="form-label" for="school-comment">Опишите задачу или пожелания</label>
+                        <textarea id="school-comment" aria-describedby="schoolInquiryScope" name="comment" class="form-control" rows="3" placeholder="Название школы, город, число учителей"></textarea></div>
                     <p class="form-privacy" data-r11-inquiry data-noi18n><span class="limits-ru" lang="ru">Отправка формы не списывает деньги и не подключает доступ.</span><span class="limits-kk" lang="kk">Өтінім жіберілгенде ақша алынбайды және қолжетімділік қосылмайды.</span></p>
                     <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;"><span>Отправить</span> <i class="fa fa-arrow-right"></i></button>
                     <div class="form-alert" id="formSuccessAlert"><i class="fa fa-check-circle"></i> Спасибо! Заявка принята, мы свяжемся с вами в ближайшее время.</div>
