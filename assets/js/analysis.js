@@ -2,11 +2,10 @@ await globalThis.window?.ULPrivate?.ready;
 import { sorExportReady } from './sor-export-ready.js?v=1';
 import { grid, tr } from './score-grid.js?v=12';
 import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
-/* SOR/SOCh results analysis: all numbers are computed here, the AI only writes the text around them. */
+/* SOR/SOCh calculations and the report draft stay in the browser. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   if (!$('anGo')) return;
-  try { $('anCode').value = window.ULPrivate.local.getItem('ai_code') || ''; } catch (e) {}
 
   var stats = null;
   const reportLang = (ru, kk) => $('anLang').value === 'kk' ? kk : ru;
@@ -15,7 +14,6 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
     [reportLang('Анализ','Талдау'), kindLabel()].join(' '),
     ...['anPeriod','anSubj','anGrade'].map(id => $(id).value.trim())
   ].filter(Boolean).join(' · ');
-  let texts = {};
   const readyCopy = {
     anCountLabel: tr('Проверено работ', 'Тексерілген жұмыс'),
     anSuccessLabel: tr('Успеваемость','Үлгерім'), anQualityLabel: tr('Качество знаний','Білім сапасы'),
@@ -41,7 +39,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
     $('anReadyTitle').textContent=tr('Готовый отчёт','Дайын есеп')+(grade?' · '+grade:'');
     $('anCountVal').textContent=s.n;$('anSuccessVal').textContent=dc(s.usp)+'%';$('anQualityVal').textContent=dc(s.kach)+'%';
     $('anNums').innerHTML = table(s) + bars(s);
-    $('anText').innerHTML = texts[$('anLang').value] || md(localDraft(s));
+    $('anText').innerHTML = md(localDraft(s));
     $('anFocus').textContent = focusText(s);
   }
   $('anLang').addEventListener('change', () => {
@@ -57,7 +55,6 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
     stopChart();
     if(stats){$('anChanged').hidden=false;$('anAnalysisDetails').open=false;}
     stats = null;
-    texts = {};
     $('anRes').hidden = true;
     $('anText').replaceChildren();
     $('anNums').replaceChildren();
@@ -92,14 +89,6 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
     return '<table class="an-table"><tbody>' + r.map(function (x) { return '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>'; }).join('') + '</tbody></table>';
   }
 
-  function summary(s) {
-    var t = 'Писали: ' + s.n + '. «5» — ' + s.g[5] + ', «4» — ' + s.g[4] + ', «3» — ' + s.g[3] + ', «2» — ' + s.g[2] +
-      '. Успеваемость ' + s.usp + '%, качество знаний ' + s.kach + '%, СОУ ' + s.sou + '%, средняя оценка ' + s.avgMark + '.';
-    if (s.mode === 'points') t += ' Средний процент выполнения ' + s.avgP + '%. Уровни: высокий ' + s.lv.high + ', средний ' + s.lv.mid + ', низкий ' + s.lv.low + '.';
-    if (s.tasks.length) t += ' Средний процент по заданиям: ' + s.tasks.map((task,i) => '№' + (i+1) + ' ' + (s.goals[i]||'') + ' — ' + task.percent + '%').join(', ') + '.';
-    return t;
-  }
-
   // Only tasks below the threshold are called weak; a strong class just gets its lowest result.
   function focusText(s) {
     if (!s.tasks?.length) return '';
@@ -108,7 +97,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
     const low=lowestTask(s.tasks,s.goals);
     return reportLang('Все задания выполнены не ниже '+REVIEW_BELOW+'%. Самый низкий результат: ', 'Барлық тапсырма '+REVIEW_BELOW+'% және одан жоғары орындалды. Ең төмен нәтиже: ') + taskLine(low) + '.';
   }
-  // Draft written here from the numbers, without AI: the teacher gets a text even with no free AI requests left.
+  // Draft written in the browser from the computed results.
   function localDraft(s) {
     const who = [kindLabel(), ...['anPeriod','anSubj','anGrade'].map(id => $(id).value.trim())].filter(Boolean).join(', ');
     const lines = [reportLang('### Анализ результатов', '### Нәтижелерді талдау') + (who ? ': ' + who : ''),
@@ -127,8 +116,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
     }
     lines.push(reportLang('### Что делать дальше', '### Әрі қарай не істеу керек'),
       '- ' + (s.tasks.length ? reportLang('Провести работу над ошибками по заданиям из списка для повторения.', 'Қайталау тізіміндегі тапсырмалар бойынша қатемен жұмыс жүргізу.') : reportLang('Разобрать типичные ошибки по работам учащихся.', 'Оқушы жұмыстарындағы жиі қателерді талдау.')),
-      '- ' + reportLang('Дать учащимся с низким уровнем задания базового уровня и проверить их через неделю.', 'Төмен деңгейдегі оқушыларға базалық тапсырма беріп, бір аптадан кейін тексеру.'),
-      reportLang('_Черновик собран по цифрам без ИИ. Кнопка «Написать текст анализа» сделает развёрнутый текст._', '_Жоба ЖИ-сіз сандар бойынша құрылды. «Талдау мәтінін жазу» батырмасы толық мәтін жазады._'));
+      '- ' + reportLang('Дать учащимся с низким уровнем задания базового уровня и проверить их через неделю.', 'Төмен деңгейдегі оқушыларға базалық тапсырма беріп, бір аптадан кейін тексеру.'));
     return lines.join(String.fromCharCode(10));
   }
   function taskLine(item) { return '№' + item.number + (item.goal ? ' (' + item.goal + ')' : '') + ' — ' + dc(item.percent) + '%'; }
@@ -213,30 +201,6 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
     return html + (list ? '</ul>' : '');
   }
 
-  $('anAi').addEventListener('click', function () {
-    if (!stats) return;
-    var b = this, requested = stats;
-    const lang = $('anLang').value;
-    var subject = $('anSubj').value.trim();
-    if (!subject) { err('Укажите предмет: он нужен для текста анализа.'); return; }
-    err('');
-    var job = ULAi.start(b, tr('Пишем анализ…', 'Талдау жазылуда…'));
-    var code = $('anCode').value.trim();
-    try { window.ULPrivate.local.setItem('ai_code', code); } catch (e) {}
-    var notes = summary(stats) + ($('anHard').value.trim() ? ' Затруднения по данным учителя: ' + $('anHard').value.trim() : '');
-    fetch('/api/ai', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      signal: job.signal,
-      body: JSON.stringify({ task: 'soch', subject: subject, grade: $('anGrade').value, topic: kindLabel() + ' ' + $('anPeriod').value, notes: notes, lang: $('anLang').value, code: code })
-    }).then(function (r) { return r.json(); }).then(function (res) {
-      if (requested !== stats || lang !== $('anLang').value) return;
-      if (res.status !== 'success') { err(res.message || 'Не удалось получить текст.'); return; }
-
-      texts[lang] = md(res.text);
-      $('anText').innerHTML = texts[lang];
-    }).catch(function () { if (requested === stats && !job.cancelled) err('Нет связи с сервером.'); }).then(function () { job.stop(); });
-  });
-
   const recentDownloads=new Map();
   $('anWord').addEventListener('click', function () {
     if (!stats) return;
@@ -247,7 +211,6 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
     if(last?.stats===stats && last.lang===lang && t-last.time<1000)return;
     var title = heading();
     const report = $('anText').cloneNode(true);
-    if (!texts[$('anLang').value]) report.querySelector('.an-note:last-child')?.remove();
     var file = window.ULDocx.download(title, $('anNums').querySelector('table').outerHTML + report.innerHTML, title);
     recentDownloads.set(format,{stats,lang,time:t});
     if (window.ULToast) window.ULToast(tr('Начато скачивание: ', 'Жүктеу басталды: ') + file);

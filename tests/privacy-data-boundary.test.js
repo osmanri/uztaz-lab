@@ -32,6 +32,18 @@ test('P08: synthetic transports only; provider text, feedback projection and saf
   const clean=s=>['fixture-private','fixture-access','fixture-service','192.0.2.23'].every(m=>!s.includes(m));
   const data={task:'lesson',subject:'math',topic:'fractions',source:'fixture-private-source',student:'fixture-private-person',notes:['fixture-private-list'],
     image:'fixture-private-photo',marks:['fixture-private-mark'],attachment:'fixture-private-file',token:'fixture-private-session',previous:'fixture-private-old'};
+  // A previous service worker may still show the old generative-report buttons. The route
+  // refuses both task names regardless of language or code without contacting KV or a provider.
+  for (const task of ['soch','schoolreport']) for (const lang of ['ru','kk']) {
+    for (const code of ['', 'fixture-unused-code']) {
+      const before=seen.length;
+      const r=await call(ai,{task,lang,code,subject:'fixture-private-subject',
+        topic:'fixture-private-label',notes:'fixture-private-note'});
+      assert.equal(r.status,410);
+      assert.match((await r.json()).message,lang==='kk'?/Есеп ЖИ-сіз/:/Отчёт формируется без ИИ/);
+      assert.equal(seen.length,before);
+    }
+  }
   for(const [order,host] of [['gemini','generativelanguage.googleapis.com'],['openrouter','openrouter.ai']]){
     process.env.FREE_ORDER=order;if(order==='openrouter')process.env.OPENROUTER_API_KEY='fixture-router';
     assert.equal((await call(ai,data)).status,200);

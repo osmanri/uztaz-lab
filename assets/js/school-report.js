@@ -2,8 +2,7 @@ await globalThis.window?.ULPrivate?.ready;
 import { sorExportReady } from './sor-export-ready.js?v=1';
 import { gradeStats } from './score-model.js?v=6';
 import { grid, tr } from './score-grid.js?v=12';
-/* Whole-school SOR/SOCh report: the table is parsed and counted in the browser, names never leave it.
-   Only the summary numbers (no names) go to the server for the pedagogical council text. */
+/* The school table and draft are calculated in the browser. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   if (!$('scGo')) return;
@@ -11,7 +10,6 @@ import { grid, tr } from './score-grid.js?v=12';
   function dc(v) { return String(v).replace('.', ','); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function err(t) { $('scErr').textContent = t || ''; $('scErr').hidden = !t; }
-  try { $('scCode').value = window.ULPrivate.local.getItem('ai_code') || ''; } catch (e) {}
   var rep = null;
 
 
@@ -91,11 +89,22 @@ import { grid, tr } from './score-grid.js?v=12';
     return '<div class="sc-cols"><div><h4>' + T('Сильные результаты') + '</h4><ul>' + best.map(function (g) { return '<li>' + line(g) + '</li>'; }).join('') + '</ul></div><div><h4>' + T('Требуют внимания') + '</h4><ul>' + worst.map(function (g) { return '<li>' + line(g) + '</li>'; }).join('') + '</ul></div></div><p class="qz-hint">' + tr('В рейтинг включены группы от 5 учеников. Порог для сравнения качества знаний с общим показателем школы — более 10 процентных пунктов вверх или вниз.', 'Рейтингке кемінде 5 оқушысы бар топтар қатысады. Білім сапасын мектептің жалпы көрсеткішімен салыстыру шегі — жоғары не төмен қарай 10 пайыздық тармақтан артық.') + '</p>';
   }
 
-  function summary(r) {
-    var a = r.all;
-    var t = T('Вид работы') + ': ' + $('scKind').value + ' ' + $('scPeriod').value + '. По школе писали ' + a.n + ' работ: «5» ' + a.g[5] + ', «4» ' + a.g[4] + ', «3» ' + a.g[3] + ', «2» ' + a.g[2] + '; успеваемость ' + a.usp + '%, качество знаний ' + a.kach + '%, СОУ ' + a.sou + '%, средняя оценка ' + a.avg + '. По группам (класс, предмет: писали, «2», успеваемость, качество, СОУ): ';
-    t += r.list.map(function (g) { return g.cls + ' ' + g.subj + ': ' + g.n + ', ' + g.g[2] + ', ' + g.usp + '%, ' + g.kach + '%, ' + g.sou + '%'; }).join('; ');
-    return t.slice(0, 3800);
+  function renderDraft(r) {
+    const l = (ru, kk) => $('scLang').value === 'kk' ? kk : ru;
+    const a = r.all;
+    const h = document.createElement('h4');
+    h.textContent = l('Справка для педсовета', 'Педагогикалық кеңеске арналған анықтама');
+    const results = document.createElement('p');
+    results.textContent = l('Проверено работ: ', 'Тексерілген жұмыс саны: ') + a.n +
+      l('. Успеваемость: ', '. Үлгерім: ') + dc(a.usp) + '%' +
+      l('. Качество знаний: ', '. Білім сапасы: ') + dc(a.kach) + '%' +
+      l('. Средняя оценка: ', '. Орташа баға: ') + dc(a.avg) + '.';
+    const next = document.createElement('p');
+    next.textContent = l(
+      'Сверьте показатели по классам и предметам. Выберите, какие темы повторить, и укажите сроки и ответственных.',
+      'Сыныптар мен пәндер бойынша көрсеткіштерді тексеріңіз. Қайталауға қажет тақырыптарды, мерзімдерді және жауапты адамдарды белгілеңіз.'
+    );
+    $('scText').replaceChildren(h, results, next);
   }
 
   $('scGo').addEventListener('click', function () {
@@ -105,43 +114,17 @@ import { grid, tr } from './score-grid.js?v=12';
     rep = r;
     $('scRes').hidden = false;
     $('scOut').innerHTML = '<p>' + tr('Пропущено по отсутствию', 'Келмегендер саны') + ' — ' + r.absent + '</p>' + tableHtml(r) + highlights(r) + twosHtml(r);
-    $('scText').innerHTML = '';
+    renderDraft(r);
     $('scRes').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  function md(text) {
-    var html = '', list = false;
-    text.split('\n').forEach(function (line) {
-      var l = esc(line).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-      if (/^\s*[-•*]\s+/.test(line)) { if (!list) { html += '<ul>'; list = true; } html += '<li>' + l.replace(/^\s*[-•*]\s+/, '') + '</li>'; return; }
-      if (list) { html += '</ul>'; list = false; }
-      if (/^#{1,4}\s/.test(line)) html += '<h4>' + l.replace(/^#{1,4}\s/, '') + '</h4>';
-      else if (line.trim()) html += '<p>' + l + '</p>';
-    });
-    return html + (list ? '</ul>' : '');
-  }
-
-  $('scAi').addEventListener('click', function () {
-    if (!rep) return;
-    var b = this, requested = rep;
-    const lang = $('scLang').value;
-    err('');
-    var job = ULAi.start(b, T('Пишем справку…'));
-    var code = $('scCode').value.trim();
-    try { window.ULPrivate.local.setItem('ai_code', code); } catch (e) {}
-    fetch('/api/ai', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      signal: job.signal,
-      body: JSON.stringify({ task: 'schoolreport', subject: '', grade: '', topic: 'Итоги ' + $('scKind').value + ' ' + $('scPeriod').value, notes: summary(rep), lang: $('scLang').value, code: code })
-    }).then(function (r) { return r.json(); }).then(function (res) {
-      if (requested !== rep || lang !== $('scLang').value) return;
-      if (res.status !== 'success') { err(res.message || T('Не удалось получить текст.')); return; }
-       $('scText').innerHTML = md(res.text);
-    }).catch(function () { if (requested === rep && !job.cancelled) err(T('Нет связи с сервером.')); }).then(function () { job.stop(); });
-  });
+  $('scLang').value = tr('ru', 'kk');
+  $('scLang').addEventListener('change', () => { if (rep) renderDraft(rep); });
 
   function docHtml() {
-    var title = [tr('Сводный отчёт по итогам', 'Жиынтық есеп'), $('scKind').value.trim(), $('scPeriod').value.trim()].filter(Boolean).join(' ');
+    const kk = $('scLang').value === 'kk';
+    const kind = kk ? ($('scKind').value === 'СОР' ? 'БЖБ' : 'ТЖБ') : $('scKind').value;
+    var title = [kk ? 'Жиынтық есеп' : 'Сводный отчёт по итогам', kind, $('scPeriod').value.trim()].filter(Boolean).join(' ');
     return { title: title, html: $('scOut').innerHTML + $('scText').innerHTML };
   }
   $('scWord').addEventListener('click', function () {

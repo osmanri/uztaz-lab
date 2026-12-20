@@ -162,7 +162,7 @@
  <aside class="qz-ai">
   <h3>Что считается</h3>
   <ul class="an-help"><li><b>Успеваемость</b> — доля «3», «4» и «5».</li><li><b>Качество знаний</b> — доля «4» и «5».</li><li><b>СОУ</b> — степень обученности: «5» = 100%, «4» = 64%, «3» = 36%, «2» = 16%.</li><li><b>Уровни</b> по проценту выполнения: низкий, средний, высокий.</li></ul>
-  <p class="qz-hint">Фамилии не отправляются на сервер: расчёт идёт прямо в браузере. Для текста ИИ получает только итоговые цифры и ваше описание трудностей.</p>
+  <p id="anReportPrivacy" class="qz-hint" data-kk="Балдар мен талдау мәтіні браузерде, ЖИ-сіз есептеледі. Бұл есепті жасау үшін сынып деректері жіберілмейді.">Баллы и текст анализа рассчитываются в браузере, без ИИ. Для создания этого отчёта данные класса не отправляются.</p>
  </aside>
 </div>
 <div class="qz-main an-res" id="anRes" hidden>
@@ -187,10 +187,8 @@
  </div>
  <button type="button" class="ai-btn ui-next" id="anRemedy" data-action="to-remedy"><span class="ui-lbl">К работе над ошибками</span></button>
  <details id="anAnalysisDetails"><summary data-noi18n id="anLongSummary"></summary>
-  <div class="an-long-controls"><label class="ai-l an-inline">Ранее выданный код<input id="anCode" maxlength="60" placeholder="если есть"></label>
-   <button type="button" class="ai-btn" id="anAi" data-ai>Написать текст анализа</button></div>
   <div class="ai-out an-text" id="anText" data-noi18n></div>
-  <p class="qz-hint">Текст — черновик. Проверьте выводы и план коррекции перед сдачей.</p>
+  <p class="qz-hint" data-kk="Мәтін ЖИ-сіз жасалған. Тапсырмас бұрын қорытынды мен түзету жұмысын тексеріңіз.">Черновик составлен без ИИ. Проверьте выводы и план коррекции перед сдачей.</p>
  </details>
  <div class="qz-actions"><button type="button" class="ai-btn" id="anPrint">Печать</button><button type="button" class="ai-btn" id="anCsv" data-kk="Аты-жөнсіз CSV">CSV без имён</button></div>
 </div>
@@ -216,14 +214,14 @@
  <aside class="qz-ai">
   <h3>Что вы получите</h3>
   <ul class="an-help"><li>Таблицу по каждому классу и предмету: успеваемость, качество знаний, СОУ, средняя оценка.</li><li>Выделение тех, кто заметно ниже среднего по школе.</li><li>Список учеников с «2» по классам: для работы с родителями.</li><li>Справку для педсовета с предложениями, на русском или казахском.</li><li>Word и печать одним нажатием.</li></ul>
-  <p class="qz-hint">Если фамилий нет, будут только числа. Любые данные считаются в браузере, на сервер для справки уходят только итоговые цифры без фамилий.</p>
+  <p id="scReportPrivacy" class="qz-hint" data-kk="Жиынтық есеп пен анықтама браузерде, ЖИ-сіз дайындалады. Есепті жібермес бұрын кімге көрсететініңізді тексеріңіз: енгізілген аты-жөндер Word не баспа нұсқасында қалуы мүмкін.">Отчёт и справка готовятся в браузере, без ИИ. Перед отправкой проверьте, кому покажете отчёт: введённые фамилии могут остаться в Word и печатной копии.</p>
  </aside>
 </div>
 <div class="qz-main an-res" id="scRes" hidden>
  <h3>Результаты по школе</h3>
  <div id="scOut"></div>
- <div class="qz-actions"><label class="ai-l an-inline">Язык справки<select id="scLang"><option value="ru">Русский</option><option value="kk">Қазақша</option></select></label><label class="ai-l an-inline">Ранее выданный код<input id="scCode" maxlength="60" placeholder="если есть"></label></div>
- <div class="qz-actions"><button type="button" class="ai-btn" id="scAi" data-ai>Написать справку для педсовета</button><button type="button" class="ai-btn" id="scWord">Скачать в Word</button><button type="button" class="ai-btn" id="scPrint">Печать</button></div>
+ <div class="qz-actions"><label class="ai-l an-inline">Язык справки<select id="scLang"><option value="ru">Русский</option><option value="kk">Қазақша</option></select></label></div>
+ <div class="qz-actions"><button type="button" class="ai-btn" id="scWord">Скачать в Word</button><button type="button" class="ai-btn" id="scPrint">Печать</button></div>
  <div class="ai-out an-text" id="scText" data-noi18n></div>
  <p class="qz-hint">Справка — черновик. Проверьте выводы и добавьте ответственных и сроки перед педсоветом.</p>
 </div>
@@ -348,8 +346,8 @@
 <script src="/assets/js/animata.js?v=31" defer></script>
 <script src="/assets/js/pdf.js?v=7" defer></script>
 <script src="/assets/js/docx.js?v=7"></script>
-<script type="module" src="/assets/js/analysis.js?v=50"></script>
-<script type="module" src="/assets/js/school-report.js?v=20"></script>
+<script type="module" src="/assets/js/analysis.js?v=51"></script>
+<script type="module" src="/assets/js/school-report.js?v=21"></script>
 <script src="/assets/js/shell.js?v=30" defer></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
 </body>
