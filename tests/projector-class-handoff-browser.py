@@ -38,6 +38,9 @@ def exercise(browser, origin, lang, width, personal):
         for page in (a, b):
             page.goto(lesson)
             expect(page.locator("#grade")).to_be_visible()
+            # A teacher requesting reduced motion must not be moved through animated tab scrolling.
+            assert page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches && "
+                                 "getComputedStyle(document.documentElement).scrollBehavior === 'auto'")
             page.wait_for_function(
                 "personal => ULPrivate.mode === (personal ? 'verified' : 'temporary')"
                 " && Boolean(ULPrivate.verifiedId) === personal", arg=personal,

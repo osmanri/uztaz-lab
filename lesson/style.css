@@ -785,6 +785,8 @@ body:has(dialog[open]) {
 @media(min-width:900px){.d06-board-choice{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}.d06-board-copy{display:block;padding:12px 16px;background:#edf4fc;color:#1b3352;border-radius:12px;overflow-wrap:anywhere}.d06-board-copy p{white-space:pre-wrap;margin:.3em 0}.d06-board-copy output{font-variant-numeric:tabular-nums}}
 /* Native fragment/focus scrolling on this board must settle before a rapid touch on the next control. */
 html:has(#board:not([hidden])){scroll-behavior:auto}
+/* Respect reduced motion before and after switching lesson tabs, not only on the board. */
+@media (prefers-reduced-motion:reduce){html:has(.lesson-tabs){scroll-behavior:auto}}
 #board button{touch-action:manipulation;scroll-margin-block:5rem}
 /* Classroom projection only. Other P07 surfaces (files, keys, crossword, neutral screen) retain their roles. */
 html[data-projector] body>#p07Surface.p07-lesson{width:100%;max-width:none;gap:clamp(6px,1.3vh,14px);padding:clamp(12px,2.5vw,40px)!important;overflow-x:hidden;overflow-y:auto}
