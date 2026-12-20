@@ -1,0 +1,71 @@
+/* Presentation motion, adapted to static HTML from Animata's Wave Reveal and
+   Reveal Images patterns (animata.design). No text splitting or runtime dependency.
+   Keyframes affect visual children only, not the hit box of a card or a form. */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html:not([data-projector]):not(:fullscreen):not(:has(:fullscreen)) body:not(.zen-reading-mode) {
+    --ul-motion-ease: cubic-bezier(.22,.68,.22,1);
+  }
+  /* Blur clears once; characters remain real selectable, searchable text. */
+  html:not([data-projector]) body :is(.studio-copy .td-title,[data-editor-cover] h1,[data-slide-cover] h1,.slide-catalog-heading h1,.legal h1) {
+    animation: ul-title-clear 460ms var(--ul-motion-ease,ease-out);
+  }
+  /* Supporting text comes up in a separate, lighter movement. Do not use
+     the effect on data warnings or consent copy. */
+  html:not([data-projector]) body :is(.studio-copy .td-eyebrow,[data-editor-cover] #lead,[data-slide-cover] #lead,.slide-catalog-heading>div>a) {
+    animation: ul-caption-rise 380ms var(--ul-motion-ease,ease-out) 55ms backwards;
+  }
+  /* A soft horizontal reveal for original artwork; no parallax or loop. */
+  html:not([data-projector]) body :is(.slide-page-art,.slide-catalog-art,[data-editor-cover] .editor-mark) {
+    animation: ul-art-open 460ms var(--ul-motion-ease,ease-out);
+  }
+  /* Only the three home images stagger. Their containing links keep their
+     final geometry and focus ring throughout the animation. */
+  html:not([data-projector]) body.ul-today #mainContent .td-actions .td-act .lesson-art {
+    animation: ul-card-enter 410ms var(--ul-motion-ease,ease-out) var(--ul-card-delay,0ms) backwards!important;
+  }
+  .td-actions .td-act:nth-child(2) { --ul-card-delay:60ms; }
+  .td-actions .td-act:nth-child(3) { --ul-card-delay:110ms; }
+  /* A cropped reveal for the first visible catalog previews. Filtering
+     retains all original captions, buttons, and image content. */
+  html:not([data-projector]) #catalogGrid .catalog-card:nth-of-type(-n+9) .catalog-card-image-wrap img {
+    animation: ul-preview-focus 340ms var(--ul-motion-ease,ease-out) 25ms backwards;
+  }
+  /* Disclosure panels animate the content, never their accessible control. */
+  html:not([data-projector]) #mainContent[data-slide-page] .support details[open]>:not(summary) {
+    animation: ul-disclosure-in 230ms var(--ul-motion-ease,ease-out);
+  }
+  /* A compact version for each teacher tool. Never animate the exercise
+     itself, its timer counts, dialog, projected state, or fullscreen view. */
+  html:not([data-projector]):not(:fullscreen):not(:has(:fullscreen)) body[data-ul-slide-tool][data-ul-v3-tool]:not(.zen-reading-mode) header :is(h1,.brand-title,.app-title-gradient),
+  html:not([data-projector]):not(:fullscreen):not(:has(:fullscreen)) body[data-ul-slide-tool][data-ul-v3-tool]:not(.zen-reading-mode) .ul-tool-brand-strip>div::after {
+    animation: ul-tool-in 290ms var(--ul-motion-ease,ease-out);
+  }
+  @keyframes ul-title-clear {
+    from { filter:blur(5px);opacity:.64;translate:0 4px; }
+    to { filter:none;opacity:1;translate:none; }
+  }
+  @keyframes ul-caption-rise {
+    from { opacity:.76;translate:0 7px; }
+    to { opacity:1;translate:none; }
+  }
+  @keyframes ul-art-open {
+    from { clip-path:inset(0 13% 0 0 round 24px);opacity:.78; }
+    to { clip-path:inset(0 0 0 0 round 0);opacity:1; }
+  }
+  @keyframes ul-card-enter {
+    from { opacity:.72;scale:.965; }
+    to { opacity:1;scale:1; }
+  }
+  @keyframes ul-preview-focus {
+    from { filter:blur(2px);opacity:.78; }
+    to { filter:none;opacity:1; }
+  }
+  @keyframes ul-disclosure-in {
+    from { opacity:.74;translate:0 -3px; }
+    to { opacity:1;translate:none; }
+  }
+  @keyframes ul-tool-in {
+    from { filter:blur(2.5px);opacity:.76; }
+    to { filter:none;opacity:1; }
+  }
+}

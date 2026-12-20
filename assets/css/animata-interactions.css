@@ -1,0 +1,98 @@
+/* Independent CSS/vanilla adaptations inspired by Animata:
+   Slide Arrow, Ripple (Abhinandan), Work (Laxmi Lamichhane),
+   Duolingo and Animated Follow Button. https://animata.design/docs/button
+   Original Ustaz Lab implementation; no React, external assets or dependencies.
+   Only mapped action decoration moves; all labels and hit areas remain present. */
+@keyframes ul-az-ripple-a {
+  from { scale:0;opacity:.21 }
+  to { scale:1;opacity:0 }
+}
+@keyframes ul-az-ripple-b {
+  from { scale:0;opacity:.21 }
+  to { scale:1;opacity:0 }
+}
+@keyframes ul-az-tick {
+  0% {scale:.87}
+  47% {scale:1.22}
+  100% {scale:1}
+}
+@keyframes ul-az-tick-again {
+  0% {scale:.87}
+  47% {scale:1.22}
+  100% {scale:1}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  html:not([data-projector],:fullscreen,:has(:fullscreen)) body:not(.zen-reading-mode) {
+    --ul-az-ease:cubic-bezier(.2,.72,.22,1);
+
+    /* Slide Arrow: quiet at rest, 4px nudge. Unlike the demo, never replace the label.
+       Pre-existing directional icons (including the tool return link) do not get a duplicate. */
+    & .an.an-slide:not(:disabled,[aria-disabled="true"],.an-look,.ul-catalog-return,[data-an="none"],[inert] *,[aria-disabled="true"] *):not(:has(.ui-next-arr,[class*="fa-arrow"],[class*="fa-chevron"],[class*="bi-arrow"])){
+      --ul-az-turn:45deg;--ul-az-step:4px;
+      &:dir(rtl){--ul-az-turn:-45deg;--ul-az-step:-4px}
+      &:is([class*="back"],[id*="Back"],a[href="/"],a[href^="/for-teachers/app"]) {
+        --ul-az-turn:-135deg;--ul-az-step:-4px;
+        &:dir(rtl){--ul-az-turn:135deg;--ul-az-step:4px}
+      }
+      &::after {
+        content:""!important;display:block;position:static;inset:auto;margin-inline:2px 1px;flex:none;
+        inline-size:7px;block-size:7px;box-sizing:border-box;
+        border:0;border-block-start:2px solid currentColor;border-inline-end:2px solid currentColor;
+        background:none;pointer-events:none;rotate:var(--ul-az-turn);transition:translate 190ms var(--ul-az-ease);
+      }
+      &:is(:focus-visible,:active)::after {translate:var(--ul-az-step) 0}
+      @media (hover:hover) and (pointer:fine) {
+        &:hover::after {translate:var(--ul-az-step) 0}
+      }
+    }
+
+    /* Ripple Button: decorative wave is behind the label, clipped to the native
+       button and fully transparent at rest. The black/white ring is never a hit target. */
+    & button.an.an-ripple:not(:disabled,[aria-disabled="true"],[data-an="none"],[inert] *,[aria-disabled="true"] *)[data-ul-az-ripple] {isolation:isolate;overflow:hidden}
+    & button.an.an-ripple:not(:disabled,[aria-disabled="true"],[data-an="none"],[inert] *,[aria-disabled="true"] *)[data-ul-az-ripple]::after {
+      content:""!important;position:absolute;display:block;inset:auto;
+      left:var(--ul-az-click-x,50%);top:var(--ul-az-click-y,50%);translate:-50% -50%;z-index:-1;
+      inline-size:var(--ul-az-wave,200px);aspect-ratio:1;border-radius:50%;background:currentColor;
+      border:0;pointer-events:none;opacity:0;
+      animation:ul-az-ripple-a 380ms var(--ul-az-ease) both!important;
+    }
+    & button.an.an-ripple:not(:disabled,[aria-disabled="true"],[data-an="none"],[inert] *,[aria-disabled="true"] *)[data-ul-az-ripple="b"]::after {animation-name:ul-az-ripple-b!important}
+
+    /* Work: an animated underline without a color layer over the text. */
+    & .an.an-work:not(:disabled,[aria-disabled="true"],.an-look,[data-an="none"],[inert] *,[aria-disabled="true"] *)::after {
+      content:""!important;position:absolute;display:block;inset:auto 12px 4px;
+      block-size:2px;background:currentColor;border:0;border-radius:2px;opacity:.63;
+      transform:scaleX(0);transform-origin:left center;transition:transform 210ms var(--ul-az-ease);
+      pointer-events:none;
+    }
+    & .an.an-work:not(:disabled,[aria-disabled="true"],.an-look,[data-an="none"],[inert] *,[aria-disabled="true"] *):is(:focus-visible,:active)::after {transform:scaleX(1)}
+    & .an.an-work:dir(rtl)::after {transform-origin:right center}
+
+    /* Duolingo-style mechanical press: sweep the lower face in, not the hit target. */
+    & .an:is(.an-duo,.an-blue,.an-status,.an-white,.an-start,.an-ai):not(:disabled,[aria-disabled="true"],[aria-busy="true"],[data-state="busy"],.an-look,[data-an="none"],[inert] *,[aria-disabled="true"] *) {
+      transition:background-color .15s ease,color .15s ease,border-color .15s ease,box-shadow .13s ease!important;
+    }
+    & .an:is(.an-duo,.an-blue,.an-status,.an-white,.an-start,.an-ai):not(:disabled,[aria-disabled="true"],[aria-busy="true"],[data-state="busy"],.an-look,[data-an="none"],[inert] *,[aria-disabled="true"] *):active {
+      box-shadow:inset 0 3px currentColor!important;
+    }
+
+    /* Follow/tabs: one compact badge pulse after the actual state changed; the
+       unchanged semantic text, focus and aria-pressed/aria-selected remain authoritative. */
+    & :is(.an-follow,.fav-btn,.fav-filter,.catalog-chip,[role="tab"],.lesson-tabs button,.view-tabs button):not(:disabled,[aria-disabled="true"],[data-an="none"],[inert] *,[aria-disabled="true"] *)[data-ul-az-selected] > :is(.ui-ico,.chip-count,svg,i) {
+      transform-box:fill-box;transform-origin:center;
+      animation:ul-az-tick 290ms var(--ul-az-ease) both!important;
+    }
+    & :is(.an-follow,.fav-btn,.fav-filter,.catalog-chip,[role="tab"],.lesson-tabs button,.view-tabs button):not(:disabled,[aria-disabled="true"],[data-an="none"],[inert] *,[aria-disabled="true"] *)[data-ul-az-selected="b"] > :is(.ui-ico,.chip-count,svg,i) {animation-name:ul-az-tick-again!important}
+
+    /* A small local accent for AI (not a glow or loading animation). */
+    & .an.an-ai:not(:disabled,[aria-disabled="true"],[aria-busy="true"],.an-look,[data-an="none"],[inert] *,[aria-disabled="true"] *) > :is(.ui-ico,svg,i) {
+      transition:translate 170ms var(--ul-az-ease),rotate 170ms var(--ul-az-ease);
+    }
+    & .an.an-ai:not(:disabled,[aria-disabled="true"],[aria-busy="true"],.an-look,[data-an="none"],[inert] *,[aria-disabled="true"] *):focus-visible > :is(.ui-ico,svg,i) {translate:0 -2px;rotate:-8deg}
+
+    @media (hover:hover) and (pointer:fine) {
+      & .an.an-work:not(:disabled,[aria-disabled="true"],.an-look,[data-an="none"],[inert] *,[aria-disabled="true"] *):hover::after {transform:scaleX(1)}
+      & .an.an-ai:not(:disabled,[aria-disabled="true"],[aria-busy="true"],.an-look,[data-an="none"],[inert] *,[aria-disabled="true"] *):hover > :is(.ui-ico,svg,i) {translate:0 -2px;rotate:-8deg}
+    }
+  }
+}
