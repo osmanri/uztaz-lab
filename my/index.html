@@ -54,7 +54,7 @@
 <style>html:lang(kk) .lesson-ru,html:not(:lang(kk)) .lesson-kk{display:none!important}</style>
 <link rel="stylesheet" href="/assets/css/shell.css?v=28">
 <link rel="stylesheet" href="/assets/css/an-buttons.css?v=10">
-<link rel="stylesheet" href="/assets/css/teacher-files.css?v=9">
+<link rel="stylesheet" href="/assets/css/teacher-files.css?v=10">
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
 <style>#tfList:not(:has([data-copy-state="missing"],[data-copy-state="different"],[data-copy-state="unreadable"],[data-copy-state="unverified"],[data-copy-state="corrupt"])) + #missingCopyHelp{display:none}</style>
@@ -112,21 +112,24 @@
 <div id="matIncoming"></div>
 <div id="matFiles">
 <h2 id="tfTitle"><span class="lesson-ru">Мои файлы</span><span class="lesson-kk">Файлдарым</span></h2>
-<p id="matOfflineNote"><span class="lesson-ru">Личные файлы закрыты: подключитесь к интернету и подтвердите тот же аккаунт. Без входа можно открыть заранее созданный файл .ulab с его отдельным паролем или принять папку с телефона.</span><span class="lesson-kk">Жеке файлдарға кіру жабық. Интернетке қосылып, сол аккаунтты растаңыз. Аккаунтқа кірмей, алдын ала жасалған .ulab файлын оның бөлек құпиясөзімен ашуға немесе телефоннан қалта қабылдауға болады.</span></p>
-<div id="tfPanel"></div><p id="tfStatus" role="status"></p>
-<div id="tfList"></div>
-<p id="missingCopyHelp"><a href="/help/?from=work#file-recovery" target="_blank" rel="noopener" data-noi18n><span class="lesson-ru" lang="ru">Почему файл не открывается без сети? (новая вкладка)</span><span class="lesson-kk" lang="kk">Файл интернетсіз неге ашылмайды? (жаңа қойынды)</span></a></p>
 <nav class="mat-links">
  <a href="#send"><i class="fa fa-mobile-alt"></i><span class="lesson-ru">Отправить с телефона</span><span class="lesson-kk">Телефоннан жіберу</span></a>
  <a href="#receive"><i class="fa fa-desktop"></i><span class="lesson-ru">Принять на ПК</span><span class="lesson-kk">Компьютерде қабылдау</span></a>
  <a href="#offline-login"><i class="fa fa-lock"></i><span class="lesson-ru">Открыть папку по паролю</span><span class="lesson-kk">Қалтаны құпиясөзбен ашу</span></a>
 </nav>
+<p id="matOfflineNote"><span class="lesson-ru">Личные файлы закрыты: подключитесь к интернету и подтвердите тот же аккаунт. Без входа можно открыть заранее созданный файл .ulab с его отдельным паролем или принять папку с телефона.</span><span class="lesson-kk">Жеке файлдарға кіру жабық. Интернетке қосылып, сол аккаунтты растаңыз. Аккаунтқа кірмей, алдын ала жасалған .ulab файлын оның бөлек құпиясөзімен ашуға немесе телефоннан қалта қабылдауға болады.</span></p>
+<div id="tfPanel"></div><p id="tfStatus" role="status"></p>
+<div id="tfList"></div>
+<p id="missingCopyHelp"><a href="/help/?from=work#file-recovery" target="_blank" rel="noopener" data-noi18n><span class="lesson-ru" lang="ru">Почему файл не открывается без сети? (новая вкладка)</span><span class="lesson-kk" lang="kk">Файл интернетсіз неге ашылмайды? (жаңа қойынды)</span></a></p>
+
 <div id="matExtras"></div>
 </div>
 <div id="matTransfer" hidden>
-<h2><span class="lesson-ru">Передача и доступ без сети</span><span class="lesson-kk">Файлдарды желісіз тасымалдау және ашу</span></h2>
-<p><a href="/help/?from=work#file-recovery" target="_blank" rel="noopener" data-noi18n><span class="lesson-ru" lang="ru">Не открывается сохранённая копия? (новая вкладка)</span><span class="lesson-kk" lang="kk">Сақталған көшірме ашылмай ма? (жаңа қойынды)</span></a></p>
+<h2><span class="lesson-ru">С телефона на компьютер</span><span class="lesson-kk">Телефоннан компьютерге</span></h2>
+
+<p id="transferLead"><span class="lesson-ru">Выберите устройство, которое сейчас у вас в руках. Для передачи вход в аккаунт не нужен.</span><span class="lesson-kk">Қазір қолыңыздағы құрылғыны таңдаңыз. Файл жіберу үшін аккаунтқа кіру қажет емес.</span></p>
 <div id="tfNearby"></div>
+<p><a href="/help/?from=work#file-recovery" target="_blank" rel="noopener" data-noi18n><span class="lesson-ru" lang="ru">Не открывается сохранённая копия? (новая вкладка)</span><span class="lesson-kk" lang="kk">Сақталған көшірме ашылмай ма? (жаңа қойынды)</span></a></p>
 </div>
 <div id="matState"></div>
 <dialog id="tfDialog" aria-labelledby="tfName"><div class="tf-row"><strong id="tfName"></strong><button id="tfClose" type="button"></button></div><div id="tfBody"></div><a id="tfDownload" class="tf-main"></a></dialog>
@@ -320,6 +323,6 @@
 <script src="/assets/js/my.js?v=9" defer></script>
 <script src="/assets/js/shell.js?v=30" defer></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
-<script type="module" src="/assets/js/teacher-files.js?v=21"></script>
+<script type="module" src="/assets/js/teacher-files.js?v=22"></script>
 </body>
 </html>

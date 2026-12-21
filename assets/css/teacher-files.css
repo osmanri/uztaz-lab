@@ -195,3 +195,27 @@ html:lang(kk) #matNav a:last-child{flex:1.25}
  .lf-copy-details summary{min-height:44px}
  .lf-checklist li>*{max-width:100%}
 }
+
+/* Transfer is a task, not the dashboard. Keep its first control in view. */
+.materials:has(#matTransfer:not([hidden])) .mat-heading{display:none}
+#matTransfer #tfNearby{scroll-margin-block-start:100px}
+#matTransfer .near-panel{background:white;border-color:#cfdbeb;text-align:start}
+#matTransfer .near-step{clear:both;display:flex;align-items:center;gap:.55rem;flex:1 0 95%;font:inherit;font-weight:650;color:#0f172a;margin:.35rem 0 .65rem}
+#matTransfer .near-num{display:inline-grid;place-items:center;flex:none;width:1.8em;height:1.8em;border-radius:50%;background:#e8efff;color:#1848ae;font-size:.86em}
+#matTransfer .near-fields{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.65rem;border-top:1px solid #dce3ee;padding-top:.8rem}
+#matTransfer .near-fields>p,#matTransfer .near-count{flex:1 0 95%;margin:.2rem 0}
+#matTransfer .near-fields>.tf-main{flex-basis:100%;margin:.25rem 0 0}
+#matTransfer .near-picks{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:5px}
+#matTransfer .near-picks li{max-width:100%;padding:.25em .65em;border-radius:8px;background:#edf4ff;color:#17253f}
+#matTransfer .near-count{font-size:.88rem}
+#matTransfer .near-count:empty,#matTransfer .near-status:empty{display:none}
+#matTransfer .near-extra{margin:0}
+#matTransfer .near-usb,#matTransfer .near-direct{clear:both;margin:.65rem 0;padding:.2rem .7rem;border:1px solid #d9e0ea;border-radius:10px;background:white}
+#matTransfer .near-usb{border-color:#b6caee}
+#matTransfer summary{min-height:44px;line-height:1.4;padding:.65rem .15rem;cursor:pointer;color:#1848ae}
+#matTransfer .near-download{display:inline-flex;align-items:center;min-height:44px;color:#1848ae}
+#matTransfer .near-panel .near-close{float:none;display:block;margin-left:auto}
+#matTransfer .near-usb input[type=file]{margin:.55rem 0}
+
+#matTransfer .near-launch canvas{width:224px!important;max-width:100%}
+#matTransfer .near-launch a{overflow-wrap:anywhere}

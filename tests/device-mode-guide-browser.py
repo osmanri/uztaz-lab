@@ -29,11 +29,11 @@ def verify(c,origin,lang,width,cold,out):
       const file=new Blob(['Sample worksheet, no private data.']);
       const data=await pack([{name:'worksheet.txt',date:101,size:file.size}],JSON.stringify(['school-fixture','pass-fixture-abc']),()=>file);
       return btoa(String.fromCharCode(...new Uint8Array(await data.arrayBuffer())))}""")
-    def vault():return p.evaluate("""async()=>!!await (await import('/assets/js/nearby.js?v=5')).vault('school-fixture','get')""")
+    def vault():return p.evaluate("""async()=>!!await (await import('/assets/js/nearby.js?v=6')).vault('school-fixture','get')""")
     assert not vault()
     p.evaluate("location.hash='#transfer'");expect(guide).to_be_visible()
     guide.locator('a[href="#receive"]').click();expect(p).to_have_url(re.compile('#receive$'))
-    q('#tfNearby .near-usb summary').click()
+    expect(q('#tfNearby .near-usb')).to_have_js_property('open',True)
     q('#tfNearby input[accept=".ulpc"]').set_input_files({'name':'synthetic.ulpc','mimeType':'application/octet-stream','buffer':base64.b64decode(payload)})
     form=q('#tfNearby form');remember=form.locator('input[type=checkbox]');expect(remember).not_to_be_checked()
     expect(form).to_contain_text('15 минут')
@@ -49,7 +49,7 @@ def verify(c,origin,lang,width,cold,out):
     if not cold:
         # Opt in once, independently of cloud login. Checking alone is not a write;
         # submitting opens and stores this disposable synthetic encrypted package.
-        guide.locator('a[href="#receive"]').click();q('#tfNearby .near-usb summary').click()
+        guide.locator('a[href="#receive"]').click();expect(q('#tfNearby .near-usb')).to_have_js_property('open',True)
         q('#tfNearby input[accept=".ulpc"]').set_input_files({'name':'synthetic.ulpc','mimeType':'application/octet-stream','buffer':base64.b64decode(payload)})
         form.locator('input[type=checkbox]').check();assert not vault()
         form.locator('input[type=text]').fill(LOGIN);form.locator('input[type=password]').fill('pass-fixture-abc')

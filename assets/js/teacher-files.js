@@ -1,8 +1,8 @@
 await globalThis.window?.ULPrivate?.ready;
 import {organizer,el,hasCopy,inspectCopy,sha256,rowState,copyLabel,fileFacts,formatLine,copyDetails,nextAction} from './lesson-files.js?v=10';
-import {guide,receiveShare} from './lesson-guide.js?v=11';
-import {command,offerBoard,closeBoard} from './lesson-board.js?v=13';
-import {mountNearby} from './nearby.js?v=5';
+import {guide,receiveShare} from './lesson-guide.js?v=12';
+import {command,offerBoard,closeBoard} from './lesson-board.js?v=14';
+import {mountNearby} from './nearby.js?v=6';
 let localReader=null;
 import {pack,unpack} from './offline-folder.js?v=1';
 import {enabled,startGoogle,finishGoogle} from './files-google.js?v=1';
@@ -587,8 +587,8 @@ async function checkViewer(){
     const neutral=await (await caches.open('ul-pages')).match('/student-screen.html');
     if(!neutral?.ok||!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
     const assets=await caches.open('ul-files');
-    const urls=[import.meta.url,'./student-screen.js?v=3','../../lesson/projector.js?v=1','./lesson-guide.js?v=11','./lesson-board.js?v=13','./lesson-files.js?v=10','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=5','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
-      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=30','../css/teacher-files.css?v=9'];
+    const urls=[import.meta.url,'./student-screen.js?v=3','../../lesson/projector.js?v=1','./lesson-guide.js?v=12','./lesson-board.js?v=14','./lesson-files.js?v=10','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=6','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
+      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=30','../css/teacher-files.css?v=10'];
     const found=await Promise.all(urls.map(u=>assets.match(new URL(u,import.meta.url),{ignoreVary:true})));
     if(found.some(r=>!r?.ok)) throw Error();
     ready.className='tf-ready';

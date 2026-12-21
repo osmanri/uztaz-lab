@@ -32,7 +32,7 @@ def creds(p,create):
 
 def send_prep(p):
     tab(p,0);p.locator(P+' form input[type=file]').set_input_files({'name':FILE,'mimeType':'text/plain','buffer':DATA})
-    creds(p,True);p.locator(P+' form button[type=submit]').click();expect(p.locator(ST+' button.tf-main')).to_be_visible()
+    creds(p,True);p.locator(P+' form button[type=submit]').click();p.locator(P+' .near-direct summary').first.click();expect(p.locator(ST+' button.tf-main')).to_be_visible()
 
 def vault_count(p):
     return p.evaluate("""async()=>{if(!(await indexedDB.databases()).some(x=>x.name==='ustaz-offline-lockers'))return 0;return await new Promise((yes,no)=>{const r=indexedDB.open('ustaz-offline-lockers');r.onsuccess=()=>{const db=r.result;const t=db.transaction('folders');const op=t.objectStore('folders').count();op.onsuccess=()=>yes(op.result);op.onerror=()=>no(op.error);t.oncomplete=()=>db.close()}})}""")

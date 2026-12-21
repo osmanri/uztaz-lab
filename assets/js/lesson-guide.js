@@ -1,4 +1,4 @@
-import {T,el,action} from './lesson-files.js?v=9';
+import {T,el,action} from './lesson-files.js?v=10';
 
 export function guide(host){
   const routes=[
@@ -58,7 +58,7 @@ export function guide(host){
     },'tf-main');
     content.replaceChildren(el('i',null,'fa fa-'+icon+' lf-art'),el('strong',route[0]+' · '+(i+1)+' / '+steps.length),p,back,go);go.focus({preventScroll:true});
   }
-  help.append(summary,content,sharing);host.before(device,help);choices();
+  help.append(summary,content,sharing);host.after(device,help);choices();
   function followGuide(){
     if(location.hash==='#guide'){help.open=true;device.scrollIntoView({block:'start'});}
     else if(location.hash)help.open=false;
@@ -86,7 +86,7 @@ export function receiveShare(host){
       document.getElementById('matTransfer').hidden=false;
       const b=host.querySelector('button');
       if(b.getAttribute('aria-expanded')!=='true')b.click();
-      host.querySelector('form input[type=file]').files=transfer.files;box.remove();window.dispatchEvent(new HashChangeEvent('hashchange'));
+      const chosen=host.querySelector('form input[type=file]');chosen.files=transfer.files;chosen.dispatchEvent(new Event('change'));box.remove();window.dispatchEvent(new HashChangeEvent('hashchange'));
     });
     const upload=action(T('Загрузить в аккаунт','Аккаунтқа жүктеу'),()=>{
       const pick=document.getElementById('tfPick');

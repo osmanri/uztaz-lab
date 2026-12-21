@@ -50,7 +50,8 @@
     "deploymentEnabled": {
       "dot/review-plan3-20261220": false,
       "design/slide-reference-phase2": false,
-      "design/final-typography-polish": false
+      "design/final-typography-polish": false,
+      "dot/phone-transfer-easy": false
     }
   }
 }

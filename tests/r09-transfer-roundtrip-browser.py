@@ -65,6 +65,7 @@ def run(w, base, lang_send, lang_recv, remember):
         A['transfer'](r); A['tab'](r,1)
         p.locator(P+' form input[type=file]').set_input_files([{'name':k,'mimeType':'text/plain','buffer':v} for k,v in FILES.items()])
         A['creds'](p,True); p.locator(P+' form button[type=submit]').click()
+        p.locator(P+' .near-direct summary').first.click();r.locator(P+' .near-direct summary').first.click()
         expect(p.locator(ST+' button.tf-main')).to_be_visible()
         route='file'; direct='receiver UI offered fallback before pairing'
         offer=qr_or_fallback(r)

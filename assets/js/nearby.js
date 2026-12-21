@@ -62,12 +62,22 @@ export function mountNearby({host,files,preview,lock,remote}){
     for(const b of tabs.children) b.setAttribute('aria-expanded','false');
   }
   const hint=text=>node('p',text);
+  function step(n,title){
+    const h=node('h3',null,'near-step'),num=node('span',String(n),'near-num');
+    h.append(num,document.createTextNode(' '+title));
+    return h;
+  }
+  function focusStep(h){
+    h.tabIndex=-1;h.focus({preventScroll:true});
+  }
   const status=node('p',null,'near-status');
   status.setAttribute('role','status');
   const say=text=>{status.textContent=text;};
   const routes=['#send','#receive','#offline-login'];
   function closePanel(){
+    const previous=tabs.querySelector('[aria-expanded=true]');
     reset();
+    previous?.focus({preventScroll:true});
     if(!remote && routes.includes(location.hash))history.replaceState(history.state,'',location.pathname+location.search+'#transfer');
   }
   function start(view,fromAddress=false){
@@ -111,7 +121,7 @@ export function mountNearby({host,files,preview,lock,remote}){
       const view=routes.indexOf(location.hash);
       if(view<0){reset();return;}
       start(view,true);
-      host.scrollIntoView({block:'start'});
+      host.scrollIntoView({block:'start',behavior:'instant'});
     }
     window.addEventListener('hashchange',followAddress);
     window.addEventListener('pageshow',e=>{if(e.persisted)followAddress();});
@@ -130,13 +140,14 @@ export function mountNearby({host,files,preview,lock,remote}){
       label.append(el);form.append(label);
       return el;
     };
-    const login=field(T('Офлайн-логин','Офлайн логин'),'text');
+    const login=field(T('Имя папки (от 3 символов)','Қалта атауы (кемінде 3 таңба)'),'text');
+    login.placeholder=T('Например, Урок 7А','Мысалы, 7А сабағы');
     const pass=field(T('Пароль от 10 символов','Құпиясөз кемінде 10 таңба'),'password');
     const repeat=create?field(T('Повторите пароль','Құпиясөзді қайталаңыз'),'password'):null;
     return ()=>{
       const id=login.value.trim().normalize('NFC').toLowerCase();
       if(id.length<3 || (repeat && pass.value!==repeat.value)){
-        say(T('Проверьте логин и совпадение паролей.','Логин мен құпиясөзді тексеріңіз.'));
+        say(T('Проверьте имя папки и совпадение паролей.','Қалта атауын және құпиясөздердің бірдей екенін тексеріңіз.'));
         return;
       }
       const secret=JSON.stringify([id,pass.value]);
@@ -157,11 +168,30 @@ export function mountNearby({host,files,preview,lock,remote}){
     const form=node('form'),pick=node('input');
     pick.type='file';pick.multiple=true;
     pick.accept=Object.keys(types).map(t=>'.'+t).join(',');
-    const choose=node('label',T('Выберите свои документы · до 20 МБ каждый','Құжаттарды таңдаңыз · әрқайсысы 20 МБ дейін'),'near-wide');
-    choose.append(pick);form.append(choose);
+    const choose=node('label',T('Файлы на телефоне · до 20 МБ каждый','Телефондағы файлдар · әрқайсысы 20 МБ дейін'),'near-wide');
+    const heading=step(1,T('Выберите файлы','Файлдарды таңдаңыз'));
+    choose.append(pick);form.append(heading,choose);
+    const list=node('ul',null,'near-picks near-wide'),total=node('p',null,'near-count near-wide');
+    total.setAttribute('role','status');form.append(list,total);
     const selected=[];
     const copies=node('details',null,'near-wide');
     form.append(copies);
+    const protection=node('div',null,'near-fields near-wide');
+    const details=hint(T('Придумайте имя и пароль папки. Запомните их: на компьютере нужно ввести те же данные. Это не пароль от вашего аккаунта.','Қалтаға ат пен құпиясөз қойыңыз. Оларды есте сақтаңыз: компьютерде де осы деректер қажет. Бұл аккаунтыңыздың құпиясөзі емес.'));
+    protection.append(step(2,T('Защитите файлы','Файлдарды қорғаңыз')),details);
+    form.append(protection);
+    function selection(){
+      const rows=[...pick.files,...selected.filter(i=>i.check.checked).map(i=>i.file)];
+      const invalid=rows.some(f=>!Object.hasOwn(types,extension(f.name))||f.size<1||f.size>20*1048576);
+      const tooMany=rows.length>100||rows.reduce((n,f)=>n+f.size,0)>100*1048576;
+      list.replaceChildren(...rows.slice(0,4).map(f=>node('li',f.name)));
+      list.hidden=!rows.length;
+      total.textContent=rows.length?T('Выбрано файлов: ','Таңдалған файл саны: ')+rows.length:'';
+      if(invalid)total.textContent=T('Выберите непустой PDF, документ Office, TXT или изображение. Один файл — не больше 20 МБ.','Бос емес PDF, Office құжатын, TXT не суретті таңдаңыз. Бір файл 20 МБ-тан аспауы керек.');
+      else if(tooMany)total.textContent=T('Выберите до 100 файлов, всего не больше 100 МБ.','Ең көбі 100 файл таңдаңыз. Жалпы көлемі 100 МБ-тан аспауы керек.');
+      protection.hidden=!rows.length||invalid||tooMany;
+    }
+    pick.addEventListener('change',selection);
     refresh=()=>{
       const keep=selected.filter(o=>o.check.checked).map(o=>o.file.path);
       selected.length=0;
@@ -169,15 +199,15 @@ export function mountNearby({host,files,preview,lock,remote}){
       for(const file of files()){
         const label=node('label',null,'tf-check near-wide'),check=node('input');
         check.type='checkbox';
-        check.checked=keep.includes(file.path);
+        check.checked=keep.includes(file.path);check.addEventListener('change',selection);
         label.append(check,file.name);
         selected.push({check,file});copies.append(label);
       }
-      copies.hidden=!selected.length;
+      copies.hidden=!selected.length;selection();
     };
     refresh();
-    panel.append(hint(T('Телефон и ПК должны быть в одной Wi-Fi сети. Можно включить точку доступа телефона. Для папки придумайте отдельные логин и пароль. Их нужно ввести и на ПК.','Телефон мен компьютер бір Wi-Fi желісінде болсын. Телефоннан интернет тарату режимін қосуға болады. Папкаға жеке логин мен құпиясөз орнатыңыз. Оларды компьютерде де енгізіңіз.')),form);
-    const read=credentials(form,true);
+    panel.append(form);focusStep(heading);
+    const read=credentials(protection,true);
     const run=async local=>{
       const who=read();
       if(!who) return;
@@ -202,21 +232,25 @@ export function mountNearby({host,files,preview,lock,remote}){
         } else {
           form.remove();
           pair(blob);
-          panel.scrollIntoView({block:"center"});
+          panel.scrollIntoView({block:'start',behavior:'instant'});
         }
       }catch(e){
         if(id!==generation) return;
         say(e.name==='ConstraintError'?taken():T('Проверьте формат, размер и свободное место. До 100 файлов, суммарно 100 МБ.','Файл пішімін, көлемін және бос орынды тексеріңіз. 100 файлға және 100 МБ дейін.'));
       }finally{controls.forEach(el=>el.disabled=false);}
     };
-    submit(form,T('Далее · подключить ПК','Келесі · компьютерге қосылу'),()=>run(false));
-    form.append(btn(T('Сохранить только здесь','Тек осында сақтау'),()=>{if(form.reportValidity()) run(true);}));
+    submit(form,T('Далее: передать файлы','Келесі: файлдарды жіберу'),()=>run(false));
+    const next=form.lastElementChild;
+    protection.append(next);
+    const saveOnly=node('details',null,'near-wide near-extra');saveOnly.append(node('summary',T('Другой вариант','Басқа тәсіл')),btn(T('Сохранить только здесь','Тек осында сақтау'),()=>{if(form.reportValidity())run(true);}));
+    protection.append(saveOnly);
   }
-  const taken=()=>T('Такой офлайн-логин уже есть на этом ПК. Старая папка сохранена. Выберите другой логин при отправке.','Бұл логин бос емес. Ескі папка сақталды. Жіберу кезінде басқа логин таңдаңыз.');
+  const taken=()=>T('Папка с таким именем уже есть на этом ПК. Старая папка сохранена. При отправке дайте новой папке другое имя.','Бұл атау бос емес. Ескі қалта сақталды. Жібергенде жаңа қалтаға басқа ат қойыңыз.');
   function unlock(blob){
     const id=generation;
     const form=node('form');
-    panel.append(hint(blob?T('Папка получена. Введите логин и пароль, заданные на телефоне.','Папка қабылданды. Телефонда енгізген логин мен құпиясөзді жазыңыз.'):T('Открывает защищённую папку, заранее сохранённую в этом браузере. Для новой папки используйте «Принять на ПК».','Осы браузерде сақталған қорғалған папканы ашады. Жаңа папка үшін «Компьютерде қабылдау» таңдаңыз.')),form);
+    const heading=step(blob?2:1,T('Откройте папку','Қалтаны ашыңыз'));panel.append(heading);focusStep(heading);
+    const intro=hint(blob?T('Введите имя и пароль папки с телефона. На общем компьютере оставьте галочку снятой.','Телефондағы қалтаның атауы мен құпиясөзін енгізіңіз. Ортақ компьютерде құсбелгі қоймаңыз.'): T('Открывает защищённую папку, заранее сохранённую в этом браузере. Для новой папки используйте «Принять на ПК».','Осы браузерде сақталған қорғалған папканы ашады. Жаңа папка үшін «Компьютерде қабылдау» таңдаңыз.'));panel.append(intro,form);
     const read=credentials(form,false);
     const remember=node('input');remember.type='checkbox';
     if(blob){
@@ -235,7 +269,7 @@ export function mountNearby({host,files,preview,lock,remote}){
         if(!data) throw Error();
         rows=await unpack(data,who.secret);
       }catch{
-        if(id===generation) say(T('Проверьте офлайн-логин, пароль и наличие папки в этом браузере.','Логинді, құпиясөзді және папка осы браузерде бар екенін тексеріңіз.'));
+        if(id===generation) say(T('Проверьте имя папки и пароль. Если открываете сохранённую папку, нужен тот же браузер.','Қалта атауы мен құпиясөзді тексеріңіз. Сақталған қалтаны сол браузерде ашыңыз.'));
         return;
       }
       if(id!==generation) return;
@@ -246,8 +280,9 @@ export function mountNearby({host,files,preview,lock,remote}){
         catch(e){say(e.name==='ConstraintError'?taken():T('Папка открыта только до закрытия страницы.','Папка бет жабылғанша ашық.'));}
       }
       if(id!==generation) return;
-      form.remove();
-      panel.append(status);
+      form.remove();heading.remove();intro.remove();
+      const received=step(3,T('Файлы на компьютере','Файлдар компьютерде'));panel.append(received);focusStep(received);
+      panel.append(hint(T('Нажмите имя файла, чтобы открыть его. Кнопка «Скачать» сохранит исходный файл на компьютере.','Ашу үшін файл атауын басыңыз. «Жүктеу» түймесі бастапқы файлды компьютерге сақтайды.')),status);
       const access=preview(rows);
       for(const f of rows) panel.append(btn(f.name,()=>access(f),'tf-open near-file'));
       panel.append(hint((saved?T('Сохранено под паролем. ','Құпиясөзбен сақталды. '):'')+T('Папка закроется через 15 минут. Скачанные оригиналы удалите отдельно.','Папка 15 минуттан кейін жабылады. Жүктелген түпнұсқаларды бөлек өшіріңіз.')));
@@ -262,16 +297,41 @@ export function mountNearby({host,files,preview,lock,remote}){
   }
   function pair(blob){
     const id=generation,stage=node('div',null,'near-stage');
-    panel.append(stage,status);
+    const qr=remote?null:node('details',null,'near-direct');
+    if(qr)qr.append(node('summary',T('Передать по QR через общий Wi-Fi','Ортақ Wi-Fi арқылы QR кодпен жіберу')),stage);
+    const direct=qr||stage;
+    const heading=remote?null:step(blob?3:1,blob?T('Передайте папку на компьютер','Қалтаны компьютерге жіберіңіз'):T('Примите файл с телефона','Телефоннан файл қабылдаңыз'));
+    if(heading){panel.append(heading);focusStep(heading);}
+    let attempt=0,active=true;
+    const live=()=>active&&id===generation;
+    const retire=()=>{active=false;attempt++;stopCamera();connection?.stop();direct.remove();usb.remove();heading?.remove();};
+    panel.append(status);
     const usb=node('details',null,'near-usb');
-    usb.append(node('summary',T('Через USB или Bluetooth','USB немесе Bluetooth арқылы')));
+    usb.open=true;
+    usb.append(node('summary',blob?T('Отправить защищённый файл','Қорғалған файлды жіберу'):T('Открыть полученный файл','Келген файлды ашу')));
     if(!remote)panel.append(usb);
+    panel.append(direct,status);
     if(!remote && blob){
-      const a=node('a',T('Скачать для передачи','Жіберу үшін жүктеу'),'tf-main');
-      download=URL.createObjectURL(blob);
-      a.href=download;
-      a.download='Ustaz-PC.ulpc';
-      usb.append(hint(T('Передайте файл .ulpc на компьютер и выберите его в разделе «Принять на ПК».','Файлды компьютерге жіберіп, «Компьютерде қабылдау» бөлімінде .ulpc файлын таңдаңыз.')),a);
+      const a=node('a',T('Сохранить файл для передачи','Жіберуге арналған файлды сақтау'),'tf-main');
+      download=URL.createObjectURL(blob);a.href=download;a.download='Ustaz-PC.ulpc';
+      const output=new File([blob],a.download,{type:'application/octet-stream'});
+      const shareData={files:[output]};
+      const help=hint(T('На компьютере откройте «Мои материалы» → «Принять на ПК» и выберите Ustaz-PC.ulpc.','Компьютерде «Менің материалдарым» → «Компьютерде қабылдау» бөлімін ашып, Ustaz-PC.ulpc файлын таңдаңыз.'));
+      usb.append(hint(T('Отправьте Ustaz-PC.ulpc на свой компьютер или перенесите его кабелем. В нём только выбранные вами файлы.','Ustaz-PC.ulpc файлын компьютеріңізге жіберіңіз немесе кабельмен көшіріңіз. Оның ішінде тек сіз таңдаған файлдар бар.')));
+      let canShare=false;
+      try{canShare=typeof navigator.share==='function'&&navigator.canShare?.(shareData)===true;}catch{}
+      if(canShare){
+        const share=btn(T('Поделиться файлом','Файлмен бөлісу'),async()=>{
+          if(!live()||share.disabled)return;share.disabled=true;
+          try{await navigator.share(shareData);if(live())say(T('Проверьте компьютер: появилась ли папка? Сайт не видит результат системной передачи.','Компьютерді тексеріңіз: қалта келді ме? Сайт жүйелік жіберудің нәтижесін көрмейді.'));}
+          catch(e){if(live())say(e.name==='AbortError'?T('Отменено. Файл можно отправить снова.','Бас тартылды. Файлды қайта жібере аласыз.'):T('Не удалось поделиться. Сохраните файл и перенесите его на компьютер.','Бөлісу мүмкін болмады. Файлды сақтап, компьютерге көшіріңіз.'));}
+          finally{share.disabled=false;}
+        },'tf-main');
+        a.className='near-download';
+        usb.append(share,hint(T('Выберите свой компьютер или разрешённый способ передачи в меню телефона.','Телефон мәзірінен өз компьютеріңізді немесе рұқсат етілген жіберу тәсілін таңдаңыз.')));
+      }
+      a.addEventListener('click',()=>say(T('Сохранение началось на телефоне. Теперь перенесите этот файл на компьютер.','Файл телефонға сақталып жатыр. Енді осы файлды компьютерге көшіріңіз.')));
+      usb.append(a,help);
     }else if(!remote){
       const file=node('input');
       file.type='file';file.accept='.ulpc';
@@ -279,21 +339,32 @@ export function mountNearby({host,files,preview,lock,remote}){
       file.onchange=()=>{
         const data=file.files[0];
         if(!data || generation!==id) return;
-        stopCamera();
-        connection?.stop();
-        usb.remove();stage.remove();say('');
+        retire();say('');
         unlock(data);
       };
-      usb.append(hint(T('Выберите полученный с телефона файл .ulpc.','Телефоннан келген .ulpc файлын таңдаңыз.')),file);
+      const tip=hint(T('На телефоне: «Мои материалы» → «Отправить с телефона». Здесь выберите полученный Ustaz-PC.ulpc.','Телефонда: «Менің материалдарым» → «Телефоннан жіберу». Осында келген Ustaz-PC.ulpc файлын таңдаңыз.'));
+      const launch=node('details',null,'near-launch');
+      launch.append(node('summary',T('Как открыть сайт на телефоне?','Телефонда сайтты қалай ашамын?')));
+      const senderUrl=new URL('/my/',location.origin);senderUrl.searchParams.set('lang',document.documentElement.lang==='kk'?'kk':'ru');senderUrl.hash='send';
+      const from=node('a',senderUrl.href);from.href=senderUrl.href;
+      const launchHint=hint(T('Наведите обычную камеру телефона на этот QR или введите адрес. Он только открывает страницу отправки, файлы не передаются.','Телефонның кәдімгі камерасын осы QR кодқа бағыттаңыз немесе мекенжайды теріңіз. Код тек жіберу бетін ашады, файлдар жіберілмейді.'));
+      const launcher=node('canvas');launcher.setAttribute('aria-hidden','true');launcher.hidden=true;
+      let drawn=false;
+      launch.addEventListener('toggle',()=>{
+        if(!launch.open||drawn)return;drawn=true;
+        QRCode.toCanvas(launcher,senderUrl.href,{errorCorrectionLevel:'M',margin:4,width:224})
+          .then(()=>{launcher.hidden=false;}).catch(()=>{drawn=false;});
+      });
+      launch.append(launchHint,launcher,from);usb.append(tip,file,launch);
     }
     const fallback=()=>{
       stopCamera();
       connection?.stop();
-      if(id!==generation) return;
+      if(!live()) return;
       stage.replaceChildren();
       usb.open=true;
       say(remote?T('Пульт отключён. Проверьте общую сеть Wi-Fi.','Пульт ажыратылды. Ортақ Wi-Fi желісін тексеріңіз.'):T('Нет прямой связи. Проверьте общую сеть и повторите. Если Wi-Fi блокирует соединение, перенесите файл .ulpc по USB.','Байланыс жоқ. Ортақ желіні тексеріп, қайталаңыз. Wi-Fi бұғаттаса, .ulpc файлын USB арқылы көшіріңіз.'));
-      stage.append(btn(T('Повторить','Қайталау'),()=>{stage.remove();usb.remove();if(download) URL.revokeObjectURL(download);pair(blob);}));
+      stage.append(btn(T('Повторить','Қайталау'),()=>{startDirect();}));
     };
     function display(code){
       if(id!==generation) return;
@@ -373,12 +444,16 @@ export function mountNearby({host,files,preview,lock,remote}){
         }
       }
     }
+    function startDirect(){
+    const thisAttempt=++attempt;
+    stopCamera();connection?.stop();stage.replaceChildren();
+    if(!remote)stage.append(hint(T('На обоих устройствах откройте этот сайт и подключитесь к одной сети Wi-Fi. Сканируйте кнопками на сайте: сначала телефоном экран ПК, потом камерой ПК экран телефона.','Екі құрылғыда да осы сайтты ашып, бір Wi-Fi желісіне қосылыңыз. Сайттағы түймелермен алдымен телефонға компьютер экранындағы, содан кейін компьютерге телефон экранындағы QR кодты оқытыңыз.')));
     say(T('Создаём соединение…','Байланыс орнатылуда…'));
     try{
       connection=link({blob,remote:remote&&{
-        command:remote,
+        command:key=>{if(live()&&attempt===thisAttempt)remote(key);},
         connected(){
-          if(id!==generation)return;
+          if(!live()||attempt!==thisAttempt)return;
           stage.replaceChildren();
           if(blob){
             for(const [key,label] of [['prev',T('← Назад','← Артқа')],['next',T('Далее →','Келесі →')],['timer',T('Таймер · 1 мин','Таймер · 1 мин')],['pick',T('Номер ученика','Оқушы нөмірі')]]){
@@ -387,18 +462,28 @@ export function mountNearby({host,files,preview,lock,remote}){
           }
           say(blob?T('Пульт подключён. Оставьте экран включённым.','Пульт қосылды. Экранды қосулы қалдырыңыз.'):T('Пульт подключён на час. Откройте файл и нажмите «На доску».','Пульт бір сағатқа қосылды. Файлды ашып, «Тақтаға» басыңыз.'));
         }
-      },onCode:display,onError:fallback,
-        onProgress:(n,size)=>{say(T('Передача · ','Жіберілуде · ')+Math.floor(n*100/size)+'%');},
+      },onCode:code=>{if(live()&&attempt===thisAttempt)display(code);},onError:()=>{if(live()&&attempt===thisAttempt)fallback();},
+        onProgress:(n,size)=>{if(live()&&attempt===thisAttempt)say(T('Передача · ','Жіберілуде · ')+Math.floor(n*100/size)+'%');},
         onDone:received=>{
-          if(id!==generation) return;
-          stage.remove();usb.remove();
+          if(!live()||attempt!==thisAttempt) return;
+          active=false;direct.remove();usb.remove();heading?.remove();
           say('');
           if(received) unlock(received);
-          else say(T('Папка передана. Введите на ПК офлайн-логин и пароль с телефона.','Папка жіберілді. Компьютерге офлайн логин мен құпиясөзді енгізіңіз.'));
+          else say(T('Папка передана. На компьютере введите имя и пароль папки с телефона.','Қалта жіберілді. Компьютерге телефондағы қалтаның атауы мен құпиясөзін енгізіңіз.'));
         }
       });
       if(blob){say(remote?T('На ПК выберите «ПК · подключить пульт».','Компьютерде «Компьютер · пультті қосу» таңдаңыз.'):T('На ПК нажмите «Принять на ПК».','Компьютерде «Компьютерде қабылдау» таңдаңыз.'));scan();}
-      else connection.start().catch(fallback);
+      else connection.start().catch(()=>{if(live()&&attempt===thisAttempt)fallback();});
     }catch{fallback();}
+    }
+    if(remote)startDirect();
+    else {
+      say(blob?T('Папка готова на телефоне. Она ещё не отправлена.','Қалта телефонда дайын. Ол әлі жіберілген жоқ.'):'');
+      qr.addEventListener('toggle',()=>{
+        if(!live()) return;
+        if(qr.open){startDirect();}
+        else{attempt++;stopCamera();connection?.stop();stage.replaceChildren();say('');}
+      });
+    }
   }
 }
