@@ -106,7 +106,9 @@
     for (var i = 0; i < p.children.length; i++) if (base(p.children[i]) === cls) same++;
     return same >= 9;
   }
-  function apply(el) {
+  // Reading a label makes the browser lay out the page, so all buttons are read first and changed afterwards:
+  // one by one, the 300 buttons of the catalog took seven seconds on a school computer.
+  function decide(el) {
     if (el.__an || !candidate(el) || el.closest(SKIP) || el.matches(SKIP)) return;
     if (el.type === 'hidden' || el.closest('svg')) return;
     var l = letters(el);
@@ -121,9 +123,13 @@
     var k = kindOf(el);
     // Slide Arrow needs a visible label to slide over; a back link that shows only an icon on a phone stays a plain button.
     if (k === 'slide' && el.getClientRects().length && (String(el.innerText).match(/[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]/g) || []).length < 2) k = 'white';
+    return { el: el, k: k, text: l.text };
+  }
+  function paint(d) {
+    var el = d.el, k = d.k;
     el.__an = k;
     el.classList.add('an', 'an-' + k);
-    if (k === 'white' && (/удал|(?:^|[^\p{L}])өшір|delete|remove/iu.test(l.text) || el.matches('[data-ui=delete],.sb-danger,.my-del,.qz-del,.btn-danger'))) el.classList.add('an-danger');
+    if (k === 'white' && (/удал|(?:^|[^\p{L}])өшір|delete|remove/iu.test(d.text) || el.matches('[data-ui=delete],.sb-danger,.my-del,.qz-del,.btn-danger'))) el.classList.add('an-danger');
     if (k === 'white' && el.matches('.sb-a,.sg-btn,.small,.btn-sm')) el.classList.add('an-sm');
   }
   // Labels drawn as buttons inside a card link: they get the same look, and the card's hover drives it.
@@ -134,12 +140,16 @@
       Array.prototype.forEach.call(list, function (el) { el.classList.add('an', 'an-' + r[0], 'an-look'); });
     });
   }
-  function scan(root) {
-    if (!root || root.nodeType !== 1) return;
-    looks(root);
-    if (candidate(root)) apply(root);
-    var list = root.querySelectorAll('button,input[type=submit],input[type=button],a[class],[role=button]');
-    for (var i = 0; i < list.length; i++) apply(list[i]);
+  function scan(roots) {
+    roots = (roots && roots.nodeType ? [roots] : Array.from(roots || [])).filter(function (r) { return r.nodeType === 1; });
+    var found = new Set(), ready = [];
+    roots.forEach(function (root) {
+      if (candidate(root)) found.add(root);
+      root.querySelectorAll('button,input[type=submit],input[type=button],a[class],[role=button]').forEach(function (el) { found.add(el); });
+    });
+    found.forEach(function (el) { var d = decide(el); if (d) ready.push(d); });
+    roots.forEach(looks);
+    ready.forEach(paint);
   }
 
   // ---- Icon Ripple: the listening microphone / sound sensor gets a pinging ring ----
@@ -163,10 +173,9 @@
   function start() {
     scan(document.body);
     new MutationObserver(function (list) {
-      for (var i = 0; i < list.length; i++) {
-        var m = list[i];
-        for (var j = 0; j < m.addedNodes.length; j++) scan(m.addedNodes[j]);
-      }
+      var added = [];
+      for (var i = 0; i < list.length; i++) added.push.apply(added, list[i].addedNodes);
+      if (added.length) scan(added);
     }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
