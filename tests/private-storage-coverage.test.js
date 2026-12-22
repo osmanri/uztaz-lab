@@ -11,12 +11,12 @@ test('47 tools load scoped storage before inline data operations; raw storage is
   const pages=files('app/','.html');assert.equal(pages.length,47);
   for(const file of pages){
     const s=read('app/'+file);const first=s.match(/<script\b[^>]*>/i)?.[0]||'';
-    assert.match(first,/src="\/assets\/js\/private-storage\.js\?v=1"/,file);
+    assert.match(first,/src="\/assets\/js\/private-storage\.js\?v=3"/,file);
     for(const call of rawCalls(s))assert.ok(allowed.has(key(call)),`${file}: unsafe raw storage ${call.slice(0,80)}`);
   }
 });
 test('scoped application boot is included in generated offline worker',()=>{
-  const sw=read('sw.js');assert.match(sw,/\/assets\/js\/private-storage\.js\?v=1/);
+  const sw=read('sw.js');assert.match(sw,/\/assets\/js\/private-storage\.js\?v=3/);
   assert.doesNotMatch(read('assets/js/shell.js'),/\b(?:localStorage|sessionStorage)\s*\.\s*clear\s*\(/);
   assert.doesNotMatch(read('assets/js/shell.js'),/indexedDB\.deleteDatabase\(['"]teacher-files['"]\)/);
 });

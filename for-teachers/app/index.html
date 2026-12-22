@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru-RU" dir="ltr">
-<head><script src="/assets/js/private-storage.js?v=1"></script>
+<head><script src="/assets/js/private-storage.js?v=3"></script>
     <script>window.dataLayer=[];window.gtag=function(){};</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -63,7 +63,7 @@
 .catalog-action b{display:block}
 .catalog-action small{display:block;color:var(--color-text-muted,#525252)}
 </style>
-<link rel="stylesheet" href="/assets/css/shell.css?v=28">
+<link rel="stylesheet" href="/assets/css/shell.css?v=29">
 <link rel="stylesheet" href="/assets/css/an-buttons.css?v=10">
 
 <style>
@@ -87,13 +87,16 @@
 #appGuideModal .app-guide-dialog{max-height:calc(100dvh - 40px);overscroll-behavior:contain}
 html:has(#appGuideModal[open]){overflow:hidden}
 </style>
-<link rel="stylesheet" href="/assets/css/slide-catalog.css?v=2">
+<link rel="stylesheet" href="/assets/css/slide-catalog.css?v=3">
 <link rel="stylesheet" href="/assets/css/animata-entrances.css?v=1" media="screen">
 <link rel="stylesheet" href="/assets/css/animata-interactions.css?v=1" media="screen">
 <script defer src="/assets/js/animata-interactions.js?v=1"></script>
 <link rel="stylesheet" href="/assets/css/presentation-polish.css?v=1" media="screen">
+<link rel="stylesheet" href="/assets/css/calm.css?v=1">
+<link rel="stylesheet" href="/assets/css/animata-plus.css?v=1">
+<script defer src="/assets/js/animata-plus.js?v=1"></script>
 </head>
-<body>
+<body class="calm">
 
 <!-- Липкая (Sticky) Шапка с мягким размытием фона -->
 <header class="site-header" id="siteHeader">
@@ -111,7 +114,8 @@ html:has(#appGuideModal[open]){overflow:hidden}
             <!-- Десктоп-навигация -->
             <nav class="main-nav" role="navigation" aria-label="Главное меню">
                 <ul class="nav-list">
-                    <li class="nav-item"><a href="/" class="nav-link"><i class="fa fa-sun" aria-hidden="true"></i>Сегодня</a></li>
+                    <li class="nav-item"><a href="/" class="nav-link"><i class="fa fa-home" aria-hidden="true"></i>Главная</a></li>
+                    <li class="nav-item"><a href="/send" class="nav-link" data-noi18n><i class="fa fa-mobile-alt" aria-hidden="true"></i><span class="nav-ru" lang="ru">Передать файл</span><span class="nav-kk" lang="kk">Файл жіберу</span></a></li>
                     <li class="nav-item"><a href="/my" class="nav-link"><i class="fa fa-folder-open" aria-hidden="true"></i>Мои материалы</a></li>
                     <li class="nav-item active"><a href="/for-teachers/app" class="nav-link" aria-current="page"><i class="fa fa-th-large" aria-hidden="true"></i>Все инструменты</a></li>
                 </ul>
@@ -125,7 +129,7 @@ html:has(#appGuideModal[open]){overflow:hidden}
         </div>
     </div>
 </header>
-<nav class="tabbar" aria-label="Разделы"><a href="/"><i class="fa fa-sun" aria-hidden="true"></i><span>Сегодня</span></a><a href="/my"><i class="fa fa-folder-open" aria-hidden="true"></i><span>Материалы</span></a><a href="/for-teachers/app" aria-current="page"><i class="fa fa-th-large" aria-hidden="true"></i><span>Инструменты</span></a></nav>
+<nav class="tabbar" aria-label="Разделы"><a href="/"><i class="fa fa-home" aria-hidden="true"></i><span>Главная</span></a><a href="/send" data-noi18n><i class="fa fa-mobile-alt" aria-hidden="true"></i><span><span class="nav-ru" lang="ru">Передать</span><span class="nav-kk" lang="kk">Жіберу</span></span></a><a href="/my"><i class="fa fa-folder-open" aria-hidden="true"></i><span>Материалы</span></a><a href="/for-teachers/app" aria-current="page"><i class="fa fa-th-large" aria-hidden="true"></i><span>Инструменты</span></a></nav>
 
 <!-- Основной контент страницы -->
 <main class="site-content" id="mainContent">
@@ -165,7 +169,7 @@ html:has(#appGuideModal[open]){overflow:hidden}
             <nav class="find-links" data-noi18n>
                 <a href="/lesson#board"><i class="fa fa-stopwatch"></i><span class="lesson-ru">Таймер</span><span class="lesson-kk">Таймер</span></a>
                 <a href="/sor-builder"><i class="fa fa-edit"></i><span class="lesson-ru">СОР и СОЧ</span><span class="lesson-kk">БЖБ және ТЖБ</span></a>
-                <a href="/my#tfPanel"><i class="fa fa-folder-open"></i><span class="lesson-ru">Мои файлы</span><span class="lesson-kk">Файлдарым</span></a>
+                <a href="/send"><i class="fa fa-mobile-alt"></i><span class="lesson-ru">Передать файл</span><span class="lesson-kk">Файл жіберу</span></a>
             </nav>
             <!-- 2. Сетка выпадающих фильтров -->
             <details class="catalog-more-filters"><summary>Ещё фильтры: предмет, формат, задача</summary>
@@ -2674,7 +2678,7 @@ html:has(#appGuideModal[open]){overflow:hidden}
 <!-- ==============================================================================
      ИЗОЛИРОВАННЫЙ СКРИПТ ПОИСКА И МНОГОКРИТЕРИАЛЬНОЙ ФИЛЬТРАЦИИ КАТАЛОГА
      ============================================================================== -->
-<script src="/assets/js/catalog-search.js?v=2"></script>
+<script src="/assets/js/catalog-search.js?v=3"></script>
 <script src="/assets/js/catalog-return.js?v=1"></script>
 <script src="/assets/js/i18n.js?v=60"></script>
 <script src="/assets/js/catalog-reading-kk.js?v=1"></script>
@@ -3387,7 +3391,7 @@ if (window.UL_I18N?.lang === 'kk' && window.UL_KK && window.UL_CATALOG_READING_K
 <script src="/assets/js/fav.js?v=9" defer></script>
 
 <script src="/assets/js/animata.js?v=31" defer></script>
-<script src="/assets/js/shell.js?v=30" defer></script>
+<script src="/assets/js/shell.js?v=31" defer></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
 </body>
 </html>

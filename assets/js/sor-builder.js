@@ -230,7 +230,7 @@ function save(now) {
     const ok = writeAll([work, ...list]);
 
     const s = $('sbSaved');
-    s.textContent = ok ? (window.ULPrivate.mode==='verified'?T('Сохранено для вашего аккаунта','Аккаунтыңызға сақталды'):T('Сохранено в этой вкладке','Осы қойындыда сақталды')) : T('Не сохранилось: в браузере нет места. Скачайте Word, чтобы не потерять работу.');
+    s.textContent = ok ? (window.ULPrivate.mode==='device'?T('Сохранено на этом устройстве','Осы құрылғыда сақталды'):window.ULPrivate.mode==='verified'?T('Сохранено для вашего аккаунта','Аккаунтыңызға сақталды'):T('Сохранено в этой вкладке','Осы қойындыда сақталды')) : T('Не сохранилось: в браузере нет места. Скачайте Word, чтобы не потерять работу.');
     s.className = 'sb-saved ' + (ok ? 'ok' : 'err');
     drawWorks();
     return ok;

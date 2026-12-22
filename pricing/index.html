@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru-RU" dir="ltr">
-<head><script src="/assets/js/private-storage.js?v=1"></script>
+<head><script src="/assets/js/private-storage.js?v=3"></script>
     <script>window.dataLayer=[];window.gtag=function(){};</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -49,7 +49,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/animata.css?v=40">
 <link rel="stylesheet" href="/assets/css/school.css?v=49">
-<link rel="stylesheet" href="/assets/css/shell.css?v=28">
+<link rel="stylesheet" href="/assets/css/shell.css?v=29">
 <link rel="stylesheet" href="/assets/css/an-buttons.css?v=10">
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
@@ -59,6 +59,8 @@
 <link rel="stylesheet" href="/assets/css/animata-interactions.css?v=1" media="screen">
 <script defer src="/assets/js/animata-interactions.js?v=1"></script>
 <link rel="stylesheet" href="/assets/css/presentation-polish.css?v=1" media="screen">
+<link rel="stylesheet" href="/assets/css/animata-plus.css?v=1">
+<script defer src="/assets/js/animata-plus.js?v=1"></script>
 </head>
 <body>
 
@@ -78,7 +80,8 @@
             <!-- Десктоп-навигация -->
             <nav class="main-nav" role="navigation" aria-label="Главное меню">
                 <ul class="nav-list">
-                    <li class="nav-item"><a href="/" class="nav-link"><i class="fa fa-sun" aria-hidden="true"></i>Сегодня</a></li>
+                    <li class="nav-item"><a href="/" class="nav-link"><i class="fa fa-home" aria-hidden="true"></i>Главная</a></li>
+                    <li class="nav-item"><a href="/send" class="nav-link" data-noi18n><i class="fa fa-mobile-alt" aria-hidden="true"></i><span class="nav-ru" lang="ru">Передать файл</span><span class="nav-kk" lang="kk">Файл жіберу</span></a></li>
                     <li class="nav-item"><a href="/my" class="nav-link"><i class="fa fa-folder-open" aria-hidden="true"></i>Мои материалы</a></li>
                     <li class="nav-item"><a href="/for-teachers/app" class="nav-link"><i class="fa fa-th-large" aria-hidden="true"></i>Все инструменты</a></li>
                 </ul>
@@ -92,7 +95,7 @@
         </div>
     </div>
 </header>
-<nav class="tabbar" aria-label="Разделы"><a href="/"><i class="fa fa-sun" aria-hidden="true"></i><span>Сегодня</span></a><a href="/my"><i class="fa fa-folder-open" aria-hidden="true"></i><span>Материалы</span></a><a href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i><span>Инструменты</span></a></nav>
+<nav class="tabbar" aria-label="Разделы"><a href="/"><i class="fa fa-home" aria-hidden="true"></i><span>Главная</span></a><a href="/send" data-noi18n><i class="fa fa-mobile-alt" aria-hidden="true"></i><span><span class="nav-ru" lang="ru">Передать</span><span class="nav-kk" lang="kk">Жіберу</span></span></a><a href="/my"><i class="fa fa-folder-open" aria-hidden="true"></i><span>Материалы</span></a><a href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i><span>Инструменты</span></a></nav>
 
 <!-- Основной контент страницы -->
 <main class="site-content" id="mainContent" data-slide-page="orange">
@@ -254,7 +257,7 @@
 <script src="/assets/js/app.js?v=7" defer></script>
 
 <script src="/assets/js/animata.js?v=31" defer></script>
-<script src="/assets/js/shell.js?v=30" defer></script>
+<script src="/assets/js/shell.js?v=31" defer></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
 </body>
 </html>

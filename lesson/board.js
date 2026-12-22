@@ -30,11 +30,15 @@ export function board() {
   const instruction=$('instruction'),draftKey='ul_board_instruction_v1';
   const contextKey=()=>JSON.stringify([value('grade'),value('subject')]);
   let draftState='empty';
+  // An account keeps the draft in its tab only; a device the teacher called their own keeps it for the next visit.
+  const draftStore=()=>window.ULPrivate.mode==='device'?window.ULPrivate.local:window.ULPrivate.mode==='verified'?window.ULPrivate.session:null;
   function status(){
     const api=window.ULPrivate,mode=api.mode;
     $('downloadBoardText').disabled=!instruction.value || mode==='revoked';
     const note=draftState==='failed'
       ? t('Последнее изменение не сохранилось. Скачайте текст до закрытия вкладки.','Соңғы өзгеріс сақталмады. Қойындыны жаппас бұрын мәтінді жүктеңіз.')
+      : mode==='device'
+      ? t('Задание сохраняется на этом устройстве.','Тапсырма осы құрылғыда сақталады.')
       : mode==='verified' && api.proofAtRisk
       ? t('Доступ скоро потребуется подтвердить. Скачайте текст сейчас.','Жақында кіруді қайта растау қажет. Мәтінді қазір жүктеңіз.')
       : mode==='verified' && draftState==='restored'
@@ -50,12 +54,13 @@ export function board() {
   }
   function checkpoint(){
     draftState='empty';
-    if(window.ULPrivate.mode==='verified'){
+    const store=draftStore();
+    if(store){
       try{
         if(instruction.value){
-          window.ULPrivate.session.setItem(draftKey,JSON.stringify({ctx:contextKey(),text:instruction.value}));
+          store.setItem(draftKey,JSON.stringify({ctx:contextKey(),text:instruction.value}));
           draftState='saved';
-        }else window.ULPrivate.session.removeItem(draftKey);
+        }else store.removeItem(draftKey);
       }catch{draftState='failed';}
     }
     status();
@@ -68,6 +73,7 @@ export function board() {
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
   window.addEventListener('ul:proof-risk',status);
+  window.addEventListener('ul:kept',checkpoint);
   $('expand').onclick=()=>{const opener=$('expand'),x=scrollX,top=opener.getBoundingClientRect().top;stopAudio();projectStudent({text:value('instruction')},()=>{
     opener.focus({preventScroll:true});
     window.scrollTo({left:x,top:scrollY+opener.getBoundingClientRect().top-top,behavior:'instant'});
@@ -200,9 +206,9 @@ export function board() {
     $('picked').textContent = saved.picked;
     renderTeams(saved.scores);
     checkpoint();
-  }else if(window.ULPrivate.mode==='verified'){
+  }else if(draftStore()){
     try{
-      const draft=JSON.parse(window.ULPrivate.session.getItem(draftKey));
+      const draft=JSON.parse(draftStore().getItem(draftKey));
       if(draft?.ctx===contextKey() && typeof draft.text==='string' && draft.text.length<=500){
         instruction.value=draft.text;draftState='restored';
       }

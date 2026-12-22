@@ -153,7 +153,7 @@ def use_timer(ui):
 def file_case(ui):
  p=ui.p;q=ui.q
  ui.navigate_init('/')
- ui.nav('.td-files a[href="/my#files"]',r'/my/?#files')
+ ui.nav('.td-files a[href="/my"]',r'/my/?$')
  expect(q('.tf-delete:enabled').first).to_be_visible()
  expect(q('.mat-copies')).to_contain_text('2 / 3',timeout=12000)
  day=q('#tfPanel .lf-row button:has(i.fa-calendar-plus)')

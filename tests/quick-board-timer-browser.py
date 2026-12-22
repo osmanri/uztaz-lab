@@ -137,7 +137,7 @@ def verify(c,o,lang,w,cold):
     assert 175<=seconds()<=180 and p.evaluate('clockIntervals()')==1
     epoch=p.evaluate('ULPrivate.scopeId()');assert epoch
     activate(q('[data-profile]:visible').first);activate(q('#pfLogout'))
-    confirm=q('dialog.ui-sheet[open]').get_by_role('button',name='Выйти из аккаунта' if ru else 'Аккаунттан шығу',exact=True)
+    confirm=q('dialog.ui-sheet[open] .ui-row.danger')  # a guest erases the work kept here
     with p.expect_navigation(wait_until='domcontentloaded'):activate(confirm)
     p.wait_for_function("old=>window.ULPrivate?.mode==='temporary' && ULPrivate.scopeId()!==old && !!document.querySelector('#quickThree')",arg=epoch)
     neutral(p)

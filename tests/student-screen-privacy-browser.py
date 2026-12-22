@@ -133,7 +133,7 @@ def context(b,o,width):
     return c
 def file_case(b,o,lang,width,fmt):
     c=context(b,o,width);p=c.new_page();p.set_default_timeout(9000);errs=[];p.on('pageerror',lambda e:errs.append(str(e)))
-    p.goto(o+'/my/?lang='+lang);p.wait_for_selector('#tfLogin')
+    p.goto(o+'/my/?lang='+lang+'#files');p.wait_for_selector('#tfLogin')
     p.evaluate("""async ([encoded,ext])=>{const {stored}=await import('/assets/js/files-store.js?v=1');const blob=new Blob([Uint8Array.from(atob(encoded),x=>x.charCodeAt(0))]);
     await stored('readwrite',s=>s.put({path:'demo/a',id:'demo',date:Date.now(),name:'P07-PRIVATE-FILENAME.'+ext,size:blob.size,blob}));
     localStorage.setItem('teacher-session',JSON.stringify({user:{id:'demo'}}));}""",[base64.b64encode(document(fmt)).decode(),fmt])

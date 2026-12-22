@@ -1,0 +1,100 @@
+/* Quick transfer. The computer shows one large code, the phone one large button. */
+.drop{max-width:940px;margin:0 auto;color:#14294b;text-align:left;overflow-wrap:anywhere}
+.drop [hidden]{display:none!important}
+.drop h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 20px;font-weight:750;letter-spacing:-.01em}
+.drop h2{font-size:1.3rem;margin:0}
+.drop-card{background:#fff;border-radius:28px;padding:clamp(20px,3.4vw,40px);margin-bottom:18px;box-shadow:0 14px 40px rgba(28,63,130,.09)}
+.drop-status{margin:0;font-size:1.15rem;font-weight:650;line-height:1.4;color:#334a6e}
+.drop-status:empty{display:none}
+.drop-status[data-kind=ok]{color:#0b6240}
+.drop-status[data-kind=bad]{color:#a3231f}
+.drop-status[data-kind=wait]::before{content:"";display:inline-block;width:11px;height:11px;margin-right:10px;border-radius:50%;background:#1d54cf;animation:drop-pulse 1.5s ease-in-out infinite}
+@keyframes drop-pulse{50%{opacity:.25;transform:scale(.7)}}
+/* Computer */
+.drop-pair{display:grid;grid-template-columns:minmax(260px,400px) minmax(0,1fr);gap:clamp(24px,4.5vw,56px);align-items:center}
+.drop-frame{padding:16px;border-radius:26px;background:#1d54cf;transition:opacity .2s}
+.drop .drop-qr{display:block;box-sizing:border-box;width:100%!important;height:auto!important;padding:10px;border-radius:14px;background:#fff;image-rendering:pixelated}
+.drop-pair[data-off] .drop-frame{opacity:.12}
+.drop-how ol{list-style:none;margin:0 0 26px;padding:0;font-size:clamp(18px,2vw,22px);line-height:1.3;font-weight:650}
+.drop-how li{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.drop-how li i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#e4edff;color:#1d54cf;font-size:22px}
+.drop-how li:last-child i{background:#ddf5e8;color:#0b6240}
+.drop-how .drop-btn{margin-top:16px}
+.drop-typed{margin-top:16px;color:#465976}
+.drop-typed summary{min-height:44px;padding:10px 0;box-sizing:border-box;color:#144cac;font-weight:600;cursor:pointer}
+.drop-typed p{margin:4px 0 0;line-height:1.5}
+.drop-code{display:block;margin-top:4px;font-size:2rem;letter-spacing:.06em;color:#14294b;font-variant-numeric:tabular-nums}
+.drop-work{display:flex;align-items:center;gap:26px}
+.drop-sign{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:24px;background:#ddf5e8;color:#0b6240;font-size:38px}
+.drop-inbox-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.drop-files{list-style:none;margin:14px 0 0;padding:0}
+.drop-files li{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 0;border-top:1px solid #e2e9f2}
+.drop-file{flex:1 1 200px;min-width:0}
+.drop-file b{display:block;font-weight:650}
+.drop-file small{color:#465976}
+.drop-pic{flex:none;width:56px;height:56px;border-radius:14px;object-fit:cover;background:#e4edff}
+i.drop-pic{display:grid;place-items:center;color:#1d54cf;font-size:24px}
+/* Progress: a ring that turns into a tick */
+.drop-ring{--p:0;flex:none;position:relative;display:grid;place-items:center;width:132px;height:132px;border-radius:50%;background:conic-gradient(#1d54cf calc(var(--p)*1%),#dfe8fa 0)}
+.drop-ring::before{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff}
+.drop-ring b{position:relative;font-size:1.7rem;font-weight:750;font-variant-numeric:tabular-nums}
+.drop-ring[data-done]{background:#0f7a4f;animation:drop-pop .35s ease-out}
+.drop-ring[data-done]::before{display:none}
+.drop-ring[data-done] b{color:#fff;font-size:3.4rem;line-height:1}
+@keyframes drop-pop{from{transform:scale(.7)}60%{transform:scale(1.07)}}
+/* Phone */
+.drop-phone{max-width:520px;margin-inline:auto;text-align:center}
+.drop-phone .drop-ring{width:176px;height:176px;margin:4px auto 20px}
+.drop-phone .drop-status{margin-bottom:20px}
+.drop-lead{font-size:1.15rem;line-height:1.5;margin:0 0 20px}
+.drop-view{position:relative;overflow:hidden;border-radius:24px;background:#0f172a;aspect-ratio:1;margin:0 0 14px}
+.drop-view video{display:block;width:100%;height:100%;object-fit:cover}
+.drop-view::after{content:"";position:absolute;inset:16%;border:4px solid #fff;border-radius:24px;box-shadow:0 0 0 100vmax rgba(15,23,42,.4)}
+.drop-form{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:8px;text-align:left}
+.drop-form label{flex:1 1 190px;font-weight:600;color:#14294b}
+.drop-form input{display:block;box-sizing:border-box;width:100%;min-height:52px;margin-top:6px;padding:8px 14px;border:1px solid #7088ad;border-radius:14px;background:#fff;color:#14294b;font-size:1.5rem;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.drop-form .drop-btn{min-height:52px;flex:1 1 130px}
+/* Shared */
+.drop-note{font-size:.95rem;line-height:1.5;color:#465976;margin:14px 0}
+.drop-note a{color:#144cac;font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 0}
+.drop .drop-btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 20px;border:0;border-radius:14px;background:#e4edff;color:#1546aa;font:inherit;font-weight:650;line-height:1.25;text-decoration:none;cursor:pointer}
+.drop .drop-btn.drop-main{background:#1d54cf;color:#fff}
+.drop .drop-btn:hover{filter:brightness(.94)}
+.drop .drop-btn:disabled{opacity:.6;cursor:wait}
+.drop .drop-big{width:100%;min-height:72px;font-size:1.2rem;border-radius:20px;margin-bottom:12px}
+.drop .drop-big.drop-main{min-height:92px;font-size:1.35rem}
+.drop .drop-big i{font-size:1.3em}
+.drop[data-linked] .drop-link{display:none}
+.drop .drop-link{display:block;min-height:44px;margin-top:10px;padding:8px 0;border:0;background:none;color:#144cac;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.drop :focus-visible{outline:3px solid #d18000;outline-offset:3px}
+@media(max-width:760px){
+  .drop-pair{grid-template-columns:1fr}
+  .drop-frame{width:min(100%,340px);box-sizing:border-box;margin:0 auto}
+  .drop-phone{padding:22px 18px}
+  .drop-stage>.drop-btn{width:100%}
+  .drop-work{flex-direction:column;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.drop *,.drop *::before{animation:none!important}}
+/* Optional password in the transfer without internet */
+.near-panel details.near-guard{max-height:none;overflow:visible}
+.near-guard label{display:block;margin-top:10px}
+/* Entry card on /my */
+.tf .mat-quick{display:flex;align-items:center;gap:16px;padding:18px 20px;margin:0 0 26px;border-radius:16px;background:#1d54cf;color:#fff;text-decoration:none}
+.mat-quick i{font-size:32px}
+.mat-quick b{display:block;font-size:1.15rem;line-height:1.3}
+.tf .mat-quick small{color:#fff;font-size:.95rem;margin-top:4px}
+/* /send page: opened by scanning, so it carries only what it needs */
+.send-page{margin:0;min-height:100dvh;background:linear-gradient(180deg,#e6efff,#f5f8fe 420px)}
+.send-head{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:940px;margin:0 auto;padding:14px 18px}
+.send-head a{display:inline-flex;align-items:center;min-height:44px;color:#1546aa;font-weight:650;text-decoration:none}
+.send-head img{display:block;height:40px;width:auto}
+.send-main{padding:clamp(10px,3vw,36px) 18px 60px}
+
+/* the PC has no internet */
+.drop-offline{padding-block:14px}
+.drop-offline summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:1.05rem}
+.drop-offline ol{list-style:none;margin:10px 0 6px;padding:0;display:grid;gap:18px}
+.drop-offline li{display:flex;gap:16px;align-items:flex-start}
+.drop-offline li>i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#e4edff;color:#1546aa;font-size:20px}
+.drop-offline p{margin:4px 0 0;line-height:1.5;color:#3f4d66}
+.drop-offline a{color:#1546aa;text-underline-offset:3px}

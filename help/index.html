@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru-RU" dir="ltr">
-<head><script src="/assets/js/private-storage.js?v=1"></script>
+<head><script src="/assets/js/private-storage.js?v=3"></script>
     <script>window.dataLayer=[];window.gtag=function(){};</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -48,7 +48,7 @@
 <link rel="stylesheet" href="/assets/css/animata.css?v=40">
 <link rel="stylesheet" href="/assets/css/school.css?v=49">
 <style>html:lang(kk) .lesson-ru,html:not(:lang(kk)) .lesson-kk{display:none!important}</style>
-<link rel="stylesheet" href="/assets/css/shell.css?v=28">
+<link rel="stylesheet" href="/assets/css/shell.css?v=29">
 <link rel="stylesheet" href="/assets/css/an-buttons.css?v=10">
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
@@ -73,8 +73,11 @@
 <link rel="stylesheet" href="/assets/css/animata-interactions.css?v=1" media="screen">
 <script defer src="/assets/js/animata-interactions.js?v=1"></script>
 <link rel="stylesheet" href="/assets/css/presentation-polish.css?v=1" media="screen">
+<link rel="stylesheet" href="/assets/css/calm.css?v=1">
+<link rel="stylesheet" href="/assets/css/animata-plus.css?v=1">
+<script defer src="/assets/js/animata-plus.js?v=1"></script>
 </head>
-<body>
+<body class="calm">
 
 <!-- Липкая (Sticky) Шапка с мягким размытием фона -->
 <header class="site-header" id="siteHeader">
@@ -92,7 +95,8 @@
             <!-- Десктоп-навигация -->
             <nav class="main-nav" role="navigation" aria-label="Главное меню">
                 <ul class="nav-list">
-                    <li class="nav-item"><a href="/" class="nav-link"><i class="fa fa-sun" aria-hidden="true"></i>Сегодня</a></li>
+                    <li class="nav-item"><a href="/" class="nav-link"><i class="fa fa-home" aria-hidden="true"></i>Главная</a></li>
+                    <li class="nav-item"><a href="/send" class="nav-link" data-noi18n><i class="fa fa-mobile-alt" aria-hidden="true"></i><span class="nav-ru" lang="ru">Передать файл</span><span class="nav-kk" lang="kk">Файл жіберу</span></a></li>
                     <li class="nav-item"><a href="/my" class="nav-link"><i class="fa fa-folder-open" aria-hidden="true"></i>Мои материалы</a></li>
                     <li class="nav-item"><a href="/for-teachers/app" class="nav-link"><i class="fa fa-th-large" aria-hidden="true"></i>Все инструменты</a></li>
                 </ul>
@@ -106,7 +110,7 @@
         </div>
     </div>
 </header>
-<nav class="tabbar" aria-label="Разделы"><a href="/"><i class="fa fa-sun" aria-hidden="true"></i><span>Сегодня</span></a><a href="/my"><i class="fa fa-folder-open" aria-hidden="true"></i><span>Материалы</span></a><a href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i><span>Инструменты</span></a></nav>
+<nav class="tabbar" aria-label="Разделы"><a href="/"><i class="fa fa-home" aria-hidden="true"></i><span>Главная</span></a><a href="/send" data-noi18n><i class="fa fa-mobile-alt" aria-hidden="true"></i><span><span class="nav-ru" lang="ru">Передать</span><span class="nav-kk" lang="kk">Жіберу</span></span></a><a href="/my"><i class="fa fa-folder-open" aria-hidden="true"></i><span>Материалы</span></a><a href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i><span>Инструменты</span></a></nav>
 
 <!-- Основной контент страницы -->
 <main class="site-content" id="mainContent" data-slide-page="blue" data-noi18n>
@@ -116,8 +120,9 @@
 <details id="search-recovery" class="help-case"><summary><span class="lesson-ru" lang="ru">Поиск не дал совпадений</span><span class="lesson-kk" lang="kk">Іздеуде ештеңе табылмады</span></summary><p><span class="lesson-ru" lang="ru">Если выбран фильтр, нажмите «Снять фильтры»: запрос останется. Если фильтров нет, нажмите «Изменить запрос» и замените строку одним ключевым словом. Сам каталог не создаёт новый инструмент по запросу.</span><span class="lesson-kk" lang="kk">Сүзгі таңдалса, «Сүзгілерді алып тастау» түймесін басыңыз: сұрау мәтіні сақталады. Сүзгілер болмаса, «Сұрауды өзгерту» түймесін басып, бір кілт сөзбен іздеңіз. Каталог сұрауға сай жаңа құрал жасамайды.</span></p></details>
 </div>
 <div id="helpReturn" hidden><button type="button" class="btn btn-secondary"><span class="lesson-ru" lang="ru">Закрыть помощь и вернуться</span><span class="lesson-kk" lang="kk">Көмекті жауып, кері қайту</span></button><p><span class="lesson-ru" lang="ru">Если вкладка не закрылась, переключитесь на исходную: набранный там текст не менялся.</span><span class="lesson-kk" lang="kk">Қойынды жабылмаса, бастапқы қойындыға ауысыңыз: онда енгізілген мәтін өзгерген жоқ.</span></p></div></section><div class="support-grid"><details><summary><i class="fa fa-file-alt" aria-hidden="true"></i><span class="lesson-ru" lang="ru">Где мои документы?</span><span class="lesson-kk" lang="kk">Құжаттарым қайда?</span></summary><p><span class="lesson-ru" lang="ru">Войдите тем же способом, что на телефоне. Нажмите «Обновить». Материалы ИИ хранятся отдельно в браузере, где вы их создали.</span><span class="lesson-kk" lang="kk">Телефондағы тәсілмен кіріп, «Жаңарту» түймесін басыңыз. ЖИ материалдары жасалған браузерде бөлек сақталады.</span></p><a href="/my#tfPanel"><span class="lesson-ru" lang="ru">Открыть мои файлы</span><span class="lesson-kk" lang="kk">Файлдарымды ашу</span> →</a></details>
-<details><summary><i class="fa fa-mobile-alt" aria-hidden="true"></i><span class="lesson-ru" lang="ru">Как передать файл с телефона?</span><span class="lesson-kk" lang="kk">Телефоннан файлды қалай жіберемін?</span></summary><p><span class="lesson-ru" lang="ru">Заранее откройте сайт на обоих устройствах. Подключите их к одной сети Wi-Fi. На компьютере выберите «Принять на ПК», на телефоне — «Отправить с телефона». Следуйте подсказкам с QR-кодами. Если камеры нет, выберите USB.</span><span class="lesson-kk" lang="kk">Екі құрылғыда сайтты алдын ала ашып, ортақ Wi-Fi желісіне қосыңыз. Компьютерде «Компьютерде қабылдау», телефонда «Телефоннан жіберу» таңдаңыз. QR нұсқауларын орындаңыз. Камера болмаса USB қолданыңыз.</span></p><a href="/my#guide"><span class="lesson-ru" lang="ru">Посмотреть шаги</span><span class="lesson-kk" lang="kk">Қадамдарды көру</span> →</a></details>
+<details><summary><i class="fa fa-mobile-alt" aria-hidden="true"></i><span class="lesson-ru" lang="ru">Как передать файл с телефона?</span><span class="lesson-kk" lang="kk">Телефоннан файлды қалай жіберемін?</span></summary><p><span class="lesson-ru" lang="ru">На компьютере нажмите «Передать файл»: появится код. Наведите на него камеру телефона, откройте ссылку и выберите файлы. Они сами сохранятся на компьютере в «Загрузках». Вход и пароль не нужны. Если интернета нет, выберите «Передать без интернета» в разделе «Мои материалы».</span><span class="lesson-kk" lang="kk">Компьютерде «Файл жіберу» түймесін басыңыз: код шығады. Телефон камерасын кодқа бағыттап, сілтемені ашыңыз да, файлдарды таңдаңыз. Олар компьютердегі «Жүктемелер» қалтасына өзі сақталады. Кіру мен құпиясөз қажет емес. Интернет болмаса, «Менің материалдарым» бөлімінде «Интернетсіз жіберу» таңдаңыз.</span></p><a href="/send"><span class="lesson-ru" lang="ru">Открыть передачу</span><span class="lesson-kk" lang="kk">Жіберу бетін ашу</span> →</a></details>
 <details><summary><i class="fa fa-download" aria-hidden="true"></i><span class="lesson-ru" lang="ru">Откроются ли файлы без сети?</span><span class="lesson-kk" lang="kk">Файлдар желісіз ашыла ма?</span></summary><p><span class="lesson-ru" lang="ru">«Сайт готов» означает, что в этом браузере сохранены страницы сайта. Для личных файлов, даже если копия уже есть, нужно подтвердить аккаунт через интернет. Для урока без сети заранее перенесите свой файл .ulab: в подготовленном браузере откройте «Файлы», выберите архив и введите его отдельный пароль. Word и PowerPoint могут отображаться упрощённо; для точного оформления откройте скачанный оригинал в соответствующем приложении.</span><span class="lesson-kk" lang="kk">«Сайт дайын» деген белгі осы браузерде сайт беттері сақталғанын білдіреді. Жеке файлдың көшірмесі болса да, аккаунтты интернет арқылы растау қажет. Интернетсіз сабақ үшін өз .ulab файлыңызды алдын ала көшіріңіз. Дайындалған браузерде «Файлдар» бөлімін ашып, мұрағатты таңдаңыз да, оның бөлек құпиясөзін енгізіңіз. Word пен PowerPoint құжаттары жеңілдетіліп көрсетілуі мүмкін. Бастапқы пішімін көру үшін жүктелген түпнұсқаны тиісті қолданбада ашыңыз.</span></p><a href="/my#tfPanel"><span class="lesson-ru" lang="ru">Перейти к файлам</span><span class="lesson-kk" lang="kk">Файлдарға өту</span> →</a></details>
+<details id="keep-work"><summary><i class="fa fa-save" aria-hidden="true"></i><span class="lesson-ru" lang="ru">Как сохранить работу без входа?</span><span class="lesson-kk" lang="kk">Аккаунтсыз жұмысты қалай сақтаймын?</span></summary><p><span class="lesson-ru" lang="ru">Нажмите под заголовком страницы «Это моё устройство, сохранять здесь». Уроки, СОР, заметки и материалы ИИ останутся в этом браузере и появятся в «Моих материалах». На общем компьютере не нажимайте: работа исчезнет, когда вы закроете вкладку. Стереть сохранённое можно в «Профиле». Работы, сделанные на сайте раньше без подтверждённого аккаунта, не удалены, но скрыты: сайт не знает, чьи они.</span><span class="lesson-kk" lang="kk">Бет тақырыбының астындағы «Бұл менің құрылғым, осында сақтау» түймесін басыңыз. Сабақтар, БЖБ, жазбалар мен ЖИ материалдары осы браузерде қалады және «Менің материалдарым» бөлімінде шығады. Ортақ компьютерде баспаңыз: қойындыны жапқанда жұмыс жойылады. Сақталғанды «Профиль» бөлімінде өшіруге болады. Бұрын расталған аккаунтсыз жасалған жұмыстар жойылған жоқ, бірақ жасырылған: сайт олардың кімдікі екенін білмейді.</span></p></details>
 <details><summary><i class="fa fa-lock" aria-hidden="true"></i><span class="lesson-ru" lang="ru">Какой пароль вводить?</span><span class="lesson-kk" lang="kk">Қай құпиясөзді енгіземін?</span></summary><p><span class="lesson-ru" lang="ru">У файла .ulab свой пароль, заданный при создании архива. У папки, переданной с телефона (.ulpc), свои логин и пароль. Это не данные облачного аккаунта и не код Pro. Чтобы открыть .ulpc, выберите «Принять на ПК»; если уже сохранили папку в этом браузере, откройте её по паролю.</span><span class="lesson-kk" lang="kk">.ulab файлына мұрағатты жасаған кезде бөлек құпиясөз қойылады. Телефоннан берілген қалтаның (.ulpc) өз логині мен құпиясөзі бар. Бұл бұлттағы аккаунттың деректері де, Pro коды да емес. .ulpc файлын ашу үшін «Компьютерде қабылдау» тармағын таңдаңыз. Қалта осы браузерде сақталса, оны құпиясөзбен ашыңыз.</span></p><a href="/my#offline-login"><span class="lesson-ru" lang="ru">Открыть защищённую папку</span><span class="lesson-kk" lang="kk">Қорғалған қалтаны ашу</span> →</a></details>
 <details><summary><i class="fa fa-chalkboard" aria-hidden="true"></i><span class="lesson-ru" lang="ru">Как включить таймер и разделить класс?</span><span class="lesson-kk" lang="kk">Таймерді қосып, сыныпты топқа қалай бөлемін?</span></summary><p><span class="lesson-ru" lang="ru">На экране урока выберите время и нажмите «Старт». Для групп укажите число учеников и команд. Имена можно не вводить.</span><span class="lesson-kk" lang="kk">Сабақ экранында уақытты таңдап, таймерді іске қосыңыз. Топқа бөлу үшін оқушылар мен топтар санын көрсетіңіз. Есімдерді енгізу міндетті емес.</span></p><a href="/lesson#board"><span class="lesson-ru" lang="ru">Открыть экран урока</span><span class="lesson-kk" lang="kk">Сабақ экранын ашу</span> →</a></details>
 <details><summary><i class="fa fa-desktop" aria-hidden="true"></i><span class="lesson-ru" lang="ru">Как управлять показом с телефона?</span><span class="lesson-kk" lang="kk">Көрсетілімді телефоннан қалай басқарамын?</span></summary><p><span class="lesson-ru" lang="ru">Откройте «Пульт для доски» на обоих устройствах в одной сети Wi-Fi. Подключите пульт по QR, затем на ПК откройте файл и нажмите «На доску». Для точного оформления слайдов используйте PDF.</span><span class="lesson-kk" lang="kk">Бір Wi-Fi желісіндегі екі құрылғыда «Тақта пульті» бөлімін ашыңыз. QR арқылы қосып, компьютерде файлды ашыңыз да «Тақтаға» басыңыз. Слайд пішімін сақтау үшін PDF қолданыңыз.</span></p><a href="/my#remote"><span class="lesson-ru" lang="ru">Подключить пульт</span><span class="lesson-kk" lang="kk">Пультті қосу</span> →</a></details>
@@ -243,7 +248,7 @@
 <script src="/assets/js/app.js?v=7" defer></script>
 
 <script src="/assets/js/animata.js?v=31" defer></script>
-<script src="/assets/js/shell.js?v=30" defer></script>
+<script src="/assets/js/shell.js?v=31" defer></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
 <script>
 (function(){

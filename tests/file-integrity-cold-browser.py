@@ -45,7 +45,7 @@ def run(w,lang,width):
                 p.goto(origin+'/robots.txt')
                 p.evaluate("s=>localStorage.setItem('teacher-session',JSON.stringify(s))",
                            {'user':{'id':UID},'access_token':'fixture-r04-a08','expires_at':int(time.time())+3600})
-                p.goto(origin+'/my/?lang='+lang+'&case=seed',wait_until='domcontentloaded')
+                p.goto(origin+'/my/?lang='+lang+'&case=seed#files',wait_until='domcontentloaded')
                 p.wait_for_function('id=>ULPrivate?.verifiedId===id && ULPrivate.mode==="verified"',arg=UID)
                 expect(q('#tfActions button.tf-main')).to_be_enabled()
                 H['wait_prepared'](p)
@@ -61,7 +61,7 @@ def run(w,lang,width):
                   await stored('readwrite',s=>s.put({...rows[2],blob:oldBlob}));
                   return rows[1].path;
                 }""",{'names':names,'sha':HASH,'bad':BAD.decode(),'old':legacy64,'uid':UID,'key':KEY})
-                p.goto(origin+'/my/?lang='+lang+'&case=authorized',wait_until='domcontentloaded')
+                p.goto(origin+'/my/?lang='+lang+'&case=authorized#files',wait_until='domcontentloaded')
                 expect(q('#tfActions button.tf-main')).to_be_enabled()
                 expect(q('#tfReady')).to_have_class(re.compile(r'\btf-ready\b'));expect(q('#tfList .tf-open')).to_have_count(3)
                 hit=lambda el:el.tap() if width<700 else el.press('Enter')
@@ -104,7 +104,7 @@ def run(w,lang,width):
         c=H['open_ctx'](w,profile,lang,width,True)
         try:
             p=c.pages[0];q=p.locator;p.set_default_timeout(12000)
-            r=p.goto(origin+'/my/?lang='+lang+'&case=r04-integrity-cold',wait_until='domcontentloaded')
+            r=p.goto(origin+'/my/?lang='+lang+'&case=r04-integrity-cold#files',wait_until='domcontentloaded')
             assert r.from_service_worker and r.headers.get('server-timing')=='ul-saved' and not p.evaluate('navigator.onLine')
             expect(q('#tfReady')).to_have_class(re.compile(r'\btf-ready\b'))
             expect(q('#matOfflineNote')).to_be_visible();expect(q('#tfLogin')).to_be_hidden()

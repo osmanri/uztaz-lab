@@ -140,6 +140,7 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
       $('anGoalLabel').textContent = tr('Что повторить за 5 минут?', '5 минутта нені қайталау керек?');
       $('anGoalChoice').replaceChildren(...choices.map(item => new Option(taskLine(item), String(item.number))));
       $('anRes').hidden = false;
+      $('anParents').hidden = !s.tasks.length || s.tasks.length > 10;
       renderReport(s);
       // An actual check, not restoring a draft, auto-demo or changing the report language.
       revealReady();
@@ -221,6 +222,19 @@ import {weakTopics, lowestTask, REVIEW_BELOW} from '/lesson/model.js?v=4';
   window.addEventListener('beforeprint',()=>{if(stats&&!$('anAnalysisDetails').open){recloseAnalysis=true;$('anAnalysisDetails').open=true;}});
   window.addEventListener('afterprint',()=>{if(recloseAnalysis)$('anAnalysisDetails').open=false;recloseAnalysis=false;});
   $('anPrint').addEventListener('click', function () { if (stats) window.print(); });
+
+  // The report has numbers instead of names: the teacher writes the names on the next page
+  $('anParents').hidden = true;
+  $('anParents').addEventListener('click', function () {
+    if (!stats?.tasks.length) return;
+    try {
+      window.ULPrivate.session.setItem('ul_toParents', JSON.stringify({ from: 'analysis', subject: $('anSubj').value.trim(),
+        work: [kindLabel(), $('anPeriod').value.trim()].filter(Boolean).join(' '),
+        tasks: stats.tasks.map((task, i) => ({ goal: stats.goals?.[i] || '', max: task.max })),
+        rows: stats.rows.filter(row => !row.absent).map(row => ['№ ' + row.number, ...row.values.map(String)]) }));
+      location.assign('/parents');
+    } catch { err(tr('Разрешите хранение данных в браузере.', 'Браузерде дерек сақтауға рұқсат беріңіз.')); }
+  });
 
   $('anCsv').addEventListener('click', function () {
     if (!stats) return;

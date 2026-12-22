@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru-RU" dir="ltr">
-<head><script src="/assets/js/private-storage.js?v=2"></script>
+<head><script src="/assets/js/private-storage.js?v=3"></script>
     <script>window.dataLayer=[];window.gtag=function(){};</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -51,8 +51,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/animata.css?v=40">
 <link rel="stylesheet" href="/assets/css/school.css?v=49">
-<link rel="stylesheet" href="/lesson/style.css?v=20">
-<link rel="stylesheet" href="/assets/css/shell.css?v=28">
+<link rel="stylesheet" href="/lesson/style.css?v=21">
+<link rel="stylesheet" href="/assets/css/shell.css?v=29">
 <link rel="stylesheet" href="/assets/css/an-buttons.css?v=10">
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
@@ -61,8 +61,11 @@
 <link rel="stylesheet" href="/assets/css/animata-interactions.css?v=1" media="screen">
 <script defer src="/assets/js/animata-interactions.js?v=1"></script>
 <link rel="stylesheet" href="/assets/css/presentation-polish.css?v=1" media="screen">
+<link rel="stylesheet" href="/assets/css/calm.css?v=1">
+<link rel="stylesheet" href="/assets/css/animata-plus.css?v=1">
+<script defer src="/assets/js/animata-plus.js?v=1"></script>
 </head>
-<body>
+<body class="calm">
 
 <!-- Липкая (Sticky) Шапка с мягким размытием фона -->
 <header class="site-header" id="siteHeader">
@@ -80,7 +83,8 @@
             <!-- Десктоп-навигация -->
             <nav class="main-nav" role="navigation" aria-label="Главное меню">
                 <ul class="nav-list">
-                    <li class="nav-item active"><a href="/" class="nav-link" aria-current="page"><i class="fa fa-sun" aria-hidden="true"></i>Сегодня</a></li>
+                    <li class="nav-item active"><a href="/" class="nav-link" aria-current="page"><i class="fa fa-home" aria-hidden="true"></i>Главная</a></li>
+                    <li class="nav-item"><a href="/send" class="nav-link" data-noi18n><i class="fa fa-mobile-alt" aria-hidden="true"></i><span class="nav-ru" lang="ru">Передать файл</span><span class="nav-kk" lang="kk">Файл жіберу</span></a></li>
                     <li class="nav-item"><a href="/my" class="nav-link"><i class="fa fa-folder-open" aria-hidden="true"></i>Мои материалы</a></li>
                     <li class="nav-item"><a href="/for-teachers/app" class="nav-link"><i class="fa fa-th-large" aria-hidden="true"></i>Все инструменты</a></li>
                 </ul>
@@ -94,13 +98,12 @@
         </div>
     </div>
 </header>
-<nav class="tabbar" aria-label="Разделы"><a href="/" aria-current="page"><i class="fa fa-sun" aria-hidden="true"></i><span>Сегодня</span></a><a href="/my"><i class="fa fa-folder-open" aria-hidden="true"></i><span>Материалы</span></a><a href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i><span>Инструменты</span></a></nav>
+<nav class="tabbar" aria-label="Разделы"><a href="/" aria-current="page"><i class="fa fa-home" aria-hidden="true"></i><span>Главная</span></a><a href="/send" data-noi18n><i class="fa fa-mobile-alt" aria-hidden="true"></i><span><span class="nav-ru" lang="ru">Передать</span><span class="nav-kk" lang="kk">Жіберу</span></span></a><a href="/my"><i class="fa fa-folder-open" aria-hidden="true"></i><span>Материалы</span></a><a href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i><span>Инструменты</span></a></nav>
 
 <!-- Основной контент страницы -->
 <main class="site-content studio-editor" data-studio="lesson" id="mainContent">
 <section class="section board lesson-top"><div class="container">
 <div class="section-header" data-editor-cover><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 528 360" aria-hidden="true" focusable="false" class="editor-mark" data-noi18n><rect width="528" height="360" rx="36" fill="#2563EB"/><rect x="104" y="60" width="320" height="206" rx="18" fill="#0F172A"/><rect x="118" y="74" width="292" height="178" rx="8" fill="#FFFFFF"/><path d="M64 276H464L444 304Q440 310 432 310H96Q88 310 84 304Z" fill="#0F172A"/><g transform="translate(150 104) scale(1)"><rect x="0" y="0" width="80" height="104" rx="8" fill="#2563EB"/><path d="M16 28H64M16 50H64M16 72H46" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/></g><g transform="translate(262 104) scale(1)"><path d="M0 14H118M0 48H118M0 82H76" fill="none" stroke="#94A3B8" stroke-width="11" stroke-linecap="round"/></g></svg><span class="badge-pill badge-accent section-tag" id="tag"></span><h1 id="heading"></h1><p id="lead"></p></div>
-<div class="lesson-links"><a class="btn btn-secondary" id="library" href="/my"></a></div>
 <nav id="nav" class="lesson-tabs" data-noi18n></nav>
 </div></section>
 <section class="section cork lesson-work" id="lesson"><div class="container" data-noi18n>
@@ -231,8 +234,8 @@
 <dialog id="show"><div id="stage"></div></dialog>
 <div id="print"></div>
 <div id="notice" role="status" hidden></div>
-<script src="/assets/js/shell.js?v=30" defer></script>
-<script type="module" src="/lesson/main.js?v=33"></script>
+<script src="/assets/js/shell.js?v=31" defer></script>
+<script type="module" src="/lesson/main.js?v=34"></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
 </body>
 </html>

@@ -84,7 +84,7 @@ def run(w,lang,width):
             c=H['open_ctx'](w,profile,lang,width,False)
             try:
                 p=c.pages[0];p.set_default_timeout(10000)
-                p.goto(origin+'/my/?lang='+lang,wait_until='domcontentloaded');H['wait_prepared'](p);seed(p,width==320)
+                p.goto(origin+'/my/?lang='+lang+'#files',wait_until='domcontentloaded');H['wait_prepared'](p);seed(p,width==320)
                 r=p.reload(wait_until='domcontentloaded');assert r.from_service_worker and not r.headers.get('server-timing')
                 check(p,lang,width,False)
             finally:c.close()
@@ -93,7 +93,7 @@ def run(w,lang,width):
         c=H['open_ctx'](w,profile,lang,width,True)
         try:
             p=c.pages[0];p.set_default_timeout(10000)
-            r=p.goto(origin+'/my/?lang='+lang+'&d07=cold',wait_until='domcontentloaded')
+            r=p.goto(origin+'/my/?lang='+lang+'&d07=cold#files',wait_until='domcontentloaded')
             assert r.from_service_worker and r.headers.get('server-timing')=='ul-saved'
             check(p,lang,width,True)
         finally:c.close()

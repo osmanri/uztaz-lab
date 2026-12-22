@@ -56,7 +56,7 @@ def investigate(browser,variant,lang,device):
   # Route 2: start the actual board clock, not just the board URL.
   home();q('.td-run').tap();q('#quickThree').tap();expect(q('#timer')).to_have_text('Пауза' if lang=='ru' else 'Кідірту')
   # Route 3: find the synthetic personal file, or show the folder without revealing the prior fixture.
-  home();q('.td-files a[href="/my#files"]').tap();expect(q('#tfTitle')).to_be_visible()
+  home();q('.td-files a[href="/my"]').tap();expect(q('#matAI')).to_be_visible()
   if device=='personal':expect(q('#tfList .tf-filename')).to_have_text('D03-үлгі.txt')
   else:expect(q('#tfList .tf-filename')).to_have_count(0)
   # Route 4: actual search and matching catalog result; no horizontal gesture involved.

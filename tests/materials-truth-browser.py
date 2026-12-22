@@ -147,7 +147,7 @@ def run(w,lang,device):
             try:
                 calls=provider(c,o);p=c.pages[0];p.goto(url,wait_until='domcontentloaded')
                 warm=H['wait_prepared'](p);e.update(intro(p,lang,WIDTHS))
-                signin(p,url+'&p=owner','localStorage')
+                signin(p,url+'&p=owner#files','localStorage')
                 q=p.locator;q('#tfPanel').get_by_role('button',name='Проверить готовность' if ru else 'Дайындықты тексеру').click()
                 expect(q('.lf-checklist li[data-copy-state]')).to_have_count(1)
                 e['checklist']=q('.lf-checklist').locator('..').inner_text()
@@ -159,7 +159,7 @@ def run(w,lang,device):
             finally:c.close()
             c=H['open_ctx'](w,root/'shared',lang,device,False)
             try:
-                provider(c,o);p=c.pages[0];p.goto(o+'/robots.txt');signin(p,url+'&p=shared','sessionStorage')
+                provider(c,o);p=c.pages[0];p.goto(o+'/robots.txt');signin(p,url+'&p=shared#files','sessionStorage')
                 q=p.locator;e['sharedAccount']=q('#tfPanel').inner_text()
                 open_preview(p,q('#tfList .tf-open'),device)
                 assert not q('#tfBody pre b,#tfBody pre strong,#tfBody pre [style]').count()
@@ -173,7 +173,7 @@ def run(w,lang,device):
         with socket.socket() as s:assert s.connect_ex(('127.0.0.1',port))!=0
         c=H['open_ctx'](w,prof,lang,device,True)
         try:
-            p=c.pages[0];r=p.goto(url+'&p=cold',wait_until='domcontentloaded');q=p.locator
+            p=c.pages[0];r=p.goto(url+'&p=cold#files',wait_until='domcontentloaded');q=p.locator
             assert r and r.from_service_worker and r.headers.get('server-timing')=='ul-saved'
             expect(q('#tfReady')).to_have_class(re.compile('tf-ready'));expect(q('#matOfflineNote')).to_be_visible()
             e['coldNote']=q('#matOfflineNote').inner_text()
@@ -189,7 +189,7 @@ def run(w,lang,device):
             p.evaluate("location.hash='#guide'")
             e['coldHelp']=link_help(p,q('#matTransfer a[href*="file-recovery"]'),lang,WIDTHS)
         finally:c.close()
-        P['virgin_offline'](w,root/'virgin',url+'&p=new',lang,device)
+        P['virgin_offline'](w,root/'virgin',url+'&p=new#files',lang,device)
         if os.getenv('R05_EVIDENCE'):
             dest=Path(os.environ['R05_EVIDENCE']);dest.mkdir(parents=True,exist_ok=True);(dest/(lang+'-'+str(device)+'.json')).write_text(json.dumps(e,ensure_ascii=False,indent=2))
         semantic('ready',e['ready'],lang);semantic('archive',e['archive'],lang);semantic('preview',e['preview'],lang);semantic('shared',e['shared'],lang)

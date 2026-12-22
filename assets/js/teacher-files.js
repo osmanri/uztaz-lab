@@ -1,10 +1,10 @@
 await globalThis.window?.ULPrivate?.ready;
 import {organizer,el,hasCopy,inspectCopy,sha256,rowState,copyLabel,fileFacts,formatLine,copyDetails,nextAction} from './lesson-files.js?v=10';
-import {guide,receiveShare} from './lesson-guide.js?v=11';
+import {guide,receiveShare} from './lesson-guide.js?v=12';
 import {command,offerBoard,closeBoard} from './lesson-board.js?v=13';
-import {mountNearby} from './nearby.js?v=5';
+import {mountNearby} from './nearby.js?v=6';
 let localReader=null;
-import {pack,unpack} from './offline-folder.js?v=1';
+import {pack,unpack} from './offline-folder.js?v=2';
 import {enabled,startGoogle,finishGoogle} from './files-google.js?v=1';
 import { createClient, unzipSync, strFromU8 } from './files-vendor.js?v=1';
 import { endpoint, anon } from './files-config.js?v=1';
@@ -161,19 +161,19 @@ function loginForm(register=false) {
   list.replaceChildren();
   document.getElementById('matExtras').replaceChildren();
   document.getElementById('matFiles').classList.remove('mat-account');
-  $('Title').textContent=register?T('Создать аккаунт','Тіркелу'):T('Вход в мои файлы','Файлдарыма кіру');
+  $('Title').textContent=register?T('Создать аккаунт','Тіркелу'):T('Файлы в облаке','Бұлттағы файлдар');
   message('');
   root.innerHTML=`
-    <p>${T('Чтобы открыть личные файлы, подтвердите аккаунт через интернет. Сохранённая копия в этом браузере не заменяет вход.','Жеке файлдарды ашу үшін аккаунтты интернет арқылы растаңыз. Осы браузерде сақталған көшірме аккаунтқа кіруді алмастырмайды.')}</p>
-    <p><a href="#guide">${T('Общий ПК: как открыть папку без сохранения и что останется в «Загрузках»','Ортақ компьютер: қалтаны сақтамай ашу және «Жүктеулерде» не қалатынын білу')}</a></p>
+    <p>${T('Вход нужен только здесь, чтобы хранить файлы в облаке. Остальной сайт работает без аккаунта.','Кіру тек осы жерде, файлдарды бұлтта сақтау үшін қажет. Сайттың қалған бөлігі аккаунтсыз жұмыс істейді.')}</p>
+    <p><a href="#guide">${T('Как работать на общем компьютере','Ортақ компьютерде қалай жұмыс істеймін')}</a></p>
     <form id="tfForm">
       <label>${T('Логин','Логин')}<input id="tfLogin" autocomplete="username" required maxlength="32" autocapitalize="none" placeholder="aigul_7a"></label>
       <label>${T('Пароль','Құпиясөз')}<input id="tfPass" required type="password" autocomplete="${register?'new':'current'}-password"></label>
       ${register?`<label>${T('Повторите пароль','Құпиясөзді қайталаңыз')}<input id="tfRepeat" required type="password" autocomplete="new-password"></label>`:''}
       <button class="tf-main" type="submit">${register?T('Создать аккаунт','Тіркелу'):T('Войти','Кіру')}</button>
-      <label class="tf-check"><input type="checkbox" id="tfTrust">${T('Только на личном ПК: запомнить вход и загрузить доступные копии в этот браузер. Чтобы их открыть, нужна проверка аккаунта через интернет.','Тек жеке компьютерде: кіру деректерін сақтап, қолжетімді көшірмелерді осы браузерге жүктеу. Оларды ашу үшін аккаунтты интернет арқылы растау қажет.')}</label>
+      <label class="tf-check"><input type="checkbox" id="tfTrust">${T('Это мой компьютер: запомнить вход','Бұл менің компьютерім: кіруді есте сақтау')}</label>
     </form>
-    <p>${register?T('Логин — 4–32 символа, латиница, цифры, _ или -. Пароль от 10 символов. Запишите его в надёжном месте, восстановления по почте пока нет.','Логин 4–32 таңба, латын әріптері, сандар, _ немесе -. Құпиясөз кемінде 10 таңба. Оны сақтаңыз, пошта арқылы қалпына келтіру әзірге жоқ.'):T('На школьном ПК оставьте галочку пустой и выйдите после урока. Код Pro вводится отдельно.','Мектеп компьютерінде белгі қоймаңыз, сабақтан кейін шығыңыз. Pro коды бөлек енгізіледі.')}</p>`;
+    <p>${register?T('Логин — 4–32 символа, латиница, цифры, _ или -. Пароль от 10 символов. Запишите его в надёжном месте, восстановления по почте пока нет.','Логин 4–32 таңба, латын әріптері, сандар, _ немесе -. Құпиясөз кемінде 10 таңба. Оны сақтаңыз, пошта арқылы қалпына келтіру әзірге жоқ.'):T('На школьном ПК не ставьте галочку и выйдите после урока.','Мектеп компьютерінде белгі қоймаңыз, сабақтан кейін шығыңыз.')}</p>`;
   if(register) {
     const policy=document.createElement('a');
     policy.href='/home/privacy-policy';
@@ -587,8 +587,8 @@ async function checkViewer(){
     const neutral=await (await caches.open('ul-pages')).match('/student-screen.html');
     if(!neutral?.ok||!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
     const assets=await caches.open('ul-files');
-    const urls=[import.meta.url,'./student-screen.js?v=3','../../lesson/projector.js?v=1','./lesson-guide.js?v=11','./lesson-board.js?v=13','./lesson-files.js?v=10','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=5','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
-      './files-google.js?v=1','./offline-folder.js?v=1','./shell.js?v=30','../css/teacher-files.css?v=9'];
+    const urls=[import.meta.url,'./student-screen.js?v=3','../../lesson/projector.js?v=1','./lesson-guide.js?v=12','./lesson-board.js?v=13','./lesson-files.js?v=10','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=6','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
+      './files-google.js?v=1','./offline-folder.js?v=2','./shell.js?v=31','../css/teacher-files.css?v=9'];
     const found=await Promise.all(urls.map(u=>assets.match(new URL(u,import.meta.url),{ignoreVary:true})));
     if(found.some(r=>!r?.ok)) throw Error();
     ready.className='tf-ready';

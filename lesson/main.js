@@ -1,10 +1,10 @@
 await globalThis.window?.ULPrivate?.ready;
 import { setupClasses, initialContext, saveContext } from './classes.js?v=2';
 import { $, value, lang, t, read, formatDate } from './common.js';
-import { planner } from './planner.js?v=18';
+import { planner } from './planner.js?v=19';
 import { norm } from './model.js';
 import { games } from './games.js';
-import { board } from './board.js?v=11';
+import { board } from './board.js?v=12';
 import { scanner } from './scan.js?v=5';
 
 document.documentElement.lang = lang;
@@ -12,17 +12,16 @@ document.title = t('Мой урок', 'Менің сабағым') + ' | Ұст�
 $('tag').textContent = t('Рабочее место учителя', 'Мұғалімнің жұмыс орны');
 $('heading').textContent = t('Мой урок', 'Менің сабағым');
 $('lead').textContent = t(
-  'Заметка после урока, комплект к следующему, план на неделю, экран для класса, игры и проверка бланков по фото. Всё хранится на этом устройстве.',
-  'Сабақтан кейінгі жазба, келесі сабаққа жинақ, апталық жоспар, сынып экраны, ойындар және бланкілерді фотомен тексеру. Барлығы осы құрылғыда сақталады.',
+  'Выберите, что нужно сейчас.',
+  'Қазір не керегін таңдаңыз.',
 );
-$('library').innerHTML = '<i class="fa fa-folder-open"></i> ' + t('Мои материалы', 'Материалдарым');
 const tabs = {
-  memory: ['book-open', t('Память класса', 'Сынып күнделігі')],
-  bundle: ['layer-group', t('Комплект урока', 'Сабақ жинағы')],
-  week: ['calendar-alt', t('На неделю', 'Апталық жоспар')],
-  board: ['chalkboard', t('Экран урока', 'Сабақ экраны')],
+  bundle: ['layer-group', t('Подготовка', 'Дайындық')],
+  board: ['chalkboard', t('Экран для класса', 'Сынып экраны')],
+  scan: ['camera', t('Проверить по фото', 'Фотомен тексеру')],
+  week: ['calendar-alt', t('План на неделю', 'Апталық жоспар')],
+  memory: ['book-open', t('Заметки', 'Жазбалар')],
   game: ['gamepad', t('Игры', 'Ойындар')],
-  scan: ['camera', t('Проверка по фото', 'Фотомен тексеру')],
   sor: ['table', t('СОР и СОЧ', 'БЖБ және ТЖБ')],
 };
 $('nav').innerHTML = Object.entries(tabs)
@@ -35,7 +34,7 @@ $('panels').innerHTML = Object.keys(tabs)
   .map((id) => `<section hidden id="${id}"></section>`)
   .join('');
 $('context').innerHTML =
-  `<div class="row"><b id="today"></b><details><summary>${t('Ранее выданный код', 'Бұрын берілген код')}</summary>
+  `<div class="row"><b id="today"></b><details id="proBox" hidden><summary>${t('Ранее выданный код', 'Бұрын берілген код')}</summary>
 <input type="password" maxlength="60" id="pro" placeholder="${t('Если есть', 'Бар болса')}"></details></div>
 <div class="fields">
 <label>${t('Класс', 'Сынып')}<input id="grade" list="classes" placeholder="5А" maxlength="20"></label>
@@ -45,6 +44,7 @@ $('context').innerHTML =
 $('today').textContent = formatDate(new Date());
 try {
   $('pro').value = window.ULPrivate.local.getItem('ai_code') || '';
+  $('proBox').hidden = !$('pro').value; // a new code is entered once, in the profile
 } catch {}
 const transfer = read('remedy', null, 'sessionStorage');
 const initial = transfer || initialContext();

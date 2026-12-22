@@ -818,3 +818,13 @@ html[data-projector] body>#p07Surface.p07-lesson{width:100%;max-width:none;gap:c
 #lesson #board #groupSettings summary{padding-block:10px;cursor:pointer;color:#203652}
 #lesson #board #groupSettings summary:focus-visible{outline:2px solid #294ea0;outline-offset:2px;border-radius:5px}
 @media(max-width:700px){#lesson #board .r14-shortcut #quickThree,#lesson #board #groupSettings summary{min-height:44px}}
+
+/* Phone: the work starts on the first screen. Every section stays visible as an even grid. */
+@media screen and (max-width:620px){
+  #mainContent.studio-editor .lesson-top{padding-block:14px 10px}
+  #mainContent.studio-editor .lesson-top :is([data-editor-cover]>svg,[data-editor-cover]>img,.section-tag,#lead){display:none!important}
+  #mainContent.studio-editor .lesson-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  #mainContent.studio-editor .lesson-tabs a{flex-direction:column;justify-content:flex-start;gap:4px;padding:9px 3px;min-height:64px;font-size:12px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+  #mainContent.studio-editor .lesson-tabs a i{font-size:18px;width:auto}
+}
+@media screen and (max-width:359px){#mainContent.studio-editor .lesson-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}

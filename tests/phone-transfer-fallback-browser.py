@@ -15,18 +15,21 @@ DATA=('A09 · Тек сынаққа арналған · пример\r\n'.encode
 LOGIN='a09-fixture'; PASS='local-a09-test-only'
 P='#tfNearby .near-panel';N='#tfNearby';ST=P+' .near-stage'
 def prepare(p,origin,lang):
-    p.set_default_timeout(15000);p.goto(origin+'/my/?lang='+lang,wait_until='domcontentloaded');p.wait_for_selector('#tfLogin')
+    p.set_default_timeout(15000);p.goto(origin+'/my/?lang='+lang+'#files',wait_until='domcontentloaded');p.wait_for_selector('#tfLogin')
     st=HELP['wait_prepared'](p)
     assert p.locator('#tfList .tf-open').count()==0 and not p.evaluate("localStorage.getItem('teacher-session')||sessionStorage.getItem('teacher-session')")
     return st
 
-def tab(p,i):p.locator(N+' .near-tabs button').nth(i).click()
+# One desktop browser plays both devices here, and each device hides the other's button
+def tab(p,i):p.locator(N+' .near-tabs button').nth(i).evaluate('b=>b.click()')
 
 def transfer(p):
     p.locator('a[data-view="transfer"]').click();expect(p.locator('#matTransfer')).to_be_visible()
 
 def creds(p,create):
-    form=p.locator(P+' form');form.locator('input[type=text]').fill(LOGIN)
+    form=p.locator(P+' form')
+    if create:form.locator('.near-guard summary').click()
+    form.locator('input[type=text]').fill(LOGIN)
     form.locator('input[type=password]').nth(0).fill(PASS)
     if create:form.locator('input[type=password]').nth(1).fill(PASS)
 

@@ -33,7 +33,8 @@ window.ULPrivate.ready.then(() => {
       return (L.title(x) + ' ' + x.subject + ' ' + L.label(x.task) + ' ' + (x.note || '')).toLowerCase().indexOf(q) >= 0;
     });
     listEl.innerHTML = '';
-    emptyEl.hidden = all.length > 0;
+    var kept = works();
+    emptyEl.hidden = all.length > 0 || kept > 0;
     barEl.hidden = all.length === 0 && !$('myImport').value;
     items.forEach(function (x) {
       var c = el('button', 'my-card');
@@ -47,6 +48,42 @@ window.ULPrivate.ready.then(() => {
       listEl.appendChild(c);
     });
     if (all.length && !items.length) listEl.appendChild(el('p', 'my-hint', T('Ничего не найдено. Измените запрос.')));
+  }
+
+  // ---- lessons and СОР/СОЧ kept on this device: the newest first, one tap opens the work
+  function works() {
+    var KK = document.documentElement.lang === 'kk', t = function (ru, kk) { return KK ? kk : ru; };
+    var host = $('myWorks'), rows = [], sor = null, plans = [];
+    if (!host) return 0;
+    try { plans = JSON.parse(window.ULPrivate.local.getItem('ul_planner') || '[]'); } catch (e) {}
+    try { sor = JSON.parse(window.ULPrivate.local.getItem('ul_sor_workspace') || 'null'); } catch (e) {}
+    var kinds = { bundle: t('Урок', 'Сабақ'), week: t('План на неделю', 'Апталық жоспар'), bridge: t('Заметка об уроке', 'Сабақ жазбасы') };
+    (Array.isArray(plans) ? plans : []).forEach(function (r) {
+      if (!r || !r.id || !r.parts || !kinds[r.task]) return;
+      rows.push({ tag: kinds[r.task], title: r.topic || kinds[r.task], meta: [r.subject, r.grade, r.date], href: '/lesson#resume=' + encodeURIComponent(r.id) });
+    });
+    (sor && Array.isArray(sor.works) ? sor.works : []).forEach(function (w) {
+      if (!w || !w.id) return;
+      var kind = KK ? (w.kind === 'СОЧ' ? 'ТЖБ' : 'БЖБ') : w.kind;
+      rows.push({ tag: kind, title: w.section || w.subject || kind, meta: [w.subject, w.grade], href: '/sor-builder', sor: w.id });
+    });
+    host.innerHTML = '';
+    rows.slice(0, 60).forEach(function (r) {
+      var a = el('a', 'my-card');
+      a.href = r.href;
+      a.appendChild(el('span', 'my-tag', r.tag));
+      a.appendChild(el('b', 'my-card-t', String(r.title)));
+      a.appendChild(el('span', 'my-meta', r.meta.filter(Boolean).join(' · ')));
+      // The builder opens its current work: make the chosen one current first.
+      if (r.sor) a.addEventListener('click', function () {
+        try {
+          var p = JSON.parse(window.ULPrivate.local.getItem('ul_sor_workspace'));
+          if (p.works.some(function (w) { return w.id === r.sor; })) { p.current = r.sor; window.ULPrivate.local.setItem('ul_sor_workspace', JSON.stringify(p)); }
+        } catch (e) {}
+      });
+      host.appendChild(a);
+    });
+    return rows.length;
   }
 
   // ---- viewer
@@ -88,9 +125,6 @@ window.ULPrivate.ready.then(() => {
   const archiveImport=$('myImport');
   if(archiveImport){
     archiveImport.disabled=true;
-    const hint=document.createElement('p');hint.dataset.noi18n='';
-    hint.textContent=document.documentElement.lang==='kk'?'Тек ағымдағы режимнің жазбалары экспортталады. Иесі расталмайынша ортақ мұрағат ашылмайды.':'В копии только записи текущего режима. Восстановление общего архива недоступно без подтверждения владельца.';
-    archiveImport.parentElement.after(hint);
   }
   $('myExport').addEventListener('click', function () { if (window.ULBackup) ULBackup.save(); });
   $('myImport').addEventListener('change', function () {
@@ -150,6 +184,8 @@ window.ULPrivate.ready.then(() => {
 
   fillTypes(); draw(); drawTools(); fromHash();
   window.addEventListener('hashchange', fromHash);
+  window.addEventListener('ul:kept', draw);
+  window.addEventListener('ul:private-change', draw);
 })();
 
 });

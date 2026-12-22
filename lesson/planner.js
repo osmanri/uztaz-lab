@@ -61,7 +61,9 @@ const panels = { bridge: 'memory', bundle: 'bundle', week: 'week' };
 const load = () => read('planner', []);
 const recordId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function personalAccount() {
-  return window.ULPrivate.mode==='verified' ? window.ULPrivate.verifiedId : null;
+  // A guest stays the same person when they choose to keep work on this device mid-request.
+  const p=window.ULPrivate;
+  return p.mode==='verified' ? p.verifiedId : p.mode==='device' || p.canKeep ? 'guest' : null;
 }
 function update(r, creator = null) {
   const history = load().filter((item) => item.id !== r.id);

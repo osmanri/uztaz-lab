@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru-RU" dir="ltr">
+<head><script src="/assets/js/private-storage.js?v=3"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Передать файлы с телефона на компьютер | Ұстаз Лаб</title>
+<meta name="description" content="Наведите камеру телефона на код и отправьте файлы на компьютер. Без входа и пароля.">
+<link rel="canonical" href="https://uztaz-lab.vercel.app/send">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=6">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=6">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f2f6fd">
+<link rel="stylesheet" href="/assets/css/font-awesome.min.css">
+<link rel="stylesheet" href="/assets/css/typography.css?v=1">
+<link rel="stylesheet" href="/assets/css/drop.css?v=1">
+<script>
+(function(){
+  var kk=new URLSearchParams(location.search).get('lang');
+  try{kk=kk||localStorage.getItem('ul_lang');}catch(e){}
+  if(kk==='kk'){document.documentElement.lang='kk';document.title='Телефоннан компьютерге файл жіберу | Ұстаз Лаб';}
+})();
+</script>
+<link rel="stylesheet" href="/assets/css/animata-plus.css?v=1">
+<script defer src="/assets/js/animata-plus.js?v=1"></script>
+</head>
+<body class="send-page">
+<header class="send-head"><a href="/" aria-label="Ұстаз Лаб"><img src="/images/logo.svg?v=7" alt="Ustaz Lab" width="163" height="40"></a><a id="sendLang" href="?lang=kk" lang="kk" hreflang="kk">ҚАЗ</a></header>
+<main class="send-main" id="mainContent"><div id="sendApp"></div><noscript>Включите JavaScript, чтобы передать файлы.</noscript></main>
+<script type="module" src="/assets/js/send.js?v=1"></script>
+</body>
+</html>

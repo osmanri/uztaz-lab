@@ -15,7 +15,7 @@ with TemporaryDirectory() as profile, sync_playwright() as w:
         p.on('console', lambda e: errors.append(e.text)
              if e.type == 'error' and 'Failed to load' not in e.text else None)
         if not offline:
-            p.goto(base + '/my/', wait_until='domcontentloaded')
+            p.goto(base + '/my/#files', wait_until='domcontentloaded')
             p.wait_for_selector('#tfReady.tf-ready', timeout=130000)
             assert p.evaluate('!!navigator.serviceWorker.controller')
             p.evaluate("""localStorage.setItem('teacher-session', JSON.stringify({

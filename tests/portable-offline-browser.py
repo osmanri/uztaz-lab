@@ -73,7 +73,7 @@ def create_archive(w, tmp, origin, lang, width):
         p.goto(origin+'/robots.txt')
         p.evaluate("s=>localStorage.setItem('teacher-session',JSON.stringify(s))",
                    {'user': {'id': UID}, 'access_token': TOKEN, 'expires_at': int(time.time())+3600})
-        p.goto(origin+'/my/?lang='+lang, wait_until='domcontentloaded')
+        p.goto(origin+'/my/?lang='+lang+'#files', wait_until='domcontentloaded')
         p.wait_for_function("id=>window.ULPrivate?.mode==='verified' && ULPrivate.verifiedId===id", arg=UID)
         q = p.locator
         expect(q('#tfList .tf-open')).to_have_count(2)
@@ -107,7 +107,7 @@ def prepare_guest(w, profile, origin, lang, width):
     c = H['open_ctx'](w, profile, lang, width, False)
     try:
         p = c.pages[0]
-        p.goto(origin+'/my/?lang='+lang, wait_until='domcontentloaded')
+        p.goto(origin+'/my/?lang='+lang+'#files', wait_until='domcontentloaded')
         readiness = H['wait_prepared'](p)
         expect(p.locator('#tfFolder summary')).to_be_visible()
         assert_guest(p)
@@ -205,7 +205,7 @@ def run(w, lang, width):
             assert s.connect_ex(('127.0.0.1',port)) != 0, 'origin listener still running'
         broken = tmp/'interrupted-copy.ulab'
         broken.write_bytes(archive.read_bytes()[:8])  # disposable incomplete file copy, not a crypto test
-        url = origin+'/my/?lang='+lang+'&test=r04-cold'
+        url = origin+'/my/?lang='+lang+'&test=r04-cold#files'
         browser = cold_guest(w, recipient, url, archive, broken, lang, width)
         virgin_offline(w, tmp/'never-prepared', url, lang, width)
         print('PASS R04 portable', json.dumps({'lang':lang, 'width':width, 'browser':browser, 'sw':version,

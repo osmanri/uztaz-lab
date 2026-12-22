@@ -145,6 +145,8 @@ def exercise(browser, origin, lang, width, personal=True):
                 expect(observer.locator("#tfList .tf-open")).to_have_count(1)
                 expect(observer.locator("#tfList")).to_contain_text("R06-"+name+".txt")
             else:
+                # Signed out, "Мои материалы" opens the work kept here; the cloud has its own tab.
+                observer.locator('#matNav [data-view="files"]').click()
                 expect(observer.locator("#tfLogin")).to_be_visible()
                 expect(observer.locator("#tfList")).to_be_empty()
         second(a)

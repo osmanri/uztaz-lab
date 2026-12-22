@@ -4,12 +4,12 @@ export function guide(host){
   const routes=[
     [T('С телефона','Телефоннан'),'mobile-alt',[
       T('Для передачи рядом откройте сайт заранее на обоих устройствах. Дождитесь «Сайт готов» и подключите их к одной сети Wi-Fi.','Екі құрылғыда сайтты алдын ала ашып, дайын болғанын күтіңіз. Бір Wi-Fi желісіне қосыңыз.'),
-      T('Выберите файлы. Придумайте отдельные логин и пароль папки. На ПК нажмите «Принять на ПК».','Файлдарды таңдаңыз. Қалтаға жеке логин мен құпиясөз қойыңыз. Компьютерде «Компьютерде қабылдау» таңдаңыз.'),
+      T('Выберите файлы. Пароль задавайте, только если переносите их на флешке. На ПК нажмите «Принять на ПК».','Файлдарды таңдаңыз. Құпиясөзді тек флешкамен тасымалдасаңыз қойыңыз. Компьютерде «Компьютерде қабылдау» таңдаңыз.'),
       T('Считайте QR с ПК, затем покажите ответный QR камере компьютера. Без камеры используйте USB.','Компьютердегі QR кодты оқып, жауап QR кодын компьютер камерасына көрсетіңіз. Камера болмаса USB қолданыңыз.')],0],
     [T('На компьютере','Компьютерде'),'desktop',[
       T('Чтобы принять файлы без интернета, заранее откройте сайт и дождитесь «Сайт готов». Подключитесь к одной сети Wi-Fi с телефоном.','Сайтты алдын ала ашып, дайын болғанын күтіңіз. Телефонмен ортақ Wi-Fi желісіне қосылыңыз.'),
       T('Покажите QR телефону. На ПК отсканируйте ответный QR или откройте файл .ulpc через USB.','QR кодын телефонға көрсетіңіз. Жауап QR кодын оқыңыз немесе USB арқылы .ulpc файлын ашыңыз.'),
-      T('Введите логин и пароль папки с телефона. На общем ПК не сохраняйте папку. После урока удалите скачанные копии.','Телефонда қойылған логин мен құпиясөзді енгізіңіз. Ортақ компьютерде қалтаны сақтамаңыз. Сабақтан кейін жүктелген көшірмелерді өшіріңіз.')],1],
+      T('Файлы откроются сразу. Если на телефоне задан пароль, введите его. На общем ПК не сохраняйте папку. После урока удалите скачанные копии.','Файлдар бірден ашылады. Телефонда құпиясөз қойылса, оны енгізіңіз. Ортақ компьютерде қалтаны сақтамаңыз. Сабақтан кейін жүктелген көшірмелерді өшіріңіз.')],1],
     [T('Без интернета','Интернетсіз'),'lock',[
       T('Если вы сохранили переданную с телефона папку (.ulpc), откройте тот же браузер. Введите логин и пароль, заданные при передаче.','Телефоннан берілген қалтаны (.ulpc) сақтаған болсаңыз, сол браузерді ашыңыз. Жібергенде қойған логин мен құпиясөзді енгізіңіз.'),
       T('Если папки здесь нет, передайте её заново по Wi-Fi или USB. Если у вас файл .ulab, откройте его в разделе «Файлы» с отдельным паролем архива.','Қалта бұл жерде болмаса, оны Wi-Fi немесе USB арқылы қайта жіберіңіз. Егер қолыңызда .ulab файлы болса, «Файлдар» бөлімінде мұрағаттың бөлек құпиясөзімен ашыңыз.')],2],
@@ -58,7 +58,7 @@ export function guide(host){
     },'tf-main');
     content.replaceChildren(el('i',null,'fa fa-'+icon+' lf-art'),el('strong',route[0]+' · '+(i+1)+' / '+steps.length),p,back,go);go.focus({preventScroll:true});
   }
-  help.append(summary,content,sharing);host.before(device,help);choices();
+  help.append(summary,content,sharing);host.after(device,help);choices(); // actions first, explanations below
   function followGuide(){
     if(location.hash==='#guide'){help.open=true;device.scrollIntoView({block:'start'});}
     else if(location.hash)help.open=false;
@@ -80,13 +80,20 @@ export function receiveShare(host){
     if(!data?.length)return;
     const transfer=new DataTransfer();
     for(const file of data)transfer.items.add(file);
-    const discard=action(T('Отменить','Болдырмау'),()=>box.remove());
-    const send=action(T('Передать на ПК','Компьютерге жіберу'),()=>{
+    // Without internet: the same files over one Wi-Fi, by two QR codes
+    function nearby(){
       document.getElementById('matFiles').hidden=true;
       document.getElementById('matTransfer').hidden=false;
       const b=host.querySelector('button');
       if(b.getAttribute('aria-expanded')!=='true')b.click();
       host.querySelector('form input[type=file]').files=transfer.files;box.remove();window.dispatchEvent(new HashChangeEvent('hashchange'));
+    }
+    const discard=action(T('Отменить','Болдырмау'),()=>box.remove());
+    const send=action(T('Передать на ПК','Компьютерге жіберу'),()=>{
+      if(navigator.onLine){
+        const quick=el('div');box.replaceWith(quick);
+        import('./drop.js?v=1').then(({mountDrop})=>mountDrop(quick,{role:'phone',files:Array.from(transfer.files)}),()=>{quick.replaceWith(box);nearby();});
+      }else nearby();
     });
     const upload=action(T('Загрузить в аккаунт','Аккаунтқа жүктеу'),()=>{
       const pick=document.getElementById('tfPick');

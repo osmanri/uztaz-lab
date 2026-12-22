@@ -41,10 +41,10 @@ window.ULPrivate.ready.then(() => {
     $('tdSample').hidden=false;
     // A temporary profile can coexist with old device records. Hide the entry
     // point before reading those records; never reassign, erase or migrate them.
-    try {if(window.ULPrivate.mode!=='verified')return;} catch {return;}
+    try {if(!['verified','device'].includes(window.ULPrivate.mode))return;} catch {return;}
     const plans=read('ul_planner',[]);
     const records=Array.isArray(plans)?plans.filter(p=>p&&p.id&&p.parts&&['bundle','week','bridge'].includes(p.task)):[];
-    const account=window.ULPrivate.mode==='verified' && window.ULPrivate.verifiedId;
+    const account=window.ULPrivate.mode==='device' || window.ULPrivate.verifiedId;
     const key='ul_recent_lessons';
     const recent=account?read(key,[]):[];
     const byId=new Map(records.map(r=>[r.id,r]));
@@ -104,6 +104,7 @@ window.ULPrivate.ready.then(() => {
     }
   });
   window.addEventListener('pageshow',continuation);
+  window.addEventListener('ul:kept',continuation);
   window.addEventListener('ul:private-change',e=>{if(['ul_planner','ul_context','ul_recent_lessons'].includes(e.detail))continuation();});
   window.addEventListener('storage',e=>{if(!e.key||['ul_planner','ul_context','teacher-session','teacher-signout'].includes(e.key)||e.key.startsWith('ul_recent_lessons_'))continuation();});
 

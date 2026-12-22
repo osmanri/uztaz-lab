@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru-RU" dir="ltr">
-<head><script src="/assets/js/private-storage.js?v=1"></script>
+<head><script src="/assets/js/private-storage.js?v=3"></script>
     <script>window.dataLayer=[];window.gtag=function(){};</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -50,9 +50,9 @@
 <link rel="stylesheet" href="/assets/css/animata.css?v=40">
 <link rel="stylesheet" href="/assets/css/school.css?v=49">
 <style>html:lang(kk) .lesson-ru,html:not(:lang(kk)) .lesson-kk{display:none!important}</style>
-<link rel="stylesheet" href="/assets/css/shell.css?v=28">
+<link rel="stylesheet" href="/assets/css/shell.css?v=29">
 <link rel="stylesheet" href="/assets/css/an-buttons.css?v=10">
-<link rel="stylesheet" href="/assets/css/home.css?v=27">
+<link rel="stylesheet" href="/assets/css/home.css?v=28">
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
 <link rel="stylesheet" href="/assets/css/slide-style.css?v=2">
@@ -60,8 +60,11 @@
 <link rel="stylesheet" href="/assets/css/animata-interactions.css?v=1" media="screen">
 <script defer src="/assets/js/animata-interactions.js?v=1"></script>
 <link rel="stylesheet" href="/assets/css/presentation-polish.css?v=1" media="screen">
+<link rel="stylesheet" href="/assets/css/calm.css?v=1">
+<link rel="stylesheet" href="/assets/css/animata-plus.css?v=1">
+<script defer src="/assets/js/animata-plus.js?v=1"></script>
 </head>
-<body class="ul-today">
+<body class="calm ul-today">
 <!-- Липкая (Sticky) Шапка с мягким размытием фона -->
 <header class="site-header" id="siteHeader">
     <div class="container">
@@ -78,7 +81,8 @@
             <!-- Десктоп-навигация -->
             <nav class="main-nav" role="navigation" aria-label="Главное меню">
                 <ul class="nav-list">
-                    <li class="nav-item active"><a href="/" class="nav-link" aria-current="page"><i class="fa fa-sun" aria-hidden="true"></i>Сегодня</a></li>
+                    <li class="nav-item active"><a href="/" class="nav-link" aria-current="page"><i class="fa fa-home" aria-hidden="true"></i>Главная</a></li>
+                    <li class="nav-item"><a href="/send" class="nav-link" data-noi18n><i class="fa fa-mobile-alt" aria-hidden="true"></i><span class="nav-ru" lang="ru">Передать файл</span><span class="nav-kk" lang="kk">Файл жіберу</span></a></li>
                     <li class="nav-item"><a href="/my" class="nav-link"><i class="fa fa-folder-open" aria-hidden="true"></i>Мои материалы</a></li>
                     <li class="nav-item"><a href="/for-teachers/app" class="nav-link"><i class="fa fa-th-large" aria-hidden="true"></i>Все инструменты</a></li>
                 </ul>
@@ -92,7 +96,7 @@
         </div>
     </div>
 </header>
-<nav class="tabbar" aria-label="Разделы"><a href="/" aria-current="page"><i class="fa fa-sun" aria-hidden="true"></i><span>Сегодня</span></a><a href="/my"><i class="fa fa-folder-open" aria-hidden="true"></i><span class="desk-navlabel" data-noi18n><span lang="ru">Материалы</span><span lang="kk">Материалдар</span></span></a><a href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i><span>Инструменты</span></a></nav>
+<nav class="tabbar" aria-label="Разделы"><a href="/" aria-current="page"><i class="fa fa-home" aria-hidden="true"></i><span>Главная</span></a><a href="/send" data-noi18n><i class="fa fa-mobile-alt" aria-hidden="true"></i><span><span class="nav-ru" lang="ru">Передать</span><span class="nav-kk" lang="kk">Жіберу</span></span></a><a href="/my"><i class="fa fa-folder-open" aria-hidden="true"></i><span class="desk-navlabel" data-noi18n><span lang="ru">Материалы</span><span lang="kk">Материалдар</span></span></a><a href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i><span>Инструменты</span></a></nav>
 
 <!-- Основной контент страницы -->
 <main class="site-content today" id="mainContent">
@@ -118,6 +122,12 @@
   <details id="tdOthers"><summary id="tdOthersLabel"></summary><div id="tdLinks"></div></details>
   <button type="button" id="tdHide"></button>
  </div>
+ <a class="td-send" href="/send" data-noi18n>
+  <i class="fa fa-qrcode" aria-hidden="true"></i>
+  <span lang="ru"><b class="for-pc">Получить файл с телефона</b><b class="for-phone">Отправить файл на компьютер</b><small class="for-pc">Наведите телефон на код и выберите файл</small><small class="for-phone">Наведите камеру на код и выберите файл</small></span>
+  <span lang="kk"><b class="for-pc">Телефоннан файл алу</b><b class="for-phone">Файлды компьютерге жіберу</b><small class="for-pc">Телефонды кодқа бағыттап, файлды таңдаңыз</small><small class="for-phone">Камераны кодқа бағыттап, файлды таңдаңыз</small></span>
+  <span class="td-send-go" aria-hidden="true">→</span>
+ </a>
  <div class="td-actions">
   <a class="td-act td-prep" data-an-glowing-card href="/lesson#bundle">
    <small class="studio-phase" data-noi18n aria-hidden="true"><em>01</em><span lang="ru">До урока</span><span lang="kk">Сабаққа дейін</span></small>
@@ -146,11 +156,20 @@
   <a href="/lesson#scan"><i class="fa fa-camera"></i><span lang="ru"><b>Бланки Ustaz Lab с ответами A–D</b>Проверить по фото или распечатать пустые бланки</span><span lang="kk"><b>Ustaz Lab A–D жауап парақтары</b>Фото арқылы тексеру немесе бос парақтарды басып шығару</span></a>
   <a class="td-try" href="/sor-analysis?demo=1"><span lang="ru">Посмотреть пример отчёта</span><span lang="kk">Есеп үлгісін көру</span></a>
  </dialog>
- <nav class="td-files" data-noi18n>
-  <a href="/my#files"><i class="fa fa-folder-open"></i><span lang="ru">Мои файлы</span><span lang="kk">Файлдарым</span></a>
-  <a href="/my#transfer"><i class="fa fa-exchange-alt"></i><span lang="ru">Передать с телефона на ПК</span><span lang="kk">Телефоннан компьютерге жіберу</span></a>
-  <a href="/my#guide"><i class="fa fa-wifi"></i><span lang="ru">Как работать без интернета?</span><span lang="kk">Интернетсіз қалай жұмыс істеймін?</span></a>
+ <nav class="td-new" data-noi18n aria-labelledby="tdNewH">
+  <h2 class="td-links-h" id="tdNewH"><span lang="ru">Новое</span><span lang="kk">Жаңа</span></h2>
+  <a href="/poll"><i class="fa fa-camera" aria-hidden="true"></i><span lang="ru"><b>Опрос без телефонов</b><small>Карточки и одна камера</small></span><span lang="kk"><b>Телефонсыз сауалнама</b><small>Карточка және бір камера</small></span></a>
+  <a href="/quarter"><i class="fa fa-calculator" aria-hidden="true"></i><span lang="ru"><b>Прогноз четверти</b><small>Сколько нужно на СОЧ</small></span><span lang="kk"><b>Тоқсан болжамы</b><small>ТЖБ-дан қанша керек</small></span></a>
+  <a href="/parents"><i class="fa fa-envelope" aria-hidden="true"></i><span lang="ru"><b>Итоги для родителей</b><small>Личное сообщение семье</small></span><span lang="kk"><b>Ата-аналарға нәтиже</b><small>Отбасыға жеке хабарлама</small></span></a>
+  <a href="/homework"><i class="fa fa-link" aria-hidden="true"></i><span lang="ru"><b>Задание на дом</b><small>Ответы приходят таблицей</small></span><span lang="kk"><b>Үй тапсырмасы</b><small>Жауаптар кестемен келеді</small></span></a>
+  <a href="/two-classes"><i class="fa fa-users" aria-hidden="true"></i><span lang="ru"><b>Совмещённый класс</b><small>Два класса, один учитель</small></span><span lang="kk"><b>Біріктірілген сынып</b><small>Екі сынып, бір мұғалім</small></span></a>
  </nav>
+ <nav class="td-files" data-noi18n>
+  <h2 class="td-links-h"><span lang="ru">Файлы</span><span lang="kk">Файлдар</span></h2>
+  <a href="/my"><i class="fa fa-folder-open"></i><span lang="ru">Мои работы</span><span lang="kk">Менің жұмыстарым</span></a>
+  <a href="/my#guide"><i class="fa fa-wifi"></i><span lang="ru">Работа без интернета</span><span lang="kk">Интернетсіз жұмыс</span></a>
+ </nav>
+ <h2 class="td-links-h" data-noi18n><span lang="ru">Создать</span><span lang="kk">Жасау</span></h2>
  <p class="td-more"><a href="/sor-builder"><i class="fa fa-table" aria-hidden="true"></i> Составить СОР или СОЧ</a><a href="/constructor"><i class="fa fa-question-circle" aria-hidden="true"></i> Викторина по ссылке</a><a href="/ai"><i class="fa fa-magic" aria-hidden="true"></i> ИИ-помощник</a></p>
  <a class="td-continue td-sample" id="tdSample" href="/lesson?sample=bundle#bundle" hidden>
   <span class="td-continue-ico" aria-hidden="true"><i class="fa fa-book-open"></i></span>
@@ -166,7 +185,7 @@
   <div class="td-list" id="tdPinnedBox">
    <h2>Закреплённые</h2>
    <div class="td-tools" id="tdPinned"></div>
-   <p class="td-hint" id="tdPinnedHint" data-noi18n><span lang="ru">В каталоге нажмите «В избранное» на карточке, затем «Избранное», чтобы увидеть сохранённые инструменты.</span><span lang="kk">Каталогта құрал карточкасындағы «Таңдаулыларға» түймесін басыңыз. Сақталған құралдарды көру үшін «Таңдаулылар» түймесін басыңыз.</span></p>
+   <p class="td-hint" id="tdPinnedHint" data-noi18n><span lang="ru">Нажмите «В избранное» в каталоге, и инструмент появится здесь.</span><span lang="kk">Каталогта «Таңдаулыларға» түймесін басыңыз, құрал осында шығады.</span></p>
   </div>
   <div class="td-list" id="tdRecentBox">
    <h2>Недавно открывали</h2>
@@ -174,7 +193,7 @@
   </div>
  </div>
  <p class="td-all"><a class="btn btn-secondary" href="/for-teachers/app"><i class="fa fa-th-large" aria-hidden="true"></i> Все инструменты</a></p>
- <p class="td-note" data-noi18n><i class="fa fa-lock" aria-hidden="true"></i> <span lang="ru">Уроки и материалы ИИ остаются в этом браузере. Загруженные в аккаунт файлы можно открыть и на других устройствах.</span><span lang="kk">Сабақтар мен ЖИ материалдары осы браузерде сақталады. Аккаунтқа жүктелген файлдарды басқа құрылғыларда да ашуға болады.</span></p>
+ <p class="td-note" data-noi18n><i class="fa fa-lock" aria-hidden="true"></i> <span lang="ru">Всё работает без регистрации. Аккаунт нужен только для хранения файлов в облаке.</span><span lang="kk">Барлығы тіркелусіз жұмыс істейді. Аккаунт тек файлдарды бұлтта сақтауға қажет.</span></p>
 
 </div></section>
 </main><!-- /#mainContent -->
@@ -295,8 +314,8 @@
 <script src="/assets/js/app.js?v=7" defer></script>
 
 <script src="/assets/js/animata.js?v=31" defer></script>
-<script src="/assets/js/shell.js?v=30" defer></script>
+<script src="/assets/js/shell.js?v=31" defer></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
-<script src="/assets/js/home.js?v=11" defer></script>
+<script src="/assets/js/home.js?v=12" defer></script>
 </body>
 </html>

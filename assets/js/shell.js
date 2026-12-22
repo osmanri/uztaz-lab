@@ -124,19 +124,21 @@
     dlg.innerHTML =
       '<div class="profile-in">' +
       '<div class="profile-head"><h2 id="profileTitle">' + T('Профиль', 'Профиль') + '</h2><button type="button" class="profile-close" aria-label="' + T('Закрыть', 'Жабу') + '">' + svg('close') + '</button></div>' +
-      '<section><a class="pbtn primary" id="pfFiles" href="/my#teacherFiles"></a><button type="button" class="pbtn" id="pfFilesExit"></button></section>' +
+      '<section><h3>' + T('Сохранение', 'Сақтау') + '</h3><p id="pfKeepText" role="status"></p><button type="button" class="pbtn primary" id="pfKeep">' + T('Это моё устройство, сохранять здесь', 'Бұл менің құрылғым, осында сақтау') + '</button></section>' +
+      '<section><a class="pbtn" id="pfFiles" href="/my#teacherFiles"></a><button type="button" class="pbtn" id="pfFilesExit"></button></section>' +
       '<section><details><summary>' + T('Ранее выданный код', 'Бұрын берілген код') + '</summary>' +
       '<p>' + T('Новый код не нужен. Если вы уже получили код, введите его здесь.', 'Жаңа код қажет емес. Егер кодты бұрын алған болсаңыз, осы жерге енгізіңіз.') + '</p>' +
       '<div class="row"><input type="text" id="pfCode" maxlength="60" autocomplete="off" aria-describedby="pfStatus" placeholder="' + T('Код доступа', 'Қол жеткізу коды') + '" aria-label="' + T('Код доступа', 'Қол жеткізу коды') + '"><button type="button" class="pbtn primary" id="pfCheck">' + T('Проверить', 'Тексеру') + '</button></div>' +
       '<div class="status" id="pfStatus" role="status"></div></details></section>' +
       '<section><h3>' + T('Мои данные', 'Менің деректерім') + '</h3>' +
-      '<p>' + T('Копия содержит только записи текущего режима. Общий архив нельзя восстановить, пока владелец не подтверждён.', 'Көшірмеге тек ағымдағы режимнің жазбалары кіреді. Иесі расталмайынша ортақ мұрағат қалпына келтірілмейді.') + '</p>' +
-      '<div class="row"><button type="button" class="pbtn" id="pfExport">' + T('Сохранить копию', 'Көшірмені сақтау') + '</button><label class="pbtn" style="display:inline-flex;align-items:center">' + T('Восстановление недоступно', 'Қалпына келтіру қолжетімсіз') + '<input type="file" id="pfImport" accept="application/json,.json" hidden></label></div>' +
+      '<p>' + T('Скачайте копию своих работ одним файлом.', 'Жұмыстарыңыздың көшірмесін бір файлмен жүктеңіз.') + '</p>' +
+      '<div class="row"><button type="button" class="pbtn" id="pfExport">' + T('Сохранить копию', 'Көшірмені сақтау') + '</button><label class="pbtn" hidden>' + T('Восстановление недоступно', 'Қалпына келтіру қолжетімсіз') + '<input type="file" id="pfImport" accept="application/json,.json" hidden></label></div>' +
       '<div class="status" id="pfDataStatus" role="status"></div></section>' +
       '<section class="off-card" data-offline-card></section>' +
       '<section><h3>' + T('Разделы', 'Бөлімдер') + '</h3><div class="profile-links">' +
       LINKS.map(function (l) { return '<a href="' + l[0] + '"><i class="fa fa-' + l[1] + '" aria-hidden="true"></i>' + esc(l[2]) + '</a>'; }).join('') +
       '</div></section>' +
+      '<section><h3>' + T('Вид', 'Көрініс') + '</h3><button type="button" class="pbtn" data-motion-toggle></button></section>' +
       '<section><button type="button" class="logout" id="pfLogout" data-action="logout">' + svg('logout') + '<span>' + T('Выйти из аккаунта', 'Аккаунттан шығу') + '</span></button>' +
       '<p style="margin:8px 0 0">' + T('Выход закроет доступ к личным файлам и урокам. Скачанные файлы останутся в «Загрузках» или выбранной папке.','Аккаунттан шыққанда жеке файлдар мен сабақтарға кіру жабылады. Жүктелген файлдар «Жүктеулерде» не таңдаған қалтада қалады.') + '</p></section>' +
       '</div>';
@@ -167,7 +169,22 @@
           }, function () { status('pfStatus', 'err', T('Нет связи. Код остался в поле, попробуйте ещё раз.', 'Байланыс жоқ. Код өрісте қалды, қайталап көріңіз.')); return false; });
       });
     };
+    $('pfKeep').onclick = function () {
+      if (!window.ULPrivate.keep()) { $('pfKeepText').textContent = T('Браузер не дал сохранить. Скачайте копию работ ниже.', 'Браузер сақтауға рұқсат бермеді. Жұмыс көшірмесін төменде жүктеңіз.'); return; }
+      keepState(); $('pfLogout').focus({ preventScroll: true });
+    };
     $('pfLogout').onclick = function () {
+      if (guest()) {
+        ULConfirm({ title: T('Стереть работу на этом устройстве?', 'Осы құрылғыдағы жұмысты өшіру керек пе?'),
+          lead: T('Уроки, СОР и заметки, сделанные здесь без аккаунта, удалятся. Скачанные файлы останутся в «Загрузках».', 'Осында аккаунтсыз жасалған сабақтар, БЖБ және жазбалар өшеді. Жүктелген файлдар «Жүктеулерде» қалады.'),
+          confirm: T('Стереть и начать заново', 'Өшіріп, қайта бастау'), note: T('Вернуть их будет нельзя', 'Қайтару мүмкін болмайды') }).then(function (yes) {
+          if (!yes) return;
+          window.dispatchEvent(new Event('ul:clear-data'));
+          if (!window.ULPrivate.forget()) { window.ULPrivate.local.clear(); window.ULPrivate.session.clear(); }
+          window.ULFilesExit(); // stops a running class screen, closes this tab's workspace and reloads
+        });
+        return;
+      }
       ULSheet.open(T('Выйти из аккаунта?', 'Аккаунттан шығасыз ба?'), T('Доступ к файлам и личным урокам закроется. Старые записи не будут удалены. На общем ПК удалите скачанные файлы из «Загрузок» или выбранной папки отдельно.','Файлдар мен жеке сабақтарға кіру жабылады. Бұрынғы жазбалар өшірілмейді. Ортақ компьютерде жүктелген файлдарды «Жүктеулерден» не таңдаған қалтадан бөлек өшіріңіз.'), [
         { icon: 'back', label: T('Остаться в профиле', 'Профильде қалу'), run: function (say, d) { d.close(); } },
         { icon: 'logout', label: T('Выйти из аккаунта', 'Аккаунттан шығу'), danger: true, run: function (say, d) {
@@ -533,7 +550,7 @@
     if (Array.isArray(s.failed)&&s.failed.some(function(u){return typeof u==='string'&&!/^https?:/.test(u);})) return {cls:'warn',save:true,text:T('Часть файлов сайта не сохранена. Полная работа без интернета пока не подтверждена.','Сайт файлдарының бір бөлігі сақталмады. Офлайн жұмыстың толық мүмкіндігі әлі расталған жоқ.')};
     if (!s.extra) return { cls: 'warn', save: true, text: T('Страница материалов и экран урока сохранены. Для личных файлов нужен подтверждённый аккаунт. Из-за экономии трафика инструменты ещё не сохранены.','Материалдар беті мен сабақ экраны сақталды. Жеке файлдар үшін аккаунтты растау қажет. Трафикті үнемдеу қосулы болғандықтан, құралдар әлі сақталмады.') };
     if (s.failed && s.failed.length) return { cls: 'warn', save: true, text: T('Не все ресурсы сайта сохранены. Снова откройте сайт с интернетом и повторите сохранение.','Сайттың барлық ресурсы сақталмады. Сайтты интернетке қосылып қайта ашыңыз да, сақтауды қайталаңыз.') };
-    return { cls: 'ok', text: T('Страницы сайта и инструменты готовы к работе без сети. Личные записи откроются после проверки аккаунта через интернет.', 'Сайт беттері мен құралдар желісіз жұмысқа дайын. Жеке жазбалар аккаунт интернет арқылы расталғаннан кейін ашылады.') };
+    return { cls: 'ok', text: T('Сайт и инструменты готовы к работе без интернета. Вход нужен только для файлов в облаке.', 'Сайт пен құралдар интернетсіз жұмысқа дайын. Кіру тек бұлттағы файлдарға қажет.') };
   }
   function offRender(box) {
     var st = offState();
@@ -561,7 +578,7 @@
     if (OFF.installed) tip = T('Сайт установлен как приложение: открывайте его значком на рабочем столе или на экране телефона.', 'Сайт қолданба ретінде орнатылған: оны жұмыс үстеліндегі немесе телефон экранындағы белгішеден ашыңыз.');
     else if (OFF.ios) tip = T('На iPhone и iPad: в Safari нажмите «Поделиться», затем «На экран “Домой”». Сайт появится значком, как приложение.', 'iPhone мен iPad-та: Safari-де «Бөлісу», содан кейін «Басты экранға» түймесін басыңыз. Сайт қолданба сияқты белгіше болып шығады.');
     else if (!OFF.prompt) tip = T('Совет: добавьте сайт в закладки. Без интернета откройте его как обычно, по тому же адресу.', 'Кеңес: сайтты бетбелгіге қосыңыз. Интернетсіз оны әдеттегідей, сол мекенжаймен ашыңыз.');
-    tip += (tip ? ' ' : '') + T('Офлайн можно работать во временном режиме. Скачайте результат до выхода или закрытия вкладки.', 'Интернетсіз уақытша режимде жұмыс істеуге болады. Шығу немесе қойындыны жабу алдында нәтижені жүктеп алыңыз.');
+    tip += (tip ? ' ' : '') + (!OFF.sw ? '' : window.ULPrivate.mode === 'device' ? T('Ваши работы на этом устройстве откроются и без интернета.', 'Осы құрылғыдағы жұмыстарыңыз интернетсіз де ашылады.') : T('Без интернета работа тоже хранится, только пока открыта вкладка.', 'Интернетсіз де жұмыс қойынды жабылғанша ғана сақталады.'));
     hint.textContent = tip;
   }
   function offRenderAll() { Array.prototype.forEach.call(document.querySelectorAll('[data-offline-card]'), offRender); }
@@ -651,10 +668,20 @@
   }
   offRenderAll();
 
+  function guest() { var m = window.ULPrivate.mode; return m === 'device' || window.ULPrivate.canKeep; }
+  function keepState() {
+    var m = window.ULPrivate.mode, on = m === 'device';
+    document.getElementById('pfKeep').hidden = !window.ULPrivate.canKeep;
+    document.getElementById('pfKeepText').textContent = on ? T('Работа сохраняется на этом устройстве. Аккаунт не нужен.', 'Жұмыс осы құрылғыда сақталады. Аккаунт қажет емес.')
+      : m === 'verified' ? T('Работа сохраняется в вашем аккаунте.', 'Жұмыс аккаунтыңызға сақталады.')
+      : T('Работа хранится, пока открыта вкладка. На общем компьютере так и оставьте.', 'Жұмыс қойынды жабылғанша сақталады. Ортақ компьютерде осылай қалдырыңыз.');
+    document.querySelector('#pfLogout span').textContent = guest() ? T('Стереть мою работу здесь', 'Мұндағы жұмысымды өшіру') : T('Выйти из аккаунта', 'Аккаунттан шығу');
+  }
   function openProfile() {
     if (!dlg) build();
     var user = account();
-    document.getElementById('pfFiles').textContent = user ? T('Мои файлы','Файлдарым') : T('Войти или создать аккаунт','Кіру немесе тіркелу');
+    document.getElementById('pfFiles').textContent = user ? T('Мои файлы','Файлдарым') : T('Файлы в облаке: войти','Бұлттағы файлдар: кіру');
+    keepState();
     document.getElementById('pfFiles').onclick = function(){ dlg.close(); };
     var out = document.getElementById('pfFilesExit');
     out.hidden = !user;

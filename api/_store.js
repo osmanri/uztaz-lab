@@ -69,3 +69,82 @@ export async function issueCode(days, note) {
 export async function revokeCode(code) {
   return (await cmd("DEL", "code:" + code)) === 1;
 }
+
+// ---- Mailboxes of the quick transfer. Redis when it is connected, otherwise the memory of this server process.
+// With several processes a letter waits in one of them until a poll reaches it, so the memory mode is slower but still works.
+const boxes = new Map();
+const LIFE = 120000;
+const BOX_MAX = 6e6;
+const ALL_MAX = 150e6;
+const TAKE_MAX = 3e6; // a function may answer with at most 4.5 MB
+let held = 0;
+const TAKE = `local o=redis.call('GET',KEYS[1])
+if o and o~=ARGV[1] then return false end
+redis.call('SET',KEYS[1],ARGV[1],'EX',900)
+local r=redis.call('LPOP',KEYS[2],3)
+return r or {}`;
+
+function drop(box) {
+  held -= boxes.get(box)?.bytes || 0;
+  boxes.delete(box);
+}
+function memoryPut(box, text) {
+  const now = Date.now();
+  for (const [name, b] of boxes) if (now - b.at > LIFE) drop(name);
+  const b = boxes.get(box) || { items: [], bytes: 0, at: now, key: "" };
+  if (b.bytes + text.length > BOX_MAX || held + text.length > ALL_MAX || boxes.size > 20000) return false;
+  b.items.push(text);
+  b.bytes += text.length;
+  b.at = now;
+  held += text.length;
+  boxes.set(box, b);
+  return true;
+}
+function memoryTake(box, key) {
+  let b = boxes.get(box);
+  if (b && Date.now() - b.at > LIFE) {
+    drop(box);
+    b = null;
+  }
+  if (!b) {
+    if (boxes.size > 20000) return [];
+    boxes.set(box, { items: [], bytes: 0, at: Date.now(), key });
+    return [];
+  }
+  if (b.key && b.key !== key) return null;
+  b.key = key;
+  b.at = Date.now();
+  const out = [];
+  let size = 0;
+  while (b.items.length && (!out.length || size + b.items[0].length < TAKE_MAX)) {
+    size += b.items[0].length;
+    out.push(b.items.shift());
+  }
+  b.bytes -= size;
+  held -= size;
+  return out;
+}
+export const mailbox = {
+  async put(box, text) {
+    if (configured()) {
+      try {
+        const n = await cmd("RPUSH", "drop:" + box, text);
+        await cmd("EXPIRE", "drop:" + box, LIFE / 1000);
+        return n < 200;
+      } catch {
+        /* fall through to memory */
+      }
+    }
+    return memoryPut(box, text);
+  },
+  async take(box, key) {
+    const local = memoryTake(box, key);
+    if (!configured()) return local;
+    try {
+      const r = await cmd("EVAL", TAKE, 2, "dropkey:" + box, "drop:" + box, key);
+      return r && (local || []).concat(r);
+    } catch {
+      return local;
+    }
+  },
+};

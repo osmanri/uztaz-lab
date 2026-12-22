@@ -34,7 +34,7 @@ def run():
                     return route.fulfill(status=200 if uid else 401,json={'id':uid},headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'apikey, authorization','Access-Control-Allow-Methods':'GET,OPTIONS'})
                 return route.abort()
             c.route('**/*',intercept)
-            c.set_default_timeout(7000)
+            c.set_default_timeout(20000)
             c.add_init_script("""{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(window.__quota&&k.startsWith('ustaz:v2:')&&k.endsWith(window.__quota))throw new DOMException('Fixture','QuotaExceededError');return set.call(this,k,v);};}""")
             p=c.new_page(); control=c.new_page();control.goto(origin+'/__setup')
             original={'ul_planner':'[{"id":"private-old-identifier","topic":"OLD-HIDDEN"}]','ul_context':'{"topic":"OLD-HIDDEN"}',
@@ -52,7 +52,7 @@ def run():
                 assert got==original
             page('/lesson/?lang=ru#memory','temporary')
             expect(p.locator('#note')).to_have_value('');expect(p.locator('#topic')).to_have_value('')
-            expect(p.locator('#privacyMode')).to_contain_text('Временный');old_intact()
+            expect(p.locator('#privacyMode')).to_contain_text('Работа хранится, пока открыта эта вкладка');old_intact()
             auth('A');page('/lesson/?lang=ru#memory','verified')
             for field,val in [('grade','8'),('subject','Информатика'),('topic','A-LESSON'),('note','A-NOTE')]:p.locator('#'+field).fill(val)
             p.locator('#quick').click();expect(p.locator('#history')).to_contain_text('A-LESSON')

@@ -10,10 +10,10 @@ cases={
     'СОР':['/sor-builder','/sor-analysis'],'БЖБ':['/sor-builder','/sor-analysis'],'СОЧ':['/sor-builder','/sor-analysis'],'ТЖБ':['/sor-builder','/sor-analysis'],
     'отчёт':['/sor-analysis'],'есеп':['/sor-analysis',math],'баллы':['/sor-analysis'],
     'таймер':[timer,'/app/countdown.html'],'3 минуты':[timer,'/app/countdown.html'],'3 минут':[timer,'/app/countdown.html'],
-    'жеребьёвка':['/app/randomizer.html'],'топқа бөлу':[timer,'/app/randomizer.html'],'с телефона':['/my#send'],'телефоннан':['/my#send'],
+    'жеребьёвка':['/app/randomizer.html'],'топқа бөлу':[timer,'/app/randomizer.html'],'с телефона':['/send'],'телефоннан':['/send'],
     'без интернета':['/my#guide'],'интернетсіз':['/my#guide'],'кроссворд':[cw],'сөзжұмбақ':[cw],
     'математические задачи':[math],'математикалық есептер':[math],'есеп шығару':[math],
-    '  С    ТЕЛЕФОНА  ':['/my#send'],'  3   МИНУТЫ  ':[timer,'/app/countdown.html'],
+    '  С    ТЕЛЕФОНА  ':['/send'],'  3   МИНУТЫ  ':[timer,'/app/countdown.html'],
     'топқа бөлу таймер':[timer],'  СӨЗЖҰМБАҚ  ':[cw]}
 def verify(p,lang,offline):
     q=p.locator;touch=p.evaluate('navigator.maxTouchPoints>0');inp=q('#catalogSearchInput')

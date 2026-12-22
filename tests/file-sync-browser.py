@@ -38,7 +38,7 @@ with sync_playwright() as w:
         def login(personal):
             p.evaluate("personal=>{(personal?localStorage:sessionStorage).setItem('teacher-session',JSON.stringify({user:{id:personal?'demo':'other',email:personal?'Test@users.ustaz.invalid':undefined},access_token:'fake',expires_at:Date.now()/1000+3600}))}", personal)
             p.reload(wait_until='domcontentloaded', timeout=30000)
-        p.goto(base + '/my?lang=' + lang, wait_until='domcontentloaded', timeout=30000)
+        p.goto(base + '/my?lang=' + lang + '#files', wait_until='domcontentloaded', timeout=30000)
         tomorrow = p.evaluate('''() => {
           const d = new Date()
           d.setDate(d.getDate()+1)

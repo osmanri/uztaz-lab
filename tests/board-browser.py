@@ -13,7 +13,7 @@ with sync_playwright() as w:
         p.on('pageerror',lambda e:errors.append(str(e)))
         p.on('console',lambda e:print(e.text[:100]) if e.type=='error' and 'Failed to load' not in e.text else None)
         p.set_default_timeout(7000)
-        p.goto(base+'/my/?lang='+lang,wait_until='domcontentloaded',timeout=30000)
+        p.goto(base+'/my/?lang='+lang+'#files',wait_until='domcontentloaded',timeout=30000)
         p.wait_for_selector('#tfLogin')
         p.evaluate("""async()=>{
             const {stored}=await import('/assets/js/files-store.js?v=1');
