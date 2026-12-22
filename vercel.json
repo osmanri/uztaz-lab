@@ -2,11 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": false,
   "trailingSlash": false,
-  "functions": {
-    "api/ai.js": {
-      "maxDuration": 60
-    }
-  },
   "rewrites": [
     {
       "source": "/api/send-lead.php",
@@ -67,6 +62,16 @@
       ]
     }
   ],
+  "functions": {
+    "api/ai.js": {
+      "maxDuration": 60
+    },
+    "api/drop.js": {
+      "regions": [
+        "fra1"
+      ]
+    }
+  },
   "git": {
     "deploymentEnabled": {
       "dot/review-plan3-20261220": false,
