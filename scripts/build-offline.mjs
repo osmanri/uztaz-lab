@@ -75,16 +75,16 @@ for (const p of [...PAGES, ...TOOLS]) scanHtml(p);
 const FILES = [...files].sort(), REMOTE = [...remote].sort();
 const hash = createHash('sha256');
 // Text files are hashed without CR, so a Windows checkout (CRLF) and the deployed copy (LF) give the same version.
+const textAsset=u=>PAGES.includes(u)||TOOLS.includes(u)||/\.(?:html?|css|m?js|json|webmanifest|svg)$/i.test(u.split('?')[0]);
 const bytesOf = u => {
   const b = readFileSync(fileOf(u));
-  return /\.(html|css|m?js|svg|json|webmanifest)$/.test(u.split('?')[0]) ? b.toString('latin1').replace(/\r/g, '') : b;
+  return textAsset(u) ? b.toString('latin1').replace(/\r/g, '') : b;
 };
 for (const u of [...PAGES, ...TOOLS, ...FILES]) hash.update(u + '\0').update(bytesOf(u), 'latin1').update('\0');
 hash.update(REMOTE.join('\n'));
 const VERSION = hash.digest('hex').slice(0, 12);
 // A worker only serves its own HTML and executable/style assets together. As
 // with VERSION, CRLF or LF copies of the same text must be interchangeable.
-const textAsset=u=>PAGES.includes(u)||TOOLS.includes(u)||/\.(?:html?|css|m?js|json|webmanifest|svg)$/i.test(u.split('?')[0]);
 const RELEASE_HASHES = Object.fromEntries([...PAGES, ...TOOLS, ...FILES].map(u=>{
   const bytes=readFileSync(fileOf(u)),h=createHash('sha256');
   if(textAsset(u))h.update(bytes.toString('latin1').replace(/\r/g,''),'latin1');else h.update(bytes);
