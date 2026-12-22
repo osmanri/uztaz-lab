@@ -1,5 +1,23 @@
 // Application-level isolation on this origin. Pre-v2 keys and DBs are never adopted.
 // This is not encryption, OS user isolation or revocation of an already open old client.
+// This file is the first on every page, so what phones of 2020-2022 lack is added here (Android Chrome 80+, iOS 13.4+).
+(function(){
+  function add(o,name,f){if(o&&!o[name]) Object.defineProperty(o,name,{value:f,writable:true,configurable:true});}
+  add(Object,'hasOwn',function(o,k){return Object.prototype.hasOwnProperty.call(o,k);});
+  add(String.prototype,'replaceAll',function(a,b){return a instanceof RegExp?this.replace(a,b):this.split(a).join(typeof b==='function'?b(a):b);});
+  [Array.prototype,String.prototype].concat(Object.getPrototypeOf(Uint8Array.prototype)).forEach(function(p){
+    add(p,'at',function(i){i=Math.trunc(i)||0;return this[i<0?this.length+i:i];});});
+  [Element.prototype,Document.prototype,DocumentFragment.prototype].forEach(function(p){
+    add(p,'replaceChildren',function(){while(this.lastChild) this.removeChild(this.lastChild);this.append.apply(this,arguments);});});
+  add(Promise,'any',function(list){return new Promise(function(ok,no){
+    var all=Array.from(list),left=all.length;if(!left) no(new Error('none'));
+    all.forEach(function(p){Promise.resolve(p).then(ok,function(){if(!--left) no(new Error('none'));});});});});
+  if(window.AbortSignal) add(AbortSignal,'timeout',function(ms){var c=new AbortController();setTimeout(function(){c.abort();},ms);return c.signal;});
+  if(window.crypto) add(crypto,'randomUUID',function(){
+    var b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;
+    var h=Array.from(b,function(x){return (x+256).toString(16).slice(1);}).join('');
+    return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-');});
+})();
 (() => {
   'use strict';
   // Vendored verbatim from lockfile fast-sha256 1.3.0 (Unlicense); see private-storage-LICENSE.txt.
@@ -11,7 +29,7 @@ return module.exports;})();
   // Set only by the teacher's own click: "this is my device, keep my work here".
   const DEVICE = 'ustaz:v2:device';
   const route = location.pathname.replace(/\/index\.html$|\/$/g,'');
-  const core = ['', '/lesson', '/sor-builder', '/sor-analysis', '/my', '/kk', '/ai', '/constructor', '/poll', '/quarter', '/parents', '/two-classes', '/homework'].includes(route);
+  const core = ['', '/lesson', '/sor-builder', '/sor-analysis', '/my', '/kk', '/ai', '/constructor', '/poll', '/quarter', '/parents', '/two-classes', '/homework', '/variants', '/chain', '/seating', '/photo-pdf', '/recall', '/ask', '/pace', '/captions', '/noise', '/reading', '/notebooks', '/missed', '/awards', '/kit'].includes(route);
   const pinned = 'https://jsxloooowamqgmclhjos.supabase.co';
   const allowed = new Set(['ul_lang', API, OUT, 'teacher-last-active']);
   let local, tab;

@@ -1,4 +1,4 @@
-import {mountDrop} from './drop.js?v=1';
+import {mountDrop} from './drop.js?v=2';
 import {device} from './device.js?v=1';
 const host=document.getElementById('sendApp'),lang=document.getElementById('sendLang');
 const kk=document.documentElement.lang==='kk';

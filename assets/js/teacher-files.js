@@ -1,11 +1,11 @@
 await globalThis.window?.ULPrivate?.ready;
-import {organizer,el,hasCopy,inspectCopy,sha256,rowState,copyLabel,fileFacts,formatLine,copyDetails,nextAction} from './lesson-files.js?v=10';
-import {guide,receiveShare} from './lesson-guide.js?v=12';
+import {organizer,el,hasCopy,inspectCopy,sha256,rowState,copyLabel,fileFacts,formatLine,copyDetails,nextAction} from './lesson-files.js?v=11';
+import {guide,receiveShare} from './lesson-guide.js?v=13';
 import {command,offerBoard,closeBoard} from './lesson-board.js?v=13';
-import {mountNearby} from './nearby.js?v=6';
+import {mountNearby} from './nearby.js?v=7';
 let localReader=null;
 import {pack,unpack} from './offline-folder.js?v=2';
-import {enabled,startGoogle,finishGoogle} from './files-google.js?v=1';
+import {enabled,reachable,startGoogle,finishGoogle} from './files-google.js?v=2';
 import { createClient, unzipSync, strFromU8 } from './files-vendor.js?v=1';
 import { endpoint, anon } from './files-config.js?v=1';
 import { sessionKey, savedSession, personal, stored, filePath, fileName, types, extension } from './files-store.js?v=1';
@@ -157,6 +157,16 @@ function googleButton(){
   enabled().then(on=>{ b.hidden=!on; });
 }
 
+// A form that can only fail wastes the teacher's time: say so and show what works
+function cloudOff(){
+  $('Title').textContent=T('Облако сейчас не работает','Бұлт қазір жұмыс істемейді');
+  message('');
+  root.replaceChildren(el('p',T('Вход и новые аккаунты временно отключены. Всё остальное на сайте работает без входа.','Кіру мен жаңа аккаунттар уақытша өшірілген. Сайттың қалған бөлігі кірусіз жұмыс істейді.')));
+  const row=el('div',null,'tf-row'),send=el('a',T('Передать файл с телефона','Телефоннан файл жіберу'),'tf-main'),mine=el('a',T('Мои работы','Жұмыстарым'));
+  send.href='/send';mine.href='#ai-materials';
+  row.append(send,mine,button(T('Проверить ещё раз','Қайта тексеру'),()=>loginForm()));
+  root.append(row);
+}
 function loginForm(register=false) {
   list.replaceChildren();
   document.getElementById('matExtras').replaceChildren();
@@ -185,6 +195,8 @@ function loginForm(register=false) {
   root.append(button(register?T('Уже есть аккаунт','Аккаунтым бар'):T('Создать аккаунт','Тіркелу'),()=>loginForm(!register)));
   googleButton();
   if(!register)folderControls();
+  const shown=$('Form');
+  reachable().then(on=>{if(!on&&shown.isConnected) cloudOff();});
   $('Form').onsubmit=async e=>{
     e.preventDefault();
     const form=e.currentTarget;
@@ -587,8 +599,8 @@ async function checkViewer(){
     const neutral=await (await caches.open('ul-pages')).match('/student-screen.html');
     if(!neutral?.ok||!page || !(await page.text()).includes(new URL(import.meta.url).pathname+new URL(import.meta.url).search)) throw Error();
     const assets=await caches.open('ul-files');
-    const urls=[import.meta.url,'./student-screen.js?v=3','../../lesson/projector.js?v=1','./lesson-guide.js?v=12','./lesson-board.js?v=13','./lesson-files.js?v=10','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=6','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
-      './files-google.js?v=1','./offline-folder.js?v=2','./shell.js?v=31','../css/teacher-files.css?v=9'];
+    const urls=[import.meta.url,'./student-screen.js?v=3','../../lesson/projector.js?v=1','./lesson-guide.js?v=13','./lesson-board.js?v=13','./lesson-files.js?v=11','./lesson-zip.js?v=1','../pdfjs/pdf.min.mjs?v=1','../pdfjs/pdf.worker.min.mjs?v=1','./nearby.js?v=7','./local-link.js?v=2','./transfer-vendor.js?v=1','./files-config.js?v=1','./files-store.js?v=1','./files-vendor.js?v=1',
+      './files-google.js?v=2','./offline-folder.js?v=2','./shell.js?v=31','../css/teacher-files.css?v=9'];
     const found=await Promise.all(urls.map(u=>assets.match(new URL(u,import.meta.url),{ignoreVary:true})));
     if(found.some(r=>!r?.ok)) throw Error();
     ready.className='tf-ready';

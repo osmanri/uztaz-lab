@@ -67,11 +67,11 @@ def check(p,lang,width,offline):
         next=missing.locator('.lf-next');expect(next).to_be_visible()
         expect(next).to_have_text(('Принять с телефона' if ru else 'Телефоннан қабылдау') if offline else
                                  ('Обновить файлы' if ru else 'Файлдарды жаңарту'))
-        if offline:expect(next).to_have_attribute('href','#receive')
+        if offline:expect(next).to_have_attribute('href','/send')
     assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
     assert p.evaluate(stored,UID)==before
     if offline:
-        rows.first.locator('.lf-next').click();expect(p).to_have_url(re.compile('#receive$'))
+        rows.first.locator('.lf-next').click();expect(p).to_have_url(re.compile('/send/?$'))
     print('PASS D07',lang,width,'cold, physically closed' if offline else 'warm, live loopback',
           '4 states; today/tomorrow before unscheduled missing; full wrapped filename, size/format, keyboard details, next action; unchanged bytes/index',flush=True)
 

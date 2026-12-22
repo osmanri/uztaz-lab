@@ -13,7 +13,7 @@
   function apply(){if(read()) root.dataset.ax='off';else delete root.dataset.ax;}
 
   // ---------- backgrounds ----------
-  const KINDS={'':'blob','/send':'beam','/poll':'dot','/quarter':'grid','/parents':'blob','/two-classes':'lines','/homework':'zigzag','/ai':'star',
+  const KINDS={'':'blob','/send':'beam','/poll':'dot','/quarter':'grid','/parents':'blob','/two-classes':'lines','/homework':'zigzag','/variants':'grid','/chain':'dot','/seating':'lines','/photo-pdf':'blob','/recall':'star','/ask':'beam','/pace':'lines','/captions':'dot','/noise':'beam','/reading':'blob','/notebooks':'grid','/missed':'zigzag','/awards':'star','/kit':'blob','/ai':'star',
     '/lesson':'grid','/my':'dot','/sor-analysis':'grid','/sor-builder':'dot','/constructor':'zigzag','/for-teachers/app':'dot','/help':'blob','/play':'star'};
   function background(){
     if(tool||!document.body.matches('.calm,.send-page')) return;

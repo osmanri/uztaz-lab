@@ -137,10 +137,10 @@ def homework(w):
 def look(w):
     b=w.chromium.launch(executable_path=os.environ.get('CHROME') or None)
     for width,lang in [(1280,'ru'),(390,'kk'),(320,'ru')]:
-        p=page(b,width,800,lang);p.goto(URL+'/');links=p.locator('.td-new a');expect(links).to_have_count(5);clean(p);shot(p,f'home-{width}-{lang}')
-        hrefs=[x.get_attribute('href') for x in links.all()]
+        p=page(b,width,800,lang);p.goto(URL+'/');links=p.locator('.td-new a');expect(links).to_have_count(8);clean(p);shot(p,f'home-{width}-{lang}')
+        hrefs=[x.get_attribute('href') for x in links.all()]+['/two-classes']
         for h in hrefs:
-            p.goto(URL+h);p.wait_for_selector('.kit-app > *');clean(p)
+            p.goto(URL+h);p.locator('.kit-app > *:visible').first.wait_for();clean(p)
             small=p.evaluate("[...document.querySelectorAll('.kit-app :is(button,a,input,select)')].filter(e=>e.offsetParent&&e.type!=='radio'&&e.getBoundingClientRect().height<40).map(e=>e.outerHTML.slice(0,90))")
             assert not small,(h,small)
     b.close()

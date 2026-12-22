@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru-RU" dir="ltr">
-<head><script src="/assets/js/private-storage.js?v=3"></script>
+<head><script src="/assets/js/private-storage.js?v=4"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Передать файлы с телефона на компьютер | Ұстаз Лаб</title>
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#f2f6fd">
 <link rel="stylesheet" href="/assets/css/font-awesome.min.css">
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
-<link rel="stylesheet" href="/assets/css/drop.css?v=1">
+<link rel="stylesheet" href="/assets/css/drop.css?v=2">
 <script>
 (function(){
   var kk=new URLSearchParams(location.search).get('lang');
@@ -22,11 +22,23 @@
 })();
 </script>
 <link rel="stylesheet" href="/assets/css/animata-plus.css?v=1">
-<script defer src="/assets/js/animata-plus.js?v=1"></script>
+<script defer src="/assets/js/animata-plus.js?v=2"></script>
 </head>
 <body class="send-page">
 <header class="send-head"><a href="/" aria-label="Ұстаз Лаб"><img src="/images/logo.svg?v=7" alt="Ustaz Lab" width="163" height="40"></a><a id="sendLang" href="?lang=kk" lang="kk" hreflang="kk">ҚАЗ</a></header>
 <main class="send-main" id="mainContent"><div id="sendApp"></div><noscript>Включите JavaScript, чтобы передать файлы.</noscript></main>
-<script type="module" src="/assets/js/send.js?v=1"></script>
+<script type="module" src="/assets/js/send.js?v=2"></script>
+<script>
+// A weak network may lose a part of the page, and a very old browser cannot run it: never leave a blank screen
+setTimeout(function(){
+  var host=document.getElementById('sendApp');
+  if(host.firstChild) return;
+  var kk=document.documentElement.lang==='kk',p=document.createElement('p'),b=document.createElement('button');
+  p.className='drop-status';b.className='drop-btn drop-main drop-big';b.type='button';
+  p.textContent=kk?'Бет толық жүктелмеді. Түймені басыңыз. Көмектеспесе, телефоннан Chrome не Safari ашып, кодты қайта сканерлеңіз.':'Страница загрузилась не полностью. Нажмите кнопку. Если не поможет, откройте на телефоне Chrome или Safari и отсканируйте код ещё раз.';
+  b.textContent=kk?'Қайталау':'Повторить';b.onclick=function(){location.reload();};
+  host.className='drop';host.setAttribute('data-noi18n','');host.appendChild(p);host.appendChild(b);
+},12000);
+</script>
 </body>
 </html>

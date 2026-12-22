@@ -15,6 +15,12 @@ function auth(){
     }
   }}).auth;
 }
+// false only when this device is online and the site answers, but the file service does not exist or is blocked
+export async function reachable(){
+  if(!navigator.onLine) return true;
+  try{await fetch(endpoint+'/auth/v1/settings',{headers:{apikey:anon},cache:'no-store',signal:AbortSignal.timeout(9000)});return true;}
+  catch{return !await fetch('/robots.txt',{cache:'no-store',signal:AbortSignal.timeout(5000)}).then(r=>r.ok,()=>false);}
+}
 export async function enabled(){
   if(!navigator.onLine) return false;
   try {

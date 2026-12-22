@@ -29,7 +29,7 @@ def verify(c,origin,lang,width,cold,out):
       const file=new Blob(['Sample worksheet, no private data.']);
       const data=await pack([{name:'worksheet.txt',date:101,size:file.size}],JSON.stringify(['school-fixture','pass-fixture-abc']),()=>file);
       return btoa(String.fromCharCode(...new Uint8Array(await data.arrayBuffer())))}""")
-    def vault():return p.evaluate("""async()=>!!await (await import('/assets/js/nearby.js?v=6')).vault('school-fixture','get')""")
+    def vault():return p.evaluate("""async()=>!!await (await import('/assets/js/nearby.js?v=7')).vault('school-fixture','get')""")
     assert not vault()
     p.evaluate("location.hash='#transfer'");expect(guide).to_be_visible()
     guide.locator('a[href="#receive"]').click();expect(p).to_have_url(re.compile('#receive$'))

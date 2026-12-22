@@ -1,7 +1,7 @@
 """Quick transfer /send between two separate browser profiles, over the real /api/drop handler (tests/drop-server.mjs)
 or over the Supabase channel, whose socket is replaced by a local fake. Nothing leaves this computer, so neither the
 live Supabase project nor Vercel itself is checked.
-CHROME=/path/to/chromium python tests/quick-transfer-browser.py [site copies channel misc]
+CHROME=/path/to/chromium python tests/quick-transfer-browser.py [site copies channel common misc home broken]
 """
 from pathlib import Path
 import atexit,json,os,re,subprocess,sys,time,urllib.request
@@ -52,13 +52,16 @@ def fits(p):
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),'horizontal scroll'
 
 CASES={ # name: server, direct connection allowed, fake Supabase is up, language
-    'site':({},True,False,'ru'),'copies':({'COPIES':'3'},False,False,'kk'),'channel':({'NO_API':'1'},False,True,'ru')}
+    'site':({},True,False,'ru'),'copies':({'COPIES':'3'},False,False,'kk'),'channel':({'NO_API':'1'},False,True,'ru'),
+    # As on the real host when many come at once: several copies of the server and the memory common to them
+    'common':({'COPIES':'6','COMMON':'1'},False,False,'kk')}
 
 def main():
-    wanted=sys.argv[1:] or [*CASES,'misc']
+    rest={'misc':misc,'home':home,'broken':broken}
+    wanted=sys.argv[1:] or [*CASES,*rest]
     with sync_playwright() as w:
         b=w.chromium.launch(executable_path=os.environ.get('CHROME') or None)
-        for name in wanted:(misc if name=='misc' else transfer)(b,name)
+        for name in wanted:rest.get(name,transfer)(b,name)
         b.close()
 
 class Stand:
@@ -98,7 +101,7 @@ def transfer(b,name):
     env,direct,channel,lang=CASES[name];s=Stand(b,env,direct,channel)
     pc=s.page();saved=[];pc.on('download',lambda d:saved.append(d))
     pc.goto(f'{s.origin}/send/?lang={lang}');url=qr(pc);shown=s.took();fits(pc);shot(pc,f'pc-code-{name}')
-    assert url.startswith(s.origin+'/send') and ('lang=kk' in url)==(lang=='kk'),url
+    assert url.startswith(s.origin+'/send') and ('?lang=kk#' in url)==(lang=='kk'),url
     assert pc.locator('.drop-link').count()==0 and pc.locator('input[type=file]').count()==0,'a computer has nothing for phones'
     ph=s.page(True);ph.goto(url);expect(ph.locator('.drop-big').first).to_be_visible();early=s.took()
     assert ph.locator('.drop-qr').count()==0 and ph.locator('.drop-link').count()==0,'a phone has nothing for computers'
@@ -138,6 +141,11 @@ def misc(b,_):
     ph.context.set_offline(True);ph.locator('.drop-stage input[type=file]').first.set_input_files(FILES[0]);ph.wait_for_timeout(4000);ph.context.set_offline(False)
     pump([ph,pc],lambda:pc.locator('.drop-files li').count()==2 and kind(ph)=='ok',70000)
     print(s.took(),'PASS typed code, file chosen early, .exe refused, impostor key refused, short network break survived',flush=True)
+    s.end()
+
+def home(b,_):
+    s=Stand(b,{});o=s.origin
+    pc=s.page();pc.goto(o+'/send/');qr(pc)
     # The whole way of a teacher who starts from the home page of the phone. A picture of the real code stands in for the camera.
     cam=s.page(True);picture=pc.evaluate("document.querySelector('.drop-qr').toDataURL()")
     cam.add_init_script('''navigator.mediaDevices.getUserMedia=async()=>{const c=document.createElement('canvas');c.width=640;c.height=480;const g=c.getContext('2d');
@@ -155,9 +163,19 @@ def misc(b,_):
     tab=s.page(has_touch=True,is_mobile=True,viewport={'width':1024,'height':768},screen={'width':1024,'height':768});tab.goto(o+'/send/');expect(tab.locator('.drop-link')).to_be_visible()
     for phone,shown,hidden in((True,0,1),(False,1,0)):
         p=s.page(phone);p.goto(o+'/my/?lang=ru#transfer');t=p.locator('#tfNearby .near-tabs button')
+        # One way for files on the first screen; the folder with a password is folded away
+        expect(p.locator('.drop-offline li')).to_have_count(2);expect(p.locator('#matTransfer canvas')).to_have_count(0);expect(t.nth(shown)).to_be_hidden();p.locator('.mat-locker>summary').click()
         expect(t.nth(shown)).to_be_visible();expect(t.nth(hidden)).to_be_hidden();expect(p.locator('.mat-quick .for-phone:visible')).to_have_count(2 if phone else 0);fits(p);shot(p,'my-'+('phone' if phone else 'pc'))
     print(s.took(),'PASS each device sees only its own buttons; a tablet keeps the switch',flush=True)
     s.end()
-    s=Stand(b,{'NO_API':'1'});off=s.page();off.goto(s.origin+'/send/');expect(off.locator('.drop-note a[href="/my#receive"]')).to_be_visible(timeout=20000);shot(off,'pc-down');s.end()
+
+def broken(b,_):
+    s=Stand(b,{'NO_API':'1'});off=s.page();off.goto(s.origin+'/send/');expect(off.locator('.drop-pair .drop-main')).to_be_visible(timeout=20000);expect(off.locator('.drop-offline li')).to_have_count(2);expect(off.locator('a[href*="/my"]')).to_have_count(0);shot(off,'pc-down');s.end()
+    # The computer went to sleep: the scanned code offers one button, and the chosen file leaves when the computer is back
+    s=Stand(b,{});pc=s.page();pc.goto(s.origin+'/send/');url=qr(pc);pc.context.set_offline(True)
+    ph=s.page(True);ph.goto(url);ph.locator('.drop-stage input[type=file]').first.set_input_files(FILES[1])
+    pump([ph],lambda:kind(ph)=='bad',35000);expect(ph.locator('.drop-form')).to_have_count(0);fits(ph);shot(ph,'phone-no-answer')
+    pc.context.set_offline(False);ph.locator('.drop-stage .drop-main').click();pump([ph,pc],lambda:pc.locator('.drop-files li').count()==1);s.end()
+    print('PASS sleeping computer: one button to try again, the file is not chosen twice',flush=True)
     print('PASS no server at all: plain message, retry and the way without internet',flush=True)
 if __name__=='__main__':main()

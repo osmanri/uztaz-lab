@@ -51,7 +51,7 @@ with sync_playwright() as w:
         p.click('.mat-copies summary')
         assert 'Table.xlsx' in p.inner_text('.mat-copies')
         c.set_offline(True)
-        p.wait_for_selector('.mat-copies a[href="#receive"]')
+        p.wait_for_selector('.mat-copies a[href="/send"]')
         c.set_offline(False)
         p.wait_for_selector('.mat-copies button:enabled')
         no_copies = False
@@ -70,9 +70,9 @@ with sync_playwright() as w:
         p.wait_for_selector('.tf-delete:enabled')
         assert not items.count()
         c.set_offline(True)
-        p.wait_for_selector('.mat-copies a[href="#receive"]')
+        p.wait_for_selector('.mat-copies a[href="/send"]')
         p.click('.lf-row .fa-check-circle >> ..')
-        items.first.locator('a[href="#receive"]').wait_for()
+        items.first.locator('a[href="/send"]').wait_for()
         assert 'Read.pptx' in items.first.inner_text()
         p.click('#tfPanel .fa-download >> ..')
         assert p.locator('#tfList .tf-open').count() == 2
@@ -83,7 +83,7 @@ with sync_playwright() as w:
         assert '2 / 3' in p.inner_text('.lf-result')
         p.click('.mat-copies summary')
         assert 'Read.pptx' in p.inner_text('.mat-copies')
-        assert p.locator('.mat-copies a[href="#receive"]').is_visible()
+        assert p.locator('.mat-copies a[href="/send"]').is_visible()
         items.filter(has_text='Task.txt').locator('button').click()
         with p.expect_download() as d:
             p.click('#tfDownload')

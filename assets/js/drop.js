@@ -1,7 +1,7 @@
 // Screens of the quick transfer: /send on the computer and on the phone, and the "Share" menu on /my.
 import {jsQR,QRCode} from './transfer-vendor.js?v=1';
 import {extension} from './files-store.js?v=1';
-import {receive,join,readCode,rules} from './drop-room.js?v=1';
+import {receive,join,readCode,rules} from './drop-room.js?v=2';
 import {device} from './device.js?v=1';
 
 const T=(ru,kk)=>document.documentElement.lang==='kk'?kk:ru;
@@ -41,30 +41,16 @@ function gauge(){
     done(){box.hidden=false;box.dataset.done='';box.style.setProperty('--p',100);n.replaceChildren(icon('check'));box.setAttribute('aria-valuenow',100);},
     hide(){box.hidden=true;}};
 }
-// The way that needs no server: two QR codes over one Wi-Fi, or a USB stick
-function spare(route){
-  const p=el('p','drop-note',T('Другой способ: ','Басқа тәсіл: '));
-  const a=el('a','',T('без интернета, по общему Wi-Fi или USB','интернетсіз, ортақ Wi-Fi немесе USB арқылы'));
-  a.href='/my#'+route;
-  p.append(a);
-  return p;
-}
-
 // The school PC has no internet: the phone can share its own, or a cable will do. Shown at once when the PC is offline.
 function offlineHelp(open){
   const box=el('details','drop-card drop-offline'),ways=el('ol');
   box.open=open;
   for(const [sign,title,text] of [
     ['wifi',T('Раздайте интернет с телефона','Телефоннан интернет таратыңыз'),T('На телефоне включите «Точку доступа» (на iPhone «Режим модема»). На компьютере подключитесь к этой сети Wi-Fi. Код появится здесь сам.','Телефонда «Кіру нүктесін» (iPhone-да «Модем режимін») қосыңыз. Компьютерді осы Wi-Fi желісіне қосыңыз. Код осында өзі шығады.')],
-    ['plug',T('Или подключите кабель','Немесе кабельмен қосыңыз'),T('Соедините телефон с компьютером кабелем от зарядки. На телефоне выберите «Передача файлов» (на iPhone «Доверять»). На компьютере откройте «Этот компьютер», ваш телефон, папку DCIM или Download и скопируйте файл.','Телефонды зарядтау кабелімен компьютерге қосыңыз. Телефонда «Файл жіберу» (iPhone-да «Сену») дегенді таңдаңыз. Компьютерде «Бұл компьютер», телефоныңыз, DCIM немесе Download қалтасын ашып, файлды көшіріңіз.')],
-    ['qrcode',T('Интернета нет и на телефоне','Телефонда да интернет жоқ'),null]]){
+    ['plug',T('Или подключите кабель','Немесе кабельмен қосыңыз'),T('Соедините телефон с компьютером кабелем от зарядки. На телефоне выберите «Передача файлов» (на iPhone «Доверять»). На компьютере откройте «Этот компьютер», ваш телефон, папку DCIM или Download и скопируйте файл.','Телефонды зарядтау кабелімен компьютерге қосыңыз. Телефонда «Файл жіберу» (iPhone-да «Сену») дегенді таңдаңыз. Компьютерде «Бұл компьютер», телефоныңыз, DCIM немесе Download қалтасын ашып, файлды көшіріңіз.')]]){
     const li=el('li'),body=el('div');
     body.append(el('b','',title));
-    if(text) body.append(el('p','',text));
-    else{
-      const p=el('p','',T('Подойдёт кабель. Если у компьютера есть камера и общий Wi-Fi с телефоном, работает ','Кабель жарайды. Компьютерде камера және телефонмен ортақ Wi-Fi болса, ')),a=el('a','',T('передача по двум кодам','екі код арқылы жіберу'));
-      a.href='/my#receive';p.append(a,T('.',' жұмыс істейді.'));body.append(p);
-    }
+    body.append(el('p','',text));
     li.append(icon(sign),body);ways.append(li);
   }
   box.append(el('summary','',T('Нет интернета на компьютере?','Компьютерде интернет жоқ па?')),ways);
@@ -96,11 +82,14 @@ export function mountDrop(host,{role,files=[],code='',onRole}={}){
     const pair=el('section','drop-card drop-pair'),frame=el('div','drop-frame'),canvas=el('canvas','drop-qr'),how=el('div','drop-how');
     canvas.setAttribute('role','img');canvas.setAttribute('aria-label',T('QR-код для телефона','Телефонға арналған QR код'));
     frame.append(canvas);
+    // The teacher sees in each step the very thing that will appear on the phone
     const steps=el('ol');
-    for(const [sign,text] of [['camera',T('Наведите камеру телефона на код','Телефон камерасын кодқа бағыттаңыз')],
-      ['folder-open',T('Нажмите ссылку и выберите файл','Сілтемені басып, файлды таңдаңыз')],
-      ['download',T('Он сразу появится здесь','Ол бірден осында шығады')]]){
-      const li=el('li');li.append(icon(sign),el('span','',text));steps.append(li);
+    for(const [text,sign,sample] of [[T('Откройте камеру на телефоне и наведите на код','Телефон камерасын ашып, кодқа бағыттаңыз')],
+      [T('Нажмите надпись, которая появится','Шыққан жазуды басыңыз'),'link','uztaz-lab…'],
+      [T('Выберите фото или файл','Фото не файлды таңдаңыз'),'folder-open',T('Выбрать фото или файл','Фото не файл таңдау')]]){
+      const li=el('li'),body=el('div');body.append(el('span','',text));
+      if(sample){const s=el('span','drop-sample drop-sample-'+sign,sample);s.prepend(icon(sign));s.setAttribute('aria-hidden','true');body.append(s);}
+      li.append(body);steps.append(li);
     }
     const typed=el('details','drop-typed'),line=el('p'),digits=el('strong','drop-code');
     line.append(T('На телефоне откройте Ustaz\u00a0Lab, нажмите «Передать файл» и введите код:','Телефоннан Ustaz\u00a0Lab ашып, «Файл жіберу» түймесін басыңыз да, кодты енгізіңіз:'),digits);
@@ -114,7 +103,7 @@ export function mountDrop(host,{role,files=[],code='',onRole}={}){
     inbox.hidden=true;inbox.append(head,list);
     const more=button(T('Подключить ещё телефон','Тағы бір телефон қосу'),'qrcode',()=>{pair.hidden=false;more.hidden=true;});
     more.hidden=true;
-    const foot=el('p','drop-note',T('Вход и пароль не нужны. На сервере файлы не хранятся. На общем компьютере удалите скачанное после урока.','Кіру де, құпиясөз де қажет емес. Файлдар серверде сақталмайды. Ортақ компьютерде жүктелген файлдарды сабақтан кейін өшіріңіз.'));
+    const foot=el('p','drop-note',T('Вход и пароль не нужны. На чужом компьютере после урока удалите скачанное.','Кіру де, құпиясөз де қажет емес. Бөтен компьютерде сабақтан кейін жүктелгенді өшіріңіз.'));
     const helpOffline=offlineHelp(!navigator.onLine);
     host.append(title,work,inbox,pair,more,helpOffline,foot);
     other(T('Это телефон? Отправить файлы отсюда','Бұл телефон ба? Файлдарды осыдан жіберу'),'phone');
@@ -140,11 +129,11 @@ export function mountDrop(host,{role,files=[],code='',onRole}={}){
         else row.append(icon(/^(mp4|mov|mp3|m4a|wav)$/.test(extension(f.name))?'play':'file-alt','drop-pic'));
         row.append(text);
         if(/^(pdf|png|jpe?g|webp|gif|txt|mp3|m4a|wav|mp4)$/.test(extension(f.name))){
-          const view=el('a','drop-btn',T('Открыть','Ашу'));
+          const view=el('a','drop-btn'+(got.length>1?'':' drop-main'),T('Открыть','Ашу'));
           view.href=f.url;view.target='_blank';view.rel='noopener';
           row.append(view);
         }
-        row.append(button(T('Скачать','Жүктеу'),'download',()=>save(f),'drop-btn'+(got.length>1?'':' drop-main')));
+        row.append(button(T('Скачать','Жүктеу'),'download',()=>save(f),'drop-btn'));
         list.append(row);
       }
       inbox.hidden=false;
@@ -158,12 +147,12 @@ export function mountDrop(host,{role,files=[],code='',onRole}={}){
         clearTimeout(expiry);
         pair.dataset.off='';
         say(navigator.onLine?T('Быстрая передача сейчас недоступна.','Жылдам жіберу қазір қолжетімсіз.'):T('Нет интернета на этом компьютере.','Бұл компьютерде интернет жоқ.'),'bad');
-        if(!navigator.onLine) helpOffline.open=true;
-        const retry=()=>{window.removeEventListener('online',retry);if(gone||!again.isConnected) return;again.remove();alt.remove();delete pair.dataset.off;begin();};
-        const again=button(T('Повторить','Қайталау'),'redo',retry,'drop-btn drop-main'),alt=spare('receive');
+        helpOffline.open=true;
+        const retry=()=>{window.removeEventListener('online',retry);if(gone||!again.isConnected) return;again.remove();delete pair.dataset.off;begin();};
+        const again=button(T('Повторить','Қайталау'),'redo',retry,'drop-btn drop-main');
         // The phone has just shared its internet: the code comes without a click
         window.addEventListener('online',retry);
-        if(navigator.onLine) live.after(again,alt);else live.after(again);
+        live.after(again);
       };
       try{
         room=await receive({
@@ -191,20 +180,23 @@ export function mountDrop(host,{role,files=[],code='',onRole}={}){
         });
         if(gone) return room.close();
         session=room;
-        await QRCode.toCanvas(canvas,location.origin+'/send'+(document.documentElement.lang==='kk'?'?lang=kk':'')+'#'+room.code+'.'+room.print,{errorCorrectionLevel:'M',margin:1,scale:10,color:{dark:'#0f1f3d',light:'#ffffff'}});
+        await QRCode.toCanvas(canvas,location.origin+'/send'+(document.documentElement.lang==='kk'?'?lang=kk':'')+'#'+room.code+'.'+room.print,{errorCorrectionLevel:'M',margin:2,scale:12,color:{dark:'#0f1f3d',light:'#ffffff'}});
         digits.textContent=room.code.slice(0,4)+' '+room.code.slice(4);
         room.ready.then(()=>{
           if(gone || linked) return;
           delete frame.dataset.wait;
-          say(T('Ждём телефон','Телефон күтілуде'),'wait');
+          say(T('Файл сам придёт сюда. Ждём телефон','Файл осында өзі келеді. Телефон күтілуде'),'wait');
           // An abandoned page stops asking the server
           expiry=setTimeout(()=>{
             if(gone || linked) return;
             room.close();session=null;pair.dataset.off='';
             say(T('Код устарел.','Кодтың мерзімі өтті.'));
-            const again=button(T('Показать новый код','Жаңа код көрсету'),'redo',()=>{again.remove();delete pair.dataset.off;begin();},'drop-btn drop-main');
+            const renew=()=>{document.removeEventListener('pointermove',renew);if(gone||!again.isConnected) return;again.remove();delete pair.dataset.off;begin();};
+            const again=button(T('Показать новый код','Жаңа код көрсету'),'redo',renew,'drop-btn drop-main');
+            // The teacher is back at the computer: a new code comes without a click
+            document.addEventListener('pointermove',renew);
             live.after(again);
-          },1800000);
+          },900000);
         },fail);
       }catch{fail();}
     }
@@ -265,18 +257,27 @@ export function mountDrop(host,{role,files=[],code='',onRole}={}){
         say('');scan.hidden=true;scan.after(view);
         await video.play();
         const canvas=el('canvas'),g=canvas.getContext('2d',{willReadFrequently:true});
-        const look=()=>{
+        // The phone's own reader is the best one. The spare one takes a small picture, then a large one: grain of a dim room is lost in the small.
+        const own=await window.BarcodeDetector?.getSupportedFormats?.().then(f=>f.includes('qr_code')?new BarcodeDetector({formats:['qr_code']}):null).catch(()=>null);
+        let turn=0;
+        const read=async()=>{
+          const text=(await own?.detect(video).catch(()=>[]))?.[0]?.rawValue;
+          if(text) return text;
+          const k=Math.min(1,[420,900,600][turn++%3]/Math.max(video.videoWidth,video.videoHeight));
+          canvas.width=video.videoWidth*k;canvas.height=video.videoHeight*k;
+          g.drawImage(video,0,0,canvas.width,canvas.height);
+          const frame=g.getImageData(0,0,canvas.width,canvas.height);
+          return jsQR(frame.data,frame.width,frame.height,{inversionAttempts:'dontInvert'})?.data;
+        };
+        const look=async()=>{
           if(!on) return;
           if(video.videoWidth){
-            const k=Math.min(1,900/Math.max(video.videoWidth,video.videoHeight));
-            canvas.width=video.videoWidth*k;canvas.height=video.videoHeight*k;
-            g.drawImage(video,0,0,canvas.width,canvas.height);
-            const frame=g.getImageData(0,0,canvas.width,canvas.height);
-            const text=jsQR(frame.data,frame.width,frame.height,{inversionAttempts:'dontInvert'})?.data;
+            const text=await read().catch(()=>'');
+            if(!on) return;
             const found=text?.startsWith(location.origin+'/send')&&readCode(text);
             if(found){target=found;stopCamera();connect();return;}
           }
-          setTimeout(look,200);
+          setTimeout(look,120);
         };
         look();
       }catch{
@@ -301,7 +302,12 @@ export function mountDrop(host,{role,files=[],code='',onRole}={}){
       }catch(e){
         if(gone) return;
         if(e.message==='service'){
-          stage.replaceChildren(button(T('Повторить','Қайталау'),'redo',connect,'drop-btn drop-main drop-big'),spare('send'));
+          stage.replaceChildren(button(T('Повторить','Қайталау'),'redo',connect,'drop-btn drop-main drop-big'));
+        }else if(e.message==='code' && target?.print){
+          // The code was scanned, so there is nothing to retype: one button tries again, the chosen files stay
+          stage.replaceChildren(button(T('Повторить','Қайталау'),'redo',connect,'drop-btn drop-main drop-big'),
+            button(T('Сканировать код заново','Кодты қайта сканерлеу'),'qrcode',()=>{target=null;say('');camera(ask());}));
+          return say(T('Компьютер не ответил. Проверьте, что на нём открыта страница с кодом и есть интернет.','Компьютер жауап бермеді. Онда код беті ашық әрі интернет бар екенін тексеріңіз.'),'bad');
         }else ask();
         say(explain(e),'bad');
       }
@@ -321,9 +327,9 @@ export function mountDrop(host,{role,files=[],code='',onRole}={}){
     function choose(done){
       if(!done) ring.hide();
       stage.replaceChildren();
-      picker(done?T('Отправить ещё','Тағы жіберу'):T('Выбрать файлы','Файлдарды таңдау'),'folder-open','drop-main');
+      picker(done?T('Отправить ещё','Тағы жіберу'):T('Выбрать фото или файл','Фото не файл таңдау'),'folder-open','drop-main');
       picker(T('Сделать фото','Суретке түсіру'),'camera','',true);
-      stage.append(el('p','drop-note',T('Фото, PDF, Word, презентации, видео. До 25 МБ, а в одной сети Wi-Fi с компьютером до 99 МБ.','Фото, PDF, Word, презентация, бейне. 25 МБ-қа дейін, компьютермен бір Wi-Fi желісінде 99 МБ-қа дейін.')));
+      stage.append(el('p','drop-note',T('Можно выбрать сразу несколько.','Бірден бірнешеуін таңдауға болады.')));
     }
     async function transfer(again){
       if(busy) return;

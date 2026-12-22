@@ -153,3 +153,6 @@ body.hw-pupil :is(.main-nav,.header-actions>a,.tabbar,.site-footer,#privacyMode)
 }
 @media(orientation:portrait) and (max-width:900px){.duo-halves:is(.n2,.n3){grid-template-columns:minmax(0,1fr)}.duo-half{padding:2vh 5vw;gap:1vh}.duo-half+.duo-half{border-left:0;border-top:2px solid #fff}}
 @media(prefers-reduced-motion:reduce){.duo-clock[data-soon]{animation:none;text-decoration:underline}}
+
+/* The shared arrow button turns its label blue on hover: on a blue button the label stays white */
+html body.kit-page .kit-btn.main:not(.kit-wa):is(*,:hover,:focus) :is(i,span){color:#fff!important}

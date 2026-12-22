@@ -1,4 +1,4 @@
-import { configured, issueCode, revokeCode } from "./_store.js";
+import { configured, issueCode, limited, revokeCode } from "./_store.js";
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
@@ -14,6 +14,8 @@ export async function POST(request) {
   } catch {
     return json({ ok: false, message: "Некорректный запрос." }, 400);
   }
+  const ip = (request.headers.get("x-forwarded-for") || "anon").split(",")[0].trim();
+  if (await limited("admin:" + ip, 20, 3600)) return json({ ok: false, message: "Слишком много попыток. Попробуйте через час." }, 429);
   if (String(b.token || "") !== admin) return json({ ok: false, message: "Неверный пароль администратора." }, 403);
   if (!configured()) return json({ ok: false, message: "Не подключено хранилище (Upstash Redis / Vercel KV): выдавать коды некуда." }, 503);
   try {

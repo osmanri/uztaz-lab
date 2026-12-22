@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru-RU" dir="ltr">
-<head><script src="/assets/js/private-storage.js?v=3"></script>
+<head><script src="/assets/js/private-storage.js?v=4"></script>
     <script>window.dataLayer=[];window.gtag=function(){};</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -55,7 +55,7 @@
 <link rel="stylesheet" href="/assets/css/shell.css?v=29">
 <link rel="stylesheet" href="/assets/css/an-buttons.css?v=10">
 <link rel="stylesheet" href="/assets/css/teacher-files.css?v=9">
-<link rel="stylesheet" href="/assets/css/drop.css?v=1">
+<link rel="stylesheet" href="/assets/css/drop.css?v=2">
 <link rel="preload" href="/assets/fonts/golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/typography.css?v=1">
 <style>#tfList:not(:has([data-copy-state="missing"],[data-copy-state="different"],[data-copy-state="unreadable"],[data-copy-state="unverified"],[data-copy-state="corrupt"])) + #missingCopyHelp{display:none}</style>
@@ -73,7 +73,7 @@
 </style>
 <link rel="stylesheet" href="/assets/css/calm.css?v=1">
 <link rel="stylesheet" href="/assets/css/animata-plus.css?v=1">
-<script defer src="/assets/js/animata-plus.js?v=1"></script>
+<script defer src="/assets/js/animata-plus.js?v=2"></script>
 </head>
 <body class="calm">
 
@@ -137,9 +137,18 @@
 </div>
 <div id="matTransfer" hidden>
 <a class="mat-quick" href="/send"><i class="fa fa-mobile-alt" aria-hidden="true"></i><span><b><span class="lesson-ru"><span class="for-pc">Получить файлы с телефона</span><span class="for-phone">Отправить файлы на компьютер</span></span><span class="lesson-kk"><span class="for-pc">Телефоннан файл алу</span><span class="for-phone">Файлдарды компьютерге жіберу</span></span></b><small><span class="lesson-ru"><span class="for-pc">Появится код, наведите на него телефон</span><span class="for-phone">Наведите камеру на код с компьютера</span></span><span class="lesson-kk"><span class="for-pc">Код шығады, телефонды соған бағыттаңыз</span><span class="for-phone">Камераны компьютердегі кодқа бағыттаңыз</span></span></small></span></a>
-<h2><span class="lesson-ru">Если интернета нет</span><span class="lesson-kk">Интернет болмаса</span></h2>
+<section class="drop-offline" data-noi18n>
+<h2><span class="lesson-ru">Если на компьютере нет интернета</span><span class="lesson-kk">Компьютерде интернет болмаса</span></h2>
+<ol>
+<li><i class="fa fa-wifi" aria-hidden="true"></i><div><b><span class="lesson-ru">Раздайте интернет с телефона</span><span class="lesson-kk">Телефоннан интернет таратыңыз</span></b><p><span class="lesson-ru">Включите на телефоне «Точку доступа» и подключите к ней компьютер. Потом нажмите синюю кнопку выше.</span><span class="lesson-kk">Телефонда «Кіру нүктесін» қосып, компьютерді соған қосыңыз. Содан кейін жоғарыдағы көк түймені басыңыз.</span></p></div></li>
+<li><i class="fa fa-plug" aria-hidden="true"></i><div><b><span class="lesson-ru">Или подключите кабель</span><span class="lesson-kk">Немесе кабельмен қосыңыз</span></b><p><span class="lesson-ru">Соедините телефон с компьютером кабелем от зарядки. На телефоне выберите «Передача файлов».</span><span class="lesson-kk">Телефонды зарядтау кабелімен компьютерге қосыңыз. Телефонда «Файл жіберу» режимін таңдаңыз.</span></p></div></li>
+</ol>
+</section>
+<details class="mat-locker">
+<summary><span class="lesson-ru">Папка с паролем</span><span class="lesson-kk">Құпиясөзі бар қалта</span></summary>
 <p><a href="/help/?from=work#file-recovery" target="_blank" rel="noopener" data-noi18n><span class="lesson-ru" lang="ru">Не открывается сохранённая копия? (новая вкладка)</span><span class="lesson-kk" lang="kk">Сақталған көшірме ашылмай ма? (жаңа қойынды)</span></a></p>
 <div id="tfNearby"></div>
+</details>
 </div>
 <div id="matState"></div>
 <dialog id="tfDialog" aria-labelledby="tfName"><div class="tf-row"><strong id="tfName"></strong><button id="tfClose" type="button"></button></div><div id="tfBody"></div><a id="tfDownload" class="tf-main"></a></dialog>
@@ -339,6 +348,6 @@
 <script src="/assets/js/my.js?v=10" defer></script>
 <script src="/assets/js/shell.js?v=31" defer></script>
 <script src="/assets/js/an-buttons.js?v=4" defer></script>
-<script type="module" src="/assets/js/teacher-files.js?v=23"></script>
+<script type="module" src="/assets/js/teacher-files.js?v=24"></script>
 </body>
 </html>

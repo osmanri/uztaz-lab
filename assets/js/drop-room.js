@@ -40,7 +40,8 @@ export function newCode(){
   do crypto.getRandomValues(n); while(n[0]>=4200000000);
   return String(n[0]%100000000).padStart(8,'0');
 }
-// "#12345678.fingerprint" from the QR, or a code typed by hand with any spaces
+// "#12345678.fingerprint" from the QR, or a code typed by hand with any spaces. Phones keep a saved copy of the site,
+// so the form of the code must not change: an older page has to read the code of a newer one, and the other way round
 export function readCode(text){
   const m=/(?:^|#)\s*(\d[\d\s-]{6,12}\d)(?:\.([\w-]{22}))?\s*$/.exec(text||'');
   const code=m&&m[1].replace(/\D/g,'');
@@ -57,13 +58,31 @@ function viaSite(box,onMessage,pace){
   const call=(body,ms,keepalive)=>fetch('/api/drop',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),
     cache:'no-store',credentials:'omit',keepalive:!!keepalive,signal:AbortSignal.timeout(ms)}).then(r=>{if(!r.ok) throw Error(String(r.status));return r.json();});
   const nudge=()=>{if(!document.hidden) wake();};
+  // Letters are numbered by their writer: the server may run in several copies that share only numbered entries
+  const w=url64(crypto.getRandomValues(new Uint8Array(6))),readers=new Map(),sent=new Map();
+  function sort({mail,heads={},items}){
+    if(!mail) return items||[];
+    const now=performance.now(),fresh=[];
+    for(const name of [...Object.keys(heads),...mail.map(x=>x.w).filter(Boolean)]) if(!readers.has(name)) readers.set(name,{low:0,got:new Set(),since:now});
+    for(const x of mail){
+      const r=readers.get(x.w);
+      if(r){if(x.s<r.low||r.got.has(x.s)) continue;r.got.add(x.s);r.since=now;}
+      fresh.push(x.m);
+    }
+    for(const [name,r] of readers){
+      // A letter that never came must not hold back the next ones: its sender repeats it under a new number
+      if(now-r.since>2500){if(r.got.size) r.low=Math.min(...r.got);else if(heads[name]>r.low+3) r.low=heads[name]-3;}
+      while(r.got.delete(r.low)) r.low++;
+    }
+    return fresh;
+  }
   document.addEventListener('visibilitychange',nudge);
   window.addEventListener('online',nudge);
   (async()=>{
     let misses=0;
     while(!closed){
       let items=[];
-      try{({items}=await call({box,key},15000));misses=0;up();}
+      try{items=sort(await call({box,key,at:Object.fromEntries([...readers].map(([n,r])=>[n,r.low]))},15000));misses=0;up();}
       catch(e){
         // No such address or a foreign box: this way will not open. Anything else is a bad connection, so keep trying.
         misses++;
@@ -77,9 +96,12 @@ function viaSite(box,onMessage,pace){
   })();
   return {
     ready,large:true,
-    async post(to,m){
+    async post(to,m,near){
+      // A large part is first left only in the copy that answered: usually there is just one, and it is quicker
+      const letter=near?{box:to,m,near:1}:{box:to,m,w,s:sent.get(to)||0};
+      if(!near) sent.set(to,letter.s+1);
       for(let i=0;i<3&&(!closed||m.t==='bye');i++){
-        try{await call({box:to,m},30000,m.t==='bye');wake();return;}
+        try{await call(letter,30000,m.t==='bye');wake();return;}
         catch(e){if(/^4/.test(e.message)&&e.message!=='429') return;await sleep(400*(i+1));}
       }
     },
@@ -121,7 +143,7 @@ function open(code,box,onMessage,pace){
     ready:Promise.any(ways.map(w=>w.ready)).catch(()=>{throw Error('service');}),
     large:()=>!!live[0]?.large,
     // Short messages take every open way, repeats are harmless. Parts of files take one; a repeat tries the next.
-    post:(to,m)=>m.t==='part'?live[m.d.length>200000?0:turn++%live.length]?.post(to,m):Promise.all(live.map(w=>w.post(to,m))),
+    post:(to,m,near)=>m.t==='part'?live[m.d.length>200000?0:turn++%live.length]?.post(to,m,near):Promise.all(live.map(w=>w.post(to,m))),
     close(){for(const w of ways) w.close();}
   };
 }
@@ -130,8 +152,9 @@ function open(code,box,onMessage,pace){
 export async function receive({onPhone,onProgress,onFiles,onBad}){
   const me=await identity(),code=newCode(),peers=new Map();
   let closed=false,heard=0;
+  const born=performance.now();
   // Quick while a phone is talking, calm while the page only waits
-  const room=open(code,code,msg=>{handle(msg).catch(()=>{});},()=>performance.now()-heard<20000?250:document.hidden?3000:1000);
+  const room=open(code,code,msg=>{handle(msg).catch(()=>{});},()=>performance.now()-heard<20000?250:performance.now()-born>300000?5000:document.hidden||performance.now()-born>120000?3000:1000);
   async function handle(m){
     if(closed || typeof m.id!=='string' || m.from!=='phone') return;
     heard=performance.now();
@@ -221,7 +244,7 @@ export async function join({code,print,onBye}){
     if(m.t==='bye'){closed=true;for(const w of [...waiting]) w.fail(Error('gone'));room.close();onBye();return;}
     for(const w of [...waiting]) if(w.test(m)) w.done(m);
   },()=>waiting.size?300:3000);
-  const post=msg=>room.post(code,{...msg,from:'phone',id});
+  const post=(msg,near)=>room.post(code,{...msg,from:'phone',id},near);
   // Resolves with the first matching answer. Optionally repeats the question: a phone that opened its gallery may have been offline.
   function wait(test,ms,error,ask,every=2000){
     return new Promise((resolve,reject)=>{
@@ -238,7 +261,7 @@ export async function join({code,print,onBye}){
   let secret;
   try{
     await room.ready;
-    const {pub}=await wait(m=>m.t==='ok',12000,'code',{t:'hi',pub:me.pub},1500);
+    const {pub}=await wait(m=>m.t==='ok',25000,'code',{t:'hi',pub:me.pub},1500);
     if(print && await fingerprint(pub)!==print) throw Error('code');
     secret=await shared(me.key,pub);
   }catch(e){close();throw e;}
@@ -263,12 +286,20 @@ export async function join({code,print,onBye}){
     const part=room.large()?LARGE:SMALL;
     await wait(m=>m.t==='ready'&&m.n===n||ended(m,n),15000,'lost',{t:'relay',n,p:part});
     const count=Math.ceil(blob.size/part);
-    let next=0,done=0;
+    let next=0,done=0,near=room.large();
     async function lane(){
       while(next<count && !over()){
         const i=next++;
         const d=b64(new Uint8Array(await blob.slice(i*part,(i+1)*part).arrayBuffer()));
-        await wait(m=>m.t==='got'&&m.n===n&&m.i===i||ended(m,n),40000,'lost',{t:'part',n,i,d},8000);
+        const piece={t:'part',n,i,d},got=wait(m=>m.t==='got'&&m.n===n&&m.i===i||ended(m,n),60000,'lost');
+        let taken=false;got.then(()=>{taken=true;},()=>{taken=true;});
+        // First the quick way; if the computer is served by another copy of the server, all parts take the common memory
+        for(let k=0;k<6&&!taken;k++){
+          await post(piece,near);
+          for(let t=0;t<(near?2000:8000)&&!taken;t+=100) await sleep(100);
+          if(!taken) near=false;
+        }
+        await got;
         onProgress(++done,count);
       }
     }

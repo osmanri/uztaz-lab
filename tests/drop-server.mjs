@@ -1,16 +1,26 @@
 // Static files plus the real /api/drop handler, for browser tests. COPIES>1 imitates a host that answers each
-// request from a random server process, each with its own memory. Usage: node tests/drop-server.mjs [port]
+// request from a random server process, each with its own memory. COMMON=1 adds the memory common to all of them. Usage: node tests/drop-server.mjs [port]
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {extname,join,normalize} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {mkdtemp,cp,writeFile} from 'node:fs/promises';
+import {mkdtemp,cp,writeFile,symlink} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 const root=fileURLToPath(new URL('..',import.meta.url));
 const copies=[];
+if(process.env.COMMON){
+  // What @vercel/functions finds on the real host: a slow store without a list of its keys
+  const kept=new Map(),slow=()=>new Promise(r=>setTimeout(r,15));
+  process.env.VERCEL='1';
+  globalThis[Symbol.for('@vercel/request-context')]={get:()=>({cache:{
+    async get(k){await slow();const v=kept.get(k);return v===undefined?null:JSON.parse(v);},
+    async set(k,v){await slow();kept.set(k,JSON.stringify(v));},
+    async delete(k){await slow();kept.delete(k);}}})};
+}
 for(let i=0;i<Number(process.env.COPIES||1);i++){
   const dir=await mkdtemp(join(tmpdir(),'drop-api-'));
   await writeFile(join(dir,'package.json'),'{"type":"module"}');
+  await symlink(join(root,'node_modules'),join(dir,'node_modules'),'junction');
   for(const f of ['drop.js','_store.js']) await cp(join(root,'api',f),join(dir,f));
   copies.push(await import(pathToFileURL(join(dir,'drop.js'))));
 }

@@ -150,7 +150,7 @@ export function copyDetails(detail,file){
 }
 export function nextAction(ctx,file,detail,show,refresh){
   if(isUsable(detail))return action(T('Открыть файл','Файлды ашу'),()=>show(ctx,file),'lf-next');
-  if(!navigator.onLine){const link=el('a',T('Принять с телефона','Телефоннан қабылдау'),'tf-main lf-next');link.href='#receive';return link;}
+  if(!navigator.onLine){const link=el('a',T('Принять с телефона','Телефоннан қабылдау'),'tf-main lf-next');link.href='/send';return link;}
   return ctx.trusted?action(T('Обновить файлы','Файлдарды жаңарту'),refresh,'lf-next'):
     action(T('Открыть из облака','Бұлттан ашу'),()=>show(ctx,file),'lf-next');
 }
@@ -285,7 +285,7 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
         empty.append(el('span',T('Нажмите «Обновить» и дождитесь копирования. Для урока без сети подготовьте отдельный архив .ulab.','«Жаңарту» түймесін басып, көшірілгенін күтіңіз. Интернетсіз сабақ үшін бөлек .ulab мұрағатын дайындаңыз.')),retry);
       }else{
         const link=el('a',T('Принять с телефона','Телефоннан қабылдау'),'tf-main');
-        link.href='#receive';
+        link.href='/send';
         empty.append(el('span',T('Облако недоступно. Передайте файл с телефона или обновите файлы после подключения.','Бұлтқа байланыс жоқ. Файлды телефоннан жіберіңіз немесе интернетке қосылғанда жаңартыңыз.')),link);
       }
       const names=el('details');
@@ -319,7 +319,7 @@ export function organizer(ctx,{draw,show,get,stored,valid,viewer,working,refresh
     }
     if(pending.length && !navigator.onLine){
       const receive=el('a',T('Принять с телефона','Телефоннан қабылдау'));
-      receive.href='#receive';
+      receive.href='/send';
       copies.append(el('span',T('Если файл есть на телефоне, передайте его на этот ПК.','Файл телефонда болса, оны осы компьютерге жіберіңіз.')),receive);
     }
     ops.append(copies);

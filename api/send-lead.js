@@ -1,4 +1,5 @@
 // Vercel Function: receives site lead forms (FormData) and forwards them to Telegram.
+import { limited } from "./_store.js";
 // Needs two Environment Variables in Vercel: TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.
 
 const json = (body, status = 200) =>
@@ -32,6 +33,9 @@ export async function POST(request) {
   if (!name || phone.replace(/\D/g, "").length !== 11) {
     return json({ status: "error", message: "Укажите имя и полный номер телефона." }, 400);
   }
+
+  const ip = (request.headers.get("x-forwarded-for") || "anon").split(",")[0].trim();
+  if (await limited("lead:" + ip, 20, 3600)) return json({ status: "error", message: "Слишком много заявок подряд. Попробуйте через час или напишите нам в Telegram." }, 429);
 
   const allowedPages = new Set(["/pricing","/order","/schools","/contacts","/for-teachers/app","/for-teachers/help","/for-teachers/seminar-webinar","/learning/get-course"]);
   let page = '';

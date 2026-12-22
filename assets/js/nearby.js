@@ -82,6 +82,8 @@ export function mountNearby({host,files,preview,lock,remote}){
       return;
     }
     reset();
+    const more=host.closest('details');
+    if(more) more.open=true;
     if(!remote && !fromAddress && location.hash!==routes[view]){
       history.pushState(null,'',routes[view]);
     }

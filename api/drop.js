@@ -7,6 +7,12 @@ import { mailbox } from "./_store.js";
 const BOX = /^(\d{8}|[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12})$/;
 const KEY = /^[\w-]{16,64}$/;
 const LETTER = 1000000;
+const WRITER = /^[\w-]{6,12}$/;
+// A reader says which letter of each writer it expects next, so copies of the server need no common list
+const places = (at) =>
+  at && typeof at === "object" && !Array.isArray(at)
+    ? Object.entries(at).filter(([w, s]) => WRITER.test(w) && Number.isSafeInteger(s) && s >= 0).slice(0, 24)
+    : null;
 const seen = new Map();
 export const instance = randomUUID().slice(0, 8);
 
@@ -36,10 +42,15 @@ export async function POST(request) {
   if (!body || !BOX.test(body.box)) return json({ error: "format" }, 400);
   if (body.m !== undefined) {
     if (typeof body.m !== "object" || !body.m) return json({ error: "format" }, 400);
-    return (await mailbox.put(body.box, JSON.stringify(body.m))) ? json({ ok: true }) : json({ error: "full" }, 429);
+    const signed = WRITER.test(body.w) && Number.isSafeInteger(body.s) && body.s >= 0;
+    const letter = signed ? { w: body.w, s: body.s, m: body.m } : { m: body.m };
+    return (await mailbox.put(body.box, letter, body.near === 1)) ? json({ ok: true }) : json({ error: "full" }, 429);
   }
   if (!KEY.test(body.key)) return json({ error: "format" }, 400);
   // Only the device that opened a box may read it
-  const items = await mailbox.take(body.box, body.key);
-  return items ? json({ items: items.map((t) => JSON.parse(t)) }) : json({ error: "taken" }, 409);
+  const at = places(body.at),
+    got = await mailbox.take(body.box, body.key, at);
+  if (!got) return json({ error: "taken" }, 409);
+  // Pages opened before this version expect bare letters
+  return json(at ? { mail: got.items, heads: got.heads } : { items: got.items.map((x) => x.m) });
 }

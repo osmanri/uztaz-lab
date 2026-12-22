@@ -70,8 +70,8 @@ export async function revokeCode(code) {
   return (await cmd("DEL", "code:" + code)) === 1;
 }
 
-// ---- Mailboxes of the quick transfer. Redis when it is connected, otherwise the memory of this server process.
-// With several processes a letter waits in one of them until a poll reaches it, so the memory mode is slower but still works.
+// ---- Mailboxes of the quick transfer. Redis when it is connected, otherwise the memory of this server process
+// together with the memory common to all processes (below).
 const boxes = new Map();
 const LIFE = 120000;
 const BOX_MAX = 6e6;
@@ -124,8 +124,81 @@ function memoryTake(box, key) {
   held -= size;
   return out;
 }
+
+// Vercel starts several copies of a function when a few people come at once, and their memory is not common: a phone
+// and a computer in different copies never met. The Runtime Cache of the region is common to all copies and needs no setup.
+// It cannot list entries, so every writer numbers its letters and the reader asks for the next few numbers.
+const AHEAD = 4;
+let cache;
+async function common() {
+  if (!process.env.VERCEL) return null;
+  cache ??= import("@vercel/functions").then((m) => m.getCache({ namespace: "drop" }), () => null);
+  return cache;
+}
+const owners = new Map();
+// Pages saved on a device before letters were numbered still send and read bare letters. This copy numbers them itself,
+// as one more writer, and the place of such a reader is kept in the common memory.
+let self = crypto.randomUUID().slice(0, 8);
+const last = new Map();
+function numbered(box, letter) {
+  if (letter.w) return letter;
+  if (last.size > 5000) {
+    last.clear();
+    self = crypto.randomUUID().slice(0, 8);
+  }
+  const s = last.get(box) || 0;
+  last.set(box, s + 1);
+  return { w: self, s, m: letter.m };
+}
+async function mine(c, box, key) {
+  const known = owners.get(box),
+    now = Date.now();
+  if (known?.key === key && now - known.at < 300000) return true;
+  const o = await c.get(box + ":o");
+  if (o && o !== key) return false;
+  if (owners.size > 5000) owners.clear();
+  owners.set(box, { key, at: now });
+  await c.set(box + ":o", key, { ttl: 900 });
+  return true;
+}
+async function commonPut(c, box, { w, s, m }) {
+  const ttl = LIFE / 1000;
+  const [heads] = await Promise.all([c.get(box + ":w"), c.set(`${box}:${w}:${s}`, m, { ttl })]);
+  // The last number now and then lets a reader that slept too long catch up
+  if (!heads || !(w in heads) || s % AHEAD === 0) {
+    const all = Object.entries({ ...heads, [w]: Math.max(s, heads?.[w] || 0) }).slice(-24);
+    await c.set(box + ":w", Object.fromEntries(all), { ttl: 900 });
+  }
+}
+async function commonTake(c, box, at, have) {
+  const heads = (await c.get(box + ":w")) || {},
+    want = new Map(Object.keys(heads).map((w) => [w, 0]));
+  for (const [w, s] of at) want.set(w, s);
+  const found = await Promise.all(
+    [...want].flatMap(([w, from]) =>
+      Array.from({ length: AHEAD }, async (_, i) => {
+        const s = from + i,
+          k = `${box}:${w}:${s}`;
+        if (have.has(w + s)) return null;
+        const m = await c.get(k);
+        return m ? { k, w, s, m } : null;
+      })));
+  // One answer has a size limit; the rest is collected by the next request
+  let size = 0;
+  const items = found.filter((x) => x && (size += x.m.d?.length || 500) < TAKE_MAX);
+  await Promise.all(items.map((x) => c.delete(x.k)));
+  return { heads, items: items.map(({ w, s, m }) => ({ w, s, m })) };
+}
+async function placeOf(c, box) {
+  const [at, heads] = await Promise.all([c.get(box + ":r"), c.get(box + ":w")]);
+  const place = { ...at };
+  for (const [w, s] of Object.entries(heads || {})) place[w] = Math.max(place[w] || 0, s - AHEAD + 1);
+  return place;
+}
 export const mailbox = {
-  async put(box, text) {
+  // `near`: the letter stays only in this copy of the server
+  async put(box, letter, near) {
+    let text = JSON.stringify(letter);
     if (configured()) {
       try {
         const n = await cmd("RPUSH", "drop:" + box, text);
@@ -135,16 +208,37 @@ export const mailbox = {
         /* fall through to memory */
       }
     }
-    return memoryPut(box, text);
-  },
-  async take(box, key) {
-    const local = memoryTake(box, key);
-    if (!configured()) return local;
-    try {
-      const r = await cmd("EVAL", TAKE, 2, "dropkey:" + box, "drop:" + box, key);
-      return r && (local || []).concat(r);
-    } catch {
-      return local;
+    const c = near ? null : await common();
+    if (c) {
+      letter = numbered(box, letter);
+      text = JSON.stringify(letter);
+      await commonPut(c, box, letter);
     }
+    return memoryPut(box, text) || Boolean(c);
+  },
+  async take(box, key, at) {
+    const local = memoryTake(box, key),
+      open = (list) => ({ items: list.map((t) => JSON.parse(t)), heads: {} });
+    if (configured()) {
+      try {
+        const r = await cmd("EVAL", TAKE, 2, "dropkey:" + box, "drop:" + box, key);
+        return r && open((local || []).concat(r));
+      } catch {
+        return local && open(local);
+      }
+    }
+    if (!local) return null;
+    const out = open(local),
+      c = local.reduce((n, t) => n + t.length, 0) < 1e6 ? await common() : null;
+    if (!c) return out;
+    if (!(await mine(c, box, key))) return null;
+    const place = at ? null : await placeOf(c, box);
+    const more = await commonTake(c, box, at || Object.entries(place), new Set(out.items.map((x) => x.w + x.s)));
+    const items = out.items.concat(more.items);
+    if (place && items.some((x) => x.w)) {
+      for (const x of items) if (x.w) place[x.w] = Math.max(place[x.w] || 0, x.s + 1);
+      await c.set(box + ":r", place, { ttl: 900 });
+    }
+    return { items, heads: more.heads };
   },
 };
