@@ -32,7 +32,7 @@ def cache_report(page):
         result.exact=result.hash===expected;
         result.extra=status.extra; result.busy=status.busy;
         result.localAssets=(await Promise.all([
-          '/assets/js/brand.js?v=28','/assets/js/i18n.js?v=60','/assets/css/font-awesome.min.css'
+          '/assets/js/brand.js?v=29','/assets/js/i18n.js?v=60','/assets/css/font-awesome.min.css'
         ].map(u=>files.match(u)))).every(Boolean);
       } catch(e) { result.error=String(e); }
       return result;
@@ -54,7 +54,7 @@ def prepare_real_cache(page):
       const hash=await crypto.subtle.digest('SHA-256',await source.arrayBuffer());
       if (Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')!==expected) return false;
       return (await Promise.all([
-        '/assets/js/brand.js?v=28','/assets/js/i18n.js?v=60','/assets/css/font-awesome.min.css'
+        '/assets/js/brand.js?v=29','/assets/js/i18n.js?v=60','/assets/css/font-awesome.min.css'
       ].map(url=>files.match(url)))).every(Boolean);
     }""",arg=[ROUTE,SOURCE_SHA],timeout=45000)
 

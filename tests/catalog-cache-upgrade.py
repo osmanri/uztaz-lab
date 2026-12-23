@@ -22,7 +22,7 @@ def main(old, new):
     origin=f'http://127.0.0.1:{srv.server_port}'
     cat='/for-teachers/app/';tool='/app/countdown.html'
     old_urls=['/assets/js/brand.js?v=27','/assets/js/fav.js?v=8','/assets/css/tool-brand.css?v=1']
-    new_urls=['/assets/js/brand.js?v=28','/assets/js/fav.js?v=9','/assets/css/tool-brand.css?v=3','/assets/js/catalog-return.js?v=1']
+    new_urls=['/assets/js/brand.js?v=29','/assets/js/fav.js?v=9','/assets/css/tool-brand.css?v=3','/assets/js/catalog-return.js?v=1']
     def dig(root,url):return hashlib.sha256((root/url[1:].split('?')[0]).read_bytes()).hexdigest()
     def catalog_hash(p):
         return p.evaluate('async()=>{const r=await(await caches.open("ul-pages")).match("/for-teachers/app");return [...new Uint8Array(await crypto.subtle.digest("SHA-256",await r.arrayBuffer()))].map(x=>x.toString(16).padStart(2,"0")).join("")}')
