@@ -21,6 +21,36 @@ test('quick transfer mailbox: order, one reading, one owner, limits',async()=>{
   assert.ok(JSON.stringify(first).length<4000000,'one answer stays below the platform limit');
 });
 
+test('a part of a file may come as bytes',async()=>{
+  const {POST}=await import('../api/drop.js?bytes');
+  const box='55556666',data=Uint8Array.from({length:300001},(_,i)=>i*31+(i>>8)&255),type={'Content-Type':'application/octet-stream'};
+  const post=body=>POST(new Request('http://x/api/drop',{method:'POST',headers:type,body}));
+  const head=JSON.stringify({box,w:'writer-1',s:0,m:{t:'part',n:1,i:0}})+'\n';
+  assert.equal((await post(new Blob([head,data]))).status,200);
+  const {items}=await call(POST,{box,key});
+  assert.equal(items.length,1);
+  const m=items[0].m||items[0];
+  assert.deepEqual([m.t,m.n,m.i],['part',1,0]);
+  assert.deepEqual(new Uint8Array(Buffer.from(m.d,'base64')),data);
+  for(const bad of ['no line',new Blob(['{}\n',data]),new Blob(['x'.repeat(5000)+'\n',data])]) assert.equal((await post(bad)).status,400);
+  assert.equal((await post(new Blob([head,new Uint8Array(1500000)]))).status,413);
+});
+
+test('the introduction for a QR code without internet is short and comes back whole',async()=>{
+  const {shrink,grow}=await import('../assets/js/drop-line.js');
+  const print=Array.from({length:32},(_,i)=>(i*7+3).toString(16).padStart(2,'0')).join(':').toUpperCase();
+  const sdp=hosts=>['v=0',...hosts.map(([a,p],i)=>`a=candidate:${i} 1 udp 2122260223 ${a} ${p} typ host generation 0`),'a=candidate:9 1 tcp 1518280447 10.0.0.1 9 typ host tcptype active',
+    'a=ice-ufrag:aB3+','a=ice-pwd:abcdefghijklmnopqrstuv12','a=fingerprint:sha-256 '+print,''].join('\r\n');
+  const hosts=[['192.168.43.17',50123],['0f1e2d3c-1111-4222-8333-444455556666.local',61000]];
+  const text=shrink(sdp(hosts)),back=grow(text,'answer');
+  assert.ok(text.length<130&&/^[\w-]+$/.test(text),text.length+'');
+  for(const [a,p] of hosts) assert.ok(back.includes(` ${a} ${p} typ host`));
+  assert.ok(back.includes('a=ice-ufrag:aB3+')&&back.includes('a=ice-pwd:abcdefghijklmnopqrstuv12')&&back.includes(print)&&back.includes('a=setup:active'));
+  assert.equal(shrink(back),text,'nothing is lost on the way');
+  assert.throws(()=>shrink(sdp([])),/network/,'no network: there is nothing to show');
+  for(const bad of ['','AAAA',text.slice(0,40),text+'_w']) assert.throws(()=>grow(bad,'offer'));
+});
+
 test('quick transfer mailbox uses Redis when it is connected and memory when Redis fails',async()=>{
   const lists=new Map(),keys=new Map(),real=globalThis.fetch;let down=false,used=0;
   process.env.KV_REST_API_URL='http://redis.test';process.env.KV_REST_API_TOKEN='t';

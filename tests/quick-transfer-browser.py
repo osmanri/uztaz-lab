@@ -118,7 +118,7 @@ def transfer(b,name):
     assert not any('Сабақ' in x or 'жоспары' in x for x in s.net.log),'names must not reach the server in clear'
     send(ph,pc,{'name':'IMG_1.heic','mimeType':'image/heic','buffer':b'x'*5000});expect(pc.locator('.drop-files li')).to_have_count(4)
     calls=urllib.request.urlopen(s.origin+'/__calls').read().decode()
-    pc.close();pump([ph],lambda:ph.locator('.drop-form').count()==1 and kind(ph)=='bad')
+    pc.close();pump([ph],lambda:'закрыта' in ph.locator('.drop-status').first.inner_text() or 'жабылған' in ph.locator('.drop-status').first.inner_text());expect(ph.locator('.drop-rescue button')).to_be_visible()
     ph.context.close();s.end()
     print(f'PASS {name} {lang}: code {shown}, phone buttons {early}, linked {linked}, 3.4 MB in {sent:.1f}s; files save themselves, second batch, closed computer reported; server calls={calls}, direct={direct}',flush=True)
 
@@ -164,18 +164,18 @@ def home(b,_):
     for phone,shown,hidden in((True,0,1),(False,1,0)):
         p=s.page(phone);p.goto(o+'/my/?lang=ru#transfer');t=p.locator('#tfNearby .near-tabs button')
         # One way for files on the first screen; the folder with a password is folded away
-        expect(p.locator('.drop-offline li')).to_have_count(2);expect(p.locator('#matTransfer canvas')).to_have_count(0);expect(t.nth(shown)).to_be_hidden();p.locator('.mat-locker>summary').click()
+        expect(p.locator('#matTransfer .mat-nonet')).to_have_attribute('href','/send#offline');expect(p.locator('#matTransfer canvas')).to_have_count(0);expect(t.nth(shown)).to_be_hidden();p.locator('.mat-locker>summary').click()
         expect(t.nth(shown)).to_be_visible();expect(t.nth(hidden)).to_be_hidden();expect(p.locator('.mat-quick .for-phone:visible')).to_have_count(2 if phone else 0);fits(p);shot(p,'my-'+('phone' if phone else 'pc'))
     print(s.took(),'PASS each device sees only its own buttons; a tablet keeps the switch',flush=True)
     s.end()
 
 def broken(b,_):
-    s=Stand(b,{'NO_API':'1'});off=s.page();off.goto(s.origin+'/send/');expect(off.locator('.drop-pair .drop-main')).to_be_visible(timeout=20000);expect(off.locator('.drop-offline li')).to_have_count(2);expect(off.locator('a[href*="/my"]')).to_have_count(0);shot(off,'pc-down');s.end()
+    s=Stand(b,{'NO_API':'1'});off=s.page();off.goto(s.origin+'/send/');expect(off.locator('.drop-pair .drop-main')).to_be_visible(timeout=20000);expect(off.locator('.drop-nonet')).to_be_visible();expect(off.locator('a[href*="/my"]')).to_have_count(0);shot(off,'pc-down');s.end()
     # The computer went to sleep: the scanned code offers one button, and the chosen file leaves when the computer is back
     s=Stand(b,{});pc=s.page();pc.goto(s.origin+'/send/');url=qr(pc);pc.context.set_offline(True)
     ph=s.page(True);ph.goto(url);ph.locator('.drop-stage input[type=file]').first.set_input_files(FILES[1])
-    pump([ph],lambda:kind(ph)=='bad',35000);expect(ph.locator('.drop-form')).to_have_count(0);fits(ph);shot(ph,'phone-no-answer')
-    pc.context.set_offline(False);ph.locator('.drop-stage .drop-main').click();pump([ph,pc],lambda:pc.locator('.drop-files li').count()==1);s.end()
-    print('PASS sleeping computer: one button to try again, the file is not chosen twice',flush=True)
+    pump([ph],lambda:'не отвечает' in ph.locator('.drop-status').inner_text(),35000);expect(ph.locator('.drop-rescue button')).to_be_visible();fits(ph);shot(ph,'phone-no-answer')
+    pc.context.set_offline(False);pump([ph,pc],lambda:pc.locator('.drop-files li').count()==1);s.end()
+    print('PASS sleeping computer: the chosen file leaves by itself when it wakes up',flush=True)
     print('PASS no server at all: plain message, retry and the way without internet',flush=True)
 if __name__=='__main__':main()

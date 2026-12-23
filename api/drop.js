@@ -6,7 +6,7 @@ import { mailbox } from "./_store.js";
 // server the moment it is collected; an uncollected one is dropped after two minutes. Nothing is logged.
 const BOX = /^(\d{8}|[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12})$/;
 const KEY = /^[\w-]{16,64}$/;
-const LETTER = 1000000;
+const LETTER = 1000000; // of text; a part of a file is at most 480 KB
 const WRITER = /^[\w-]{6,12}$/;
 // A reader says which letter of each writer it expects next, so copies of the server need no common list
 const places = (at) =>
@@ -31,11 +31,14 @@ function flood(ip) {
 export async function POST(request) {
   const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "local";
   if (flood(ip)) return json({ error: "busy" }, 429);
-  const text = await request.text();
-  if (text.length > LETTER) return json({ error: "size" }, 413);
+  // A part of a file comes as bytes after one line with its letter: a third less for a phone on a slow network
+  const bytes = /octet-stream/.test(request.headers.get("content-type") || "") ? Buffer.from(await request.arrayBuffer()) : null;
+  const text = bytes ? bytes.subarray(0, Math.max(0, bytes.indexOf(10))).toString() : await request.text();
+  if ((bytes?.length || text.length) > LETTER) return json({ error: "size" }, 413);
   let body;
   try {
     body = JSON.parse(text);
+    if (bytes) body.m.d = bytes.subarray(bytes.indexOf(10) + 1).toString("base64");
   } catch {
     return json({ error: "format" }, 400);
   }

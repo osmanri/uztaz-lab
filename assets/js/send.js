@@ -15,3 +15,5 @@ const show=role=>mountDrop(host,{role,code:location.hash,onRole:show});
 // A scanned code always means "this is the phone"
 show(location.hash.length>8 || device().phone?'phone':'pc');
 window.addEventListener('hashchange',()=>location.reload());
+// A page brought back by the Back button is a still picture: everything in it was closed when it was left
+window.addEventListener('pageshow',e=>{if(e.persisted) location.reload();});

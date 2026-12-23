@@ -33,9 +33,9 @@ def switch(b):
     assert p.evaluate(RUNNING)==0;p.reload();p.wait_for_function("document.documentElement.dataset.ax==='off'");assert p.evaluate(RUNNING)==0;c.close()
     c=ctx(b,reduced_motion='reduce');p=c.new_page();p.goto(URL+'/');p.wait_for_timeout(600);assert p.evaluate(RUNNING)==0;c.close()
 def offline(b):
-    c=ctx(b);p=c.new_page();p.goto(URL+'/send');p.locator('.drop-frame:not([data-wait])').wait_for();expect(p.locator('.drop-offline ol')).to_be_hidden()
+    c=ctx(b);p=c.new_page();p.goto(URL+'/send');p.locator('.drop-frame:not([data-wait])').wait_for();expect(p.locator('.drop-way')).to_have_count(0)
     p.add_init_script("Object.defineProperty(navigator,'onLine',{configurable:true,get:()=>!window.cut});window.cut=!sessionStorage.back");p.route('**/api/drop*',lambda r:r.abort())
-    p.reload();expect(p.locator('.drop-offline')).to_contain_text('Точку доступа',timeout=20000);expect(p.locator('.drop-offline ol')).to_be_visible();expect(p.get_by_text('Нет интернета на этом компьютере')).to_be_visible(timeout=30000)
+    p.reload();expect(p.locator('.drop-way').first).to_contain_text('Проводом',timeout=30000)
     if SHOTS:p.screenshot(path=SHOTS+'/ax-offline.png',full_page=True)
     p.unroute('**/api/drop*');p.evaluate("cut=false;dispatchEvent(new Event('online'))");p.locator('.drop-frame:not([data-wait])').wait_for(timeout=15000);expect(p.get_by_text('Ждём телефон')).to_be_visible();c.close()
 with sync_playwright() as w:
